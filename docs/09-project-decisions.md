@@ -240,3 +240,43 @@ Korekta DEC-120 zatwierdzona przez użytkownika: minimum zmienione z 1 na 5 gros
 - DEC-244: 84 SV, 20 SOL-I, 20 AV, 95% linii i krytyczne gałęzie.
 
 [24 – Solver](24-chip-allocation-solver-specification.md)
+
+## DEC-245–280 zatwierdzone
+- DEC-245: Zod jako źródło typów z.infer.
+- DEC-246: Branded types identyfikatorów, kwot, ilości i rewizji.
+- DEC-247: Ścisłe schematy, zamknięte enum, bez coercion.
+- DEC-248: Jawne null, pomijanie rzadkich indeksów.
+- DEC-249: Wspólny contracts według domen.
+- DEC-250: Wszystkie V0–V6.
+- DEC-251: Ścisłe schematy 19 tabel i zagnieżdżeń.
+- DEC-252: Zachowanie pozycji REMOVED, nowy gracz nowa pozycja.
+- DEC-253: Liczby dziesiętne.
+- DEC-254: Wersjonowany CommandEnvelope z CAS i idempotencją.
+- DEC-255: Ścisłe unie finansowe, pozycje wyłącznie z silnika.
+- DEC-256: GameSnapshotV1 z finansowaniem, wynikami, kompletnością i referencjami.
+- DEC-257: Odrębne PREPARATION, COUNTING, CORRECTION.
+- DEC-258: Pełne listy aktywnych kolorów, dodatnie ruchy.
+- DEC-259: Niezmienny plan i osobne trwałe obserwacje.
+- DEC-260: Wersjonowane kroki recovery z UUID i kolejnością.
+- DEC-261: Typowane liczenia, obserwacje i pierwotne różnice.
+- DEC-262: Ścisły schemat per klucz ustawień, klasyfikacja biznesowa/techniczna.
+- DEC-263: Ścisłe unie audytu.
+- DEC-264: Typowany manifest i dokładnie 19 tabel wg 22.
+- DEC-265: Jawna projekcja recoveryStateHash z zamkniętymi wykluczeniami.
+- DEC-266: Cztery podpisane pakiety związane z celem.
+- DEC-267: JWK P-256, P1363 64 B, Base64, SHA-256.
+- DEC-268: Typowany deskryptor migracji i szczegółowe porównanie integralności.
+- DEC-269: Niezależne wersje kontraktów.
+- DEC-270: Ścisłe wersjonowane unie solvera.
+- DEC-271: Skrócony licznik i mianownik jako ciągi cyfr.
+- DEC-272: Wersjonowany licznik elementarnych czynności.
+- DEC-273: Agregaty groszy jako ciągi cyfr, dokładne ułamki, jawna niedostępność.
+- DEC-274: HALF_AWAY_FROM_ZERO, ranking przed zaokrągleniem.
+- DEC-275: Średnia od pierwszej dostępnej gry.
+- DEC-276: Pseudonimizacja bez trwałych ID źródłowych i zbędnych metadanych.
+- DEC-277: RFC8785, reguły domenowe i rozdzielenie domen hashy.
+- DEC-278: Typowane błędy, bezpieczna diagnostyka i recovery.
+- DEC-279: Proponowane limity i weryfikacja bezpiecznego zakończenia długiej gry.
+- DEC-280: 96 NC, 24 NC-I, 95% linii i krytyczne gałęzie.
+
+[25 – Kontrakty](25-nested-data-contracts-and-validation.md).
