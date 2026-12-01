@@ -47,3 +47,23 @@ Otwarte: hosting, szczegółowa procedura odzyskiwania po fizycznym przepływie 
 - DEC-082: Minimum 95% pokrycia linii silnika żetonów.
 Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. Proponowane dynamiczne UI i dodawanie unikalnego nominału poza aktywną grą bez zmiany schematu; funkcja dodawania w pierwszym PROD i maksymalna liczba kolorów wymagają odrębnej akceptacji. Snapshoty historyczne pozostają niezmienne.
 [17](17-chip-engine-specification.md).
+
+## DEC-083–099 zatwierdzone
+- DEC-083: Pełna wersjonowana kopia .pokerbackup zawierająca dane JSON.
+- DEC-084: Obowiązkowe AES-256-GCM z hasłem operatora.
+- DEC-085: Automatyczne, ostatnie 5 lokalnych punktów odzyskiwania.
+- DEC-086: Przypomnienia po rozliczeniu, korekcie, wypłacie i anulowaniu gry.
+- DEC-087: Ponowny odczyt i pełna walidacja zapisanego pliku obowiązkowej kopii.
+- DEC-088: Wyłącznie lokalne nośniki, bez chmury.
+- DEC-089: Ostatnie 5 kopii zewnętrznych bez dodatkowej retencji.
+- DEC-090: Starsza kopia po ostrzeżeniu, zabezpieczeniu bieżących danych i akceptacji.
+- DEC-091: Odtwarzanie aktywnej gry w specjalnym trybie odzyskiwania.
+- DEC-092: Dedykowany transfer, stare urządzenie tylko do odczytu.
+- DEC-093: Awaryjne odzyskanie z kopii i obowiązkowa kontrola gotówki oraz kasetki.
+- DEC-094: Obsługa wszystkich produkcyjnych schematów 5.x.
+- DEC-095: Wersjonowane migracje z walidacją i możliwością odzyskania.
+- DEC-096: backupHistory i deviceTransfers – 19 tabel.
+- DEC-097: Lokalna blokada, generacja urządzenia i kontrolowany transfer bez serwera.
+- DEC-098: Cele RPO/RTO do weryfikacji w testach.
+- DEC-099: Minimum 95% pokrycia linii modułu bezpieczeństwa danych.
+[16 – Backup i odzyskiwanie](16-backup-and-recovery.md).

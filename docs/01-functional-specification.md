@@ -8,7 +8,7 @@ Język polski, PLN, 2–12 uczestników, pięć początkowych kolorów żetonów
 - Historia: data, uczestnicy, pula, otwarcie, nowe wpłaty, zamknięcie, wynik, nominały, powiązanie poprzedniej gry, eksport CSV rozgrywek i graczy. Korekta tylko ostatniej gry z kontrolą zależności.
 - Statystyki: ranking, liczba gier, wygrane/przegrane/remisy, procent wygranych, wkład, salda końcowe, wynik netto, średnia, najlepsza/najgorsza gra, profil, wykres narastający, historia gracza. Wypłaty z kasy nie są wynikiem gry.
 - Ustawienia: pięć początkowych kolorów, nominały i zapas, walidacja, konfiguracja następnej gry, motyw, limity, szybkie kwoty, wersja i changelog.
-- Backup JSON: eksport, udostępnienie, import z walidacją i podglądem, potwierdzenie, odzyskanie, transfer między urządzeniami; przypomnienie po rozliczeniu/korekcie. Brak importera v4 i trybu demo w PROD.
+- Backup .pokerbackup (wersjonowany JSON, PROD szyfrowany): eksport, udostępnienie, import z walidacją i podglądem, potwierdzenie, odzyskanie, transfer między urządzeniami; przypomnienie po rozliczeniu, korekcie, wypłacie i anulowaniu. Brak importera v4 i trybu demo w PROD.
 - PWA: offline, autosave, status zapisu, restart, obsługa konfliktów, aktualizacja bez utraty danych, komunikaty błędów. PROD mobilna zainstalowana PWA; TEST także komputer.
 ## Uzupełnienia DEC-049–058
 Najpierw środki z kasy, potem proponowana dopłata do limitu. Dokupienia z rezerwy dozwolone. Brak samodzielnej wpłaty do kasy. Kontrola rzeczywistej gotówki i blokada nowej gry przy niewyjaśnionej różnicy. Korekta bez zmiany uczestników i nominałów, z rozróżnieniem przepływu fizycznego i błędu ewidencji. Historyczna gra bez księgowań; niezweryfikowane wyniki poza rankingiem. [Specyfikacja finansowa](13-financial-ledger-specification.md).
@@ -19,3 +19,6 @@ Anulowanie bez osobnego rekordu gry, zachować ślad finansowy. Usunięcie uczes
 ## DEC-069–082
 Globalne rozdanie, profile start/dokupienie, częściowy start po akceptacji i dodatnie wydanie każdemu, cztery kategorie zapasu, inwentaryzacja i blokada nowej gry przy różnicy, progi per kolor, odzyskanie częściowego wydania. Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. Proponowane dynamiczne UI i dodawanie unikalnego nominału poza aktywną grą bez zmiany schematu; funkcja dodawania w pierwszym PROD i maksymalna liczba kolorów wymagają odrębnej akceptacji. Snapshoty historyczne pozostają niezmienne.
 [17](17-chip-engine-specification.md).
+
+DEC-083–099: 5 lokalnych punktów i 5 zewnętrznych kopii bez dodatkowej retencji, weryfikacja obowiązkowych kopii, podgląd odtworzenia, specjalny tryb odzyskania aktywnej gry, kontrolowany transfer i awaryjne przejęcie.
+[16 – Backup i odzyskiwanie](16-backup-and-recovery.md).

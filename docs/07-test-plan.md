@@ -1,5 +1,5 @@
 # Plan testów
-Vitest, fake-indexeddb, Playwright Chromium/WebKit, fast-check, ESLint, TypeScript strict, GitHub Actions (proponowane). Minimum 95% pokrycia linii każdego z silników finansowego i żetonów, 100% wymaganych testów zaliczonych, zero otwartych krytycznych/wysokich. Testy fizyczne iPadOS, iOS, Android obowiązkowe. Testy automatyczne nie zastępują urządzeń.
+Vitest, fake-indexeddb, Playwright Chromium/WebKit, fast-check, ESLint, TypeScript strict, GitHub Actions (proponowane). Minimum 95% pokrycia linii każdego z silników finansowego i żetonów oraz modułu backupu, walidacji i migracji, 100% wymaganych testów zaliczonych, zero otwartych krytycznych/wysokich. Testy fizyczne iPadOS, iOS, Android obowiązkowe. Testy automatyczne nie zastępują urządzeń.
 T01 finanse: bilans, sumy, overflow, losowe sekwencje; T02 przygotowanie: 1 blokada, 2 i 12 poprawne; T03 rozdanie: dokładność, zapas, niewykonalność; T04 dokupienia: oddzielne, brak usuwania, nadwyżka; T05 wymiana: równa wartość; T06 rozliczenie: niezgodna pula blokada, kolory ostrzeżenie z przyczyną, podwójne kliknięcie jeden zapis; T07 korekta: brak podwójnego księgowania, zależność blokuje, anulowanie; T08 anulowanie: zwrot lub kasa; T09 kasa: limity, blokada od przygotowania; T10 historia/statystyki: aktualna rewizja, wypłata bez wpływu; T11 inicjalizacja: data, oddzielna kasa, brak powtórzenia; T12 backup: walidacja, import, transfer; T13 baza: częściowe dane, quota, CAS, rollback; T14 offline: tryb samolotowy, restart; T15 PWA: przerwana aktualizacja, mieszane wersje; T16 awaria: zamknięcie podczas edycji i transakcji; T17 izolacja TEST/PROD; T18 urządzenia; T19 UI i orientacja; T20 wydajność dystrybucji; T21 wszystkie 17 regresji. Każdy test ma dane syntetyczne, oczekiwany wynik, dowód i status. Niezależny audyt przed każdym PROD. Nie uznawać testów niewykonanych za zaliczone.
 ## Testy finansowe FT (DEC-049–058)
 FT01 otwarcie; FT02 wpisowe poniżej limitu; FT03 nadwyżka; FT04 carry bez zmiany CASH; FT05 wpisowe łączone; FT06 wielokrotne dokupienia; FT07 brak żetonów bez utraty środków; FT08 dokupienie z rezerwy; FT09 wymiana bez księgowania; FT10 rozliczenie zeruje pulę; FT11 niezgodna pula blokuje; FT12 wypłata ponad saldo blokuje; FT13 wypłata podczas gry blokuje; FT14 anulowanie ze zwrotem (także nadwyżki); FT15 anulowanie bez zwrotu; FT16 korekta wyniku bez zmiany CASH; FT17 błąd wpłaty bez fizycznego przepływu; FT18 rzeczywisty zwrot z potwierdzeniem; FT19 anulowanie szkicu; FT20 idempotencja; FT21 atomowość; FT22 overflow; FT23 CAS; FT24 historia bez księgowań i niezweryfikowany wynik poza rankingiem; FT25 różnica kasowa blokuje nową grę; FT26 wielokrotna korekta; FT27 losowe sekwencje i niezmienniki; FT28 przerwany fizyczny zwrot bez automatycznego ponowienia; FT29 zależna wypłata blokuje korektę; FT30 niezmienność zapisów; FT31 zakaz samodzielnej wpłaty; FT32 zakaz zmiany składu/nominałów w korekcie. Wzorce oczekiwanych księgowań: [15](15-financial-scenarios.md). Testy niewykonane; procedura FT28 wymaga dopracowania przed implementacją.
@@ -45,3 +45,49 @@ SM01 jeden gracz blokada; SM02 dodanie w grze blokada; SM03 wypłata w przygotow
 - CE35: częściowe przekazanie i restart.
 - CE36: wydajność na trzech platformach.
 Testy niewykonane. Dodatkowy test projektowy szóstego koloru i niezmienności historii. [17](17-chip-engine-specification.md).
+
+## Testy DR (DEC-083–099)
+- DR01: Pełny backup wszystkich tabel.
+- DR02: Backup offline.
+- DR03: Snapshot aktywnej gry.
+- DR04: Szkic korekty i oryginał.
+- DR05: Zachowanie oczekującego zamiaru.
+- DR06: Poprawne hasło.
+- DR07: Błędne hasło: brak importu.
+- DR08: Zmodyfikowany szyfrogram: odrzucenie.
+- DR09: Uszkodzony plik: odrzucenie.
+- DR10: Brak tabeli: odrzucenie.
+- DR11: Niespójna księga: odrzucenie.
+- DR12: Błędne referencje: odrzucenie.
+- DR13: TEST do PROD: blokada.
+- DR14: PROD do TEST: blokada.
+- DR15: Starsza kopia: ostrzeżenie i akceptacja.
+- DR16: Nowszy schemat: blokada.
+- DR17: Starszy schemat: migracja.
+- DR18: Awaria importu: poprzednie dane.
+- DR19: Brak miejsca: bezpieczne przerwanie.
+- DR20: Aktywna gra: brak ponownego księgowania.
+- DR21: Korekta: zachowanie rewizji.
+- DR22: Oczekująca wypłata: bez ponownej wypłaty.
+- DR23: Utrata urządzenia: kontrola fizyczna.
+- DR24: iPad do iPhone.
+- DR25: iPad do Android.
+- DR26: Android do iPad.
+- DR27: Stare urządzenie tylko odczyt.
+- DR28: Przerwany transfer: wznowienie.
+- DR29: Powtórzony transfer: lokalna kontrola duplikatu.
+- DR30: Migracja bez backupu: blokada.
+- DR31: Niezweryfikowany backup: blokada.
+- DR32: Migracja podczas gry: odroczenie.
+- DR33: Przerwana migracja: rollback lub odzyskanie.
+- DR34: Nieuzasadniona zmiana salda: odrzucenie.
+- DR35: Stary kod z nowym schematem: blokada.
+- DR36: Niekompletna aktualizacja: zachowanie działającej wersji.
+- DR37: Stara instancja: aktualny snapshot lub blokada.
+- DR38: Usunięcie pamięci: brak pozornej automatycznej inicjalizacji.
+- DR39: Złośliwy/duży plik: bezpieczne odrzucenie.
+- DR40: Nieaktualna kopia przed migracją: wymóg nowej.
+- DR41: Fizyczne testy eksportu/importu na trzech platformach.
+- DR42: Pełne odtworzenie katastroficzne.
+Testy niewykonane. Cele RPO/RTO, retencja 5/5 i dodatkowe kontrole według 16.
+[16 – Backup i odzyskiwanie](16-backup-and-recovery.md).

@@ -38,6 +38,9 @@ Odtwórz ostatni zatwierdzony stan, uczestników, podliczenie i szkic korekty. D
 ## Instancje, backup, aktualizacja
 Jedna instancja zapisująca, pozostałe tylko odczyt; komunikacja zmian i CAS w transakcji jako dodatkowa ochrona. Eksport ze spójnego aktualnego snapshotu, nie pamięci starej karty; oczekujące zamiary muszą być jawne w backupie. Lokalna blokada nie obejmuje niezależnych urządzeń. Pobranie aktualizacji podczas gry dozwolone, aktywacja tylko READY/COMPLETED bez oczekujących operacji i zapisu. Obowiązkowa kopia przed migracją schematu; brak potwierdzonej kopii blokuje migrację. Szczegóły weryfikacji kopii i migracji pozostają do dopracowania.
 ## Dane
-17 tabel, w tym operationIntents, cashReconciliations i chipInventories (04). Kontrola gotówki nie zmienia automatycznie księgi. Testy SM w 07. Brak implementacji.
+19 tabel, w tym operationIntents, cashReconciliations i chipInventories (04). Kontrola gotówki nie zmienia automatycznie księgi. Testy SM w 07. Brak implementacji.
 
 DEC-076–079: obowiązkowa inwentaryzacja po różnicy kolorów przed kolejną grą; niepewność blokuje także ruchy żetonów. Częściowe fizyczne przekazanie odzyskać według rzeczywistych ilości lub bezpiecznie dokończyć, z walidacją finansów. Szczegóły [17](17-chip-engine-specification.md); częściowa gotówka nadal otwarta.
+
+DEC-083–099: standardowy import poza grą; specjalny tryb odzyskiwania może odtworzyć aktywną grę. RESTORING/MIGRATING blokują zapisy, kontrola fizyczna i zamiary przed odblokowaniem. TRANSFER_PENDING/RETIRED blokują zapisy trwale, bez automatycznego odblokowania. VERIFIED bieżącego stanu przed migracją i transferem.
+[16 – Backup i odzyskiwanie](16-backup-and-recovery.md).

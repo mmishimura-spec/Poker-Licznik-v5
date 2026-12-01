@@ -5,3 +5,6 @@ Kasa: kontrola gotówki (oczekiwane, rzeczywiste, różnica, przyczyna, status);
 Ekran odzyskiwania pokazuje operację, kwotę, gracza i pytanie o fizyczne przekazanie gotówki/żetonów: tak, nie, niepewność. Niepewność blokuje finanse. Status zapisu: zapisuję/zapisano/błąd. Druga instancja tylko odczyt. Anulowana gra nie pojawia się w historii gier. [14](14-state-machine-specification.md).
 
 Kasetka: cztery kategorie, stan per kolor, progi, inwentaryzacja oczekiwane/rzeczywiste/różnica/przyczyna, blokada nowej gry. Rozdanie: globalny podgląd, ręczna zmiana, nadwyżka, akceptacja częściowego startu, anulowanie/ponowienie obliczeń. Odzyskiwanie: rzeczywiste ilości obu kierunków. Dynamiczna lista kolorów jako kierunek rozszerzalności. [17](17-chip-engine-specification.md).
+
+Panel bezpieczeństwa: ostatnia zweryfikowana kopia i rewizja, niezabezpieczone zmiany, eksport/hasło, ponowny odczyt, porównanie przed importem, transfer, punkty odzyskiwania, ostrzeżenia o chmurze i utracie hasła, status wycofanej instalacji. Retencja 5/5.
+[16 – Backup i odzyskiwanie](16-backup-and-recovery.md).

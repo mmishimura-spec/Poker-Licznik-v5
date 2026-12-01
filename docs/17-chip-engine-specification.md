@@ -31,7 +31,7 @@ Pełna inwentaryzacja poza grą: początkowa, na żądanie, po rozbieżności, z
 Korekta ostatniej gry: zmiana przypisania wyników bez fizycznego ruchu, błędne ruchy odwrócić i zaksięgować poprawne, rzeczywiste różnice przez inwentaryzację. Nie zmieniać uczestników/nominałów ani ponownie wydawać żetonów. Sprawdzić zależne późniejsze ruchy; blokada gdy nie można zachować spójności.
 Trwały zamiar także dla ruchów bez gotówki. PREPARED po restarcie wymaga weryfikacji. Przy częściowym przekazaniu ustalić rzeczywiste ilości obu kierunków i rzeczywistą gotówkę; bezpiecznie dokończyć lub zatwierdzić faktyczne wydanie tylko jeśli wszystkie niezmienniki i reguły finansowe spełnione. Nie zatwierdzać nierównej wymiany; dokończyć lub fizycznie odwrócić różnicę po trwałym zapisie zamiaru. Niepewność blokuje finanse i ruchy. COMMITTED nigdy nie powtarzać. Szczegółowy protokół częściowej gotówki nadal otwarty.
 ## Model
-17 tabel. chipInventories: id, chipSetId, chipSetVersion, expectedCounts, actualCounts, differences, status, reason, movementIds, createdAt, completedAt, revision. chipSets kolekcja kolorów i wersje, progi; chipMovements źródło/cel i powiązania; operationIntents planowane/rzeczywiste ruchy; gameRevisions snapshot; auditEvents rozbieżności. Indeksy do dopracowania.
+19 tabel po DEC-096. chipInventories: id, chipSetId, chipSetVersion, expectedCounts, actualCounts, differences, status, reason, movementIds, createdAt, completedAt, revision. chipSets kolekcja kolorów i wersje, progi; chipMovements źródło/cel i powiązania; operationIntents planowane/rzeczywiste ruchy; gameRevisions snapshot; auditEvents rozbieżności. Indeksy do dopracowania.
 ## Testy
 - CE01: 2 graczy.
 - CE02: 12 graczy.
@@ -70,3 +70,5 @@ Trwały zamiar także dla ruchów bez gotówki. PREPARED po restarcie wymaga wer
 - CE35: częściowe przekazanie i restart.
 - CE36: wydajność na trzech platformach.
 Minimum 95% pokrycia linii silnika żetonów. Dodatkowy test projektowy rozszerzalności: syntetyczny szósty kolor, niezmienność historycznych snapshotów; nie oznacza zatwierdzenia funkcji UI w pierwszym PROD. Testy niewykonane.
+
+[16 – Backup i odzyskiwanie](16-backup-and-recovery.md).

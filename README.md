@@ -20,6 +20,7 @@ Specyfikacja 1.1 — etap dokumentacji. React/TypeScript/Dexie/PWA Offline First
 - [13-financial-ledger-specification.md](docs/13-financial-ledger-specification.md)
 - [14-state-machine-specification.md](docs/14-state-machine-specification.md)
 - [15-financial-scenarios.md](docs/15-financial-scenarios.md)
+- [16-backup-and-recovery.md](docs/16-backup-and-recovery.md)
 - [17-chip-engine-specification.md](docs/17-chip-engine-specification.md)
 
-82 decyzje, 17 tabel. Nie publikować rzeczywistych danych ani PROD bez akceptacji i audytu.
+99 decyzji, 19 tabel. Nie publikować rzeczywistych danych ani PROD bez akceptacji i audytu.

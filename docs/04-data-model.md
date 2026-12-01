@@ -1,5 +1,5 @@
 # Model danych
-Zatwierdzona księga podwójnego zapisu. Zatwierdzony zakres 17 tabel:
+Zatwierdzona księga podwójnego zapisu. Zatwierdzony zakres 19 tabel:
 players: id UUID, displayName, normalizedName, createdAt, updatedAt, archivedAt.
 accounts: id, ownerId, type, currency PLN; saldo wyliczane z księgi.
 games: id, gameNumber, gameDate, status, createdAt, startedAt, completedAt, chipSetSnapshot, startingLimitCents, currentRevisionId, revisionNumber.
@@ -22,3 +22,8 @@ DEC-059: brak osobnego rekordu anulowanej gry; zachować księgę i ślad audyto
 chipInventories: id, chipSetId, chipSetVersion, expectedCounts, actualCounts, differences, status, reason, movementIds, createdAt, completedAt, revision.
 operationIntents.payload zawiera planowane i rzeczywiste ruchy; gameRevisions.snapshot zawiera wydane/zwrócone ilości; auditEvents rejestruje rozbieżności. Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. Proponowane dynamiczne UI i dodawanie unikalnego nominału poza aktywną grą bez zmiany schematu; funkcja dodawania w pierwszym PROD i maksymalna liczba kolorów wymagają odrębnej akceptacji. Snapshoty historyczne pozostają niezmienne.
 [17](17-chip-engine-specification.md).
+
+backupHistory: id, backupType, databaseRevision, schemaVersion, createdAt, exportedAt, verifiedAt, checksum, status, fileSize, environment.
+deviceTransfers: id, databaseId, sourceInstallationId, targetInstallationId, sourceEpoch, targetEpoch, backupId, transferType, status, createdAt, completedAt, reason.
+metadata: dodatkowo databaseId, installationId, authorityEpoch, authorityStatus, activatedAt, lastTransferAt, transferId. Techniczny magazyn 5 snapshotów poza 19 tabelami; nie archiwizować rekurencyjnie. Rozdzielenie rewizji biznesowej i technicznej do dopracowania.
+[16 – Backup i odzyskiwanie](16-backup-and-recovery.md).
