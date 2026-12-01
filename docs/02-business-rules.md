@@ -7,8 +7,8 @@ BR05: zamrożony zestaw nominałów, brak ujemnego stanu kasetki, wymiana o rów
 BR06: środki nieobecnych pozostają w kasie; przeniesienie nie jest nową wpłatą.
 BR07: wypłata dowolna dodatnia liczba groszy do salda; tylko poza przygotowaniem, grą, podliczaniem i korektą; bez wpływu na statystyki.
 BR08: suma końcowych wartości żetonów = aktywna pula; wynik gracza = końcowe żetony minus faktyczny wkład do puli. Atomowe rozliczenie.
-BR09: anulowanie zwraca przeniesione środki, nowe wpłaty zwracane fizycznie po potwierdzeniu albo pozostawione w kasie; zwrot żetonów, historia anulowania, bez statystyk.
-BR10: ponowne otwarcie tylko ostatniej zakończonej gry, jeśli brak późniejszych zależnych operacji (wypłata, przeniesienie, rozpoczęcie następnej gry). Zachowaj oryginalną rewizję; korekta robocza, atomowe zastąpienie skutków po walidacji, anulowanie korekty przywraca oryginał. Nie wydawaj fizycznie żetonów ponownie. Zmiana składu i nominałów zakazana. Rozróżniaj korekty ewidencyjne i fizyczne przepływy; szczegółowa procedura odzyskiwania po fizycznym przepływie wymaga dopracowania.
+BR09: anulowanie zwraca przeniesione środki, nowe wpłaty zwracane fizycznie po potwierdzeniu albo pozostawione w kasie; zwrot żetonów, bez osobnego rekordu anulowanej gry i bez statystyk; zachować księgę i ślad audytowy.
+BR10: ponowne otwarcie tylko ostatniej zakończonej gry, jeśli brak późniejszych zależnych operacji (wypłata, przeniesienie, rozpoczęcie następnej gry). Zachowaj oryginalną rewizję; korekta robocza, atomowe zastąpienie skutków po walidacji, anulowanie korekty przywraca oryginał. Nie wydawaj fizycznie żetonów ponownie. Zmiana składu i nominałów zakazana. Rozróżniaj korekty ewidencyjne i fizyczne przepływy; procedura odzyskiwania według dokumentu 14; częściowe przekazanie nadal do dopracowania.
 BR11: blokuj niespójność pieniężną, ujemne saldo/zapas, przepełnienie, duplikaty, stare rewizje, uszkodzoną bazę.
 BR12: ostrzeżenia nie zastępują walidacji; przypomnienie backupu.
 BR13: restart od ostatniej zatwierdzonej transakcji, rzeczywiste ponowienie operacji, aktualizacje odroczone podczas gry, brak automatycznego resetu.
@@ -17,3 +17,5 @@ Stany: GOTOWOŚĆ → PRZYGOTOWANIE → GRA W TOKU → PODLICZANIE → ZAKOŃCZO
 BR15: kontrola rzeczywistej gotówki; niewyjaśniona różnica blokuje nową grę. Nie zmieniaj automatycznie sald.
 BR16: historyczna gra bez księgowań; niezweryfikowane wyniki poza rankingiem.
 Normatywne szczegóły: [księga](13-financial-ledger-specification.md), [wzorce](15-financial-scenarios.md).
+
+BR17: usunięcie uczestnika po wpisowym przed startem tylko po rozliczeniu środków i żetonów. Powrót z podliczania przed rozliczeniem unieważnia podliczenie, nie księgę. BR18: trwały zamiar przed fizycznym przepływem; niepewność blokuje finanse. Szczegóły [14](14-state-machine-specification.md).
