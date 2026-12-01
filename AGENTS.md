@@ -14,3 +14,7 @@ CAS w transakcji, odrębne rewizje, nowa generacja po restore, idempotencja, pe�
 Czytaj docs/22-device-transfer-migration-and-restore-protocol.md. DEC-161–186: sześć statusów uprawnień; Web Locks/fencing CAS; podpisany transfer związany z celem, RETIRED przed aktywacją, bez timeout odblokowania; awaryjne przejęcie z uzgodnieniem; backup JSON AES-GCM/PBKDF2/JCS, recoveryStateHash; restore atomowy 19 tabel z nową generacją; sekwencyjne versionchange i oddzielny rollback kodu. Szczegóły w 22 mają pierwszeństwo nad wcześniejszymi propozycjami. Wszystkie 72 TR i minimum 95% pokrycia modułów.
 
 Czytaj docs/23-statistics-rankings-and-reporting.md. DEC-187–214: aktualna zatwierdzona rewizja, weryfikacja księgi, ROI z tych samych kwalifikujących się par, archiwalni domyślnie poza rankingiem (DEC-199), anulowane poza statystykami, null zamiast zera, 19 tabel, projekcje w pamięci, aktualność generacji i rewizji, wszystkie ST i SI, minimum 95% linii modułów. Bez implementacji.
+
+
+## DEC-215–244 — solver
+Szczegółowy zatwierdzony kontrakt: [24](docs/24-chip-allocation-solver-specification.md). P0–P7, TypeScript Worker, niezależny walidator, 5 s/próba, 64 MiB, maks. 3 próby, 84 SV, 18 RF, 10 BM, 20 AV i 20 SOL-I; 95% linii i krytyczne gałęzie. 19 tabel, bez trwałych checkpointów. Testy niewykonane. Bez implementacji.

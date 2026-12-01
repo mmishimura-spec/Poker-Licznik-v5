@@ -232,3 +232,7 @@ Rozszerzenia pól metadata, backupHistory, deviceTransfers, migrationHistory, au
 DEC-211–212: projekcje w pamięci, klucz generacja/rewizja biznesowa/wersja definicji/hash ustawień i filtrów. Nadal 19 tabel.
 
 [23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).
+
+
+## DEC-215–244 — solver
+Szczegółowy zatwierdzony kontrakt: [24](24-chip-allocation-solver-specification.md). P0–P7, TypeScript Worker, niezależny walidator, 5 s/próba, 64 MiB, maks. 3 próby, 84 SV, 18 RF, 10 BM, 20 AV i 20 SOL-I; 95% linii i krytyczne gałęzie. 19 tabel, bez trwałych checkpointów. Testy niewykonane. Bez implementacji.

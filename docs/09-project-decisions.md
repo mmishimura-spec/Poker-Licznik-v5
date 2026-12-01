@@ -205,3 +205,38 @@ Korekta DEC-120 zatwierdzona przez użytkownika: minimum zmienione z 1 na 5 gros
 - DEC-214: 72 ST, 20 SI i minimum 95% pokrycia linii modułów.
 
 [23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).
+
+
+## DEC-215–244 zatwierdzone
+- DEC-215: TypeScript Web Worker bez obowiązkowego MILP/WASM.
+- DEC-216: Macierz całkowitoliczbowa i P0.
+- DEC-217: Leksykograficzne P0–P7.
+- DEC-218: Max-min, następnie suma, bez leximin.
+- DEC-219: Znormalizowane miary strukturalne, minimum maksimum i sumy.
+- DEC-220: Grupy równomierne, reszta małe potem średnie; 1 średni, 2 mały i duży.
+- DEC-221: Normalizacja niepustych grup, równy podział przy zerowej sumie.
+- DEC-222: Suma bezwzględnych odchyleń udziałów wartości.
+- DEC-223: REBUY: wartość, minimum liczby, małe nominały, progi, remis.
+- DEC-224: Sprawny zapas dostępny i w grze, ceil.
+- DEC-225: Koszt dodatkowego niedoboru.
+- DEC-226: H1–H5 deterministyczne, incumbent.
+- DEC-227: Dense/sparse/bitset DP i ograniczone kombinacje.
+- DEC-228: DFS Branch & Bound, ograniczony cache.
+- DEC-229: Jawna utrata kompletności, poprawne dowody.
+- DEC-230: 10 statusów i metadane dowodu.
+- DEC-231: UUID, rotacja numerem gry, rosnące nominały, lexmax macierzy.
+- DEC-232: 64 MiB, checkpoint 8 MiB.
+- DEC-233: Dense 200000, sparse/cache 100000 i limit bajtów.
+- DEC-234: 2 mln wersjonowanych jednostek pracy.
+- DEC-235: Wersjonowane kontrakty, UUID, rewizje, SHA-256, 64 KiB.
+- DEC-236: SOLVE/CANCEL/RESUME, postęp maks. 5/s.
+- DEC-237: Porcje 25 ms, cel 200 ms, watchdog/terminate.
+- DEC-238: Checkpoint w pamięci, alternatywna strategia.
+- DEC-239: 3 ręczne próby na niezmienione wejście.
+- DEC-240: 20 niezależnych kontroli AV.
+- DEC-241: Niezależny oracle i 18 fixtures.
+- DEC-242: 10 benchmarków, 30 powtórzeń, p95, fizyczne urządzenia.
+- DEC-243: 19 tabel, nietrwałe wyniki i checkpointy.
+- DEC-244: 84 SV, 20 SOL-I, 20 AV, 95% linii i krytyczne gałęzie.
+
+[24 – Solver](24-chip-allocation-solver-specification.md)
