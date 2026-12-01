@@ -1,7 +1,7 @@
 # Rejestr decyzji
-001 limit startowy konfigurowalny 10 zł; 002 dokupienia oddzielne; 003 brak dołączania w grze; 004 wypłaty w dowolnych pełnych groszach; 005 blokada wypłat w grze; 006 rozbieżność kolorów ostrzeżenie; 007 korekta przez ponowne otwarcie ostatniej zakończonej gry; 008 nowy UI.
+001 limit startowy konfigurowalny 10 zł; 002 dokupienia oddzielne; 003 brak dołączania w grze; 004 wypłaty w dowolnych pełnych groszach; 005 blokada wypłat w grze; 006 rozbieżność kolorów ostrzeżenie (historyczne, zastąpione DEC-111); 007 korekta przez ponowne otwarcie ostatniej zakończonej gry; 008 nowy UI.
 009 wpisowe konfigurowalne 10 zł; 010 szybkie kwoty konfigurowalne i własna; 011 automatyczne lub ręczne rozdanie dokupienia; 012 ewidencja ruchów kasetki; 013 wybór uczestników od zera; 014 oddzielny TEST zamiast demo PROD; 015 jasny/ciemny; 016 iPadOS/iOS/Android, komputery tylko TEST; 017 backup po rozliczeniu/korekcie.
-018 minimum 2; 019 automatyczne użycie kasy do limitu; 020 nadwyżka przy braku żetonów do kasy; 021 ewidencja wymiany; 022 anulowanie: zwrot lub kasa; 023 brak usuwania dokupienia do końca gry; 024 blokada wypłat od przygotowania; 025 zgodna wartość i rozbieżne kolory: potwierdzenie i przyczyna.
+018 minimum 2; 019 automatyczne użycie kasy do limitu; 020 nadwyżka przy braku żetonów do kasy; 021 ewidencja wymiany; 022 anulowanie: zwrot lub kasa; 023 brak usuwania dokupienia do końca gry; 024 blokada wypłat od przygotowania; 025 zgodna wartość i rozbieżne kolory: potwierdzenie i przyczyna (historyczne, zastąpione DEC-111).
 026 Offline First React/TS/Dexie/PWA niezależne silniki bez serwera; 027 TEST w chmurze; 028 TEST automatycznie po CI; 029 PROD po akceptacji; 030 izolacja origin i baz; 031 lokalna baza PROD; 032 brak danych PROD w chmurze; 033 jedno główne urządzenie; 034 wspólny kod; 035 PC/Mac tylko TEST; 036 PROD tylko zainstalowana PWA; 037 księga podwójnego zapisu; 038 Poker Premium.
 039 ręczna inicjalizacja; 040 gracze/data/otwarcie/zamknięcie; 041 historyczna gra w historii; 042 w statystykach; 043 rzeczywista kasa oddzielnie; 044 brak importera v4; 045 pokrycie finansów min. 95%; 046 fizyczne iPadOS/iOS/Android; 047 niezależny audyt każdego PROD; 048 zero błędów krytycznych i wysokich.
 ## Zatwierdzone 2026-12-01
@@ -38,7 +38,7 @@ Otwarte: hosting, szczegółowa procedura odzyskiwania po fizycznym przepływie 
 - DEC-073: Sprawiedliwe częściowe rozdanie po akceptacji; każdy uczestnik otrzymuje dodatnią wartość.
 - DEC-074: Bez rejestracji przekazań między graczami wynikających z gry.
 - DEC-075: Kategorie: dostępne, w grze, wyłączone, brakujące.
-- DEC-076: Rozbieżność kolorów: uzasadnienie i obowiązkowa inwentaryzacja przed kolejną grą.
+- DEC-076: Rozbieżność kolorów: uzasadnienie i obowiązkowa inwentaryzacja przed kolejną grą (dopuszczenie rozliczenia zastąpione DEC-111).
 - DEC-077: Niewyjaśniona różnica inwentaryzacyjna blokuje nową grę.
 - DEC-078: Konfigurowalne ostrzeżenia per kolor.
 - DEC-079: Częściowe przekazanie: odzyskanie według rzeczywistych ilości lub bezpieczne dokończenie.
@@ -67,3 +67,25 @@ Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszo
 - DEC-098: Cele RPO/RTO do weryfikacji w testach.
 - DEC-099: Minimum 95% pokrycia linii modułu bezpieczeństwa danych.
 [16 – Backup i odzyskiwanie](16-backup-and-recovery.md).
+
+## DEC-100–117 zatwierdzone
+- DEC-100: Rozszerzenie do sześciu statusów, w tym PHYSICAL_CONFIRMED i RESOLVED_PARTIAL.
+- DEC-101: Dokończenie, zatwierdzenie rzeczywistej części lub fizyczne odwrócenie.
+- DEC-102: Domyślnie rezerwa gracza, z możliwością zwrotu lub dokończenia rozdania.
+- DEC-103: Maksymalnie jeden niezakończony zamiar operacji w danym momencie.
+- DEC-104: Obowiązkowa kontrola gotówki przed każdą grą i po jej rozliczeniu.
+- DEC-105: Wprowadzenie kwoty całkowitej lub przeliczenie według nominałów.
+- DEC-106: Tolerancja różnic kasowych: zero groszy.
+- DEC-107: Bez dodatkowych kont, różnice ewidencjonowane w cashReconciliations.
+- DEC-108: Fizyczne uzupełnienie niedoboru z trwałym zapisem zamiaru i audytem, bez zwiększania sald graczy.
+- DEC-109: Blokada operacji finansowych do rzeczywistego wyjaśnienia nieznanej różnicy kasowej.
+- DEC-110: Tolerancja wartości puli żetonów: zero groszy.
+- DEC-111: Blokada rozliczenia do pełnego uzgodnienia kolorów.
+- DEC-112: Potwierdzona utrata żetonów: przeniesienie do kategorii brakujące, bez wpływu na finanse.
+- DEC-113: Przerwana wymiana: dokończenie lub fizyczne odwrócenie z zachowaniem równej wartości.
+- DEC-114: Brak funkcji administracyjnego pomijania blokad.
+- DEC-115: Rozszerzenie istniejących tabel, nadal 19 tabel.
+- DEC-116: Trwała historia wszystkich kroków, przyczyn i powiązanych transakcji.
+- DEC-117: Minimum 95% pokrycia linii oraz wszystkie wymagane scenariusze AR.
+DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED.
+[19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).

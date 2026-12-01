@@ -7,7 +7,7 @@ DEC-069–082 zatwierdzone 2026-12-01. Dokument normatywny w zakresie zatwierdzo
 - DEC-073: Sprawiedliwe częściowe rozdanie po akceptacji; każdy uczestnik otrzymuje dodatnią wartość.
 - DEC-074: Bez rejestracji przekazań między graczami wynikających z gry.
 - DEC-075: Kategorie: dostępne, w grze, wyłączone, brakujące.
-- DEC-076: Rozbieżność kolorów: uzasadnienie i obowiązkowa inwentaryzacja przed kolejną grą.
+- DEC-076: historycznie uzasadnienie i inwentaryzacja; dopuszczenie rozliczenia zastąpione DEC-111.
 - DEC-077: Niewyjaśniona różnica inwentaryzacyjna blokuje nową grę.
 - DEC-078: Konfigurowalne ostrzeżenia per kolor.
 - DEC-079: Częściowe przekazanie: odzyskanie według rzeczywistych ilości lub bezpieczne dokończenie.
@@ -25,11 +25,11 @@ Podgląd nie zmienia danych. Ręczne i automatyczne propozycje walidować identy
 ## Ruchy
 INITIAL_STOCK, INITIAL_DEAL, REBUY_ISSUE, EXCHANGE_IN, EXCHANGE_OUT, PLAYER_REMOVAL_RETURN, SETTLEMENT_RETURN, CANCELLATION_RETURN, STOCK_ADD, STOCK_REMOVE, STOCK_DISABLE, STOCK_ENABLE, STOCK_MISSING, STOCK_FOUND, INVENTORY_ADJUSTMENT, REVERSAL. Każdy ruch: ID, operacja, źródło/cel, kolor, ilość dodatnia, nominał historyczny, wersja zestawu, czas, opcjonalne gameId/playerId/ledgerTransactionId, reversalOf, powód. Wymiana i operacje wielokolorowe grupowane atomowo. Nie usuwać ruchów po anulowaniu gry. Szczegóły referencji anulowanej sesji otwarte.
 ## Rozliczenie i inwentaryzacja
-Podliczenie per gracz i kolor. Suma wartości musi równać się puli; inaczej blokada. Przy różnicy kolorów o zgodnej wartości: potwierdzenie i przyczyna, zachować oczekiwane i rzeczywiste ilości, rozliczyć finanse i oznaczyć obowiązkową inwentaryzację. Nie tworzyć ujemnego stanu ani fikcyjnych ruchów. Proponowany mechanizm: zamknąć ewidencyjną pulę żetonów zwrotem oczekiwanych ilości oznaczonym jako stan niezweryfikowany (nie deklarować fizycznego zwrotu tych ilości), zapisać rzeczywiste obserwacje i zablokować wydawanie do inwentaryzacji; następnie jawne ruchy korygujące do potwierdzonego stanu. Szczegółowy kontrakt księgowania ilościowego tego przypadku wymaga zatwierdzenia przed implementacją.
+Podliczenie per gracz i kolor. DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED. Wartość i każdy kolor muszą być zgodne; udokumentować rzeczywiste ruchy naprawcze przed rozliczeniem. Zachować obserwacje i nie tworzyć fikcyjnych zwrotów.
 Pełna inwentaryzacja poza grą: początkowa, na żądanie, po rozbieżności, zmianie zestawu, niepewnym przekazaniu, odtworzeniu i transferze. Liczyć per kolor i kategorię, nie tylko sumę. Przyczyny: błąd liczenia (przeliczyć), brak, odnalezienie, uszkodzenie, zakup, wycofanie, błąd ewidencji; nieznana przyczyna blokuje nową grę. Nie zmieniać sald pieniężnych na podstawie samego braku żetonu. Konfigurowalne progi per kolor, ostrzeżenia nie blokują poprawnego rozdania; 20% jedynie przykład.
 ## Korekta i odzyskiwanie
 Korekta ostatniej gry: zmiana przypisania wyników bez fizycznego ruchu, błędne ruchy odwrócić i zaksięgować poprawne, rzeczywiste różnice przez inwentaryzację. Nie zmieniać uczestników/nominałów ani ponownie wydawać żetonów. Sprawdzić zależne późniejsze ruchy; blokada gdy nie można zachować spójności.
-Trwały zamiar także dla ruchów bez gotówki. PREPARED po restarcie wymaga weryfikacji. Przy częściowym przekazaniu ustalić rzeczywiste ilości obu kierunków i rzeczywistą gotówkę; bezpiecznie dokończyć lub zatwierdzić faktyczne wydanie tylko jeśli wszystkie niezmienniki i reguły finansowe spełnione. Nie zatwierdzać nierównej wymiany; dokończyć lub fizycznie odwrócić różnicę po trwałym zapisie zamiaru. Niepewność blokuje finanse i ruchy. COMMITTED nigdy nie powtarzać. Szczegółowy protokół częściowej gotówki nadal otwarty.
+Trwały zamiar także dla ruchów bez gotówki. PREPARED po restarcie wymaga weryfikacji. Przy częściowym przekazaniu ustalić rzeczywiste ilości obu kierunków i rzeczywistą gotówkę; bezpiecznie dokończyć lub zatwierdzić faktyczne wydanie tylko jeśli wszystkie niezmienniki i reguły finansowe spełnione. Nie zatwierdzać nierównej wymiany; dokończyć lub fizycznie odwrócić różnicę po trwałym zapisie zamiaru. Niepewność blokuje finanse i ruchy. COMMITTED nigdy nie powtarzać. Protokół częściowej gotówki według 19.
 ## Model
 19 tabel po DEC-096. chipInventories: id, chipSetId, chipSetVersion, expectedCounts, actualCounts, differences, status, reason, movementIds, createdAt, completedAt, revision. chipSets kolekcja kolorów i wersje, progi; chipMovements źródło/cel i powiązania; operationIntents planowane/rzeczywiste ruchy; gameRevisions snapshot; auditEvents rozbieżności. Indeksy do dopracowania.
 ## Testy
@@ -50,7 +50,7 @@ Trwały zamiar także dla ruchów bez gotówki. PREPARED po restarcie wymaga wer
 - CE15: stary podgląd unieważniony.
 - CE16: zmiana nominałów w grze blokuje.
 - CE17: zmiana poza grą nie zmienia historii.
-- CE18: różne kolory: uzasadnienie i obowiązkowa inwentaryzacja.
+- CE18: różne kolory: blokada rozliczenia do pełnego uzgodnienia i obowiązkowa inwentaryzacja.
 - CE19: niezgodna wartość blokuje.
 - CE20: zwrot bez duplikatu.
 - CE21: anulowanie rozlicza zapas.
@@ -72,3 +72,6 @@ Trwały zamiar także dla ruchów bez gotówki. PREPARED po restarcie wymaga wer
 Minimum 95% pokrycia linii silnika żetonów. Dodatkowy test projektowy rozszerzalności: syntetyczny szósty kolor, niezmienność historycznych snapshotów; nie oznacza zatwierdzenia funkcji UI w pierwszym PROD. Testy niewykonane.
 
 [16 – Backup i odzyskiwanie](16-backup-and-recovery.md).
+
+Potwierdzona utrata poza grą: STOCK_MISSING bez wpływu na finanse. Przerwana wymiana: dokończenie lub odwrócenie, równa wartość. 
+[19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).

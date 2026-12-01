@@ -12,9 +12,10 @@ Z1: zamknięcie podczas edycji: zachowanie zatwierdzonych danych i widoczny stan
 K3: odtworzenie nie dziedziczy obcego etapu z localStorage.
 K4: niespójne powiązanie wypłaty z graczem/kwotą odrzucone.
 W1: eksport starej karty nie tworzy nieaktualnej kopii bez ostrzeżenia/blokady.
-F2: zgodna wartość przy rozbieżności kolorów wymaga potwierdzenia i przyczyny.
+F2: zgodna wartość przy rozbieżności kolorów nie wystarcza; blokada do pełnego uzgodnienia (DEC-111).
 F3: wykonalny trudny przypadek dystrybucji nie jest błędnie uznany za niewykonalny; UI nie blokuje się.
 F4: przepełnienie sum odrzucone.
 P1: timeout obejmuje ciało odpowiedzi nawigacji.
 P3: zawieszony version.json nie blokuje przyszłych kontroli.
 Dodatkowo fizyczny iPad: edycja podczas aktualizacji, wymuszone zamknięcie standalone wokół commit. Wszystkie przypadki syntetyczne; szczegółowe fixture odtworzyć z audytu przed implementacją.
+[19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).

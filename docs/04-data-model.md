@@ -15,7 +15,7 @@ metadata: schemaVersion, revision, initializationMarker, environment.
 migrationHistory: id, source, migratedAt, historicalGameId.
 auditEvents: id, type, entityId, timestamp, reason.
 Typy księgi: OPENING_BALANCE, BUY_IN, REBUY, CARRY_IN, RESERVE_TRANSFER, GAME_SETTLEMENT, CASH_WITHDRAWAL, REFUND, REVERSAL, CORRECTION. Korekta przez odwrócenie i nowe zapisy, nie kasowanie księgi. Statystyki tylko aktualna rewizja. Walidacja referencji, unikalności, całkowitych groszy i sum, CAS, transakcje wielotabelowe, checksum backupu. Plan kont: CASH, PLAYER_RESERVE per gracz, GAME_POOL per gra operacyjna, opcjonalne OPENING_EQUITY. Dodatnie signedAmountCents = Wn, ujemne = Ma. Typ GAME_CANCELLATION dodatkowo; brak samodzielnego CASH_DEPOSIT. Historyczna gra bez wpisów księgi, z oznaczeniem pochodzenia i weryfikacji wyniku. Kontrole gotówki w cashReconciliations; auditEvents może wskazywać kontrolę. Szczegóły [13](13-financial-ledger-specification.md); indeksy i procedura odzyskiwania pozostają otwarte.
-operationIntents: id, idempotencyKey, operationType, gameId, playerId, amountCents, status PREPARED/COMMITTED/CANCELLED/RECOVERY_REQUIRED, expectedRevision, payload, createdAt, resolvedAt, resolutionReason.
+operationIntents: id, idempotencyKey, operationType, gameId, playerId, amountCents, status PREPARED/PHYSICAL_CONFIRMED/RECOVERY_REQUIRED/COMMITTED/CANCELLED/RESOLVED_PARTIAL, expectedRevision, payload, createdAt, resolvedAt, resolutionReason.
 cashReconciliations: id, expectedCashCents, actualCashCents, differenceCents, status, reason, createdAt, resolvedAt, resolutionTransactionIds.
 DEC-059: brak osobnego rekordu anulowanej gry; zachować księgę i ślad audytowy. Kontrakt referencji anulowanej sesji do dopracowania przed implementacją. [14](14-state-machine-specification.md).
 
@@ -27,3 +27,6 @@ backupHistory: id, backupType, databaseRevision, schemaVersion, createdAt, expor
 deviceTransfers: id, databaseId, sourceInstallationId, targetInstallationId, sourceEpoch, targetEpoch, backupId, transferType, status, createdAt, completedAt, reason.
 metadata: dodatkowo databaseId, installationId, authorityEpoch, authorityStatus, activatedAt, lastTransferAt, transferId. Techniczny magazyn 5 snapshotów poza 19 tabelami; nie archiwizować rekurencyjnie. Rozdzielenie rewizji biznesowej i technicznej do dopracowania.
 [16 – Backup i odzyskiwanie](16-backup-and-recovery.md).
+
+DEC-115: operationIntents rozszerzyć o plannedCashInCents, plannedCashOutCents, actualCashInCents, actualCashOutCents, plannedChipMovements, actualChipMovements, cashBeforeCents, recoverySteps, resolutionType, committedTransactionIds, confirmedAt; nieznane wartości null. cashReconciliations: denominationCounts, causeCode, resolutionType, operationIntentIds, finalExpectedCashCents, finalActualCashCents. chipInventories: causeCodes, operationIntentIds, finalCounts. Jeden aktywny zamiar; indeksy do dopracowania. Nadal 19 tabel.
+[19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).

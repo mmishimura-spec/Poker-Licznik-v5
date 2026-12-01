@@ -23,4 +23,7 @@ Anulowanie z nadwyżką: carry 10, wpłata 25, do puli 20 łącznie, do rezerwy 
 Korekta błędnej wpłaty 30 zamiast 20: po odwróceniu rozliczenia Wn P 30 / Ma C 30, następnie Wn C 20 / Ma P 20, ponowne rozliczenie poprawnej puli. Brak fizycznego zwrotu. Pominięta wpłata: zapis właściwego wkładu bez ponownego pobrania. Faktyczny zwrot 10 z wkładu: po odwróceniu rozliczenia Wn P 10 / Ma C 10, ponowne rozliczenie; potwierdzić fizyczny zwrot. Wszystkie zapisy korekty atomowo, z uzasadnieniem i powiązaniem rewizji. Korekta daty lub ilości bez zmiany wartości nie wymaga zapisów pieniężnych.
 Wynik gracza = końcowa wartość żetonów minus faktyczny wkład do puli; suma wyników zero. Przykład wkłady 30/20/40/10, końcowe 55/15/10/20, wyniki +25/-5/-30/+10. Wypłaty nie wpływają na wynik.
 Historyczna gra 120 zł i rzeczywista kasa 45 zł: wyłącznie 45 zł księgowane przy otwarciu, historia nie tworzy puli ani gotówki.
-Kontrola kasy: księga 350, przeliczone 340, różnica -10; zdarzenie kontrolne i blokada nowej gry, bez automatycznej zmiany księgi.
+Kontrola kasy: księga 350, przeliczone 340, różnica -10; zdarzenie kontrolne i blokada operacji finansowych, bez automatycznej zmiany księgi.
+
+Wzorce częściowej wpłaty/wypłaty, uzupełnienia niedoboru, pominiętych i podwójnych zapisów: 
+[19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).

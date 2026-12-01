@@ -2,7 +2,7 @@
 DEC-059–068 zatwierdzone. Reguły obowiązują w domenie, nie tylko UI.
 ## Stany i przejścia
 READY (S00), PREPARATION (S01), IN_PROGRESS (S02), COUNTING (S03), COMPLETED (S04), CORRECTION (S05). Brak trwałego stanu CANCELLED i osobnego rekordu anulowanej gry (DEC-059). Anulowanie S01/S02/S03 → READY po pełnym rozliczeniu środków i żetonów. Zachować niezmienne księgowania, odwrócenia, ruchy i ślad audytowy, bez pozycji w historii gier/statystykach. Identyfikator sesji anulowanej może pozostać w śladzie księgowym; szczegółowy kontrakt referencji po usunięciu rekordu wymaga dopracowania, bez osieroconych referencji.
-READY/COMPLETED → PREPARATION: spójna baza, brak niewyjaśnionej różnicy gotówki/żetonów, wymaganej inwentaryzacji i oczekującej operacji. PREPARATION → IN_PROGRESS: 2–12 graczy, potwierdzone finansowanie i rozdanie, dodatnia wartość dla każdego uczestnika, dodatnia pula. IN_PROGRESS → COUNTING: brak niedokończonych operacji. COUNTING → IN_PROGRESS: przed rozliczeniem, unieważnij końcowe podliczenie, zachowaj księgę. COUNTING → COMPLETED: zgodna pula, salda, potwierdzone rozbieżności kolorów z przyczyną. READY/COMPLETED → CORRECTION: tylko ostatnia zakończona gra operacyjna bez zależności zgodnie z 13. CORRECTION → COMPLETED: atomowa korekta albo bezpieczne anulowanie szkicu. COMPLETED → READY: bez zmiany historii.
+READY/COMPLETED → PREPARATION: spójna baza, brak niewyjaśnionej różnicy gotówki/żetonów, wymaganej inwentaryzacji i oczekującej operacji. PREPARATION → IN_PROGRESS: 2–12 graczy, potwierdzone finansowanie i rozdanie, dodatnia wartość dla każdego uczestnika, dodatnia pula. IN_PROGRESS → COUNTING: brak niedokończonych operacji. COUNTING → IN_PROGRESS: przed rozliczeniem, unieważnij końcowe podliczenie, zachowaj księgę. COUNTING → COMPLETED: zgodna pula, salda, pełna zgodność ilości każdego koloru. READY/COMPLETED → CORRECTION: tylko ostatnia zakończona gra operacyjna bez zależności zgodnie z 13. CORRECTION → COMPLETED: atomowa korekta albo bezpieczne anulowanie szkicu. COMPLETED → READY: bez zmiany historii.
 ## Macierz uprawnień
 | Operacja | READY | PREPARATION | IN_PROGRESS | COUNTING | COMPLETED | CORRECTION |
 |---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Niezależne od etapu gry: NORMAL, SAVING, CASH_PENDING, RECOVERY_REQUIRED, CASH_
 3. Fizyczne przekazanie gotówki i żetonów, potwierdzenie przez operatora.
 4. Jedna transakcja: księga, ruchy, stan gry, rewizja i COMMITTED. Sukces UI dopiero po commit.
 5. Restart: sprawdź trwały status i klucz idempotencji. COMMITTED nigdy nie powtarzać. PREPARED traktować jako niepewny, nawet gdy brak zapisu potwierdzenia.
-Odzyskiwanie: jeśli pełne przekazanie potwierdzone, zweryfikuj rzeczywistą gotówkę i żetony, dokończ zapis bez ponownego fizycznego przekazania. Jeśli brak wszystkich fizycznych skutków potwierdzony, oznacz CANCELLED (status zamiaru, nie gry). Jeśli niepewność, częściowe przekazanie lub sprzeczne dane, RECOVERY_REQUIRED, blokada do wyjaśnienia. Nie zgaduj, nie ponawiaj automatycznie wypłaty. Szczegółowa obsługa częściowego przekazania i usuwania różnic nadal wymaga projektu. Korekta z fizycznym skutkiem nie może zostać po prostu anulowana.
+Odzyskiwanie: jeśli pełne przekazanie potwierdzone, zweryfikuj rzeczywistą gotówkę i żetony, dokończ zapis bez ponownego fizycznego przekazania. Jeśli brak wszystkich fizycznych skutków potwierdzony, oznacz CANCELLED (status zamiaru, nie gry). Jeśli niepewność, częściowe przekazanie lub sprzeczne dane, RECOVERY_REQUIRED, blokada do wyjaśnienia. Nie zgaduj, nie ponawiaj automatycznie wypłaty. Obsługa częściowego przekazania i usuwania różnic według 19. Korekta z fizycznym skutkiem nie może zostać po prostu anulowana.
 ## Restart i zapis
 Odtwórz ostatni zatwierdzony stan, uczestników, podliczenie i szkic korekty. Dane robocze zapisuj przy zmianie; operacje finansowe i ruchy natychmiast po zatwierdzeniu. Status zapisuję/zapisano/błąd; nie deklaruj sukcesu przed commit. Ponowienie rzeczywiście ponawia nieudaną operację z tym samym kluczem, nie tworzy duplikatu. Dwa świadome dokupienia mają różne klucze.
 ## Instancje, backup, aktualizacja
@@ -40,7 +40,10 @@ Jedna instancja zapisująca, pozostałe tylko odczyt; komunikacja zmian i CAS w 
 ## Dane
 19 tabel, w tym operationIntents, cashReconciliations i chipInventories (04). Kontrola gotówki nie zmienia automatycznie księgi. Testy SM w 07. Brak implementacji.
 
-DEC-076–079: obowiązkowa inwentaryzacja po różnicy kolorów przed kolejną grą; niepewność blokuje także ruchy żetonów. Częściowe fizyczne przekazanie odzyskać według rzeczywistych ilości lub bezpiecznie dokończyć, z walidacją finansów. Szczegóły [17](17-chip-engine-specification.md); częściowa gotówka nadal otwarta.
+DEC-076–079: obowiązkowa inwentaryzacja po różnicy kolorów przed kolejną grą; niepewność blokuje także ruchy żetonów. Częściowe fizyczne przekazanie odzyskać według rzeczywistych ilości lub bezpiecznie dokończyć, z walidacją finansów. Szczegóły [17](17-chip-engine-specification.md); częściowa gotówka według 19.
 
 DEC-083–099: standardowy import poza grą; specjalny tryb odzyskiwania może odtworzyć aktywną grę. RESTORING/MIGRATING blokują zapisy, kontrola fizyczna i zamiary przed odblokowaniem. TRANSFER_PENDING/RETIRED blokują zapisy trwale, bez automatycznego odblokowania. VERIFIED bieżącego stanu przed migracją i transferem.
 [16 – Backup i odzyskiwanie](16-backup-and-recovery.md).
+
+DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED. Kontrola gotówki obowiązkowa przed grą i po rozliczeniu. Jeden aktywny zamiar; PHYSICAL_CONFIRMED nieterminalny, RESOLVED_PARTIAL terminalny. Brak obejścia blokad.
+[19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).

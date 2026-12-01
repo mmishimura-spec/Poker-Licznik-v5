@@ -22,3 +22,6 @@ Globalne rozdanie, profile start/dokupienie, częściowy start po akceptacji i d
 
 DEC-083–099: 5 lokalnych punktów i 5 zewnętrznych kopii bez dodatkowej retencji, weryfikacja obowiązkowych kopii, podgląd odtworzenia, specjalny tryb odzyskania aktywnej gry, kontrolowany transfer i awaryjne przejęcie.
 [16 – Backup i odzyskiwanie](16-backup-and-recovery.md).
+
+DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED. Kontrola gotówki przed/po grze, kwota lub nominały, zero tolerancji, blokada finansów przy nieznanej różnicy, odzyskiwanie częściowe.
+[19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).

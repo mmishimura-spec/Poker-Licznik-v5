@@ -1,8 +1,8 @@
 # Plan testów
 Vitest, fake-indexeddb, Playwright Chromium/WebKit, fast-check, ESLint, TypeScript strict, GitHub Actions (proponowane). Minimum 95% pokrycia linii każdego z silników finansowego i żetonów oraz modułu backupu, walidacji i migracji, 100% wymaganych testów zaliczonych, zero otwartych krytycznych/wysokich. Testy fizyczne iPadOS, iOS, Android obowiązkowe. Testy automatyczne nie zastępują urządzeń.
-T01 finanse: bilans, sumy, overflow, losowe sekwencje; T02 przygotowanie: 1 blokada, 2 i 12 poprawne; T03 rozdanie: dokładność, zapas, niewykonalność; T04 dokupienia: oddzielne, brak usuwania, nadwyżka; T05 wymiana: równa wartość; T06 rozliczenie: niezgodna pula blokada, kolory ostrzeżenie z przyczyną, podwójne kliknięcie jeden zapis; T07 korekta: brak podwójnego księgowania, zależność blokuje, anulowanie; T08 anulowanie: zwrot lub kasa; T09 kasa: limity, blokada od przygotowania; T10 historia/statystyki: aktualna rewizja, wypłata bez wpływu; T11 inicjalizacja: data, oddzielna kasa, brak powtórzenia; T12 backup: walidacja, import, transfer; T13 baza: częściowe dane, quota, CAS, rollback; T14 offline: tryb samolotowy, restart; T15 PWA: przerwana aktualizacja, mieszane wersje; T16 awaria: zamknięcie podczas edycji i transakcji; T17 izolacja TEST/PROD; T18 urządzenia; T19 UI i orientacja; T20 wydajność dystrybucji; T21 wszystkie 17 regresji. Każdy test ma dane syntetyczne, oczekiwany wynik, dowód i status. Niezależny audyt przed każdym PROD. Nie uznawać testów niewykonanych za zaliczone.
+T01 finanse: bilans, sumy, overflow, losowe sekwencje; T02 przygotowanie: 1 blokada, 2 i 12 poprawne; T03 rozdanie: dokładność, zapas, niewykonalność; T04 dokupienia: oddzielne, brak usuwania, nadwyżka; T05 wymiana: równa wartość; T06 rozliczenie: niezgodna pula blokada, różnica kolorów blokada do pełnego uzgodnienia, podwójne kliknięcie jeden zapis; T07 korekta: brak podwójnego księgowania, zależność blokuje, anulowanie; T08 anulowanie: zwrot lub kasa; T09 kasa: limity, blokada od przygotowania; T10 historia/statystyki: aktualna rewizja, wypłata bez wpływu; T11 inicjalizacja: data, oddzielna kasa, brak powtórzenia; T12 backup: walidacja, import, transfer; T13 baza: częściowe dane, quota, CAS, rollback; T14 offline: tryb samolotowy, restart; T15 PWA: przerwana aktualizacja, mieszane wersje; T16 awaria: zamknięcie podczas edycji i transakcji; T17 izolacja TEST/PROD; T18 urządzenia; T19 UI i orientacja; T20 wydajność dystrybucji; T21 wszystkie 17 regresji. Każdy test ma dane syntetyczne, oczekiwany wynik, dowód i status. Niezależny audyt przed każdym PROD. Nie uznawać testów niewykonanych za zaliczone.
 ## Testy finansowe FT (DEC-049–058)
-FT01 otwarcie; FT02 wpisowe poniżej limitu; FT03 nadwyżka; FT04 carry bez zmiany CASH; FT05 wpisowe łączone; FT06 wielokrotne dokupienia; FT07 brak żetonów bez utraty środków; FT08 dokupienie z rezerwy; FT09 wymiana bez księgowania; FT10 rozliczenie zeruje pulę; FT11 niezgodna pula blokuje; FT12 wypłata ponad saldo blokuje; FT13 wypłata podczas gry blokuje; FT14 anulowanie ze zwrotem (także nadwyżki); FT15 anulowanie bez zwrotu; FT16 korekta wyniku bez zmiany CASH; FT17 błąd wpłaty bez fizycznego przepływu; FT18 rzeczywisty zwrot z potwierdzeniem; FT19 anulowanie szkicu; FT20 idempotencja; FT21 atomowość; FT22 overflow; FT23 CAS; FT24 historia bez księgowań i niezweryfikowany wynik poza rankingiem; FT25 różnica kasowa blokuje nową grę; FT26 wielokrotna korekta; FT27 losowe sekwencje i niezmienniki; FT28 przerwany fizyczny zwrot bez automatycznego ponowienia; FT29 zależna wypłata blokuje korektę; FT30 niezmienność zapisów; FT31 zakaz samodzielnej wpłaty; FT32 zakaz zmiany składu/nominałów w korekcie. Wzorce oczekiwanych księgowań: [15](15-financial-scenarios.md). Testy niewykonane; procedura FT28 wymaga dopracowania przed implementacją.
+FT01 otwarcie; FT02 wpisowe poniżej limitu; FT03 nadwyżka; FT04 carry bez zmiany CASH; FT05 wpisowe łączone; FT06 wielokrotne dokupienia; FT07 brak żetonów bez utraty środków; FT08 dokupienie z rezerwy; FT09 wymiana bez księgowania; FT10 rozliczenie zeruje pulę; FT11 niezgodna pula blokuje; FT12 wypłata ponad saldo blokuje; FT13 wypłata podczas gry blokuje; FT14 anulowanie ze zwrotem (także nadwyżki); FT15 anulowanie bez zwrotu; FT16 korekta wyniku bez zmiany CASH; FT17 błąd wpłaty bez fizycznego przepływu; FT18 rzeczywisty zwrot z potwierdzeniem; FT19 anulowanie szkicu; FT20 idempotencja; FT21 atomowość; FT22 overflow; FT23 CAS; FT24 historia bez księgowań i niezweryfikowany wynik poza rankingiem; FT25 różnica kasowa blokuje nową grę; FT26 wielokrotna korekta; FT27 losowe sekwencje i niezmienniki; FT28 przerwany fizyczny zwrot bez automatycznego ponowienia; FT29 zależna wypłata blokuje korektę; FT30 niezmienność zapisów; FT31 zakaz samodzielnej wpłaty; FT32 zakaz zmiany składu/nominałów w korekcie. Wzorce oczekiwanych księgowań: [15](15-financial-scenarios.md). Testy niewykonane; procedura FT28 według 19.
 
 ## Testy SM (DEC-059–068)
 SM01 jeden gracz blokada; SM02 dodanie w grze blokada; SM03 wypłata w przygotowaniu blokada; SM04 powrót z podliczania unieważnia liczniki, zachowuje księgę; SM05 podwójne rozliczenie jeden zapis; SM06 restart gry; SM07 restart podliczania; SM08 restart korekty; SM09 awaria przed przekazaniem: weryfikacja i anulowanie zamiaru; SM10 po przekazaniu: odzyskanie bez ponownego przekazania; SM11 po commit: brak duplikatu; SM12 niepewność blokuje finanse; SM13 idempotencja; SM14 druga instancja tylko odczyt; SM15 pobranie aktualizacji bez aktywacji; SM16 import w grze blokada; SM17 anulowanie bez rekordu gry, księga zachowana; SM18 różnica kasowa blokuje nową grę; SM19 niedozwolone przejście blokada; SM20 awaria odzyskiwania: wznowienie; SM21 usunięcie uczestnika przed startem po rozliczeniu; SM22 brak backupu blokuje migrację. Testy niewykonane. [14](14-state-machine-specification.md).
@@ -25,7 +25,7 @@ SM01 jeden gracz blokada; SM02 dodanie w grze blokada; SM03 wypłata w przygotow
 - CE15: stary podgląd unieważniony.
 - CE16: zmiana nominałów w grze blokuje.
 - CE17: zmiana poza grą nie zmienia historii.
-- CE18: różne kolory: uzasadnienie i obowiązkowa inwentaryzacja.
+- CE18: różne kolory: blokada rozliczenia do pełnego uzgodnienia, obowiązkowa inwentaryzacja.
 - CE19: niezgodna wartość blokuje.
 - CE20: zwrot bez duplikatu.
 - CE21: anulowanie rozlicza zapas.
@@ -91,3 +91,47 @@ Testy niewykonane. Dodatkowy test projektowy szóstego koloru i niezmienności h
 - DR42: Pełne odtworzenie katastroficzne.
 Testy niewykonane. Cele RPO/RTO, retencja 5/5 i dodatkowe kontrole według 16.
 [16 – Backup i odzyskiwanie](16-backup-and-recovery.md).
+
+## AR — DEC-100–117
+- AR01: Awaria przed zapisem zamiaru: brak skutków.
+- AR02: Awaria po zapisie: odzyskiwanie.
+- AR03: Po pobraniu gotówki: bez ponownego pobrania.
+- AR04: Po wydaniu żetonów: weryfikacja finansowania.
+- AR05: Po potwierdzeniu: dokończenie księgowania.
+- AR06: Po commit: brak duplikatu.
+- AR07: Częściowa wpłata: rzeczywista kwota.
+- AR08: Częściowa wypłata: rzeczywista kwota.
+- AR09: Częściowe wydanie: nadwyżka do rezerwy.
+- AR10: Wydanie bez finansowania: blokada.
+- AR11: Dokończenie operacji: poprawny commit.
+- AR12: Fizyczne odwrócenie: brak fikcyjnych zapisów.
+- AR13: Ponowna awaria odzyskiwania: wznowienie.
+- AR14: Podwójne zatwierdzenie: jedno księgowanie.
+- AR15: Nieznana kwota: null i blokada.
+- AR16: Zgodna gotówka: brak różnicy.
+- AR17: Błąd liczenia: ponowne przeliczenie.
+- AR18: Niedobór 1 gr: blokada.
+- AR19: Nadwyżka 1 gr: blokada.
+- AR20: Pominięta wpłata: poprawna korekta.
+- AR21: Pominięta wypłata: poprawna korekta.
+- AR22: Podwójna transakcja: odwrócenie.
+- AR23: Nieznany niedobór: brak fikcyjnych zapisów.
+- AR24: Uzupełnienie niedoboru: salda bez zmian.
+- AR25: Nieznana nadwyżka: blokada.
+- AR26: Próba pominięcia blokady: odrzucenie.
+- AR27: Niezgodna wartość żetonów: blokada.
+- AR28: Niezgodne kolory mimo zgodnej wartości: blokada do uzgodnienia.
+- AR29: Samo uzasadnienie różnicy kolorów nie odblokowuje.
+- AR30: Brak wymaganej inwentaryzacji: blokada nowej gry; rozbieżność kolorów blokuje rozliczenie.
+- AR31: Potwierdzona utrata: STOCK_MISSING.
+- AR32: Odnalezienie: STOCK_FOUND.
+- AR33: Uszkodzenie: STOCK_DISABLE.
+- AR34: Nieznana różnica ilościowa: blokada.
+- AR35: Przerwana wymiana: bezpieczne dokończenie.
+- AR36: Nierówna wymiana: brak zatwierdzenia.
+- AR37: Backup oczekującej operacji: zachowanie zamiaru.
+- AR38: Starsza kopia: wyjaśnienie rzeczywistych różnic.
+- AR39: Losowe awarie: niezmienniki.
+- AR40: Odzyskiwanie offline na iPadOS/iOS/Android.
+Minimum 95% pokrycia linii procedur awaryjnych, wszystkie AR wymagane. Testy niewykonane. DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED.
+[19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).

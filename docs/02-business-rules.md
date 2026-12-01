@@ -3,7 +3,7 @@ BR01: suma środków początkowych + wpłaty - wypłaty - zwroty = salda kasy + 
 BR02: stabilne ID gracza; archiwizacja zamiast kasowania historii/sald.
 BR03: limit dotyczy tylko otwarcia. Automatycznie użyj środków gracza do limitu; nowe wpłaty i środki przeniesione rozdziel na faktycznie wydane żetony i kasę. Nie zaokrąglaj ani nie gub reszty. Najpierw rezerwa, następnie proponowana dopłata do limitu (DEC-051).
 BR04: dokupienie dodatnie, tylko uczestnik, osobna transakcja z czasem i ruchami żetonów, atomowa; brak usuwania do zakończenia gry. Dokupienia z rezerwy dozwolone; samodzielna wpłata do kasy zakazana (DEC-052/053).
-BR05: zamrożony zestaw nominałów, brak ujemnego stanu kasetki, wymiana o równej wartości, dokładna dystrybucja. Przy braku żetonów nadwyżka do kasy. Rozbieżność kolorów przy zgodnej wartości wymaga potwierdzenia i przyczyny.
+BR05: zamrożony zestaw nominałów, brak ujemnego stanu kasetki, wymiana o równej wartości, dokładna dystrybucja. Przy braku żetonów nadwyżka do kasy. Rozbieżność kolorów blokuje rozliczenie nawet przy zgodnej wartości.
 BR06: środki nieobecnych pozostają w kasie; przeniesienie nie jest nową wpłatą.
 BR07: wypłata dowolna dodatnia liczba groszy do salda; tylko poza przygotowaniem, grą, podliczaniem i korektą; bez wpływu na statystyki.
 BR08: suma końcowych wartości żetonów = aktywna pula; wynik gracza = końcowe żetony minus faktyczny wkład do puli. Atomowe rozliczenie.
@@ -14,10 +14,13 @@ BR12: ostrzeżenia nie zastępują walidacji; przypomnienie backupu.
 BR13: restart od ostatniej zatwierdzonej transakcji, rzeczywiste ponowienie operacji, aktualizacje odroczone podczas gry, brak automatycznego resetu.
 BR14: historyczna gra i rzeczywista kasa inicjalizowane oddzielnie.
 Stany: GOTOWOŚĆ → PRZYGOTOWANIE → GRA W TOKU → PODLICZANIE → ZAKOŃCZONA → GOTOWOŚĆ. KOREKTA z ostatniej zakończonej gry. Anulowanie przygotowania/gry/podliczania; blokada anulowania zakończonej gry. Backup we wszystkich stanach. Przejścia i uprawnienia egzekwowane w domenie, nie tylko UI.
-BR15: kontrola rzeczywistej gotówki; niewyjaśniona różnica blokuje nową grę. Nie zmieniaj automatycznie sald.
+BR15: kontrola rzeczywistej gotówki; niewyjaśniona różnica blokuje operacje finansowe. Nie zmieniaj automatycznie sald.
 BR16: historyczna gra bez księgowań; niezweryfikowane wyniki poza rankingiem.
 Normatywne szczegóły: [księga](13-financial-ledger-specification.md), [wzorce](15-financial-scenarios.md).
 
 BR17: usunięcie uczestnika po wpisowym przed startem tylko po rozliczeniu środków i żetonów. Powrót z podliczania przed rozliczeniem unieważnia podliczenie, nie księgę. BR18: trwały zamiar przed fizycznym przepływem; niepewność blokuje finanse. Szczegóły [14](14-state-machine-specification.md).
 
-BR19: dodatnie wydanie każdemu przy starcie, częściowe rozdanie po akceptacji; brak rejestracji przekazań w grze. BR20: cztery kategorie zapasu, niezmienne ruchy; zgodna wartość i różnica kolorów wymaga uzasadnienia oraz inwentaryzacji przed kolejną grą. Niewyjaśniona różnica blokuje nową grę. BR21: częściowe fizyczne wydanie odzyskać według rzeczywistych ilości lub bezpiecznie dokończyć; niepewność blokuje ruchy i finanse. [17](17-chip-engine-specification.md).
+BR19: dodatnie wydanie każdemu przy starcie, częściowe rozdanie po akceptacji; brak rejestracji przekazań w grze. BR20: cztery kategorie zapasu, niezmienne ruchy; różnica kolorów blokuje rozliczenie do pełnego uzgodnienia i wymaga inwentaryzacji przed kolejną grą. Niewyjaśniona różnica blokuje nową grę. BR21: częściowe fizyczne wydanie odzyskać według rzeczywistych ilości lub bezpiecznie dokończyć; niepewność blokuje ruchy i finanse. [17](17-chip-engine-specification.md).
+
+BR22–24: DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED. Kontrola gotówki przed/po grze; zero tolerancji. Jeden aktywny zamiar, trwałe kroki odzyskiwania, brak obejścia.
+[19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).

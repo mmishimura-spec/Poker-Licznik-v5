@@ -7,3 +7,6 @@ DEC-070/081: globalny hybrydowy solver w Web Workerze, 5 s na próbę, anulowani
 
 DEC-083–099: pełny spójny snapshot 19 tabel, szyfrowany backup PROD, lokalny techniczny magazyn 5 snapshotów, walidacja i staging importu, wersjonowane migracje, kontrola generacji instalacji. Brak globalnej blokady urządzeń bez serwera.
 [16 – Backup i odzyskiwanie](16-backup-and-recovery.md).
+
+DEC-100–117: trwały pojedynczy aktywny zamiar, sześć statusów, kroki odzyskiwania w ramach zamiaru, blokady domenowe, uzgodnienie gotówki i każdego koloru.
+[19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).

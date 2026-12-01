@@ -3,3 +3,5 @@ Czytaj README i wszystkie docs przed zmianami. Decyzje zatwierdzone mają pierws
 Nie koduj na stałe liczby kolorów; zakres funkcji dodawania kolorów wymaga akceptacji. Czytaj 17.
 
 Czytaj 16. Minimum 95% pokrycia linii także modułu backupu, walidacji i migracji. PROD backup szyfrowany AES-256-GCM, bez chmury; obowiązkowy backup ponownie odczytany i zwalidowany. Nie uruchamiaj migracji bez spełnienia warunków, nie scalaj ksiąg, nie odblokowuj automatycznie wycofanej instalacji.
+
+Czytaj 19. DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED. Jeden aktywny zamiar, zero tolerancji kasowej i wartościowej, brak obejścia blokad, kontrola przed/po grze, minimum 95% pokrycia procedur awaryjnych i wszystkie AR.
