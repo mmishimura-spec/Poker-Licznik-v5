@@ -450,3 +450,26 @@ Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logic
 - DEC-391: Zachowanie zatwierdzonych limitów bez usuwania historii.
 - DEC-392: Weryfikacja przez istniejące TR, NC i DR bez zwiększania liczby 621.
 392 decyzje zatwierdzone; G1 otwarta.
+
+## DEC-393–412
+- DEC-393: Cztery ścisłe warianty SignedTransferPackageV1.
+- DEC-394: Pierwsze żądanie nie wymaga jeszcze identyfikatora bazy ani hashy migawki.
+- DEC-395: Losowy transferNonce o długości 32 bajtów.
+- DEC-396: Pełne powiązanie instalacji, kluczy, epok, żądania i migawki.
+- DEC-397: Podpisane potwierdzenie zweryfikowanej migawki bez aktywacji.
+- DEC-398: Powiązanie z trwałym zdarzeniem DEVICE_RETIRED.
+- DEC-399: Powiązanie nowej generacji, zdarzenia aktywacji i kontroli fizycznych.
+- DEC-400: Rozdzielenie hashy migawki, manifestu i późniejszych zdarzeń protokołu.
+- DEC-401: Ścisły publiczny profil EC P-256 z polami kty, crv, x, y.
+- DEC-402: RFC 7638, SHA-256, prezentacja szesnastkowa.
+- DEC-403: ECDSA P-256 SHA-256, P1363 64 B, Base64, JCS bez signature.
+- DEC-404: InstallationAuthorityRecordV1 poza importowanym backupem i 19 tabelami.
+- DEC-405: Blokada zapisu przy konflikcie rekordów uprawnień lub braku lokalnej tożsamości.
+- DEC-406: Niezależne wersje kodu, schematu i kontraktów.
+- DEC-407: Ścisły MigrationDescriptorV1.
+- DEC-408: Migracja bez zmiany wartości biznesowych; NONE lub REPRESENTATION_ONLY.
+- DEC-409: Ścisły MigrationValidationResultV1.
+- DEC-410: Porównanie indywidualnych sald, wyników, żetonów, zamiarów i audytu.
+- DEC-411: Trwałe blokady, atomowość versionchange i brak automatycznego downgrade.
+- DEC-412: Wykorzystanie istniejących TR, NC i MG bez zwiększania liczby 621.
+412 decyzji zatwierdzonych; G1 otwarta.

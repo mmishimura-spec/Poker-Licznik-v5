@@ -1962,6 +1962,106 @@
       "id": "DEC-392",
       "text": "Weryfikacja przez istniejące TR, NC i DR bez zwiększania liczby 621.",
       "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-393",
+      "text": "Cztery ścisłe warianty SignedTransferPackageV1.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-394",
+      "text": "Pierwsze żądanie nie wymaga jeszcze identyfikatora bazy ani hashy migawki.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-395",
+      "text": "Losowy transferNonce o długości 32 bajtów.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-396",
+      "text": "Pełne powiązanie instalacji, kluczy, epok, żądania i migawki.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-397",
+      "text": "Podpisane potwierdzenie zweryfikowanej migawki bez aktywacji.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-398",
+      "text": "Powiązanie z trwałym zdarzeniem DEVICE_RETIRED.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-399",
+      "text": "Powiązanie nowej generacji, zdarzenia aktywacji i kontroli fizycznych.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-400",
+      "text": "Rozdzielenie hashy migawki, manifestu i późniejszych zdarzeń protokołu.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-401",
+      "text": "Ścisły publiczny profil EC P-256 z polami kty, crv, x, y.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-402",
+      "text": "RFC 7638, SHA-256, prezentacja szesnastkowa.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-403",
+      "text": "ECDSA P-256 SHA-256, P1363 64 B, Base64, JCS bez signature.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-404",
+      "text": "InstallationAuthorityRecordV1 poza importowanym backupem i 19 tabelami.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-405",
+      "text": "Blokada zapisu przy konflikcie rekordów uprawnień lub braku lokalnej tożsamości.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-406",
+      "text": "Niezależne wersje kodu, schematu i kontraktów.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-407",
+      "text": "Ścisły MigrationDescriptorV1.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-408",
+      "text": "Migracja bez zmiany wartości biznesowych; NONE lub REPRESENTATION_ONLY.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-409",
+      "text": "Ścisły MigrationValidationResultV1.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-410",
+      "text": "Porównanie indywidualnych sald, wyników, żetonów, zamiarów i audytu.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-411",
+      "text": "Trwałe blokady, atomowość versionchange i brak automatycznego downgrade.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-412",
+      "text": "Wykorzystanie istniejących TR, NC i MG bez zwiększania liczby 621.",
+      "source": "docs/09-project-decisions.md"
     }
   ]
 }

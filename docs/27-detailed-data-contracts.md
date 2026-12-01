@@ -184,3 +184,35 @@ Zewnętrzny nagłówek: format=POKER_LICZNIK_BACKUP, backupFormatVersion=1, ciph
 Pełne players,accounts,games,gameParticipants,gameRevisions,ledgerTransactions,ledgerEntries,chipSets,chipMovements,cashReconciliations,chipInventories. gameDrafts: dane i rewizje. operationIntents: plany, obserwacje, statusy, kroki. migrationHistory: dane schematu i integralności. deviceTransfers: stan i uprawnienia. backupHistory wyłączona tylko z aktualności. metadata: databaseId,installationId,dataGenerationId,schemaVersion,environment,initializationMarker,businessRevision,authorityEpoch,authorityStatus,activeGameId,activeDraftId,activeOperationIntentId,nextGameNumber,cashCheckRequired,chipInventoryRequired,transferId,installationKeyFingerprint,pendingMigrationId,lastRestoreId. Wyłączone technicalRevision,writerFencingToken i czysto techniczne znaczniki czasu. settings: biznesowe finanse, żetony, strefa daty biznesowej; wyłączone prezentacja, przypomnienia, filtry statystyk i strefa prezentacji. Audyt: wyłączyć dokładnie BACKUP_GENERATED,BACKUP_EXPORTED,BACKUP_VERIFIED,BACKUP_FAILED,LOCAL_BACKUP_ROTATED,TECHNICAL_SETTING_CHANGED,STATISTICS_EXPORTED; w pozostałych pominąć eventHash,previousEventHash,technicalRevision,sequenceInCommit, zachować kolejność. Pełny audyt nadal w snapshotHash. Aktualność businessRevision + recoveryStateHash. Nieznane pola odrzucać, nie wykluczać automatycznie.
 ### Otwarte kwestie
 Dokładne pola projekcji migrationHistory, deviceTransfers, gameDrafts, operationIntents oraz lokalna obudowa i samoreferencje transferu wymagają finalizacji. TR31–48, NC53–63, TR49–60, TR72 pozostają istniejącymi testami; brak dowodów wykonania. GAP-001 i G1 otwarte.
+
+## 27E — zatwierdzone kontrakty transferu i migracji
+- DEC-393: Cztery ścisłe warianty SignedTransferPackageV1.
+- DEC-394: Pierwsze żądanie nie wymaga jeszcze identyfikatora bazy ani hashy migawki.
+- DEC-395: Losowy transferNonce o długości 32 bajtów.
+- DEC-396: Pełne powiązanie instalacji, kluczy, epok, żądania i migawki.
+- DEC-397: Podpisane potwierdzenie zweryfikowanej migawki bez aktywacji.
+- DEC-398: Powiązanie z trwałym zdarzeniem DEVICE_RETIRED.
+- DEC-399: Powiązanie nowej generacji, zdarzenia aktywacji i kontroli fizycznych.
+- DEC-400: Rozdzielenie hashy migawki, manifestu i późniejszych zdarzeń protokołu.
+- DEC-401: Ścisły publiczny profil EC P-256 z polami kty, crv, x, y.
+- DEC-402: RFC 7638, SHA-256, prezentacja szesnastkowa.
+- DEC-403: ECDSA P-256 SHA-256, P1363 64 B, Base64, JCS bez signature.
+- DEC-404: InstallationAuthorityRecordV1 poza importowanym backupem i 19 tabelami.
+- DEC-405: Blokada zapisu przy konflikcie rekordów uprawnień lub braku lokalnej tożsamości.
+- DEC-406: Niezależne wersje kodu, schematu i kontraktów.
+- DEC-407: Ścisły MigrationDescriptorV1.
+- DEC-408: Migracja bez zmiany wartości biznesowych; NONE lub REPRESENTATION_ONLY.
+- DEC-409: Ścisły MigrationValidationResultV1.
+- DEC-410: Porównanie indywidualnych sald, wyników, żetonów, zamiarów i audytu.
+- DEC-411: Trwałe blokady, atomowość versionchange i brak automatycznego downgrade.
+- DEC-412: Wykorzystanie istniejących TR, NC i MG bez zwiększania liczby 621.
+SignedTransferPackageV1: packageType,protocolVersion=1,packageId,issuedAt,signerInstallationId,signerPublicKey,payload,signatureAlgorithm=ECDSA-P256-SHA256,signature Base64 64B. PublicKeyJwkV1: kty=EC,crv=P-256,x,y Base64URL bez paddingu 32B; bez d i dodatkowych pól. RFC7638 SHA256, odcisk hex. Podpis JCS bez signature.
+TRANSFER_REQUEST (.pokerrequest), podpis celu: transferId,transferNonce Base64 32B,targetInstallationId,targetKeyFingerprint,environment,supportedProtocolVersion=1,supportedSchemaVersions positive integer[].
+TransferBindingV1: protocolVersion=1,transferId,transferNonce,databaseId,sourceInstallationId,targetInstallationId,sourceKeyFingerprint,targetKeyFingerprint,sourceDataGenerationId,sourceBusinessRevision,sourceEpoch,targetEpoch,backupId,snapshotHash,recoveryStateHash,requestHash. targetEpoch=sourceEpoch+1.
+TARGET_READY (.pokerreceipt), podpis celu: binding,stagedSnapshotHash,backupFileChecksum,validationProfileVersion,validationPassed=true,readyAt.
+SOURCE_ACTIVATION (.pokeractivation), podpis źródła: binding,readyReceiptHash,sourceAuthorityStatus=RETIRED,retirementEventHash,retiredAt,retirementTechnicalRevision.
+ACTIVATION_COMPLETED (.pokerreceipt), podpis celu: binding,activationPackageHash,targetDataGenerationId,targetAuthorityStatus=ACTIVE,activationEventHash,cashReconciliationId,chipInventoryId,activatedAt.
+Źródło ACTIVE -> TRANSFER_PENDING przed snapshotem -> RETIRED przed wydaniem aktywacji; cel UNASSIGNED -> ACTIVATION_PENDING -> ACTIVE po walidacji podpisu i kontroli fizycznej. Retry idempotentny, anulowanie wyłącznie przed RETIRED i wydaniem pakietu. Brak timeout unlock. Snapshot przed zapisem własnych hashy; manifest poza hashowanymi tabelami; DEVICE_RETIRED nie zawiera hasha przyszłego pakietu.
+InstallationAuthorityRecordV1: installationId,databaseId,keyFingerprint,authorityStatus,highestKnownEpoch,retirementTransferId|null,retirementEventHash|null,retiredAt|null. Magazyn techniczny poza backupem i 19 tabelami. Konflikt lub brak lokalnej tożsamości blokuje zapis; restore nie przywraca ACTIVE z pliku. Brak globalnej blokady offline, usunięcie pamięci może usunąć rekord.
+MigrationDescriptorV1: descriptorVersion=1,migrationKey,fromSchemaVersion,toSchemaVersion,minimumAppVersion,requiresBackup=true,financialImpact NONE/REPRESENTATION_ONLY,validationProfile,migrationHash. MigrationValidationResultV1: validationVersion=1,migrationKey,valid,sourceSchemaVersion,targetSchemaVersion,sourceSnapshotHash,targetSnapshotHash,checks,financialComparison,completedAt. Porównanie CASH, rezerw każdego gracza, pul każdej sesji, skutków księgi, tożsamości/statusu graczy, wszystkich rewizji, ilości kolorów, historycznych nominałów, zamiarów, audytu, uprawnień i FK. Sekwencyjnie: preflight, aktualny VERIFIED backup, trwała blokada, przygotowanie, versionchange, walidacja przed commit, ponowna walidacja, odblokowanie zgodnego kodu. Abort przed commit; po commit zgodny kod/tryb naprawczy, bez downgrade i automatycznego rollback księgi. TR01–30, TR59–72, NC65–68; MG według istniejącego katalogu.
+Otwarte: atomowość między magazynami, dokładne hashy pakietów, profil walidacji migracji i typy zagnieżdżone, pełne payloady audytu i projekcja backupu. G1 i GAP-001 pozostają otwarte. Nie implementować.
