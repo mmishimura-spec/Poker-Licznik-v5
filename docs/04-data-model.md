@@ -36,3 +36,6 @@ Rozszerzenia pól metadata, backupHistory, deviceTransfers, migrationHistory, au
 Projekcje statystyczne odbudowywalne, bez nowych tabel. Kontrakt migawki do dopracowania według 23.
 
 [23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).
+
+## DEC-245–280
+19 ścisłych schematów; pozycja REMOVED zachowana, nowy gracz nowa pozycja; null i sparse zgodnie z kontraktem. Szczegóły: [25](25-nested-data-contracts-and-validation.md).

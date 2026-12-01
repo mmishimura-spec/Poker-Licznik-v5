@@ -412,3 +412,6 @@ Wszystkie obowiązkowe, 20 SI i minimum 95% pokrycia linii modułów; 441 scenar
 
 ## DEC-215–244 — solver
 Szczegółowy zatwierdzony kontrakt: [24](24-chip-allocation-solver-specification.md). P0–P7, TypeScript Worker, niezależny walidator, 5 s/próba, 64 MiB, maks. 3 próby, 84 SV, 18 RF, 10 BM, 20 AV i 20 SOL-I; 95% linii i krytyczne gałęzie. 19 tabel, bez trwałych checkpointów. Testy niewykonane. Bez implementacji.
+
+## DEC-245–280
+96 NC, 24 NC-I, 95% linii kontraktów i krytyczne gałęzie; 621 scenariuszy projektowych, niewykonanych. Szczegóły: [25](25-nested-data-contracts-and-validation.md).

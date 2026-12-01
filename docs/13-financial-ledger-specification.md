@@ -30,3 +30,6 @@ DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji pono
 Statystyki zgodnie z DEC-187–214: aktualna migawka weryfikowana z księgą, wkład faktycznie w puli, ROI na wspólnym zbiorze kwalifikujących się par.
 
 [23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).
+
+## DEC-245–280
+Koperta i unie finansowe; pozycje wyłącznie z silnika; grosze całkowite. Szczegóły: [25](25-nested-data-contracts-and-validation.md).
