@@ -431,3 +431,22 @@ Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logic
 - DEC-375: Dziennik audytowy tylko do odczytu, filtrowanie i stronicowanie.
 - DEC-376: Rozszerzenie parametrów istniejących testów bez zwiększania liczby 621.
 [27 – kontrakty szczegółowe](27-detailed-data-contracts.md). 376 decyzji; G1 otwarta.
+
+## DEC-377–392
+- DEC-377: LOCAL, EXTERNAL i TRANSFER; transfer jako specjalny wariant kopii zewnętrznej.
+- DEC-378: Ścisły BackupManifestV1 z niezależnymi wersjami kanonizacji i hashy.
+- DEC-379: Minimalny nagłówek zewnętrzny bez danych biznesowych.
+- DEC-380: Uwierzytelnienie wszystkich pól nagłówka poza payload.
+- DEC-381: Odrębne funkcje fileChecksum, tableHash, snapshotHash i recoveryStateHash.
+- DEC-382: Zakres recoveryStateHash według rozdziału 7 etapu 27D.
+- DEC-383: Uwzględnienie tożsamości, uprawnień, stanu i blokad bezpieczeństwa.
+- DEC-384: Uwzględnienie ustawień biznesowych, wyłączenie prezentacyjnych.
+- DEC-385: Rozdzielenie zastosowania biznesowego i prezentacyjnego strefy czasowej.
+- DEC-386: Zamknięta lista siedmiu typów zdarzeń wyłączonych z projekcji aktualności.
+- DEC-387: Wyłączenie hashy łańcucha i technicznych rewizji z projekcji audytu, zachowanie kolejności.
+- DEC-388: Ocena na podstawie businessRevision i recoveryStateHash.
+- DEC-389: Wieloetapowa walidacja zgodnie z rozdziałem 10 etapu 27D.
+- DEC-390: Integralność kopii nie oznacza automatycznie aktualności ani uprawnień do restore.
+- DEC-391: Zachowanie zatwierdzonych limitów bez usuwania historii.
+- DEC-392: Weryfikacja przez istniejące TR, NC i DR bez zwiększania liczby 621.
+392 decyzje zatwierdzone; G1 otwarta.

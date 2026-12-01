@@ -1882,6 +1882,86 @@
       "id": "DEC-376",
       "text": "Rozszerzenie parametrów istniejących testów bez zwiększania liczby 621.",
       "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-377",
+      "text": "LOCAL, EXTERNAL i TRANSFER; transfer jako specjalny wariant kopii zewnętrznej.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-378",
+      "text": "Ścisły BackupManifestV1 z niezależnymi wersjami kanonizacji i hashy.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-379",
+      "text": "Minimalny nagłówek zewnętrzny bez danych biznesowych.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-380",
+      "text": "Uwierzytelnienie wszystkich pól nagłówka poza payload.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-381",
+      "text": "Odrębne funkcje fileChecksum, tableHash, snapshotHash i recoveryStateHash.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-382",
+      "text": "Zakres recoveryStateHash według rozdziału 7 etapu 27D.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-383",
+      "text": "Uwzględnienie tożsamości, uprawnień, stanu i blokad bezpieczeństwa.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-384",
+      "text": "Uwzględnienie ustawień biznesowych, wyłączenie prezentacyjnych.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-385",
+      "text": "Rozdzielenie zastosowania biznesowego i prezentacyjnego strefy czasowej.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-386",
+      "text": "Zamknięta lista siedmiu typów zdarzeń wyłączonych z projekcji aktualności.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-387",
+      "text": "Wyłączenie hashy łańcucha i technicznych rewizji z projekcji audytu, zachowanie kolejności.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-388",
+      "text": "Ocena na podstawie businessRevision i recoveryStateHash.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-389",
+      "text": "Wieloetapowa walidacja zgodnie z rozdziałem 10 etapu 27D.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-390",
+      "text": "Integralność kopii nie oznacza automatycznie aktualności ani uprawnień do restore.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-391",
+      "text": "Zachowanie zatwierdzonych limitów bez usuwania historii.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-392",
+      "text": "Weryfikacja przez istniejące TR, NC i DR bez zwiększania liczby 621.",
+      "source": "docs/09-project-decisions.md"
     }
   ]
 }

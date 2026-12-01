@@ -160,3 +160,27 @@ AuditEventV1: id,eventSchemaVersion=1,eventKey,eventType,databaseId,installation
 - STATISTICS_EXPORTED
 ## Status
 Katalog 92 nazw zweryfikowany strukturalnie. Pełne ścisłe payloady wszystkich typów nadal otwarte; GAP-001 i G1 niezamknięte. Nie uznawać tego skrótu za pełną specyfikację 27A–C. 27D–G oczekują.
+
+## 27D — zatwierdzone zasady backupu
+- DEC-377: LOCAL, EXTERNAL i TRANSFER; transfer jako specjalny wariant kopii zewnętrznej.
+- DEC-378: Ścisły BackupManifestV1 z niezależnymi wersjami kanonizacji i hashy.
+- DEC-379: Minimalny nagłówek zewnętrzny bez danych biznesowych.
+- DEC-380: Uwierzytelnienie wszystkich pól nagłówka poza payload.
+- DEC-381: Odrębne funkcje fileChecksum, tableHash, snapshotHash i recoveryStateHash.
+- DEC-382: Zakres recoveryStateHash według rozdziału 7 etapu 27D.
+- DEC-383: Uwzględnienie tożsamości, uprawnień, stanu i blokad bezpieczeństwa.
+- DEC-384: Uwzględnienie ustawień biznesowych, wyłączenie prezentacyjnych.
+- DEC-385: Rozdzielenie zastosowania biznesowego i prezentacyjnego strefy czasowej.
+- DEC-386: Zamknięta lista siedmiu typów zdarzeń wyłączonych z projekcji aktualności.
+- DEC-387: Wyłączenie hashy łańcucha i technicznych rewizji z projekcji audytu, zachowanie kolejności.
+- DEC-388: Ocena na podstawie businessRevision i recoveryStateHash.
+- DEC-389: Wieloetapowa walidacja zgodnie z rozdziałem 10 etapu 27D.
+- DEC-390: Integralność kopii nie oznacza automatycznie aktualności ani uprawnień do restore.
+- DEC-391: Zachowanie zatwierdzonych limitów bez usuwania historii.
+- DEC-392: Weryfikacja przez istniejące TR, NC i DR bez zwiększania liczby 621.
+### Kontrakty
+Zewnętrzny nagłówek: format=POKER_LICZNIK_BACKUP, backupFormatVersion=1, cipher=AES-256-GCM, kdf=PBKDF2-SHA256, iterations=600000..2000000, salt Base64 16B, iv Base64 12B, tagLength=128, compression NONE/GZIP, payload Base64 ciphertext+tag. AAD JCS nagłówka bez payload. Lokalny klucz osobny nieeksportowalny; lokalna obudowa wymaga odrębnego kontraktu, nie udawać PBKDF2. Manifest: backupId,backupType LOCAL/EXTERNAL/TRANSFER,environment TEST/PROD,databaseId,sourceInstallationId,dataGenerationId,authorityEpoch,businessRevision,technicalRevision,schemaVersion,appVersion,createdAt,gameState,pendingIntentId|null,tableCounts,tableHashes,snapshotHash,recoveryStateHash,auditHeadHash|null,transferContext|null,manifestVersion=1,canonicalizationVersion=1,snapshotHashVersion=1,recoveryStateHashVersion=1. TableCounts i TableHashes dokładnie 19 kluczy nazw tabel, wartości nieujemne safe integer i SHA256 hex. BackupPayload manifest+tables, wszystkie 19 tabel. Limity 256 MiB plik,512 MiB dekompresja,5 mln rekordów,2 MiB rekord,głębokość32. Retencja 5/5. Weryfikacja: rozmiar, JSON bez duplikatów, nagłówek, parametry, GCM, dekompresja, manifest, środowisko, tabele, liczby/hash, snapshotHash,recoveryStateHash,audyt,FK,finanse,żetony,stany,uprawnienia/transfer. VERIFIED nie oznacza aktualności.
+### Projekcja
+Pełne players,accounts,games,gameParticipants,gameRevisions,ledgerTransactions,ledgerEntries,chipSets,chipMovements,cashReconciliations,chipInventories. gameDrafts: dane i rewizje. operationIntents: plany, obserwacje, statusy, kroki. migrationHistory: dane schematu i integralności. deviceTransfers: stan i uprawnienia. backupHistory wyłączona tylko z aktualności. metadata: databaseId,installationId,dataGenerationId,schemaVersion,environment,initializationMarker,businessRevision,authorityEpoch,authorityStatus,activeGameId,activeDraftId,activeOperationIntentId,nextGameNumber,cashCheckRequired,chipInventoryRequired,transferId,installationKeyFingerprint,pendingMigrationId,lastRestoreId. Wyłączone technicalRevision,writerFencingToken i czysto techniczne znaczniki czasu. settings: biznesowe finanse, żetony, strefa daty biznesowej; wyłączone prezentacja, przypomnienia, filtry statystyk i strefa prezentacji. Audyt: wyłączyć dokładnie BACKUP_GENERATED,BACKUP_EXPORTED,BACKUP_VERIFIED,BACKUP_FAILED,LOCAL_BACKUP_ROTATED,TECHNICAL_SETTING_CHANGED,STATISTICS_EXPORTED; w pozostałych pominąć eventHash,previousEventHash,technicalRevision,sequenceInCommit, zachować kolejność. Pełny audyt nadal w snapshotHash. Aktualność businessRevision + recoveryStateHash. Nieznane pola odrzucać, nie wykluczać automatycznie.
+### Otwarte kwestie
+Dokładne pola projekcji migrationHistory, deviceTransfers, gameDrafts, operationIntents oraz lokalna obudowa i samoreferencje transferu wymagają finalizacji. TR31–48, NC53–63, TR49–60, TR72 pozostają istniejącymi testami; brak dowodów wykonania. GAP-001 i G1 otwarte.
