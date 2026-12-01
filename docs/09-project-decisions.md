@@ -473,3 +473,30 @@ Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logic
 - DEC-411: Trwałe blokady, atomowość versionchange i brak automatycznego downgrade.
 - DEC-412: Wykorzystanie istniejących TR, NC i MG bez zwiększania liczby 621.
 412 decyzji zatwierdzonych; G1 otwarta.
+
+## DEC-413–436
+- DEC-413: Ścisły kontrakt wejścia SolverInputV1 z kontekstem danych, wersjami i budżetem.
+- DEC-414: Zamknięte warianty komunikatów Controller–Worker.
+- DEC-415: Odrębny attemptId dla każdej próby solvera.
+- DEC-416: Ścisły SolverResultV1, zachowanie dziesięciu statusów.
+- DEC-417: Kanoniczne skrócone ułamki, dodatni mianownik i zero 0/1.
+- DEC-418: Odrębne struktury START i REBUY, bez zmiany priorytetów.
+- DEC-419: Typowany SolverProofV1; timeout i heurystyka nie dowodzą optimum.
+- DEC-420: AcceptedAllocationV1, niezależna walidacja i CAS.
+- DEC-421: Brak zapisów finansowych i trwałych tabel wyników solvera.
+- DEC-422: StatisticsProjectionContextV1, odrzucanie nieaktualnych projekcji.
+- DEC-423: Ścisła unia sześciu wariantów MetricValueV1, w tym SQUARE_ROOT.
+- DEC-424: MetricResultV1 z licznikami kwalifikacji danych.
+- DEC-425: HALF_AWAY_FROM_ZERO wyłącznie na potrzeby prezentacji.
+- DEC-426: RankingEntryV1, dokładne porównania i jawne przyczyny wykluczenia.
+- DEC-427: Wersjonowany StatisticsExportV1.
+- DEC-428: Odrębne ścisłe warianty FULL i PSEUDONYMIZED.
+- DEC-429: Pseudonimy generowane osobno dla każdego eksportu, spójne wewnątrz raportu.
+- DEC-430: Zatwierdzony format CSV oraz ochrona pól tekstowych przed formułami.
+- DEC-431: Ścisły DomainErrorV1 z wersją i typowanymi szczegółami.
+- DEC-432: Zachowanie wszystkich 23 istniejących kodów podstawowych.
+- DEC-433: INFO, WARNING, ERROR, CRITICAL.
+- DEC-434: Retryable nie zezwala na automatyczne powtarzanie działań fizycznych.
+- DEC-435: Bez haseł, kluczy, surowych payloadów i stack trace w komunikatach użytkownika.
+- DEC-436: Wykorzystanie istniejących SV, AV, NC i ST bez zwiększania liczby 621.
+436 decyzji zatwierdzonych; G1 otwarta.

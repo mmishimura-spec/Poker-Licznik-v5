@@ -216,3 +216,34 @@ ACTIVATION_COMPLETED (.pokerreceipt), podpis celu: binding,activationPackageHash
 InstallationAuthorityRecordV1: installationId,databaseId,keyFingerprint,authorityStatus,highestKnownEpoch,retirementTransferId|null,retirementEventHash|null,retiredAt|null. Magazyn techniczny poza backupem i 19 tabelami. Konflikt lub brak lokalnej tożsamości blokuje zapis; restore nie przywraca ACTIVE z pliku. Brak globalnej blokady offline, usunięcie pamięci może usunąć rekord.
 MigrationDescriptorV1: descriptorVersion=1,migrationKey,fromSchemaVersion,toSchemaVersion,minimumAppVersion,requiresBackup=true,financialImpact NONE/REPRESENTATION_ONLY,validationProfile,migrationHash. MigrationValidationResultV1: validationVersion=1,migrationKey,valid,sourceSchemaVersion,targetSchemaVersion,sourceSnapshotHash,targetSnapshotHash,checks,financialComparison,completedAt. Porównanie CASH, rezerw każdego gracza, pul każdej sesji, skutków księgi, tożsamości/statusu graczy, wszystkich rewizji, ilości kolorów, historycznych nominałów, zamiarów, audytu, uprawnień i FK. Sekwencyjnie: preflight, aktualny VERIFIED backup, trwała blokada, przygotowanie, versionchange, walidacja przed commit, ponowna walidacja, odblokowanie zgodnego kodu. Abort przed commit; po commit zgodny kod/tryb naprawczy, bez downgrade i automatycznego rollback księgi. TR01–30, TR59–72, NC65–68; MG według istniejącego katalogu.
 Otwarte: atomowość między magazynami, dokładne hashy pakietów, profil walidacji migracji i typy zagnieżdżone, pełne payloady audytu i projekcja backupu. G1 i GAP-001 pozostają otwarte. Nie implementować.
+
+## 27F — zatwierdzone kontrakty
+- DEC-413: Ścisły kontrakt wejścia SolverInputV1 z kontekstem danych, wersjami i budżetem.
+- DEC-414: Zamknięte warianty komunikatów Controller–Worker.
+- DEC-415: Odrębny attemptId dla każdej próby solvera.
+- DEC-416: Ścisły SolverResultV1, zachowanie dziesięciu statusów.
+- DEC-417: Kanoniczne skrócone ułamki, dodatni mianownik i zero 0/1.
+- DEC-418: Odrębne struktury START i REBUY, bez zmiany priorytetów.
+- DEC-419: Typowany SolverProofV1; timeout i heurystyka nie dowodzą optimum.
+- DEC-420: AcceptedAllocationV1, niezależna walidacja i CAS.
+- DEC-421: Brak zapisów finansowych i trwałych tabel wyników solvera.
+- DEC-422: StatisticsProjectionContextV1, odrzucanie nieaktualnych projekcji.
+- DEC-423: Ścisła unia sześciu wariantów MetricValueV1, w tym SQUARE_ROOT.
+- DEC-424: MetricResultV1 z licznikami kwalifikacji danych.
+- DEC-425: HALF_AWAY_FROM_ZERO wyłącznie na potrzeby prezentacji.
+- DEC-426: RankingEntryV1, dokładne porównania i jawne przyczyny wykluczenia.
+- DEC-427: Wersjonowany StatisticsExportV1.
+- DEC-428: Odrębne ścisłe warianty FULL i PSEUDONYMIZED.
+- DEC-429: Pseudonimy generowane osobno dla każdego eksportu, spójne wewnątrz raportu.
+- DEC-430: Zatwierdzony format CSV oraz ochrona pól tekstowych przed formułami.
+- DEC-431: Ścisły DomainErrorV1 z wersją i typowanymi szczegółami.
+- DEC-432: Zachowanie wszystkich 23 istniejących kodów podstawowych.
+- DEC-433: INFO, WARNING, ERROR, CRITICAL.
+- DEC-434: Retryable nie zezwala na automatyczne powtarzanie działań fizycznych.
+- DEC-435: Bez haseł, kluczy, surowych payloadów i stack trace w komunikatach użytkownika.
+- DEC-436: Wykorzystanie istniejących SV, AV, NC i ST bez zwiększania liczby 621.
+SolverInputV1: requestId,contractVersion=1,solverVersion SemVer,workUnitVersion=1,mode START/REBUY,databaseId,dataGenerationId,installationId,authorityEpoch,businessRevision,draftRevision|null,sessionId,gameNumber,chipSetVersionId,players[{playerId,targetCents}],colors[{colorId,denominationCents,availableCount,workingStockCount,reserveThresholdCount}],profile{smallPercent,mediumPercent,largePercent},budget{maxTimeMs,maxMemoryBytes,maxWorkUnits},inputHash. Limity wg 24. Komunikaty SOLVE(input), CANCEL(requestId), RESUME(requestId,inputHash,resumeToken); STARTED(requestId,inputHash), PROGRESS(requestId,metrics,phase), INCUMBENT(requestId,allocation,objectiveVector), RESULT(requestId,result), CANCELLED(requestId,metrics), ERROR(requestId,error); wspólna wersja i attemptId. Bez fikcyjnego procentu postępu.
+SolverResultV1: contractVersion,requestId,attemptId,inputHash,solverVersion,workUnitVersion,status,allocation|null,allocatedValues|null,unallocatedValues|null,remainingStock|null,objectiveVector|null,proof,warnings,metrics,elapsedMs,workUnits,terminationReason,resumeToken|null. Statusy EXACT_OPTIMAL,EXACT_FEASIBLE,PARTIAL_OPTIMAL,PARTIAL_FEASIBLE,INFEASIBLE_PROVEN,TIMEOUT_UNKNOWN,CANCELLED,INVALID_INPUT,STALE_RESULT,ERROR. Tylko pierwsze cztery mogą zostać zaakceptowane po AV; częściowe wymagają jawnej zgody. ExactRationalV1 numerator/denominator kanoniczne ciągi cyfr, skrócone, dodatni mianownik, zero 0/1. START: exactFulfillment,minimumFulfillmentRatio,totalAllocatedCents,maximumPairDistance,totalPairDistance,profileDeviation,incrementalStockShortage,tieBreakVector; REBUY: allocatedCents,chipCount,smallDenominationUsageVector,incrementalStockShortage,tieBreakVector. Kierunki i wzory wg 24. SolverProofV1: proofType NONE/EXHAUSTIVE/BOUND/CONTRADICTION,searchComplete,exactFeasibility FEASIBLE/INFEASIBLE_PROVEN/UNKNOWN,provenObjectives,nodesVisited,nodesPruned,truncated,terminationReason. AcceptedAllocationV1: allocationId,source SOLVER/MANUAL,inputHash,planHash,solverVersion|null,solverStatus|null,allocation,partialAccepted,partialAcceptanceReason|null,acceptedAt. AV i CAS, przed fizycznym wydaniem trwały zamiar.
+StatisticsProjectionContextV1: databaseId,dataGenerationId,businessRevision,statisticsDefinitionVersion,settingsHash,filtersHash. MetricValueV1: MONEY{cents},INTEGER{value},RATIONAL{value},DECIMAL{value,precision},SQUARE_ROOT{radicand},UNAVAILABLE{reason}. MetricResultV1: metricId,value,eligibleGameCount,excludedGameCount,totalGameCount,warnings. RankingEntryV1: playerId,playerName,rank|null,metricId,metricValue,eligibleGameCount,eligible,exclusionReason|null. Dokładne porównania, remisy 1,1,3; HALF_AWAY_FROM_ZERO tylko prezentacja.
+StatisticsExportV1: format=POKER_LICZNIK_STATISTICS,exportFormatVersion=1,statisticsDefinitionVersion,reportType,privacyMode FULL/PSEUDONYMIZED,currency=PLN,generatedAt,businessRevision|null,dataGenerationId|null,filters,players,metrics,warnings. Odrębne ścisłe warianty; pseudonimizowany bez trwałych ID, generacji i rewizji, pseudonimy per eksport. CSV UTF8 BOM, średnik, przecinek dziesiętny, CRLF, YYYY-MM-DD, ochrona tekstów przed formułami, nie zmieniać ujemnych kwot. PRINT przez systemowy druk.
+DomainErrorV1: errorSchemaVersion=1,code,severity INFO/WARNING/ERROR/CRITICAL,messageKey,correlationId,retryable,recoveryRequired,details ścisła unia wg 23 kodów z 25. Retryable nie powtarza fizycznych działań; niepewność oznacza recovery. Bez poufnych danych i stack trace. SV01–84, AV01–20, NC69–95, ST wg 23. Otwarte: typy pomocnicze, zakresy hashy, metryki, payloady błędów, eksport per raport. G1 i GAP-001 otwarte.

@@ -2062,6 +2062,126 @@
       "id": "DEC-412",
       "text": "Wykorzystanie istniejących TR, NC i MG bez zwiększania liczby 621.",
       "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-413",
+      "text": "Ścisły kontrakt wejścia SolverInputV1 z kontekstem danych, wersjami i budżetem.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-414",
+      "text": "Zamknięte warianty komunikatów Controller–Worker.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-415",
+      "text": "Odrębny attemptId dla każdej próby solvera.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-416",
+      "text": "Ścisły SolverResultV1, zachowanie dziesięciu statusów.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-417",
+      "text": "Kanoniczne skrócone ułamki, dodatni mianownik i zero 0/1.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-418",
+      "text": "Odrębne struktury START i REBUY, bez zmiany priorytetów.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-419",
+      "text": "Typowany SolverProofV1; timeout i heurystyka nie dowodzą optimum.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-420",
+      "text": "AcceptedAllocationV1, niezależna walidacja i CAS.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-421",
+      "text": "Brak zapisów finansowych i trwałych tabel wyników solvera.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-422",
+      "text": "StatisticsProjectionContextV1, odrzucanie nieaktualnych projekcji.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-423",
+      "text": "Ścisła unia sześciu wariantów MetricValueV1, w tym SQUARE_ROOT.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-424",
+      "text": "MetricResultV1 z licznikami kwalifikacji danych.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-425",
+      "text": "HALF_AWAY_FROM_ZERO wyłącznie na potrzeby prezentacji.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-426",
+      "text": "RankingEntryV1, dokładne porównania i jawne przyczyny wykluczenia.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-427",
+      "text": "Wersjonowany StatisticsExportV1.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-428",
+      "text": "Odrębne ścisłe warianty FULL i PSEUDONYMIZED.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-429",
+      "text": "Pseudonimy generowane osobno dla każdego eksportu, spójne wewnątrz raportu.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-430",
+      "text": "Zatwierdzony format CSV oraz ochrona pól tekstowych przed formułami.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-431",
+      "text": "Ścisły DomainErrorV1 z wersją i typowanymi szczegółami.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-432",
+      "text": "Zachowanie wszystkich 23 istniejących kodów podstawowych.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-433",
+      "text": "INFO, WARNING, ERROR, CRITICAL.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-434",
+      "text": "Retryable nie zezwala na automatyczne powtarzanie działań fizycznych.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-435",
+      "text": "Bez haseł, kluczy, surowych payloadów i stack trace w komunikatach użytkownika.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-436",
+      "text": "Wykorzystanie istniejących SV, AV, NC i ST bez zwiększania liczby 621.",
+      "source": "docs/09-project-decisions.md"
     }
   ]
 }
