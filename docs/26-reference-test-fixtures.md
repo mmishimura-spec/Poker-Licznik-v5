@@ -18,7 +18,7 @@ Wn dodatnie, Ma ujemne. Kwoty poniżej w zł dla czytelności; JSON w groszach.
 | Rebuy C | CASH15 | POOL10 C5 |105|20|0|5|0|80|
 | Settlement | POOL80 | A45 B10 C5 D20 |105|65|10|10|20|0|
 | Wypłata | A25 | CASH25 |80|40|10|10|20|0|
-Wpisowe: osobne CARRY_IN A/B/C i BUY_IN D. Rebuy C częściowy jawnie zaakceptowany. Wkłady 30/20/20/10, wyniki +15/-10/-15/+10. Ręczny przydział każdego: [10,5,10,6,4] (10 zł); rebuys 20/10/10 szt. 1 zł. W grze [40,20,40,24,56], dostępne [160,180,160,176,144]. Końcowe liczenie A [20,10,20,12,33], B [10,5,10,3,5], C [0,0,0,0,5], D [10,5,10,9,13]. Po zwrocie po 200 każdego koloru. Brak śledzenia transferów między graczami.
+Wpisowe: osobne CARRY_IN A/B/C i BUY_IN D. Rebuy C częściowy jawnie zaakceptowany. Wkłady 30/20/20/10, wyniki +15/-10/-15/+10. Ręczny przydział każdego: [10,5,10,6,4] (10 zł); rebuys 20/10/10 szt. 1 zł. W grze [40,20,40,24,56], dostępne [160,180,160,176,144]. Końcowe liczenie A [20,10,20,12,33], B [10,5,10,4,5], C [0,0,0,0,5], D [10,5,10,8,13]. Po zwrocie po 200 każdego koloru. Brak śledzenia transferów między graczami.
 ## Katalog przypadków
 RF-FIN-001–018: rezerwa7+gotówka3→pula10; wpłata25 limit10→rezerwa15; rezerwa30→20; wpłata20 przydział15→rezerwa5 (rebuy); rebuy z rezerwy30→20; wypłata12,37 z20→7,63; nadmierna wypłata; wypłata w przygotowaniu; samodzielna wpłata zabroniona; pełny cykl 010; idempotencja; konflikt payloadu; stara rewizja; stara generacja; abort IDB; 1gr; limit; niezbilansowana księga.
 RF-LIFE-001–012: 1/2/12/13 graczy; usunięcie z rozliczeniem; dołączenie w grze zabronione; COUNTING; powrót IN_PROGRESS; rozliczenie zgodne; różnica kolorów blokuje; nowy skład; korekta przy kolejnej aktywnej grze zabroniona.

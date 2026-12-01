@@ -1,6 +1,6 @@
 # Instrukcje Codex
 Czytaj README i wszystkie docs przed zmianami. Decyzje zatwierdzone mają pierwszeństwo; sprzeczności i niejasności zgłaszaj użytkownikowi. Nie rozpoczynaj implementacji bez osobnego polecenia. Pracuj etapami, małe PR, testy i przegląd. Nie zmieniaj reguł finansowych samodzielnie. Pieniądze wyłącznie całkowite grosze, kontrola przepełnienia także sum; podwójny zapis, atomowość, idempotencja, CAS. Nie kasuj uszkodzonych danych, nie ukrywaj błędów, nie wyłączaj testów. Oddziel domenę od UI. Zachowaj offline, lokalne dane PROD, izolację TEST, kompatybilność backupów i bezpieczne aktualizacje. Nigdy nie publikuj prawdziwych danych graczy. Minimum 95% pokrycia linii każdego z silników finansowego i żetonów; test regresyjny każdego błędu. Nie oznaczaj niewykonanych testów jako zaliczonych. Dokumentuj migracje schematu. PROD tylko po akceptacji, niezależnym audycie i bez błędów krytycznych/wysokich.
-Nie koduj na stałe liczby kolorów; zakres funkcji dodawania kolorów wymaga akceptacji. Czytaj 17.
+Nie koduj na stałe liczby kolorów; dodawanie kolorów od pierwszego PROD zatwierdzone w DEC-118–136. Czytaj 17.
 
 Czytaj 16. Minimum 95% pokrycia linii także modułu backupu, walidacji i migracji. PROD backup szyfrowany AES-256-GCM, bez chmury; obowiązkowy backup ponownie odczytany i zwalidowany. Nie uruchamiaj migracji bez spełnienia warunków, nie scalaj ksiąg, nie odblokowuj automatycznie wycofanej instalacji.
 

@@ -1,9 +1,52 @@
 # Rejestr decyzji
-001 limit startowy konfigurowalny 10 zł; 002 dokupienia oddzielne; 003 brak dołączania w grze; 004 wypłaty w dowolnych pełnych groszach; 005 blokada wypłat w grze; 006 rozbieżność kolorów ostrzeżenie (historyczne, zastąpione DEC-111); 007 korekta przez ponowne otwarcie ostatniej zakończonej gry; 008 nowy UI.
-009 wpisowe konfigurowalne 10 zł; 010 szybkie kwoty konfigurowalne i własna; 011 automatyczne lub ręczne rozdanie dokupienia; 012 ewidencja ruchów kasetki; 013 wybór uczestników od zera; 014 oddzielny TEST zamiast demo PROD; 015 jasny/ciemny; 016 iPadOS/iOS/Android, komputery tylko TEST; 017 backup po rozliczeniu/korekcie.
-018 minimum 2; 019 automatyczne użycie kasy do limitu; 020 nadwyżka przy braku żetonów do kasy; 021 ewidencja wymiany; 022 anulowanie: zwrot lub kasa; 023 brak usuwania dokupienia do końca gry; 024 blokada wypłat od przygotowania; 025 zgodna wartość i rozbieżne kolory: potwierdzenie i przyczyna (historyczne, zastąpione DEC-111).
-026 Offline First React/TS/Dexie/PWA niezależne silniki bez serwera; 027 TEST w chmurze; 028 TEST automatycznie po CI; 029 PROD po akceptacji; 030 izolacja origin i baz; 031 lokalna baza PROD; 032 brak danych PROD w chmurze; 033 jedno główne urządzenie; 034 wspólny kod; 035 PC/Mac tylko TEST; 036 PROD tylko zainstalowana PWA; 037 księga podwójnego zapisu; 038 Poker Premium.
-039 ręczna inicjalizacja; 040 gracze/data/otwarcie/zamknięcie; 041 historyczna gra w historii; 042 w statystykach; 043 rzeczywista kasa oddzielnie; 044 brak importera v4; 045 pokrycie finansów min. 95%; 046 fizyczne iPadOS/iOS/Android; 047 niezależny audyt każdego PROD; 048 zero błędów krytycznych i wysokich.
+- DEC-001: limit startowy konfigurowalny 10 zł.
+- DEC-002: dokupienia oddzielne.
+- DEC-003: brak dołączania w grze.
+- DEC-004: wypłaty w dowolnych pełnych groszach.
+- DEC-005: blokada wypłat w grze.
+- DEC-006: rozbieżność kolorów ostrzeżenie (historyczne, zastąpione DEC-111).
+- DEC-007: korekta przez ponowne otwarcie ostatniej zakończonej gry.
+- DEC-008: nowy UI.
+- DEC-009: wpisowe konfigurowalne 10 zł.
+- DEC-010: szybkie kwoty konfigurowalne i własna.
+- DEC-011: automatyczne lub ręczne rozdanie dokupienia.
+- DEC-012: ewidencja ruchów kasetki.
+- DEC-013: wybór uczestników od zera.
+- DEC-014: oddzielny TEST zamiast demo PROD.
+- DEC-015: jasny/ciemny.
+- DEC-016: iPadOS/iOS/Android, komputery tylko TEST.
+- DEC-017: backup po rozliczeniu/korekcie.
+- DEC-018: minimum 2.
+- DEC-019: automatyczne użycie kasy do limitu.
+- DEC-020: nadwyżka przy braku żetonów do kasy.
+- DEC-021: ewidencja wymiany.
+- DEC-022: anulowanie: zwrot lub kasa.
+- DEC-023: brak usuwania dokupienia do końca gry.
+- DEC-024: blokada wypłat od przygotowania.
+- DEC-025: zgodna wartość i rozbieżne kolory: potwierdzenie i przyczyna (historyczne, zastąpione DEC-111).
+- DEC-026: Offline First React/TS/Dexie/PWA niezależne silniki bez serwera.
+- DEC-027: TEST w chmurze.
+- DEC-028: TEST automatycznie po CI.
+- DEC-029: PROD po akceptacji.
+- DEC-030: izolacja origin i baz.
+- DEC-031: lokalna baza PROD.
+- DEC-032: brak danych PROD w chmurze.
+- DEC-033: jedno główne urządzenie.
+- DEC-034: wspólny kod.
+- DEC-035: PC/Mac tylko TEST.
+- DEC-036: PROD tylko zainstalowana PWA.
+- DEC-037: księga podwójnego zapisu.
+- DEC-038: Poker Premium.
+- DEC-039: ręczna inicjalizacja.
+- DEC-040: gracze/data/otwarcie/zamknięcie.
+- DEC-041: historyczna gra w historii.
+- DEC-042: w statystykach.
+- DEC-043: rzeczywista kasa oddzielnie.
+- DEC-044: brak importera v4.
+- DEC-045: pokrycie finansów min. 95%.
+- DEC-046: fizyczne iPadOS/iOS/Android.
+- DEC-047: niezależny audyt każdego PROD.
+- DEC-048: zero błędów krytycznych i wysokich.
 ## Zatwierdzone 2026-12-01
 - DEC-049: CASH, PLAYER_RESERVE, GAME_POOL, opcjonalne OPENING_EQUITY.
 - DEC-050: Gotówka = salda graczy + aktywna pula.
