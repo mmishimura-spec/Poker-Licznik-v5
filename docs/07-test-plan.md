@@ -250,7 +250,7 @@ Wszystkie CX obowiązkowe, minimum 95% pokrycia linii silnika; testy niewykonane
 - DI58: Brak miejsca.
 - DI59: Losowe operacje i DBI.
 - DI60: Pojemność i wydajność fizycznych urządzeń.
-Wszystkie DI obowiązkowe, minimum 95% pokrycia linii integralności. 441 scenariuszy projektowych, niewykonanych.
+Wszystkie DI obowiązkowe, minimum 95% pokrycia linii integralności. Historyczny etap katalogu; aktualna baza: 621 scenariuszy, niewykonanych.
 
 
 [21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).
@@ -328,7 +328,7 @@ Wszystkie DI obowiązkowe, minimum 95% pokrycia linii integralności. 441 scenar
 - TR70: Niekompletne zasoby PWA.
 - TR71: Stary kod nie otwiera nowego schematu do zapisu.
 - TR72: RPO/RTO na iPadOS, iOS i Android.
-Wszystkie obowiązkowe, minimum 95% pokrycia linii modułów; 441 scenariuszy projektowych, niewykonanych.
+Wszystkie obowiązkowe, minimum 95% pokrycia linii modułów; Historyczny etap katalogu; aktualna baza: 621 scenariuszy, niewykonanych.
 
 [22 – Protokół transferu, migracji i odtwarzania](22-device-transfer-migration-and-restore-protocol.md).
 
@@ -405,7 +405,7 @@ Wszystkie obowiązkowe, minimum 95% pokrycia linii modułów; 441 scenariuszy pr
 - ST70: Wydajność 10000 gier.
 - ST71: Offline iPadOS/iOS/Android.
 - ST72: 19 tabel i brak zapisu do księgi.
-Wszystkie obowiązkowe, 20 SI i minimum 95% pokrycia linii modułów; 441 scenariuszy projektowych, niewykonanych.
+Wszystkie obowiązkowe, 20 SI i minimum 95% pokrycia linii modułów; Historyczny etap katalogu; aktualna baza: 621 scenariuszy, niewykonanych.
 
 [23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).
 
@@ -421,3 +421,6 @@ DEC-281–308: [26 – Fixtures](26-reference-test-fixtures.md). 621 scenariuszy
 
 ## RTM — DEC-309–328
 Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logicznych. Zasady RTM: [18](18-requirements-traceability-matrix.md). Szczegółowe mapowanie i luki pozostają otwarte; G1 niezaliczona. Nie rozpoczynać implementacji.
+
+## Katalog bazowy
+[621 unikalnych scenariuszy](traceability/test-catalog.json). T, DBI, SI, AV, SOL-I, NC-I, RF, BM, RTM-I, BK i FP są odrębnymi grupami kontroli lub danych, nie dodatkowymi pozycjami bazowymi. Mapowanie semantyczne nadal otwarte.

@@ -1,0 +1,3733 @@
+{
+  "formatVersion": 1,
+  "complete": true,
+  "mappingComplete": false,
+  "tests": [
+    {
+      "id": "FT01",
+      "description": "otwarcie",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT02",
+      "description": "wpisowe poniżej limitu",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT03",
+      "description": "nadwyżka",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT04",
+      "description": "carry bez zmiany CASH",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT05",
+      "description": "wpisowe łączone",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT06",
+      "description": "wielokrotne dokupienia",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT07",
+      "description": "brak żetonów bez utraty środków",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT08",
+      "description": "dokupienie z rezerwy",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT09",
+      "description": "wymiana bez księgowania",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT10",
+      "description": "rozliczenie zeruje pulę",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT11",
+      "description": "niezgodna pula blokuje",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT12",
+      "description": "wypłata ponad saldo blokuje",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT13",
+      "description": "wypłata podczas gry blokuje",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT14",
+      "description": "anulowanie ze zwrotem (także nadwyżki)",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT15",
+      "description": "anulowanie bez zwrotu",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT16",
+      "description": "korekta wyniku bez zmiany CASH",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT17",
+      "description": "błąd wpłaty bez fizycznego przepływu",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT18",
+      "description": "rzeczywisty zwrot z potwierdzeniem",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT19",
+      "description": "anulowanie szkicu",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT20",
+      "description": "idempotencja",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT21",
+      "description": "atomowość",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT22",
+      "description": "overflow",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT23",
+      "description": "CAS",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT24",
+      "description": "historia bez księgowań i niezweryfikowany wynik poza rankingiem",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT25",
+      "description": "różnica kasowa blokuje nową grę",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT26",
+      "description": "wielokrotna korekta",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT27",
+      "description": "losowe sekwencje i niezmienniki",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT28",
+      "description": "przerwany fizyczny zwrot bez automatycznego ponowienia",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT29",
+      "description": "zależna wypłata blokuje korektę",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT30",
+      "description": "niezmienność zapisów",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT31",
+      "description": "zakaz samodzielnej wpłaty",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "FT32",
+      "description": "zakaz zmiany składu/nominałów w korekcie. Wzorce oczekiwanych księgowań: [15](15-financial-scenarios.md). Testy niewykonane",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM01",
+      "description": "jeden gracz blokada",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM02",
+      "description": "dodanie w grze blokada",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM03",
+      "description": "wypłata w przygotowaniu blokada",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM04",
+      "description": "powrót z podliczania unieważnia liczniki, zachowuje księgę",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM05",
+      "description": "podwójne rozliczenie jeden zapis",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM06",
+      "description": "restart gry",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM07",
+      "description": "restart podliczania",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM08",
+      "description": "restart korekty",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM09",
+      "description": "awaria przed przekazaniem: weryfikacja i anulowanie zamiaru",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM10",
+      "description": "po przekazaniu: odzyskanie bez ponownego przekazania",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM11",
+      "description": "po commit: brak duplikatu",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM12",
+      "description": "niepewność blokuje finanse",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM13",
+      "description": "idempotencja",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM14",
+      "description": "druga instancja tylko odczyt",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM15",
+      "description": "pobranie aktualizacji bez aktywacji",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM16",
+      "description": "import w grze blokada",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM17",
+      "description": "anulowanie bez rekordu gry, księga zachowana",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM18",
+      "description": "różnica kasowa blokuje nową grę",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM19",
+      "description": "niedozwolone przejście blokada",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM20",
+      "description": "awaria odzyskiwania: wznowienie",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM21",
+      "description": "usunięcie uczestnika przed startem po rozliczeniu",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SM22",
+      "description": "brak backupu blokuje migrację. Testy niewykonane. [14](14-state-machine-specification.md).",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE01",
+      "description": "2 graczy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE02",
+      "description": "12 graczy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE03",
+      "description": "różne kwoty.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE04",
+      "description": "dokładne rozwiązanie referencyjne.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE05",
+      "description": "udowodniona niewykonalność i alternatywa.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE06",
+      "description": "timeout nie oznacza niewykonalności.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE07",
+      "description": "brak koloru.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE08",
+      "description": "pusty zapas blokuje start.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE09",
+      "description": "ręczne przekroczenie zapasu blokuje.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE10",
+      "description": "przekroczenie kwoty blokuje.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE11",
+      "description": "częściowe wydanie zachowuje rezerwę.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE12",
+      "description": "wielokrotne dokupienia.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE13",
+      "description": "wymiana równej wartości.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE14",
+      "description": "nierówna wymiana blokuje.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE15",
+      "description": "stary podgląd unieważniony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE16",
+      "description": "zmiana nominałów w grze blokuje.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE17",
+      "description": "zmiana poza grą nie zmienia historii.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE18",
+      "description": "różne kolory: blokada rozliczenia do pełnego uzgodnienia, obowiązkowa inwentaryzacja.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE19",
+      "description": "niezgodna wartość blokuje.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE20",
+      "description": "zwrot bez duplikatu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE21",
+      "description": "anulowanie rozlicza zapas.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE22",
+      "description": "usunięcie uczestnika rozlicza żetony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE23",
+      "description": "korekta bez ponownego fizycznego zwrotu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE24",
+      "description": "brakujące niedostępne.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE25",
+      "description": "odnalezione dostępne.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE26",
+      "description": "uszkodzone wyłączone.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE27",
+      "description": "inwentaryzacja i ślad różnic.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE28",
+      "description": "awaria wydania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE29",
+      "description": "awaria wymiany.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE30",
+      "description": "losowe sekwencje i niezmienniki.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE31",
+      "description": "overflow blokuje.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE32",
+      "description": "deterministyczne rozstrzyganie remisów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE33",
+      "description": "F3 znane wykonalne rozdanie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE34",
+      "description": "F2 rozbieżność kolorów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE35",
+      "description": "częściowe przekazanie i restart.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CE36",
+      "description": "wydajność na trzech platformach.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR01",
+      "description": "Pełny backup wszystkich tabel.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR02",
+      "description": "Backup offline.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR03",
+      "description": "Snapshot aktywnej gry.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR04",
+      "description": "Szkic korekty i oryginał.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR05",
+      "description": "Zachowanie oczekującego zamiaru.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR06",
+      "description": "Poprawne hasło.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR07",
+      "description": "Błędne hasło: brak importu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR08",
+      "description": "Zmodyfikowany szyfrogram: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR09",
+      "description": "Uszkodzony plik: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR10",
+      "description": "Brak tabeli: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR11",
+      "description": "Niespójna księga: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR12",
+      "description": "Błędne referencje: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR13",
+      "description": "TEST do PROD: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR14",
+      "description": "PROD do TEST: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR15",
+      "description": "Starsza kopia: ostrzeżenie i akceptacja.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR16",
+      "description": "Nowszy schemat: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR17",
+      "description": "Starszy schemat: migracja.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR18",
+      "description": "Awaria importu: poprzednie dane.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR19",
+      "description": "Brak miejsca: bezpieczne przerwanie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR20",
+      "description": "Aktywna gra: brak ponownego księgowania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR21",
+      "description": "Korekta: zachowanie rewizji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR22",
+      "description": "Oczekująca wypłata: bez ponownej wypłaty.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR23",
+      "description": "Utrata urządzenia: kontrola fizyczna.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR24",
+      "description": "iPad do iPhone.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR25",
+      "description": "iPad do Android.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR26",
+      "description": "Android do iPad.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR27",
+      "description": "Stare urządzenie tylko odczyt.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR28",
+      "description": "Przerwany transfer: wznowienie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR29",
+      "description": "Powtórzony transfer: lokalna kontrola duplikatu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR30",
+      "description": "Migracja bez backupu: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR31",
+      "description": "Niezweryfikowany backup: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR32",
+      "description": "Migracja podczas gry: odroczenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR33",
+      "description": "Przerwana migracja: rollback lub odzyskanie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR34",
+      "description": "Nieuzasadniona zmiana salda: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR35",
+      "description": "Stary kod z nowym schematem: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR36",
+      "description": "Niekompletna aktualizacja: zachowanie działającej wersji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR37",
+      "description": "Stara instancja: aktualny snapshot lub blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR38",
+      "description": "Usunięcie pamięci: brak pozornej automatycznej inicjalizacji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR39",
+      "description": "Złośliwy/duży plik: bezpieczne odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR40",
+      "description": "Nieaktualna kopia przed migracją: wymóg nowej.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR41",
+      "description": "Fizyczne testy eksportu/importu na trzech platformach.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DR42",
+      "description": "Pełne odtworzenie katastroficzne.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR01",
+      "description": "Awaria przed zapisem zamiaru: brak skutków.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR02",
+      "description": "Awaria po zapisie: odzyskiwanie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR03",
+      "description": "Po pobraniu gotówki: bez ponownego pobrania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR04",
+      "description": "Po wydaniu żetonów: weryfikacja finansowania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR05",
+      "description": "Po potwierdzeniu: dokończenie księgowania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR06",
+      "description": "Po commit: brak duplikatu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR07",
+      "description": "Częściowa wpłata: rzeczywista kwota.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR08",
+      "description": "Częściowa wypłata: rzeczywista kwota.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR09",
+      "description": "Częściowe wydanie: nadwyżka do rezerwy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR10",
+      "description": "Wydanie bez finansowania: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR11",
+      "description": "Dokończenie operacji: poprawny commit.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR12",
+      "description": "Fizyczne odwrócenie: brak fikcyjnych zapisów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR13",
+      "description": "Ponowna awaria odzyskiwania: wznowienie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR14",
+      "description": "Podwójne zatwierdzenie: jedno księgowanie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR15",
+      "description": "Nieznana kwota: null i blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR16",
+      "description": "Zgodna gotówka: brak różnicy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR17",
+      "description": "Błąd liczenia: ponowne przeliczenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR18",
+      "description": "Niedobór 1 gr: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR19",
+      "description": "Nadwyżka 1 gr: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR20",
+      "description": "Pominięta wpłata: poprawna korekta.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR21",
+      "description": "Pominięta wypłata: poprawna korekta.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR22",
+      "description": "Podwójna transakcja: odwrócenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR23",
+      "description": "Nieznany niedobór: brak fikcyjnych zapisów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR24",
+      "description": "Uzupełnienie niedoboru: salda bez zmian.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR25",
+      "description": "Nieznana nadwyżka: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR26",
+      "description": "Próba pominięcia blokady: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR27",
+      "description": "Niezgodna wartość żetonów: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR28",
+      "description": "Niezgodne kolory mimo zgodnej wartości: blokada do uzgodnienia.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR29",
+      "description": "Samo uzasadnienie różnicy kolorów nie odblokowuje.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR30",
+      "description": "Brak wymaganej inwentaryzacji: blokada nowej gry",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR31",
+      "description": "Potwierdzona utrata: STOCK_MISSING.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR32",
+      "description": "Odnalezienie: STOCK_FOUND.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR33",
+      "description": "Uszkodzenie: STOCK_DISABLE.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR34",
+      "description": "Nieznana różnica ilościowa: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR35",
+      "description": "Przerwana wymiana: bezpieczne dokończenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR36",
+      "description": "Nierówna wymiana: brak zatwierdzenia.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR37",
+      "description": "Backup oczekującej operacji: zachowanie zamiaru.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR38",
+      "description": "Starsza kopia: wyjaśnienie rzeczywistych różnic.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR39",
+      "description": "Losowe awarie: niezmienniki.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "AR40",
+      "description": "Odzyskiwanie offline na iPadOS/iOS/Android.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX01",
+      "description": "Inicjalizacja 5 kolorów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX02",
+      "description": "Dodanie szóstego bez migracji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX03",
+      "description": "Rozbudowa do 12.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX04",
+      "description": "Blokada trzynastego aktywnego.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX05",
+      "description": "Granice nominału 5–10000 gr: 0–4 i 10001 odrzucane, 5, 6 i 10000 akceptowane przy spełnieniu pozostałych reguł.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX06",
+      "description": "Duplikat nominału blokowany.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX07",
+      "description": "Duplikat nazwy blokowany.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX08",
+      "description": "Trwałe ID.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX09",
+      "description": "Zmiana nominału tworzy wersję.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX10",
+      "description": "Historia niezmienna.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX11",
+      "description": "Archiwizacja.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX12",
+      "description": "Ponowna aktywacja.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX13",
+      "description": "Blokada zmian w grze.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX14",
+      "description": "Blokada zmian w korekcie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX15",
+      "description": "Blokada przy oczekującej operacji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX16",
+      "description": "Backup/restore 12 kolorów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX17",
+      "description": "Korekta starszej wersji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX18",
+      "description": "Inwentaryzacja rozszerzonego zestawu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX19",
+      "description": "Dokładne rozdanie 2 graczy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX20",
+      "description": "Dokładne rozdanie 12 graczy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX21",
+      "description": "Globalne rozwiązanie mimo porażki greedy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX22",
+      "description": "Sprawiedliwe częściowe rozdanie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX23",
+      "description": "Różne cele.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX24",
+      "description": "Maksymalizacja minimum proporcji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX25",
+      "description": "Minimalizacja różnic struktury.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX26",
+      "description": "Zero dla gracza blokuje start.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX27",
+      "description": "Profil START.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX28",
+      "description": "Profil REBUY.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX29",
+      "description": "Poprawna ręczna zmiana.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX30",
+      "description": "Niepoprawna ręczna zmiana odrzucona.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX31",
+      "description": "Zapas poniżej progu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX32",
+      "description": "Brak małych nominałów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX33",
+      "description": "Nieosiągalna kwota.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX34",
+      "description": "Jeden aktywny nominał.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX35",
+      "description": "12 nominałów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX36",
+      "description": "Porównanie z niezależnym pełnym przeszukiwaniem małych przypadków.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX37",
+      "description": "Limit 5 s.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX38",
+      "description": "Anulowanie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX39",
+      "description": "Ponowienie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX40",
+      "description": "Nieaktualna rewizja.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX41",
+      "description": "Awaria Workera.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX42",
+      "description": "Zamknięcie podczas obliczeń.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX43",
+      "description": "Deterministyczność zakończonych obliczeń.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX44",
+      "description": "Losowe konfiguracje.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX45",
+      "description": "Overflow.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX46",
+      "description": "Wydajność maksymalnej konfiguracji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX47",
+      "description": "Offline iPadOS/iOS/Android.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "CX48",
+      "description": "Rozliczenie wszystkich kolorów zgodnie z DEC-111.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI01",
+      "description": "19 tabel.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI02",
+      "description": "Klucze główne.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI03",
+      "description": "Unikalność ID.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI04",
+      "description": "Duplikat nazwy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI05",
+      "description": "Duplikat CASH.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI06",
+      "description": "Duplikat rezerwy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI07",
+      "description": "Duplikat puli.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI08",
+      "description": "Duplikat numeru istniejącej gry.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI09",
+      "description": "Duplikat uczestnika.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI10",
+      "description": "Duplikat pozycji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI11",
+      "description": "Brak FK.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI12",
+      "description": "Błędny typ.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI13",
+      "description": "Błędny UUID.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI14",
+      "description": "Błędna data.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI15",
+      "description": "Nieznany enum.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI16",
+      "description": "Nominał poza zakresem.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI17",
+      "description": "Limit kwoty.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI18",
+      "description": "Overflow.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI19",
+      "description": "Brak ROOT przy danych.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI20",
+      "description": "Jawna inicjalizacja pustej bazy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI21",
+      "description": "Niezbilansowana transakcja.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI22",
+      "description": "Jedna pozycja.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI23",
+      "description": "Pozycja bez nagłówka.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI24",
+      "description": "Ujemne saldo.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI25",
+      "description": "Niezgodność CASH.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI26",
+      "description": "Edycja księgi.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI27",
+      "description": "Podwójne odwrócenie transakcji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI28",
+      "description": "Podwójne odwrócenie ruchu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI29",
+      "description": "Ujemna ilość.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI30",
+      "description": "Niezgodny historyczny nominał.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI31",
+      "description": "Zmiana migawki.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI32",
+      "description": "Niezgodna pula.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI33",
+      "description": "Różne kolory mimo zgodnej wartości: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI34",
+      "description": "Anulowanie bez osierocenia.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI35",
+      "description": "Anulowana gra poza statystykami.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI36",
+      "description": "Ponowne użycie numeru anulowanej sesji z nowymi UUID, bez scalenia historii.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI37",
+      "description": "Błąd w połowie zapisu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI38",
+      "description": "Awaria po nagłówku.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI39",
+      "description": "Awaria przed ruchami.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI40",
+      "description": "Awaria po commit przed komunikatem.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI41",
+      "description": "Stara rewizja biznesowa.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI42",
+      "description": "Stara rewizja szkicu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI43",
+      "description": "Stara rewizja zamiaru.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI44",
+      "description": "Zmiana tylko techniczna.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI45",
+      "description": "Podwójne kliknięcie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI46",
+      "description": "Ten sam klucz inny plan.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI47",
+      "description": "Dwie świadome identyczne operacje.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI48",
+      "description": "Drugi aktywny zamiar.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI49",
+      "description": "Druga aktywna gra.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI50",
+      "description": "Równoczesny zapis.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI51",
+      "description": "Uszkodzona FK w kopii.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI52",
+      "description": "Odtworzenie starszej generacji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI53",
+      "description": "Zapis starej generacji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI54",
+      "description": "Wycofane urządzenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI55",
+      "description": "TEST do PROD.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI56",
+      "description": "Awaria migracji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI57",
+      "description": "Uszkodzenie łańcucha audytu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI58",
+      "description": "Brak miejsca.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI59",
+      "description": "Losowe operacje i DBI.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "DI60",
+      "description": "Pojemność i wydajność fizycznych urządzeń.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR01",
+      "description": "Restart zachowuje identyfikatory instalacji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR02",
+      "description": "Restore tworzy nową generację.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR03",
+      "description": "Migracja w miejscu zachowuje generację.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR04",
+      "description": "Stara karta z identyczną rewizją odrzucona.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR05",
+      "description": "Nieaktualny fencing token odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR06",
+      "description": "Dwie instancje próbują zapisywać.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR07",
+      "description": "Brak BroadcastChannel nie narusza integralności.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR08",
+      "description": "Brak Web Locks – bezpieczny fallback.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR09",
+      "description": "RETIRED bez zapisu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR10",
+      "description": "Stara kopia nie aktywuje RETIRED.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR11",
+      "description": "Transfer iPad → iPhone.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR12",
+      "description": "Transfer iPad → Android.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR13",
+      "description": "Transfer Android → iPad.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR14",
+      "description": "Transfer podczas gry odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR15",
+      "description": "Transfer przy oczekującym zamiarze odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR16",
+      "description": "Transfer przy różnicy kasowej odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR17",
+      "description": "Transfer przy różnicy kolorów odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR18",
+      "description": "Nieprawidłowy podpis żądania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR19",
+      "description": "Niezgodny odcisk klucza.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR20",
+      "description": "Kopia przypisana do innego celu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR21",
+      "description": "Powtórzenie zakończonego transferu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR22",
+      "description": "Awaria przed blokadą źródła.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR23",
+      "description": "Awaria po blokadzie źródła.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR24",
+      "description": "Awaria podczas eksportu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR25",
+      "description": "Awaria podczas importu celu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR26",
+      "description": "Awaria po wycofaniu źródła.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR27",
+      "description": "Awaria po aktywacji celu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR28",
+      "description": "Anulowanie przed wycofaniem.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR29",
+      "description": "Anulowanie po wycofaniu odrzucone.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR30",
+      "description": "Ponowne udostępnienie pakietu aktywacyjnego.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR31",
+      "description": "Backup 19 tabel.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR32",
+      "description": "Poprawne hasło.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR33",
+      "description": "Błędne hasło.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR34",
+      "description": "Zmiana nagłówka AAD.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR35",
+      "description": "Zmiana szyfrogramu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR36",
+      "description": "Zmiana znacznika GCM.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR37",
+      "description": "Nieprawidłowy salt lub IV.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR38",
+      "description": "Niedozwolona liczba iteracji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR39",
+      "description": "Identyczne dane dają identyczny hash.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR40",
+      "description": "Kolejność rekordów nie zmienia hashy tabel.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR41",
+      "description": "Zmiana wartości zmienia hash.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR42",
+      "description": "Duplikaty kluczy JSON odrzucone.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR43",
+      "description": "Przekroczenie limitu pliku.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR44",
+      "description": "Przekroczenie limitu dekompresji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR45",
+      "description": "Zmiana szkicu unieważnia aktualność kopii.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR46",
+      "description": "VERIFIED nie unieważnia kopii.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR47",
+      "description": "Retencja pięciu lokalnych snapshotów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR48",
+      "description": "Brak klucza lokalnego snapshotu – bezpieczny błąd.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR49",
+      "description": "Restore na pustej instalacji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR50",
+      "description": "Starsza kopia z ostrzeżeniem.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR51",
+      "description": "Restore aktywnej gry.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR52",
+      "description": "Restore szkicu korekty.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR53",
+      "description": "Restore PREPARED.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR54",
+      "description": "Restore PHYSICAL_CONFIRMED.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR55",
+      "description": "Restore COMMITTED bez ponownego księgowania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR56",
+      "description": "Awaria atomowego zastępowania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR57",
+      "description": "Brak miejsca podczas importu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR58",
+      "description": "Uszkodzona baza bez resetu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR59",
+      "description": "Awaryjne przejęcie utraconego urządzenia.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR60",
+      "description": "Różnica gotówki blokuje finanse.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR61",
+      "description": "Migracja pojedynczego schematu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR62",
+      "description": "Migracja kilku schematów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR63",
+      "description": "Migracja starszego backupu tymczasowo.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR64",
+      "description": "Nowszy nieobsługiwany schemat odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR65",
+      "description": "Migracja bez aktualnego backupu zablokowana.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR66",
+      "description": "Inna karta blokuje versionchange.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR67",
+      "description": "Awaria przed commit migracji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR68",
+      "description": "Awaria po commit migracji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR69",
+      "description": "Niezgodność salda pojedynczego gracza.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR70",
+      "description": "Niekompletne zasoby PWA.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR71",
+      "description": "Stary kod nie otwiera nowego schematu do zapisu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "TR72",
+      "description": "RPO/RTO na iPadOS, iOS i Android.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST01",
+      "description": "Wynik dodatni.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST02",
+      "description": "Wynik ujemny.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST03",
+      "description": "Wynik neutralny.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST04",
+      "description": "Wpisowe bez dokupień.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST05",
+      "description": "Wpisowe z wieloma dokupieniami.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST06",
+      "description": "Finansowanie z rezerwy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST07",
+      "description": "Finansowanie mieszane.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST08",
+      "description": "Częściowe wydanie żetonów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST09",
+      "description": "Nadwyżka w rezerwie poza wkładem.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST10",
+      "description": "Wypłata bez wpływu na wynik.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST11",
+      "description": "Łączny ROI ważony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST12",
+      "description": "Porównanie ROI przed zaokrągleniem.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST13",
+      "description": "Suma wyników gry równa zero.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST14",
+      "description": "Wykrycie niezgodnego bilansu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST15",
+      "description": "Bezpieczne sumy i BigInt.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST16",
+      "description": "Dokładność pojedynczego grosza.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST17",
+      "description": "Średni wynik.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST18",
+      "description": "Mediana nieparzystej liczby gier.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST19",
+      "description": "Mediana parzystej liczby gier.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST20",
+      "description": "Odsetek gier zyskownych z neutralnymi.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST21",
+      "description": "Zysk i strata brutto.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST22",
+      "description": "Profit Factor.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST23",
+      "description": "Profit Factor bez strat.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST24",
+      "description": "Profit Factor bez zysków.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST25",
+      "description": "Seria zyskowna.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST26",
+      "description": "Seria stratna.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST27",
+      "description": "Neutralna przerywa serię.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST28",
+      "description": "Maksymalne obsunięcie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST29",
+      "description": "Odchylenie standardowe.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST30",
+      "description": "Średnia krocząca.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST31",
+      "description": "Ranking finansowy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST32",
+      "description": "Ranking ROI.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST33",
+      "description": "Ranking skuteczności.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST34",
+      "description": "Ranking średniego wyniku.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST35",
+      "description": "Ranking aktywności.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST36",
+      "description": "Równorzędne miejsca.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST37",
+      "description": "Deterministyczna kolejność remisu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST38",
+      "description": "Minimalna liczba gier.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST39",
+      "description": "Brak kwalifikujących się gier.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST40",
+      "description": "Zakres dat włącznie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST41",
+      "description": "Agregacja miesięczna i roczna.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST42",
+      "description": "Filtrowanie graczy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST43",
+      "description": "Zmiana nazwy bez podziału historii.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST44",
+      "description": "Archiwizacja: domyślne wykluczenie, jawne włączenie i reaktywacja.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST45",
+      "description": "Szkic korekty bez wpływu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST46",
+      "description": "Anulowanie szkicu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST47",
+      "description": "Korekta bez podwójnego wyniku.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST48",
+      "description": "Nieudana transakcja korekty.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST49",
+      "description": "Korekta daty.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST50",
+      "description": "Anulowana sesja wykluczona.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST51",
+      "description": "Ponowne użycie numeru.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST52",
+      "description": "Zweryfikowana gra historyczna.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST53",
+      "description": "Niezweryfikowana gra historyczna.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST54",
+      "description": "Brak pełnego wkładu historycznego.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST55",
+      "description": "ROI częściowo kompletnych danych.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST56",
+      "description": "Nieznana liczba dokupień nie jest zerem.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST57",
+      "description": "Odbudowa po restarcie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST58",
+      "description": "Restore starszej generacji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST59",
+      "description": "Odrzucenie starego wyniku Workera.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST60",
+      "description": "Spójny odczyt podczas korekty.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST61",
+      "description": "CSV zgodny z UI.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST62",
+      "description": "JSON zgodny z UI.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST63",
+      "description": "Polskie znaki i separator.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST64",
+      "description": "Ochrona CSV Formula Injection.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST65",
+      "description": "Pseudonimy.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST66",
+      "description": "Brak Infinity i NaN.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST67",
+      "description": "Wykres bez danych.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST68",
+      "description": "Agregacja wykresu bez utraty sum.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST69",
+      "description": "Wydajność 500 gier.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST70",
+      "description": "Wydajność 10000 gier.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST71",
+      "description": "Offline iPadOS/iOS/Android.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "ST72",
+      "description": "19 tabel i brak zapisu do księgi.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "W2",
+      "description": "stara karta odzyskiwania nie nadpisuje nowszej rewizji.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "D1",
+      "description": "brak klucza rewizji przy istniejących danych nie inicjalizuje pustej bazy.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "P2",
+      "description": "mieszane wersje SW/HTML nie zastępują działającego offline.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "F1",
+      "description": "ręczny start blokuje zmianę składu/wpisowego i nieuprawniony transfer rezerwy.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "K1",
+      "description": "kolizja znormalizowanych nazw nie scala różnych ID.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "K2",
+      "description": "stan gotowości nie gubi oddzielnej rezerwy.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "D2",
+      "description": "ponów rzeczywiście powtarza nieudaną operację.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "D3",
+      "description": "błędny typ salda powoduje jawny błąd, nie pominięcie.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "Z1",
+      "description": "zamknięcie podczas edycji: zachowanie zatwierdzonych danych i widoczny stan niezapisany.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "K3",
+      "description": "odtworzenie nie dziedziczy obcego etapu z localStorage.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "K4",
+      "description": "niespójne powiązanie wypłaty z graczem/kwotą odrzucone.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "W1",
+      "description": "eksport starej karty nie tworzy nieaktualnej kopii bez ostrzeżenia/blokady.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "F2",
+      "description": "zgodna wartość przy rozbieżności kolorów nie wystarcza; blokada do pełnego uzgodnienia (DEC-111).",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "F3",
+      "description": "wykonalny trudny przypadek dystrybucji nie jest błędnie uznany za niewykonalny; UI nie blokuje się.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "F4",
+      "description": "przepełnienie sum odrzucone.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "P1",
+      "description": "timeout obejmuje ciało odpowiedzi nawigacji.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "P3",
+      "description": "zawieszony version.json nie blokuje przyszłych kontroli.",
+      "source": "docs/12-regression-tests.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV01",
+      "description": "minimum 2 START.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV02",
+      "description": "maksimum 12.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV03",
+      "description": "13 odrzucone.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV04",
+      "description": "1 kolor.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV05",
+      "description": "12 kolorów.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV06",
+      "description": "13 kolorów odrzucone.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV07",
+      "description": "5 gr.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV08",
+      "description": "7 gr.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV09",
+      "description": "10000 gr.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV10",
+      "description": "nominał poza zakresem.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV11",
+      "description": "duplikat nominału.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV12",
+      "description": "UUID.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV13",
+      "description": "ujemny zapas.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV14",
+      "description": "limit finansowy.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV15",
+      "description": "dokładne 2.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV16",
+      "description": "dokładne 12.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV17",
+      "description": "greedy kontrprzykład.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV18",
+      "description": "równe częściowe.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV19",
+      "description": "różne cele.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV20",
+      "description": "dokładne proporcje.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV21",
+      "description": "P2 przed P3.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV22",
+      "description": "P3 przy równym P2.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV23",
+      "description": "brak dodatniego przydziału.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV24",
+      "description": "zero zapasu.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV25",
+      "description": "NWD wyklucza dokładny.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV26",
+      "description": "NWD nie gwarantuje.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV27",
+      "description": "ograniczony zapas.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV28",
+      "description": "reszta.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV29",
+      "description": "odległość ilościowa.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV30",
+      "description": "odległość wartościowa.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV31",
+      "description": "normalizacja.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV32",
+      "description": "minimum maksimum.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV33",
+      "description": "minimum sumy.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV34",
+      "description": "20/50/30.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV35",
+      "description": "5 kolorów.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV36",
+      "description": "12 kolorów.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV37",
+      "description": "1 kolor.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV38",
+      "description": "2 kolory.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV39",
+      "description": "zerowe udziały.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV40",
+      "description": "miękki próg.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV41",
+      "description": "wcześniejszy niedobór.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV42",
+      "description": "rotacja.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV43",
+      "description": "min sztuk REBUY.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV44",
+      "description": "małe nominały REBUY.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV45",
+      "description": "heurystyka.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV46",
+      "description": "bounded DP.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV47",
+      "description": "rozkład binarny.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV48",
+      "description": "dense.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV49",
+      "description": "sparse.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV50",
+      "description": "NWD redukcja.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV51",
+      "description": "granice B&B.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV52",
+      "description": "pełne przeszukanie.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV53",
+      "description": "odcięcia.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV54",
+      "description": "truncation.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV55",
+      "description": "EXACT_OPTIMAL.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV56",
+      "description": "EXACT_FEASIBLE.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV57",
+      "description": "PARTIAL_OPTIMAL.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV58",
+      "description": "PARTIAL_FEASIBLE.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV59",
+      "description": "INFEASIBLE_PROVEN.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV60",
+      "description": "TIMEOUT_UNKNOWN.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV61",
+      "description": "5 sekund.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV62",
+      "description": "anulowanie 200ms.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV63",
+      "description": "watchdog.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV64",
+      "description": "pamięć.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV65",
+      "description": "jednostki pracy.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV66",
+      "description": "checkpoint.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV67",
+      "description": "alternatywna strategia.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV68",
+      "description": "3 próby.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV69",
+      "description": "awaria Workera.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV70",
+      "description": "zamknięcie aplikacji.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV71",
+      "description": "stary requestId.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV72",
+      "description": "rewizja szkicu.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV73",
+      "description": "restore generacja.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV74",
+      "description": "utrata uprawnień.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV75",
+      "description": "przekroczenie zapasu.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV76",
+      "description": "błędny status.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV77",
+      "description": "błędna wartość.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV78",
+      "description": "błędny hash.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV79",
+      "description": "oracle.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV80",
+      "description": "property tests.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV81",
+      "description": "deterministyczność.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV82",
+      "description": "typowy benchmark.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV83",
+      "description": "maksymalny benchmark.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "SV84",
+      "description": "fizyczne offline.",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC01",
+      "description": "UUID poprawny.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC02",
+      "description": "UUID błędny.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC03",
+      "description": "Kwota ułamkowa.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC04",
+      "description": "Overflow.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC05",
+      "description": "Nominał 4.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC06",
+      "description": "Nominał 5.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC07",
+      "description": "Nominał 10000.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC08",
+      "description": "Nominał 10001.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC09",
+      "description": "Data.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC10",
+      "description": "UTC.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC11",
+      "description": "Enum.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC12",
+      "description": "Coercion.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC13",
+      "description": "19 schematów.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC14",
+      "description": "Brak pola.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC15",
+      "description": "Nieznane pole.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC16",
+      "description": "Unikalność nazw.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC17",
+      "description": "Archiwizacja z saldem.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC18",
+      "description": "accountKey.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC19",
+      "description": "Ponowny wybór.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC20",
+      "description": "Pozycja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC21",
+      "description": "activeSlot.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC22",
+      "description": "reversalKey.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC23",
+      "description": "Klucz ustawień.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC24",
+      "description": "Numer anulowany.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC25",
+      "description": "Wpisowe.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC26",
+      "description": "Rezerwa.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC27",
+      "description": "Nadwyżka.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC28",
+      "description": "Rebuy gotówką.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC29",
+      "description": "Rebuy rezerwą.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC30",
+      "description": "Zakaz dowolnych pozycji.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC31",
+      "description": "Plan kontra actual.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC32",
+      "description": "Bilans.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC33",
+      "description": "Migawka.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC34",
+      "description": "Niezgodność księgi.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC35",
+      "description": "Historia null.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC36",
+      "description": "Kompletność.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC37",
+      "description": "Brak koloru.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC38",
+      "description": "Różnica kolorów.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC39",
+      "description": "Szkic korekty.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC40",
+      "description": "Korekta bez duplikacji.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC41",
+      "description": "PREPARED.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC42",
+      "description": "Mutacja planu.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC43",
+      "description": "Null kontra zero.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC44",
+      "description": "Częściowy rebuy.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC45",
+      "description": "Częściowa wypłata.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC46",
+      "description": "Drugi zamiar.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC47",
+      "description": "Stara rewizja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC48",
+      "description": "Obserwacje.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC49",
+      "description": "Nowa generacja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC50",
+      "description": "Łańcuch audytu.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC51",
+      "description": "Mutacja audytu.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC52",
+      "description": "Anulowanie.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC53",
+      "description": "Manifest.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC54",
+      "description": "Brak tabeli.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC55",
+      "description": "Nadmiar tabeli.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC56",
+      "description": "Hash tabeli.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC57",
+      "description": "snapshotHash.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC58",
+      "description": "recoveryStateHash.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC59",
+      "description": "Szkic unieważnia.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC60",
+      "description": "Motyw nie unieważnia.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC61",
+      "description": "VERIFIED nie unieważnia.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC62",
+      "description": "Limit pliku.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC63",
+      "description": "Limit dekompresji.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC64",
+      "description": "Nieznana wersja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC65",
+      "description": "Podpis.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC66",
+      "description": "Zmiana payloadu.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC67",
+      "description": "Zły cel.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC68",
+      "description": "Brak RETIRED.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC69",
+      "description": "START.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC70",
+      "description": "REBUY.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC71",
+      "description": "Wersja solvera.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC72",
+      "description": "64 KiB.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC73",
+      "description": "inputHash.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC74",
+      "description": "Ułamek.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC75",
+      "description": "Wektor P0–P7.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC76",
+      "description": "Fałszywy dowód.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC77",
+      "description": "Stary requestId.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC78",
+      "description": "Checkpoint.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC79",
+      "description": "Limit prób.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC80",
+      "description": "Plan inny niż walidowany.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC81",
+      "description": "Kontekst projekcji.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC82",
+      "description": "Stara generacja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC83",
+      "description": "Duży agregat.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC84",
+      "description": "Zero mianownika.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC85",
+      "description": "Zaokrąglenie.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC86",
+      "description": "Ranking.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC87",
+      "description": "Niepełne okno.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC88",
+      "description": "Pseudonimizacja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC89",
+      "description": "Kolejność kluczy.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC90",
+      "description": "Kolejność rekordów.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC91",
+      "description": "Kolejność biznesowa.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC92",
+      "description": "Duplikaty JSON.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC93",
+      "description": "Unicode.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC94",
+      "description": "Głębokość.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC95",
+      "description": "Domeny hashy.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "id": "NC96",
+      "description": "CAS głowy audytu.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED"
+    }
+  ]
+}
