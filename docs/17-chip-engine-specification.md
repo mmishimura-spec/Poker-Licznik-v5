@@ -81,3 +81,9 @@ DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerze
 [20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).
 
 DEC-120 po korekcie: nominały całkowite 5–10000 gr włącznie; nie wymagają wielokrotności 5 gr. Precyzja księgi nadal 1 gr.
+
+## Aktualizacja DEC-137–160
+DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji ponownie używany; gameId/sessionId nigdy nie są ponownie używane. DEC-111 nadal wymaga pełnej zgodności kolorów. 19 tabel.
+
+
+[21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).

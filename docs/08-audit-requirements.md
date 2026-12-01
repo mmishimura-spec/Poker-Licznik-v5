@@ -6,3 +6,9 @@ Audyt DEC-100–117: pojedynczy zamiar, awarie każdego kroku, brak podwójnego 
 Audyt wersji i niezmienności historii, globalnej optymalizacji względem oracle, sprawiedliwości, timeout, 48 CX i 95% pokrycia.
 
 [20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).
+
+## Aktualizacja DEC-137–160
+DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji ponownie używany; gameId/sessionId nigdy nie są ponownie używane. DEC-111 nadal wymaga pełnej zgodności kolorów. 19 tabel.
+
+
+[21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).

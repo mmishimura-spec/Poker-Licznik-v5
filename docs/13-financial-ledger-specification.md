@@ -20,3 +20,9 @@ DEC-059–068: [maszyna stanów i odzyskiwanie](14-state-machine-specification.m
 
 DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED. Uzupełnienie fizycznego niedoboru bez księgowania, z trwałym zamiarem i audytem. 
 [19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).
+
+## Aktualizacja DEC-137–160
+DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji ponownie używany; gameId/sessionId nigdy nie są ponownie używane. DEC-111 nadal wymaga pełnej zgodności kolorów. 19 tabel.
+
+
+[21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).

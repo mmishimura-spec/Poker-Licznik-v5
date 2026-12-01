@@ -1,3 +1,9 @@
 # Migracja
 Brak importera v4.7.13. Jednorazowa ręczna inicjalizacja pustej PROD: nazwy graczy, obowiązkowa data historycznej rozgrywki (nie przyszła), bilans otwarcia i końcowy per gracz, wynik = końcowy minus otwarcie. Zachowaj oryginalną datę i oddzielny czas migracji. Historyczna gra w historii i statystykach z oznaczeniem weryfikacji; niezweryfikowane wyniki poza rankingiem. Historyczna gra nie tworzy żadnych wpisów księgi operacyjnej. Rzeczywiste początkowe salda kasy wprowadzane oddzielnie, nie kopiowane z zamknięcia. Nie fabrykuj historycznych wpłat, dokupień, nominałów ani wypłat. Jeśli sumy bilansów różne, wymagaj wyjaśnienia; niezweryfikowane wyniki wyklucz z rankingu (DEC-057). Walidacja, podgląd, potwierdzenie, atomowy zapis, blokada powtórnej inicjalizacji, oznaczenie pochodzenia, pierwszy backup. Brak prawdziwych danych w repozytorium.
 Suma rzeczywistych sald musi odpowiadać przeliczonej gotówce; OPENING_BALANCE Wn CASH / Ma PLAYER_RESERVE. Szczegóły [13](13-financial-ledger-specification.md).
+
+## Aktualizacja DEC-137–160
+DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji ponownie używany; gameId/sessionId nigdy nie są ponownie używane. DEC-111 nadal wymaga pełnej zgodności kolorów. 19 tabel.
+
+
+[21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).

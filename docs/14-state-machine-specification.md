@@ -47,3 +47,9 @@ DEC-083–099: standardowy import poza grą; specjalny tryb odzyskiwania może o
 
 DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED. Kontrola gotówki obowiązkowa przed grą i po rozliczeniu. Jeden aktywny zamiar; PHYSICAL_CONFIRMED nieterminalny, RESOLVED_PARTIAL terminalny. Brak obejścia blokad.
 [19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).
+
+## Aktualizacja DEC-137–160
+DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji ponownie używany; gameId/sessionId nigdy nie są ponownie używane. DEC-111 nadal wymaga pełnej zgodności kolorów. 19 tabel.
+
+
+[21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).

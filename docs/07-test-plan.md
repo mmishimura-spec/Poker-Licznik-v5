@@ -188,3 +188,69 @@ Minimum 95% pokrycia linii procedur awaryjnych, wszystkie AR wymagane. Testy nie
 Wszystkie CX obowiązkowe, minimum 95% pokrycia linii silnika; testy niewykonane.
 
 [20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).
+
+## DI — DEC-137–160
+- DI01: 19 tabel.
+- DI02: Klucze główne.
+- DI03: Unikalność ID.
+- DI04: Duplikat nazwy.
+- DI05: Duplikat CASH.
+- DI06: Duplikat rezerwy.
+- DI07: Duplikat puli.
+- DI08: Duplikat numeru istniejącej gry.
+- DI09: Duplikat uczestnika.
+- DI10: Duplikat pozycji.
+- DI11: Brak FK.
+- DI12: Błędny typ.
+- DI13: Błędny UUID.
+- DI14: Błędna data.
+- DI15: Nieznany enum.
+- DI16: Nominał poza zakresem.
+- DI17: Limit kwoty.
+- DI18: Overflow.
+- DI19: Brak ROOT przy danych.
+- DI20: Jawna inicjalizacja pustej bazy.
+- DI21: Niezbilansowana transakcja.
+- DI22: Jedna pozycja.
+- DI23: Pozycja bez nagłówka.
+- DI24: Ujemne saldo.
+- DI25: Niezgodność CASH.
+- DI26: Edycja księgi.
+- DI27: Podwójne odwrócenie transakcji.
+- DI28: Podwójne odwrócenie ruchu.
+- DI29: Ujemna ilość.
+- DI30: Niezgodny historyczny nominał.
+- DI31: Zmiana migawki.
+- DI32: Niezgodna pula.
+- DI33: Różne kolory mimo zgodnej wartości: blokada.
+- DI34: Anulowanie bez osierocenia.
+- DI35: Anulowana gra poza statystykami.
+- DI36: Ponowne użycie numeru anulowanej sesji z nowymi UUID, bez scalenia historii.
+- DI37: Błąd w połowie zapisu.
+- DI38: Awaria po nagłówku.
+- DI39: Awaria przed ruchami.
+- DI40: Awaria po commit przed komunikatem.
+- DI41: Stara rewizja biznesowa.
+- DI42: Stara rewizja szkicu.
+- DI43: Stara rewizja zamiaru.
+- DI44: Zmiana tylko techniczna.
+- DI45: Podwójne kliknięcie.
+- DI46: Ten sam klucz inny plan.
+- DI47: Dwie świadome identyczne operacje.
+- DI48: Drugi aktywny zamiar.
+- DI49: Druga aktywna gra.
+- DI50: Równoczesny zapis.
+- DI51: Uszkodzona FK w kopii.
+- DI52: Odtworzenie starszej generacji.
+- DI53: Zapis starej generacji.
+- DI54: Wycofane urządzenie.
+- DI55: TEST do PROD.
+- DI56: Awaria migracji.
+- DI57: Uszkodzenie łańcucha audytu.
+- DI58: Brak miejsca.
+- DI59: Losowe operacje i DBI.
+- DI60: Pojemność i wydajność fizycznych urządzeń.
+Wszystkie DI obowiązkowe, minimum 95% pokrycia linii integralności. 297 scenariuszy projektowych, niewykonanych.
+
+
+[21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).

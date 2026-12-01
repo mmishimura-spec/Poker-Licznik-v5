@@ -23,9 +23,11 @@ Specyfikacja 1.1 — etap dokumentacji. React/TypeScript/Dexie/PWA Offline First
 - [16-backup-and-recovery.md](docs/16-backup-and-recovery.md)
 - [17-chip-engine-specification.md](docs/17-chip-engine-specification.md)
 
-117 decyzji, 19 tabel. Nie publikować rzeczywistych danych ani PROD bez akceptacji i audytu.
+ Nie publikować rzeczywistych danych ani PROD bez akceptacji i audytu.
 
 - [19-operational-recovery-and-reconciliation.md](docs/19-operational-recovery-and-reconciliation.md)
 
-136 decyzji; 237 scenariuszy projektowych, niewykonanych; 19 tabel. 
+160 decyzji; 297 scenariuszy projektowych, niewykonanych; 19 tabel. 
 - [20-chip-extensibility-and-optimization.md](docs/20-chip-extensibility-and-optimization.md)
+
+- [21-database-integrity-and-data-model.md](docs/21-database-integrity-and-data-model.md)

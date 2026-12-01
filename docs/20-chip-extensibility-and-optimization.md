@@ -88,3 +88,9 @@ Zero zapasu pomijany; brak wszystkich blokuje start. 10,03 zł przy nominałach 
 Minimum 95% pokrycia linii silnika, wszystkie CX obowiązkowe. Niezależny pełny oracle dla małych przypadków, testy losowe i fizyczne. Testy niewykonane.
 
 DEC-120 po korekcie: nominały całkowite 5–10000 gr włącznie; nie wymagają wielokrotności 5 gr. Precyzja księgi nadal 1 gr.
+
+## Aktualizacja DEC-137–160
+DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji ponownie używany; gameId/sessionId nigdy nie są ponownie używane. DEC-111 nadal wymaga pełnej zgodności kolorów. 19 tabel.
+
+
+[21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).

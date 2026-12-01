@@ -28,3 +28,9 @@ BR22–24: DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia
 DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 5–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych. START P0–P7, max-min przed sumą; REBUY minimalna liczba przy pełnej wartości; progi miękkie 20%.
 
 [20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).
+
+## Aktualizacja DEC-137–160
+DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji ponownie używany; gameId/sessionId nigdy nie są ponownie używane. DEC-111 nadal wymaga pełnej zgodności kolorów. 19 tabel.
+
+
+[21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).

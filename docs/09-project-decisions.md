@@ -115,3 +115,31 @@ DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerze
 [20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).
 
 Korekta DEC-120 zatwierdzona przez użytkownika: minimum zmienione z 1 na 5 groszy; maksimum 10000 groszy bez zmian. Nie wymaga wielokrotności 5 gr; precyzja finansowa nadal 1 gr.
+
+## DEC-137–160 zatwierdzone
+- DEC-137: UUID v4, osobna numeracja biznesowa.
+- DEC-138: Całkowite grosze, bezpieczna arytmetyka i BigInt pośrednio.
+- DEC-139: Unikalne znormalizowane nazwy także archiwalnych.
+- DEC-140: Archiwizacja blokowana przy dodatnim saldzie lub aktywnym uczestnictwie.
+- DEC-141: Unikalny accountKey, saldo z księgi.
+- DEC-142: Trwały sessionId, SESSION_CREATED i SESSION_CANCELLED.
+- DEC-143: Ponowne wykorzystanie numeru anulowanej sesji.
+- DEC-144: Walidacja wszystkich referencji w domenie.
+- DEC-145: Osobne rewizje biznesowa, techniczna, szkicu i zamiaru.
+- DEC-146: Nowy dataGenerationId po odtworzeniu lub zastąpieniu.
+- DEC-147: CAS w transakcji z generacją i urządzeniem.
+- DEC-148: Trwały klucz, hash planu, deterministyczne klucze podrzędne.
+- DEC-149: Niezmienne księga i ruchy, odwrócenia i nowe rekordy.
+- DEC-150: Unikalny activeSlot i metadata.
+- DEC-151: Niezmienny audyt z łańcuchem SHA-256.
+- DEC-152: Pełna walidacja przed finansami.
+- DEC-153: DATA_INVALID bez automatycznego resetu.
+- DEC-154: Limity rozdziału 14 specyfikacji.
+- DEC-155: Cele pojemnościowe do testów.
+- DEC-156: Projekcje w pamięci, bez tabel.
+- DEC-157: Atomowe skutki, osobne etapy fizycznego zamiaru.
+- DEC-158: Osobne origin, nazwy baz i walidacja środowiska.
+- DEC-159: 19 tabel, indeksy i 30 DBI.
+- DEC-160: 60 DI i minimum 95% pokrycia linii integralności.
+
+[21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).
