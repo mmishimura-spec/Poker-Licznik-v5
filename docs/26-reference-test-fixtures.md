@@ -70,3 +70,7 @@ Mapowanie wiele-do-wielu w przyszłym dokumencie 18; rodziny FIN/LIFE/COR/CAN, S
 - DEC-306: 12 przypadków PWA offline, cache, aktualizacji, zapisu i mobilnych.
 - DEC-307: Mapowanie do 621 scenariuszy w dokumencie 18.
 - DEC-308: 100% obowiązkowych fixtures, minimum 95% linii, zero Critical/High, kontrola zmian oczekiwań.
+
+
+## RTM — DEC-309–328
+Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logicznych. Zasady RTM: [18](18-requirements-traceability-matrix.md). Szczegółowe mapowanie i luki pozostają otwarte; G1 niezaliczona. Nie rozpoczynać implementacji.

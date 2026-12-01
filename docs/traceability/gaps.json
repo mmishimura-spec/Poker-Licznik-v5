@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "complete": false,
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "title": "Pełne schematy zagnieżdżone",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-002",
+      "title": "Dokładna projekcja recoveryStateHash",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-003",
+      "title": "Kompletne wektory kryptograficzne",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-004",
+      "title": "Dokładny generator PCG32",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-005",
+      "title": "Kompletne fixtures JSON",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-006",
+      "title": "Niezależna weryfikacja GOLDEN",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-007",
+      "title": "Szczegółowe mapowanie decyzji",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-008",
+      "title": "Szczegółowe mapowanie 621 testów",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-009",
+      "title": "Audyt spójności dokumentów",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-010",
+      "title": "Plan zadań Codex",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-011",
+      "title": "Bezpieczne zakończenie długiej gry przy limitach rekordów",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-012",
+      "title": "Wybór hostingu TEST/PROD",
+      "status": "OPEN"
+    }
+  ]
+}

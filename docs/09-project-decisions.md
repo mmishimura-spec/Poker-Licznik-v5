@@ -312,3 +312,28 @@ Korekta DEC-120 zatwierdzona przez użytkownika: minimum zmienione z 1 na 5 gros
 - DEC-308: 100% obowiązkowych fixtures, minimum 95% linii, zero Critical/High, kontrola zmian oczekiwań.
 
 [26 – Fixtures](26-reference-test-fixtures.md)
+
+
+## RTM — DEC-309–328
+- DEC-309: Model RTM: dwukierunkowe powiązania decyzji, wymagań, modułów, testów, fixtures i dowodów.
+- DEC-310: Identyfikatory: odrębne REQ, MOD, AC, EVD i GAP bez zmiany istniejących ID.
+- DEC-311: 25 logicznych modułów odpowiedzialności.
+- DEC-312: Relacje wiele-do-wielu.
+- DEC-313: Obowiązkowe referencje do decyzji i dokumentacji.
+- DEC-314: Zachowanie historii i jawny zakres zastąpienia decyzji.
+- DEC-315: Wszystkie pola wymagania z rozdziału 5.
+- DEC-316: Critical, High, Medium, Low.
+- DEC-317: 11 metod weryfikacji z rozdziału 9.
+- DEC-318: SPECIFIED–ACCEPTED oraz BLOCKED, FAILED, SUPERSEDED.
+- DEC-319: Dowody związane z commitem i wersjami danych.
+- DEC-320: Unieważnianie dowodów po zmianach wpływających na wymaganie.
+- DEC-321: Markdown oraz katalogi JSON.
+- DEC-322: Poza bazą produkcyjną, 19 tabel.
+- DEC-323: 12 kontroli RTM-I01–RTM-I12.
+- DEC-324: Dashboard postępu oparty na RTM.
+- DEC-325: Sześć bram G0–G5.
+- DEC-326: Jawny rejestr GAP i zakaz nieudokumentowanych założeń.
+- DEC-327: 621 scenariuszy bez sztucznego zwiększania liczby.
+- DEC-328: Zamknięcie wymaganych luk i audyt spójności przed implementacją.
+
+Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logicznych. Zasady RTM: [18](18-requirements-traceability-matrix.md). Szczegółowe mapowanie i luki pozostają otwarte; G1 niezaliczona. Nie rozpoczynać implementacji.

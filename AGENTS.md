@@ -22,3 +22,7 @@ Szczegółowy zatwierdzony kontrakt: [24](docs/24-chip-allocation-solver-specifi
 DEC-245–280: czytaj docs/25-nested-data-contracts-and-validation.md. Zod strict/z.infer, V0–V6, 19 tabel, procenty dziesiętne, dokładne ułamki, 96 NC/24 NC-I, 95% linii i krytyczne gałęzie. Zamknąć otwarte kontrakty przed implementacją.
 
 DEC-281–308: czytaj docs/26-reference-test-fixtures.md. Niezależne oracle, syntetyczne dane TEST, pełne UUID v4, zakaz automatycznej zmiany oczekiwań, 100% obowiązkowych fixtures. Bez implementacji.
+
+
+## RTM — DEC-309–328
+Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logicznych. Zasady RTM: [18](docs/18-requirements-traceability-matrix.md). Szczegółowe mapowanie i luki pozostają otwarte; G1 niezaliczona. Nie rozpoczynać implementacji.

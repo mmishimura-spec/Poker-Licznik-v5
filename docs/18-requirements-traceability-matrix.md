@@ -1,0 +1,122 @@
+# 18 — Requirements Traceability Matrix (RTM)
+Status: zasady zatwierdzone DEC-309–328. Szczegółowe mapowanie niekompletne. 328 decyzji, 621 scenariuszy (liczba bazowa do uzgodnienia z katalogiem), 19 tabel. Bez implementacji.
+## 1–2. Cel i identyfikatory
+Dwukierunkowe relacje wiele-do-wielu DEC → REQ → MOD → test → RF → AC → EVD → audyt. REQ, MOD, AC, EVD, GAP to identyfikatory dokumentacyjne, nie rekordy biznesowe. Zachować istniejące ID i DEC-137.
+## 3. Moduły
+- MOD-INIT: Inicjalizacja
+- MOD-PLAYER: Gracze
+- MOD-FIN: Księga
+- MOD-GAME: Rozgrywka
+- MOD-CHIP: Żetony
+- MOD-SOL: Solver
+- MOD-VAL: Walidator przydziałów
+- MOD-CASH: Kasa
+- MOD-COR: Korekty
+- MOD-REC: Odzyskiwanie
+- MOD-DB: Integralność
+- MOD-CON: Kontrakty
+- MOD-AUD: Audyt
+- MOD-BK: Backup
+- MOD-TR: Transfer
+- MOD-MIG: Migracje
+- MOD-CRY: Kryptografia
+- MOD-LOCK: Współbieżność
+- MOD-STAT: Statystyki
+- MOD-EXP: Eksport
+- MOD-SET: Ustawienia
+- MOD-UI: Interfejs
+- MOD-PWA: Offline i aktualizacje
+- MOD-DEP: CI/CD
+- MOD-QA: Kontrola jakości
+## 4. Źródła
+DEC-001–025: 01/02; 026–038: 03/05/10; 039–048: 06/07/08; 049–058: 13/15; 059–068: 14; 069–082: 17; 083–099: 16; 100–117: 19; 118–136: 20; 137–160: 21; 161–186: 22; 187–214: 23; 215–244: 24; 245–280: 25; 281–308: 26; 309–328: 18. Zachować historię i dokładny zakres zastąpienia (DEC-111 zastępuje 006/025/076 w zakresie dopuszczenia rozliczenia).
+## 5. Struktura wymagania
+requirementId, title, description, decisionRefs, sourceRefs, primaryModule, relatedModules, priority, riskLevel, testRefs, fixtureRefs, acceptanceRefs, verificationMethod, status, supersededBy, evidenceRefs.
+## 6. Początkowa macierz finansowa (do weryfikacji)
+| REQ | Nazwa | DEC | Testy | Fixtures |
+|---|---|---|---|---|
+| REQ-FIN-001 | Podwójny zapis | 037,049 | FT01,DI21,DI22 | RF-FIN-010 |
+| REQ-FIN-002 | Bilans CASH | 050 | FT27,DI25 | RF-FIN-010 |
+| REQ-FIN-003 | Finansowanie z rezerwy | 019,051 | FT04,FT05 | RF-FIN-001,RF-FIN-003 |
+| REQ-FIN-004 | Nadwyżka w rezerwie | 020,051 | FT03,FT07 | RF-FIN-002,RF-FIN-004 |
+| REQ-FIN-005 | Rebuy z rezerwy | 052 | FT08 | RF-FIN-005 |
+| REQ-FIN-006 | Zakaz samodzielnej wpłaty | 053 | FT31 | RF-FIN-009 |
+| REQ-FIN-007 | Wypłata w groszach | 004,138 | ST16 | RF-FIN-006,RF-FIN-016 |
+| REQ-FIN-008 | Blokada nadmiernej wypłaty | 004 | FT12 | RF-FIN-007 |
+| REQ-FIN-009 | Blokada wypłaty podczas gry | 005,024 | FT13,SM03 | RF-FIN-008 |
+| REQ-FIN-010 | Zerowanie puli | 049,050 | FT10 | RF-FIN-010 |
+| REQ-FIN-011 | Idempotencja | 148 | FT20,DI45,DI46 | RF-FIN-011,RF-FIN-012 |
+| REQ-FIN-012 | Atomowość | 157 | FT21,DI37 | RF-FIN-015 |
+| REQ-FIN-013 | Bezpieczna arytmetyka | 138,154 | FT22,DI18 | RF-FIN-017 |
+| REQ-FIN-014 | Niezmienność księgi | 149 | FT30,DI26 | RF-COR-001 |
+| REQ-FIN-015 | Kontrola rewizji | 147 | FT23,DI41 | RF-FIN-013,RF-FIN-014 |
+## 7. Krytyczne wymagania
+| Reguła | DEC | Testy | Fixture |
+|---|---|---|---|
+| Kolory blokują rozliczenie |111|CE18 AR28 AR29 DI33 CX48|RF-CHIP-001|
+| Brak automatycznego resetu |153|DI19 TR58|RF-PWA-008|
+| Stara generacja blokowana |146–147|DI53 TR04|RF-BK-020|
+| Bez ponownego pobrania gotówki |062,100–103|AR03 SM10|RF-REC-001|
+| Źródło RETIRED przed aktywacją |166|TR09 TR26|RF-TR-001/006|
+| Brak reaktywacji RETIRED |166–168|TR10|RF-TR-013|
+| Korekta bez podwójnego wyniku |007,200|FT16 ST47|RF-COR-001|
+| Brak mieszanych wersji |183|TR70 DR36|RF-PWA-003/004|
+Każde stanowi samodzielną blokadę PROD. Mapowania początkowe, wymagają sprawdzenia semantycznego.
+## 8–9. Ryzyko i weryfikacja
+Critical: utrata/uszkodzenie danych; High: integralność/bezpieczeństwo; Medium: funkcjonalność; Low: ograniczony wpływ. Ryzyko wymagania odrębne od klasyfikacji błędu.
+UNIT, INTEGRATION, E2E, PROPERTY, ORACLE, FAULT_INJECTION, SECURITY, BENCHMARK, PHYSICAL_DEVICE, INSPECTION, MANUAL.
+## 10–11. Statusy i dowody
+SPECIFIED → MAPPED → IMPLEMENTED → VERIFIED → AUDITED → ACCEPTED; BLOCKED, FAILED, SUPERSEDED. Dowód: test, fixture i jego wersja, commit, schemat, kontrakt, środowisko, data, wynik, wartości rzeczywiste, raport; dla urządzeń model/OS/przeglądarka. Zmiany wpływające na wymaganie unieważniają dowód. Brak dowodu nie oznacza zaliczenia.
+## 12–13. Raportowanie i format
+Dashboard: liczba decyzji, wykonane i zaliczone testy, moduły, kompletność RTM, gotowość PROD. Początkowo 0 wykonanych/zaliczonych, 0 implementacji. docs/traceability/{requirements,decisions,test-catalog,fixture-catalog,acceptance,gaps}.json. Poza IndexedDB. Katalogi do uzupełnienia; nie deklarować kompletności.
+## 14. Kontrole
+- RTM-I01: Decyzje bez przypisania lub uzasadnienia = 0.
+- RTM-I02: Wymagania bez źródła = 0.
+- RTM-I03: Wymagania bez modułu = 0.
+- RTM-I04: Wymagania bez metody weryfikacji = 0.
+- RTM-I05: Nieistniejące referencje = 0.
+- RTM-I06: Duplikaty ID = 0.
+- RTM-I07: Nierozstrzygnięte sprzeczności = 0.
+- RTM-I08: Obowiązkowe testy bez mapowania = 0.
+- RTM-I09: Krytyczne wymagania bez kryteriów odbioru = 0.
+- RTM-I10: Niewykonane obowiązkowe testy przed PROD = 0.
+- RTM-I11: Nieaktualne dowody przed PROD = 0.
+- RTM-I12: Otwarte Critical/High przed PROD = 0.
+Kontrole dokumentacji/procesu nie zwiększają liczby 621.
+## 15. Bramy
+G0 zatwierdzenie projektu; G1 gotowość implementacyjna (RTM, zamknięte kontrakty, fixtures, audyt spójności); G2 implementacja i integracja; G3 odbiór TEST (regresja, awarie, bezpieczeństwo, benchmarki); G4 niezależny audyt, fizyczne urządzenia, zero Critical/High; G5 jawna zgoda właściciela na PROD. Obecnie przed G1.
+## 16. Luki
+- GAP-001: Pełne schematy zagnieżdżone — OPEN.
+- GAP-002: Dokładna projekcja recoveryStateHash — OPEN.
+- GAP-003: Kompletne wektory kryptograficzne — OPEN.
+- GAP-004: Dokładny generator PCG32 — OPEN.
+- GAP-005: Kompletne fixtures JSON — OPEN.
+- GAP-006: Niezależna weryfikacja GOLDEN — OPEN.
+- GAP-007: Szczegółowe mapowanie decyzji — OPEN.
+- GAP-008: Szczegółowe mapowanie 621 testów — OPEN.
+- GAP-009: Audyt spójności dokumentów — OPEN.
+- GAP-010: Plan zadań Codex — OPEN.
+- GAP-011: Bezpieczne zakończenie długiej gry przy limitach rekordów — OPEN.
+- GAP-012: Wybór hostingu TEST/PROD — OPEN.
+Zakaz samodzielnego zamykania luk przez nieudokumentowane założenia biznesowe. Weryfikacja obliczeń fixtures i dokładnych referencji pozostaje otwarta.
+## 17. Decyzje
+- DEC-309: Model RTM: dwukierunkowe powiązania decyzji, wymagań, modułów, testów, fixtures i dowodów.
+- DEC-310: Identyfikatory: odrębne REQ, MOD, AC, EVD i GAP bez zmiany istniejących ID.
+- DEC-311: 25 logicznych modułów odpowiedzialności.
+- DEC-312: Relacje wiele-do-wielu.
+- DEC-313: Obowiązkowe referencje do decyzji i dokumentacji.
+- DEC-314: Zachowanie historii i jawny zakres zastąpienia decyzji.
+- DEC-315: Wszystkie pola wymagania z rozdziału 5.
+- DEC-316: Critical, High, Medium, Low.
+- DEC-317: 11 metod weryfikacji z rozdziału 9.
+- DEC-318: SPECIFIED–ACCEPTED oraz BLOCKED, FAILED, SUPERSEDED.
+- DEC-319: Dowody związane z commitem i wersjami danych.
+- DEC-320: Unieważnianie dowodów po zmianach wpływających na wymaganie.
+- DEC-321: Markdown oraz katalogi JSON.
+- DEC-322: Poza bazą produkcyjną, 19 tabel.
+- DEC-323: 12 kontroli RTM-I01–RTM-I12.
+- DEC-324: Dashboard postępu oparty na RTM.
+- DEC-325: Sześć bram G0–G5.
+- DEC-326: Jawny rejestr GAP i zakaz nieudokumentowanych założeń.
+- DEC-327: 621 scenariuszy bez sztucznego zwiększania liczby.
+- DEC-328: Zamknięcie wymaganych luk i audyt spójności przed implementacją.

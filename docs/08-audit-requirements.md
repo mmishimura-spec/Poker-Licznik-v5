@@ -30,3 +30,7 @@ Szczegółowy zatwierdzony kontrakt: [24](24-chip-allocation-solver-specificatio
 Audyt ścisłych schematów, payloadów, V0–V6, domen hashy i bezpiecznego zakończenia długiej gry. Szczegóły: [25](25-nested-data-contracts-and-validation.md).
 
 DEC-281–308: niezależna weryfikacja fixtures i oracle, 100% obowiązkowych przypadków, zakaz automatycznej zmiany oczekiwań. [26](26-reference-test-fixtures.md).
+
+
+## RTM — DEC-309–328
+Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logicznych. Zasady RTM: [18](18-requirements-traceability-matrix.md). Szczegółowe mapowanie i luki pozostają otwarte; G1 niezaliczona. Nie rozpoczynać implementacji.

@@ -41,3 +41,7 @@ Specyfikacja 1.1 — etap dokumentacji. React/TypeScript/Dexie/PWA Offline First
 - [25-nested-data-contracts-and-validation.md](docs/25-nested-data-contracts-and-validation.md)
 
 - [26-reference-test-fixtures.md](docs/26-reference-test-fixtures.md)
+
+
+## RTM — DEC-309–328
+Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logicznych. Zasady RTM: [18](docs/18-requirements-traceability-matrix.md). Szczegółowe mapowanie i luki pozostają otwarte; G1 niezaliczona. Nie rozpoczynać implementacji.
