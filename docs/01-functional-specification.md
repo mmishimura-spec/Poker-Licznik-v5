@@ -17,7 +17,7 @@ Najpierw środki z kasy, potem proponowana dopłata do limitu. Dokupienia z reze
 Anulowanie bez osobnego rekordu gry, zachować ślad finansowy. Usunięcie uczestnika po wpisowym przed startem po rozliczeniu środków i żetonów. Powrót z podliczania przed rozliczeniem. Trwały zamiar, odzyskiwanie i blokada przy niepewności. Autosave przy zmianie, jedna instancja zapisująca, odroczona aktywacja aktualizacji, obowiązkowy backup przed migracją. [14](14-state-machine-specification.md).
 
 ## DEC-069–082
-Globalne rozdanie, profile start/dokupienie, częściowy start po akceptacji i dodatnie wydanie każdemu, cztery kategorie zapasu, inwentaryzacja i blokada nowej gry przy różnicy, progi per kolor, odzyskanie częściowego wydania. Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. Proponowane dynamiczne UI i dodawanie unikalnego nominału poza aktywną grą bez zmiany schematu; funkcja dodawania w pierwszym PROD i maksymalna liczba kolorów wymagają odrębnej akceptacji. Snapshoty historyczne pozostają niezmienne.
+Globalne rozdanie, profile start/dokupienie, częściowy start po akceptacji i dodatnie wydanie każdemu, cztery kategorie zapasu, inwentaryzacja i blokada nowej gry przy różnicy, progi per kolor, odzyskanie częściowego wydania. Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 1–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych. Snapshoty historyczne pozostają niezmienne.
 [17](17-chip-engine-specification.md).
 
 DEC-083–099: 5 lokalnych punktów i 5 zewnętrznych kopii bez dodatkowej retencji, weryfikacja obowiązkowych kopii, podgląd odtworzenia, specjalny tryb odzyskania aktywnej gry, kontrolowany transfer i awaryjne przejęcie.
@@ -25,3 +25,7 @@ DEC-083–099: 5 lokalnych punktów i 5 zewnętrznych kopii bez dodatkowej reten
 
 DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED. Kontrola gotówki przed/po grze, kwota lub nominały, zero tolerancji, blokada finansów przy nieznanej różnicy, odzyskiwanie częściowe.
 [19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).
+
+DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 1–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych.
+
+[20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).

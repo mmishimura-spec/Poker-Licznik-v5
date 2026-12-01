@@ -86,3 +86,7 @@ Minimum 95% pokrycia linii modułu backupu, walidacji i migracji. Testy niewykon
 
 Backup zachowuje wszystkie sześć statusów i historię kroków zamiaru; odtworzenie nie omija blokad DEC-100–117.
 [19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).
+
+Backup zachowuje wszystkie wersje zestawów, historyczne nominały i dynamiczne kolekcje; walidacja referencji i limitów według wersji.
+
+[20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).

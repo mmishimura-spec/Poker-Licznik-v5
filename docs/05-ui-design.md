@@ -11,3 +11,7 @@ Panel bezpieczeństwa: ostatnia zweryfikowana kopia i rewizja, niezabezpieczone 
 
 Kontrola gotówki przed/po grze, kwota lub nominały (w tym 500 zł); ekran odzyskiwania z planem, rzeczywistymi kwotami/ilościami i krokami, bez przycisku obejścia. DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED.
 [19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).
+
+Konfigurator 1–12 kolorów, archiwizacja, historia wersji, profile START 20/50/30 i REBUY, ostrzeżenia progów i nieudowodnionej optymalności.
+
+[20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).

@@ -20,7 +20,7 @@ cashReconciliations: id, expectedCashCents, actualCashCents, differenceCents, st
 DEC-059: brak osobnego rekordu anulowanej gry; zachować księgę i ślad audytowy. Kontrakt referencji anulowanej sesji do dopracowania przed implementacją. [14](14-state-machine-specification.md).
 
 chipInventories: id, chipSetId, chipSetVersion, expectedCounts, actualCounts, differences, status, reason, movementIds, createdAt, completedAt, revision.
-operationIntents.payload zawiera planowane i rzeczywiste ruchy; gameRevisions.snapshot zawiera wydane/zwrócone ilości; auditEvents rejestruje rozbieżności. Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. Proponowane dynamiczne UI i dodawanie unikalnego nominału poza aktywną grą bez zmiany schematu; funkcja dodawania w pierwszym PROD i maksymalna liczba kolorów wymagają odrębnej akceptacji. Snapshoty historyczne pozostają niezmienne.
+operationIntents.payload zawiera planowane i rzeczywiste ruchy; gameRevisions.snapshot zawiera wydane/zwrócone ilości; auditEvents rejestruje rozbieżności. Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 1–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych. Snapshoty historyczne pozostają niezmienne.
 [17](17-chip-engine-specification.md).
 
 backupHistory: id, backupType, databaseRevision, schemaVersion, createdAt, exportedAt, verifiedAt, checksum, status, fileSize, environment.
@@ -30,3 +30,7 @@ metadata: dodatkowo databaseId, installationId, authorityEpoch, authorityStatus,
 
 DEC-115: operationIntents rozszerzyć o plannedCashInCents, plannedCashOutCents, actualCashInCents, actualCashOutCents, plannedChipMovements, actualChipMovements, cashBeforeCents, recoverySteps, resolutionType, committedTransactionIds, confirmedAt; nieznane wartości null. cashReconciliations: denominationCounts, causeCode, resolutionType, operationIntentIds, finalExpectedCashCents, finalActualCashCents. chipInventories: causeCodes, operationIntentIds, finalCounts. Jeden aktywny zamiar; indeksy do dopracowania. Nadal 19 tabel.
 [19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).
+
+DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 1–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych. chipSets: id wersji, chipSetId, version, previousVersionId, colors, createdAt, changeReason, configurationHash. Dynamiczne kolekcje i historyczne nominały, 19 tabel.
+
+[20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).

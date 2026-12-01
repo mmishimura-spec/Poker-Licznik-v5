@@ -135,3 +135,56 @@ Testy niewykonane. Cele RPO/RTO, retencja 5/5 i dodatkowe kontrole według 16.
 - AR40: Odzyskiwanie offline na iPadOS/iOS/Android.
 Minimum 95% pokrycia linii procedur awaryjnych, wszystkie AR wymagane. Testy niewykonane. DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED.
 [19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).
+
+## CX — DEC-118–136
+- CX01: Inicjalizacja 5 kolorów.
+- CX02: Dodanie szóstego bez migracji.
+- CX03: Rozbudowa do 12.
+- CX04: Blokada trzynastego aktywnego.
+- CX05: Granice nominału 1–10000 gr.
+- CX06: Duplikat nominału blokowany.
+- CX07: Duplikat nazwy blokowany.
+- CX08: Trwałe ID.
+- CX09: Zmiana nominału tworzy wersję.
+- CX10: Historia niezmienna.
+- CX11: Archiwizacja.
+- CX12: Ponowna aktywacja.
+- CX13: Blokada zmian w grze.
+- CX14: Blokada zmian w korekcie.
+- CX15: Blokada przy oczekującej operacji.
+- CX16: Backup/restore 12 kolorów.
+- CX17: Korekta starszej wersji.
+- CX18: Inwentaryzacja rozszerzonego zestawu.
+- CX19: Dokładne rozdanie 2 graczy.
+- CX20: Dokładne rozdanie 12 graczy.
+- CX21: Globalne rozwiązanie mimo porażki greedy.
+- CX22: Sprawiedliwe częściowe rozdanie.
+- CX23: Różne cele.
+- CX24: Maksymalizacja minimum proporcji.
+- CX25: Minimalizacja różnic struktury.
+- CX26: Zero dla gracza blokuje start.
+- CX27: Profil START.
+- CX28: Profil REBUY.
+- CX29: Poprawna ręczna zmiana.
+- CX30: Niepoprawna ręczna zmiana odrzucona.
+- CX31: Zapas poniżej progu.
+- CX32: Brak małych nominałów.
+- CX33: Nieosiągalna kwota.
+- CX34: Jeden aktywny nominał.
+- CX35: 12 nominałów.
+- CX36: Porównanie z niezależnym pełnym przeszukiwaniem małych przypadków.
+- CX37: Limit 5 s.
+- CX38: Anulowanie.
+- CX39: Ponowienie.
+- CX40: Nieaktualna rewizja.
+- CX41: Awaria Workera.
+- CX42: Zamknięcie podczas obliczeń.
+- CX43: Deterministyczność zakończonych obliczeń.
+- CX44: Losowe konfiguracje.
+- CX45: Overflow.
+- CX46: Wydajność maksymalnej konfiguracji.
+- CX47: Offline iPadOS/iOS/Android.
+- CX48: Rozliczenie wszystkich kolorów zgodnie z DEC-111.
+Wszystkie CX obowiązkowe, minimum 95% pokrycia linii silnika; testy niewykonane.
+
+[20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).

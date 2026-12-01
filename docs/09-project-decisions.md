@@ -45,7 +45,7 @@ Otwarte: hosting, szczegółowa procedura odzyskiwania po fizycznym przepływie 
 - DEC-080: chipInventories; 17 tabel.
 - DEC-081: 5 sekund na próbę, anulowanie i ponowienie.
 - DEC-082: Minimum 95% pokrycia linii silnika żetonów.
-Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. Proponowane dynamiczne UI i dodawanie unikalnego nominału poza aktywną grą bez zmiany schematu; funkcja dodawania w pierwszym PROD i maksymalna liczba kolorów wymagają odrębnej akceptacji. Snapshoty historyczne pozostają niezmienne.
+Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 1–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych. Snapshoty historyczne pozostają niezmienne.
 [17](17-chip-engine-specification.md).
 
 ## DEC-083–099 zatwierdzone
@@ -89,3 +89,27 @@ Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszo
 - DEC-117: Minimum 95% pokrycia linii oraz wszystkie wymagane scenariusze AR.
 DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczenia: zgodność wartości nie wystarcza. Rozliczenie blokowane do pełnego uzgodnienia ilości każdego koloru; samo uzasadnienie nie odblokowuje. Zachować obowiązek inwentaryzacji po wykryciu różnicy. Nie stosować SETTLEMENT_CLOSE_UNVERIFIED.
 [19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).
+
+## DEC-118–136 zatwierdzone
+- DEC-118: Dodawanie nowych kolorów od pierwszego PROD.
+- DEC-119: Maksymalnie 12 aktywnych kolorów.
+- DEC-120: Nominały 1–10000 groszy.
+- DEC-121: Unikalne aktywne nominały.
+- DEC-122: Archiwizacja z zachowaniem historii.
+- DEC-123: Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych.
+- DEC-124: Niezmienne wersje i migawki przypisane do gier.
+- DEC-125: Korekta na oryginalnej wersji, blokada przy nieuzgadnialnych ruchach.
+- DEC-126: Optymalizacja leksykograficzna P0–P7.
+- DEC-127: Maksymalizacja najniższego stopnia realizacji, następnie łącznej wartości.
+- DEC-128: Minimalizacja różnic struktury między graczami.
+- DEC-129: START: konfigurowalne proporcje wartości 20/50/30.
+- DEC-130: REBUY: minimalizacja liczby żetonów przy zachowaniu pełnej wartości.
+- DEC-131: Miękkie progi konfigurowalne, domyślnie 20%.
+- DEC-132: Częściowy wynik bez dowodu optymalności po ostrzeżeniu i akceptacji.
+- DEC-133: Deterministyczne remisy z rotacją kolejności graczy między grami.
+- DEC-134: Rozszerzenie istniejących struktur, 19 tabel.
+- DEC-135: Cele wydajnościowe do weryfikacji testami.
+- DEC-136: Wszystkie 48 CX i minimum 95% pokrycia linii silnika.
+DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 1–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych.
+
+[20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).

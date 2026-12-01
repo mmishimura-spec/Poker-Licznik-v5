@@ -86,3 +86,7 @@ operationIntents: zachować dotychczasowe pola; plannedCashInCents, plannedCashO
 - AR39: Losowe awarie: niezmienniki.
 - AR40: Odzyskiwanie offline na iPadOS/iOS/Android.
 Minimum 95% pokrycia linii procedur awaryjnych; wszystkie AR obowiązkowe. Dodatkowo sprawdzić jeden aktywny zamiar, obowiązkową kontrolę przed/po grze, brak obejścia DEC-111 w korekcie i ponowną awarię każdego kroku fizycznego. Testy niewykonane.
+
+Uzgadnianie i odzyskiwanie obejmuje wszystkie colorId z właściwej migawki i rzeczywiste ilości, bez stałej liczby kolorów; DEC-111 bez zmian.
+
+[20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).

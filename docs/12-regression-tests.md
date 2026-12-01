@@ -19,3 +19,7 @@ P1: timeout obejmuje ciało odpowiedzi nawigacji.
 P3: zawieszony version.json nie blokuje przyszłych kontroli.
 Dodatkowo fizyczny iPad: edycja podczas aktualizacji, wymuszone zamknięcie standalone wokół commit. Wszystkie przypadki syntetyczne; szczegółowe fixture odtworzyć z audytu przed implementacją.
 [19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).
+
+F3: globalny przypadek 50/40/30 gr według 20, timeout nie jest niewykonalnością. F2: wszystkie dynamiczne kolory zgodne przed rozliczeniem.
+
+[20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).
