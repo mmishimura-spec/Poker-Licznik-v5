@@ -210,3 +210,6 @@ Właściwości: zwiększenie zapasu nie pogarsza optimum finansowego P1–P3 (le
 - DEC-244: 84 SV, 20 SOL-I, 20 AV, 95% linii i krytyczne gałęzie.
 ## Otwarte przed implementacją
 Dokładne zagnieżdżone schematy, jednostki pracy, formalna poprawność granic, urządzenia i pomiary. Nie rozpoczynać implementacji bez polecenia.
+
+## DEC-245–280
+DEC-253: procenty dziesiętne 0–100, dokładne ułamki bez float w ceil i porównaniach. Wersjonowane komunikaty i workUnitVersion=1; P0–P7 bez zmian. Szczegóły: [25](25-nested-data-contracts-and-validation.md).

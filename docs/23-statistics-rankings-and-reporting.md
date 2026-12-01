@@ -253,3 +253,6 @@ Cele pojemności: 1000 graczy, 10000 gier, 12 uczestników, 120000 wyników, 250
 | CSV | 1 s | 10 s |
 | JSON | 1 s | 10 s |
 Web Worker dla dużych zbiorów, mapy ID, bez wielokrotnego skanowania księgi per gracz, wirtualizacja tabel, anulowanie starych obliczeń. Urządzenia referencyjne i metodyka pomiaru do ustalenia; cele niezweryfikowane.
+
+## DEC-245–280
+Agregaty jako ciągi groszy, dokładne ułamki, jawne null z przyczyną, HALF_AWAY_FROM_ZERO tylko prezentacja, średnia od pierwszej gry, pseudonimizacja bez trwałych ID. Szczegóły: [25](25-nested-data-contracts-and-validation.md).

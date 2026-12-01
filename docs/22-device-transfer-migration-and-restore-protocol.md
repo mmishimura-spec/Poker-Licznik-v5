@@ -156,3 +156,6 @@ Wszystkie TR, DR i DI obowiązkowe. Minimum 95% pokrycia linii modułów. Vitest
 - DEC-186: Wszystkie 72 TR oraz minimum 95% pokrycia linii modułów.
 ## 21. Otwarte kontrakty
 Dokładne schematy podpisywanych pakietów, format podpisu i odcisku, wektory kryptograficzne, zakres recoveryStateHash i wyłączenia samoreferencji, trwałość RETIRED niezależnie od restore, atomowość granicy magazynów technicznych, bezpieczny fallback dzierżawy, typy zagnieżdżone, referencje do zewnętrznych kopii i autoryzacja wznowienia wymagają doprecyzowania przed kodem. Nie obiecywać globalnej wyłączności offline ani trwałości pamięci PWA. Limity RAM/pojemności i RPO/RTO niezweryfikowane.
+
+## DEC-245–280
+Typowany manifest, cztery pakiety, P1363 64B Base64, JWK P-256; dokładne warianty i wykluczenia recoveryStateHash do finalizacji. Szczegóły: [25](25-nested-data-contracts-and-validation.md).
