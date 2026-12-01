@@ -1,0 +1,162 @@
+# 27 – Szczegółowe kontrakty danych
+DEC-329–376 zatwierdzone. 19 tabel, 621 testów. Dokumentacja bez implementacji.
+## 27A–B: zasady i finanse
+- DEC-329: Jedno normatywne źródło każdej struktury, pełna definicja pól.
+- DEC-330: Procenty maksymalnie cztery miejsca po przecinku, dokładna arytmetyka ułamkowa.
+- DEC-331: Jawne null dla wartości nieznanych lub niedotyczących operacji.
+- DEC-332: Rozdzielenie publicznych poleceń domenowych od wewnętrznych zapisów księgowych.
+- DEC-333: Jednoznaczne zasady zer, null, unikalności i kompletności kolorów.
+- DEC-334: Rozłączne warianty PERCENT i COUNT.
+- DEC-335: Rozróżnienie nieznanego wykonania od potwierdzonego braku wykonania.
+- DEC-336: Ścisły kontrakt per klucz oraz klasyfikacja biznesowa lub techniczna.
+- DEC-337: Brak ustawień umożliwiających wyłączenie obowiązkowych blokad.
+- DEC-338: Wszystkie kontrakty powiązane z istniejącymi wymaganiami i testami, bez zwiększania liczby 621.
+- DEC-339: Rozdzielenie polecenia, planu, zamiaru, zapisów księgowych i wyniku.
+- DEC-340: Typowany OPENING_BALANCE z rzeczywistą gotówką, rezerwami i inwentaryzacją.
+- DEC-341: Silnik wylicza wykorzystanie rezerwy, wkład i nadwyżkę.
+- DEC-342: Rozłączne źródła CASH i RESERVE; statystyki według rzeczywistego wkładu.
+- DEC-343: CARRY_IN, RESERVE_TRANSFER i REVERSAL wyłącznie w zatwierdzonych procesach domenowych.
+- DEC-344: Kwoty rzeczywiste z obserwacji fizycznych; zwrot powiązany ze źródłem finansowania.
+- DEC-345: Typowane liczenie uczestników, wyliczenie wartości przez silnik, pełna zgodność kolorów.
+- DEC-346: Decyzje o zwrocie lub zachowaniu gotówki powiązane ze zdarzeniami finansowania.
+- DEC-347: METADATA_ONLY, RECORD_CORRECTION, PHYSICAL_CORRECTION.
+- DEC-348: Plan korekty generowany przez silnik z różnic migawek, bez zbędnych księgowań.
+- DEC-349: Pełny GameSnapshotV1.
+- DEC-350: Jawne flagi kompletności wyliczane i sprawdzane przez walidator.
+- DEC-351: Tylko skuteczne finansowanie aktualnej rewizji w migawce.
+- DEC-352: GameTotals wyliczane i niezależnie weryfikowane.
+- DEC-353: VERIFIED, UNVERIFIED, PENDING; zakończona gra operacyjna wyłącznie VERIFIED.
+- DEC-354: Ścisła unia COMMITTED, ALREADY_COMMITTED, REJECTED, RECOVERY_REQUIRED.
+Normatywne kontrakty bazowe w 25; precyzja procentów maks. 4 miejsca. BUY_IN: A>0, A<=min(L,B+D), carry=min(B,A), reserveAfter=B+D-A. Publiczne polecenia nie przyjmują pozycji księgowych. Korekta ewidencyjna nie oznacza fizycznego przepływu. GameSnapshotV1 i FundingEvent według 25; kompletność flag openingKnown, rebuyKnown, totalContributionKnown, finalValueKnown, finalChipsKnown, netResultKnown, fundingDetailsKnown. GameTotals: participantCount, openingContributionCents, rebuyContributionCents, totalContributionCents, finalValueCents, netResultCents, rebuyCount; historyczne nieznane null. Weryfikacja status VERIFIED/UNVERIFIED/PENDING, source OPERATIONAL_LEDGER/HISTORICAL_MANUAL. Szczegółowe typy dowodów i finansowanie po korekcie pozostają otwarte.
+## 27C: audyt
+- DEC-355: 14 logicznych kategorii zdarzeń.
+- DEC-356: AuditEventV1 ze ścisłym payloadem i kontekstem generacji, rewizji i uprawnień.
+- DEC-357: 92 typy zdarzeń, zachowanie zatwierdzonych nazw.
+- DEC-358: Zapis audytu wyłącznie przez warstwę domenową.
+- DEC-359: Typowane payloady finansowe z referencjami do transakcji, ruchów i zmian sald.
+- DEC-360: Trwałe SESSION_CREATED i SESSION_CANCELLED.
+- DEC-361: Audyt pełnej zgodności kolorów, zamknięcia puli i obowiązku kontroli gotówki.
+- DEC-362: Powiązanie poprzedniej i nowej rewizji, odwróceń oraz rzeczywistych przepływów.
+- DEC-363: Audyt wszystkich trwałych przejść statusu zamiaru.
+- DEC-364: Niezmienna historia obserwacji i kroków odzyskiwania.
+- DEC-365: Zachowanie pierwotnych różnic i potwierdzonych wyników końcowych.
+- DEC-366: Hash źródłowej migawki sprzed BACKUP_GENERATED.
+- DEC-367: Kontynuacja przywróconego łańcucha z referencją do poprzedniej gałęzi.
+- DEC-368: Typowane zdarzenia powiązane z pakietami i zmianami uprawnień.
+- DEC-369: SHA-256 z domeną PL5:AUDIT_EVENT:1, pełne zdarzenie bez eventHash.
+- DEC-370: Kolejność technicalRevision i sequenceInCommit; sequenceInCommit od zera w transakcji, rewizja techniczna narastająca.
+- DEC-371: Błąd zapisu wymaganego audytu wycofuje transakcję biznesową.
+- DEC-372: Bez audytu każdego autosave, odczytu, kliknięcia i kroku solvera.
+- DEC-373: Zakaz zapisu haseł, kluczy prywatnych i poufnych danych diagnostycznych.
+- DEC-374: Pełna historia bez automatycznego usuwania; milion zdarzeń jako cel pojemnościowy.
+- DEC-375: Dziennik audytowy tylko do odczytu, filtrowanie i stronicowanie.
+- DEC-376: Rozszerzenie parametrów istniejących testów bez zwiększania liczby 621.
+AuditEventV1: id,eventSchemaVersion=1,eventKey,eventType,databaseId,installationId,dataGenerationId,authorityEpoch,businessRevision,technicalRevision,sequenceInCommit,correlationId,occurredAt,sessionId|null,playerId|null,operationIntentId|null,payload,previousEventHash|null,eventHash. UUID v4, rewizje całkowite, UTC, SHA256. Kategoria po typie. Hash PL5:AUDIT_EVENT:1 + LF + JCS bez eventHash. CAS głowy; atomowość. Nie zapisywać do uszkodzonej bazy na siłę.
+### SYS
+- DATABASE_INITIALIZED
+- DATA_INTEGRITY_FAILED
+- DATA_INTEGRITY_RESTORED
+- SAFETY_LOCK_ACTIVATED
+- SAFETY_LOCK_RESOLVED
+### PLR
+- PLAYER_CREATED
+- PLAYER_RENAMED
+- PLAYER_ARCHIVED
+- PLAYER_REACTIVATED
+### SES
+- SESSION_CREATED
+- SESSION_PLAYER_ADDED
+- SESSION_PLAYER_REMOVED
+- SESSION_STARTED
+- SESSION_COUNTING_STARTED
+- SESSION_SETTLED
+- SESSION_CANCELLED
+- HISTORICAL_GAME_RECORDED
+- HISTORICAL_GAME_VERIFIED
+### FIN
+- OPENING_BALANCE_COMMITTED
+- BUY_IN_COMMITTED
+- REBUY_COMMITTED
+- CARRY_IN_COMMITTED
+- RESERVE_TRANSFER_COMMITTED
+- CASH_WITHDRAWAL_COMMITTED
+- REFUND_COMMITTED
+- LEDGER_REVERSAL_COMMITTED
+### CHP
+- CHIP_SET_CREATED
+- CHIP_SET_VERSION_CREATED
+- CHIP_COLOR_ADDED
+- CHIP_COLOR_ARCHIVED
+- CHIP_ALLOCATION_ACCEPTED
+- CHIP_EXCHANGE_COMMITTED
+- CHIP_STOCK_ADDED
+- CHIP_STOCK_REMOVED
+- CHIP_STOCK_DISABLED
+- CHIP_STOCK_ENABLED
+- CHIP_STOCK_MISSING
+- CHIP_STOCK_FOUND
+- CHIP_INVENTORY_ADJUSTED
+### COR
+- CORRECTION_STARTED
+- CORRECTION_CANCELLED
+- CORRECTION_COMMITTED
+### INT
+- INTENT_PREPARED
+- INTENT_PHYSICAL_CONFIRMED
+- INTENT_RECOVERY_REQUIRED
+- INTENT_COMMITTED
+- INTENT_CANCELLED
+- INTENT_RESOLVED_PARTIAL
+- INTENT_RECOVERY_AUTHORIZED
+### REC
+- RECOVERY_STARTED
+- RECOVERY_OBSERVATION_RECORDED
+- RECOVERY_STEP_PREPARED
+- RECOVERY_STEP_CONFIRMED
+- RECOVERY_STEP_CANCELLED
+- RECOVERY_COMPLETED
+- RECOVERY_BLOCKED
+### RCN
+- CASH_RECONCILIATION_STARTED
+- CASH_COUNT_RECORDED
+- CASH_MISMATCH_DETECTED
+- CASH_MISMATCH_RESOLVED
+- CASH_SHORTAGE_REPLENISHED
+- CASH_RECONCILIATION_COMPLETED
+- CHIP_INVENTORY_STARTED
+- CHIP_INVENTORY_COUNT_RECORDED
+- CHIP_MISMATCH_DETECTED
+- CHIP_MISMATCH_RESOLVED
+- CHIP_INVENTORY_COMPLETED
+### BAK
+- BACKUP_GENERATED
+- BACKUP_EXPORTED
+- BACKUP_VERIFIED
+- BACKUP_FAILED
+- LOCAL_BACKUP_ROTATED
+### RST
+- RESTORE_STARTED
+- RESTORE_COMPLETED
+- RESTORE_FAILED
+- RESTORE_CANCELLED
+### TRF
+- TRANSFER_REQUESTED
+- TRANSFER_LOCKED
+- TRANSFER_TARGET_READY
+- DEVICE_RETIRED
+- DEVICE_ACTIVATED
+- TRANSFER_COMPLETED
+- TRANSFER_CANCELLED
+- EMERGENCY_TAKEOVER
+### MIG
+- MIGRATION_STARTED
+- MIGRATION_COMPLETED
+- MIGRATION_FAILED
+- APP_UPDATE_ACTIVATED
+- APP_ROLLBACK_ACTIVATED
+### CFG
+- BUSINESS_SETTING_CHANGED
+- TECHNICAL_SETTING_CHANGED
+- STATISTICS_EXPORTED
+## Status
+Katalog 92 nazw zweryfikowany strukturalnie. Pełne ścisłe payloady wszystkich typów nadal otwarte; GAP-001 i G1 niezamknięte. Nie uznawać tego skrótu za pełną specyfikację 27A–C. 27D–G oczekują.

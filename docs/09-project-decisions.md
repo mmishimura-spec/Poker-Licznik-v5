@@ -380,3 +380,54 @@ Korekta DEC-120 zatwierdzona przez użytkownika: minimum zmienione z 1 na 5 gros
 - DEC-328: Zamknięcie wymaganych luk i audyt spójności przed implementacją.
 
 Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logicznych. Zasady RTM: [18](18-requirements-traceability-matrix.md). Szczegółowe mapowanie i luki pozostają otwarte; G1 niezaliczona. Nie rozpoczynać implementacji.
+
+## DEC-329–376
+- DEC-329: Jedno normatywne źródło każdej struktury, pełna definicja pól.
+- DEC-330: Procenty maksymalnie cztery miejsca po przecinku, dokładna arytmetyka ułamkowa.
+- DEC-331: Jawne null dla wartości nieznanych lub niedotyczących operacji.
+- DEC-332: Rozdzielenie publicznych poleceń domenowych od wewnętrznych zapisów księgowych.
+- DEC-333: Jednoznaczne zasady zer, null, unikalności i kompletności kolorów.
+- DEC-334: Rozłączne warianty PERCENT i COUNT.
+- DEC-335: Rozróżnienie nieznanego wykonania od potwierdzonego braku wykonania.
+- DEC-336: Ścisły kontrakt per klucz oraz klasyfikacja biznesowa lub techniczna.
+- DEC-337: Brak ustawień umożliwiających wyłączenie obowiązkowych blokad.
+- DEC-338: Wszystkie kontrakty powiązane z istniejącymi wymaganiami i testami, bez zwiększania liczby 621.
+- DEC-339: Rozdzielenie polecenia, planu, zamiaru, zapisów księgowych i wyniku.
+- DEC-340: Typowany OPENING_BALANCE z rzeczywistą gotówką, rezerwami i inwentaryzacją.
+- DEC-341: Silnik wylicza wykorzystanie rezerwy, wkład i nadwyżkę.
+- DEC-342: Rozłączne źródła CASH i RESERVE; statystyki według rzeczywistego wkładu.
+- DEC-343: CARRY_IN, RESERVE_TRANSFER i REVERSAL wyłącznie w zatwierdzonych procesach domenowych.
+- DEC-344: Kwoty rzeczywiste z obserwacji fizycznych; zwrot powiązany ze źródłem finansowania.
+- DEC-345: Typowane liczenie uczestników, wyliczenie wartości przez silnik, pełna zgodność kolorów.
+- DEC-346: Decyzje o zwrocie lub zachowaniu gotówki powiązane ze zdarzeniami finansowania.
+- DEC-347: METADATA_ONLY, RECORD_CORRECTION, PHYSICAL_CORRECTION.
+- DEC-348: Plan korekty generowany przez silnik z różnic migawek, bez zbędnych księgowań.
+- DEC-349: Pełny GameSnapshotV1.
+- DEC-350: Jawne flagi kompletności wyliczane i sprawdzane przez walidator.
+- DEC-351: Tylko skuteczne finansowanie aktualnej rewizji w migawce.
+- DEC-352: GameTotals wyliczane i niezależnie weryfikowane.
+- DEC-353: VERIFIED, UNVERIFIED, PENDING; zakończona gra operacyjna wyłącznie VERIFIED.
+- DEC-354: Ścisła unia COMMITTED, ALREADY_COMMITTED, REJECTED, RECOVERY_REQUIRED.
+- DEC-355: 14 logicznych kategorii zdarzeń.
+- DEC-356: AuditEventV1 ze ścisłym payloadem i kontekstem generacji, rewizji i uprawnień.
+- DEC-357: 92 typy zdarzeń, zachowanie zatwierdzonych nazw.
+- DEC-358: Zapis audytu wyłącznie przez warstwę domenową.
+- DEC-359: Typowane payloady finansowe z referencjami do transakcji, ruchów i zmian sald.
+- DEC-360: Trwałe SESSION_CREATED i SESSION_CANCELLED.
+- DEC-361: Audyt pełnej zgodności kolorów, zamknięcia puli i obowiązku kontroli gotówki.
+- DEC-362: Powiązanie poprzedniej i nowej rewizji, odwróceń oraz rzeczywistych przepływów.
+- DEC-363: Audyt wszystkich trwałych przejść statusu zamiaru.
+- DEC-364: Niezmienna historia obserwacji i kroków odzyskiwania.
+- DEC-365: Zachowanie pierwotnych różnic i potwierdzonych wyników końcowych.
+- DEC-366: Hash źródłowej migawki sprzed BACKUP_GENERATED.
+- DEC-367: Kontynuacja przywróconego łańcucha z referencją do poprzedniej gałęzi.
+- DEC-368: Typowane zdarzenia powiązane z pakietami i zmianami uprawnień.
+- DEC-369: SHA-256 z domeną PL5:AUDIT_EVENT:1, pełne zdarzenie bez eventHash.
+- DEC-370: Kolejność technicalRevision i sequenceInCommit; sequenceInCommit od zera w transakcji, rewizja techniczna narastająca.
+- DEC-371: Błąd zapisu wymaganego audytu wycofuje transakcję biznesową.
+- DEC-372: Bez audytu każdego autosave, odczytu, kliknięcia i kroku solvera.
+- DEC-373: Zakaz zapisu haseł, kluczy prywatnych i poufnych danych diagnostycznych.
+- DEC-374: Pełna historia bez automatycznego usuwania; milion zdarzeń jako cel pojemnościowy.
+- DEC-375: Dziennik audytowy tylko do odczytu, filtrowanie i stronicowanie.
+- DEC-376: Rozszerzenie parametrów istniejących testów bez zwiększania liczby 621.
+[27 – kontrakty szczegółowe](27-detailed-data-contracts.md). 376 decyzji; G1 otwarta.

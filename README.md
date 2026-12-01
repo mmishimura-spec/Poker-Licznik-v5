@@ -27,7 +27,7 @@ Specyfikacja 1.1 — etap dokumentacji. React/TypeScript/Dexie/PWA Offline First
 
 - [19-operational-recovery-and-reconciliation.md](docs/19-operational-recovery-and-reconciliation.md)
 
-328 decyzji; 621 scenariuszy projektowych, niewykonanych; 19 tabel. 
+376 decyzji; 621 scenariuszy projektowych, niewykonanych; 19 tabel. 
 - [20-chip-extensibility-and-optimization.md](docs/20-chip-extensibility-and-optimization.md)
 
 - [21-database-integrity-and-data-model.md](docs/21-database-integrity-and-data-model.md)
@@ -44,4 +44,6 @@ Specyfikacja 1.1 — etap dokumentacji. React/TypeScript/Dexie/PWA Offline First
 
 
 ## RTM — DEC-309–328
-Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logicznych. Zasady RTM: [18](docs/18-requirements-traceability-matrix.md). Szczegółowe mapowanie i luki pozostają otwarte; G1 niezaliczona. Nie rozpoczynać implementacji.
+Zatwierdzone 376 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logicznych. Zasady RTM: [18](docs/18-requirements-traceability-matrix.md). Szczegółowe mapowanie i luki pozostają otwarte; G1 niezaliczona. Nie rozpoczynać implementacji.
+
+[27 – Szczegółowe kontrakty danych](docs/27-detailed-data-contracts.md)

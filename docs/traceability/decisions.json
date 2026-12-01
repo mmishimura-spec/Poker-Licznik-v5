@@ -1642,6 +1642,246 @@
       "id": "DEC-328",
       "text": "Zamknięcie wymaganych luk i audyt spójności przed implementacją.",
       "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-329",
+      "text": "Jedno normatywne źródło każdej struktury, pełna definicja pól.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-330",
+      "text": "Procenty maksymalnie cztery miejsca po przecinku, dokładna arytmetyka ułamkowa.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-331",
+      "text": "Jawne null dla wartości nieznanych lub niedotyczących operacji.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-332",
+      "text": "Rozdzielenie publicznych poleceń domenowych od wewnętrznych zapisów księgowych.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-333",
+      "text": "Jednoznaczne zasady zer, null, unikalności i kompletności kolorów.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-334",
+      "text": "Rozłączne warianty PERCENT i COUNT.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-335",
+      "text": "Rozróżnienie nieznanego wykonania od potwierdzonego braku wykonania.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-336",
+      "text": "Ścisły kontrakt per klucz oraz klasyfikacja biznesowa lub techniczna.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-337",
+      "text": "Brak ustawień umożliwiających wyłączenie obowiązkowych blokad.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-338",
+      "text": "Wszystkie kontrakty powiązane z istniejącymi wymaganiami i testami, bez zwiększania liczby 621.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-339",
+      "text": "Rozdzielenie polecenia, planu, zamiaru, zapisów księgowych i wyniku.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-340",
+      "text": "Typowany OPENING_BALANCE z rzeczywistą gotówką, rezerwami i inwentaryzacją.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-341",
+      "text": "Silnik wylicza wykorzystanie rezerwy, wkład i nadwyżkę.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-342",
+      "text": "Rozłączne źródła CASH i RESERVE; statystyki według rzeczywistego wkładu.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-343",
+      "text": "CARRY_IN, RESERVE_TRANSFER i REVERSAL wyłącznie w zatwierdzonych procesach domenowych.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-344",
+      "text": "Kwoty rzeczywiste z obserwacji fizycznych; zwrot powiązany ze źródłem finansowania.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-345",
+      "text": "Typowane liczenie uczestników, wyliczenie wartości przez silnik, pełna zgodność kolorów.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-346",
+      "text": "Decyzje o zwrocie lub zachowaniu gotówki powiązane ze zdarzeniami finansowania.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-347",
+      "text": "METADATA_ONLY, RECORD_CORRECTION, PHYSICAL_CORRECTION.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-348",
+      "text": "Plan korekty generowany przez silnik z różnic migawek, bez zbędnych księgowań.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-349",
+      "text": "Pełny GameSnapshotV1.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-350",
+      "text": "Jawne flagi kompletności wyliczane i sprawdzane przez walidator.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-351",
+      "text": "Tylko skuteczne finansowanie aktualnej rewizji w migawce.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-352",
+      "text": "GameTotals wyliczane i niezależnie weryfikowane.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-353",
+      "text": "VERIFIED, UNVERIFIED, PENDING; zakończona gra operacyjna wyłącznie VERIFIED.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-354",
+      "text": "Ścisła unia COMMITTED, ALREADY_COMMITTED, REJECTED, RECOVERY_REQUIRED.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-355",
+      "text": "14 logicznych kategorii zdarzeń.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-356",
+      "text": "AuditEventV1 ze ścisłym payloadem i kontekstem generacji, rewizji i uprawnień.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-357",
+      "text": "92 typy zdarzeń, zachowanie zatwierdzonych nazw.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-358",
+      "text": "Zapis audytu wyłącznie przez warstwę domenową.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-359",
+      "text": "Typowane payloady finansowe z referencjami do transakcji, ruchów i zmian sald.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-360",
+      "text": "Trwałe SESSION_CREATED i SESSION_CANCELLED.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-361",
+      "text": "Audyt pełnej zgodności kolorów, zamknięcia puli i obowiązku kontroli gotówki.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-362",
+      "text": "Powiązanie poprzedniej i nowej rewizji, odwróceń oraz rzeczywistych przepływów.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-363",
+      "text": "Audyt wszystkich trwałych przejść statusu zamiaru.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-364",
+      "text": "Niezmienna historia obserwacji i kroków odzyskiwania.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-365",
+      "text": "Zachowanie pierwotnych różnic i potwierdzonych wyników końcowych.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-366",
+      "text": "Hash źródłowej migawki sprzed BACKUP_GENERATED.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-367",
+      "text": "Kontynuacja przywróconego łańcucha z referencją do poprzedniej gałęzi.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-368",
+      "text": "Typowane zdarzenia powiązane z pakietami i zmianami uprawnień.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-369",
+      "text": "SHA-256 z domeną PL5:AUDIT_EVENT:1, pełne zdarzenie bez eventHash.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-370",
+      "text": "Kolejność technicalRevision i sequenceInCommit; sequenceInCommit od zera w transakcji, rewizja techniczna narastająca.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-371",
+      "text": "Błąd zapisu wymaganego audytu wycofuje transakcję biznesową.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-372",
+      "text": "Bez audytu każdego autosave, odczytu, kliknięcia i kroku solvera.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-373",
+      "text": "Zakaz zapisu haseł, kluczy prywatnych i poufnych danych diagnostycznych.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-374",
+      "text": "Pełna historia bez automatycznego usuwania; milion zdarzeń jako cel pojemnościowy.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-375",
+      "text": "Dziennik audytowy tylko do odczytu, filtrowanie i stronicowanie.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-376",
+      "text": "Rozszerzenie parametrów istniejących testów bez zwiększania liczby 621.",
+      "source": "docs/09-project-decisions.md"
     }
   ]
 }
