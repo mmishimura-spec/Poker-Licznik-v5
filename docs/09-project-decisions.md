@@ -17,3 +17,15 @@
 - DEC-058: Kontrola fizycznej gotówki; niewyjaśniona różnica blokuje nową grę.
 Specyfikacja: [13](13-financial-ledger-specification.md), [15](15-financial-scenarios.md).
 Otwarte: hosting, szczegółowa procedura odzyskiwania po fizycznym przepływie gotówki, usuwanie różnic kasowych, indeksy, prototyp UI i pozostałe ustalenia audytu. Propozycje techniczne nie są automatycznie decyzjami użytkownika.
+## DEC-059–068 zatwierdzone
+- DEC-059: Brak osobnego rekordu anulowanej gry; zachować księgę i ślad audytowy.
+- DEC-060: Usunięcie uczestnika po wpisowym przed startem tylko po rozliczeniu środków i żetonów.
+- DEC-061: Powrót z podliczania do gry przed zatwierdzeniem rozliczenia.
+- DEC-062: Trwały zapis zamiaru i procedura odzyskiwania.
+- DEC-063: Blokada operacji finansowych przy niepewności.
+- DEC-064: Automatyczny zapis danych roboczych przy zmianie.
+- DEC-065: Jedna instancja zapisująca, pozostałe tylko odczyt.
+- DEC-066: Pobranie aktualizacji podczas gry dozwolone, aktywacja odroczona.
+- DEC-067: Obowiązkowy backup przed migracją schematu.
+- DEC-068: operationIntents i cashReconciliations, 16 tabel.
+[Specyfikacja maszyny stanów](14-state-machine-specification.md).
