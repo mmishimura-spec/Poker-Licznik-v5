@@ -15,7 +15,7 @@ DEC-069–082 zatwierdzone 2026-12-01. Dokument normatywny w zakresie zatwierdzo
 - DEC-081: 5 sekund na próbę, anulowanie i ponowienie.
 - DEC-082: Minimum 95% pokrycia linii silnika żetonów.
 ## Konfiguracja
-Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 1–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych. Snapshoty historyczne pozostają niezmienne.
+Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 5–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych. Snapshoty historyczne pozostają niezmienne.
 Nominały dodatnie całkowite grosze, ilości nieujemne całkowite, unikalne nominały w zestawie, stabilne ID kolorów. Kontrola bezpiecznych liczb i sum. Zmiany konfiguracji tylko READY/COMPLETED bez oczekujących operacji. Fizyczna liczba zmienia się udokumentowanym ruchem, nie edycją salda. Przykład 100 szt. każdego z 5/10/20/50/100 gr = 500 szt., 185 zł nominalnie, nie gotówka.
 ## Niezmienniki i ewidencja
 Per kolor: całkowite = dostępne + w grze + wyłączone + brakujące. Brak ujemnych ilości. Tylko dostępne mogą być wydane. W aktywnej grze wartość żetonów w grze = GAME_POOL według zamrożonych nominałów. Nie śledzić przekazań między graczami wynikających z gry; gracz przy ruchu to odbiorca/oddający, nie bieżący stan jego posiadania. Wartość kasetki nie jest gotówką. Ruchy niezmienne; odwrócenia zamiast edycji. Stan wyliczany z ruchów, ewentualny cache sprawdzany.
@@ -76,6 +76,8 @@ Minimum 95% pokrycia linii silnika żetonów. Dodatkowy test projektowy rozszerz
 Potwierdzona utrata poza grą: STOCK_MISSING bez wpływu na finanse. Przerwana wymiana: dokończenie lub odwrócenie, równa wartość. 
 [19 – Procedury awaryjne i uzgodnienia](19-operational-recovery-and-reconciliation.md).
 
-DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 1–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych. Hierarchia P0–P7, profile, statusy i cele wydajnościowe według 20; zastępują wcześniejsze propozycje.
+DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 5–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych. Hierarchia P0–P7, profile, statusy i cele wydajnościowe według 20; zastępują wcześniejsze propozycje.
 
 [20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).
+
+DEC-120 po korekcie: nominały całkowite 5–10000 gr włącznie; nie wymagają wielokrotności 5 gr. Precyzja księgi nadal 1 gr.

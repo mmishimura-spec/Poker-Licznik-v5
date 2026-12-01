@@ -45,7 +45,7 @@ Otwarte: hosting, szczegółowa procedura odzyskiwania po fizycznym przepływie 
 - DEC-080: chipInventories; 17 tabel.
 - DEC-081: 5 sekund na próbę, anulowanie i ponowienie.
 - DEC-082: Minimum 95% pokrycia linii silnika żetonów.
-Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 1–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych. Snapshoty historyczne pozostają niezmienne.
+Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 5–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych. Snapshoty historyczne pozostają niezmienne.
 [17](17-chip-engine-specification.md).
 
 ## DEC-083–099 zatwierdzone
@@ -93,7 +93,7 @@ DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczeni
 ## DEC-118–136 zatwierdzone
 - DEC-118: Dodawanie nowych kolorów od pierwszego PROD.
 - DEC-119: Maksymalnie 12 aktywnych kolorów.
-- DEC-120: Nominały 1–10000 groszy.
+- DEC-120: Nominały 5–10000 groszy.
 - DEC-121: Unikalne aktywne nominały.
 - DEC-122: Archiwizacja z zachowaniem historii.
 - DEC-123: Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych.
@@ -110,6 +110,8 @@ DEC-111 zastępuje DEC-006, DEC-025 i DEC-076 w zakresie dopuszczenia rozliczeni
 - DEC-134: Rozszerzenie istniejących struktur, 19 tabel.
 - DEC-135: Cele wydajnościowe do weryfikacji testami.
 - DEC-136: Wszystkie 48 CX i minimum 95% pokrycia linii silnika.
-DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 1–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych.
+DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 5–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych.
 
 [20 – Rozszerzalność i optymalizacja](20-chip-extensibility-and-optimization.md).
+
+Korekta DEC-120 zatwierdzona przez użytkownika: minimum zmienione z 1 na 5 groszy; maksimum 10000 groszy bez zmian. Nie wymaga wielokrotności 5 gr; precyzja finansowa nadal 1 gr.

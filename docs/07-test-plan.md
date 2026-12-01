@@ -141,7 +141,7 @@ Minimum 95% pokrycia linii procedur awaryjnych, wszystkie AR wymagane. Testy nie
 - CX02: Dodanie szóstego bez migracji.
 - CX03: Rozbudowa do 12.
 - CX04: Blokada trzynastego aktywnego.
-- CX05: Granice nominału 1–10000 gr.
+- CX05: Granice nominału 5–10000 gr: 0–4 i 10001 odrzucane, 5, 6 i 10000 akceptowane przy spełnieniu pozostałych reguł.
 - CX06: Duplikat nominału blokowany.
 - CX07: Duplikat nazwy blokowany.
 - CX08: Trwałe ID.

@@ -2,7 +2,7 @@
 DEC-118–136 zatwierdzone 2026-12-01.
 - DEC-118: Dodawanie nowych kolorów od pierwszego PROD.
 - DEC-119: Maksymalnie 12 aktywnych kolorów.
-- DEC-120: Nominały 1–10000 groszy.
+- DEC-120: Nominały 5–10000 groszy.
 - DEC-121: Unikalne aktywne nominały.
 - DEC-122: Archiwizacja z zachowaniem historii.
 - DEC-123: Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych.
@@ -20,7 +20,7 @@ DEC-118–136 zatwierdzone 2026-12-01.
 - DEC-135: Cele wydajnościowe do weryfikacji testami.
 - DEC-136: Wszystkie 48 CX i minimum 95% pokrycia linii silnika.
 ## Konfiguracja
-DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 1–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych.
+DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerzenie DEC-069). 1–12 aktywnych, unikalne nominały 5–10000 gr, dynamiczne kolekcje trwałych ID, niezmienne wersje i migawki, archiwizacja zamiast usuwania. Dodawanie od pierwszego PROD bez migracji schematu. Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych.
 UUID koloru nie zmienia się przy zmianie nazwy, wyglądu lub nominału. Nazwy aktywne unikalne po normalizacji; rozróżnialna prezentacja także tekstem i nominałem. Brak sztywnego biznesowego limitu historii. Archiwizacja nie usuwa fizycznego stanu ani ruchów. Status konfiguracji niezależny od kategorii dostępne/w grze/wyłączone/brakujące; tylko aktywne i dostępne wydawane. Reaktywacja po inwentaryzacji i sprawdzeniu unikalności. Zmiana nominału wymaga inwentaryzacji i nie przelicza historii ani księgi. Dodanie/zakup fizycznych żetonów przez udokumentowany ruch, bez zmiany CASH, rezerw lub puli. Przykład 100 szt. każdego 5/10/20/50/100 gr = 500 szt., 185 zł; dodanie 50 szt. po 2 zł daje 550 szt., 285 zł nominalnie.
 ## Wersje i model
 19 tabel. chipSets: id rekordu wersji, chipSetId stały, version, previousVersionId, colors, createdAt, changeReason, configurationHash. Definicja: colorId, displayName, displayColor, denominationCents, displayOrder, status, lowStockThreshold, createdAt, archivedAt. Zmiany definicji, kolejności, aktywacji i archiwizacji tworzą niezmienną wersję; zwykłe ruchy ilościowe nie tworzą wersji. Próg jako część konfiguracji; szczegóły zapisu progu do dopracowania. Stan z ruchów według trwałego colorId, nie sumować stanów snapshotów. games: identyfikator wersji i niezmienna migawka; zamrozić najpóźniej przed pierwszym finansowaniem/wydaniem w PREPARATION (doprecyzowanie techniczne, nie nowa decyzja). gameRevisions, chipMovements, chipInventories, operationIntents: dynamiczne kolekcje według colorId, historyczny nominał i wersja. settings: profile i limity; auditEvents: zmiany; backupHistory: walidacja wersji. Brak stałych kolumn kolorów. Przykład v1 pięć kolorów, v2 dodaje fiolet 2 zł, v3 biały 5 zł; stare gry zachowują v1/v2. Korekta używa oryginalnej migawki, nie zmienia uczestników ani nominałów; blokada gdy późniejsze ruchy lub konfiguracja uniemożliwiają uzgodnienie. Brak ponownego fizycznego wydania. Backup zachowuje wszystkie wersje i referencje.
@@ -41,7 +41,7 @@ Zero zapasu pomijany; brak wszystkich blokuje start. 10,03 zł przy nominałach 
 - CX02: Dodanie szóstego bez migracji.
 - CX03: Rozbudowa do 12.
 - CX04: Blokada trzynastego aktywnego.
-- CX05: Granice nominału 1–10000 gr.
+- CX05: Granice nominału 5–10000 gr: 0–4 i 10001 odrzucane, 5, 6 i 10000 akceptowane przy spełnieniu pozostałych reguł.
 - CX06: Duplikat nominału blokowany.
 - CX07: Duplikat nazwy blokowany.
 - CX08: Trwałe ID.
@@ -86,3 +86,5 @@ Zero zapasu pomijany; brak wszystkich blokuje start. 10,03 zł przy nominałach 
 - CX47: Offline iPadOS/iOS/Android.
 - CX48: Rozliczenie wszystkich kolorów zgodnie z DEC-111.
 Minimum 95% pokrycia linii silnika, wszystkie CX obowiązkowe. Niezależny pełny oracle dla małych przypadków, testy losowe i fizyczne. Testy niewykonane.
+
+DEC-120 po korekcie: nominały całkowite 5–10000 gr włącznie; nie wymagają wielokrotności 5 gr. Precyzja księgi nadal 1 gr.
