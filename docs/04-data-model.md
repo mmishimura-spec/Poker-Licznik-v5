@@ -25,3 +25,10 @@ DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji pono
 - **deviceTransfers**: id,databaseId:UUID; sourceInstallationId,targetInstallationId:UUID?; sourceEpoch,targetEpoch:int; backupId:UUID; transferType:PLANNED/EMERGENCY; status:enum; transferNonce:string; sourceBusinessRevision:R; cashReconciliationId,chipInventoryId:UUID?; createdAt:TS; sourceRetiredAt,activatedAt,completedAt:TS?; reason:string?. Indeksy: `id, &transferNonce, status, databaseId, backupId, createdAt`.
 
 Dokumenty domenowe 13, 14, 16, 17, 19, 20 pozostają obowiązujące.
+
+## Aktualizacja DEC-161–186
+DEC-161–186: sześć statusów uprawnień; Web Locks/fencing CAS; podpisany transfer związany z celem, RETIRED przed aktywacją, bez timeout odblokowania; awaryjne przejęcie z uzgodnieniem; backup JSON AES-GCM/PBKDF2/JCS, recoveryStateHash; restore atomowy 19 tabel z nową generacją; sekwencyjne versionchange i oddzielny rollback kodu. Szczegóły w 22 mają pierwszeństwo nad wcześniejszymi propozycjami. Wszystkie 72 TR i minimum 95% pokrycia modułów.
+
+[22 – Protokół transferu, migracji i odtwarzania](22-device-transfer-migration-and-restore-protocol.md).
+
+Rozszerzenia pól metadata, backupHistory, deviceTransfers, migrationHistory, auditEvents i operationIntents: rozdział 17 dokumentu 22. Magazyn techniczny poza 19 tabelami.

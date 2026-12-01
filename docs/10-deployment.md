@@ -4,3 +4,8 @@ Pobieranie aktualizacji podczas gry dozwolone, aktywacja wyłącznie w bezpieczn
 
 DEC-083–099: obowiązkowa kopia VERIFIED bieżącego stanu przed migracją, zgodność kodu ze schematem, osobny rollback kodu i danych, brak automatycznego downgrade. Planowany transfer blokuje starą instalację; awaryjny wymaga kontroli fizycznej. Retencja 5 kopii zewnętrznych bez dodatkowych okresów, bez chmury.
 [16 – Backup i odzyskiwanie](16-backup-and-recovery.md).
+
+## Aktualizacja DEC-161–186
+DEC-161–186: sześć statusów uprawnień; Web Locks/fencing CAS; podpisany transfer związany z celem, RETIRED przed aktywacją, bez timeout odblokowania; awaryjne przejęcie z uzgodnieniem; backup JSON AES-GCM/PBKDF2/JCS, recoveryStateHash; restore atomowy 19 tabel z nową generacją; sekwencyjne versionchange i oddzielny rollback kodu. Szczegóły w 22 mają pierwszeństwo nad wcześniejszymi propozycjami. Wszystkie 72 TR i minimum 95% pokrycia modułów.
+
+[22 – Protokół transferu, migracji i odtwarzania](22-device-transfer-migration-and-restore-protocol.md).

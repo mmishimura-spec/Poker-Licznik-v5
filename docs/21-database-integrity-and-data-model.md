@@ -195,7 +195,7 @@ Pełna walidacja przed finansami; brak ROOT przy danych = DATA_INVALID, bez rese
 - DI58: Brak miejsca.
 - DI59: Losowe operacje i DBI.
 - DI60: Pojemność i wydajność fizycznych urządzeń.
-Wszystkie obowiązkowe, minimum 95% pokrycia linii warstwy integralności. Testy niewykonane. 297 scenariuszy projektowych łącznie.
+Wszystkie obowiązkowe, minimum 95% pokrycia linii warstwy integralności. Testy niewykonane. 369 scenariuszy projektowych łącznie.
 ## Decyzje
 - DEC-137: UUID v4, osobna numeracja biznesowa.
 - DEC-138: Całkowite grosze, bezpieczna arytmetyka i BigInt pośrednio.
@@ -221,3 +221,10 @@ Wszystkie obowiązkowe, minimum 95% pokrycia linii warstwy integralności. Testy
 - DEC-158: Osobne origin, nazwy baz i walidacja środowiska.
 - DEC-159: 19 tabel, indeksy i 30 DBI.
 - DEC-160: 60 DI i minimum 95% pokrycia linii integralności.
+
+## Aktualizacja DEC-161–186
+DEC-161–186: sześć statusów uprawnień; Web Locks/fencing CAS; podpisany transfer związany z celem, RETIRED przed aktywacją, bez timeout odblokowania; awaryjne przejęcie z uzgodnieniem; backup JSON AES-GCM/PBKDF2/JCS, recoveryStateHash; restore atomowy 19 tabel z nową generacją; sekwencyjne versionchange i oddzielny rollback kodu. Szczegóły w 22 mają pierwszeństwo nad wcześniejszymi propozycjami. Wszystkie 72 TR i minimum 95% pokrycia modułów.
+
+[22 – Protokół transferu, migracji i odtwarzania](22-device-transfer-migration-and-restore-protocol.md).
+
+Rozszerzenia pól metadata, backupHistory, deviceTransfers, migrationHistory, auditEvents i operationIntents: rozdział 17 dokumentu 22. Magazyn techniczny poza 19 tabelami.

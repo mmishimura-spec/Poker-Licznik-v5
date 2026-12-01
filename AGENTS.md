@@ -10,3 +10,5 @@ Obowiązkowo czytaj docs/20-chip-extensibility-and-optimization.md. DEC-118–13
 
 Czytaj docs/21-database-integrity-and-data-model.md. DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji ponownie używany; gameId/sessionId nigdy nie są ponownie używane. DEC-111 nadal wymaga pełnej zgodności kolorów. 19 tabel.
 CAS w transakcji, odrębne rewizje, nowa generacja po restore, idempotencja, pełna walidacja przed finansami, wszystkie DI i 95% pokrycia integralności. Bez implementacji bez osobnego polecenia.
+
+Czytaj docs/22-device-transfer-migration-and-restore-protocol.md. DEC-161–186: sześć statusów uprawnień; Web Locks/fencing CAS; podpisany transfer związany z celem, RETIRED przed aktywacją, bez timeout odblokowania; awaryjne przejęcie z uzgodnieniem; backup JSON AES-GCM/PBKDF2/JCS, recoveryStateHash; restore atomowy 19 tabel z nową generacją; sekwencyjne versionchange i oddzielny rollback kodu. Szczegóły w 22 mają pierwszeństwo nad wcześniejszymi propozycjami. Wszystkie 72 TR i minimum 95% pokrycia modułów.

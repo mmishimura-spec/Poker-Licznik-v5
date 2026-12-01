@@ -250,7 +250,84 @@ Wszystkie CX obowiązkowe, minimum 95% pokrycia linii silnika; testy niewykonane
 - DI58: Brak miejsca.
 - DI59: Losowe operacje i DBI.
 - DI60: Pojemność i wydajność fizycznych urządzeń.
-Wszystkie DI obowiązkowe, minimum 95% pokrycia linii integralności. 297 scenariuszy projektowych, niewykonanych.
+Wszystkie DI obowiązkowe, minimum 95% pokrycia linii integralności. 369 scenariuszy projektowych, niewykonanych.
 
 
 [21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).
+
+## TR — DEC-161–186
+- TR01: Restart zachowuje identyfikatory instalacji.
+- TR02: Restore tworzy nową generację.
+- TR03: Migracja w miejscu zachowuje generację.
+- TR04: Stara karta z identyczną rewizją odrzucona.
+- TR05: Nieaktualny fencing token odrzucony.
+- TR06: Dwie instancje próbują zapisywać.
+- TR07: Brak BroadcastChannel nie narusza integralności.
+- TR08: Brak Web Locks – bezpieczny fallback.
+- TR09: RETIRED bez zapisu.
+- TR10: Stara kopia nie aktywuje RETIRED.
+- TR11: Transfer iPad → iPhone.
+- TR12: Transfer iPad → Android.
+- TR13: Transfer Android → iPad.
+- TR14: Transfer podczas gry odrzucony.
+- TR15: Transfer przy oczekującym zamiarze odrzucony.
+- TR16: Transfer przy różnicy kasowej odrzucony.
+- TR17: Transfer przy różnicy kolorów odrzucony.
+- TR18: Nieprawidłowy podpis żądania.
+- TR19: Niezgodny odcisk klucza.
+- TR20: Kopia przypisana do innego celu.
+- TR21: Powtórzenie zakończonego transferu.
+- TR22: Awaria przed blokadą źródła.
+- TR23: Awaria po blokadzie źródła.
+- TR24: Awaria podczas eksportu.
+- TR25: Awaria podczas importu celu.
+- TR26: Awaria po wycofaniu źródła.
+- TR27: Awaria po aktywacji celu.
+- TR28: Anulowanie przed wycofaniem.
+- TR29: Anulowanie po wycofaniu odrzucone.
+- TR30: Ponowne udostępnienie pakietu aktywacyjnego.
+- TR31: Backup 19 tabel.
+- TR32: Poprawne hasło.
+- TR33: Błędne hasło.
+- TR34: Zmiana nagłówka AAD.
+- TR35: Zmiana szyfrogramu.
+- TR36: Zmiana znacznika GCM.
+- TR37: Nieprawidłowy salt lub IV.
+- TR38: Niedozwolona liczba iteracji.
+- TR39: Identyczne dane dają identyczny hash.
+- TR40: Kolejność rekordów nie zmienia hashy tabel.
+- TR41: Zmiana wartości zmienia hash.
+- TR42: Duplikaty kluczy JSON odrzucone.
+- TR43: Przekroczenie limitu pliku.
+- TR44: Przekroczenie limitu dekompresji.
+- TR45: Zmiana szkicu unieważnia aktualność kopii.
+- TR46: VERIFIED nie unieważnia kopii.
+- TR47: Retencja pięciu lokalnych snapshotów.
+- TR48: Brak klucza lokalnego snapshotu – bezpieczny błąd.
+- TR49: Restore na pustej instalacji.
+- TR50: Starsza kopia z ostrzeżeniem.
+- TR51: Restore aktywnej gry.
+- TR52: Restore szkicu korekty.
+- TR53: Restore PREPARED.
+- TR54: Restore PHYSICAL_CONFIRMED.
+- TR55: Restore COMMITTED bez ponownego księgowania.
+- TR56: Awaria atomowego zastępowania.
+- TR57: Brak miejsca podczas importu.
+- TR58: Uszkodzona baza bez resetu.
+- TR59: Awaryjne przejęcie utraconego urządzenia.
+- TR60: Różnica gotówki blokuje finanse.
+- TR61: Migracja pojedynczego schematu.
+- TR62: Migracja kilku schematów.
+- TR63: Migracja starszego backupu tymczasowo.
+- TR64: Nowszy nieobsługiwany schemat odrzucony.
+- TR65: Migracja bez aktualnego backupu zablokowana.
+- TR66: Inna karta blokuje versionchange.
+- TR67: Awaria przed commit migracji.
+- TR68: Awaria po commit migracji.
+- TR69: Niezgodność salda pojedynczego gracza.
+- TR70: Niekompletne zasoby PWA.
+- TR71: Stary kod nie otwiera nowego schematu do zapisu.
+- TR72: RPO/RTO na iPadOS, iOS i Android.
+Wszystkie obowiązkowe, minimum 95% pokrycia linii modułów; 369 scenariuszy projektowych, niewykonanych.
+
+[22 – Protokół transferu, migracji i odtwarzania](22-device-transfer-migration-and-restore-protocol.md).

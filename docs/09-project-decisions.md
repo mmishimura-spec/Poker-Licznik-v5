@@ -143,3 +143,33 @@ Korekta DEC-120 zatwierdzona przez użytkownika: minimum zmienione z 1 na 5 gros
 - DEC-160: 60 DI i minimum 95% pokrycia linii integralności.
 
 [21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).
+
+## DEC-161–186 zatwierdzone
+- DEC-161: Sześć statusów, w tym ACTIVATION_PENDING i RECOVERY_PENDING.
+- DEC-162: Web Locks oraz transakcyjny mechanizm zastępczy z fencing token.
+- DEC-163: Wieloetapowy transfer z potwierdzeniem gotowości i aktywacji.
+- DEC-164: Obowiązkowe powiązanie transferu z konkretną instalacją.
+- DEC-165: ECDSA P-256 i lokalne klucze nieeksportowalne.
+- DEC-166: Trwałe RETIRED przed aktywacją celu.
+- DEC-167: Anulowanie wyłącznie przed trwałym wycofaniem źródła i wydaniem pakietu aktywacyjnego.
+- DEC-168: Trwałe etapy, bezpieczne wznowienie, bez automatycznego odblokowania.
+- DEC-169: Nowa generacja, jawne przejęcie i obowiązkowe uzgodnienie fizyczne.
+- DEC-170: Wersjonowany JSON, minimalny nagłówek i zaszyfrowany manifest.
+- DEC-171: PBKDF2-SHA256, domyślnie 600000, maksymalnie 2000000 iteracji.
+- DEC-172: Minimum 12 znaków dla nowych kopii, bez zapisywania i resetowania hasła.
+- DEC-173: RFC 8785 z regułami domenowymi i SHA-256.
+- DEC-174: Opcjonalna GZIP przed szyfrowaniem.
+- DEC-175: Limity bezpieczeństwa z rozdziału 10, do weryfikacji na urządzeniach.
+- DEC-176: Rewizja biznesowa i recoveryStateHash obejmujący szkice i zamiary.
+- DEC-177: Szyfrowane osobnym lokalnym kluczem, nadal pięć snapshotów.
+- DEC-178: Tymczasowa baza i atomowe zastąpienie wszystkich 19 tabel.
+- DEC-179: Zachowanie rewizji snapshotu, nowa generacja i nowe zdarzenie audytowe.
+- DEC-180: Zweryfikowana kopia poprzednich danych i referencja w audycie.
+- DEC-181: Zachowanie ID i planu, jawna autoryzacja wznowienia w nowej generacji.
+- DEC-182: Sekwencyjne migracje w transakcji versionchange, obowiązkowy backup i walidacja.
+- DEC-183: Oddzielny rollback kodu i danych, bez automatycznego cofania księgi.
+- DEC-184: Rozszerzenie istniejących tabel i magazyn techniczny, nadal 19 tabel.
+- DEC-185: Cele wydajnościowe z rozdziału 18, do weryfikacji w testach fizycznych.
+- DEC-186: Wszystkie 72 TR oraz minimum 95% pokrycia linii modułów.
+
+[22 – Protokół transferu, migracji i odtwarzania](22-device-transfer-migration-and-restore-protocol.md).
