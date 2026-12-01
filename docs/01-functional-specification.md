@@ -10,3 +10,5 @@ Język polski, PLN, 2–12 uczestników, pięć kolorów żetonów. Jedna aktywn
 - Ustawienia: pięć kolorów, nominały i zapas, walidacja, konfiguracja następnej gry, motyw, limity, szybkie kwoty, wersja i changelog.
 - Backup JSON: eksport, udostępnienie, import z walidacją i podglądem, potwierdzenie, odzyskanie, transfer między urządzeniami; przypomnienie po rozliczeniu/korekcie. Brak importera v4 i trybu demo w PROD.
 - PWA: offline, autosave, status zapisu, restart, obsługa konfliktów, aktualizacja bez utraty danych, komunikaty błędów. PROD mobilna zainstalowana PWA; TEST także komputer.
+## Uzupełnienia DEC-049–058
+Najpierw środki z kasy, potem proponowana dopłata do limitu. Dokupienia z rezerwy dozwolone. Brak samodzielnej wpłaty do kasy. Kontrola rzeczywistej gotówki i blokada nowej gry przy niewyjaśnionej różnicy. Korekta bez zmiany uczestników i nominałów, z rozróżnieniem przepływu fizycznego i błędu ewidencji. Historyczna gra bez księgowań; niezweryfikowane wyniki poza rankingiem. [Specyfikacja finansowa](13-financial-ledger-specification.md).
