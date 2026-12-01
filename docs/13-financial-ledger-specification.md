@@ -26,3 +26,7 @@ DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji pono
 
 
 [21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).
+
+Statystyki zgodnie z DEC-187–214: aktualna migawka weryfikowana z księgą, wkład faktycznie w puli, ROI na wspólnym zbiorze kwalifikujących się par.
+
+[23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).

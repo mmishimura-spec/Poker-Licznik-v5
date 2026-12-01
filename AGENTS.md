@@ -12,3 +12,5 @@ Czytaj docs/21-database-integrity-and-data-model.md. DEC-137–160: szczegółow
 CAS w transakcji, odrębne rewizje, nowa generacja po restore, idempotencja, pełna walidacja przed finansami, wszystkie DI i 95% pokrycia integralności. Bez implementacji bez osobnego polecenia.
 
 Czytaj docs/22-device-transfer-migration-and-restore-protocol.md. DEC-161–186: sześć statusów uprawnień; Web Locks/fencing CAS; podpisany transfer związany z celem, RETIRED przed aktywacją, bez timeout odblokowania; awaryjne przejęcie z uzgodnieniem; backup JSON AES-GCM/PBKDF2/JCS, recoveryStateHash; restore atomowy 19 tabel z nową generacją; sekwencyjne versionchange i oddzielny rollback kodu. Szczegóły w 22 mają pierwszeństwo nad wcześniejszymi propozycjami. Wszystkie 72 TR i minimum 95% pokrycia modułów.
+
+Czytaj docs/23-statistics-rankings-and-reporting.md. DEC-187–214: aktualna zatwierdzona rewizja, weryfikacja księgi, ROI z tych samych kwalifikujących się par, archiwalni domyślnie poza rankingiem (DEC-199), anulowane poza statystykami, null zamiast zera, 19 tabel, projekcje w pamięci, aktualność generacji i rewizji, wszystkie ST i SI, minimum 95% linii modułów. Bez implementacji.

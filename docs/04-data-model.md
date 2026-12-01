@@ -32,3 +32,7 @@ DEC-161–186: sześć statusów uprawnień; Web Locks/fencing CAS; podpisany tr
 [22 – Protokół transferu, migracji i odtwarzania](22-device-transfer-migration-and-restore-protocol.md).
 
 Rozszerzenia pól metadata, backupHistory, deviceTransfers, migrationHistory, auditEvents i operationIntents: rozdział 17 dokumentu 22. Magazyn techniczny poza 19 tabelami.
+
+Projekcje statystyczne odbudowywalne, bez nowych tabel. Kontrakt migawki do dopracowania według 23.
+
+[23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).

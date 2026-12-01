@@ -34,3 +34,7 @@ DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji pono
 
 
 [21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).
+
+Wynik = końcowa wartość minus faktyczny wkład do puli; ROI z tych samych kwalifikujących się par. Rezerwa, wypłaty i anulowane sesje poza wynikiem. Aktualna rewizja, niezweryfikowane historyczne tylko informacyjnie.
+
+[23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).

@@ -173,3 +173,35 @@ Korekta DEC-120 zatwierdzona przez użytkownika: minimum zmienione z 1 na 5 gros
 - DEC-186: Wszystkie 72 TR oraz minimum 95% pokrycia linii modułów.
 
 [22 – Protokół transferu, migracji i odtwarzania](22-device-transfer-migration-and-restore-protocol.md).
+
+## DEC-187–214 zatwierdzone
+- DEC-187: Aktualna zatwierdzona migawka rozgrywki, weryfikowana z księgą.
+- DEC-188: Faktyczna wartość finansowania przekazana do gry, bez nadwyżek w rezerwie.
+- DEC-189: Wszystkie 28 KPI od pierwszego PROD.
+- DEC-190: Łączny wynik podzielony przez łączny kwalifikujący się wkład (ten sam zbiór gier w liczniku i mianowniku).
+- DEC-191: Gry dodatnie względem wszystkich, także neutralnych.
+- DEC-192: Brak mianownika Profit Factor oznacza brak wartości liczbowej i opis tekstowy.
+- DEC-193: Odchylenie standardowe populacyjne.
+- DEC-194: Ostatnie 5 gier, konfigurowalne okno.
+- DEC-195: Domyślny ranking: łączny wynik netto.
+- DEC-196: 1 dla wyniku i aktywności, 5 dla rankingów efektywności, próg konfigurowalny.
+- DEC-197: Równorzędne miejsca 1, 1, 3.
+- DEC-198: Dokładne porównanie przed zaokrągleniem prezentacyjnym.
+- DEC-199: Gracze archiwalni domyślnie wykluczeni, możliwość włączenia.
+- DEC-200: Tylko aktualna zatwierdzona rewizja, bez podwójnego wyniku.
+- DEC-201: Anulowane sesje poza statystykami gier, zachowane dane audytowe.
+- DEC-202: Zweryfikowane wyniki historyczne w rankingach, niezweryfikowane tylko informacyjnie.
+- DEC-203: Kwalifikacja osobno dla każdego wskaźnika, null zamiast zera.
+- DEC-204: Biznesowa data gry, domyślna strefa Europe/Warsaw.
+- DEC-205: Pełne filtry historii, ograniczone jawne filtry oficjalnych rankingów.
+- DEC-206: Wszystkie 12 typów wykresów od pierwszego PROD.
+- DEC-207: Maksymalnie 6 jednoczesnych serii.
+- DEC-208: CSV, JSON i widok do druku od pierwszego PROD.
+- DEC-209: UTF-8 BOM, średnik, przecinek dziesiętny, ochrona formuł.
+- DEC-210: Raport pełny i z pseudonimami, ostrzeżenie o jawnych danych.
+- DEC-211: Odbudowywalne projekcje w pamięci, nadal 19 tabel.
+- DEC-212: Generacja, rewizja biznesowa, wersja definicji, hash ustawień i filtrów.
+- DEC-213: Cele wydajnościowe z rozdziału 20, weryfikacja fizyczna.
+- DEC-214: 72 ST, 20 SI i minimum 95% pokrycia linii modułów.
+
+[23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).

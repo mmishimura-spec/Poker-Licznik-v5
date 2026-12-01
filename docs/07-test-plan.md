@@ -250,7 +250,7 @@ Wszystkie CX obowiązkowe, minimum 95% pokrycia linii silnika; testy niewykonane
 - DI58: Brak miejsca.
 - DI59: Losowe operacje i DBI.
 - DI60: Pojemność i wydajność fizycznych urządzeń.
-Wszystkie DI obowiązkowe, minimum 95% pokrycia linii integralności. 369 scenariuszy projektowych, niewykonanych.
+Wszystkie DI obowiązkowe, minimum 95% pokrycia linii integralności. 441 scenariuszy projektowych, niewykonanych.
 
 
 [21 – Szczegółowy model danych i integralność](21-database-integrity-and-data-model.md).
@@ -328,6 +328,83 @@ Wszystkie DI obowiązkowe, minimum 95% pokrycia linii integralności. 369 scenar
 - TR70: Niekompletne zasoby PWA.
 - TR71: Stary kod nie otwiera nowego schematu do zapisu.
 - TR72: RPO/RTO na iPadOS, iOS i Android.
-Wszystkie obowiązkowe, minimum 95% pokrycia linii modułów; 369 scenariuszy projektowych, niewykonanych.
+Wszystkie obowiązkowe, minimum 95% pokrycia linii modułów; 441 scenariuszy projektowych, niewykonanych.
 
 [22 – Protokół transferu, migracji i odtwarzania](22-device-transfer-migration-and-restore-protocol.md).
+
+## ST — DEC-187–214
+- ST01: Wynik dodatni.
+- ST02: Wynik ujemny.
+- ST03: Wynik neutralny.
+- ST04: Wpisowe bez dokupień.
+- ST05: Wpisowe z wieloma dokupieniami.
+- ST06: Finansowanie z rezerwy.
+- ST07: Finansowanie mieszane.
+- ST08: Częściowe wydanie żetonów.
+- ST09: Nadwyżka w rezerwie poza wkładem.
+- ST10: Wypłata bez wpływu na wynik.
+- ST11: Łączny ROI ważony.
+- ST12: Porównanie ROI przed zaokrągleniem.
+- ST13: Suma wyników gry równa zero.
+- ST14: Wykrycie niezgodnego bilansu.
+- ST15: Bezpieczne sumy i BigInt.
+- ST16: Dokładność pojedynczego grosza.
+- ST17: Średni wynik.
+- ST18: Mediana nieparzystej liczby gier.
+- ST19: Mediana parzystej liczby gier.
+- ST20: Odsetek gier zyskownych z neutralnymi.
+- ST21: Zysk i strata brutto.
+- ST22: Profit Factor.
+- ST23: Profit Factor bez strat.
+- ST24: Profit Factor bez zysków.
+- ST25: Seria zyskowna.
+- ST26: Seria stratna.
+- ST27: Neutralna przerywa serię.
+- ST28: Maksymalne obsunięcie.
+- ST29: Odchylenie standardowe.
+- ST30: Średnia krocząca.
+- ST31: Ranking finansowy.
+- ST32: Ranking ROI.
+- ST33: Ranking skuteczności.
+- ST34: Ranking średniego wyniku.
+- ST35: Ranking aktywności.
+- ST36: Równorzędne miejsca.
+- ST37: Deterministyczna kolejność remisu.
+- ST38: Minimalna liczba gier.
+- ST39: Brak kwalifikujących się gier.
+- ST40: Zakres dat włącznie.
+- ST41: Agregacja miesięczna i roczna.
+- ST42: Filtrowanie graczy.
+- ST43: Zmiana nazwy bez podziału historii.
+- ST44: Archiwizacja: domyślne wykluczenie, jawne włączenie i reaktywacja.
+- ST45: Szkic korekty bez wpływu.
+- ST46: Anulowanie szkicu.
+- ST47: Korekta bez podwójnego wyniku.
+- ST48: Nieudana transakcja korekty.
+- ST49: Korekta daty.
+- ST50: Anulowana sesja wykluczona.
+- ST51: Ponowne użycie numeru.
+- ST52: Zweryfikowana gra historyczna.
+- ST53: Niezweryfikowana gra historyczna.
+- ST54: Brak pełnego wkładu historycznego.
+- ST55: ROI częściowo kompletnych danych.
+- ST56: Nieznana liczba dokupień nie jest zerem.
+- ST57: Odbudowa po restarcie.
+- ST58: Restore starszej generacji.
+- ST59: Odrzucenie starego wyniku Workera.
+- ST60: Spójny odczyt podczas korekty.
+- ST61: CSV zgodny z UI.
+- ST62: JSON zgodny z UI.
+- ST63: Polskie znaki i separator.
+- ST64: Ochrona CSV Formula Injection.
+- ST65: Pseudonimy.
+- ST66: Brak Infinity i NaN.
+- ST67: Wykres bez danych.
+- ST68: Agregacja wykresu bez utraty sum.
+- ST69: Wydajność 500 gier.
+- ST70: Wydajność 10000 gier.
+- ST71: Offline iPadOS/iOS/Android.
+- ST72: 19 tabel i brak zapisu do księgi.
+Wszystkie obowiązkowe, 20 SI i minimum 95% pokrycia linii modułów; 441 scenariuszy projektowych, niewykonanych.
+
+[23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).

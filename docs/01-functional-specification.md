@@ -34,3 +34,7 @@ DEC-118–136: pięć kolorów to konfiguracja początkowa, nie limit (rozszerze
 DEC-161–186: sześć statusów uprawnień; Web Locks/fencing CAS; podpisany transfer związany z celem, RETIRED przed aktywacją, bez timeout odblokowania; awaryjne przejęcie z uzgodnieniem; backup JSON AES-GCM/PBKDF2/JCS, recoveryStateHash; restore atomowy 19 tabel z nową generacją; sekwencyjne versionchange i oddzielny rollback kodu. Szczegóły w 22 mają pierwszeństwo nad wcześniejszymi propozycjami. Wszystkie 72 TR i minimum 95% pokrycia modułów.
 
 [22 – Protokół transferu, migracji i odtwarzania](22-device-transfer-migration-and-restore-protocol.md).
+
+Statystyki: 28 KPI indywidualnych, 15 grupowych, 7 rankingów, 12 wykresów, 10 raportów, CSV/JSON/druk. Archiwalni domyślnie poza rankingiem, jawne włączenie; historia zachowana.
+
+[23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).
