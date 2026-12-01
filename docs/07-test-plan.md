@@ -1,8 +1,47 @@
 # Plan testów
-Vitest, fake-indexeddb, Playwright Chromium/WebKit, fast-check, ESLint, TypeScript strict, GitHub Actions (proponowane). Minimum 95% pokrycia linii silnika finansowego, 100% wymaganych testów zaliczonych, zero otwartych krytycznych/wysokich. Testy fizyczne iPadOS, iOS, Android obowiązkowe. Testy automatyczne nie zastępują urządzeń.
+Vitest, fake-indexeddb, Playwright Chromium/WebKit, fast-check, ESLint, TypeScript strict, GitHub Actions (proponowane). Minimum 95% pokrycia linii każdego z silników finansowego i żetonów, 100% wymaganych testów zaliczonych, zero otwartych krytycznych/wysokich. Testy fizyczne iPadOS, iOS, Android obowiązkowe. Testy automatyczne nie zastępują urządzeń.
 T01 finanse: bilans, sumy, overflow, losowe sekwencje; T02 przygotowanie: 1 blokada, 2 i 12 poprawne; T03 rozdanie: dokładność, zapas, niewykonalność; T04 dokupienia: oddzielne, brak usuwania, nadwyżka; T05 wymiana: równa wartość; T06 rozliczenie: niezgodna pula blokada, kolory ostrzeżenie z przyczyną, podwójne kliknięcie jeden zapis; T07 korekta: brak podwójnego księgowania, zależność blokuje, anulowanie; T08 anulowanie: zwrot lub kasa; T09 kasa: limity, blokada od przygotowania; T10 historia/statystyki: aktualna rewizja, wypłata bez wpływu; T11 inicjalizacja: data, oddzielna kasa, brak powtórzenia; T12 backup: walidacja, import, transfer; T13 baza: częściowe dane, quota, CAS, rollback; T14 offline: tryb samolotowy, restart; T15 PWA: przerwana aktualizacja, mieszane wersje; T16 awaria: zamknięcie podczas edycji i transakcji; T17 izolacja TEST/PROD; T18 urządzenia; T19 UI i orientacja; T20 wydajność dystrybucji; T21 wszystkie 17 regresji. Każdy test ma dane syntetyczne, oczekiwany wynik, dowód i status. Niezależny audyt przed każdym PROD. Nie uznawać testów niewykonanych za zaliczone.
 ## Testy finansowe FT (DEC-049–058)
 FT01 otwarcie; FT02 wpisowe poniżej limitu; FT03 nadwyżka; FT04 carry bez zmiany CASH; FT05 wpisowe łączone; FT06 wielokrotne dokupienia; FT07 brak żetonów bez utraty środków; FT08 dokupienie z rezerwy; FT09 wymiana bez księgowania; FT10 rozliczenie zeruje pulę; FT11 niezgodna pula blokuje; FT12 wypłata ponad saldo blokuje; FT13 wypłata podczas gry blokuje; FT14 anulowanie ze zwrotem (także nadwyżki); FT15 anulowanie bez zwrotu; FT16 korekta wyniku bez zmiany CASH; FT17 błąd wpłaty bez fizycznego przepływu; FT18 rzeczywisty zwrot z potwierdzeniem; FT19 anulowanie szkicu; FT20 idempotencja; FT21 atomowość; FT22 overflow; FT23 CAS; FT24 historia bez księgowań i niezweryfikowany wynik poza rankingiem; FT25 różnica kasowa blokuje nową grę; FT26 wielokrotna korekta; FT27 losowe sekwencje i niezmienniki; FT28 przerwany fizyczny zwrot bez automatycznego ponowienia; FT29 zależna wypłata blokuje korektę; FT30 niezmienność zapisów; FT31 zakaz samodzielnej wpłaty; FT32 zakaz zmiany składu/nominałów w korekcie. Wzorce oczekiwanych księgowań: [15](15-financial-scenarios.md). Testy niewykonane; procedura FT28 wymaga dopracowania przed implementacją.
 
 ## Testy SM (DEC-059–068)
 SM01 jeden gracz blokada; SM02 dodanie w grze blokada; SM03 wypłata w przygotowaniu blokada; SM04 powrót z podliczania unieważnia liczniki, zachowuje księgę; SM05 podwójne rozliczenie jeden zapis; SM06 restart gry; SM07 restart podliczania; SM08 restart korekty; SM09 awaria przed przekazaniem: weryfikacja i anulowanie zamiaru; SM10 po przekazaniu: odzyskanie bez ponownego przekazania; SM11 po commit: brak duplikatu; SM12 niepewność blokuje finanse; SM13 idempotencja; SM14 druga instancja tylko odczyt; SM15 pobranie aktualizacji bez aktywacji; SM16 import w grze blokada; SM17 anulowanie bez rekordu gry, księga zachowana; SM18 różnica kasowa blokuje nową grę; SM19 niedozwolone przejście blokada; SM20 awaria odzyskiwania: wznowienie; SM21 usunięcie uczestnika przed startem po rozliczeniu; SM22 brak backupu blokuje migrację. Testy niewykonane. [14](14-state-machine-specification.md).
+
+## Testy CE (DEC-069–082)
+- CE01: 2 graczy.
+- CE02: 12 graczy.
+- CE03: różne kwoty.
+- CE04: dokładne rozwiązanie referencyjne.
+- CE05: udowodniona niewykonalność i alternatywa.
+- CE06: timeout nie oznacza niewykonalności.
+- CE07: brak koloru.
+- CE08: pusty zapas blokuje start.
+- CE09: ręczne przekroczenie zapasu blokuje.
+- CE10: przekroczenie kwoty blokuje.
+- CE11: częściowe wydanie zachowuje rezerwę.
+- CE12: wielokrotne dokupienia.
+- CE13: wymiana równej wartości.
+- CE14: nierówna wymiana blokuje.
+- CE15: stary podgląd unieważniony.
+- CE16: zmiana nominałów w grze blokuje.
+- CE17: zmiana poza grą nie zmienia historii.
+- CE18: różne kolory: uzasadnienie i obowiązkowa inwentaryzacja.
+- CE19: niezgodna wartość blokuje.
+- CE20: zwrot bez duplikatu.
+- CE21: anulowanie rozlicza zapas.
+- CE22: usunięcie uczestnika rozlicza żetony.
+- CE23: korekta bez ponownego fizycznego zwrotu.
+- CE24: brakujące niedostępne.
+- CE25: odnalezione dostępne.
+- CE26: uszkodzone wyłączone.
+- CE27: inwentaryzacja i ślad różnic.
+- CE28: awaria wydania.
+- CE29: awaria wymiany.
+- CE30: losowe sekwencje i niezmienniki.
+- CE31: overflow blokuje.
+- CE32: deterministyczne rozstrzyganie remisów.
+- CE33: F3 znane wykonalne rozdanie.
+- CE34: F2 rozbieżność kolorów.
+- CE35: częściowe przekazanie i restart.
+- CE36: wydajność na trzech platformach.
+Testy niewykonane. Dodatkowy test projektowy szóstego koloru i niezmienności historii. [17](17-chip-engine-specification.md).

@@ -1,6 +1,6 @@
 # Poker Licznik 5.0
 
-Specyfikacja 1.0 — etap dokumentacji. React/TypeScript/Dexie/PWA Offline First, lokalna PROD na jednym urządzeniu mobilnym, odrębny TEST. Implementacja nie rozpoczęta.
+Specyfikacja 1.1 — etap dokumentacji. React/TypeScript/Dexie/PWA Offline First, lokalna PROD na jednym urządzeniu mobilnym, odrębny TEST. Implementacja nie rozpoczęta.
 
 [Instrukcje Codex](AGENTS.md)
 
@@ -17,4 +17,9 @@ Specyfikacja 1.0 — etap dokumentacji. React/TypeScript/Dexie/PWA Offline First
 - [11-implementation-roadmap.md](docs/11-implementation-roadmap.md)
 - [12-regression-tests.md](docs/12-regression-tests.md)
 
-Nie publikować rzeczywistych danych ani PROD bez akceptacji i audytu.
+- [13-financial-ledger-specification.md](docs/13-financial-ledger-specification.md)
+- [14-state-machine-specification.md](docs/14-state-machine-specification.md)
+- [15-financial-scenarios.md](docs/15-financial-scenarios.md)
+- [17-chip-engine-specification.md](docs/17-chip-engine-specification.md)
+
+82 decyzje, 17 tabel. Nie publikować rzeczywistych danych ani PROD bez akceptacji i audytu.

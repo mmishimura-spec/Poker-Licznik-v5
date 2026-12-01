@@ -19,3 +19,5 @@ BR16: historyczna gra bez księgowań; niezweryfikowane wyniki poza rankingiem.
 Normatywne szczegóły: [księga](13-financial-ledger-specification.md), [wzorce](15-financial-scenarios.md).
 
 BR17: usunięcie uczestnika po wpisowym przed startem tylko po rozliczeniu środków i żetonów. Powrót z podliczania przed rozliczeniem unieważnia podliczenie, nie księgę. BR18: trwały zamiar przed fizycznym przepływem; niepewność blokuje finanse. Szczegóły [14](14-state-machine-specification.md).
+
+BR19: dodatnie wydanie każdemu przy starcie, częściowe rozdanie po akceptacji; brak rejestracji przekazań w grze. BR20: cztery kategorie zapasu, niezmienne ruchy; zgodna wartość i różnica kolorów wymaga uzasadnienia oraz inwentaryzacji przed kolejną grą. Niewyjaśniona różnica blokuje nową grę. BR21: częściowe fizyczne wydanie odzyskać według rzeczywistych ilości lub bezpiecznie dokończyć; niepewność blokuje ruchy i finanse. [17](17-chip-engine-specification.md).

@@ -1,0 +1,72 @@
+# Specyfikacja silnika żetonów 1.1
+DEC-069–082 zatwierdzone 2026-12-01. Dokument normatywny w zakresie zatwierdzonych decyzji; szczegóły oznaczone jako propozycje wymagają dopracowania.
+- DEC-069: Pięć różnych nominałów konfigurowalnych.
+- DEC-070: Hybrydowy algorytm z globalną optymalizacją w Web Workerze.
+- DEC-071: Zrównoważony zestaw małych i średnich nominałów na start.
+- DEC-072: Dokupienia: preferowanie większych nominałów, ręczna zmiana.
+- DEC-073: Sprawiedliwe częściowe rozdanie po akceptacji; każdy uczestnik otrzymuje dodatnią wartość.
+- DEC-074: Bez rejestracji przekazań między graczami wynikających z gry.
+- DEC-075: Kategorie: dostępne, w grze, wyłączone, brakujące.
+- DEC-076: Rozbieżność kolorów: uzasadnienie i obowiązkowa inwentaryzacja przed kolejną grą.
+- DEC-077: Niewyjaśniona różnica inwentaryzacyjna blokuje nową grę.
+- DEC-078: Konfigurowalne ostrzeżenia per kolor.
+- DEC-079: Częściowe przekazanie: odzyskanie według rzeczywistych ilości lub bezpieczne dokończenie.
+- DEC-080: chipInventories; 17 tabel.
+- DEC-081: 5 sekund na próbę, anulowanie i ponowienie.
+- DEC-082: Minimum 95% pokrycia linii silnika żetonów.
+## Konfiguracja
+Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. Proponowane dynamiczne UI i dodawanie unikalnego nominału poza aktywną grą bez zmiany schematu; funkcja dodawania w pierwszym PROD i maksymalna liczba kolorów wymagają odrębnej akceptacji. Snapshoty historyczne pozostają niezmienne.
+Nominały dodatnie całkowite grosze, ilości nieujemne całkowite, unikalne nominały w zestawie, stabilne ID kolorów. Kontrola bezpiecznych liczb i sum. Zmiany konfiguracji tylko READY/COMPLETED bez oczekujących operacji. Fizyczna liczba zmienia się udokumentowanym ruchem, nie edycją salda. Przykład 100 szt. każdego z 5/10/20/50/100 gr = 500 szt., 185 zł nominalnie, nie gotówka.
+## Niezmienniki i ewidencja
+Per kolor: całkowite = dostępne + w grze + wyłączone + brakujące. Brak ujemnych ilości. Tylko dostępne mogą być wydane. W aktywnej grze wartość żetonów w grze = GAME_POOL według zamrożonych nominałów. Nie śledzić przekazań między graczami wynikających z gry; gracz przy ruchu to odbiorca/oddający, nie bieżący stan jego posiadania. Wartość kasetki nie jest gotówką. Ruchy niezmienne; odwrócenia zamiast edycji. Stan wyliczany z ruchów, ewentualny cache sprawdzany.
+## Kontrakt algorytmu
+Wejście: ID uczestników, docelowe kwoty T_i, dostępny zapas s_c, nominały d_c, profil, rewizja, identyfikator konfiguracji. Wyjście: macierz nieujemnych całkowitych x_i,c, wartości A_i, reszty, pozostały zapas, status, rewizja i identyfikator wejścia. Dla każdego koloru suma x_i,c <= s_c; A_i = suma x_i,c*d_c <= T_i. Najpierw szukać A_i=T_i dla wszystkich. Przy częściowym starcie A_i>0 dla każdego, inaczej blokada startu. Maksymalizacja wydanej wartości i sprawiedliwość dla równych celów; dokładna kolejność kryteriów i miara sprawiedliwości do zatwierdzenia. Preferencje startowe: małe i średnie nominały, zrównoważenie, zapas na później; dokupienia: większe nominały, ręczna zmiana. Preferencje nie są twardymi ograniczeniami. Hybrydowe DP/przeszukiwanie i globalna optymalizacja w Web Workerze; nie zakładać, że greedy jest kompletny. Statusy proponowane: EXACT, PARTIAL_PROVEN, INFEASIBLE_PROVEN, TIMEOUT_UNKNOWN, CANCELLED, INVALID; timeout z poprawnym kandydatem oznacza niepotwierdzoną optymalność, nie dowód braku rozwiązania. Limit 5 s na próbę, anulowanie i ponowienie. Typowe cele proponowane: start 500 ms, dokupienie 200 ms, złożone 3 s; pomiar fizyczny. Powtarzalność dla identycznego wejścia i zakończonego wyszukiwania; timeout zależy od urządzenia, deterministyczne remisy i budżet pracy do dopracowania. Granice kwot, zapasu i liczby kolorów otwarte.
+Podgląd nie zmienia danych. Ręczne i automatyczne propozycje walidować identycznie. Zmiana wejścia lub rewizji unieważnia podgląd. Przed fizycznym wydaniem trwały zamiar; po potwierdzeniu rzeczywistych ilości atomowy commit księgi, ruchów, stanu, rewizji i zamiaru. Ponowna walidacja CAS. Częściowy start wymaga akceptacji. Nadwyżka do rezerwy zgodnie z 13, bez zaokrąglania. Przy dokupieniu z rezerwy niewydana kwota pozostaje w rezerwie. Wymiana: równa wartość obu kierunków, dostępność kasetki i łącznej puli żetonów, potwierdzenie fizyczne, brak księgowania pieniężnego.
+## Ruchy
+INITIAL_STOCK, INITIAL_DEAL, REBUY_ISSUE, EXCHANGE_IN, EXCHANGE_OUT, PLAYER_REMOVAL_RETURN, SETTLEMENT_RETURN, CANCELLATION_RETURN, STOCK_ADD, STOCK_REMOVE, STOCK_DISABLE, STOCK_ENABLE, STOCK_MISSING, STOCK_FOUND, INVENTORY_ADJUSTMENT, REVERSAL. Każdy ruch: ID, operacja, źródło/cel, kolor, ilość dodatnia, nominał historyczny, wersja zestawu, czas, opcjonalne gameId/playerId/ledgerTransactionId, reversalOf, powód. Wymiana i operacje wielokolorowe grupowane atomowo. Nie usuwać ruchów po anulowaniu gry. Szczegóły referencji anulowanej sesji otwarte.
+## Rozliczenie i inwentaryzacja
+Podliczenie per gracz i kolor. Suma wartości musi równać się puli; inaczej blokada. Przy różnicy kolorów o zgodnej wartości: potwierdzenie i przyczyna, zachować oczekiwane i rzeczywiste ilości, rozliczyć finanse i oznaczyć obowiązkową inwentaryzację. Nie tworzyć ujemnego stanu ani fikcyjnych ruchów. Proponowany mechanizm: zamknąć ewidencyjną pulę żetonów zwrotem oczekiwanych ilości oznaczonym jako stan niezweryfikowany (nie deklarować fizycznego zwrotu tych ilości), zapisać rzeczywiste obserwacje i zablokować wydawanie do inwentaryzacji; następnie jawne ruchy korygujące do potwierdzonego stanu. Szczegółowy kontrakt księgowania ilościowego tego przypadku wymaga zatwierdzenia przed implementacją.
+Pełna inwentaryzacja poza grą: początkowa, na żądanie, po rozbieżności, zmianie zestawu, niepewnym przekazaniu, odtworzeniu i transferze. Liczyć per kolor i kategorię, nie tylko sumę. Przyczyny: błąd liczenia (przeliczyć), brak, odnalezienie, uszkodzenie, zakup, wycofanie, błąd ewidencji; nieznana przyczyna blokuje nową grę. Nie zmieniać sald pieniężnych na podstawie samego braku żetonu. Konfigurowalne progi per kolor, ostrzeżenia nie blokują poprawnego rozdania; 20% jedynie przykład.
+## Korekta i odzyskiwanie
+Korekta ostatniej gry: zmiana przypisania wyników bez fizycznego ruchu, błędne ruchy odwrócić i zaksięgować poprawne, rzeczywiste różnice przez inwentaryzację. Nie zmieniać uczestników/nominałów ani ponownie wydawać żetonów. Sprawdzić zależne późniejsze ruchy; blokada gdy nie można zachować spójności.
+Trwały zamiar także dla ruchów bez gotówki. PREPARED po restarcie wymaga weryfikacji. Przy częściowym przekazaniu ustalić rzeczywiste ilości obu kierunków i rzeczywistą gotówkę; bezpiecznie dokończyć lub zatwierdzić faktyczne wydanie tylko jeśli wszystkie niezmienniki i reguły finansowe spełnione. Nie zatwierdzać nierównej wymiany; dokończyć lub fizycznie odwrócić różnicę po trwałym zapisie zamiaru. Niepewność blokuje finanse i ruchy. COMMITTED nigdy nie powtarzać. Szczegółowy protokół częściowej gotówki nadal otwarty.
+## Model
+17 tabel. chipInventories: id, chipSetId, chipSetVersion, expectedCounts, actualCounts, differences, status, reason, movementIds, createdAt, completedAt, revision. chipSets kolekcja kolorów i wersje, progi; chipMovements źródło/cel i powiązania; operationIntents planowane/rzeczywiste ruchy; gameRevisions snapshot; auditEvents rozbieżności. Indeksy do dopracowania.
+## Testy
+- CE01: 2 graczy.
+- CE02: 12 graczy.
+- CE03: różne kwoty.
+- CE04: dokładne rozwiązanie referencyjne.
+- CE05: udowodniona niewykonalność i alternatywa.
+- CE06: timeout nie oznacza niewykonalności.
+- CE07: brak koloru.
+- CE08: pusty zapas blokuje start.
+- CE09: ręczne przekroczenie zapasu blokuje.
+- CE10: przekroczenie kwoty blokuje.
+- CE11: częściowe wydanie zachowuje rezerwę.
+- CE12: wielokrotne dokupienia.
+- CE13: wymiana równej wartości.
+- CE14: nierówna wymiana blokuje.
+- CE15: stary podgląd unieważniony.
+- CE16: zmiana nominałów w grze blokuje.
+- CE17: zmiana poza grą nie zmienia historii.
+- CE18: różne kolory: uzasadnienie i obowiązkowa inwentaryzacja.
+- CE19: niezgodna wartość blokuje.
+- CE20: zwrot bez duplikatu.
+- CE21: anulowanie rozlicza zapas.
+- CE22: usunięcie uczestnika rozlicza żetony.
+- CE23: korekta bez ponownego fizycznego zwrotu.
+- CE24: brakujące niedostępne.
+- CE25: odnalezione dostępne.
+- CE26: uszkodzone wyłączone.
+- CE27: inwentaryzacja i ślad różnic.
+- CE28: awaria wydania.
+- CE29: awaria wymiany.
+- CE30: losowe sekwencje i niezmienniki.
+- CE31: overflow blokuje.
+- CE32: deterministyczne rozstrzyganie remisów.
+- CE33: F3 znane wykonalne rozdanie.
+- CE34: F2 rozbieżność kolorów.
+- CE35: częściowe przekazanie i restart.
+- CE36: wydajność na trzech platformach.
+Minimum 95% pokrycia linii silnika żetonów. Dodatkowy test projektowy rozszerzalności: syntetyczny szósty kolor, niezmienność historycznych snapshotów; nie oznacza zatwierdzenia funkcji UI w pierwszym PROD. Testy niewykonane.

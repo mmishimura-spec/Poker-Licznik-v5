@@ -1,5 +1,5 @@
 # Model danych
-Zatwierdzona księga podwójnego zapisu. Zatwierdzony zakres 16 tabel:
+Zatwierdzona księga podwójnego zapisu. Zatwierdzony zakres 17 tabel:
 players: id UUID, displayName, normalizedName, createdAt, updatedAt, archivedAt.
 accounts: id, ownerId, type, currency PLN; saldo wyliczane z księgi.
 games: id, gameNumber, gameDate, status, createdAt, startedAt, completedAt, chipSetSnapshot, startingLimitCents, currentRevisionId, revisionNumber.
@@ -7,8 +7,8 @@ gameParticipants: id, gameId, playerId, playerNameSnapshot, position, createdAt.
 gameRevisions: id, gameId, revisionNumber, snapshot, previousRevisionId, createdAt, reason.
 ledgerTransactions: id, type, gameId, idempotencyKey, createdAt, effectiveAt, reversalOf, revisionId, playerId, correctionBatchId, reason, cashEffectType.
 ledgerEntries: id, transactionId, accountId, signedAmountCents; suma wpisów transakcji zero.
-chipSets: id, colors, denominationsCents, stock, version.
-chipMovements: id, gameId, playerId, transactionId, type, chipColorId, quantity, denominationCents, createdAt.
+chipSets: id, version, colors (kolekcja trwałych ID, nominałów w groszach, początkowych ilości i progów); stan pochodny ruchów.
+chipMovements: id, operationId, gameId, playerId, transactionId (opcjonalny dla ruchu bez księgowania), type, source, destination, chipColorId, chipSetVersion, quantity, denominationCents, createdAt, reversalOf, reason.
 gameDrafts: gameId, state, revision, payload, updatedAt.
 settings: key, value.
 metadata: schemaVersion, revision, initializationMarker, environment.
@@ -18,3 +18,7 @@ Typy księgi: OPENING_BALANCE, BUY_IN, REBUY, CARRY_IN, RESERVE_TRANSFER, GAME_S
 operationIntents: id, idempotencyKey, operationType, gameId, playerId, amountCents, status PREPARED/COMMITTED/CANCELLED/RECOVERY_REQUIRED, expectedRevision, payload, createdAt, resolvedAt, resolutionReason.
 cashReconciliations: id, expectedCashCents, actualCashCents, differenceCents, status, reason, createdAt, resolvedAt, resolutionTransactionIds.
 DEC-059: brak osobnego rekordu anulowanej gry; zachować księgę i ślad audytowy. Kontrakt referencji anulowanej sesji do dopracowania przed implementacją. [14](14-state-machine-specification.md).
+
+chipInventories: id, chipSetId, chipSetVersion, expectedCounts, actualCounts, differences, status, reason, movementIds, createdAt, completedAt, revision.
+operationIntents.payload zawiera planowane i rzeczywiste ruchy; gameRevisions.snapshot zawiera wydane/zwrócone ilości; auditEvents rejestruje rozbieżności. Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. Proponowane dynamiczne UI i dodawanie unikalnego nominału poza aktywną grą bez zmiany schematu; funkcja dodawania w pierwszym PROD i maksymalna liczba kolorów wymagają odrębnej akceptacji. Snapshoty historyczne pozostają niezmienne.
+[17](17-chip-engine-specification.md).

@@ -29,3 +29,21 @@ Otwarte: hosting, szczegółowa procedura odzyskiwania po fizycznym przepływie 
 - DEC-067: Obowiązkowy backup przed migracją schematu.
 - DEC-068: operationIntents i cashReconciliations, 16 tabel.
 [Specyfikacja maszyny stanów](14-state-machine-specification.md).
+
+## DEC-069–082 zatwierdzone
+- DEC-069: Pięć różnych nominałów konfigurowalnych.
+- DEC-070: Hybrydowy algorytm z globalną optymalizacją w Web Workerze.
+- DEC-071: Zrównoważony zestaw małych i średnich nominałów na start.
+- DEC-072: Dokupienia: preferowanie większych nominałów, ręczna zmiana.
+- DEC-073: Sprawiedliwe częściowe rozdanie po akceptacji; każdy uczestnik otrzymuje dodatnią wartość.
+- DEC-074: Bez rejestracji przekazań między graczami wynikających z gry.
+- DEC-075: Kategorie: dostępne, w grze, wyłączone, brakujące.
+- DEC-076: Rozbieżność kolorów: uzasadnienie i obowiązkowa inwentaryzacja przed kolejną grą.
+- DEC-077: Niewyjaśniona różnica inwentaryzacyjna blokuje nową grę.
+- DEC-078: Konfigurowalne ostrzeżenia per kolor.
+- DEC-079: Częściowe przekazanie: odzyskanie według rzeczywistych ilości lub bezpieczne dokończenie.
+- DEC-080: chipInventories; 17 tabel.
+- DEC-081: 5 sekund na próbę, anulowanie i ponowienie.
+- DEC-082: Minimum 95% pokrycia linii silnika żetonów.
+Pięć kolorów w konfiguracji początkowej. Wymaganie rozszerzalności zgłoszone przez użytkownika: model i algorytm operują na kolekcji kolorów o trwałych ID, bez zakodowanego wymiaru pięć. Proponowane dynamiczne UI i dodawanie unikalnego nominału poza aktywną grą bez zmiany schematu; funkcja dodawania w pierwszym PROD i maksymalna liczba kolorów wymagają odrębnej akceptacji. Snapshoty historyczne pozostają niezmienne.
+[17](17-chip-engine-specification.md).
