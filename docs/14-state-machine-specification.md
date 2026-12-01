@@ -1,0 +1,41 @@
+# Maszyna stanów i odzyskiwanie operacji 1.1
+DEC-059–068 zatwierdzone. Reguły obowiązują w domenie, nie tylko UI.
+## Stany i przejścia
+READY (S00), PREPARATION (S01), IN_PROGRESS (S02), COUNTING (S03), COMPLETED (S04), CORRECTION (S05). Brak trwałego stanu CANCELLED i osobnego rekordu anulowanej gry (DEC-059). Anulowanie S01/S02/S03 → READY po pełnym rozliczeniu środków i żetonów. Zachować niezmienne księgowania, odwrócenia, ruchy i ślad audytowy, bez pozycji w historii gier/statystykach. Identyfikator sesji anulowanej może pozostać w śladzie księgowym; szczegółowy kontrakt referencji po usunięciu rekordu wymaga dopracowania, bez osieroconych referencji.
+READY/COMPLETED → PREPARATION: spójna baza, brak niewyjaśnionej różnicy i oczekującej operacji. PREPARATION → IN_PROGRESS: 2–12 graczy, potwierdzone finansowanie i rozdanie, dodatnia pula. IN_PROGRESS → COUNTING: brak niedokończonych operacji. COUNTING → IN_PROGRESS: przed rozliczeniem, unieważnij końcowe podliczenie, zachowaj księgę. COUNTING → COMPLETED: zgodna pula, salda, potwierdzone rozbieżności kolorów z przyczyną. READY/COMPLETED → CORRECTION: tylko ostatnia zakończona gra operacyjna bez zależności zgodnie z 13. CORRECTION → COMPLETED: atomowa korekta albo bezpieczne anulowanie szkicu. COMPLETED → READY: bez zmiany historii.
+## Macierz uprawnień
+| Operacja | READY | PREPARATION | IN_PROGRESS | COUNTING | COMPLETED | CORRECTION |
+|---|---|---|---|---|---|---|
+| Nowa gra | tak | nie | nie | nie | tak | nie |
+| Skład | nie | warunkowo | nie | nie | nie | nie |
+| Data, wpisowe, carry | nie | tak | nie | nie | nie | szkic |
+| Rozdanie startowe | nie | tak | nie | nie | nie | nie |
+| Dokupienie gotówką/rezerwą | nie | nie | tak | nie | nie | szkic |
+| Wymiana | nie | nie | tak | nie | nie | nie |
+| Usunięcie błędnego dokupienia | nie | nie | nie | nie | nie | odwrócenie |
+| Podliczanie | nie | nie | nie | tak | nie | szkic |
+| Powrót do gry | nie | nie | nie | tak | nie | nie |
+| Rozliczenie | nie | nie | nie | tak | nie | tak |
+| Anulowanie gry | nie | tak | tak | tak | nie | nie |
+| Wypłata | tak | nie | nie | nie | tak | nie |
+| Otwarcie korekty | warunkowo | nie | nie | nie | warunkowo | nie |
+| Anulowanie korekty | nie | nie | nie | nie | nie | warunkowo |
+| Nominały | tak | nie | nie | nie | tak | nie |
+| Kontrola gotówki / eksport | tak | tak | tak | tak | tak | tak |
+| Import / aktywacja aktualizacji | warunkowo | nie | nie | nie | warunkowo | nie |
+Usunięcie uczestnika po wpisowym/carry przed startem wyłącznie po rozliczeniu środków według źródeł i zwrocie wydanych żetonów. Po starcie skład niezmienny. Korekta nie wydaje fizycznie żetonów ponownie. Przejścia finansowe atomowe.
+## Stany techniczne
+Niezależne od etapu gry: NORMAL, SAVING, CASH_PENDING, RECOVERY_REQUIRED, CASH_MISMATCH, DATA_INVALID, READ_ONLY, RESTORING, UPDATING, MIGRATING. Blokady techniczne mają pierwszeństwo przed macierzą. Przy niepewnej operacji blokada wszystkich nowych operacji finansowych, importu i aktywacji aktualizacji; dozwolone kontrola, odzyskiwanie, bezpieczny odczyt. Przy uszkodzeniu danych nie resetować automatycznie.
+## Trwały zamiar operacji
+1. Walidacja kwoty, salda, gracza, żetonów i rewizji.
+2. Trwały PREPARED z unikalnym ID/idempotencyKey, planem księgowań i ruchów, oczekiwaną rewizją; bez zmiany sald. Dopiero po potwierdzonym zapisie wolno przekazać gotówkę.
+3. Fizyczne przekazanie gotówki i żetonów, potwierdzenie przez operatora.
+4. Jedna transakcja: księga, ruchy, stan gry, rewizja i COMMITTED. Sukces UI dopiero po commit.
+5. Restart: sprawdź trwały status i klucz idempotencji. COMMITTED nigdy nie powtarzać. PREPARED traktować jako niepewny, nawet gdy brak zapisu potwierdzenia.
+Odzyskiwanie: jeśli pełne przekazanie potwierdzone, zweryfikuj rzeczywistą gotówkę i żetony, dokończ zapis bez ponownego fizycznego przekazania. Jeśli brak wszystkich fizycznych skutków potwierdzony, oznacz CANCELLED (status zamiaru, nie gry). Jeśli niepewność, częściowe przekazanie lub sprzeczne dane, RECOVERY_REQUIRED, blokada do wyjaśnienia. Nie zgaduj, nie ponawiaj automatycznie wypłaty. Szczegółowa obsługa częściowego przekazania i usuwania różnic nadal wymaga projektu. Korekta z fizycznym skutkiem nie może zostać po prostu anulowana.
+## Restart i zapis
+Odtwórz ostatni zatwierdzony stan, uczestników, podliczenie i szkic korekty. Dane robocze zapisuj przy zmianie; operacje finansowe i ruchy natychmiast po zatwierdzeniu. Status zapisuję/zapisano/błąd; nie deklaruj sukcesu przed commit. Ponowienie rzeczywiście ponawia nieudaną operację z tym samym kluczem, nie tworzy duplikatu. Dwa świadome dokupienia mają różne klucze.
+## Instancje, backup, aktualizacja
+Jedna instancja zapisująca, pozostałe tylko odczyt; komunikacja zmian i CAS w transakcji jako dodatkowa ochrona. Eksport ze spójnego aktualnego snapshotu, nie pamięci starej karty; oczekujące zamiary muszą być jawne w backupie. Lokalna blokada nie obejmuje niezależnych urządzeń. Pobranie aktualizacji podczas gry dozwolone, aktywacja tylko READY/COMPLETED bez oczekujących operacji i zapisu. Obowiązkowa kopia przed migracją schematu; brak potwierdzonej kopii blokuje migrację. Szczegóły weryfikacji kopii i migracji pozostają do dopracowania.
+## Dane
+16 tabel, w tym operationIntents i cashReconciliations (04). Kontrola gotówki nie zmienia automatycznie księgi. Testy SM w 07. Brak implementacji.
