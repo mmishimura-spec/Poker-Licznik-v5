@@ -415,3 +415,5 @@ Szczegółowy zatwierdzony kontrakt: [24](24-chip-allocation-solver-specificatio
 
 ## DEC-245–280
 96 NC, 24 NC-I, 95% linii kontraktów i krytyczne gałęzie; 621 scenariuszy projektowych, niewykonanych. Szczegóły: [25](25-nested-data-contracts-and-validation.md).
+
+DEC-281–308: [26 – Fixtures](26-reference-test-fixtures.md). 621 scenariuszy bez zmiany liczby, mapowanie RTM do wykonania, testy niewykonane.

@@ -280,3 +280,35 @@ Korekta DEC-120 zatwierdzona przez użytkownika: minimum zmienione z 1 na 5 gros
 - DEC-280: 96 NC, 24 NC-I, 95% linii i krytyczne gałęzie.
 
 [25 – Kontrakty](25-nested-data-contracts-and-validation.md).
+
+## DEC-281–308 zatwierdzone
+- DEC-281: Klasy fixtures: GOLDEN, NEGATIVE, RECOVERY, GENERATED.
+- DEC-282: Dane testowe: wyłącznie syntetyczne, odseparowane od PROD.
+- DEC-283: Organizacja: tests/fixtures według domen i niezależny tests/oracles.
+- DEC-284: Wersjonowany JSON z metadanymi, krokami i wynikami.
+- DEC-285: FULL_SNAPSHOT i SCENARIO_SEED; pełne 19 tabel dla integralności.
+- DEC-286: Pełne deterministyczne UUID v4; DEC-137 bez zmian.
+- DEC-287: Kontrolowany czas funkcjonalny i monotoniczny zegar benchmarków.
+- DEC-288: 6 graczy, 60 zł rezerw, 1000 żetonów w pięciu kolorach.
+- DEC-289: RF-FIN-010 jako główny wzorzec finansowy.
+- DEC-290: Kontrola każdej operacji i sald pośrednich.
+- DEC-291: Ręczny przydział w testach finansowych i bilans kolorów.
+- DEC-292: Niezależne korekty i anulowania z kontrolą historii.
+- DEC-293: RF01–RF18 i niezależna pełna enumeracja małych przypadków.
+- DEC-294: Trzy ścieżki częściowej operacji i trwałe obserwacje.
+- DEC-295: Zerowa tolerancja gotówki, bez automatycznej korekty sald.
+- DEC-296: 28 KPI, rankingi i dokładne wartości przed zaokrągleniem.
+- DEC-297: Pełne migawki 19 tabel, pozytywne i negatywne restore.
+- DEC-298: Dwa urządzenia, trwałe etapy, podpisy i blokady aktywacji.
+- DEC-299: Syntetyczne migracje i porównanie integralności.
+- DEC-300: Fixtures pozytywne i negatywne V0–V6.
+- DEC-301: Niezależne wektory standardowe i domenowe.
+- DEC-302: SMALL, TYPICAL, LARGE, MAXIMUM i oddzielne profile graniczne.
+- DEC-303: Wersjonowany PCG32, jawny seed i stream.
+- DEC-304: Osiem niezależnych oracle OR-FIN–OR-CRYPTO.
+- DEC-305: FP01–FP12 i współbieżność.
+- DEC-306: 12 przypadków PWA offline, cache, aktualizacji, zapisu i mobilnych.
+- DEC-307: Mapowanie do 621 scenariuszy w dokumencie 18.
+- DEC-308: 100% obowiązkowych fixtures, minimum 95% linii, zero Critical/High, kontrola zmian oczekiwań.
+
+[26 – Fixtures](26-reference-test-fixtures.md)

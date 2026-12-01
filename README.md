@@ -27,7 +27,7 @@ Specyfikacja 1.1 — etap dokumentacji. React/TypeScript/Dexie/PWA Offline First
 
 - [19-operational-recovery-and-reconciliation.md](docs/19-operational-recovery-and-reconciliation.md)
 
-280 decyzji; 621 scenariuszy projektowych, niewykonanych; 19 tabel. 
+308 decyzji; 621 scenariuszy projektowych, niewykonanych; 19 tabel. 
 - [20-chip-extensibility-and-optimization.md](docs/20-chip-extensibility-and-optimization.md)
 
 - [21-database-integrity-and-data-model.md](docs/21-database-integrity-and-data-model.md)
@@ -39,3 +39,5 @@ Specyfikacja 1.1 — etap dokumentacji. React/TypeScript/Dexie/PWA Offline First
 - [24-chip-allocation-solver-specification.md](docs/24-chip-allocation-solver-specification.md)
 
 - [25-nested-data-contracts-and-validation.md](docs/25-nested-data-contracts-and-validation.md)
+
+- [26-reference-test-fixtures.md](docs/26-reference-test-fixtures.md)

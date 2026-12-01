@@ -36,3 +36,5 @@ Szczegółowy zatwierdzony kontrakt: [24](24-chip-allocation-solver-specificatio
 
 ## DEC-245–280
 NC01–96 i NC-I01–24; wszystkie niewykonane. Szczegóły: [25](25-nested-data-contracts-and-validation.md).
+
+DEC-281–308: referencyjne dane i punkty awarii w [26](26-reference-test-fixtures.md); nie zastępują istniejących scenariuszy.

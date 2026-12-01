@@ -28,3 +28,5 @@ Szczegółowy zatwierdzony kontrakt: [24](24-chip-allocation-solver-specificatio
 
 ## DEC-245–280
 Audyt ścisłych schematów, payloadów, V0–V6, domen hashy i bezpiecznego zakończenia długiej gry. Szczegóły: [25](25-nested-data-contracts-and-validation.md).
+
+DEC-281–308: niezależna weryfikacja fixtures i oracle, 100% obowiązkowych przypadków, zakaz automatycznej zmiany oczekiwań. [26](26-reference-test-fixtures.md).
