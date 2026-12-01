@@ -61,6 +61,16 @@
       "id": "GAP-012",
       "title": "Wybór hostingu TEST/PROD",
       "status": "OPEN"
+    },
+    {
+      "id": "GAP-013",
+      "title": "Pełna weryfikacja semantyczna powielonych opisów testów i mapowań RTM",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-014",
+      "title": "Pełne dane referencyjne 17 regresji v4",
+      "status": "OPEN"
     }
   ]
 }

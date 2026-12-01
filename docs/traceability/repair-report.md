@@ -1,0 +1,2 @@
+# Raport naprawczy NAP-01–10
+328 decyzji i 621 unikalnych ID testów sprawdzone programowo. 19 tabel bez zmian. RF-FIN-010: B 4 i D 8 żetonów 50 gr; wartości 4500/1000/500/2000 gr, kolory 40/20/40/24/56. NAP-01–06: korekty i katalogi bazowe wykonane; dodatkowe grupy oddzielone opisowo. NAP-07–08: częściowo, 15 istniejących REQ i 197 ID fixtures wydobytych z dokumentacji, brak pełnego mapowania i AC. NAP-09: rejestr luk rozszerzony. NAP-10: kontrola strukturalna, nie pełny audyt semantyczny. Wszystkie testy niewykonane. G1 niezaliczona. Bez implementacji.

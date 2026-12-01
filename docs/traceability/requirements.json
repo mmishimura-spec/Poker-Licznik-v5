@@ -1,0 +1,431 @@
+{
+  "formatVersion": 1,
+  "complete": false,
+  "requirements": [
+    {
+      "requirementId": "REQ-FIN-001",
+      "title": "Podwójny zapis",
+      "description": null,
+      "decisionRefs": [
+        "DEC-037",
+        "DEC-049"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT01",
+        "DI21",
+        "DI22"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-010"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-002",
+      "title": "Bilans CASH",
+      "description": null,
+      "decisionRefs": [
+        "DEC-050"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT27",
+        "DI25"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-010"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-003",
+      "title": "Finansowanie z rezerwy",
+      "description": null,
+      "decisionRefs": [
+        "DEC-019",
+        "DEC-051"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT04",
+        "FT05"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-001",
+        "RF-FIN-003"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-004",
+      "title": "Nadwyżka w rezerwie",
+      "description": null,
+      "decisionRefs": [
+        "DEC-020",
+        "DEC-051"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT03",
+        "FT07"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-002",
+        "RF-FIN-004"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-005",
+      "title": "Rebuy z rezerwy",
+      "description": null,
+      "decisionRefs": [
+        "DEC-052"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT08"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-005"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-006",
+      "title": "Zakaz samodzielnej wpłaty",
+      "description": null,
+      "decisionRefs": [
+        "DEC-053"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT31"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-009"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-007",
+      "title": "Wypłata w groszach",
+      "description": null,
+      "decisionRefs": [
+        "DEC-004",
+        "DEC-138"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [],
+      "fixtureRefs": [
+        "RF-FIN-006",
+        "RF-FIN-016"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-008",
+      "title": "Blokada nadmiernej wypłaty",
+      "description": null,
+      "decisionRefs": [
+        "DEC-004"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT12"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-007"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-009",
+      "title": "Blokada wypłaty podczas gry",
+      "description": null,
+      "decisionRefs": [
+        "DEC-005",
+        "DEC-024"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT13",
+        "SM03"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-008"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-010",
+      "title": "Zerowanie puli",
+      "description": null,
+      "decisionRefs": [
+        "DEC-049",
+        "DEC-050"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT10"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-010"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-011",
+      "title": "Idempotencja",
+      "description": null,
+      "decisionRefs": [
+        "DEC-148"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT20",
+        "DI45",
+        "DI46"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-011",
+        "RF-FIN-012"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-012",
+      "title": "Atomowość",
+      "description": null,
+      "decisionRefs": [
+        "DEC-157"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT21",
+        "DI37"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-015"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-013",
+      "title": "Bezpieczna arytmetyka",
+      "description": null,
+      "decisionRefs": [
+        "DEC-138",
+        "DEC-154"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT22",
+        "DI18"
+      ],
+      "fixtureRefs": [],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-014",
+      "title": "Niezmienność księgi",
+      "description": null,
+      "decisionRefs": [
+        "DEC-149"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT30",
+        "DI26"
+      ],
+      "fixtureRefs": [
+        "RF-COR-001"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-FIN-015",
+      "title": "Kontrola rewizji",
+      "description": null,
+      "decisionRefs": [
+        "DEC-147"
+      ],
+      "sourceRefs": [
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "primaryModule": "MOD-FIN",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "FT23",
+        "DI41"
+      ],
+      "fixtureRefs": [
+        "RF-FIN-013",
+        "RF-FIN-014"
+      ],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    }
+  ]
+}

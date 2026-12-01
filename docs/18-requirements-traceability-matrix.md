@@ -41,13 +41,13 @@ requirementId, title, description, decisionRefs, sourceRefs, primaryModule, rela
 | REQ-FIN-004 | Nadwyżka w rezerwie | 020,051 | FT03,FT07 | RF-FIN-002,RF-FIN-004 |
 | REQ-FIN-005 | Rebuy z rezerwy | 052 | FT08 | RF-FIN-005 |
 | REQ-FIN-006 | Zakaz samodzielnej wpłaty | 053 | FT31 | RF-FIN-009 |
-| REQ-FIN-007 | Wypłata w groszach | 004,138 | ST16 | RF-FIN-006,RF-FIN-016 |
+| REQ-FIN-007 | Wypłata w groszach | 004,138 | do przypisania (ST16 dotyczy statystyk) | RF-FIN-006,RF-FIN-016 |
 | REQ-FIN-008 | Blokada nadmiernej wypłaty | 004 | FT12 | RF-FIN-007 |
 | REQ-FIN-009 | Blokada wypłaty podczas gry | 005,024 | FT13,SM03 | RF-FIN-008 |
 | REQ-FIN-010 | Zerowanie puli | 049,050 | FT10 | RF-FIN-010 |
 | REQ-FIN-011 | Idempotencja | 148 | FT20,DI45,DI46 | RF-FIN-011,RF-FIN-012 |
 | REQ-FIN-012 | Atomowość | 157 | FT21,DI37 | RF-FIN-015 |
-| REQ-FIN-013 | Bezpieczna arytmetyka | 138,154 | FT22,DI18 | RF-FIN-017 |
+| REQ-FIN-013 | Bezpieczna arytmetyka | 138,154 | FT22,DI18 | do przypisania (RF-FIN-017 dotyczy limitu) |
 | REQ-FIN-014 | Niezmienność księgi | 149 | FT30,DI26 | RF-COR-001 |
 | REQ-FIN-015 | Kontrola rewizji | 147 | FT23,DI41 | RF-FIN-013,RF-FIN-014 |
 ## 7. Krytyczne wymagania
@@ -120,3 +120,6 @@ Zakaz samodzielnego zamykania luk przez nieudokumentowane założenia biznesowe.
 - DEC-326: Jawny rejestr GAP i zakaz nieudokumentowanych założeń.
 - DEC-327: 621 scenariuszy bez sztucznego zwiększania liczby.
 - DEC-328: Zamknięcie wymaganych luk i audyt spójności przed implementacją.
+
+## Korekty po audycie
+Katalogi JSON istnieją, ale mapowania nie są kompletne. REQ-FIN-009: RF-FIN-008 sprawdza przygotowanie, nie aktywną grę. Nie uznawać za pełne pokrycie. GAP-013 i GAP-014 w gaps.json. G1 niezaliczona.

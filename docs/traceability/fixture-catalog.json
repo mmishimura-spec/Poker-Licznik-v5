@@ -1,0 +1,1188 @@
+{
+  "formatVersion": 1,
+  "complete": false,
+  "fixtures": [
+    {
+      "id": "RF-FIN-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-009",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-010",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-011",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-012",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-013",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-014",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-015",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-016",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-017",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-FIN-018",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-009",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-010",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-011",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-LIFE-012",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-COR-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CAN-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CAN-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-009",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-010",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-011",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-012",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-013",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-014",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-015",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-016",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-017",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-SOL-018",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CHIP-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CASH-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-009",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-010",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-011",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-MIG-012",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-009",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-010",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-011",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-012",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-013",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-014",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-015",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-016",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-017",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-018",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-019",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CON-020",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-001",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-009",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-010",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-011",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-PWA-012",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-COR-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-COR-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-COR-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-COR-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-COR-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-COR-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-COR-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CHIP-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CHIP-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CHIP-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CHIP-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CHIP-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CHIP-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CHIP-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-009",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-010",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-011",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-REC-012",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CASH-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CASH-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CASH-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CASH-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CASH-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CASH-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CASH-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-009",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-010",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-011",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-012",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-013",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-014",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-015",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-016",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-017",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-STAT-018",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-009",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-010",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-011",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-012",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-013",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-014",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-015",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-016",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-017",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-018",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-019",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-BK-020",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-002",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-003",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-009",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-010",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-011",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-012",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-013",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-014",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-015",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-TR-016",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-004",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-005",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-006",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-007",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-008",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-009",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-010",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-011",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-012",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-013",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-014",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-015",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    },
+    {
+      "id": "RF-CRYPTO-016",
+      "source": "docs/26-reference-test-fixtures.md",
+      "status": "SPECIFIED",
+      "goldenVerified": false
+    }
+  ]
+}
