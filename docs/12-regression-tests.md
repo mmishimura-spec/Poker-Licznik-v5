@@ -1,0 +1,20 @@
+# Regresje v4.7.13
+Źródło: wcześniejszy audyt commit 742f0159d0a0aed719b4e03ff9c12b099a42ee1f. Testy do implementacji, nie wykonane.
+W2: stara karta odzyskiwania nie nadpisuje nowszej rewizji.
+D1: brak klucza rewizji przy istniejących danych nie inicjalizuje pustej bazy.
+P2: mieszane wersje SW/HTML nie zastępują działającego offline.
+F1: ręczny start blokuje zmianę składu/wpisowego i nieuprawniony transfer rezerwy.
+K1: kolizja znormalizowanych nazw nie scala różnych ID.
+K2: stan gotowości nie gubi oddzielnej rezerwy.
+D2: ponów rzeczywiście powtarza nieudaną operację.
+D3: błędny typ salda powoduje jawny błąd, nie pominięcie.
+Z1: zamknięcie podczas edycji: zachowanie zatwierdzonych danych i widoczny stan niezapisany.
+K3: odtworzenie nie dziedziczy obcego etapu z localStorage.
+K4: niespójne powiązanie wypłaty z graczem/kwotą odrzucone.
+W1: eksport starej karty nie tworzy nieaktualnej kopii bez ostrzeżenia/blokady.
+F2: zgodna wartość przy rozbieżności kolorów wymaga potwierdzenia i przyczyny.
+F3: wykonalny trudny przypadek dystrybucji nie jest błędnie uznany za niewykonalny; UI nie blokuje się.
+F4: przepełnienie sum odrzucone.
+P1: timeout obejmuje ciało odpowiedzi nawigacji.
+P3: zawieszony version.json nie blokuje przyszłych kontroli.
+Dodatkowo fizyczny iPad: edycja podczas aktualizacji, wymuszone zamknięcie standalone wokół commit. Wszystkie przypadki syntetyczne; szczegółowe fixture odtworzyć z audytu przed implementacją.

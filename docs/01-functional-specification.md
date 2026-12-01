@@ -1,0 +1,12 @@
+# Specyfikacja funkcjonalna
+Język polski, PLN, 2–12 uczestników, pięć kolorów żetonów. Jedna aktywna gra. Moduły: Rozgrywka, Kasa, Kasetka, Historia, Statystyki, Gracze, Ustawienia.
+- Gracze: dodawanie, wybór, zmiana nazwy, archiwizacja, stabilne ID, blokada kolizji znormalizowanych nazw. Każda gra wybór od zera.
+- Przygotowanie: data, uczestnicy, wpisowe domyślnie 10 zł konfigurowalne, niezależny limit startowy domyślnie 10 zł, automatyczne wykorzystanie kasy do limitu. Podgląd automatycznego lub ręcznego rozdania, potwierdzenie, pozostały stan kasetki, unieważnienie podglądu po zmianie danych.
+- Gra: zablokowany skład, oddzielne dokupienia, konfigurowalne szybkie kwoty i własna kwota, automatyczne/ręczne wydanie, nadwyżka do kasy, wymiana nominałów, ewidencja ruchów. Nie usuwać dokupień podczas gry.
+- Podliczanie: liczby żetonów per kolor i gracz, czyszczenie wprowadzonych wartości, suma ilości i wartości, wynik, pula, kontrola zgodności, pojedynczy atomowy zapis. Powrót do wcześniejszego etapu tylko zgodnie z regułami stanu.
+- Kasa: salda indywidualne i suma, zachowanie środków nieobecnych, wypłaty częściowe/pełne w groszach, potwierdzenie, czas i pozostałe saldo, historia; blokada od przygotowania do rozliczenia.
+- Historia: data, uczestnicy, pula, otwarcie, nowe wpłaty, zamknięcie, wynik, nominały, powiązanie poprzedniej gry, eksport CSV rozgrywek i graczy. Korekta tylko ostatniej gry z kontrolą zależności.
+- Statystyki: ranking, liczba gier, wygrane/przegrane/remisy, procent wygranych, wkład, salda końcowe, wynik netto, średnia, najlepsza/najgorsza gra, profil, wykres narastający, historia gracza. Wypłaty z kasy nie są wynikiem gry.
+- Ustawienia: pięć kolorów, nominały i zapas, walidacja, konfiguracja następnej gry, motyw, limity, szybkie kwoty, wersja i changelog.
+- Backup JSON: eksport, udostępnienie, import z walidacją i podglądem, potwierdzenie, odzyskanie, transfer między urządzeniami; przypomnienie po rozliczeniu/korekcie. Brak importera v4 i trybu demo w PROD.
+- PWA: offline, autosave, status zapisu, restart, obsługa konfliktów, aktualizacja bez utraty danych, komunikaty błędów. PROD mobilna zainstalowana PWA; TEST także komputer.

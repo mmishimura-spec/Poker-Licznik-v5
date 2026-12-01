@@ -1,5 +1,20 @@
 # Poker Licznik 5.0
 
-Specyfikacja projektowa 1.0. Nowa aplikacja PWA Offline First do rozliczania rozgrywek. Implementacja nie rozpoczęta.
+Specyfikacja 1.0 — etap dokumentacji. React/TypeScript/Dexie/PWA Offline First, lokalna PROD na jednym urządzeniu mobilnym, odrębny TEST. Implementacja nie rozpoczęta.
 
-React, TypeScript, Dexie; iPadOS, iOS, Android. PROD tylko zainstalowana PWA, lokalna baza, jedno główne urządzenie. TEST osobno w chmurze, również PC/Mac, dane fikcyjne. Dokumentacja w docs/; instrukcje w AGENTS.md. Publikacja PROD wyłącznie po akceptacji i audycie.
+[Instrukcje Codex](AGENTS.md)
+
+- [01-functional-specification.md](docs/01-functional-specification.md)
+- [02-business-rules.md](docs/02-business-rules.md)
+- [03-architecture.md](docs/03-architecture.md)
+- [04-data-model.md](docs/04-data-model.md)
+- [05-ui-design.md](docs/05-ui-design.md)
+- [06-migration-plan.md](docs/06-migration-plan.md)
+- [07-test-plan.md](docs/07-test-plan.md)
+- [08-audit-requirements.md](docs/08-audit-requirements.md)
+- [09-project-decisions.md](docs/09-project-decisions.md)
+- [10-deployment.md](docs/10-deployment.md)
+- [11-implementation-roadmap.md](docs/11-implementation-roadmap.md)
+- [12-regression-tests.md](docs/12-regression-tests.md)
+
+Nie publikować rzeczywistych danych ani PROD bez akceptacji i audytu.
