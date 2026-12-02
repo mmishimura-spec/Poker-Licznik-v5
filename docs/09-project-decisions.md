@@ -706,3 +706,11 @@ DEC-484/485 zastąpione, 486/487 częściowo zastąpione wyłącznie w zakresie 
 - DEC-522: Obowiązkowe przypomnienia backupu bez trwałego wyłączenia.
 - DEC-523: Usunięcie ogólnego klucza application.preferences.
 - DEC-524: REBUY zachowuje zatwierdzony cel minimalizacji liczby żetonów, bez dodatkowych profili.
+
+## DEC-525–530 — zatwierdzone 2026-12-02
+- DEC-525: Potwierdzenie wykonania trwałej operacji w istniejącym obowiązkowym zdarzeniu audytowym, atomowo ze skutkiem; bez dodatkowej tabeli.
+- DEC-526: Autosave i ustawienia techniczne: CAS i identyfikator ostatniego zapisu; starsze ponowienia odrzucane bez nadpisywania nowszych danych.
+- DEC-527: Oddzielny hash treści polecenia i hash planu operacji.
+- DEC-528: Wynik polecenia rozróżnia fazy PREPARED, PHYSICAL_CONFIRMED, FINAL i NON_PHYSICAL.
+- DEC-529: Web Locks obowiązkowy dla operacji zmiany uprawnień między magazynami; fallback zachowany dla zwykłych zapisów.
+- DEC-530: Kontrola przewidywanego rozmiaru danych przed każdym nowym zobowiązaniem, bez arbitralnego limitu dokupień.

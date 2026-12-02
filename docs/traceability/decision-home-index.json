@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 524,
+  "count": 530,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -7183,6 +7183,66 @@
         "NC",
         "HOM"
       ],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-525",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-526",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-527",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-528",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-529",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-530",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
       "requirementRefs": [],
       "supersededBy": [],
       "semanticVerified": false

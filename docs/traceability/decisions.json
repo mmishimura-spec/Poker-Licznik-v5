@@ -3596,6 +3596,42 @@
       "text": "REBUY zachowuje zatwierdzony cel minimalizacji liczby żetonów, bez dodatkowych profili.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
+    },
+    {
+      "id": "DEC-525",
+      "text": "Potwierdzenie wykonania trwałej operacji w istniejącym obowiązkowym zdarzeniu audytowym, atomowo ze skutkiem; bez dodatkowej tabeli.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-526",
+      "text": "Autosave i ustawienia techniczne: CAS i identyfikator ostatniego zapisu; starsze ponowienia odrzucane bez nadpisywania nowszych danych.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-527",
+      "text": "Oddzielny hash treści polecenia i hash planu operacji.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-528",
+      "text": "Wynik polecenia rozróżnia fazy PREPARED, PHYSICAL_CONFIRMED, FINAL i NON_PHYSICAL.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-529",
+      "text": "Web Locks obowiązkowy dla operacji zmiany uprawnień między magazynami; fallback zachowany dla zwykłych zapisów.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-530",
+      "text": "Kontrola przewidywanego rozmiaru danych przed każdym nowym zobowiązaniem, bez arbitralnego limitu dokupień.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }

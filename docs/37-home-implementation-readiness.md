@@ -8,3 +8,5 @@ A: 001,002,007,008,009,010,011. B: 003,004,005,006,013,014. C: 012; TEST hosting
 Szkielet/CI → kontrakty → IndexedDB/CAS → finanse/gracze/żetony → solver/stany/recovery → rozliczenia/korekty → backup/transfer → statystyki/UI/PWA → integracja. Testy i audyt transakcyjny od pierwszego odpowiedniego modułu. Małe pakiety, niezależna kontrola i akceptacja.
 ## PROD
 596 aktywnych ID +28 wariantów, niezależne oracle, 95% linii krytycznych domen, wszystkie krytyczne gałęzie, fizyczne iPadOS/iOS/Android, zero Critical/High, niezależny audyt, G2–G5 i osobna zgoda. Bez redukcji kryteriów.
+
+Kontrola P1 z 2026-12-02: DEC-525–530 zatwierdzone; GAP-001/002/011 pozostają OPEN z przyczyn kompletności kontraktów opisanych w [42](42-p1-write-safety.md), nie z powodu braku zgody na te decyzje.
