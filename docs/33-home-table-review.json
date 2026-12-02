@@ -1,0 +1,102 @@
+{
+  "status": "PROPOSED",
+  "sourceCount": 19,
+  "targetCount": 18,
+  "tables": [
+    {
+      "table": "players",
+      "disposition": "KEEP",
+      "reason": "Tożsamość, unikalne nazwy, archiwizacja; niezależnie od historii gier."
+    },
+    {
+      "table": "accounts",
+      "disposition": "KEEP",
+      "reason": "Trwałe konta CASH/rezerw/pul, unikalny accountKey i status zamknięcia; saldo nadal wyliczane."
+    },
+    {
+      "table": "games",
+      "disposition": "KEEP",
+      "reason": "Stan i numer gry, odrębna tożsamość sesji, wskaźnik rewizji."
+    },
+    {
+      "table": "gameParticipants",
+      "disposition": "EMBED_IN_GAMES",
+      "reason": "Maks. 12 wybranych jednocześnie, pozycje i REMOVED zachowane; rozmiar wszystkich kiedykolwiek wybranych wymaga limitu pojemności."
+    },
+    {
+      "table": "gameRevisions",
+      "disposition": "KEEP",
+      "reason": "Niezmienne migawki i korekty; nie nadpisywać w games."
+    },
+    {
+      "table": "ledgerTransactions",
+      "disposition": "KEEP",
+      "reason": "Nagłówek i idempotencja, odwrócenia; odrębnie od pozycji."
+    },
+    {
+      "table": "ledgerEntries",
+      "disposition": "KEEP",
+      "reason": "Indeks accountId, nieograniczanie rozmiaru transakcji korekty przez zagnieżdżenie; kontrola sumy."
+    },
+    {
+      "table": "chipSets",
+      "disposition": "KEEP",
+      "reason": "Niezmienne wersje zestawów i nominałów."
+    },
+    {
+      "table": "chipMovements",
+      "disposition": "KEEP",
+      "reason": "Niezmienna historia fizycznych ruchów, odwrócenia i indeksy."
+    },
+    {
+      "table": "gameDrafts",
+      "disposition": "KEEP",
+      "reason": "Częste autosave i CAS szkicu niezależne od games; tylko jeden aktywny."
+    },
+    {
+      "table": "settings",
+      "disposition": "KEEP",
+      "reason": "Ścisłe wartości per klucz; ustawienia biznesowe/techniczne."
+    },
+    {
+      "table": "metadata",
+      "disposition": "KEEP",
+      "reason": "ROOT, generacja, rewizje, recoveryRevision, aktywne blokady."
+    },
+    {
+      "table": "migrationHistory",
+      "disposition": "KEEP",
+      "reason": "Trwałe wyniki porównania i ślad migracji; nie zastępować samym audytem."
+    },
+    {
+      "table": "auditEvents",
+      "disposition": "KEEP",
+      "reason": "24 typy, trwały ślad sesji anulowanej i pochodzenia."
+    },
+    {
+      "table": "operationIntents",
+      "disposition": "KEEP",
+      "reason": "Trwały plan, status i idempotencja; odrębny od audytu."
+    },
+    {
+      "table": "cashReconciliations",
+      "disposition": "KEEP",
+      "reason": "Odrębne kontrole gotówki i obserwacje; nie utożsamiać z kasetką."
+    },
+    {
+      "table": "chipInventories",
+      "disposition": "KEEP",
+      "reason": "Odrębne kontrole kolorów, wersje i ruchy."
+    },
+    {
+      "table": "backupHistory",
+      "disposition": "KEEP",
+      "reason": "Statusy plików, checksum, aktualność i dowód weryfikacji; oddzielnie od samych plików."
+    },
+    {
+      "table": "deviceTransfers",
+      "disposition": "KEEP",
+      "reason": "Trwały identyfikator, etapy i możliwość wznowienia; uproszczone pola bez podpisów."
+    }
+  ]
+}

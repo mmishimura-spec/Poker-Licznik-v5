@@ -760,7 +760,13 @@
     {
       "id": "DEC-151",
       "text": "Niezmienny audyt z łańcuchem SHA-256.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-478",
+        "DEC-479"
+      ],
+      "scopeNote": "Zmiana wyłącznie w zakresie uproszczonego audytu; zachować niezmienność, referencje, atomowość i pozostałe domeny hashy."
     },
     {
       "id": "DEC-152",
@@ -1472,9 +1478,10 @@
       "source": "docs/09-project-decisions.md",
       "status": "PARTIALLY_SUPERSEDED",
       "supersededBy": [
-        "DEC-451"
+        "DEC-451",
+        "DEC-478"
       ],
-      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają. Zmiana wyłącznie w zakresie uproszczonego audytu; zachować niezmienność, referencje, atomowość i pozostałe domeny hashy."
     },
     {
       "id": "DEC-278",
@@ -1864,17 +1871,32 @@
     {
       "id": "DEC-355",
       "text": "14 logicznych kategorii zdarzeń.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-474"
+      ]
     },
     {
       "id": "DEC-356",
       "text": "AuditEventV1 ze ścisłym payloadem i kontekstem generacji, rewizji i uprawnień.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-474",
+        "DEC-475",
+        "DEC-478"
+      ],
+      "scopeNote": "Zmiana wyłącznie w zakresie uproszczonego audytu; zachować niezmienność, referencje, atomowość i pozostałe domeny hashy."
     },
     {
       "id": "DEC-357",
       "text": "92 typy zdarzeń, zachowanie zatwierdzonych nazw.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-474"
+      ]
     },
     {
       "id": "DEC-358",
@@ -1884,7 +1906,13 @@
     {
       "id": "DEC-359",
       "text": "Typowane payloady finansowe z referencjami do transakcji, ruchów i zmian sald.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-476",
+        "DEC-477"
+      ],
+      "scopeNote": "Zmiana wyłącznie w zakresie uproszczonego audytu; zachować niezmienność, referencje, atomowość i pozostałe domeny hashy."
     },
     {
       "id": "DEC-360",
@@ -1919,12 +1947,22 @@
     {
       "id": "DEC-366",
       "text": "Hash źródłowej migawki sprzed BACKUP_GENERATED.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-451",
+        "DEC-476"
+      ]
     },
     {
       "id": "DEC-367",
       "text": "Kontynuacja przywróconego łańcucha z referencją do poprzedniej gałęzi.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-478",
+        "DEC-482"
+      ]
     },
     {
       "id": "DEC-368",
@@ -1932,14 +1970,20 @@
       "source": "docs/09-project-decisions.md",
       "status": "PARTIALLY_SUPERSEDED",
       "supersededBy": [
-        "DEC-472"
+        "DEC-472",
+        "DEC-474",
+        "DEC-475"
       ],
-      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie."
+      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie. Zmiana wyłącznie w zakresie uproszczonego audytu; zachować niezmienność, referencje, atomowość i pozostałe domeny hashy."
     },
     {
       "id": "DEC-369",
       "text": "SHA-256 z domeną PL5:AUDIT_EVENT:1, pełne zdarzenie bez eventHash.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-478"
+      ]
     },
     {
       "id": "DEC-370",
@@ -2397,17 +2441,34 @@
     {
       "id": "DEC-438",
       "text": "AuditEventV1 zastępuje starszą definicję auditEvents.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-474",
+        "DEC-475",
+        "DEC-478"
+      ],
+      "scopeNote": "Zmiana wyłącznie w zakresie uproszczonego audytu; zachować niezmienność, referencje, atomowość i pozostałe domeny hashy."
     },
     {
       "id": "DEC-439",
       "text": "Aktualizacja indeksów AuditEventV1.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-479"
+      ],
+      "scopeNote": "Zmiana wyłącznie w zakresie uproszczonego audytu; zachować niezmienność, referencje, atomowość i pozostałe domeny hashy."
     },
     {
       "id": "DEC-440",
       "text": "Współdzielone ścisłe struktury pomocnicze i osobny kontrakt każdego z 92 zdarzeń.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-474",
+        "DEC-475"
+      ]
     },
     {
       "id": "DEC-441",
@@ -2619,6 +2680,66 @@
     {
       "id": "DEC-473",
       "text": "Akceptacja braku globalnej gwarancji jednego aktywnego urządzenia.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-474",
+      "text": "Redukcja z 92 do 24 typów zdarzeń zgodnie z dokumentem 32.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-475",
+      "text": "Ścisłe warianty akcji wewnątrz skonsolidowanych typów.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-476",
+      "text": "Odwołania do trwałych danych zamiast niepotrzebnego ich powielania.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-477",
+      "text": "Zachowanie pełnej historii finansowej, żetonów i odzyskiwania.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-478",
+      "text": "Rezygnacja z previousEventHash i eventHash.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-479",
+      "text": "Niezmienność przez aplikację, atomowość i kolejność zdarzeń.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-480",
+      "text": "Brak trwałego audytowania preferencji prezentacyjnych i eksportów statystyk.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-481",
+      "text": "Czytelny dziennik operacji tylko do odczytu z filtrowaniem.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-482",
+      "text": "Zachowanie informacji o źródle backupu i poprzedniej generacji po restore.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-483",
+      "text": "Zachowanie mapowania wszystkich 92 zdarzeń i konsolidacja testów w 28F.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
     }

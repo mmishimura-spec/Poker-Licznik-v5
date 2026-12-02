@@ -598,3 +598,29 @@ Pozostałe decyzje zachowane; transfer 28B do akceptacji.
 - DEC-444 PARTIALLY_SUPERSEDED → DEC-468, DEC-470
 - DEC-445 PARTIALLY_SUPERSEDED → DEC-465, DEC-468
 28C do zatwierdzenia.
+
+## DEC-474–483 – zatwierdzone 28C
+- DEC-474: Redukcja z 92 do 24 typów zdarzeń zgodnie z dokumentem 32.
+- DEC-475: Ścisłe warianty akcji wewnątrz skonsolidowanych typów.
+- DEC-476: Odwołania do trwałych danych zamiast niepotrzebnego ich powielania.
+- DEC-477: Zachowanie pełnej historii finansowej, żetonów i odzyskiwania.
+- DEC-478: Rezygnacja z previousEventHash i eventHash.
+- DEC-479: Niezmienność przez aplikację, atomowość i kolejność zdarzeń.
+- DEC-480: Brak trwałego audytowania preferencji prezentacyjnych i eksportów statystyk.
+- DEC-481: Czytelny dziennik operacji tylko do odczytu z filtrowaniem.
+- DEC-482: Zachowanie informacji o źródle backupu i poprzedniej generacji po restore.
+- DEC-483: Zachowanie mapowania wszystkich 92 zdarzeń i konsolidacja testów w 28F.
+- DEC-355 SUPERSEDED → DEC-474
+- DEC-357 SUPERSEDED → DEC-474
+- DEC-366 SUPERSEDED → DEC-451, DEC-476
+- DEC-367 SUPERSEDED → DEC-478, DEC-482
+- DEC-369 SUPERSEDED → DEC-478
+- DEC-440 SUPERSEDED → DEC-474, DEC-475
+- DEC-151 PARTIALLY_SUPERSEDED → DEC-478, DEC-479
+- DEC-277 PARTIALLY_SUPERSEDED → DEC-451, DEC-478
+- DEC-356 PARTIALLY_SUPERSEDED → DEC-474, DEC-475, DEC-478
+- DEC-359 PARTIALLY_SUPERSEDED → DEC-476, DEC-477
+- DEC-368 PARTIALLY_SUPERSEDED → DEC-472, DEC-474, DEC-475
+- DEC-438 PARTIALLY_SUPERSEDED → DEC-474, DEC-475, DEC-478
+- DEC-439 PARTIALLY_SUPERSEDED → DEC-479
+28D do zatwierdzenia.

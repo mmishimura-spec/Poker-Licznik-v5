@@ -1,0 +1,41 @@
+# 33 – Home Edition: model danych (28D)
+Status PROPOSED. DEC-474–483 zatwierdzone. Źródła 21,30,31,32. Dokumentacja bez implementacji.
+## Rekomendacja
+18 tabel logicznych zamiast 19: wyłącznie konsolidacja gameParticipants do games. Pozostałe granice danych uzasadnione integralnością, niezależnym cyklem życia lub indeksowaniem. Nie redukować dla samej liczby. Alternatywa konserwatywna: pozostawić 19, jeśli testy pojemności/indeksów wykażą problem. Magazyn techniczny poza liczbą tabel logicznych.
+## Przegląd wszystkich tabel
+| Tabela | Rekomendacja | Uzasadnienie |
+|---|---|---|
+| players | KEEP | Tożsamość, unikalne nazwy, archiwizacja; niezależnie od historii gier. |
+| accounts | KEEP | Trwałe konta CASH/rezerw/pul, unikalny accountKey i status zamknięcia; saldo nadal wyliczane. |
+| games | KEEP | Stan i numer gry, odrębna tożsamość sesji, wskaźnik rewizji. |
+| gameParticipants | EMBED_IN_GAMES | Maks. 12 wybranych jednocześnie, pozycje i REMOVED zachowane; rozmiar wszystkich kiedykolwiek wybranych wymaga limitu pojemności. |
+| gameRevisions | KEEP | Niezmienne migawki i korekty; nie nadpisywać w games. |
+| ledgerTransactions | KEEP | Nagłówek i idempotencja, odwrócenia; odrębnie od pozycji. |
+| ledgerEntries | KEEP | Indeks accountId, nieograniczanie rozmiaru transakcji korekty przez zagnieżdżenie; kontrola sumy. |
+| chipSets | KEEP | Niezmienne wersje zestawów i nominałów. |
+| chipMovements | KEEP | Niezmienna historia fizycznych ruchów, odwrócenia i indeksy. |
+| gameDrafts | KEEP | Częste autosave i CAS szkicu niezależne od games; tylko jeden aktywny. |
+| settings | KEEP | Ścisłe wartości per klucz; ustawienia biznesowe/techniczne. |
+| metadata | KEEP | ROOT, generacja, rewizje, recoveryRevision, aktywne blokady. |
+| migrationHistory | KEEP | Trwałe wyniki porównania i ślad migracji; nie zastępować samym audytem. |
+| auditEvents | KEEP | 24 typy, trwały ślad sesji anulowanej i pochodzenia. |
+| operationIntents | KEEP | Trwały plan, status i idempotencja; odrębny od audytu. |
+| cashReconciliations | KEEP | Odrębne kontrole gotówki i obserwacje; nie utożsamiać z kasetką. |
+| chipInventories | KEEP | Odrębne kontrole kolorów, wersje i ruchy. |
+| backupHistory | KEEP | Statusy plików, checksum, aktualność i dowód weryfikacji; oddzielnie od samych plików. |
+| deviceTransfers | KEEP | Trwały identyfikator, etapy i możliwość wznowienia; uproszczone pola bez podpisów. |
+## Uczestnicy w games
+GameParticipantEmbedded: id UUIDv4 (zachować identyfikator), playerId UUIDv4, playerNameSnapshot string, position nieujemny integer, status SELECTED/REMOVED, createdAt UTC, removedAt UTC|null. gameId wynika z rekordu nadrzędnego. games.participants pełna lista, nie tylko SELECTED. Unikalność id globalnie walidowana w domenie, playerId i position w obrębie gry. Ponowny wybór przywraca ten sam rekord i pozycję; nowy dostaje nową pozycję, brak renumeracji. START 2–12 SELECTED, brak zmian składu po starcie. Historyczne gry zachowują skład zgodny z rewizją; nie wyliczać historycznych wyników z bieżących nazw. Referencje participantId w audycie muszą być rozwiązywalne przez games lub trwały ślad anulowania; SESSION_CANCELLED musi zachować ID uczestnika, playerId, pozycję i nazwę z migawki, również REMOVED jeśli historycznie istotny. SESSION_ROSTER_CHANGED zachowuje usuwane dane, jeśli nie ma trwałego źródła. Nie usuwać księgi ani ruchów. Statystyki odczytują zatwierdzone gameRevisions, nie aktywny skład. Zmiana składu atomowo z games, ROOT, audytem i ewentualnymi zwrotami. CAS biznesowy; autosave szkicu nadal osobno.
+Indeksy games pozostają wg 21; brak indeksów złożonych z osobnej tabeli uczestników. Wyszukiwanie po graczu przez projekcję pamięciową z gier/rewizji; nie dodawać trwałej tabeli agregatu. Złożoność skanowania i koszt odczytu sprawdzić przy 10000 gier. Nie wprowadzać limitu 12 wszystkich historycznie wybranych uczestników, tylko 12 jednocześnie; preflight rozmiaru musi zachować możliwość anulowania/rozliczenia. Jeżeli nie da się bezpiecznie ograniczyć wzrostu, pozostawić osobną tabelę.
+## Odrzucone konsolidacje
+ledgerTransactions+ledgerEntries: odrębny indeks konta i ryzyko rozmiaru korekty; accounts jako projekcja: utrata trwałej tożsamości kont i stanu zamknięcia; gameRevisions+games: wzrost bez granic i ryzyko edycji historii; gameDrafts+games: współdzielenie często zapisywanego rekordu i konflikt CAS; cashReconciliations+chipInventories: niezależne cykle, odrębne warunki zgodności; backupHistory+deviceTransfers+migrationHistory do auditEvents: stan procesu nie jest zdarzeniem append-only, wymagałby odtwarzania z logu; operationIntents do auditEvents: brak prostego unikalnego activeSlot i ryzyko ponowienia fizycznego skutku. settings+metadata: zbyteczne sprzężenie zapisów UI z ROOT.
+## Rewizje i pola
+Zachować businessRevision, technicalRevision, draftRevision, intentRevision, revisionNumber gry; dodać recoveryRevision zgodnie z 455. authorityEpoch pozostaje do 28E, nie usuwać bez dowodu poprawności CAS. Usunąć tylko pola wycofanych mechanizmów: eventHash, previousEventHash, backup tableHashes/snapshotHash/recoveryStateHash/fileChecksum, lokalne klucze szyfrujące i parametry GZIP, transferNonce/klucze/odciski/podpisy/pakiety. Nie usuwać snapshotHash gry, hashy planów, idempotencji, solvera i zasobów PWA. backupHistory: checksum payloadu, recoveryRevision, sourceInstallationId, protection NONE/PASSWORD, statusy i daty; bez sekretów. deviceTransfers wg 31, utrzymać identyfikatory kontroli gotówki i kolorów potrzebne do aktywacji. migrationHistory nadal wynik porównania sald per gracz i historii, dokładne pola hashy do 28E. auditEvents wg 32; indeksy po ID/eventKey/typie/session/player/intent/correlation/technicalRevision+sequenceInCommit/time, doprecyzowanie 28E.
+## Pojemność i bezpieczeństwo
+Zachować 2 MiB limit rekordu, 256 MiB pliku Home, dotychczasowe cele 1000 graczy,10000 gier,250000 transakcji,1 mln pozycji/ruchów/zdarzeń jako cele testowe, nie gwarancje jednoczesnej pojemności. Nie usuwać historii. Wzrost snapshotów gry, uczestników, kroków recovery i pełnego backupu musi przejść CapacityPreflight przed działaniem fizycznym. Brak miejsca lub niepewność: blokada nowych działań, nie blokować bezpiecznego rozliczenia/recovery z powodu sztucznego limitu. Brak gwarancji quota; dokładny algorytm i rezerwa do 28E. Jeżeli cele sprzeczne z limitem pliku, zmienić format/limity po zatwierdzeniu, nie obcinać.
+## Backup i zmiana schematu
+HomeSnapshotV1 obejmuje dokładny zestaw tabel danej wersji schematu. Po akceptacji 18 tabel staje się projektowanym pierwszym schematem PROD (brak implementacji i wydania). Nie tworzyć fikcyjnej migracji produkcyjnej 19→18; jeśli powstanie starszy wspierany schemat, jawna migracja staging: grupowanie uczestników po gameId, zachowanie ID, kolejności, statusów, odrzucenie osieroconych i duplikatów, porównanie wszystkich danych finansowych, atomowy commit. Nie zmieniać danych rzeczywistych.
+## Wpływ decyzji i testów
+DEC159/251 oraz decyzje wymieniające 19 tabel (68,80,96,115,134,178,184,211,243,322,450 w zakresie liczby) do przeglądu w 28G; 450 zachować cel kompletności schematu. DEC252 zachować pozycje. DEC144,149,150,152,157 zachować. DI01/NC13/TR31/DR01 dostosować do dokładnego zestawu 18; DI09/10/11/34/36, NC19/20/24 i testy backupu zachować cele. DI23 nadal dotyczy osobnej pozycji bez nagłówka. Dodatkowe warianty: duplikat embedded ID, ponowny wybór REMOVED, anulowanie ze śladem referencji, brak roster po restore, statystyki po zmianie nazwy, limit rozmiaru, atomowość zwrotu i składu. Katalog 621 bez zmian do 28F. Nie wykonano testów.
+## Propozycje DEC484–493
+484: 18 tabel, konsolidacja wyłącznie uczestników, warunek bezpiecznej pojemności; 485: ścisły embedded participant z zachowaniem UUID, statusu i pozycji; 486: unikalność i atomowość składu; 487: trwałe ślady uczestników anulowanej sesji; 488: zachować osobne tabele księgi, ruchów i rewizji; 489: zachować osobne szkice, zamiary i kontrole; 490: zachować historię backupu, migracji i transferu jako stan procesów; 491: usunąć pola wyłącznie wycofanych mechanizmów; 492: pełne kopie aktualnego schematu, brak fikcyjnej migracji przed pierwszym PROD; 493: pojemność i testy przed ostatecznym zatwierdzeniem fizycznego schematu. Do zatwierdzenia. G1 otwarta.

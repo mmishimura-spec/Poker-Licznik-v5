@@ -1,5 +1,5 @@
 # 32 – Home Edition: audyt (28C)
-Status PROPOSED. DEC-462–473 zatwierdzone. Bez implementacji. Źródło pełnego katalogu: 28, commit 7074c40ad567e821e62a3ded502e9d14c5062f19.
+Status: DEC-474–483 zatwierdzone; nadrzędna specyfikacja audytu Home. Szczegółowe payloady i indeksy do 28E. Bez implementacji. Źródło pełnego katalogu: 28, commit 7074c40ad567e821e62a3ded502e9d14c5062f19.
 ## Zasada
 24 typy zamiast 92. Konsolidacja nazw nie oznacza utraty trwałych obserwacji ani pomijania przejść. Księga, ruchy, zamiary, kontrole i rewizje pozostają źródłem prawdy. Każdy wariant akcji ścisły, bez dowolnego JSON. Zdarzenie odwołuje się do trwałych ID zamiast powtarzać wszystkie salda i ilości. Jeżeli rekord może zostać usunięty lub nadpisany, audyt musi zachować niezbędną treść samodzielnie (np. sesja anulowana, poprzednia nazwa, anulowany szkic). Nie usuwać historii księgi ani obserwacji recovery.
 ## Katalog
@@ -41,4 +41,4 @@ Propozycja: id UUIDv4, eventVersion=1, eventKey unikalny, eventType enum24, data
 ## Wpływ decyzji
 Proponowane zastąpienie DEC355,357,369,440; częściowe DEC151,356,359,366–368,438–439; zachować 358,360–365,370–375 w zakresie celów (374 cel pojemności do 28D). DEC376 do 28F. Testy DI57,NC50,NC51,NC96 dostosować do braku łańcucha: kolejność, niezmienność przez API, zgodność z księgą, atomowość/CAS; nie deklarować wykrywania wszystkich ręcznych zmian w IndexedDB. Testy AR/FT/CE/DR/TR zachować cele. Pełne typy wariantów i indeksy w 28E; macierz mapowania 92/92 w osobnym JSON. Nie zmieniono katalogu 621.
 ## Propozycje
-DEC474 katalog24; DEC475 ścisłe warianty akcji; DEC476 referencje zamiast duplikowania danych; DEC477 zachowanie pełnej historii fizycznej i finansowej; DEC478 rezygnacja z łańcucha hashy audytu; DEC479 niezmienność i atomowość; DEC480 brak audytu technicznych preferencji/eksportów; DEC481 prosty dziennik użytkownika; DEC482 zachowanie pochodzenia po restore; DEC483 mapowanie historycznych zdarzeń i testów. Do zatwierdzenia. G1 otwarta.
+DEC474 katalog24; DEC475 ścisłe warianty akcji; DEC476 referencje zamiast duplikowania danych; DEC477 zachowanie pełnej historii fizycznej i finansowej; DEC478 rezygnacja z łańcucha hashy audytu; DEC479 niezmienność i atomowość; DEC480 brak audytu technicznych preferencji/eksportów; DEC481 prosty dziennik użytkownika; DEC482 zachowanie pochodzenia po restore; DEC483 mapowanie historycznych zdarzeń i testów. Zatwierdzone DEC-474–483. G1 otwarta.
