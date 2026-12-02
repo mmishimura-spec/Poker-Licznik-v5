@@ -94,3 +94,5 @@ Szczegółowy zatwierdzony kontrakt: [24](24-chip-allocation-solver-specificatio
 
 ## DEC-245–280
 Procenty dziesiętne 0–100; pełne listy aktywnych kolorów, dodatnie ruchy. Szczegóły: [25](25-nested-data-contracts-and-validation.md).
+
+DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approved-contracts.md) — START, ACTIVATE, bootstrap, ruchy i granica pojemności. Pozostałe warunki FINAL-02/03/04, GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

@@ -23,3 +23,5 @@ DEC-536: dwa niezmienne receipt etapowe, zob. [44 §2–3](44-p1-staged-receipts
 Projekt technicznego przypisania istniejącego importu do RESTORE TRANSFER w [45 §1](45-p1-contract-completion-review.md). Nie aktywować podczas importu; zachować odrębne kontrole i ACTIVATE. Ostateczny kontrakt pozostaje OPEN.
 
 DEC-537 zatwierdzone: import transferowy to RESTORE TRANSFER, odrębny od TRANSFER_ACTIVATE, zob. [46 §1](46-p1-approved-restore-and-cash-contracts.md).
+
+DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approved-contracts.md) — START, ACTIVATE, bootstrap, ruchy i granica pojemności. Pozostałe warunki FINAL-02/03/04, GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

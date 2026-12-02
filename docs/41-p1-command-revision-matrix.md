@@ -21,7 +21,7 @@ B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klas
 | DRAFT_SAVE_COUNTING | sessionId:U,draft:CountingDraft | R | gameDrafts |
 | DRAFT_SAVE_CORRECTION | gameId:U,draft:CorrectionDraft | R | gameDrafts |
 | ALLOCATION_ACCEPT | sessionId:U,allocation:AcceptedAllocationV1 | R | gameDrafts |
-| OPENING_BALANCE | players:OpeningPlayer[],cash:CashCount,chipSet:InitialChipSet,inventory:InventoryColorCount[] | B* | players,accounts,chipSets,chipMovements,ledgerTransactions,ledgerEntries,cashReconciliations,chipInventories,settings,migrationHistory |
+| OPENING_BALANCE | players:OpeningPlayer[],cash:CashCount,chipSet:InitialChipSet,inventory:InventoryColorCount[],historicalGame:HistoricalBootstrapRequest? | B* | players,accounts,chipSets,chipMovements,ledgerTransactions,ledgerEntries,cashReconciliations,chipInventories,settings,migrationHistory |
 | BUY_IN | sessionId:U,participantId:U,cashOfferedCents:M,targetCents:P,allocation:AcceptedAllocationV1 | B* | ledgerTransactions,ledgerEntries,chipMovements,gameDrafts |
 | REBUY | sessionId:U,participantId:U,source:CASH/RESERVE,requestedCents:P,allocation:AcceptedAllocationV1 | B* | ledgerTransactions,ledgerEntries,chipMovements |
 | CASH_WITHDRAWAL | playerId:U,requestedCents:P | B* | ledgerTransactions,ledgerEntries |
@@ -34,7 +34,7 @@ B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klas
 | HISTORICAL_GAME_VERIFY | gameId:U,baseRevisionId:U,reason:T,evidenceItems:EvidenceItemV1[] | B | games,gameRevisions |
 | CHIP_SET_VERSION_CREATE | previousVersionId:U,colors:ColorDefinition[],reason:T | B | chipSets,settings |
 | CHIP_EXCHANGE | sessionId:U,playerId:U,returned:ChipCount[],issued:ChipCount[] | B* | chipMovements |
-| CHIP_STOCK_CHANGE | versionId:U,action:StockAction,counts:ChipCount[],reason:T | B* | chipMovements |
+| CHIP_STOCK_CHANGE | versionId:U,action:StockAction,counts:StockMovementCount[],reason:T | B* | chipMovements |
 | CASH_CONTROL_START | controlId:U,sessionId:U?,trigger:ControlTrigger | R | cashReconciliations |
 | CASH_COUNT_RECORD | controlId:U,observationId:U,count:CashCount,reason:T? | R | cashReconciliations |
 | CASH_CONTROL_RESOLVE | controlId:U,cause:CR01..CR10,reason:T | R* | cashReconciliations |
@@ -57,7 +57,7 @@ B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klas
 | TRANSFER_BEGIN | transferId:U | R | deviceTransfers |
 | TRANSFER_RETIRE | transferId:U | R | deviceTransfers |
 | TRANSFER_CANCEL | transferId:U,reason:T | R | deviceTransfers |
-| TRANSFER_ACTIVATE | transferId:U,sourceRetiredConfirmed:true | R | deviceTransfers |
+| TRANSFER_ACTIVATE | ścisła unia STANDARD/TRANSFER/EMERGENCY wg DEC-548, 58 §2 | R | deviceTransfers tylko dla TRANSFER/EMERGENCY |
 | EMERGENCY_TAKEOVER | backupId:U,reason:T | R | deviceTransfers |
 | MIGRATION | migrationKey:MigrationKey | R | all affected tables |
 | APP_UPDATE_ACTIVATE | version:SemVer | R | metadata |
@@ -174,3 +174,5 @@ DEC-542–545 APPROVED. Aktualne kontrakty P1-DATA i doprecyzowania techniczne w
 P1-FINAL: [56 §3–4](56-p1-final-audit.md) — jawny scope i wybór obserwacji, rzeczywiste nierozstrzygnięte gałęzie receipt. Nie deklarować kompletności.
 
 Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktualne delty, dodatkowe warunki FINAL-05–07 oraz wzmocniony rachunek dolnej granicy pojemności. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approved-contracts.md) — START, ACTIVATE, bootstrap, ruchy i granica pojemności. Pozostałe warunki FINAL-02/03/04, GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

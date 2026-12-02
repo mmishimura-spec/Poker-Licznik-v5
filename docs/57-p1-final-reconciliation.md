@@ -43,3 +43,5 @@ Granica 2 MiB i zachowanie wszystkich nieplanowanych faktów o nieznanej z góry
 
 ## 7. Wynik i następne decyzje
 56 pozostaje raportem głównym. FINAL-01–04 pozostają otwarte; dodatkowe FINAL-05–07 to robocze podwarunki istniejących GAP, nie nowe GAP/decyzje. GAP-001 OPEN: ścisłe i jednoznaczne schematy, w tym FINAL-01/02/05/06/07. GAP-002 OPEN: warunkowe ścieżki, receipt i przejścia FINAL-01/03/05/06/07. GAP-011 OPEN: FINAL-04 oraz zależności FINAL-01/02/03/07. Przed formalnym zamknięciem: ustalić częściowy START, wariant aktywacji, wspólną inicjalizację historyczną, kierunki stock, granicę nieprzewidywalnych faktów; skonsolidować ścisłe schematy i ścieżki; dopiero potem przeliczyć pełne terminalne obrazy. G1 BLOCKED. P2–P4 i osobna zgoda nadal wymagane. Nie uruchomiono testów ani implementacji. 545 decyzji, 19 tabel, 56 poleceń, 24 typy/86 akcji, 23 kody, 596 aktywnych ID+28 wariantów bez zmian.
+
+DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approved-contracts.md) — START, ACTIVATE, bootstrap, ruchy i granica pojemności. Pozostałe warunki FINAL-02/03/04, GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

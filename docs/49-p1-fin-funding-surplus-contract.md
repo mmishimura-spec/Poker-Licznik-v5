@@ -42,3 +42,5 @@ CashAssignment LEDGER: ujednolicić nazwę pola do entryId (ID pozycji CASH), Ca
 | Split/merge rzeczywistych zdarzeń | brak rozstrzygnięcia; nie rozszerzać zakresu; przypadki niejednoznaczne blokują |
 | Granice pojemności | P1-FINAL, nadal OPEN |
 P1-FIN: zakończono pracę nad semantyką zwrotu nadwyżki; gotowy do przekazania zależności P1-DATA/P1-FINAL, nie formalne CLOSED. Nie obiecywać kompletności przypadków korekty bez dowodu rekonstrukcji i weryfikacji grupowych zapisów. GAP-001/002/011 OPEN, G1 BLOCKED. W preflight doliczyć cashReturnedCents w każdej skutecznej migawce i zachowanych rewizjach oraz fakty i referencje zwrotów. Bez zmian limitów, decyzji, tabel, poleceń, akcji audytu, testów i funkcjonalności. Nie wykonano testów aplikacji ani formalnego dowodu współbieżności.
+
+DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approved-contracts.md) — START, ACTIVATE, bootstrap, ruchy i granica pojemności. Pozostałe warunki FINAL-02/03/04, GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

@@ -80,7 +80,7 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 | RESTORE_STATUS_CHANGED | RESTORE_CANCELLED | restoreId:U reason:T | Przed zastąpieniem. |
 | DEVICE_TRANSFER_CHANGED | TRANSFER_LOCKED | transferId:U sourceEpoch:N targetEpoch:N | Trwała blokada przed kopią. |
 | DEVICE_TRANSFER_CHANGED | DEVICE_RETIRED | transferId:U backupId:U checksum:H sourceEpoch:N targetEpoch:N | Oba magazyny RETIRED przed udostępnieniem zamrożonego pliku. |
-| DEVICE_TRANSFER_CHANGED | DEVICE_ACTIVATED | transferId:U backupId:U checksum:H newGenerationId:U cashReconciliationId:U chipInventoryId:U | Kontrole fizyczne oraz zgodność uprawnień, bez podpisu. |
+| DEVICE_TRANSFER_CHANGED | DEVICE_ACTIVATED | ścisła unia mode i transitionStage wg 58 §2; backupId:U checksum:H newGenerationId:U cashReconciliationId:U chipInventoryId:U | Kontrole fizyczne oraz zgodność uprawnień, bez podpisu. |
 | DEVICE_TRANSFER_CHANGED | TRANSFER_CANCELLED | transferId:U reason:T | Przed RETIRED. |
 | DEVICE_TRANSFER_CHANGED | EMERGENCY_TAKEOVER | transferId:U sourceBackupId:U newGenerationId:U targetEpoch:N reason:T | Jawne przejęcie, kontrole przed finansami. |
 | MIGRATION_STATUS_CHANGED | MIGRATION_STARTED | migrationId:U backupId:U fromSchemaVersion:P toSchemaVersion:P migrationHash:H | Preflight i blokada. |
@@ -117,3 +117,5 @@ P1-DATA: [53](53-p1-data-contracts.md) — aktualne doprecyzowania statystyk, mi
 P1-FINAL (2026-12-02): [56](56-p1-final-audit.md) i [macierz przeglądu](traceability/p1-final-review.json). 19/56/86 zinwentaryzowane; FINAL-01–04 pozostają rzeczywistymi blokerami kontraktów. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
 Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktualne delty, dodatkowe warunki FINAL-05–07 oraz wzmocniony rachunek dolnej granicy pojemności. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approved-contracts.md) — START, ACTIVATE, bootstrap, ruchy i granica pojemności. Pozostałe warunki FINAL-02/03/04, GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
