@@ -679,3 +679,12 @@ Pozostałe decyzje zachowane; transfer 28B do akceptacji.
 - DEC-444 PARTIALLY_SUPERSEDED → DEC-497
 - DEC-447 PARTIALLY_SUPERSEDED → DEC-504
 28F do zatwierdzenia.
+
+## DEC-506–511 — zatwierdzone 28F
+- DEC-506: Wycofanie dziewięciu scenariuszy dotyczących usuniętych mechanizmów technicznych.
+- DEC-507: Połączenie 28 identyfikatorów jako obowiązkowych wariantów, bez utraty asercji i poziomów testowania.
+- DEC-508: Dostosowanie opisów testów do Home Edition i zachowanie testów opcjonalnego szyfrowania.
+- DEC-509: Wprowadzenie 12 pakietów HOM01–HOM12.
+- DEC-510: Zachowanie krytycznych testów, regresji v4, niezależnych mechanizmów weryfikacji i progów jakości.
+- DEC-511: Pełne mapowanie aktywnych wymagań i testów przed zaliczeniem bramy G1.
+Statusy i zakres zastąpienia w traceability/decisions.json. Aktywny katalog 596 ID, 28 wariantów, 9 wycofanych, 12 HOM. G1 otwarta.

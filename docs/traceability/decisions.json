@@ -6,337 +6,412 @@
     {
       "id": "DEC-001",
       "text": "limit startowy konfigurowalny 10 zł.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-002",
       "text": "dokupienia oddzielne.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-003",
       "text": "brak dołączania w grze.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-004",
       "text": "wypłaty w dowolnych pełnych groszach.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-005",
       "text": "blokada wypłat w grze.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-006",
       "text": "rozbieżność kolorów ostrzeżenie (historyczne, zastąpione DEC-111).",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-111"
+      ],
+      "scopeNote": "Rozliczenie wymaga pełnej zgodności kolorów."
     },
     {
       "id": "DEC-007",
       "text": "korekta przez ponowne otwarcie ostatniej zakończonej gry.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-008",
       "text": "nowy UI.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-009",
       "text": "wpisowe konfigurowalne 10 zł.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-010",
       "text": "szybkie kwoty konfigurowalne i własna.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-011",
       "text": "automatyczne lub ręczne rozdanie dokupienia.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-012",
       "text": "ewidencja ruchów kasetki.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-013",
       "text": "wybór uczestników od zera.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-014",
       "text": "oddzielny TEST zamiast demo PROD.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-015",
       "text": "jasny/ciemny.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-016",
       "text": "iPadOS/iOS/Android, komputery tylko TEST.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-017",
       "text": "backup po rozliczeniu/korekcie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-018",
       "text": "minimum 2.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-019",
       "text": "automatyczne użycie kasy do limitu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-020",
       "text": "nadwyżka przy braku żetonów do kasy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-021",
       "text": "ewidencja wymiany.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-022",
       "text": "anulowanie: zwrot lub kasa.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-023",
       "text": "brak usuwania dokupienia do końca gry.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-024",
       "text": "blokada wypłat od przygotowania.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-025",
       "text": "zgodna wartość i rozbieżne kolory: potwierdzenie i przyczyna (historyczne, zastąpione DEC-111).",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-111"
+      ],
+      "scopeNote": "Rozliczenie wymaga pełnej zgodności kolorów."
     },
     {
       "id": "DEC-026",
       "text": "Offline First React/TS/Dexie/PWA niezależne silniki bez serwera.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-027",
       "text": "TEST w chmurze.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-028",
       "text": "TEST automatycznie po CI.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-029",
       "text": "PROD po akceptacji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-030",
       "text": "izolacja origin i baz.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-031",
       "text": "lokalna baza PROD.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-032",
       "text": "brak danych PROD w chmurze.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-033",
       "text": "jedno główne urządzenie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-034",
       "text": "wspólny kod.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-035",
       "text": "PC/Mac tylko TEST.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-036",
       "text": "PROD tylko zainstalowana PWA.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-037",
       "text": "księga podwójnego zapisu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-038",
       "text": "Poker Premium.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-039",
       "text": "ręczna inicjalizacja.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-040",
       "text": "gracze/data/otwarcie/zamknięcie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-041",
       "text": "historyczna gra w historii.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-042",
       "text": "w statystykach.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-043",
       "text": "rzeczywista kasa oddzielnie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-044",
       "text": "brak importera v4.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-045",
       "text": "pokrycie finansów min. 95%.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-046",
       "text": "fizyczne iPadOS/iOS/Android.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-047",
       "text": "niezależny audyt każdego PROD.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-048",
       "text": "zero błędów krytycznych i wysokich.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-049",
       "text": "CASH, PLAYER_RESERVE, GAME_POOL, opcjonalne OPENING_EQUITY.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-050",
       "text": "Gotówka = salda graczy + aktywna pula.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-051",
       "text": "Najpierw środki z kasy, następnie proponowana dopłata do limitu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-052",
       "text": "Dokupienia z kasy dozwolone podczas gry.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-053",
       "text": "Nowe wpłaty tylko w ramach wpisowego i dokupień (oraz jednorazowe otwarcie).",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-054",
       "text": "Rozróżnienie korekt ewidencyjnych i rzeczywistych przepływów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-055",
       "text": "Zakaz zmiany uczestników i nominałów podczas korekty.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-056",
       "text": "Historyczna gra oddzielona od księgi operacyjnej.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-057",
       "text": "Wyjaśnienie różnicy historycznej; niezweryfikowane wyniki poza rankingiem.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-058",
       "text": "Kontrola fizycznej gotówki; niewyjaśniona różnica blokuje nową grę.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-059",
       "text": "Brak osobnego rekordu anulowanej gry; zachować księgę i ślad audytowy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-060",
       "text": "Usunięcie uczestnika po wpisowym przed startem tylko po rozliczeniu środków i żetonów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-061",
       "text": "Powrót z podliczania do gry przed zatwierdzeniem rozliczenia.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-062",
       "text": "Trwały zapis zamiaru i procedura odzyskiwania.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-063",
       "text": "Blokada operacji finansowych przy niepewności.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-064",
       "text": "Automatyczny zapis danych roboczych przy zmianie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-065",
       "text": "Jedna instancja zapisująca, pozostałe tylko odczyt.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-066",
       "text": "Pobranie aktualizacji podczas gry dozwolone, aktywacja odroczona.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-067",
       "text": "Obowiązkowy backup przed migracją schematu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-068",
@@ -352,57 +427,78 @@
     {
       "id": "DEC-069",
       "text": "Pięć różnych nominałów konfigurowalnych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-118",
+        "DEC-119",
+        "DEC-120"
+      ],
+      "scopeNote": "Pięć to konfiguracja początkowa, nie limit."
     },
     {
       "id": "DEC-070",
       "text": "Hybrydowy algorytm z globalną optymalizacją w Web Workerze.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-071",
       "text": "Zrównoważony zestaw małych i średnich nominałów na start.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-072",
       "text": "Dokupienia: preferowanie większych nominałów, ręczna zmiana.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-073",
       "text": "Sprawiedliwe częściowe rozdanie po akceptacji; każdy uczestnik otrzymuje dodatnią wartość.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-074",
       "text": "Bez rejestracji przekazań między graczami wynikających z gry.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-075",
       "text": "Kategorie: dostępne, w grze, wyłączone, brakujące.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-076",
       "text": "Rozbieżność kolorów: uzasadnienie i obowiązkowa inwentaryzacja przed kolejną grą (dopuszczenie rozliczenia zastąpione DEC-111).",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-111"
+      ],
+      "scopeNote": "Tylko zgoda na rozliczenie mimo różnicy; inwentaryzacja pozostaje."
     },
     {
       "id": "DEC-077",
       "text": "Niewyjaśniona różnica inwentaryzacyjna blokuje nową grę.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-078",
       "text": "Konfigurowalne ostrzeżenia per kolor.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-079",
       "text": "Częściowe przekazanie: odzyskanie według rzeczywistych ilości lub bezpieczne dokończenie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-080",
@@ -418,17 +514,20 @@
     {
       "id": "DEC-081",
       "text": "5 sekund na próbę, anulowanie i ponowienie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-082",
       "text": "Minimum 95% pokrycia linii silnika żetonów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-083",
       "text": "Pełna wersjonowana kopia .pokerbackup zawierająca dane JSON.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-084",
@@ -442,57 +541,68 @@
     {
       "id": "DEC-085",
       "text": "Automatyczne, ostatnie 5 lokalnych punktów odzyskiwania.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-086",
       "text": "Przypomnienia po rozliczeniu, korekcie, wypłacie i anulowaniu gry.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-087",
       "text": "Ponowny odczyt i pełna walidacja zapisanego pliku obowiązkowej kopii.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-088",
       "text": "Wyłącznie lokalne nośniki, bez chmury.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-089",
       "text": "Ostatnie 5 kopii zewnętrznych bez dodatkowej retencji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-090",
       "text": "Starsza kopia po ostrzeżeniu, zabezpieczeniu bieżących danych i akceptacji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-091",
       "text": "Odtwarzanie aktywnej gry w specjalnym trybie odzyskiwania.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-092",
       "text": "Dedykowany transfer, stare urządzenie tylko do odczytu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-093",
       "text": "Awaryjne odzyskanie z kopii i obowiązkowa kontrola gotówki oraz kasetki.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-094",
       "text": "Obsługa wszystkich produkcyjnych schematów 5.x.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-095",
       "text": "Wersjonowane migracje z walidacją i możliwością odzyskania.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-096",
@@ -508,92 +618,110 @@
     {
       "id": "DEC-097",
       "text": "Lokalna blokada, generacja urządzenia i kontrolowany transfer bez serwera.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-098",
       "text": "Cele RPO/RTO do weryfikacji w testach.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-099",
       "text": "Minimum 95% pokrycia linii modułu bezpieczeństwa danych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-100",
       "text": "Rozszerzenie do sześciu statusów, w tym PHYSICAL_CONFIRMED i RESOLVED_PARTIAL.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-101",
       "text": "Dokończenie, zatwierdzenie rzeczywistej części lub fizyczne odwrócenie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-102",
       "text": "Domyślnie rezerwa gracza, z możliwością zwrotu lub dokończenia rozdania.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-103",
       "text": "Maksymalnie jeden niezakończony zamiar operacji w danym momencie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-104",
       "text": "Obowiązkowa kontrola gotówki przed każdą grą i po jej rozliczeniu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-105",
       "text": "Wprowadzenie kwoty całkowitej lub przeliczenie według nominałów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-106",
       "text": "Tolerancja różnic kasowych: zero groszy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-107",
       "text": "Bez dodatkowych kont, różnice ewidencjonowane w cashReconciliations.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-108",
       "text": "Fizyczne uzupełnienie niedoboru z trwałym zapisem zamiaru i audytem, bez zwiększania sald graczy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-109",
       "text": "Blokada operacji finansowych do rzeczywistego wyjaśnienia nieznanej różnicy kasowej.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-110",
       "text": "Tolerancja wartości puli żetonów: zero groszy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-111",
       "text": "Blokada rozliczenia do pełnego uzgodnienia kolorów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-112",
       "text": "Potwierdzona utrata żetonów: przeniesienie do kategorii brakujące, bez wpływu na finanse.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-113",
       "text": "Przerwana wymiana: dokończenie lub fizyczne odwrócenie z zachowaniem równej wartości.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-114",
       "text": "Brak funkcji administracyjnego pomijania blokad.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-115",
@@ -609,92 +737,110 @@
     {
       "id": "DEC-116",
       "text": "Trwała historia wszystkich kroków, przyczyn i powiązanych transakcji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-117",
       "text": "Minimum 95% pokrycia linii oraz wszystkie wymagane scenariusze AR.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-118",
       "text": "Dodawanie nowych kolorów od pierwszego PROD.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-119",
       "text": "Maksymalnie 12 aktywnych kolorów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-120",
       "text": "Nominały 5–10000 groszy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-121",
       "text": "Unikalne aktywne nominały.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-122",
       "text": "Archiwizacja z zachowaniem historii.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-123",
       "text": "Zmiany tylko poza grą i korektą, bez oczekujących operacji i różnic inwentaryzacyjnych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-124",
       "text": "Niezmienne wersje i migawki przypisane do gier.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-125",
       "text": "Korekta na oryginalnej wersji, blokada przy nieuzgadnialnych ruchach.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-126",
       "text": "Optymalizacja leksykograficzna P0–P7.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-127",
       "text": "Maksymalizacja najniższego stopnia realizacji, następnie łącznej wartości.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-128",
       "text": "Minimalizacja różnic struktury między graczami.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-129",
       "text": "START: konfigurowalne proporcje wartości 20/50/30.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-130",
       "text": "REBUY: minimalizacja liczby żetonów przy zachowaniu pełnej wartości.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-131",
       "text": "Miękkie progi konfigurowalne, domyślnie 20%.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-132",
       "text": "Częściowy wynik bez dowodu optymalności po ostrzeżeniu i akceptacji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-133",
       "text": "Deterministyczne remisy z rotacją kolejności graczy między grami.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-134",
@@ -710,82 +856,98 @@
     {
       "id": "DEC-135",
       "text": "Cele wydajnościowe do weryfikacji testami.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-136",
       "text": "Wszystkie 48 CX i minimum 95% pokrycia linii silnika.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-137",
       "text": "UUID v4, osobna numeracja biznesowa.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-138",
       "text": "Całkowite grosze, bezpieczna arytmetyka i BigInt pośrednio.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-139",
       "text": "Unikalne znormalizowane nazwy także archiwalnych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-140",
       "text": "Archiwizacja blokowana przy dodatnim saldzie lub aktywnym uczestnictwie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-141",
       "text": "Unikalny accountKey, saldo z księgi.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-142",
       "text": "Trwały sessionId, SESSION_CREATED i SESSION_CANCELLED.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-143",
       "text": "Ponowne wykorzystanie numeru anulowanej sesji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-144",
       "text": "Walidacja wszystkich referencji w domenie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-145",
       "text": "Osobne rewizje biznesowa, techniczna, szkicu i zamiaru.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-146",
       "text": "Nowy dataGenerationId po odtworzeniu lub zastąpieniu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-147",
       "text": "CAS w transakcji z generacją i urządzeniem.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-148",
       "text": "Trwały klucz, hash planu, deterministyczne klucze podrzędne.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-149",
       "text": "Niezmienne księga i ruchy, odwrócenia i nowe rekordy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-150",
       "text": "Unikalny activeSlot i metadata.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-151",
@@ -801,37 +963,44 @@
     {
       "id": "DEC-152",
       "text": "Pełna walidacja przed finansami.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-153",
       "text": "DATA_INVALID bez automatycznego resetu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-154",
       "text": "Limity rozdziału 14 specyfikacji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-155",
       "text": "Cele pojemnościowe do testów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-156",
       "text": "Projekcje w pamięci, bez tabel.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-157",
       "text": "Atomowe skutki, osobne etapy fizycznego zamiaru.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-158",
       "text": "Osobne origin, nazwy baz i walidacja środowiska.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-159",
@@ -847,7 +1016,8 @@
     {
       "id": "DEC-160",
       "text": "60 DI i minimum 95% pokrycia linii integralności.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-161",
@@ -861,7 +1031,8 @@
     {
       "id": "DEC-162",
       "text": "Web Locks oraz transakcyjny mechanizm zastępczy z fencing token.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-163",
@@ -897,7 +1068,8 @@
     {
       "id": "DEC-166",
       "text": "Trwałe RETIRED przed aktywacją celu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-167",
@@ -921,7 +1093,8 @@
     {
       "id": "DEC-169",
       "text": "Nowa generacja, jawne przejęcie i obowiązkowe uzgodnienie fizyczne.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-170",
@@ -1016,27 +1189,32 @@
     {
       "id": "DEC-179",
       "text": "Zachowanie rewizji snapshotu, nowa generacja i nowe zdarzenie audytowe.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-180",
       "text": "Zweryfikowana kopia poprzednich danych i referencja w audycie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-181",
       "text": "Zachowanie ID i planu, jawna autoryzacja wznowienia w nowej generacji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-182",
       "text": "Sekwencyjne migracje w transakcji versionchange, obowiązkowy backup i walidacja.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-183",
       "text": "Oddzielny rollback kodu i danych, bez automatycznego cofania księgi.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-184",
@@ -1052,97 +1230,123 @@
     {
       "id": "DEC-185",
       "text": "Cele wydajnościowe z rozdziału 18, do weryfikacji w testach fizycznych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-186",
       "text": "Wszystkie 72 TR oraz minimum 95% pokrycia linii modułów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-506",
+        "DEC-507",
+        "DEC-508",
+        "DEC-510"
+      ],
+      "scopeNote": "Wyłącznie historyczny zakres/liczba testów; cele bezpieczeństwa pozostają."
     },
     {
       "id": "DEC-187",
       "text": "Aktualna zatwierdzona migawka rozgrywki, weryfikowana z księgą.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-188",
       "text": "Faktyczna wartość finansowania przekazana do gry, bez nadwyżek w rezerwie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-189",
       "text": "Wszystkie 28 KPI od pierwszego PROD.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-190",
       "text": "Łączny wynik podzielony przez łączny kwalifikujący się wkład (ten sam zbiór gier w liczniku i mianowniku).",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-191",
       "text": "Gry dodatnie względem wszystkich, także neutralnych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-192",
       "text": "Brak mianownika Profit Factor oznacza brak wartości liczbowej i opis tekstowy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-193",
       "text": "Odchylenie standardowe populacyjne.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-194",
       "text": "Ostatnie 5 gier, konfigurowalne okno.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-195",
       "text": "Domyślny ranking: łączny wynik netto.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-196",
       "text": "1 dla wyniku i aktywności, 5 dla rankingów efektywności, próg konfigurowalny.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-197",
       "text": "Równorzędne miejsca 1, 1, 3.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-198",
       "text": "Dokładne porównanie przed zaokrągleniem prezentacyjnym.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-199",
       "text": "Gracze archiwalni domyślnie wykluczeni, możliwość włączenia.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-200",
       "text": "Tylko aktualna zatwierdzona rewizja, bez podwójnego wyniku.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-201",
       "text": "Anulowane sesje poza statystykami gier, zachowane dane audytowe.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-202",
       "text": "Zweryfikowane wyniki historyczne w rankingach, niezweryfikowane tylko informacyjnie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-203",
       "text": "Kwalifikacja osobno dla każdego wskaźnika, null zamiast zera.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-204",
@@ -1157,32 +1361,38 @@
     {
       "id": "DEC-205",
       "text": "Pełne filtry historii, ograniczone jawne filtry oficjalnych rankingów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-206",
       "text": "Wszystkie 12 typów wykresów od pierwszego PROD.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-207",
       "text": "Maksymalnie 6 jednoczesnych serii.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-208",
       "text": "CSV, JSON i widok do druku od pierwszego PROD.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-209",
       "text": "UTF-8 BOM, średnik, przecinek dziesiętny, ochrona formuł.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-210",
       "text": "Raport pełny i z pseudonimami, ostrzeżenie o jawnych danych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-211",
@@ -1198,157 +1408,188 @@
     {
       "id": "DEC-212",
       "text": "Generacja, rewizja biznesowa, wersja definicji, hash ustawień i filtrów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-213",
       "text": "Cele wydajnościowe z rozdziału 20, weryfikacja fizyczna.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-214",
       "text": "72 ST, 20 SI i minimum 95% pokrycia linii modułów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-215",
       "text": "TypeScript Web Worker bez obowiązkowego MILP/WASM.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-216",
       "text": "Macierz całkowitoliczbowa i P0.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-217",
       "text": "Leksykograficzne P0–P7.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-218",
       "text": "Max-min, następnie suma, bez leximin.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-219",
       "text": "Znormalizowane miary strukturalne, minimum maksimum i sumy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-220",
       "text": "Grupy równomierne, reszta małe potem średnie; 1 średni, 2 mały i duży.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-221",
       "text": "Normalizacja niepustych grup, równy podział przy zerowej sumie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-222",
       "text": "Suma bezwzględnych odchyleń udziałów wartości.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-223",
       "text": "REBUY: wartość, minimum liczby, małe nominały, progi, remis.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-224",
       "text": "Sprawny zapas dostępny i w grze, ceil.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-225",
       "text": "Koszt dodatkowego niedoboru.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-226",
       "text": "H1–H5 deterministyczne, incumbent.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-227",
       "text": "Dense/sparse/bitset DP i ograniczone kombinacje.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-228",
       "text": "DFS Branch & Bound, ograniczony cache.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-229",
       "text": "Jawna utrata kompletności, poprawne dowody.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-230",
       "text": "10 statusów i metadane dowodu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-231",
       "text": "UUID, rotacja numerem gry, rosnące nominały, lexmax macierzy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-232",
       "text": "64 MiB, checkpoint 8 MiB.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-233",
       "text": "Dense 200000, sparse/cache 100000 i limit bajtów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-234",
       "text": "2 mln wersjonowanych jednostek pracy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-235",
       "text": "Wersjonowane kontrakty, UUID, rewizje, SHA-256, 64 KiB.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-236",
       "text": "SOLVE/CANCEL/RESUME, postęp maks. 5/s.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-237",
       "text": "Porcje 25 ms, cel 200 ms, watchdog/terminate.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-238",
       "text": "Checkpoint w pamięci, alternatywna strategia.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-239",
       "text": "3 ręczne próby na niezmienione wejście.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-240",
       "text": "20 niezależnych kontroli AV.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-241",
       "text": "Niezależny oracle i 18 fixtures.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-242",
       "text": "10 benchmarków, 30 powtórzeń, p95, fizyczne urządzenia.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-243",
@@ -1364,37 +1605,44 @@
     {
       "id": "DEC-244",
       "text": "84 SV, 20 SOL-I, 20 AV, 95% linii i krytyczne gałęzie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-245",
       "text": "Zod jako źródło typów z.infer.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-246",
       "text": "Branded types identyfikatorów, kwot, ilości i rewizji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-247",
       "text": "Ścisłe schematy, zamknięte enum, bez coercion.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-248",
       "text": "Jawne null, pomijanie rzadkich indeksów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-249",
       "text": "Wspólny contracts według domen.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-250",
       "text": "Wszystkie V0–V6.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-251",
@@ -1410,62 +1658,74 @@
     {
       "id": "DEC-252",
       "text": "Zachowanie pozycji REMOVED, nowy gracz nowa pozycja.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-253",
       "text": "Liczby dziesiętne.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-254",
       "text": "Wersjonowany CommandEnvelope z CAS i idempotencją.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-255",
       "text": "Ścisłe unie finansowe, pozycje wyłącznie z silnika.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-256",
       "text": "GameSnapshotV1 z finansowaniem, wynikami, kompletnością i referencjami.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-257",
       "text": "Odrębne PREPARATION, COUNTING, CORRECTION.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-258",
       "text": "Pełne listy aktywnych kolorów, dodatnie ruchy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-259",
       "text": "Niezmienny plan i osobne trwałe obserwacje.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-260",
       "text": "Wersjonowane kroki recovery z UUID i kolejnością.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-261",
       "text": "Typowane liczenia, obserwacje i pierwotne różnice.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-262",
       "text": "Ścisły schemat per klucz ustawień, klasyfikacja biznesowa/techniczna.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-263",
       "text": "Ścisłe unie audytu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-264",
@@ -1531,37 +1791,44 @@
     {
       "id": "DEC-270",
       "text": "Ścisłe wersjonowane unie solvera.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-271",
       "text": "Skrócony licznik i mianownik jako ciągi cyfr.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-272",
       "text": "Wersjonowany licznik elementarnych czynności.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-273",
       "text": "Agregaty groszy jako ciągi cyfr, dokładne ułamki, jawna niedostępność.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-274",
       "text": "HALF_AWAY_FROM_ZERO, ranking przed zaokrągleniem.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-275",
       "text": "Średnia od pierwszej dostępnej gry.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-276",
       "text": "Pseudonimizacja bez trwałych ID źródłowych i zbędnych metadanych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-277",
@@ -1578,7 +1845,8 @@
     {
       "id": "DEC-278",
       "text": "Typowane błędy, bezpieczna diagnostyka i recovery.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-279",
@@ -1593,27 +1861,32 @@
     {
       "id": "DEC-280",
       "text": "96 NC, 24 NC-I, 95% linii i krytyczne gałęzie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-281",
       "text": "Klasy fixtures: GOLDEN, NEGATIVE, RECOVERY, GENERATED.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-282",
       "text": "Dane testowe: wyłącznie syntetyczne, odseparowane od PROD.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-283",
       "text": "Organizacja: tests/fixtures według domen i niezależny tests/oracles.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-284",
       "text": "Wersjonowany JSON z metadanymi, krokami i wynikami.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-285",
@@ -1629,57 +1902,68 @@
     {
       "id": "DEC-286",
       "text": "Pełne deterministyczne UUID v4; DEC-137 bez zmian.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-287",
       "text": "Kontrolowany czas funkcjonalny i monotoniczny zegar benchmarków.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-288",
       "text": "6 graczy, 60 zł rezerw, 1000 żetonów w pięciu kolorach.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-289",
       "text": "RF-FIN-010 jako główny wzorzec finansowy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-290",
       "text": "Kontrola każdej operacji i sald pośrednich.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-291",
       "text": "Ręczny przydział w testach finansowych i bilans kolorów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-292",
       "text": "Niezależne korekty i anulowania z kontrolą historii.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-293",
       "text": "RF01–RF18 i niezależna pełna enumeracja małych przypadków.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-294",
       "text": "Trzy ścieżki częściowej operacji i trwałe obserwacje.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-295",
       "text": "Zerowa tolerancja gotówki, bez automatycznej korekty sald.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-296",
       "text": "28 KPI, rankingi i dokładne wartości przed zaokrągleniem.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-297",
@@ -1695,122 +1979,156 @@
     {
       "id": "DEC-298",
       "text": "Dwa urządzenia, trwałe etapy, podpisy i blokady aktywacji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-463",
+        "DEC-468"
+      ],
+      "scopeNote": "Usunięto podpisy; zachować dwa urządzenia i trwałe blokady."
     },
     {
       "id": "DEC-299",
       "text": "Syntetyczne migracje i porównanie integralności.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-300",
       "text": "Fixtures pozytywne i negatywne V0–V6.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-301",
       "text": "Niezależne wektory standardowe i domenowe.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-302",
       "text": "SMALL, TYPICAL, LARGE, MAXIMUM i oddzielne profile graniczne.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-303",
       "text": "Wersjonowany PCG32, jawny seed i stream.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-304",
       "text": "Osiem niezależnych oracle OR-FIN–OR-CRYPTO.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-305",
       "text": "FP01–FP12 i współbieżność.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-306",
       "text": "12 przypadków PWA offline, cache, aktualizacji, zapisu i mobilnych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-307",
       "text": "Mapowanie do 621 scenariuszy w dokumencie 18.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-507",
+        "DEC-511"
+      ],
+      "scopeNote": "Wyłącznie historyczny zakres/liczba testów; cele bezpieczeństwa pozostają."
     },
     {
       "id": "DEC-308",
       "text": "100% obowiązkowych fixtures, minimum 95% linii, zero Critical/High, kontrola zmian oczekiwań.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-309",
       "text": "Model RTM: dwukierunkowe powiązania decyzji, wymagań, modułów, testów, fixtures i dowodów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-310",
       "text": "Identyfikatory: odrębne REQ, MOD, AC, EVD i GAP bez zmiany istniejących ID.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-311",
       "text": "25 logicznych modułów odpowiedzialności.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-312",
       "text": "Relacje wiele-do-wielu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-313",
       "text": "Obowiązkowe referencje do decyzji i dokumentacji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-314",
       "text": "Zachowanie historii i jawny zakres zastąpienia decyzji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-315",
       "text": "Wszystkie pola wymagania z rozdziału 5.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-316",
       "text": "Critical, High, Medium, Low.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-317",
       "text": "11 metod weryfikacji z rozdziału 9.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-318",
       "text": "SPECIFIED–ACCEPTED oraz BLOCKED, FAILED, SUPERSEDED.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-319",
       "text": "Dowody związane z commitem i wersjami danych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-320",
       "text": "Unieważnianie dowodów po zmianach wpływających na wymaganie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-321",
       "text": "Markdown oraz katalogi JSON.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-322",
@@ -1826,162 +2144,206 @@
     {
       "id": "DEC-323",
       "text": "12 kontroli RTM-I01–RTM-I12.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-324",
       "text": "Dashboard postępu oparty na RTM.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-325",
       "text": "Sześć bram G0–G5.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-326",
       "text": "Jawny rejestr GAP i zakaz nieudokumentowanych założeń.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-327",
       "text": "621 scenariuszy bez sztucznego zwiększania liczby.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-506",
+        "DEC-507",
+        "DEC-509"
+      ],
+      "scopeNote": "Wyłącznie historyczny zakres/liczba testów; cele bezpieczeństwa pozostają."
     },
     {
       "id": "DEC-328",
       "text": "Zamknięcie wymaganych luk i audyt spójności przed implementacją.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-329",
       "text": "Jedno normatywne źródło każdej struktury, pełna definicja pól.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-330",
       "text": "Procenty maksymalnie cztery miejsca po przecinku, dokładna arytmetyka ułamkowa.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-331",
       "text": "Jawne null dla wartości nieznanych lub niedotyczących operacji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-332",
       "text": "Rozdzielenie publicznych poleceń domenowych od wewnętrznych zapisów księgowych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-333",
       "text": "Jednoznaczne zasady zer, null, unikalności i kompletności kolorów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-334",
       "text": "Rozłączne warianty PERCENT i COUNT.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-335",
       "text": "Rozróżnienie nieznanego wykonania od potwierdzonego braku wykonania.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-336",
       "text": "Ścisły kontrakt per klucz oraz klasyfikacja biznesowa lub techniczna.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-337",
       "text": "Brak ustawień umożliwiających wyłączenie obowiązkowych blokad.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-338",
       "text": "Wszystkie kontrakty powiązane z istniejącymi wymaganiami i testami, bez zwiększania liczby 621.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-507",
+        "DEC-509",
+        "DEC-511"
+      ],
+      "scopeNote": "Wyłącznie historyczny zakres/liczba testów; cele bezpieczeństwa pozostają."
     },
     {
       "id": "DEC-339",
       "text": "Rozdzielenie polecenia, planu, zamiaru, zapisów księgowych i wyniku.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-340",
       "text": "Typowany OPENING_BALANCE z rzeczywistą gotówką, rezerwami i inwentaryzacją.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-341",
       "text": "Silnik wylicza wykorzystanie rezerwy, wkład i nadwyżkę.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-342",
       "text": "Rozłączne źródła CASH i RESERVE; statystyki według rzeczywistego wkładu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-343",
       "text": "CARRY_IN, RESERVE_TRANSFER i REVERSAL wyłącznie w zatwierdzonych procesach domenowych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-344",
       "text": "Kwoty rzeczywiste z obserwacji fizycznych; zwrot powiązany ze źródłem finansowania.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-345",
       "text": "Typowane liczenie uczestników, wyliczenie wartości przez silnik, pełna zgodność kolorów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-346",
       "text": "Decyzje o zwrocie lub zachowaniu gotówki powiązane ze zdarzeniami finansowania.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-347",
       "text": "METADATA_ONLY, RECORD_CORRECTION, PHYSICAL_CORRECTION.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-348",
       "text": "Plan korekty generowany przez silnik z różnic migawek, bez zbędnych księgowań.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-349",
       "text": "Pełny GameSnapshotV1.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-350",
       "text": "Jawne flagi kompletności wyliczane i sprawdzane przez walidator.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-351",
       "text": "Tylko skuteczne finansowanie aktualnej rewizji w migawce.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-352",
       "text": "GameTotals wyliczane i niezależnie weryfikowane.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-353",
       "text": "VERIFIED, UNVERIFIED, PENDING; zakończona gra operacyjna wyłącznie VERIFIED.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-354",
       "text": "Ścisła unia COMMITTED, ALREADY_COMMITTED, REJECTED, RECOVERY_REQUIRED.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-355",
@@ -2016,7 +2378,8 @@
     {
       "id": "DEC-358",
       "text": "Zapis audytu wyłącznie przez warstwę domenową.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-359",
@@ -2032,32 +2395,38 @@
     {
       "id": "DEC-360",
       "text": "Trwałe SESSION_CREATED i SESSION_CANCELLED.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-361",
       "text": "Audyt pełnej zgodności kolorów, zamknięcia puli i obowiązku kontroli gotówki.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-362",
       "text": "Powiązanie poprzedniej i nowej rewizji, odwróceń oraz rzeczywistych przepływów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-363",
       "text": "Audyt wszystkich trwałych przejść statusu zamiaru.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-364",
       "text": "Niezmienna historia obserwacji i kroków odzyskiwania.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-365",
       "text": "Zachowanie pierwotnych różnic i potwierdzonych wyników końcowych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-366",
@@ -2103,42 +2472,55 @@
     {
       "id": "DEC-370",
       "text": "Kolejność technicalRevision i sequenceInCommit; sequenceInCommit od zera w transakcji, rewizja techniczna narastająca.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-371",
       "text": "Błąd zapisu wymaganego audytu wycofuje transakcję biznesową.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-372",
       "text": "Bez audytu każdego autosave, odczytu, kliknięcia i kroku solvera.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-373",
       "text": "Zakaz zapisu haseł, kluczy prywatnych i poufnych danych diagnostycznych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-374",
       "text": "Pełna historia bez automatycznego usuwania; milion zdarzeń jako cel pojemnościowy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-375",
       "text": "Dziennik audytowy tylko do odczytu, filtrowanie i stronicowanie.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-376",
       "text": "Rozszerzenie parametrów istniejących testów bez zwiększania liczby 621.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-507",
+        "DEC-509"
+      ],
+      "scopeNote": "Wyłącznie historyczny zakres/liczba testów; cele bezpieczeństwa pozostają."
     },
     {
       "id": "DEC-377",
       "text": "LOCAL, EXTERNAL i TRANSFER; transfer jako specjalny wariant kopii zewnętrznej.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-378",
@@ -2251,12 +2633,14 @@
     {
       "id": "DEC-389",
       "text": "Wieloetapowa walidacja zgodnie z rozdziałem 10 etapu 27D.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-390",
       "text": "Integralność kopii nie oznacza automatycznie aktualności ani uprawnień do restore.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-391",
@@ -2271,7 +2655,14 @@
     {
       "id": "DEC-392",
       "text": "Weryfikacja przez istniejące TR, NC i DR bez zwiększania liczby 621.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-506",
+        "DEC-508",
+        "DEC-509"
+      ],
+      "scopeNote": "Wyłącznie historyczny zakres/liczba testów; cele bezpieczeństwa pozostają."
     },
     {
       "id": "DEC-393",
@@ -2393,12 +2784,14 @@
     {
       "id": "DEC-405",
       "text": "Blokada zapisu przy konflikcie rekordów uprawnień lub braku lokalnej tożsamości.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-406",
       "text": "Niezależne wersje kodu, schematu i kontraktów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-407",
@@ -2413,7 +2806,8 @@
     {
       "id": "DEC-408",
       "text": "Migracja bez zmiany wartości biznesowych; NONE lub REPRESENTATION_ONLY.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-409",
@@ -2428,112 +2822,140 @@
     {
       "id": "DEC-410",
       "text": "Porównanie indywidualnych sald, wyników, żetonów, zamiarów i audytu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-411",
       "text": "Trwałe blokady, atomowość versionchange i brak automatycznego downgrade.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-412",
       "text": "Wykorzystanie istniejących TR, NC i MG bez zwiększania liczby 621.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-506",
+        "DEC-508",
+        "DEC-509"
+      ],
+      "scopeNote": "Wyłącznie historyczny zakres/liczba testów; cele bezpieczeństwa pozostają."
     },
     {
       "id": "DEC-413",
       "text": "Ścisły kontrakt wejścia SolverInputV1 z kontekstem danych, wersjami i budżetem.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-414",
       "text": "Zamknięte warianty komunikatów Controller–Worker.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-415",
       "text": "Odrębny attemptId dla każdej próby solvera.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-416",
       "text": "Ścisły SolverResultV1, zachowanie dziesięciu statusów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-417",
       "text": "Kanoniczne skrócone ułamki, dodatni mianownik i zero 0/1.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-418",
       "text": "Odrębne struktury START i REBUY, bez zmiany priorytetów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-419",
       "text": "Typowany SolverProofV1; timeout i heurystyka nie dowodzą optimum.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-420",
       "text": "AcceptedAllocationV1, niezależna walidacja i CAS.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-421",
       "text": "Brak zapisów finansowych i trwałych tabel wyników solvera.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-422",
       "text": "StatisticsProjectionContextV1, odrzucanie nieaktualnych projekcji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-423",
       "text": "Ścisła unia sześciu wariantów MetricValueV1, w tym SQUARE_ROOT.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-424",
       "text": "MetricResultV1 z licznikami kwalifikacji danych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-425",
       "text": "HALF_AWAY_FROM_ZERO wyłącznie na potrzeby prezentacji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-426",
       "text": "RankingEntryV1, dokładne porównania i jawne przyczyny wykluczenia.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-427",
       "text": "Wersjonowany StatisticsExportV1.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-428",
       "text": "Odrębne ścisłe warianty FULL i PSEUDONYMIZED.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-429",
       "text": "Pseudonimy generowane osobno dla każdego eksportu, spójne wewnątrz raportu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-430",
       "text": "Zatwierdzony format CSV oraz ochrona pól tekstowych przed formułami.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-431",
       "text": "Ścisły DomainErrorV1 z wersją i typowanymi szczegółami.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-432",
@@ -2547,27 +2969,37 @@
     {
       "id": "DEC-433",
       "text": "INFO, WARNING, ERROR, CRITICAL.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-434",
       "text": "Retryable nie zezwala na automatyczne powtarzanie działań fizycznych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-435",
       "text": "Bez haseł, kluczy, surowych payloadów i stack trace w komunikatach użytkownika.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-436",
       "text": "Wykorzystanie istniejących SV, AV, NC i ST bez zwiększania liczby 621.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-507",
+        "DEC-509"
+      ],
+      "scopeNote": "Wyłącznie historyczny zakres/liczba testów; cele bezpieczeństwa pozostają."
     },
     {
       "id": "DEC-437",
       "text": "Rozdzielenie reguł domenowych, schematów tabel i szczegółowych kontraktów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-438",
@@ -2654,7 +3086,8 @@
     {
       "id": "DEC-446",
       "text": "backupId jawne null przed utworzeniem zweryfikowanego backupu transferowego.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-447",
@@ -2669,12 +3102,19 @@
     {
       "id": "DEC-448",
       "text": "Siedem pakietów 27G bez rozszerzania funkcjonalności i katalogu testów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-449",
+        "DEC-461"
+      ],
+      "scopeNote": "Plan zastąpiony etapami Home."
     },
     {
       "id": "DEC-449",
       "text": "Wariant B – Domowy bezpieczny: minimalizacja złożoności technicznej przy zachowaniu integralności finansowej, bezpieczeństwa operacyjnego, odporności na awarie i funkcjonalności użytkowych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     },
     {
       "id": "DEC-450",
@@ -3009,6 +3449,42 @@
     {
       "id": "DEC-505",
       "text": "Zachowanie solvera, statystyk i krytycznych celów bezpieczeństwa testów.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-506",
+      "text": "Wycofanie dziewięciu scenariuszy dotyczących usuniętych mechanizmów technicznych.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-507",
+      "text": "Połączenie 28 identyfikatorów jako obowiązkowych wariantów, bez utraty asercji i poziomów testowania.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-508",
+      "text": "Dostosowanie opisów testów do Home Edition i zachowanie testów opcjonalnego szyfrowania.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-509",
+      "text": "Wprowadzenie 12 pakietów HOM01–HOM12.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-510",
+      "text": "Zachowanie krytycznych testów, regresji v4, niezależnych mechanizmów weryfikacji i progów jakości.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-511",
+      "text": "Pełne mapowanie aktywnych wymagań i testów przed zaliczeniem bramy G1.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
     }
