@@ -341,7 +341,13 @@
     {
       "id": "DEC-068",
       "text": "operationIntents i cashReconciliations, 16 tabel.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-069",
@@ -401,7 +407,13 @@
     {
       "id": "DEC-080",
       "text": "chipInventories; 17 tabel.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-081",
@@ -485,7 +497,13 @@
     {
       "id": "DEC-096",
       "text": "backupHistory i deviceTransfers – 19 tabel.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-097",
@@ -580,7 +598,13 @@
     {
       "id": "DEC-115",
       "text": "Rozszerzenie istniejących tabel, nadal 19 tabel.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-116",
@@ -675,7 +699,13 @@
     {
       "id": "DEC-134",
       "text": "Rozszerzenie istniejących struktur, 19 tabel.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-135",
@@ -806,7 +836,13 @@
     {
       "id": "DEC-159",
       "text": "19 tabel, indeksy i 30 DBI.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-160",
@@ -969,7 +1005,13 @@
     {
       "id": "DEC-178",
       "text": "Tymczasowa baza i atomowe zastąpienie wszystkich 19 tabel.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-179",
@@ -999,7 +1041,13 @@
     {
       "id": "DEC-184",
       "text": "Rozszerzenie istniejących tabel i magazyn techniczny, nadal 19 tabel.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-185",
@@ -1134,7 +1182,13 @@
     {
       "id": "DEC-211",
       "text": "Odbudowywalne projekcje w pamięci, nadal 19 tabel.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-212",
@@ -1294,7 +1348,13 @@
     {
       "id": "DEC-243",
       "text": "19 tabel, nietrwałe wyniki i checkpointy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-244",
@@ -1334,7 +1394,13 @@
     {
       "id": "DEC-251",
       "text": "Ścisłe schematy 19 tabel i zagnieżdżeń.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-252",
@@ -1399,7 +1465,13 @@
     {
       "id": "DEC-264",
       "text": "Typowany manifest i dokładnie 19 tabel wg 22.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-265",
@@ -1521,7 +1593,13 @@
     {
       "id": "DEC-285",
       "text": "FULL_SNAPSHOT i SCENARIO_SEED; pełne 19 tabel dla integralności.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-286",
@@ -1581,7 +1659,13 @@
     {
       "id": "DEC-297",
       "text": "Pełne migawki 19 tabel, pozytywne i negatywne restore.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-298",
@@ -1706,7 +1790,13 @@
     {
       "id": "DEC-322",
       "text": "Poza bazą produkcyjną, 19 tabel.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "scopeNote": "Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-323",
@@ -2269,9 +2359,11 @@
       "source": "docs/09-project-decisions.md",
       "status": "PARTIALLY_SUPERSEDED",
       "supersededBy": [
-        "DEC-468"
+        "DEC-468",
+        "DEC-484",
+        "DEC-492"
       ],
-      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie."
+      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie. Wyłącznie historyczna liczba tabel; docelowo 18 warunkowo, zachować wszystkie pozostałe wymagania."
     },
     {
       "id": "DEC-405",
@@ -2740,6 +2832,66 @@
     {
       "id": "DEC-483",
       "text": "Zachowanie mapowania wszystkich 92 zdarzeń i konsolidacja testów w 28F.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-484",
+      "text": "18 tabel logicznych przez konsolidację gameParticipants z games, pod warunkiem bezpiecznej pojemności.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-485",
+      "text": "Zagnieżdżony GameParticipantEmbedded z zachowaniem UUID, statusu i pozycji.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-486",
+      "text": "Unikalność uczestników, zachowanie pozycji i atomowość zmian składu.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-487",
+      "text": "Zachowanie trwałych danych uczestników niezbędnych do odtworzenia historii anulowanych sesji.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-488",
+      "text": "Osobne tabele księgi, ruchów żetonów i rewizji rozgrywek.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-489",
+      "text": "Odrębne szkice, zamiary, kontrole gotówki i inwentaryzacje.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-490",
+      "text": "Osobne tabele backupu, migracji i transferu.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-491",
+      "text": "Usunięcie wyłącznie pól związanych z wycofanymi mechanizmami.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-492",
+      "text": "Pełna kopia aktualnego schematu, bez fikcyjnej migracji przed pierwszym PROD.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-493",
+      "text": "Zachowanie limitów bezpieczeństwa i obowiązkowych testów przed ostatecznym zatwierdzeniem fizycznego schematu.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
     }

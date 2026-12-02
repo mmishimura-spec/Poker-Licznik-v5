@@ -624,3 +624,32 @@ Pozostałe decyzje zachowane; transfer 28B do akceptacji.
 - DEC-438 PARTIALLY_SUPERSEDED → DEC-474, DEC-475, DEC-478
 - DEC-439 PARTIALLY_SUPERSEDED → DEC-479
 28D do zatwierdzenia.
+
+## DEC-484–493 – zatwierdzone 28D
+- DEC-484: 18 tabel logicznych przez konsolidację gameParticipants z games, pod warunkiem bezpiecznej pojemności.
+- DEC-485: Zagnieżdżony GameParticipantEmbedded z zachowaniem UUID, statusu i pozycji.
+- DEC-486: Unikalność uczestników, zachowanie pozycji i atomowość zmian składu.
+- DEC-487: Zachowanie trwałych danych uczestników niezbędnych do odtworzenia historii anulowanych sesji.
+- DEC-488: Osobne tabele księgi, ruchów żetonów i rewizji rozgrywek.
+- DEC-489: Odrębne szkice, zamiary, kontrole gotówki i inwentaryzacje.
+- DEC-490: Osobne tabele backupu, migracji i transferu.
+- DEC-491: Usunięcie wyłącznie pól związanych z wycofanymi mechanizmami.
+- DEC-492: Pełna kopia aktualnego schematu, bez fikcyjnej migracji przed pierwszym PROD.
+- DEC-493: Zachowanie limitów bezpieczeństwa i obowiązkowych testów przed ostatecznym zatwierdzeniem fizycznego schematu.
+- DEC-068 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-080 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-096 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-115 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-134 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-159 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-178 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-184 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-211 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-243 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-251 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-264 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-285 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-297 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-322 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+- DEC-404 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
+28E do zatwierdzenia.
