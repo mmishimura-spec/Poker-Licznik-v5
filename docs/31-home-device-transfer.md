@@ -21,3 +21,5 @@ DEC-163–165,393–403,443: proponowane zastąpienie; DEC-161,167,168,404–405
 DEC-536: dwa niezmienne receipt etapowe, zob. [44 §2–3](44-p1-staged-receipts-and-validation.md). Import pliku do RECOVERY_PENDING i późniejsze ACTIVATE są odrębne; dokładne przypisanie importu do istniejących poleceń 41 pozostaje OPEN. Nie udostępniać pliku przed zgodnością obu RETIRED i FINAL.
 
 Projekt technicznego przypisania istniejącego importu do RESTORE TRANSFER w [45 §1](45-p1-contract-completion-review.md). Nie aktywować podczas importu; zachować odrębne kontrole i ACTIVATE. Ostateczny kontrakt pozostaje OPEN.
+
+DEC-537 zatwierdzone: import transferowy to RESTORE TRANSFER, odrębny od TRANSFER_ACTIVATE, zob. [46 §1](46-p1-approved-restore-and-cash-contracts.md).

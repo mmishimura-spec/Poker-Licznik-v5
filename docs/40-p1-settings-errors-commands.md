@@ -78,3 +78,5 @@ DEC-536: MAIN_COMMITTED to etap wewnętrzny, nie piąta publiczna faza wyniku. N
 Proponowana techniczna reprezentacja odpowiedzi nieukończonego przejścia DEC-536: [44 §3](44-p1-staged-receipts-and-validation.md), PREPARED z jawnie wskazanym stage, bez piątej publicznej fazy. Wymaga kontroli zgodności z DEC-528. Import transferu w istniejących poleceniach wymaga doprecyzowania, nie dodawać polecenia.
 
 Projekt wyniku nieterminalnego i bootstrap authority w [45 §2–3](45-p1-contract-completion-review.md); nie wprowadzać fikcyjnych rewizji przed ROOT.
+
+DEC-537/538 zatwierdzone: RESTORE STANDARD/TRANSFER oraz PREPARED dla niezakończonego przejścia; ścisłe warianty i warunki w [46 §1–2](46-p1-approved-restore-and-cash-contracts.md). Bez nowych faz i poleceń.

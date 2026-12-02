@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 536,
+  "count": 539,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -7299,6 +7299,36 @@
     },
     {
       "decisionId": "DEC-536",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-537",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-538",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-539",
       "status": "APPROVED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": null,

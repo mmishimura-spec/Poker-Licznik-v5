@@ -105,3 +105,5 @@ Kontrola przejść: RESTORE_COMPLETED opisuje atomową wymianę z blokadą do ko
 Dla przejść ROOT/LOCAL dopuszczalne dwa niezmienne wpisy receipt w istniejących typach audytu. Dyskryminator transitionStage MAIN_COMMITTED/FINAL w kontrakcie akcji musi oznaczać rzeczywisty fakt danego etapu; nie deklarować DEVICE_RETIRED/ACTIVATED jako zakończonych przed zgodnością obu magazynów. Nie modyfikować poprzedniego zdarzenia. Szczegóły indeksów i powiązań w 43 §6; finalna macierz akcji i payloadów nadal do weryfikacji. Nie dodano typów ani nazw akcji.
 
 Aktualizacja DEC-536: [44 §1–2](44-p1-staged-receipts-and-validation.md) określa rozłączną unię receipt, zastępuje wcześniejszy indeks commandKey i doprecyzowuje warunki 14 przypisań etapowych. 86 nazw akcji/24 typy bez zmian; liczba ścisłych wariantów payloadów wzrasta przez stage, nie nowe akcje. Import transferowy i pełne zależności pozostają OPEN.
+
+DEC-537: RESTORE_COMPLETED ścisła unia mode STANDARD/TRANSFER i transitionStage wg [46 §1](46-p1-approved-restore-and-cash-contracts.md). DEC-539: istniejące akcje obserwacji wskazują trwały observationId, nie powielają przepływów w audycie. Bez nowych nazw akcji.

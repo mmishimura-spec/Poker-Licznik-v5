@@ -109,3 +109,6 @@ Kontrakt szczegółowy 43 §6 ma pierwszeństwo przed wcześniejszymi propozycja
 
 ## 17. Kontrola techniczna DEC-536
 [44](44-p1-staged-receipts-and-validation.md) doprecyzowuje indeksy, stage, recovery i bootstrap; zastępuje wcześniejszą propozycję indeksu commandKey dla przejść. Pozostałe warunki jawnie OPEN. G1 BLOCKED.
+
+## 18. DEC-537–539
+Zatwierdzone rozwiązania A/B/C i aktualne kontrakty [46](46-p1-approved-restore-and-cash-contracts.md). Plan gotówki i obserwacje szczegółowe zastępują wcześniejszy model samych agregatów jako wystarczającego dowodu. GAP pozostają OPEN.

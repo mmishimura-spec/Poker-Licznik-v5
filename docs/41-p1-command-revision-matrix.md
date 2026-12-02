@@ -53,7 +53,7 @@ B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klas
 | RECOVERY_RESOLVE | intentId:U,action:RecoveryResolution,reason:T | B* | operationIntents + plan tables |
 | SETTING_CHANGE | key:SettingKey,value:SettingValue,expectedSettingRevision:N | B/T | settings |
 | BACKUP_RECORD | backupId:U,action:BackupAction | T | backupHistory |
-| RESTORE | backupId:U,reason:T | R | all 19 |
+| RESTORE | unia STANDARD/TRANSFER wg DEC-537, 46 §1 | R | all 19 |
 | TRANSFER_BEGIN | transferId:U | R | deviceTransfers |
 | TRANSFER_RETIRE | transferId:U | R | deviceTransfers |
 | TRANSFER_CANCEL | transferId:U,reason:T | R | deviceTransfers |
@@ -150,3 +150,5 @@ DEC-536 zatwierdzone: mapowanie etapów w 43 §6. Standardowe operacje nadal jed
 DEC-536: 7 rodzajów przejść, 14 przypisań do istniejących akcji zweryfikowanych mechanicznie; [44 §2](44-p1-staged-receipts-and-validation.md). Otwarta ścieżka importu transferowego do RECOVERY_PENDING przed ACTIVATE; nie deklarować pełnego pokrycia. Klasy rewizji per commit, nie per całe przejście.
 
 Projekt unii RESTORE i bootstrap authority w [45 §1–3](45-p1-contract-completion-review.md); bez nowego dyskryminatora type. Nie traktować niezatwierdzonej propozycji jako finalnego kontraktu.
+
+DEC-537–539: obowiązują 46 §1–4; RECOVERY_OBSERVE/INTENT_CONFIRM/RECOVERY_STEP_CONFIRM przyjmują szczegółowe obserwacje gotówki; plan silnika obejmuje CashMovementPlan. Klasa faktycznego commita bez zmian.

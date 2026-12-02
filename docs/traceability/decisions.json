@@ -3668,6 +3668,24 @@
       "text": "Wariant D, doprecyzowanie DEC-525/528: dla istniejących przejść ROOT/LOCAL dopuszcza się dwa powiązane, niezmienne potwierdzenia etapowe w auditEvents. Pierwsze atomowo z trwałym skutkiem głównej operacji, drugie atomowo z finalizacją protokołu po potwierdzeniu zgodności obu magazynów. Powiązanie przez TransitionBinding, transitionId, identyfikator i hash pierwotnego polecenia oraz kontekst generacji. MAIN_COMMITTED pozostaje etapem wewnętrznym, FINAL wyłącznie po wszystkich wymaganych etapach. Ponowienie nie może powtórzyć skutku main; wznowienie pod aktualnymi uprawnieniami, Web Locks, CAS, fencing i trwałymi blokadami. Niezmienność audytu i dotychczasowe zasady idempotencji pozostałych operacji zachowane. Bez nowych tabel, publicznych poleceń, typów audytu i funkcjonalności. Dopuszczalne doprecyzowanie istniejących akcji audytu o rzeczywisty etap, bez fikcyjnego zdarzenia i bez zmiany znaczenia historycznych danych.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
+    },
+    {
+      "id": "DEC-537",
+      "text": "RESTORE: zatwierdzone dwa rozłączne warianty techniczne STANDARD i TRANSFER istniejącego polecenia. TRANSFER wymaga zgodnego transferId, zweryfikowanego pliku i jawnego potwierdzenia wycofania źródła; oba warianty tworzą nową generację RECOVERY_PENDING, bez automatycznej aktywacji. TRANSFER_ACTIVATE pozostaje osobne po obowiązkowych kontrolach. Bez nowego polecenia ani funkcjonalności.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-538",
+      "text": "Doprecyzowanie DEC-528/536: PREPARED obejmuje niezakończony trwały protokół ROOT/LOCAL również po MAIN_COMMITTED; szczegółowy wewnętrzny etap i konieczność kontynuacji są jawne w wyniku. Nie oznacza sukcesu całej operacji ani zezwolenia na ponowienie skutku. FINAL wyłącznie po końcowym potwierdzeniu; cztery publiczne fazy bez zmian.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-539",
+      "text": "Doprecyzowanie DEC-532: szczegółowa tablica ObservedCashMovement w istniejącym PhysicalObservation, z identyfikatorem, PLANNED/UNPLANNED, referencją do rzeczywistego planu lub null, kierunkiem CASH_IN/CASH_OUT, kwotą w groszach, playerId i fundingId jeśli dotyczą, uzasadnieniem ruchu nieplanowanego. Ustalenie rzeczywistych przepływów i właścicieli, nie tylko sum; brak fikcyjnego powiązania, brak księgowania przez samą obserwację. Zachować blokadę przy nieustalonych faktach, niezmienny plan, CAS, idempotencję i audyt. Bez nowych tabel, poleceń, typów audytu i funkcjonalności.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }

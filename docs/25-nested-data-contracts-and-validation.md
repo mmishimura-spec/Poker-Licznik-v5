@@ -234,3 +234,5 @@ Projekty ścisłych zależności Home P1 i evidence recovery w [43 §2/4](43-p1-
 DEC-536 i [44](44-p1-staged-receipts-and-validation.md): rozłączna unia receipt, ścisłe indeksy pochodne, doprecyzowanie dowodów recovery. Pozostałe zależności i mapowanie kompensacji OPEN.
 
 Doprecyzowania ścisłych struktur Home (DataCompleteness, GameTotals, CountingDraft, FundingEvent i zależności) w [45 §4](45-p1-contract-completion-review.md). Nie zastępują otwartych kontraktów korekty i dowodów historycznych.
+
+DEC-539 zatwierdzone: PhysicalEffectPlan/PhysicalObservation z CashMovementPlan/ObservedCashMovement, [46 §3–4](46-p1-approved-restore-and-cash-contracts.md). Agregaty nie zastępują faktów per właściciel/źródło.
