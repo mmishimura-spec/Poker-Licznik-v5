@@ -13,4 +13,6 @@ Kontrola P1 z 2026-12-02: DEC-525–530 zatwierdzone; GAP-001/002/011 pozostają
 
 Drugi przebieg P1: macierz receipt wszystkich poleceń w 41, metoda preflight i stany ROOT/local w 39, pozostałe blokery w 42 §7. Trzy GAP nadal OPEN.
 
-DEC-533 zatwierdzone: klasyfikacja skutków fizycznych recovery, zob. 42 §8. Nie oznacza domknięcia schematów ani GAP-001/002/011; DEC-531/532 niezatwierdzone.
+DEC-533 zatwierdzone: klasyfikacja skutków fizycznych recovery, zob. 42 §8. Nie oznacza domknięcia schematów ani GAP-001/002/011; DEC-532 niezatwierdzone; DEC-531 zatwierdzono odrębnie.
+
+DEC-531 zatwierdzone: wyjątek CAS-only dla trzech poleceń, zob. 41 i 42 §9. GAP-001/002/011 nadal OPEN do domknięcia kontraktów.

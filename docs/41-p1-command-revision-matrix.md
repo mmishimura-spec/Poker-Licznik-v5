@@ -87,12 +87,12 @@ Poniższa macierz obejmuje wszystkie 56 istniejące dyskryminatory; nie jest now
 | SESSION_PLAYER_REMOVE | SESSION_PLAYER_REMOVED |
 | SESSION_START | SESSION_STARTED |
 | COUNTING_START | SESSION_COUNTING_STARTED |
-| COUNTING_RETURN_TO_PLAY | BRAK obowiązkowej akcji — decyzja właściciela |
-| COMPLETED_RETURN_READY | BRAK obowiązkowej akcji — decyzja właściciela |
+| COUNTING_RETURN_TO_PLAY | CAS lastWrite DEC-531; BUSINESS |
+| COMPLETED_RETURN_READY | CAS lastWrite DEC-531; BUSINESS przy trwałej zmianie |
 | DRAFT_SAVE_PREPARATION | CAS lastWrite DEC-526 |
 | DRAFT_SAVE_COUNTING | CAS lastWrite DEC-526 |
 | DRAFT_SAVE_CORRECTION | CAS lastWrite DEC-526 |
-| ALLOCATION_ACCEPT | BRAK jednoznacznego wyjątku DEC-526 — decyzja właściciela |
+| ALLOCATION_ACCEPT | CAS lastWrite DEC-531; RECOVERY |
 | OPENING_BALANCE | OPENING_BALANCE_COMMITTED |
 | BUY_IN | BUY_IN_COMMITTED |
 | REBUY | REBUY_COMMITTED |
@@ -135,4 +135,4 @@ Poniższa macierz obejmuje wszystkie 56 istniejące dyskryminatory; nie jest now
 | APP_UPDATE_ACTIVATE | APP_UPDATE_ACTIVATED |
 | APP_ROLLBACK_ACTIVATE | APP_ROLLBACK_ACTIVATED |
 
-Kontrola mechaniczna nazw pojedynczych akcji względem 38: bez brakujących nazw. Nie jest to dowód semantyczny obowiązkowości akcji w każdej gałęzi. Trzy ścieżki bez jednoznacznego receipt/wyjątku pozostają otwarte. Dla RESTORE/TRANSFER/MIGRATION wieloetapowe receipt wymagają osobnego sprawdzenia zakresu generacji i terminalności; nie utożsamiać MAIN_COMMITTED z finalizacją obu magazynów.
+Kontrola mechaniczna nazw pojedynczych akcji względem 38: bez brakujących nazw. Nie jest to dowód semantyczny obowiązkowości akcji w każdej gałęzi. Trzy ścieżki otrzymały zatwierdzony wyjątek DEC-531; szczegóły lastWrite i CAS oraz semantyczne pokrycie gałęzi pozostają do weryfikacji. Dla RESTORE/TRANSFER/MIGRATION wieloetapowe receipt wymagają osobnego sprawdzenia zakresu generacji i terminalności; nie utożsamiać MAIN_COMMITTED z finalizacją obu magazynów.

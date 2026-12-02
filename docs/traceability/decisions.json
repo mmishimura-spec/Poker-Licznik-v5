@@ -3634,6 +3634,12 @@
       "status": "APPROVED"
     },
     {
+      "id": "DEC-531",
+      "text": "Kontrolowany wyjątek CAS-only rozszerzający DEC-526 wyłącznie na COUNTING_RETURN_TO_PLAY, COMPLETED_RETURN_READY i ALLOCATION_ACCEPT bez skutków finansowych lub fizycznych. CAS oczekiwanego stanu, generacji i właściwej rewizji, atomowy zapis commandId, commandHash i committedRevision ostatniego polecenia. Starsze ponowienia odrzucane bez nadpisywania nowszych danych; brak gwarancji historycznego wyniku po kolejnych zapisach. Zachować obowiązkowy audyt innych operacji, dotychczasowe klasy rewizji, integralność i bezpieczeństwo finansowe. Bez nowych tabel, poleceń, typów audytu i funkcjonalności.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
       "id": "DEC-533",
       "text": "Klasyfikacja skutków fizycznych w recovery w istniejących kontraktach PhysicalObservation i RecoveryStep: FULL (pełny), PARTIAL (częściowy, znany), NONE (potwierdzony brak skutku), UNKNOWN (nieznany, utrzymuje blokadę). Rozliczenie wyłącznie na podstawie ustalonych rzeczywistych skutków z zachowaniem reguł finansowych i integralności, w tym DEC-111. Null nie oznacza zera. Plan niezmienny, obserwacje trwałe, każdy dodatkowy krok fizyczny poprzedzony trwałym planem; zakaz automatycznego ponawiania. Bez nowych funkcjonalności, tabel, poleceń, typów audytu i stanów głównych.",
       "source": "docs/09-project-decisions.md",

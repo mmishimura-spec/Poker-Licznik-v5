@@ -717,4 +717,7 @@ DEC-484/485 zastąpione, 486/487 częściowo zastąpione wyłącznie w zakresie 
 
 ## DEC-533 — zatwierdzone 2026-12-02
 - DEC-533: Klasyfikacja skutków fizycznych w recovery w istniejących kontraktach PhysicalObservation i RecoveryStep: FULL (pełny), PARTIAL (częściowy, znany), NONE (potwierdzony brak skutku), UNKNOWN (nieznany, utrzymuje blokadę). Rozliczenie wyłącznie na podstawie ustalonych rzeczywistych skutków z zachowaniem reguł finansowych i integralności, w tym DEC-111. Null nie oznacza zera. Plan niezmienny, obserwacje trwałe, każdy dodatkowy krok fizyczny poprzedzony trwałym planem; zakaz automatycznego ponawiania. Bez nowych funkcjonalności, tabel, poleceń, typów audytu i stanów głównych.
-DEC-531 i DEC-532 pozostają propozycjami; nie nadano im statusu APPROVED.
+DEC-532 pozostaje propozycją; DEC-531 zatwierdzono odrębnie (poniżej).
+
+## DEC-531 — zatwierdzone
+- DEC-531: Kontrolowany wyjątek CAS-only rozszerzający DEC-526 wyłącznie na COUNTING_RETURN_TO_PLAY, COMPLETED_RETURN_READY i ALLOCATION_ACCEPT bez skutków finansowych lub fizycznych. CAS oczekiwanego stanu, generacji i właściwej rewizji, atomowy zapis commandId, commandHash i committedRevision ostatniego polecenia. Starsze ponowienia odrzucane bez nadpisywania nowszych danych; brak gwarancji historycznego wyniku po kolejnych zapisach. Zachować obowiązkowy audyt innych operacji, dotychczasowe klasy rewizji, integralność i bezpieczeństwo finansowe. Bez nowych tabel, poleceń, typów audytu i funkcjonalności.
