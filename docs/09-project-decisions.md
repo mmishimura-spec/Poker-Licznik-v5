@@ -763,3 +763,18 @@ DEC-525 i DEC-528 pozostają APPROVED; zakres wyjątku ograniczony do istniejąc
 
 ## DEC-545 — zatwierdzone 2026-12-02
 - DEC-545: KPI-21 jako INTEGER ze znakiem: dodatnia seria zysków, ujemna strat, zero neutralna; nieznany wynik przerywa ciągłość, nie jest neutralny, aktualna seria UNAVAILABLE gdy ostatni wynik nieznany lub brak kwalifikacji. KPI-19/20 nie łączą serii przez nieznany odcinek. GKPI-15 obejmuje historyczne UNVERIFIED i PENDING informacyjnie, GKPI-14 VERIFIED; PENDING poza rankingiem finansowym. Bez nowych KPI, statusów lub funkcjonalności.
+
+## DEC-546 — zatwierdzone 2026-12-02
+- DEC-546: Wariant C: po częściowym wykonaniu START kontynuować wyłącznie niewykonane elementy niezmiennego zaakceptowanego pełnego planu przy aktualnym CAS i ponownej walidacji finansowania/zapasu. Nie uruchamiać re-solve pozostałych graczy ani pełnego START z już zaksięgowanym D. Przy niezgodności istniejące recovery lub bezpieczne rozliczenie/anulowanie przed nową akceptacją. Skuteczne FundingEvent utrwalać w istniejących terminalnych operationIntents przed końcową migawką; bez zmiany P0–P7, tabel i funkcjonalności.
+
+## DEC-547 — zatwierdzone 2026-12-02
+- DEC-547: Wariant B: zachować limity rekordów i backupu, cele benchmarków jako oddzielne obciążenia, nie gwarantowane jednoczesne maksima. Predykcyjny preflight przed nowym zobowiązaniem i dodatkowym krokiem, z rezerwą na obowiązkowe terminalne obrazy; przy nieprzewidywalnym przekroczeniu fail closed i ręczne zabezpieczenie faktów według 39. Bez obcinania historii, arbitralnego limitu dokupień, zwiększania limitów ani bezwarunkowej gwarancji quota lub dowolnie długiego recovery.
+
+## DEC-548 — zatwierdzone 2026-12-02
+- DEC-548: Trzy rozłączne warianty istniejącego TRANSFER_ACTIVATE/ACTIVATE: STANDARD po zwykłym RESTORE bez fikcyjnego transferId i potwierdzenia wycofania źródła, TRANSFER z dotychczasowymi wymaganiami planowanego transferu, EMERGENCY z rzeczywistymi potwierdzeniami awaryjnego przejęcia według 31. Wszystkie wymagają aktualnych kontroli gotówki i kolorów, braku niepewności, Web Lock, CAS i dwóch receipt DEC-536. Import FINAL nie oznacza aktywacji; bez nowego polecenia, nazwy akcji ani funkcjonalności.
+
+## DEC-549 — zatwierdzone 2026-12-02
+- DEC-549: Opcjonalna rzeczywista historia w pierwszym atomowym commicie jednorazowej inicjalizacji pustej PROD; historia i rzeczywiste salda otwarcia odrębne semantycznie, bez historycznych księgowań. Związać komplet wejścia z bootstrap hash/binding; zachować istniejące HISTORICAL_GAME_RECORD i audyt, dwa receipt otwarcia, blokadę powtórnej inicjalizacji i DEC-541/542. Bez importera v4, dopisywania późniejszej historii ani nowej funkcjonalności.
+
+## DEC-550 — zatwierdzone 2026-12-02
+- DEC-550: Konserwatywna macierz istniejących ruchów żetonów: usunięcie tylko fizycznie dostępnych lub wyłączonych poza grą, utrata z rzeczywiście ustalonego koszyka poza grą, odnalezienie do udokumentowanego dostępnego lub wyłączonego; korekta inwentaryzacyjna tylko rzeczywisty udokumentowany dozwolony kierunek, odwrócenie dokładnie odwrotne do oryginału. Bez fikcyjnego uzgodnienia kolorów, zmiany wyniku, MISSING->EXTERNAL bez odrębnej zatwierdzonej procedury, nowych typów ruchów i funkcjonalności. DEC-111/534 zachowane.
