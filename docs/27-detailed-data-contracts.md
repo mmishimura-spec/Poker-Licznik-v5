@@ -262,3 +262,5 @@ DomainErrorV1: errorSchemaVersion=1,code,severity INFO/WARNING/ERROR/CRITICAL,me
 - DEC-447: CapacityPreflightV1 przed operacją fizyczną z uwzględnieniem rozliczenia i recovery.
 - DEC-448: Siedem pakietów 27G bez rozszerzania funkcjonalności i katalogu testów.
 Szczegółowy projekt katalogu: [28](28-audit-event-contracts.md). LocalBackupEnvelopeV1: format POKER_LICZNIK_LOCAL_BACKUP, backupFormatVersion=1,cipher AES-256-GCM,keySource LOCAL_KEY,keyId UUID,iv Base64 12B,tagLength128,compression NONE/GZIP,payload Base64; AAD bez payload. Pełne rekordy gameDrafts,operationIntents,migrationHistory,deviceTransfers w recoveryStateHash. AuthorityTransitionIntentV1: transitionId,contractVersion=1,databaseId,installationId,transferId|null,previousStatus,targetStatus,previousEpoch,targetEpoch,transitionStatus PREPARED/MAIN_COMMITTED/TECHNICAL_COMMITTED/COMPLETED,createdAt,completedAt|null. Niedokończone przejście blokuje finanse. CapacityPreflightV1 wymaga dalszego projektu. G1 otwarta.
+
+Doprecyzowania SolverInputV1/SolverResultV1 i komunikatów 27F w [51](51-p1-solver-contracts.md). Otwarte jednostki pracy i pełna kontrola typów pomocniczych; nie zmieniać celów solvera.

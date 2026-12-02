@@ -82,3 +82,5 @@ Projekt wyniku nieterminalnego i bootstrap authority w [45 §2–3](45-p1-contra
 DEC-537/538 zatwierdzone: RESTORE STANDARD/TRANSFER oraz PREPARED dla niezakończonego przejścia; ścisłe warianty i warunki w [46 §1–2](46-p1-approved-restore-and-cash-contracts.md). Bez nowych faz i poleceń.
 
 P1-INIT: [50](50-p1-init-bootstrap-contract.md) — bootstrap authority, pierwszy commit, bezpieczne wznowienie i proponowana rezygnacja pre-main oparta na local CAS. Granica wyjątku idempotencji wymaga akceptacji, pozostałe zależności P1-DATA/P1-FINAL otwarte. G1 BLOCKED.
+
+DEC-541 zatwierdzone: rezygnacja bootstrap pre-main przez local CAS, [50 §6](50-p1-init-bootstrap-contract.md). Kontrakty P1-INIT opracowane; zależności w P1-DATA/P1-FINAL. P1-SOLVER rozpoczęty: [51](51-p1-solver-contracts.md). G1 BLOCKED.

@@ -109,3 +109,5 @@ Aktualizacja DEC-536: [44 §1–2](44-p1-staged-receipts-and-validation.md) okre
 DEC-537: RESTORE_COMPLETED ścisła unia mode STANDARD/TRANSFER i transitionStage wg [46 §1](46-p1-approved-restore-and-cash-contracts.md). DEC-539: istniejące akcje obserwacji wskazują trwały observationId, nie powielają przepływów w audycie. Bez nowych nazw akcji.
 
 P1-INIT: [50](50-p1-init-bootstrap-contract.md) — bootstrap authority, pierwszy commit, bezpieczne wznowienie i proponowana rezygnacja pre-main oparta na local CAS. Granica wyjątku idempotencji wymaga akceptacji, pozostałe zależności P1-DATA/P1-FINAL otwarte. G1 BLOCKED.
+
+DEC-541 zatwierdzone: rezygnacja bootstrap pre-main przez local CAS, [50 §6](50-p1-init-bootstrap-contract.md). Kontrakty P1-INIT opracowane; zależności w P1-DATA/P1-FINAL. P1-SOLVER rozpoczęty: [51](51-p1-solver-contracts.md). G1 BLOCKED.

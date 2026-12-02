@@ -213,3 +213,5 @@ Dokładne zagnieżdżone schematy, jednostki pracy, formalna poprawność granic
 
 ## DEC-245–280
 DEC-253: procenty dziesiętne 0–100, dokładne ułamki bez float w ceil i porównaniach. Wersjonowane komunikaty i workUnitVersion=1; P0–P7 bez zmian. Szczegóły: [25](25-nested-data-contracts-and-validation.md).
+
+P1-SOLVER: szczegółowe kontrakty wejścia/wyniku, dowodów i komunikatów w [51](51-p1-solver-contracts.md). Projekt workUnitVersion=1 nadal wymaga pełnego rozliczenia kosztów; P0–P7 bez zmian.
