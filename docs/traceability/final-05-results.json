@@ -8150,8 +8150,8 @@
       "proof": [
         {
           "executedResult": "PASS",
-          "rule": "Niezgodność koloru blokuje nawet przy tej samej wartości; pełna historyczna projekcja zaakceptowanego recovery pozostaje do sprawdzenia.",
-          "test": "test_domain.DomainTests.test_settlement_different_colors_equal_total_and_unknown_zero_are_rejected"
+          "rule": "Zamiana kolorów blokuje rozliczenie. Model historycznego commita rozliczenia obejmuje zatwierdzoną wymianę; pełne dowody pozostałych korekt i recovery pozostają otwarte.",
+          "test": "test_r12_integrity.IntegrityTests.test_settlement_checks_journals_at_cut_with_real_recovery"
         }
       ],
       "registryStatus": "APPROVED",
@@ -8429,7 +8429,7 @@
   "g1": "BLOCKED",
   "gaps": [
     {
-      "assessment": "Schematy strukturalne są wykonywalne. Brakuje pełnych zależności historycznych i semantyki DBI/NC-I,. DEC-554 rozstrzyga trwałe źródło zamknięcia.",
+      "assessment": "R1.2 dodaje dowody V0–V6 oraz macierz DBI/NC-I. Pełne zależności historyczne, korekty, recovery i CAS pozostają otwarte.",
       "id": "GAP-001",
       "status": "OPEN"
     },
@@ -14096,6 +14096,86 @@
     },
     {
       "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_audit_no_gap_inside_commit_and_legal_gap_between_commits"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_audit_revision_cannot_substitute_other_existing_revision"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_autosave_same_draft_cas_replay_and_stale_request"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_canonical_utf16_order_and_domain_separation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_chip_color_bounds_and_denomination_history"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_closed_pool_zero_and_terminal_pool_status"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_draft_autosave_does_not_add_or_edit_bookings"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_finance_at_commit_boundaries_and_exact_reversal"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_full_backup_rejects_missing_table_and_private_keys"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_generation_environment_retirement_and_receipt_before_cas"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_no_second_chip_reversal_and_no_overissue"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_operation_plan_digest_ignores_lifecycle_and_binds_financial_content"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_revision_lineage_historical_exclusion_and_frozen_snapshot"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_settlement_checks_journals_at_cut_with_real_recovery"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_unknown_physical_effect_is_not_zero"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_v0_raw_admission_and_inclusive_limits"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_v1_known_type_money_shape_environment_and_table_set"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_v6_draft_and_intent_singletons"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_v6_empty_database_with_unassigned_local_is_distinct_from_missing_root"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_v6_singletons_and_reserve_cardinality"
+    },
+    {
+      "status": "PASS",
       "test": "test_retained.RetainedTests.test_backup_measures_received_json_whitespace_and_unicode_inside_each_record"
     },
     {
@@ -14814,7 +14894,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 570
+    "PASS": 590
   },
   "versionGates": {
     "AuditEventV1": {

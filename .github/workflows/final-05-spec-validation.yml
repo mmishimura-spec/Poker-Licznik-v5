@@ -27,4 +27,7 @@ jobs:
         if: always()
         with:
           name: final-05-specification-evidence
-          path: docs/traceability/final-05-results.json
+          path: |
+            docs/traceability/final-05-results.json
+            docs/traceability/final-05-r1-results.json
+            docs/traceability/final-05-r1-invariant-coverage.json

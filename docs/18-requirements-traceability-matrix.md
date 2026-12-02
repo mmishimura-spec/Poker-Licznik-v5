@@ -142,3 +142,7 @@ Obowiązuje [36](36-home-consolidation.md), katalog 35-home-active-tests.json; r
 Źródło wyników sprawdzanych w CI i statusów 555 decyzji to [raport maszynowy](traceability/final-05-results.json). Zakres modeli i aktywnego katalogu są śledzone osobno. Szczegółowe mapowanie RTM pozostaje OPEN.
 
 FINAL-05-R1.1 wiąże wykaz strukturalny GAP-001 z testem dla każdego z 19 rekordów, każdego osiągalnego typu i każdego indeksu unikalnego. Wybrane zagnieżdżone FK i klucze zbiorów mają osobne próby dodatnie i ujemne. Zakres i wyniki są w [raporcie R1.1](70-final-05-r1-validation-report.md) oraz [macierzy wykonania](traceability/final-05-r1-results.json).
+
+## Dowody modelowe FINAL-05-R1.2
+
+Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe warunki dla V0–V6, DBI, NC-I i FC. GAP-001 i pełne mapowanie katalogu pozostają OPEN. [Raport R1.2](71-final-05-r12-validation-report.md) · [Wyniki maszynowe](traceability/final-05-r1-invariant-coverage.json).

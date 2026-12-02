@@ -29,7 +29,7 @@
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
-      "evidenceRefs": [],
+      "evidenceRefs": ["docs/traceability/final-05-r1-invariant-coverage.json"],
       "mappingVerified": false
     },
     {
@@ -57,7 +57,7 @@
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
-      "evidenceRefs": [],
+      "evidenceRefs": ["docs/traceability/final-05-r1-invariant-coverage.json"],
       "mappingVerified": false
     },
     {
@@ -467,7 +467,7 @@
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
-      "evidenceRefs": [],
+      "evidenceRefs": ["docs/traceability/final-05-r1-invariant-coverage.json"],
       "mappingVerified": false
     },
     {
@@ -550,7 +550,7 @@
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
-      "evidenceRefs": [],
+      "evidenceRefs": ["docs/traceability/final-05-r1-invariant-coverage.json"],
       "mappingVerified": false
     },
     {
@@ -588,7 +588,7 @@
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
-      "evidenceRefs": [],
+      "evidenceRefs": ["docs/traceability/final-05-r1-invariant-coverage.json"],
       "mappingVerified": false
     },
     {

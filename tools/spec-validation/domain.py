@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from decimal import Decimal
+from itertools import groupby
 import unicodedata
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -12,6 +13,7 @@ from capacity import limit_errors, measure
 from coins import stock_errors
 from controls import cash_control_errors, chip_control_errors
 from funding import stored_funding_errors
+from integrity import audit_continuity_errors, domain_hash, plan_hash, retained_settlement_errors, snapshot_projection_errors
 from record_links import nested_link_errors
 from versions import gate_error
 from schemas import RECORDS, SAFE, validator
@@ -74,6 +76,10 @@ def check_per_record(table, row, ps):
             yield "DBI-21"
         if not previous and row["previousRevisionId"] is None and row["revisionNumber"] != 1:
             yield "DBI-21"
+        yield from snapshot_projection_errors(data)
+        projection = {**data, **{key: sorted(data[key]) for key in ("ledgerTransactionIds", "chipMovementIds")}}
+        if row["snapshotHash"] != domain_hash("GAME_SNAPSHOT", projection):
+            yield "snapshot_hash"
         if data["origin"] == "HISTORICAL" and (data["fundingEvents"] is not None or data["ledgerTransactionIds"] or data["chipMovementIds"]):
             yield "DBI-23"
     elif table in {"ledgerTransactions", "chipMovements"}:
@@ -201,6 +207,8 @@ def intent_errors(intent):
     terminal = status in {"COMMITTED", "CANCELLED", "RESOLVED_PARTIAL"}
     if ("activeSlot" in intent) == terminal:
         yield "intent_active_slot"
+    if intent["planHash"] != plan_hash(intent):
+        yield "intent_plan_hash"
     if intent["operationType"] != intent["payload"]["kind"]:
         yield "intent_payload_discriminator"
     observed = {}
@@ -287,43 +295,53 @@ def reference_errors(data, idx):
 
 def ledger_errors(data, idx):
     entries = defaultdict(list)
-    balances = Counter()
     for entry in data["ledgerEntries"]:
         entries[entry["transactionId"]].append(entry)
-        balances[entry["accountId"]] += entry["signedAmountCents"]
     for row in data["ledgerTransactions"]:
         lines = entries[row["id"]]
         if len(lines) < 2 or sum(e["signedAmountCents"] for e in lines) != 0:
             yield "DBI-05"
         original = row["reversalOf"]
         if original is not None and (
-            original == row["id"] or Counter((e["accountId"], -e["signedAmountCents"]) for e in entries[original])
+            original not in idx["ledgerTransactions"]
+            or idx["ledgerTransactions"][original]["businessRevision"] >= row["businessRevision"]
+            or Counter((e["accountId"], -e["signedAmountCents"]) for e in entries[original])
             != Counter((e["accountId"], e["signedAmountCents"]) for e in lines)
         ):
             yield "ledger_reversal_not_exact"
+    balances = Counter()
     cash = 0
     obligations = 0
+    rows = sorted(data["ledgerTransactions"], key=lambda row: row["businessRevision"])
+    for _, batch in groupby(rows, key=lambda row: row["businessRevision"]):
+        touched = Counter()
+        for row in batch:
+            for entry in entries[row["id"]]:
+                touched[entry["accountId"]] += entry["signedAmountCents"]
+        balances.update(touched)
+        for key, delta in touched.items():
+            account = idx["accounts"].get(key)
+            if account is None:
+                continue
+            kind = account["type"]
+            natural = balances[key] if kind == "CASH" else -balances[key]
+            if not 0 <= natural <= SAFE:
+                yield "DBI-06"
+            if kind == "CASH":
+                cash += delta
+            elif kind in {"PLAYER_RESERVE", "GAME_POOL"}:
+                obligations -= delta
+                if natural > 100_000_000:
+                    yield "ledger_domain_balance_limit"
+            elif kind == "OPENING_EQUITY" and balances[key] != 0:
+                yield "opening_equity_not_zero"
+        if cash > 1_000_000_000:
+            yield "ledger_domain_balance_limit"
+        if cash != obligations:
+            yield "DBI-07"
     for key, account in idx["accounts"].items():
-        balance = balances[key]
-        kind = account["type"]
-        natural = balance if kind == "CASH" else -balance
-        if not 0 <= natural <= SAFE:
-            yield "DBI-06"
-        if kind == "CASH":
-            cash += natural
-        elif kind in {"PLAYER_RESERVE", "GAME_POOL"}:
-            obligations += natural
-        elif kind == "OPENING_EQUITY" and balance != 0:
-            yield "opening_equity_not_zero"
-        if kind == "GAME_POOL" and account["status"] == "CLOSED" and natural != 0:
+        if account["type"] == "GAME_POOL" and account["status"] == "CLOSED" and balances[key] != 0:
             yield "DBI-08"
-    if cash > 1_000_000_000 or any(
-        -balances[key] > 100_000_000 for key, account in idx["accounts"].items()
-        if account["type"] in {"PLAYER_RESERVE", "GAME_POOL"}
-    ):
-        yield "ledger_domain_balance_limit"
-    if cash != obligations:
-        yield "DBI-07"
 
 
 def settlement_errors(counted, expected, denominations, ledger_pool):
@@ -381,7 +399,7 @@ def index_errors(table, rows):
 
 def check_database(data, *, snapshot=False, local=None):
     """Yield labelled errors; never substitute an unknown field or silently reset."""
-    if set(data) != RECORDS.keys():
+    if not isinstance(data, dict) or set(data) != RECORDS.keys():
         yield ("V1", "table_set")
         return
     if any(not isinstance(rows, list) for rows in data.values()):
@@ -413,15 +431,27 @@ def check_database(data, *, snapshot=False, local=None):
         yield ("V4", error)
     for error in stock_errors(data["chipMovements"], idx["chipMovements"]):
         yield ("V4", *error)
+    for error in retained_settlement_errors(data, idx):
+        yield ("V6", *error)
     for error in stored_funding_errors(data, idx):
         yield ("V6", *error)
     if any(data.values()) and len(data["metadata"]) != 1:
         yield ("V6", "DBI-01")
     if not data["metadata"]:
+        if not snapshot and local is not None:
+            if not validator("InstallationAuthorityRecordV1").is_valid(local):
+                yield ("V1", "local_structure")
+            elif local["transition"] is None and local["context"]["authorityStatus"] != "UNASSIGNED":
+                yield ("V6", "DBI-01", "assigned_local_without_root")
+            else:
+                for error in local_errors(local):
+                    yield ("V5", error)
         return
     root = data["metadata"][0]
     if gate_error("RootRecord", root):
         yield ("V1", "unknown_schema")
+    for error in audit_continuity_errors(data["auditEvents"], root):
+        yield ("V6", *error)
     accounts = data["accounts"]
     if sum(row["type"] == "CASH" for row in accounts) != 1:
         yield ("V6", "DBI-02")
@@ -437,8 +467,38 @@ def check_database(data, *, snapshot=False, local=None):
     pools = Counter(row["ownerId"] for row in accounts if row["type"] == "GAME_POOL")
     if pools != Counter({session: 1 for session in created_sessions | live_sessions}):
         yield ("V6", "DBI-04")
+    cancelled = {row["payload"]["sessionId"] for row in data["auditEvents"]
+                 if row["payload"]["action"] == "SESSION_CANCELLED"}
+    completed = {row["sessionId"] for row in games if row["status"] == "COMPLETED"}
+    if any(row["type"] == "GAME_POOL" and row["ownerId"] in cancelled | completed and row["status"] != "CLOSED"
+           for row in accounts):
+        yield ("V6", "DBI-08", "terminal_pool_open")
+    if (cancelled & live_sessions or duplicated([row["sessionId"] for row in data["games"]])
+        or duplicated([row["gameNumber"] for row in data["games"]])):
+        yield ("V6", "DBI-22", "live_game_identity")
+    terminal_sessions = [row["payload"]["sessionId"] if row["payload"]["action"] == "SESSION_CANCELLED"
+                         else row["payload"]["session"]["sessionId"] for row in data["auditEvents"]
+                         if row["payload"]["action"] in {"SESSION_CANCELLED", "SESSION_SETTLED"}]
+    if duplicated(terminal_sessions) or set(terminal_sessions) - created_sessions or completed - set(terminal_sessions):
+        yield ("V6", "DBI-29", "terminal_session_history")
     if live_sessions - created_sessions:
         yield ("V6", "DBI-29", "missing_session_created")
+    created_index = same_index(created, "sessionId")
+    for game in games:
+        record = created_index.get(game["sessionId"])
+        if record and (record["gameId"], record["gameNumber"]) != (game["id"], game["gameNumber"]):
+            yield ("V6", "DBI-22", "session_identity_changed")
+    revisions_by_game = defaultdict(list)
+    for revision in data["gameRevisions"]:
+        revisions_by_game[revision["gameId"]].append(revision)
+    for game in data["games"]:
+        revisions = revisions_by_game[game["id"]]
+        if game["status"] == "COMPLETED" and revisions:
+            latest = max(revisions, key=lambda row: row["revisionNumber"])
+            if game["currentRevisionId"] != latest["id"]:
+                yield ("V6", "DBI-20", "current_not_latest")
+        elif game["status"] != "COMPLETED" and revisions:
+            yield ("V6", "DBI-20", "uncompleted_game_revisions")
     historical = {row["sessionId"] for row in data["games"] if row["origin"] == "HISTORICAL"}
     for table in ("ledgerTransactions", "chipMovements", "operationIntents"):
         for record in data[table]:
@@ -455,7 +515,13 @@ def check_database(data, *, snapshot=False, local=None):
     if len(active_intents) > 1:
         yield ("V6", "DBI-11")
     active_draft = next((draft["draftId"] for draft in data["gameDrafts"]), None)
-    if root["activeDraftId"] != active_draft or (active_games and active_games != [root["activeGameId"]]) or (
+    root_game = idx["games"].get(root["activeGameId"])
+    draft_mismatch = any(
+        draft["gameId"] != root["activeGameId"] and draft["state"] != "CORRECTION" for draft in data["gameDrafts"]
+    )
+    if draft_mismatch or root["activeDraftId"] != active_draft or (active_games and active_games != [root["activeGameId"]]) or (
+        root_game is not None and root_game["origin"] != "OPERATIONAL"
+    ) or (
         root["activeOperationIntentId"] != (active_intents[0] if active_intents else None)
     ):
         yield ("V6", "DBI-28")

@@ -1,0 +1,1633 @@
+{
+  "acceptance": "OPEN",
+  "baselineCommit": "1f5eb960adef930ef0904307b44b8e3bc0ad4608",
+  "extensions": {
+    "FC-01": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Skuteczne zamknięcie raz, ponowienie odrzucone.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_funding.FundingTests.test_funding_closure_applies_to_original_and_reconstructed_exactly_once"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-02": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Wcześniejszy trwały dowód wymagany.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_unordered_or_unknown_source_and_wrong_receipt_fail_closed"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-03": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Trwały skład zachowany po usunięciu gry.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_no_intent_cancellation_uses_audited_roster_after_game_removal"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-04": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "KEEP wymaga dokładnego zera.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_fictional_refund_or_missing_effect_reference_is_rejected"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-05": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "REFUND wymaga przepływu i właściwego źródła brutto.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_physical_refund_matches_terminal_intent_without_double_counting"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_fictional_refund_or_missing_effect_reference_is_rejected"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-06": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Skutek i dowód istnieją w rzeczywistym commicie modelu.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_physical_refund_matches_terminal_intent_without_double_counting"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_fictional_refund_or_missing_effect_reference_is_rejected"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-07": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Projekcja zgodna z terminalnym intentem.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_physical_refund_matches_terminal_intent_without_double_counting"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-08": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Audyt fizyczny nie zużywa fundingId po raz drugi.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_physical_refund_matches_terminal_intent_without_double_counting"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-09": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Trwałe źródła niezmienne między obrazami.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_audit_and_terminal_intent_history_remain_immutable"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_revision_lineage_historical_exclusion_and_frozen_snapshot"
+        }
+      ],
+      "validator": "domain.history_errors"
+    },
+    "FC-10": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Ponowny wybór i fencing historycznego retry.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureAtomicityTests.test_cancel_reply_loss_replays_no_new_ledger_and_generation_fences_old_receipt"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-11": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Brak uporządkowanego i jednoznacznego dowodu odrzucany.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_unordered_or_unknown_source_and_wrong_receipt_fail_closed"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-12": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Lista pełna, pusta wyłącznie bez źródeł.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_no_funding_is_the_only_reason_for_an_empty_list"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-13": {
+      "acceptance": "PASS",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Receipt tego samego commita oraz odmowa przy rozbieżnej generacji.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_physical_refund_matches_terminal_intent_without_double_counting"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_generation_environment_retirement_and_receipt_before_cas"
+        }
+      ],
+      "validator": "closures.closure_errors"
+    },
+    "FC-14": {
+      "acceptance": "PARTIAL",
+      "decisionRefs": [
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "scope": "Rzeczywisty rollback modelu i rozmiar dwóch kształtów. Komplet legalnych obrazów i rezerwa pozostają w GAP-011.",
+      "source": "docs/58-p1-final-approved-contracts.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureAtomicityTests.test_record_only_closure_rollback_includes_roster_and_audit"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureAtomicityTests.test_physical_closure_commits_one_evidence_source_and_one_audit_copy"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_closure_footprint_is_counted_once_or_twice_as_actually_persisted"
+        }
+      ],
+      "validator": "closure_experiment; closure_capacity"
+    }
+  },
+  "formatVersion": 1,
+  "g1": "BLOCKED",
+  "gap001": "OPEN",
+  "invariants": {
+    "DBI-01": {
+      "acceptance": "PASS",
+      "boundary": "Pusta baza ma osobną ścieżkę inicjalizacji",
+      "decisionRefs": [
+        "DEC-150",
+        "DEC-152"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "Usunięcie ROOT",
+      "positive": "ROOT wymagany przy danych",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_singletons_and_reserve_cardinality"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_empty_database_with_unassigned_local_is_distinct_from_missing_root"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "DBI-02": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-141",
+        "DEC-159"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "Brak CASH",
+      "positive": "Dokładnie jedno konto CASH",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_singletons_and_reserve_cardinality"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "DBI-03": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-141",
+        "DEC-159"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "Rezerwa bez właściciela",
+      "positive": "Rezerwa odpowiada graczowi",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_singletons_and_reserve_cardinality"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "DBI-04": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-141",
+        "DEC-142"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "Brak puli sesji",
+      "positive": "Zarejestrowana sesja ma jedną pulę",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_singletons_and_reserve_cardinality"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "DBI-05": {
+      "acceptance": "PASS",
+      "boundary": "Odwrócenie pełnej kwoty",
+      "decisionRefs": [
+        "DEC-049",
+        "DEC-138",
+        "DEC-149"
+      ],
+      "execution": "PASS",
+      "level": "V4",
+      "negative": "Zmiana jednej pozycji odwrócenia",
+      "positive": "Sumy pozycji zero",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_finance_at_commit_boundaries_and_exact_reversal"
+        }
+      ],
+      "validator": "domain.ledger_errors"
+    },
+    "DBI-06": {
+      "acceptance": "PASS",
+      "boundary": "Zero oraz atomowe wyrównanie w tym samym commicie",
+      "decisionRefs": [
+        "DEC-138",
+        "DEC-141"
+      ],
+      "execution": "PASS",
+      "level": "V4",
+      "negative": "Ujemne saldo wyrównane dopiero kolejnym commitem",
+      "positive": "Każdy commit zachowuje salda naturalne",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_finance_at_commit_boundaries_and_exact_reversal"
+        }
+      ],
+      "validator": "domain.ledger_errors"
+    },
+    "DBI-07": {
+      "acceptance": "PASS",
+      "boundary": "Zerowe saldo po odwróceniu",
+      "decisionRefs": [
+        "DEC-050",
+        "DEC-141"
+      ],
+      "execution": "PASS",
+      "level": "V4",
+      "negative": "Brak jednego grosza w odwróceniu",
+      "positive": "CASH równa sumie zobowiązań",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_finance_at_commit_boundaries_and_exact_reversal"
+        }
+      ],
+      "validator": "domain.ledger_errors"
+    },
+    "DBI-08": {
+      "acceptance": "PASS",
+      "boundary": "Dokładnie zero",
+      "decisionRefs": [
+        "DEC-059",
+        "DEC-111"
+      ],
+      "execution": "PASS",
+      "level": "V4/V6",
+      "negative": "Niezerowa zamknięta lub otwarta anulowana",
+      "positive": "Zamknięta pula zero",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_closed_pool_zero_and_terminal_pool_status"
+        }
+      ],
+      "validator": "domain.ledger_errors; domain.check_database"
+    },
+    "DBI-09": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-150",
+        "DEC-159"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "Druga aktywna gra",
+      "positive": "Jedna aktywna gra",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_singletons_and_reserve_cardinality"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "DBI-10": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-150",
+        "DEC-159"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "Dwa różne ID szkicu",
+      "positive": "Jeden szkic",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_draft_and_intent_singletons"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "DBI-11": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-150",
+        "DEC-157"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "Dwa aktywne intenty",
+      "positive": "Jeden aktywny intent",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_draft_and_intent_singletons"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "DBI-12": {
+      "acceptance": "PARTIAL",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-144",
+        "DEC-501",
+        "DEC-553",
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "level": "V3",
+      "negative": "Brak właściwego celu mimo ID w innej tabeli",
+      "positive": "Istniejąca referencja w poprawnej tabeli",
+      "remaining": "Brakuje pełnych dowodów zgodności kontekstu i wystąpienia dla każdej historycznej akcji i ścieżki recovery.",
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r11_structure.R11NestedIndexTests.test_all_declared_nested_reference_paths_check_the_corresponding_table"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_audit_revision_cannot_substitute_other_existing_revision"
+        }
+      ],
+      "validator": "domain.reference_errors; record_links.nested_link_errors; audit_relations.audit_relation_errors"
+    },
+    "DBI-13": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-149",
+        "DEC-159"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "Dwa odwrócenia pod różnymi kluczami",
+      "positive": "Pojedyncze dokładne odwrócenie przechodzi w próbie finansowej",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_domain.DomainTests.test_double_reversal_detected_even_with_distinct_sparse_keys"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_finance_at_commit_boundaries_and_exact_reversal"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "DBI-14": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-149",
+        "DEC-550"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "Dwa odwrócenia pod różnymi kluczami",
+      "positive": "Jedno dokładne odwrócenie ruchu",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_no_second_chip_reversal_and_no_overissue"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "DBI-15": {
+      "acceptance": "PASS",
+      "boundary": "Legalne zejście do zera",
+      "decisionRefs": [
+        "DEC-154",
+        "DEC-550"
+      ],
+      "execution": "PASS",
+      "level": "V4",
+      "negative": "Podwójne zdjęcie zapasu",
+      "positive": "Pozostały stan nieujemny",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_no_second_chip_reversal_and_no_overissue"
+        }
+      ],
+      "validator": "coins.stock_errors"
+    },
+    "DBI-16": {
+      "acceptance": "PASS",
+      "boundary": "Oba krańce",
+      "decisionRefs": [
+        "DEC-119"
+      ],
+      "execution": "PASS",
+      "level": "V2",
+      "negative": "0 oraz 13 kolorów",
+      "positive": "1 oraz 12 aktywnych kolorów",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_chip_color_bounds_and_denomination_history"
+        }
+      ],
+      "validator": "domain.check_per_record"
+    },
+    "DBI-17": {
+      "acceptance": "PASS",
+      "boundary": "5 i 10000 włącznie",
+      "decisionRefs": [
+        "DEC-120"
+      ],
+      "execution": "PASS",
+      "level": "V1",
+      "negative": "4, 10001, ułamek",
+      "positive": "Nominały całkowite 5 i 10000",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_chip_color_bounds_and_denomination_history"
+        }
+      ],
+      "validator": "schemas.validator(Denomination)"
+    },
+    "DBI-18": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-121"
+      ],
+      "execution": "PASS",
+      "level": "V2",
+      "negative": "Powtórzony aktywny nominał",
+      "positive": "Różne aktywne nominały",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_chip_color_bounds_and_denomination_history"
+        }
+      ],
+      "validator": "domain.check_per_record"
+    },
+    "DBI-19": {
+      "acceptance": "PASS",
+      "boundary": "Nominał 10000",
+      "decisionRefs": [
+        "DEC-122",
+        "DEC-149",
+        "DEC-550"
+      ],
+      "execution": "PASS",
+      "level": "V2",
+      "negative": "Zmieniony nominał w ruchu",
+      "positive": "Historyczny ruch według wskazanej wersji",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_chip_color_bounds_and_denomination_history"
+        }
+      ],
+      "validator": "domain.check_per_record"
+    },
+    "DBI-20": {
+      "acceptance": "PASS",
+      "boundary": "Pierwsza rewizja",
+      "decisionRefs": [
+        "DEC-149",
+        "DEC-256"
+      ],
+      "execution": "PASS",
+      "level": "V2/V6",
+      "negative": "Rewizja przypisana innej grze",
+      "positive": "Aktualna rewizja właściwej gry",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_revision_lineage_historical_exclusion_and_frozen_snapshot"
+        }
+      ],
+      "validator": "domain.check_per_record; domain.check_database"
+    },
+    "DBI-21": {
+      "acceptance": "PASS",
+      "boundary": "Rewizja 1 bez poprzednika",
+      "decisionRefs": [
+        "DEC-149",
+        "DEC-159"
+      ],
+      "execution": "PASS",
+      "level": "V2/V3",
+      "negative": "Samoodwołanie łamie monotoniczność",
+      "positive": "Pierwsza rewizja bez poprzednika",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_revision_lineage_historical_exclusion_and_frozen_snapshot"
+        }
+      ],
+      "validator": "domain.check_per_record; domain.reference_errors"
+    },
+    "DBI-22": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-142",
+        "DEC-143"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "Powtórzony numer aktywnej gry lub sessionId w próbach uzupełniających",
+      "positive": "Ponowne użycie numeru po anulowaniu",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_closed_pool_zero_and_terminal_pool_status"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_singletons_and_reserve_cardinality"
+        },
+        {
+          "status": "PASS",
+          "test": "test_retained.RetainedTests.test_restored_branch_session_identity_never_reused"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "DBI-23": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-256",
+        "DEC-542"
+      ],
+      "execution": "PASS",
+      "level": "V2/V6",
+      "negative": "Identyfikator transakcji domieszany do historii",
+      "positive": "Historyczna migawka bez księgowań",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_revision_lineage_historical_exclusion_and_frozen_snapshot"
+        }
+      ],
+      "validator": "domain.check_per_record; domain.check_database"
+    },
+    "DBI-24": {
+      "acceptance": "PARTIAL",
+      "boundary": "Zerowa ilość koloru w pełnej liście",
+      "decisionRefs": [
+        "DEC-111",
+        "DEC-532",
+        "DEC-534"
+      ],
+      "execution": "PASS",
+      "level": "V4/V6",
+      "negative": "Zamiana kolorów przy tej samej wartości lub brak zatwierdzonego ruchu",
+      "positive": "Kolory i pula zgodne po zatwierdzonym ruchu",
+      "remaining": "Brakuje pełnej rekonstrukcji wszystkich dopuszczonych ścieżek korekty i powiązania każdego ruchu recovery z jego wybraną obserwacją.",
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_settlement_checks_journals_at_cut_with_real_recovery"
+        }
+      ],
+      "validator": "integrity.settlement_request_errors; integrity.retained_settlement_errors"
+    },
+    "DBI-25": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-464",
+        "DEC-468",
+        "DEC-496"
+      ],
+      "execution": "PASS",
+      "level": "V5",
+      "negative": "RETIRED blokuje nawet replay",
+      "positive": "Właściwy aktywny kontekst",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_generation_environment_retirement_and_receipt_before_cas"
+        }
+      ],
+      "validator": "integrity.same_branch_write_errors"
+    },
+    "DBI-26": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-158",
+        "DEC-496"
+      ],
+      "execution": "PASS",
+      "level": "V4/V5/V6",
+      "negative": "Oczekiwane PROD przy danych TEST",
+      "positive": "Właściwe TEST",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v1_known_type_money_shape_environment_and_table_set"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_generation_environment_retirement_and_receipt_before_cas"
+        },
+        {
+          "status": "PASS",
+          "test": "test_domain.DomainTests.test_snapshot_identity_no_local_fields_no_cross_environment_and_unknown_schema"
+        }
+      ],
+      "validator": "domain.check_snapshot; integrity.same_branch_write_errors; integrity.startup_errors"
+    },
+    "DBI-27": {
+      "acceptance": "PASS",
+      "boundary": "Jawne zero i jawne null",
+      "decisionRefs": [
+        "DEC-533",
+        "DEC-539"
+      ],
+      "execution": "PASS",
+      "level": "V2/V4",
+      "negative": "UNKNOWN zapisane jako NONE",
+      "positive": "UNKNOWN i potwierdzony zerowy skutek są osobne",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_unknown_physical_effect_is_not_zero"
+        },
+        {
+          "status": "PASS",
+          "test": "test_domain.DomainTests.test_settlement_different_colors_equal_total_and_unknown_zero_are_rejected"
+        }
+      ],
+      "validator": "domain.observation_errors; domain.settlement_errors"
+    },
+    "DBI-28": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-150",
+        "DEC-159",
+        "DEC-497"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "ROOT bez jej ID",
+      "positive": "ROOT wskazuje właściwą aktywną grę",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_singletons_and_reserve_cardinality"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_draft_and_intent_singletons"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "DBI-29": {
+      "acceptance": "PARTIAL",
+      "boundary": "Pierwsza pozycja 0",
+      "decisionRefs": [
+        "DEC-370",
+        "DEC-480",
+        "DEC-498",
+        "DEC-501",
+        "DEC-536"
+      ],
+      "execution": "PASS",
+      "level": "V6",
+      "negative": "Brak pozycji, rewizja spoza ROOT i sprzeczne B",
+      "positive": "Ciągły commit z dozwolonymi lukami T pomiędzy commitami",
+      "remaining": "Usunięcie całego audytowanego commita nie zawsze da się odróżnić od dozwolonego technicznego T z pojedynczego obrazu. Potrzebne orakle efektów każdej obowiązkowej akcji.",
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_audit_no_gap_inside_commit_and_legal_gap_between_commits"
+        }
+      ],
+      "validator": "integrity.audit_continuity_errors; domain.check_database"
+    },
+    "DBI-30": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-149",
+        "DEC-256",
+        "DEC-540",
+        "DEC-554"
+      ],
+      "execution": "PASS",
+      "level": "V5/V6",
+      "negative": "Edycja zatwierdzonej migawki lub pozycji księgi",
+      "positive": "Zachowuje poprzednią migawkę i księgę",
+      "remaining": null,
+      "source": "docs/21-database-integrity-and-data-model.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_revision_lineage_historical_exclusion_and_frozen_snapshot"
+        },
+        {
+          "status": "PASS",
+          "test": "test_domain.DomainTests.test_immutable_entry_history_and_missing_proof_cannot_be_silently_removed"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.ClosureTests.test_audit_and_terminal_intent_history_remain_immutable"
+        }
+      ],
+      "validator": "domain.history_errors"
+    },
+    "NC-I01": {
+      "acceptance": "PASS",
+      "boundary": "Literalna wersja bazowa",
+      "decisionRefs": [
+        "DEC-499",
+        "DEC-555"
+      ],
+      "execution": "PASS",
+      "level": "V1",
+      "negative": "Nieznane wartości",
+      "positive": "Znane wersje",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.VersionTests.test_distinct_catalogs_and_types_for_all_24_version_gates"
+        }
+      ],
+      "validator": "versions.gate_error"
+    },
+    "NC-I02": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-159",
+        "DEC-518"
+      ],
+      "execution": "PASS",
+      "level": "V1",
+      "negative": "Brak jednej tabeli",
+      "positive": "Dokładnie 19 tabel",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v1_known_type_money_shape_environment_and_table_set"
+        }
+      ],
+      "validator": "domain.check_database"
+    },
+    "NC-I03": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-138",
+        "DEC-494"
+      ],
+      "execution": "PASS",
+      "level": "V1",
+      "negative": "Napis oraz boolean",
+      "positive": "Grosze jako liczba całkowita",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v1_known_type_money_shape_environment_and_table_set"
+        }
+      ],
+      "validator": "schemas.validator"
+    },
+    "NC-I04": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-494"
+      ],
+      "execution": "PASS",
+      "level": "V1",
+      "negative": "Dodatkowe pole",
+      "positive": "Zamknięty rekord",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v1_known_type_money_shape_environment_and_table_set"
+        }
+      ],
+      "validator": "schemas.validator"
+    },
+    "NC-I05": {
+      "acceptance": "PASS",
+      "boundary": "0 i null",
+      "decisionRefs": [
+        "DEC-494",
+        "DEC-533"
+      ],
+      "execution": "PASS",
+      "level": "V2/V4",
+      "negative": "Brak udaje zerowy skutek",
+      "positive": "Brak obserwacji i zerowy skutek rozróżniane",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_unknown_physical_effect_is_not_zero"
+        }
+      ],
+      "validator": "domain.observation_errors; integrity.snapshot_projection_errors"
+    },
+    "NC-I06": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-277",
+        "DEC-494"
+      ],
+      "execution": "PASS",
+      "level": "V0",
+      "negative": "NaN, Infinity, undefined",
+      "positive": "Skończone liczby",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v0_raw_admission_and_inclusive_limits"
+        }
+      ],
+      "validator": "capacity.parse_strict"
+    },
+    "NC-I07": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-277",
+        "DEC-494"
+      ],
+      "execution": "PASS",
+      "level": "V0",
+      "negative": "Duplikat w zagnieżdżeniu",
+      "positive": "Jednoznaczne klucze",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v0_raw_admission_and_inclusive_limits"
+        }
+      ],
+      "validator": "capacity.parse_strict"
+    },
+    "NC-I08": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-137",
+        "DEC-144",
+        "DEC-494"
+      ],
+      "execution": "PASS",
+      "level": "V3",
+      "negative": "Różne obiekty o tym samym kluczu",
+      "positive": "Unikalne klucze zbiorów",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r11_structure.R11NestedIndexTests.test_all_declared_nested_unique_keys_ignore_non_key_data"
+        }
+      ],
+      "validator": "record_links.nested_link_errors"
+    },
+    "NC-I09": {
+      "acceptance": "PASS",
+      "boundary": "Największa bezpieczna liczba",
+      "decisionRefs": [
+        "DEC-138"
+      ],
+      "execution": "PASS",
+      "level": "V1/V4",
+      "negative": "Ułamek i overflow",
+      "positive": "Dokładne całkowite grosze",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v1_known_type_money_shape_environment_and_table_set"
+        }
+      ],
+      "validator": "schemas.validator; domain.ledger_errors"
+    },
+    "NC-I10": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-149",
+        "DEC-256",
+        "DEC-540"
+      ],
+      "execution": "PASS",
+      "level": "V5/V6",
+      "negative": "Modyfikacja istniejącej migawki",
+      "positive": "Migawka historyczna ma utrwalony obraz",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_revision_lineage_historical_exclusion_and_frozen_snapshot"
+        }
+      ],
+      "validator": "domain.history_errors"
+    },
+    "NC-I11": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-148",
+        "DEC-527",
+        "DEC-546"
+      ],
+      "execution": "PASS",
+      "level": "V2/V5",
+      "negative": "Zmiana kwoty łamie hash oraz porównanie obrazów",
+      "positive": "Zmiana rewizji nie zmienia planu",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_operation_plan_digest_ignores_lifecycle_and_binds_financial_content"
+        },
+        {
+          "status": "PASS",
+          "test": "test_retained.RetainedTests.test_funding_history_and_recovery_cannot_rewrite_plans_or_observations"
+        }
+      ],
+      "validator": "domain.intent_errors; domain.history_errors; integrity.plan_hash"
+    },
+    "NC-I12": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-532",
+        "DEC-533",
+        "DEC-539"
+      ],
+      "execution": "PASS",
+      "level": "V2/V5",
+      "negative": "Usunięcie zachowanej obserwacji",
+      "positive": "Dopisanie obserwacji",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_retained.RetainedTests.test_funding_history_and_recovery_cannot_rewrite_plans_or_observations"
+        }
+      ],
+      "validator": "domain.intent_errors; domain.history_errors"
+    },
+    "NC-I13": {
+      "acceptance": "PASS",
+      "boundary": "Dokładnie +1 R/T i rewizja szkicu",
+      "decisionRefs": [
+        "DEC-526",
+        "DEC-543"
+      ],
+      "execution": "PASS",
+      "level": "V5",
+      "negative": "Dodanie zapisów ledger i zmiana B",
+      "positive": "Autosave w odrębnym szkicu",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_draft_autosave_does_not_add_or_edit_bookings"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_autosave_same_draft_cas_replay_and_stale_request"
+        }
+      ],
+      "validator": "integrity.draft_write_errors"
+    },
+    "NC-I14": {
+      "acceptance": "PARTIAL",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-277",
+        "DEC-499",
+        "DEC-527"
+      ],
+      "execution": "PASS",
+      "level": "V2",
+      "negative": "Zmiana domeny lub uporządkowanej treści zmienia hash",
+      "positive": "Stały wektor prefiksu i obiektu",
+      "remaining": "Sprawdzono plan operacji, migawkę gry i checksum backupu. Pozostałe zachowane projekcje domenowe wymagają indywidualnych wektorów.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_canonical_utf16_order_and_domain_separation"
+        }
+      ],
+      "validator": "integrity.domain_hash; integrity.plan_hash; backup.read_snapshot"
+    },
+    "NC-I15": {
+      "acceptance": "PASS",
+      "boundary": "Ujemne zero i znak spoza BMP",
+      "decisionRefs": [
+        "DEC-277",
+        "DEC-499"
+      ],
+      "execution": "PASS",
+      "level": "V0/V2",
+      "negative": "Różna kolejność biznesowa zmienia hash",
+      "positive": "Kolejność UTF-16 i dokładny UTF-8",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_canonical_utf16_order_and_domain_separation"
+        },
+        {
+          "status": "PASS",
+          "test": "test_capacity.CapacityTests.test_json_stringify_differential_against_node"
+        }
+      ],
+      "validator": "integrity.canonical; capacity.number_token"
+    },
+    "NC-I16": {
+      "acceptance": "SUPERSEDED",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-463",
+        "DEC-467",
+        "DEC-502"
+      ],
+      "execution": "NOT_EVALUATED",
+      "level": null,
+      "negative": null,
+      "positive": null,
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [],
+      "validator": null
+    },
+    "NC-I17": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-450",
+        "DEC-451",
+        "DEC-518",
+        "DEC-555"
+      ],
+      "execution": "PASS",
+      "level": "V0/V6",
+      "negative": "Brak pustej tabeli lub niezgodny ROOT",
+      "positive": "Pełny artefakt z 19 tabelami",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_full_backup_rejects_missing_table_and_private_keys"
+        },
+        {
+          "status": "PASS",
+          "test": "test_domain.DomainTests.test_snapshot_identity_no_local_fields_no_cross_environment_and_unknown_schema"
+        }
+      ],
+      "validator": "backup.model_backup_errors; domain.check_snapshot"
+    },
+    "NC-I18": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-463",
+        "DEC-502"
+      ],
+      "execution": "PASS",
+      "level": "V1",
+      "negative": "Pole privateKey w ROOT kopii",
+      "positive": "Zatwierdzony kształt bez kluczy",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_full_backup_rejects_missing_table_and_private_keys"
+        }
+      ],
+      "validator": "backup.model_backup_errors"
+    },
+    "NC-I19": {
+      "acceptance": "PASS",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-146",
+        "DEC-147",
+        "DEC-496"
+      ],
+      "execution": "PASS",
+      "level": "V5",
+      "negative": "Stara generacja odrzucona mimo receipt",
+      "positive": "Nowy kontekst dopuszcza zwykłe żądanie",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_generation_environment_retirement_and_receipt_before_cas"
+        },
+        {
+          "status": "PASS",
+          "test": "test_atomicity.AtomicityTests.test_restore_generation_requires_new_authority_for_existing_intent"
+        }
+      ],
+      "validator": "integrity.same_branch_write_errors; atomicity.Experiment.request"
+    },
+    "NC-I20": {
+      "acceptance": "OUTSIDE_DATA_MODEL",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-505"
+      ],
+      "execution": "NOT_EVALUATED",
+      "level": null,
+      "negative": null,
+      "positive": null,
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [],
+      "validator": null
+    },
+    "NC-I21": {
+      "acceptance": "OUTSIDE_DATA_MODEL",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-505"
+      ],
+      "execution": "NOT_EVALUATED",
+      "level": null,
+      "negative": null,
+      "positive": null,
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [],
+      "validator": null
+    },
+    "NC-I22": {
+      "acceptance": "OUTSIDE_DATA_MODEL",
+      "boundary": null,
+      "decisionRefs": [
+        "DEC-505",
+        "DEC-545"
+      ],
+      "execution": "NOT_EVALUATED",
+      "level": null,
+      "negative": null,
+      "positive": null,
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [],
+      "validator": null
+    },
+    "NC-I23": {
+      "acceptance": "PASS",
+      "boundary": "Pierwsza zatwierdzona wartość techniczna",
+      "decisionRefs": [
+        "DEC-499",
+        "DEC-555"
+      ],
+      "execution": "PASS",
+      "level": "V1",
+      "negative": "Odrzucenie nieznanej wersji",
+      "positive": "Możliwy numer z właściwego katalogu",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_continuation.VersionTests.test_distinct_catalogs_and_types_for_all_24_version_gates"
+        }
+      ],
+      "validator": "versions.gate_error; domain.check_snapshot"
+    },
+    "NC-I24": {
+      "acceptance": "PASS",
+      "boundary": "Dokładny zestaw",
+      "decisionRefs": [
+        "DEC-159",
+        "DEC-518"
+      ],
+      "execution": "PASS",
+      "level": "V1",
+      "negative": "Niedozwolona dodatkowa tabela",
+      "positive": "Ścisły zestaw 19 nazw",
+      "remaining": null,
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v1_known_type_money_shape_environment_and_table_set"
+        }
+      ],
+      "validator": "domain.check_database"
+    }
+  },
+  "levels": {
+    "V0": {
+      "acceptance": "PASS",
+      "execution": "PASS",
+      "scope": "Parser i limity wejścia modelu.",
+      "source": "docs/34-home-contracts-and-safety.md#2-walidacja",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v0_raw_admission_and_inclusive_limits"
+        },
+        {
+          "status": "PASS",
+          "test": "test_capacity.CapacityTests.test_all_numeric_limits_use_inclusive_bounds"
+        },
+        {
+          "status": "PASS",
+          "test": "test_capacity.CapacityTests.test_deep_input_and_duplicate_keys_reject_at_both_levels"
+        }
+      ]
+    },
+    "V1": {
+      "acceptance": "PASS",
+      "execution": "PASS",
+      "scope": "Ścisła struktura. Pełny odrębny dowód 19 schematów w artefakcie R1.1.",
+      "source": "docs/34-home-contracts-and-safety.md#2-walidacja",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v1_known_type_money_shape_environment_and_table_set"
+        },
+        {
+          "status": "PASS",
+          "test": "test_continuation.VersionTests.test_distinct_catalogs_and_types_for_all_24_version_gates"
+        }
+      ]
+    },
+    "V2": {
+      "acceptance": "PARTIAL",
+      "execution": "PASS",
+      "scope": "Zależności pól z przykładowymi pełnymi testami. Pozostały kompletne projekcje kontrolne i historyczne.",
+      "source": "docs/34-home-contracts-and-safety.md#2-walidacja",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_chip_color_bounds_and_denomination_history"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_revision_lineage_historical_exclusion_and_frozen_snapshot"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_operation_plan_digest_ignores_lifecycle_and_binds_financial_content"
+        }
+      ]
+    },
+    "V3": {
+      "acceptance": "PARTIAL",
+      "execution": "PASS",
+      "scope": "Klucze i typowane referencje. Brakuje pełnych zależności historycznego kontekstu.",
+      "source": "docs/34-home-contracts-and-safety.md#2-walidacja",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r11_structure.R11NestedIndexTests.test_all_declared_nested_reference_paths_check_the_corresponding_table"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r11_structure.R11NestedIndexTests.test_all_declared_nested_unique_keys_ignore_non_key_data"
+        }
+      ]
+    },
+    "V4": {
+      "acceptance": "PARTIAL",
+      "execution": "PASS",
+      "scope": "Księga i żetony na zatwierdzonych obrazach. Pozostały ścieżki korekty i komplet dowodów recovery.",
+      "source": "docs/34-home-contracts-and-safety.md#2-walidacja",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_finance_at_commit_boundaries_and_exact_reversal"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_settlement_checks_journals_at_cut_with_real_recovery"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_no_second_chip_reversal_and_no_overissue"
+        }
+      ]
+    },
+    "V5": {
+      "acceptance": "PARTIAL",
+      "execution": "PASS",
+      "scope": "Wykonywalna weryfikacja zwykłego stanu ACTIVE i model transakcji fizycznej. Pozostały pełne zależności CAS, przejść i dozwolonych blokad.",
+      "source": "docs/34-home-contracts-and-safety.md#2-walidacja",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_generation_environment_retirement_and_receipt_before_cas"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_draft_autosave_does_not_add_or_edit_bookings"
+        },
+        {
+          "status": "PASS",
+          "test": "test_atomicity.AtomicityTests.test_after_confirmation_faults_aborts_all_ledger_chip_audit_receipt_rows"
+        }
+      ]
+    },
+    "V6": {
+      "acceptance": "PARTIAL",
+      "execution": "PASS",
+      "scope": "Zintegrowany startup i import. Pełna historia i ścieżki migracji wymagają uzupełnienia. Bazowy rejestr DEC-555 nie zawiera adaptera.",
+      "source": "docs/34-home-contracts-and-safety.md#2-walidacja",
+      "tests": [
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_v6_singletons_and_reserve_cardinality"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_audit_no_gap_inside_commit_and_legal_gap_between_commits"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_full_backup_rejects_missing_table_and_private_keys"
+        },
+        {
+          "status": "PASS",
+          "test": "test_protocols.ProtocolTests.test_full_migration_comparison_detects_mismatched_individual_values"
+        }
+      ]
+    }
+  },
+  "scope": "FINAL-05-R1.2",
+  "summary": {
+    "extensions": {
+      "PARTIAL": 1,
+      "PASS": 13
+    },
+    "invariants": {
+      "OUTSIDE_DATA_MODEL": 3,
+      "PARTIAL": 4,
+      "PASS": 46,
+      "SUPERSEDED": 1
+    },
+    "levels": {
+      "PARTIAL": 5,
+      "PASS": 2
+    },
+    "suite": {
+      "PASS": 590
+    }
+  }
+}

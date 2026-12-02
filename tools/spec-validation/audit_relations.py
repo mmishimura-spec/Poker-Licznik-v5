@@ -37,6 +37,21 @@ def audit_relation_errors(events, indexes):
                 if event[envelope] is not None:
                     yield ("audit_context_mismatch", event["id"], field)
 
+        # The Rev projection cannot substitute another valid revision or digest.
+        for field in ("revision", "baseRevision", "previousRevision", "newRevision"):
+            reference = pay.get(field)
+            if reference is None:
+                continue
+            revision = indexes["gameRevisions"].get(reference["revisionId"])
+            if revision is None:
+                yield ("DBI-12", event["id"], field)
+                continue
+            game_id = pay.get("gameId", pay.get("session", {}).get("gameId"))
+            if (reference["revisionNumber"] != revision["revisionNumber"]
+                or reference["snapshotHash"] != revision["snapshotHash"]
+                or (game_id is not None and revision["gameId"] != game_id)):
+                yield ("audit_revision_projection", event["id"], field)
+
         for schema_field, table in EFFECT_TABLES.items():
             nested = "ledger" if schema_field == "transactionIds" else "chips"
             ids = pay.get(schema_field, pay.get(nested, {}).get(schema_field, []))

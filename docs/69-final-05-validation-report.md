@@ -2,6 +2,10 @@
 
 Baza `90842ae763d052ce08a8460b63e2f5b37ac60f9a` (`main`). Wersja końcowa to head istniejącego [PR #1](https://github.com/mmishimura-spec/Poker-Licznik-v5/pull/1). Wcześniejszy zweryfikowany przebieg z 215 testami pozostaje w historii w `63f39261fb8c6053fec840ea30d6569da2b0e716`. **FINAL-05 OPEN**, **GAP-001/002/011 OPEN**, **G1 BLOCKED**. Zakres zmian obejmuje narzędzia walidacji, modele testowe, testy, artefakty i dokumentację.
 
+## Kontynuacja FINAL-05-R1.2
+
+Sprawdzono wykonywalne ścieżki V0–V6 oraz utworzono indywidualną macierz DBI, NC-I i FC. 590 testów PASS. Pełna akceptacja V2–V6 pozostaje otwarta. Raport wskazuje granice rekonstrukcji audytu, CAS i zatwierdzonych skutków korekty oraz recovery. [Raport R1.2](71-final-05-r12-validation-report.md) · [Macierz R1.2](traceability/final-05-r1-invariant-coverage.json).
+
 ## Kontynuacja FINAL-05-R1.1
 
 Aktualny przebieg strukturalny sprawdza 19 rekordów i osiągalne definicje zagnieżdżone, klucze, indeksy i wybrane rozstrzygnięte zależności lokalne. Liczby i wyniki tego przebiegu są w [raporcie R1.1](70-final-05-r1-validation-report.md) oraz [danych odtwarzalnych](traceability/final-05-r1-results.json). GAP-001 pozostaje OPEN do pełnej walidacji semantycznej.
@@ -60,6 +64,6 @@ python tools/spec-validation/validate.py --verify-artifacts
 python tools/spec-validation/validate.py --output /tmp/final-05-results.json
 ```
 
-Pierwszy przebieg ma kod `0` i sprawdza deterministyczne artefakty. Drugi ma kod `2` przy otwartej akceptacji. Kod `1` oznacza rzeczywisty błąd testu lub odtworzenia. Opcja `--write-artifacts` odtwarza oba pliki w repozytorium i zachowuje kod bramy akceptacyjnej. CI powtarza tryb `--verify-artifacts`.
+Pierwszy przebieg ma kod `0` i sprawdza deterministyczne artefakty. Drugi ma kod `2` przy otwartej akceptacji. Kod `1` oznacza rzeczywisty błąd testu lub odtworzenia. Opcja `--write-artifacts` odtwarza artefakty w repozytorium i zachowuje kod bramy akceptacyjnej. CI powtarza tryb `--verify-artifacts`.
 
 Pliki zmienione obejmują zależne dokumenty 38, 41, 58, 60–62, 65–69, RTM, rejestry ocen, `tools/spec-validation`, `tests/spec` i generowany `spec/schemas/final-05.schema.json`. SQLite służy wyłącznie jako model widoczności i rollback transakcji. Przyjęto jawną, ścisłą identyfikację zakresu STEP istniejącego polecenia, a zakres katalogu statystyk pochodzi z zewnętrznego rejestru wersji testowanego modułu. Żadna aplikacja, tabela biznesowa, komenda ani akcja audytu nie została dodana. Progi akceptacji i GOLDEN pozostają zachowane.

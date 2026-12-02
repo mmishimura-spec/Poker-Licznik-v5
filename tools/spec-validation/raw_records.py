@@ -43,13 +43,15 @@ def members(source, start):
             index = skip(source, index + 1)
 
 
-def check_received_records(payload):
+def check_received_records(payload, *, wrapped=True):
     """Check exact UTF-8 token sizes, retaining whitespace inside each record."""
     source = payload.decode("utf-8")
     initial = skip(source, 0)
     if source[initial] != "{":
         return
-    table_map = next((index for key, index in members(source, initial) if key == "data"), None)
+    table_map = initial
+    if wrapped:
+        table_map = next((index for key, index in members(source, initial) if key == "data"), None)
     if table_map is None or source[table_map] != "{":
         return
     count = 0

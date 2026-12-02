@@ -10,6 +10,7 @@ sys.dont_write_bytecode = True
 
 import contracts
 from evidence import evidence
+from evidence_r12 import r12_evidence
 from schemas import ROOT, schema
 from structure_r11 import structural_evidence
 
@@ -66,7 +67,11 @@ def main():
     report = evidence(rows)
     report_json = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     structural_report = structural_evidence(rows)
+    invariant_report = r12_evidence(rows)
     artifacts = {
+        ROOT / "docs/traceability/final-05-r1-invariant-coverage.json": json.dumps(
+            invariant_report, ensure_ascii=False, indent=2, sort_keys=True
+        ) + "\n",
         ROOT / "docs/traceability/final-05-r1-results.json": json.dumps(
             structural_report, ensure_ascii=False, indent=2, sort_keys=True
         ) + "\n",

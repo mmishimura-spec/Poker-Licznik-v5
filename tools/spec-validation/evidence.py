@@ -14,7 +14,7 @@ from schemas import DOCS, RECORDS
 BASE = "90842ae763d052ce08a8460b63e2f5b37ac60f9a"
 PREVIOUS_EVIDENCE = "63f39261fb8c6053fec840ea30d6569da2b0e716"
 GAP_FINDINGS = (
-    "Schematy strukturalne są wykonywalne. Brakuje pełnych zależności historycznych i semantyki DBI/NC-I,. DEC-554 rozstrzyga trwałe źródło zamknięcia.",
+    "R1.2 dodaje dowody V0–V6 oraz macierz DBI/NC-I. Pełne zależności historyczne, korekty, recovery i CAS pozostają otwarte.",
     "Testy DEC-554 obejmują awarie transakcji modelowych. Pozostałe warunkowe ścieżki wymagają pełnych read set i wykonania.",
     "Sprawdzono checksum dokładnego payloadu i testową obudowę AES-GCM. Pozostałe zachowane domeny hashy i wektory nie zostały ocenione.",
     "Generator PCG32 i jego wektory pozostają do oceny.",
@@ -66,8 +66,8 @@ RULE_EVIDENCE = {
                 "test_atomicity.AtomicityTests.test_after_prepare_reply_loss_replays_without_new_effect"),
     "DEC-530": ("PARTIAL", "Przyjmowanie zobowiązania sprawdza podany zapas i odmowę na przekroczonym rekordzie; potrzebne wszystkie rzeczywiste obrazy.",
                 "test_capacity.CapacityTests.test_preflight_refuses_new_commit_without_capacity_and_does_not_sum_worlds"),
-    "DEC-534": ("PARTIAL", "Niezgodność koloru blokuje nawet przy tej samej wartości; pełna historyczna projekcja zaakceptowanego recovery pozostaje do sprawdzenia.",
-                "test_domain.DomainTests.test_settlement_different_colors_equal_total_and_unknown_zero_are_rejected"),
+    "DEC-534": ("PARTIAL", "Zamiana kolorów blokuje rozliczenie. Model historycznego commita rozliczenia obejmuje zatwierdzoną wymianę; pełne dowody pozostałych korekt i recovery pozostają otwarte.",
+                "test_r12_integrity.IntegrityTests.test_settlement_checks_journals_at_cut_with_real_recovery"),
     "DEC-536": ("PARTIAL", "FINAL odsyła do wcześniejszego MAIN_COMMITTED, zachowuje tożsamość i pochodzenie.",
                 "test_protocols.ProtocolTests.test_transition_final_points_at_real_earlier_main_receipt"),
     "DEC-544": ("PARTIAL", "Suma CASH nie maskuje niezgodnych wartości indywidualnych w podsumowaniu modelowym i niekompletnego pokrycia.",
