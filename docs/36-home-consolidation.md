@@ -1,5 +1,5 @@
 # 36 — Home Edition: nadrzędny indeks konsolidacji (28G)
-Stan: DEC-001–534 (534 wpisy w rejestrze, w tym historyczne statusy); 596 aktywnych ID, 28 obowiązkowych wariantów, 9 wycofanych, 621 historycznych. G1 BLOCKED. Bez implementacji.
+Stan: DEC-001–535 (535 wpisów w rejestrze, w tym historyczne statusy); 596 aktywnych ID, 28 obowiązkowych wariantów, 9 wycofanych, 621 historycznych. G1 BLOCKED. Bez implementacji.
 
 ## Hierarchia normatywna
 Zatwierdzone decyzje i zakresy supersession w traceability/decisions.json są nadrzędne. Dokumenty 30–35 obowiązują względem sprzecznych fragmentów starszych specyfikacji. Nie interpretować nowszej daty dokumentu jako samodzielnej zgody na zmianę reguł. Przy nierozstrzygniętej sprzeczności zarejestrować GAP, nie implementować. 16/22/28/29 zachowane jako historyczne źródła w zakresie zastąpionym; 16/22 nadal źródło niezmienionych reguł recovery/migracji. 21/25/27 stosować po nałożeniu zmian 30–34. 18 obowiązuje jako proces RTM. 26 zachowuje fixtures, z wyjątkiem wycofanych mechanizmów.
@@ -16,7 +16,7 @@ Zatwierdzone decyzje i zakresy supersession w traceability/decisions.json są na
 - 35: zatwierdzony aktywny katalog, wszystkie warianty, 95% krytycznych domen, zero Critical/High przed PROD.
 
 ## RTM
-decision-home-index.json przypisuje 534 decyzje do roboczego obszaru odpowiedzialności i kandydatów rodzin testów; nie jest potwierdzonym mapowaniem semantycznym. requirements.json: 22 wymagania/grupy, SPECIFIED, mappingVerified=false. Nie tworzyć fikcyjnych kryteriów ani dowodów. Testy aktywne w 35-home-active-tests.json, historyczne w traceability/test-catalog.json.
+decision-home-index.json przypisuje 535 decyzji do roboczego obszaru odpowiedzialności i kandydatów rodzin testów; nie jest potwierdzonym mapowaniem semantycznym. requirements.json: 22 wymagania/grupy, SPECIFIED, mappingVerified=false. Nie tworzyć fikcyjnych kryteriów ani dowodów. Testy aktywne w 35-home-active-tests.json, historyczne w traceability/test-catalog.json.
 
 ## Blokery G1
 Obowiązuje [37](37-home-implementation-readiness.md). P1: GAP001/002/011, P2: GAP007/008, P3: GAP009, P4: GAP010. Pozostałe GAP wg klasyfikacji A/B/C, krytyczne oczekiwania przed odpowiednim kodem. G1 BLOCKED, osobna zgoda na implementację.
@@ -31,3 +31,5 @@ Obowiązuje [37](37-home-implementation-readiness.md). P1: GAP001/002/011, P2: G
 Drugi przebieg konsolidacyjny P1: [39](39-p1-revisions-locks-capacity.md), [41](41-p1-command-revision-matrix.md), [42 §7](42-p1-write-safety.md). Brak zgody na rozszerzenie wyjątków idempotencji; G1 BLOCKED.
 
 Przebieg techniczny DEC-525–534: aktualna kontrola P1 w [42 §12](42-p1-write-safety.md), uzupełnienia 38–41. Trzy GAP pozostają OPEN; nie utożsamiać zatwierdzenia decyzji z kompletnym kontraktem. G1 BLOCKED.
+
+DEC-535 zatwierdzone: wariant A doprecyzowuje PARTIAL w DEC-533; obowiązuje 42 §13. GAP-001/002/011 nadal OPEN.

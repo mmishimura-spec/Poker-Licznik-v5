@@ -3656,6 +3656,12 @@
       "text": "Doprecyzowanie DEC-111: rozliczenie rozgrywki wymaga jednoczesnej pełnej zgodności wartości finansowej puli oraz ilości żetonów każdego koloru ze stanem ewidencyjnym wynikającym ze wszystkich zatwierdzonych ruchów. Dopuszcza się uwzględnianie rzeczywistych, udokumentowanych i zweryfikowanych ruchów nieplanowanych zgodnie z DEC-532 i DEC-533. Uzgodnienie nie może polegać na modyfikacji pierwotnej historii, fikcyjnych ruchach, automatycznym wyrównywaniu różnic ani zmianie wyników finansowych. Niewyjaśniona rozbieżność wartości lub ilości dowolnego koloru uniemożliwia rozliczenie. Zachowuje się zerową tolerancję, obowiązek inwentaryzacji po wykryciu różnicy oraz zakaz rozliczenia niezweryfikowanego.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
+    },
+    {
+      "id": "DEC-535",
+      "text": "Wariant A, doprecyzowanie DEC-533: PARTIAL obejmuje wszystkie znane, niezerowe skutki fizyczne niezgodne z planem, w tym wykonanie częściowe, przekroczenie planowanej ilości i odmienne ruchy. Jeśli choć jeden wymagany skutek pozostaje nieznany, obowiązuje UNKNOWN. NONE wymaga potwierdzenia braku skutków fizycznych brutto, nie tylko zerowego bilansu netto. FULL oznacza znany skutek w pełni zgodny z planem. Klasyfikacja nie stanowi zgody na automatyczne rozliczenie; zachować DEC-111, DEC-532–534 i trwały plan przed każdym dodatkowym krokiem fizycznym. Bez dodatkowych klasyfikacji, stanów, tabel, poleceń, zdarzeń audytowych i funkcjonalności.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }

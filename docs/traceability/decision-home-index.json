@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 534,
+  "count": 535,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -7279,6 +7279,16 @@
     },
     {
       "decisionId": "DEC-534",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-535",
       "status": "APPROVED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": null,

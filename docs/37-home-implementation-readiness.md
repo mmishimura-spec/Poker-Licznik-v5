@@ -22,3 +22,5 @@ DEC-532 zatwierdzone: wariant B, obserwacje nieplanowanych ruchów; zob. 42 §10
 DEC-534 zatwierdzone: zgodność wartości puli i każdego koloru względem uzgodnionej ewidencji. Bez zmiany kryteriów bezpieczeństwa i bez zamknięcia GAP.
 
 Końcowa kontrola techniczna P1 (2026-12-02): uzupełniono kontrakty i przeprowadzono statyczne sprawdzenie katalogów, ale warunki zamknięcia GAP-001/002/011 nie są spełnione; szczegółowe blokery w [42 §12.4](42-p1-write-safety.md). Nie wykonano testów. G1 BLOCKED.
+
+DEC-535 zatwierdzone (wariant A): usunięto niejednoznaczność klasyfikacji znanego nadmiaru i odmiennego ruchu. Pozostałe warunki techniczne GAP-001/002/011 nadal otwarte, G1 BLOCKED. Zob. 42 §13.
