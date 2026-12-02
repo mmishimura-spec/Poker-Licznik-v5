@@ -45,7 +45,8 @@
         "docs/69-final-05-validation-report.md",
         "docs/traceability/final-05-results.json"
       ],
-      "continuationAssessment": "B01/B02 rozstrzygnięte. Pełne DBI/NC-I i dowody dla wszystkich wariantów rekordów nadal wymagane."
+      "continuationAssessment": "B01/B02 rozstrzygnięte. Pełne DBI/NC-I i dowody dla wszystkich wariantów rekordów nadal wymagane.",
+      "r11Evidence": ["docs/70-final-05-r1-validation-report.md", "docs/traceability/final-05-r1-results.json"]
     },
     {
       "id": "GAP-002",

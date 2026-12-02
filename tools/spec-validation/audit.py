@@ -147,13 +147,16 @@ DEFS["StandardReceipt"] = obj(
     f"intentId:U? {REVISIONS} dataGenerationId:U outcome:StoredOutcome",
     resultReferenceIds=array(ref("U"), minItems=1, maxItems=1),
 )
-DEFS["TransitionReceipt"] = union(
-    obj(f"kind:=TRANSITION transitionStage:=MAIN_COMMITTED commandId:U commandKey:K commandHash:H transitionId:U "
-        f"requestInstallationId:U requestGenerationId:U? committedGenerationId:U {REVISIONS} committedAt:UTC",
-        mainEventId={"type": "null"}),
-    obj(f"kind:=TRANSITION transitionStage:=FINAL commandId:U commandKey:K commandHash:H transitionId:U "
-        f"requestInstallationId:U requestGenerationId:U? committedGenerationId:U {REVISIONS} committedAt:UTC mainEventId:U"),
+TRANSITION_RECEIPT_FIELDS = (
+    "kind:=TRANSITION commandId:U commandKey:K commandHash:H transitionId:U "
+    f"requestInstallationId:U requestGenerationId:U? committedGenerationId:U {REVISIONS} committedAt:UTC"
 )
+DEFS["MainTransitionReceipt"] = obj(
+    f"{TRANSITION_RECEIPT_FIELDS} transitionStage:=MAIN_COMMITTED",
+    mainEventId={"type": "null"},
+)
+DEFS["FinalTransitionReceipt"] = obj(f"{TRANSITION_RECEIPT_FIELDS} transitionStage:=FINAL mainEventId:U")
+DEFS["TransitionReceipt"] = union(ref("MainTransitionReceipt"), ref("FinalTransitionReceipt"))
 AUDIT_COMMON = (
     "id:U eventSchemaVersion:=1 eventKey:K eventType:AuditType databaseId:U installationId:U dataGenerationId:U "
     "authorityEpoch:N businessRevision:N technicalRevision:N sequenceInCommit:N correlationId:U occurredAt:UTC "
@@ -165,9 +168,9 @@ DEFS["AuditEventV1"] = {
         union(
             obj(AUDIT_COMMON, receipt={"type": "null"}),
             obj(f"{AUDIT_COMMON} receipt:StandardReceipt requestScope:Text requestKey:K"),
-            obj(f"{AUDIT_COMMON} receipt:TransitionReceipt requestScope:Text requestKey:K "
+            obj(f"{AUDIT_COMMON} receipt:MainTransitionReceipt requestScope:Text requestKey:K "
                 "transitionIndexId:U transitionIndexStage:=MAIN_COMMITTED"),
-            obj(f"{AUDIT_COMMON} receipt:TransitionReceipt transitionIndexId:U transitionIndexStage:=FINAL"),
+            obj(f"{AUDIT_COMMON} receipt:FinalTransitionReceipt transitionIndexId:U transitionIndexStage:=FINAL"),
         ),
         union(*({"properties": {"eventType": literal(event_type), "payload": ref(f"Audit_{action}")}}
                 for event_type, action, _, _ in AUDIT_ROWS)),

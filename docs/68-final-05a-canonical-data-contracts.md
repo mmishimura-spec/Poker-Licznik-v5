@@ -6,6 +6,8 @@ Przebieg FINAL-05 udostępnia [generowany JSON Schema Draft 2020-12](../spec/sch
 
 DEC-554: obowiązkowe FundingClosure[] w obu istniejących akcjach zamknięcia, źródło bez intentu w audycie, źródło fizyczne w terminalnym intencie. DEC-555: zamknięty rejestr wersji i brak adapterów dla projektowanych kształtów. Wklejone starsze propozycje zachowują kontekst historyczny. [DEC-554 i FC](58-p1-final-approved-contracts.md), [DEC-555 i wersje](61-final-02-root-history-and-backup-contracts.md).
 
+R1.1 wiąże wykaz rekordów i zagnieżdżeń z dowodami testów z [raportu 70](70-final-05-r1-validation-report.md). Reguły warunkowe normalizują sparse `activeSlot` i `reversalKey`. `PhysicalObservation` przechowuje pola commita z 64 §3, podczas gdy istniejące polecenia przyjmują `PhysicalObservationInput`. Technikę walidacji kluczy i referencji domenowych oddzielono od kształtu JSON.
+
 ## 1. Rekordy i indeksy
 
 UUID v4, TS ISO 8601 UTC, Date YYYY-MM-DD, R nieujemna bezpieczna liczba całkowita, M nieujemne całkowite grosze, H SHA-256 hex, ? nullable, Snapshot wersjonowany ścisły JSON. Enum zamknięty. BigInt pośrednio, zapis wyłącznie safe integer. Pierwsze pole deklaracji Dexie to PK, & unikalny, [] złożony. Brak wartości opcjonalnego indeksu rzadkiego oznacza pominięcie pola. 

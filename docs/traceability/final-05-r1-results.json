@@ -1,0 +1,2836 @@
+{
+  "baselineCommit": "022373b8edb6f2bb80d5fbd2d7ba0b5b321f4fda",
+  "definitions": {
+    "AVCheckId": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AVCheckId"
+    },
+    "AcceptedAllocationV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AcceptedAllocationV1"
+    },
+    "AcceptedSolverStatus": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AcceptedSolverStatus"
+    },
+    "AllocationChip": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AllocationChip"
+    },
+    "AllocationRow": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AllocationRow"
+    },
+    "AppProcessBinding": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AppProcessBinding"
+    },
+    "AuditEventV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuditEventV1"
+    },
+    "AuditPayload": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuditPayload"
+    },
+    "AuditType": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuditType"
+    },
+    "Audit_APP_ROLLBACK_ACTIVATED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_APP_ROLLBACK_ACTIVATED"
+    },
+    "Audit_APP_UPDATE_ACTIVATED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_APP_UPDATE_ACTIVATED"
+    },
+    "Audit_BACKUP_EXPORTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BACKUP_EXPORTED"
+    },
+    "Audit_BACKUP_FAILED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BACKUP_FAILED"
+    },
+    "Audit_BACKUP_GENERATED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BACKUP_GENERATED"
+    },
+    "Audit_BACKUP_VERIFIED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BACKUP_VERIFIED"
+    },
+    "Audit_BUSINESS_SETTING_CHANGED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BUSINESS_SETTING_CHANGED"
+    },
+    "Audit_BUY_IN_COMMITTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BUY_IN_COMMITTED"
+    },
+    "Audit_CARRY_IN_COMMITTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CARRY_IN_COMMITTED"
+    },
+    "Audit_CASH_COUNT_RECORDED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_COUNT_RECORDED"
+    },
+    "Audit_CASH_MISMATCH_DETECTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_MISMATCH_DETECTED"
+    },
+    "Audit_CASH_MISMATCH_RESOLVED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_MISMATCH_RESOLVED"
+    },
+    "Audit_CASH_RECONCILIATION_COMPLETED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_RECONCILIATION_COMPLETED"
+    },
+    "Audit_CASH_RECONCILIATION_STARTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_RECONCILIATION_STARTED"
+    },
+    "Audit_CASH_SHORTAGE_REPLENISHED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_SHORTAGE_REPLENISHED"
+    },
+    "Audit_CASH_WITHDRAWAL_COMMITTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_WITHDRAWAL_COMMITTED"
+    },
+    "Audit_CHIP_COLOR_ADDED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_COLOR_ADDED"
+    },
+    "Audit_CHIP_COLOR_ARCHIVED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_COLOR_ARCHIVED"
+    },
+    "Audit_CHIP_EXCHANGE_COMMITTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_EXCHANGE_COMMITTED"
+    },
+    "Audit_CHIP_INVENTORY_ADJUSTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_INVENTORY_ADJUSTED"
+    },
+    "Audit_CHIP_INVENTORY_COMPLETED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_INVENTORY_COMPLETED"
+    },
+    "Audit_CHIP_INVENTORY_COUNT_RECORDED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_INVENTORY_COUNT_RECORDED"
+    },
+    "Audit_CHIP_INVENTORY_STARTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_INVENTORY_STARTED"
+    },
+    "Audit_CHIP_MISMATCH_DETECTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_MISMATCH_DETECTED"
+    },
+    "Audit_CHIP_MISMATCH_RESOLVED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_MISMATCH_RESOLVED"
+    },
+    "Audit_CHIP_SET_CREATED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_SET_CREATED"
+    },
+    "Audit_CHIP_SET_VERSION_CREATED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_SET_VERSION_CREATED"
+    },
+    "Audit_CHIP_STOCK_ADDED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_ADDED"
+    },
+    "Audit_CHIP_STOCK_DISABLED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_DISABLED"
+    },
+    "Audit_CHIP_STOCK_ENABLED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_ENABLED"
+    },
+    "Audit_CHIP_STOCK_FOUND": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_FOUND"
+    },
+    "Audit_CHIP_STOCK_MISSING": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_MISSING"
+    },
+    "Audit_CHIP_STOCK_REMOVED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_REMOVED"
+    },
+    "Audit_CORRECTION_CANCELLED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CORRECTION_CANCELLED"
+    },
+    "Audit_CORRECTION_COMMITTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CORRECTION_COMMITTED"
+    },
+    "Audit_CORRECTION_STARTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CORRECTION_STARTED"
+    },
+    "Audit_DATABASE_INITIALIZED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_DATABASE_INITIALIZED"
+    },
+    "Audit_DATA_INTEGRITY_FAILED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_DATA_INTEGRITY_FAILED"
+    },
+    "Audit_DATA_INTEGRITY_RESTORED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_DATA_INTEGRITY_RESTORED"
+    },
+    "Audit_DEVICE_ACTIVATED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_DEVICE_ACTIVATED"
+    },
+    "Audit_DEVICE_RETIRED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_DEVICE_RETIRED"
+    },
+    "Audit_EMERGENCY_TAKEOVER": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_EMERGENCY_TAKEOVER"
+    },
+    "Audit_HISTORICAL_GAME_RECORDED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_HISTORICAL_GAME_RECORDED"
+    },
+    "Audit_HISTORICAL_GAME_VERIFIED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_HISTORICAL_GAME_VERIFIED"
+    },
+    "Audit_INTENT_CANCELLED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_CANCELLED"
+    },
+    "Audit_INTENT_COMMITTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_COMMITTED"
+    },
+    "Audit_INTENT_PHYSICAL_CONFIRMED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_PHYSICAL_CONFIRMED"
+    },
+    "Audit_INTENT_PREPARED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_PREPARED"
+    },
+    "Audit_INTENT_RECOVERY_AUTHORIZED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_RECOVERY_AUTHORIZED"
+    },
+    "Audit_INTENT_RECOVERY_REQUIRED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_RECOVERY_REQUIRED"
+    },
+    "Audit_INTENT_RESOLVED_PARTIAL": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_RESOLVED_PARTIAL"
+    },
+    "Audit_LEDGER_REVERSAL_COMMITTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_LEDGER_REVERSAL_COMMITTED"
+    },
+    "Audit_LOCAL_BACKUP_ROTATED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_LOCAL_BACKUP_ROTATED"
+    },
+    "Audit_MIGRATION_COMPLETED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_MIGRATION_COMPLETED"
+    },
+    "Audit_MIGRATION_FAILED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_MIGRATION_FAILED"
+    },
+    "Audit_MIGRATION_STARTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_MIGRATION_STARTED"
+    },
+    "Audit_OPENING_BALANCE_COMMITTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_OPENING_BALANCE_COMMITTED"
+    },
+    "Audit_PLAYER_ARCHIVED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_PLAYER_ARCHIVED"
+    },
+    "Audit_PLAYER_CREATED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_PLAYER_CREATED"
+    },
+    "Audit_PLAYER_REACTIVATED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_PLAYER_REACTIVATED"
+    },
+    "Audit_PLAYER_RENAMED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_PLAYER_RENAMED"
+    },
+    "Audit_REBUY_COMMITTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_REBUY_COMMITTED"
+    },
+    "Audit_RECOVERY_BLOCKED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_BLOCKED"
+    },
+    "Audit_RECOVERY_COMPLETED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_COMPLETED"
+    },
+    "Audit_RECOVERY_OBSERVATION_RECORDED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_OBSERVATION_RECORDED"
+    },
+    "Audit_RECOVERY_STARTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_STARTED"
+    },
+    "Audit_RECOVERY_STEP_CANCELLED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_STEP_CANCELLED"
+    },
+    "Audit_RECOVERY_STEP_CONFIRMED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_STEP_CONFIRMED"
+    },
+    "Audit_RECOVERY_STEP_PREPARED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_STEP_PREPARED"
+    },
+    "Audit_REFUND_COMMITTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_REFUND_COMMITTED"
+    },
+    "Audit_RESERVE_TRANSFER_COMMITTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RESERVE_TRANSFER_COMMITTED"
+    },
+    "Audit_RESTORE_CANCELLED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RESTORE_CANCELLED"
+    },
+    "Audit_RESTORE_COMPLETED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RESTORE_COMPLETED"
+    },
+    "Audit_RESTORE_FAILED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RESTORE_FAILED"
+    },
+    "Audit_RESTORE_STARTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RESTORE_STARTED"
+    },
+    "Audit_SAFETY_LOCK_ACTIVATED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SAFETY_LOCK_ACTIVATED"
+    },
+    "Audit_SAFETY_LOCK_RESOLVED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SAFETY_LOCK_RESOLVED"
+    },
+    "Audit_SESSION_CANCELLED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_CANCELLED"
+    },
+    "Audit_SESSION_COUNTING_STARTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_COUNTING_STARTED"
+    },
+    "Audit_SESSION_CREATED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_CREATED"
+    },
+    "Audit_SESSION_PLAYER_ADDED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_PLAYER_ADDED"
+    },
+    "Audit_SESSION_PLAYER_REMOVED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_PLAYER_REMOVED"
+    },
+    "Audit_SESSION_SETTLED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_SETTLED"
+    },
+    "Audit_SESSION_STARTED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_STARTED"
+    },
+    "Audit_TRANSFER_CANCELLED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_TRANSFER_CANCELLED"
+    },
+    "Audit_TRANSFER_LOCKED": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_TRANSFER_LOCKED"
+    },
+    "AuthorityContext": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuthorityContext"
+    },
+    "AuthorityReason": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuthorityReason"
+    },
+    "AuthorityStatus": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuthorityStatus"
+    },
+    "B": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_B"
+    },
+    "BalanceChange": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_BalanceChange"
+    },
+    "Bucket": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Bucket"
+    },
+    "BudgetMemory": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_BudgetMemory"
+    },
+    "BudgetTime": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_BudgetTime"
+    },
+    "BudgetWork": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_BudgetWork"
+    },
+    "BuildIdentity": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_BuildIdentity"
+    },
+    "CashAssignment": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashAssignment"
+    },
+    "CashCause": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashCause"
+    },
+    "CashCompensation": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashCompensation"
+    },
+    "CashControlAssignment": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashControlAssignment"
+    },
+    "CashControlEvidenceBatch": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashControlEvidenceBatch"
+    },
+    "CashControlEvidenceInput": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashControlEvidenceInput"
+    },
+    "CashControlFact": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashControlFact"
+    },
+    "CashCount": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashCount"
+    },
+    "CashCountLine": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashCountLine"
+    },
+    "CashCountLines": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashCountLines"
+    },
+    "CashDenomination": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashDenomination"
+    },
+    "CashMovementPlan": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashMovementPlan"
+    },
+    "CashObservation": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashObservation"
+    },
+    "CashResolution": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashResolution"
+    },
+    "CashSourceAllocation": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashSourceAllocation"
+    },
+    "CashTrigger": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashTrigger"
+    },
+    "ChipAssignment": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipAssignment"
+    },
+    "ChipCompensation": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipCompensation"
+    },
+    "ChipControlCause": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipControlCause"
+    },
+    "ChipCount": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipCount"
+    },
+    "ChipMovementType": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipMovementType"
+    },
+    "ChipSetSnapshot": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipSetSnapshot"
+    },
+    "ChipTrigger": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipTrigger"
+    },
+    "Chips": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Chips"
+    },
+    "Ciphertext": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Ciphertext"
+    },
+    "ColorDefinition": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ColorDefinition"
+    },
+    "ColorName": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ColorName"
+    },
+    "CommonPlan": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CommonPlan"
+    },
+    "ComparisonCoverage": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ComparisonCoverage"
+    },
+    "ContractName": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ContractName"
+    },
+    "CorrectionDraft": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CorrectionDraft"
+    },
+    "CorrectionMode": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CorrectionMode"
+    },
+    "CorrectionParticipantProposal": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CorrectionParticipantProposal"
+    },
+    "CorrectionProposalV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CorrectionProposalV1"
+    },
+    "Counterpart": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Counterpart"
+    },
+    "CountingDraft": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CountingDraft"
+    },
+    "DBICheckId": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DBICheckId"
+    },
+    "DataCompleteness": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DataCompleteness"
+    },
+    "Date": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Date"
+    },
+    "Denomination": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Denomination"
+    },
+    "DomainErrorCode": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DomainErrorCode"
+    },
+    "DomainErrorV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DomainErrorV1"
+    },
+    "DraftChipCount": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DraftChipCount"
+    },
+    "DraftCount": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DraftCount"
+    },
+    "ErrorRef": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ErrorRef"
+    },
+    "EvidenceItemV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_EvidenceItemV1"
+    },
+    "EvidenceReferenceV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_EvidenceReferenceV1"
+    },
+    "FactRef": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FactRef"
+    },
+    "FileName": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FileName"
+    },
+    "FileSize": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FileSize"
+    },
+    "FinalCount": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FinalCount"
+    },
+    "FinalTransitionReceipt": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FinalTransitionReceipt"
+    },
+    "FinancialComparisonSummary": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FinancialComparisonSummary"
+    },
+    "FundingBinding": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingBinding"
+    },
+    "FundingClosure": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingClosure"
+    },
+    "FundingCorrectionProposal": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingCorrectionProposal"
+    },
+    "FundingEvent": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingEvent"
+    },
+    "FundingProof": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingProof"
+    },
+    "FundingProposal": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingProposal"
+    },
+    "FundingProposalValues": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingProposalValues"
+    },
+    "FundingProvenance": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingProvenance"
+    },
+    "FundingSource": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingSource"
+    },
+    "GameSnapshotV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_GameSnapshotV1"
+    },
+    "GameVerification": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_GameVerification"
+    },
+    "H": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_H"
+    },
+    "HistoricalBalances": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_HistoricalBalances"
+    },
+    "HistoricalParticipant": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_HistoricalParticipant"
+    },
+    "HomeBackupV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_HomeBackupV1"
+    },
+    "HomeSnapshotV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_HomeSnapshotV1"
+    },
+    "IV": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_IV"
+    },
+    "InstallationAuthorityRecordV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_InstallationAuthorityRecordV1"
+    },
+    "IntentStatus": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_IntentStatus"
+    },
+    "InventoryColorCount": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_InventoryColorCount"
+    },
+    "InventoryDifference": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_InventoryDifference"
+    },
+    "InventoryObservation": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_InventoryObservation"
+    },
+    "IssuedChipCount": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_IssuedChipCount"
+    },
+    "IssuedQuantity": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_IssuedQuantity"
+    },
+    "K": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_K"
+    },
+    "LastWrite": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_LastWrite"
+    },
+    "Ledger": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Ledger"
+    },
+    "LedgerTransactionType": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_LedgerTransactionType"
+    },
+    "Lock": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Lock"
+    },
+    "M": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_M"
+    },
+    "MainTransitionReceipt": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MainTransitionReceipt"
+    },
+    "ManualEvidenceV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ManualEvidenceV1"
+    },
+    "MigrationCheck": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationCheck"
+    },
+    "MigrationCheckId": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationCheckId"
+    },
+    "MigrationDescriptorV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationDescriptorV1"
+    },
+    "MigrationKey": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationKey"
+    },
+    "MigrationMismatch": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationMismatch"
+    },
+    "MigrationProcessBinding": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationProcessBinding"
+    },
+    "MigrationValidationResultV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationValidationResultV1"
+    },
+    "MovementEndpoint": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MovementEndpoint"
+    },
+    "MovementPlan": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MovementPlan"
+    },
+    "N": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_N"
+    },
+    "Name": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Name"
+    },
+    "Nonzero": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Nonzero"
+    },
+    "Null": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Null"
+    },
+    "ObservationScope": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ObservationScope"
+    },
+    "ObservedCashMovement": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ObservedCashMovement"
+    },
+    "ObservedChipMovement": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ObservedChipMovement"
+    },
+    "OperationPayload": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_OperationPayload"
+    },
+    "OperationType": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_OperationType"
+    },
+    "OperationalParticipant": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_OperationalParticipant"
+    },
+    "OperationalTotals": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_OperationalTotals"
+    },
+    "P": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_P"
+    },
+    "ParticipantHistory": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ParticipantHistory"
+    },
+    "PayloadText": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PayloadText"
+    },
+    "Percent": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Percent"
+    },
+    "PhysicalEffectPlan": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PhysicalEffectPlan"
+    },
+    "PhysicalObservation": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PhysicalObservation"
+    },
+    "PlannedLine": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PlannedLine"
+    },
+    "PlannedMovement": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PlannedMovement"
+    },
+    "PlannedTransaction": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PlannedTransaction"
+    },
+    "PlayerTarget": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PlayerTarget"
+    },
+    "PreparationDraft": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PreparationDraft"
+    },
+    "ProtectedBranch": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ProtectedBranch"
+    },
+    "QuantityChange": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_QuantityChange"
+    },
+    "QuickMoney": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_QuickMoney"
+    },
+    "RGB": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RGB"
+    },
+    "RankingMetric": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RankingMetric"
+    },
+    "RecoveryAction": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RecoveryAction"
+    },
+    "RecoveryAuthorityBinding": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RecoveryAuthorityBinding"
+    },
+    "RecoveryResolution": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RecoveryResolution"
+    },
+    "RecoveryStep": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RecoveryStep"
+    },
+    "ReferencedBalance": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ReferencedBalance"
+    },
+    "ReferencedStock": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ReferencedStock"
+    },
+    "RefundChoice": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RefundChoice"
+    },
+    "ResolutionEvidence": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ResolutionEvidence"
+    },
+    "Rev": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Rev"
+    },
+    "RootBackupProjection": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RootBackupProjection"
+    },
+    "RootTransition": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RootTransition"
+    },
+    "S": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_S"
+    },
+    "SafeFieldPath": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SafeFieldPath"
+    },
+    "SafeRecordKey": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SafeRecordKey"
+    },
+    "SafetyGates": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SafetyGates"
+    },
+    "SafetyLock": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SafetyLock"
+    },
+    "Salt": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Salt"
+    },
+    "Scope": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Scope"
+    },
+    "SelectedObservation": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SelectedObservation"
+    },
+    "Session": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Session"
+    },
+    "SettingKey": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SettingKey"
+    },
+    "SolverBudget": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SolverBudget"
+    },
+    "SolverColor": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SolverColor"
+    },
+    "SolverInputV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SolverInputV1"
+    },
+    "StandardReceipt": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StandardReceipt"
+    },
+    "StartExecutionPlanV1": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartExecutionPlanV1"
+    },
+    "StartPlanPlayer": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartPlanPlayer"
+    },
+    "StartPlanRef": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartPlanRef"
+    },
+    "StartProfile": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartProfile"
+    },
+    "StartRevisions": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartRevisions"
+    },
+    "StartingMoney": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartingMoney"
+    },
+    "Status": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Status"
+    },
+    "StockAction": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StockAction"
+    },
+    "StockMovementCount": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StockMovementCount"
+    },
+    "StockQuantity": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StockQuantity"
+    },
+    "StockThreshold": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StockThreshold"
+    },
+    "StoredOutcome": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StoredOutcome"
+    },
+    "T": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_T"
+    },
+    "TableName": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_TableName"
+    },
+    "Text": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Text"
+    },
+    "Totals": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Totals"
+    },
+    "TransitionBinding": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_TransitionBinding"
+    },
+    "TransitionStage": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_TransitionStage"
+    },
+    "TransitionStageBeforeFinal": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_TransitionStageBeforeFinal"
+    },
+    "True": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_True"
+    },
+    "U": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_U"
+    },
+    "UTC": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_UTC"
+    },
+    "V": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_V"
+    },
+    "ValidationIssue": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ValidationIssue"
+    },
+    "ValidationRule": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ValidationRule"
+    },
+    "Verification": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Verification"
+    },
+    "WriterLease": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_WriterLease"
+    },
+    "Zero": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Zero"
+    },
+    "accounts": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_accounts"
+    },
+    "auditEvents": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_auditEvents"
+    },
+    "backupHistory": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_backupHistory"
+    },
+    "cashReconciliations": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_cashReconciliations"
+    },
+    "chipInventories": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_chipInventories"
+    },
+    "chipMovements": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_chipMovements"
+    },
+    "chipSets": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_chipSets"
+    },
+    "deviceTransfers": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_deviceTransfers"
+    },
+    "gameDrafts": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_gameDrafts"
+    },
+    "gameParticipants": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_gameParticipants"
+    },
+    "gameRevisions": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_gameRevisions"
+    },
+    "games": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_games"
+    },
+    "ledgerEntries": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ledgerEntries"
+    },
+    "ledgerTransactions": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ledgerTransactions"
+    },
+    "metadata": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_metadata"
+    },
+    "migrationHistory": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_migrationHistory"
+    },
+    "operationIntents": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_operationIntents"
+    },
+    "players": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_players"
+    },
+    "settings": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_settings"
+    }
+  },
+  "g1": "BLOCKED",
+  "gap001": "OPEN",
+  "inactiveMigrationCatalog": "No adapter is approved for the candidate base under DEC-555",
+  "nestedAndEnvelopeDefinitionCount": 279,
+  "recordCount": 19,
+  "records": {
+    "accounts": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_accounts"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "accountKey"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "type"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "ownerId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "status"
+          ],
+          "sparse": false,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_accounts"
+      },
+      "variantFields": [
+        [
+          "accountKey",
+          "closedAt",
+          "createdAt",
+          "currency",
+          "id",
+          "ownerId",
+          "status",
+          "type"
+        ],
+        [
+          "accountKey",
+          "closedAt",
+          "createdAt",
+          "currency",
+          "id",
+          "ownerId",
+          "status",
+          "type"
+        ],
+        [
+          "accountKey",
+          "closedAt",
+          "createdAt",
+          "currency",
+          "id",
+          "ownerId",
+          "status",
+          "type"
+        ],
+        [
+          "accountKey",
+          "closedAt",
+          "createdAt",
+          "currency",
+          "id",
+          "ownerId",
+          "status",
+          "type"
+        ]
+      ]
+    },
+    "auditEvents": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_auditEvents"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "eventKey"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "eventType"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "sessionId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "playerId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "operationIntentId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "correlationId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "technicalRevision",
+            "sequenceInCommit"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "requestScope",
+            "requestKey"
+          ],
+          "sparse": true,
+          "unique": true
+        },
+        {
+          "fields": [
+            "transitionIndexId",
+            "transitionIndexStage"
+          ],
+          "sparse": true,
+          "unique": true
+        },
+        {
+          "fields": [
+            "occurredAt"
+          ],
+          "sparse": false,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_auditEvents"
+      },
+      "variantFields": [
+        [
+          "authorityEpoch",
+          "businessRevision",
+          "correlationId",
+          "dataGenerationId",
+          "databaseId",
+          "eventKey",
+          "eventSchemaVersion",
+          "eventType",
+          "id",
+          "installationId",
+          "occurredAt",
+          "operationIntentId",
+          "payload",
+          "playerId",
+          "receipt",
+          "sequenceInCommit",
+          "sessionId",
+          "technicalRevision"
+        ],
+        [
+          "authorityEpoch",
+          "businessRevision",
+          "correlationId",
+          "dataGenerationId",
+          "databaseId",
+          "eventKey",
+          "eventSchemaVersion",
+          "eventType",
+          "id",
+          "installationId",
+          "occurredAt",
+          "operationIntentId",
+          "payload",
+          "playerId",
+          "receipt",
+          "requestKey",
+          "requestScope",
+          "sequenceInCommit",
+          "sessionId",
+          "technicalRevision"
+        ],
+        [
+          "authorityEpoch",
+          "businessRevision",
+          "correlationId",
+          "dataGenerationId",
+          "databaseId",
+          "eventKey",
+          "eventSchemaVersion",
+          "eventType",
+          "id",
+          "installationId",
+          "occurredAt",
+          "operationIntentId",
+          "payload",
+          "playerId",
+          "receipt",
+          "requestKey",
+          "requestScope",
+          "sequenceInCommit",
+          "sessionId",
+          "technicalRevision",
+          "transitionIndexId",
+          "transitionIndexStage"
+        ],
+        [
+          "authorityEpoch",
+          "businessRevision",
+          "correlationId",
+          "dataGenerationId",
+          "databaseId",
+          "eventKey",
+          "eventSchemaVersion",
+          "eventType",
+          "id",
+          "installationId",
+          "occurredAt",
+          "operationIntentId",
+          "payload",
+          "playerId",
+          "receipt",
+          "sequenceInCommit",
+          "sessionId",
+          "technicalRevision",
+          "transitionIndexId",
+          "transitionIndexStage"
+        ]
+      ]
+    },
+    "backupHistory": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_backupHistory"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "backupType"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "status"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "businessRevision"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "createdAt"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "verifiedAt"
+          ],
+          "sparse": true,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_backupHistory"
+      },
+      "variantFields": [
+        [
+          "backupType",
+          "businessRevision",
+          "checksum",
+          "createdAt",
+          "dataGenerationId",
+          "databaseId",
+          "environment",
+          "errorCode",
+          "exportedAt",
+          "fileName",
+          "fileSize",
+          "formatVersion",
+          "id",
+          "protection",
+          "recoveryRevision",
+          "schemaVersion",
+          "sourceInstallationId",
+          "status",
+          "technicalRevision",
+          "verifiedAt"
+        ]
+      ]
+    },
+    "cashReconciliations": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_cashReconciliations"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "sessionId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "status"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "trigger"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "businessRevision"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "createdAt"
+          ],
+          "sparse": false,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_cashReconciliations"
+      },
+      "variantFields": [
+        [
+          "actualCashCents",
+          "businessRevision",
+          "causeCode",
+          "count",
+          "createdAt",
+          "dataGenerationId",
+          "differenceCents",
+          "expectedCashCents",
+          "finalActualCashCents",
+          "finalExpectedCashCents",
+          "id",
+          "observations",
+          "operationIntentIds",
+          "reason",
+          "resolutionEvidence",
+          "resolutionTransactionIds",
+          "resolutionType",
+          "resolvedAt",
+          "sessionId",
+          "status",
+          "trigger"
+        ]
+      ]
+    },
+    "chipInventories": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_chipInventories"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "chipSetId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "chipSetVersionId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "sessionId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "status"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "createdAt"
+          ],
+          "sparse": false,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_chipInventories"
+      },
+      "variantFields": [
+        [
+          "actualCounts",
+          "businessRevision",
+          "causeCodes",
+          "chipSetId",
+          "chipSetVersionId",
+          "completedAt",
+          "createdAt",
+          "dataGenerationId",
+          "differences",
+          "expectedCounts",
+          "finalCounts",
+          "id",
+          "movementIds",
+          "observations",
+          "operationIntentIds",
+          "reason",
+          "sessionId",
+          "status",
+          "trigger"
+        ]
+      ]
+    },
+    "chipMovements": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_chipMovements"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "movementKey"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "operationId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "sessionId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "chipColorId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "chipSetVersionId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "transactionId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "operationIntentId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "reversalKey"
+          ],
+          "sparse": true,
+          "unique": true
+        },
+        {
+          "fields": [
+            "sessionId",
+            "chipColorId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "businessRevision",
+            "sequenceInCommit"
+          ],
+          "sparse": false,
+          "unique": true
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_chipMovements"
+      },
+      "variantFields": [
+        [
+          "businessRevision",
+          "chipColorId",
+          "chipSetVersionId",
+          "createdAt",
+          "denominationCents",
+          "destination",
+          "id",
+          "movementKey",
+          "operationId",
+          "operationIntentId",
+          "playerId",
+          "quantity",
+          "reason",
+          "reversalKey",
+          "reversalOf",
+          "sequenceInCommit",
+          "sessionId",
+          "source",
+          "transactionId",
+          "type"
+        ]
+      ]
+    },
+    "chipSets": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_chipSets"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "chipSetId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "chipSetId",
+            "version"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "previousVersionId"
+          ],
+          "sparse": true,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_chipSets"
+      },
+      "variantFields": [
+        [
+          "changeReason",
+          "chipSetId",
+          "colors",
+          "configurationHash",
+          "createdAt",
+          "id",
+          "previousVersionId",
+          "version"
+        ]
+      ]
+    },
+    "deviceTransfers": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_deviceTransfers"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "status"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "databaseId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "backupId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "createdAt"
+          ],
+          "sparse": false,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_deviceTransfers"
+      },
+      "variantFields": [
+        [
+          "activatedAt",
+          "backupId",
+          "cashReconciliationId",
+          "checksum",
+          "chipInventoryId",
+          "completedAt",
+          "createdAt",
+          "databaseId",
+          "id",
+          "reason",
+          "sourceBusinessRevision",
+          "sourceDataGenerationId",
+          "sourceEpoch",
+          "sourceInstallationId",
+          "sourceRecoveryRevision",
+          "sourceRetiredAt",
+          "status",
+          "targetEpoch",
+          "targetInstallationId",
+          "transferType",
+          "updatedAt"
+        ]
+      ]
+    },
+    "gameDrafts": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_gameDrafts"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "draftId"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "state"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "updatedAt"
+          ],
+          "sparse": false,
+          "unique": false
+        }
+      ],
+      "primaryKey": "gameId",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_gameDrafts"
+      },
+      "variantFields": [
+        [
+          "baseBusinessRevision",
+          "baseGameRevisionId",
+          "draftId",
+          "draftRevision",
+          "gameId",
+          "lastWrite",
+          "payload",
+          "payloadSchemaVersion",
+          "state",
+          "updatedAt"
+        ],
+        [
+          "baseBusinessRevision",
+          "baseGameRevisionId",
+          "draftId",
+          "draftRevision",
+          "gameId",
+          "lastWrite",
+          "payload",
+          "payloadSchemaVersion",
+          "state",
+          "updatedAt"
+        ],
+        [
+          "baseBusinessRevision",
+          "baseGameRevisionId",
+          "draftId",
+          "draftRevision",
+          "gameId",
+          "lastWrite",
+          "payload",
+          "payloadSchemaVersion",
+          "state",
+          "updatedAt"
+        ]
+      ]
+    },
+    "gameParticipants": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_gameParticipants"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "gameId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "playerId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "gameId",
+            "playerId"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "gameId",
+            "position"
+          ],
+          "sparse": false,
+          "unique": true
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_gameParticipants"
+      },
+      "variantFields": [
+        [
+          "createdAt",
+          "gameId",
+          "id",
+          "playerId",
+          "playerNameSnapshot",
+          "position",
+          "removedAt",
+          "status"
+        ],
+        [
+          "createdAt",
+          "gameId",
+          "id",
+          "playerId",
+          "playerNameSnapshot",
+          "position",
+          "removedAt",
+          "status"
+        ]
+      ]
+    },
+    "gameRevisions": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_gameRevisions"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "gameId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "gameId",
+            "revisionNumber"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "previousRevisionId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "correctionBatchId"
+          ],
+          "sparse": true,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_gameRevisions"
+      },
+      "variantFields": [
+        [
+          "correctionBatchId",
+          "createdAt",
+          "gameId",
+          "id",
+          "previousRevisionId",
+          "reason",
+          "revisionNumber",
+          "revisionType",
+          "snapshot",
+          "snapshotHash",
+          "snapshotSchemaVersion"
+        ]
+      ]
+    },
+    "games": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_games"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "sessionId"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "gameNumber"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "gameDate"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "status"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "origin"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "completedAt"
+          ],
+          "sparse": true,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_games"
+      },
+      "variantFields": [
+        [
+          "chipSetSnapshot",
+          "chipSetVersionId",
+          "completedAt",
+          "createdAt",
+          "currentRevisionId",
+          "gameDate",
+          "gameNumber",
+          "id",
+          "origin",
+          "revisionNumber",
+          "sessionId",
+          "startedAt",
+          "startingLimitCents",
+          "status",
+          "verificationStatus"
+        ]
+      ]
+    },
+    "ledgerEntries": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_ledgerEntries"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "transactionId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "accountId"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "transactionId",
+            "lineNumber"
+          ],
+          "sparse": false,
+          "unique": true
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_ledgerEntries"
+      },
+      "variantFields": [
+        [
+          "accountId",
+          "id",
+          "lineNumber",
+          "signedAmountCents",
+          "transactionId"
+        ]
+      ]
+    },
+    "ledgerTransactions": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_ledgerTransactions"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "idempotencyKey"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "sessionId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "playerId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "type"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "operationIntentId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "revisionId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "correctionBatchId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "reversalKey"
+          ],
+          "sparse": true,
+          "unique": true
+        },
+        {
+          "fields": [
+            "businessRevision",
+            "sequenceInCommit"
+          ],
+          "sparse": false,
+          "unique": true
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_ledgerTransactions"
+      },
+      "variantFields": [
+        [
+          "businessRevision",
+          "cashEffectType",
+          "correctionBatchId",
+          "createdAt",
+          "effectiveAt",
+          "id",
+          "idempotencyKey",
+          "operationIntentId",
+          "payloadHash",
+          "playerId",
+          "reason",
+          "reversalKey",
+          "reversalOf",
+          "revisionId",
+          "sequenceInCommit",
+          "sessionId",
+          "type"
+        ]
+      ]
+    },
+    "metadata": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_metadata"
+      },
+      "indexes": [],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_metadata"
+      },
+      "variantFields": [
+        [
+          "activatedAt",
+          "activeBuild",
+          "activeDraftId",
+          "activeGameId",
+          "activeOperationIntentId",
+          "appProcess",
+          "appVersion",
+          "authorityEpoch",
+          "authorityStatus",
+          "businessRevision",
+          "createdAt",
+          "dataGenerationId",
+          "databaseId",
+          "environment",
+          "id",
+          "initializationMarker",
+          "installationId",
+          "lastBusinessCommitAt",
+          "lastRestoreId",
+          "lastTechnicalCommitAt",
+          "lastTransferAt",
+          "lastWrite",
+          "lease",
+          "nextGameNumber",
+          "pendingMigrationId",
+          "recoveryAuthorityBinding",
+          "recoveryRevision",
+          "safetyGates",
+          "schemaVersion",
+          "technicalRevision",
+          "transferId",
+          "transition",
+          "writerFencingToken"
+        ]
+      ]
+    },
+    "migrationHistory": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_migrationHistory"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "migrationKey"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "successKey"
+          ],
+          "sparse": true,
+          "unique": true
+        },
+        {
+          "fields": [
+            "migrationType"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "status"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "toSchemaVersion"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "startedAt"
+          ],
+          "sparse": false,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_migrationHistory"
+      },
+      "variantFields": [
+        [
+          "backupId",
+          "errorCode",
+          "fromSchemaVersion",
+          "historicalGameId",
+          "id",
+          "migratedAt",
+          "migrationKey",
+          "migrationType",
+          "source",
+          "startedAt",
+          "status",
+          "toSchemaVersion",
+          "validationResult"
+        ],
+        [
+          "backupId",
+          "descriptor",
+          "errorCode",
+          "fromSchemaVersion",
+          "historicalGameId",
+          "id",
+          "migratedAt",
+          "migrationKey",
+          "migrationType",
+          "processBinding",
+          "source",
+          "startedAt",
+          "status",
+          "toSchemaVersion",
+          "validationResult"
+        ],
+        [
+          "backupId",
+          "descriptor",
+          "errorCode",
+          "fromSchemaVersion",
+          "historicalGameId",
+          "id",
+          "migratedAt",
+          "migrationKey",
+          "migrationType",
+          "processBinding",
+          "source",
+          "startedAt",
+          "status",
+          "successKey",
+          "toSchemaVersion",
+          "validationResult"
+        ],
+        [
+          "backupId",
+          "descriptor",
+          "errorCode",
+          "fromSchemaVersion",
+          "historicalGameId",
+          "id",
+          "migratedAt",
+          "migrationKey",
+          "migrationType",
+          "processBinding",
+          "source",
+          "startedAt",
+          "status",
+          "toSchemaVersion",
+          "validationResult"
+        ]
+      ]
+    },
+    "operationIntents": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_operationIntents"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "idempotencyKey"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "activeSlot"
+          ],
+          "sparse": true,
+          "unique": true
+        },
+        {
+          "fields": [
+            "status"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "sessionId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "playerId"
+          ],
+          "sparse": true,
+          "unique": false
+        },
+        {
+          "fields": [
+            "createdAt"
+          ],
+          "sparse": false,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_operationIntents"
+      },
+      "variantFields": [
+        [
+          "activeSlot",
+          "amountCents",
+          "authorityEpoch",
+          "committedMovementIds",
+          "committedTransactionIds",
+          "confirmedAt",
+          "createdAt",
+          "dataGenerationId",
+          "expectedBusinessRevision",
+          "fundingClosures",
+          "id",
+          "idempotencyKey",
+          "intentRevision",
+          "observations",
+          "operationType",
+          "payload",
+          "plan",
+          "planHash",
+          "playerId",
+          "recoverySteps",
+          "resolutionEvidence",
+          "resolutionReason",
+          "resolutionType",
+          "resolvedAt",
+          "selectedObservations",
+          "sessionId",
+          "status",
+          "terminalFundingEvents"
+        ]
+      ]
+    },
+    "players": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_players"
+      },
+      "indexes": [
+        {
+          "fields": [
+            "normalizedName"
+          ],
+          "sparse": false,
+          "unique": true
+        },
+        {
+          "fields": [
+            "status"
+          ],
+          "sparse": false,
+          "unique": false
+        },
+        {
+          "fields": [
+            "createdAt"
+          ],
+          "sparse": false,
+          "unique": false
+        }
+      ],
+      "primaryKey": "id",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_players"
+      },
+      "variantFields": [
+        [
+          "archivedAt",
+          "createdAt",
+          "displayName",
+          "id",
+          "normalizedName",
+          "revision",
+          "status",
+          "updatedAt"
+        ],
+        [
+          "archivedAt",
+          "createdAt",
+          "displayName",
+          "id",
+          "normalizedName",
+          "revision",
+          "status",
+          "updatedAt"
+        ]
+      ]
+    },
+    "settings": {
+      "indexProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11LogicalKeysTests.test_index_settings"
+      },
+      "indexes": [],
+      "primaryKey": "key",
+      "structuralProbe": {
+        "result": "PASS",
+        "test": "test_r11_structure.R11StructureTests.test_contract_settings"
+      },
+      "variantFields": [
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ],
+        [
+          "key",
+          "lastWrite",
+          "revision",
+          "updatedAt",
+          "value",
+          "valueSchemaVersion"
+        ]
+      ]
+    }
+  },
+  "referenceRoots": [
+    "HomeBackupV1",
+    "HomeSnapshotV1",
+    "InstallationAuthorityRecordV1",
+    "accounts",
+    "auditEvents",
+    "backupHistory",
+    "cashReconciliations",
+    "chipInventories",
+    "chipMovements",
+    "chipSets",
+    "deviceTransfers",
+    "gameDrafts",
+    "gameParticipants",
+    "gameRevisions",
+    "games",
+    "ledgerEntries",
+    "ledgerTransactions",
+    "metadata",
+    "migrationHistory",
+    "operationIntents",
+    "players",
+    "settings"
+  ],
+  "scope": "FINAL-05-R1.1",
+  "targetedProbes": [
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_differing_object_contents_do_not_make_duplicate_ids_unique"
+    },
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_logical_references_resolve_and_reject_wrong_typed_target"
+    },
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11NestedIndexTests.test_all_declared_nested_reference_paths_check_the_corresponding_table"
+    },
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11NestedIndexTests.test_all_declared_nested_unique_keys_ignore_non_key_data"
+    },
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_active_slot_is_required_for_pending_intent_and_absent_when_terminal"
+    },
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_historical_snapshot_cannot_contain_operational_references"
+    },
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_money_and_provenance_fields_have_coupled_structure"
+    },
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_observation_storage_and_input_select_disjoint_shapes"
+    },
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_only_reversals_have_a_sparse_reversal_index_key"
+    },
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_operational_snapshot_requires_two_to_twelve_players"
+    },
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_primary_and_index_columns_exist_in_respective_shapes"
+    },
+    {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_transition_envelope_cannot_mix_scope_fields_between_stages"
+    }
+  ]
+}

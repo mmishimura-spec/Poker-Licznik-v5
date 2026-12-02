@@ -70,6 +70,7 @@ class RetainedTests(unittest.TestCase):
         snapshot["data"]["operationIntents"].append(base_intent)
         physical_audit = removal(5, [close(FIRST), close(SECOND)], intent=INTENT)
         physical_intent = {**base_intent, "status": "COMMITTED", "fundingClosures": [close(FIRST), close(SECOND)]}
+        del physical_intent["activeSlot"]
         physical = closing_final_image(snapshot, physical_audit, physical_intent, {})
         self.assertGreater(physical.none_bytes, keep.none_bytes)
         self.assertEqual(physical.count, keep.count + 1)

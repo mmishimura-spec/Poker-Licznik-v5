@@ -32,23 +32,28 @@ def synthesize(node):
         return node["enum"][0]
     if "oneOf" in node:
         return synthesize(node["oneOf"][0])
-    if "allOf" in node:
+    if "allOf" in node and "type" not in node:
         if node is DEFS["Nonzero"]:
             return 1
         raise ValueError("allOf needs a fixture")
     kind = node["type"]
     if kind == "object":
-        return {key: synthesize(node["properties"][key]) for key in node["required"]}
+        result = {key: synthesize(node["properties"][key]) for key in node["required"]}
+        if "activeSlot" in node["properties"]:
+            result["activeSlot"] = "ACTIVE"
+        if "reversalOf" in result and "reversalKey" in node["properties"]:
+            result["reversalOf"] = None
+        return result
     if kind == "array":
         values = [synthesize(node["items"]) for _ in range(node.get("minItems", 0))]
-        if node["items"] == {"$ref": "#/$defs/PlayerTarget"}:
+        if values and node["items"] in ({"$ref": "#/$defs/PlayerTarget"}, {"$ref": "#/$defs/OperationalParticipant"}):
             values[-1]["playerId"] = "0682e420-53b8-4d38-a109-4f4a6c76ea99"
         return values
     if kind in {"integer", "number"}:
         return node.get("minimum", 0)
     if kind == "string":
         if node.get("pattern", "").startswith(("^RESERVE:", "^POOL:")):
-            return node["pattern"][1:] + UUID
+            return node["pattern"].split(":", 1)[0][1:] + ":" + UUID
         return "a" * node.get("minLength", 1)
     return False if kind == "boolean" else None
 
@@ -84,7 +89,7 @@ class StructureTests(unittest.TestCase):
         self.assertEqual(len(ERROR_ROWS), 23)
 
     def test_rejects_bad_reference_or_open_object_in_formal_graph(self):
-        for invalid in ({"$ref": "#/$defs/Missing"}, {"type": "object"}):
+        for invalid in ({"$ref": "#/$defs/Missing"}, {"type": "object"}, {}, True):
             with self.subTest(invalid=invalid):
                 document = deepcopy(schema())
                 document["$defs"]["Invalid"] = invalid

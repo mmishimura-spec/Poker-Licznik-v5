@@ -136,11 +136,23 @@ DEFS["FundingProvenance"] = tagged("kind", {
     "CORRECTED": "correctionBatchId:U previousRevisionId:U previousFundingId:U? physicalIntentId:U? evidence:EvidenceItemV1[]",
     "RECONSTRUCTED": "controlId:U batchId:U",
 })
-DEFS["FundingEvent"] = obj(
+FUNDING_FIELDS = (
     "fundingId:U playerId:U type:OPENING|REBUY cashReceivedCents:M cashReturnedCents:M reserveUsedCents:M "
-    "allocatedCents:P cashAddedToReserveCents:M issuedChips:IssuedChipCount[] transactionIds:U[] movementIds:U[] "
-    "confirmedAt:UTC? operationIntentId:U? provenance:FundingProvenance"
+    "allocatedCents:P cashAddedToReserveCents:M issuedChips:IssuedChipCount[] transactionIds:U[] movementIds:U[]"
 )
+DEFS["FundingEvent"] = {
+    **obj(FUNDING_FIELDS + " confirmedAt:UTC? operationIntentId:U? provenance:FundingProvenance"),
+    "allOf": [
+        {
+            "if": {"properties": {"provenance": {"properties": {"kind": literal(kind)}}}},
+            "then": {"properties": constraints},
+        }
+        for kind, constraints in (
+            ("ORIGINAL", {"operationIntentId": ref("U"), "confirmedAt": ref("UTC")}),
+            ("RECONSTRUCTED", {"operationIntentId": {"type": "null"}}),
+        )
+    ],
+}
 DEFS["CashControlEvidenceBatch"] = obj(
     "batchId:U cause:CR03|CR04|CR05|CR06|CR08|CR09 kind:RECORD_CORRECTION|FOREIGN_CASH_RETURN "
     "facts:CashControlFact[] references:EvidenceReferenceV1[] assignments:CashControlAssignment[] fundingSessionId:U? "
@@ -154,13 +166,14 @@ RECORDS = {
     "accounts": union(
         *(obj(f"type:={kind} id:U status:ACTIVE|CLOSED createdAt:UTC closedAt:UTC? currency:=PLN",
                ownerId={"type": "null"} if owner is None else ref("U"),
-               accountKey=literal(key) if owner is None else string(pattern=f"^{key}")) for kind, key, owner in (
+               accountKey=literal(key) if owner is None else string(pattern=f"^{key}" + DEFS["U"]["pattern"][1:])) for kind, key, owner in (
                  ("CASH", "CASH:PLN", None), ("OPENING_EQUITY", "OPENING:PLN", None),
                  ("PLAYER_RESERVE", "RESERVE:", True), ("GAME_POOL", "POOL:", True),
              ))
     ),
-    "gameParticipants": obj(
-        "id:U gameId:U playerId:U playerNameSnapshot:Name position:N status:SELECTED|REMOVED createdAt:UTC removedAt:UTC?"
+    "gameParticipants": tagged(
+        "status", {"SELECTED": "removedAt:Null", "REMOVED": "removedAt:UTC"},
+        "id:U gameId:U playerId:U playerNameSnapshot:Name position:N createdAt:UTC",
     ),
     "ledgerEntries": obj("id:U transactionId:U accountId:U signedAmountCents:Nonzero lineNumber:N"),
     "ledgerTransactions": obj(
@@ -179,6 +192,10 @@ RECORDS["players"]["oneOf"][0]["properties"]["archivedAt"] = {"type": "null"}
 RECORDS["players"]["oneOf"][0]["required"].append("archivedAt")
 for record in ("ledgerTransactions", "chipMovements"):
     RECORDS[record]["properties"]["reversalKey"] = ref("K")
+    RECORDS[record]["if"] = {"properties": {"type": literal("REVERSAL")}}
+    RECORDS[record]["then"] = {"required": ["reversalKey"], "properties": {"reversalOf": ref("U")}}
+    RECORDS[record]["else"] = {"not": {"required": ["reversalKey"]}, "properties": {"reversalOf": {"type": "null"}}}
+
 
 
 def schema():
@@ -210,6 +227,9 @@ def validator(name):
 def assert_closed_contracts(document):
     """Catch dangling local references and open object schemas at any depth."""
     Draft202012Validator.check_schema(document)
+    for name, definition in document["$defs"].items():
+        if definition is True or definition == {}:
+            raise ValueError(f"{name}: unrestricted definition")
     work = [document]
     while work:
         node = work.pop()
@@ -289,6 +309,13 @@ DEFS.update({
         ),
     }, "snapshotSchemaVersion:=1 gameId:U sessionId:U gameNumber:P gameDate:Date verification:GameVerification ledgerTransactionIds:U[] chipMovementIds:U[]"),
 })
+operational, historical = DEFS["GameSnapshotV1"]["oneOf"]
+operational["properties"]["participants"].update(minItems=2, maxItems=12)
+historical["properties"].update(
+    fundingEvents={"type": "null"},
+    ledgerTransactionIds=array(ref("U"), maxItems=0),
+    chipMovementIds=array(ref("U"), maxItems=0),
+)
 RECORDS.update({
     "games": obj(
         "id:U sessionId:U gameNumber:P gameDate:Date origin:OPERATIONAL|HISTORICAL status:PREPARATION|IN_PROGRESS|COUNTING|COMPLETED "

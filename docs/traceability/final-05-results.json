@@ -12780,6 +12780,1322 @@
     },
     {
       "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_differing_object_contents_do_not_make_duplicate_ids_unique"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_accounts"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_auditEvents"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_backupHistory"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_cashReconciliations"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_chipInventories"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_chipMovements"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_chipSets"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_deviceTransfers"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_gameDrafts"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_gameParticipants"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_gameRevisions"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_games"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_ledgerEntries"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_ledgerTransactions"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_metadata"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_migrationHistory"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_operationIntents"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_players"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_index_settings"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11LogicalKeysTests.test_logical_references_resolve_and_reject_wrong_typed_target"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11NestedIndexTests.test_all_declared_nested_reference_paths_check_the_corresponding_table"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11NestedIndexTests.test_all_declared_nested_unique_keys_ignore_non_key_data"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_active_slot_is_required_for_pending_intent_and_absent_when_terminal"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AVCheckId"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AcceptedAllocationV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AcceptedSolverStatus"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AllocationChip"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AllocationRow"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AppProcessBinding"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuditEventV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuditPayload"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuditType"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_APP_ROLLBACK_ACTIVATED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_APP_UPDATE_ACTIVATED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BACKUP_EXPORTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BACKUP_FAILED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BACKUP_GENERATED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BACKUP_VERIFIED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BUSINESS_SETTING_CHANGED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_BUY_IN_COMMITTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CARRY_IN_COMMITTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_COUNT_RECORDED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_MISMATCH_DETECTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_MISMATCH_RESOLVED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_RECONCILIATION_COMPLETED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_RECONCILIATION_STARTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_SHORTAGE_REPLENISHED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CASH_WITHDRAWAL_COMMITTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_COLOR_ADDED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_COLOR_ARCHIVED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_EXCHANGE_COMMITTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_INVENTORY_ADJUSTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_INVENTORY_COMPLETED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_INVENTORY_COUNT_RECORDED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_INVENTORY_STARTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_MISMATCH_DETECTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_MISMATCH_RESOLVED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_SET_CREATED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_SET_VERSION_CREATED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_ADDED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_DISABLED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_ENABLED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_FOUND"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_MISSING"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CHIP_STOCK_REMOVED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CORRECTION_CANCELLED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CORRECTION_COMMITTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_CORRECTION_STARTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_DATABASE_INITIALIZED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_DATA_INTEGRITY_FAILED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_DATA_INTEGRITY_RESTORED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_DEVICE_ACTIVATED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_DEVICE_RETIRED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_EMERGENCY_TAKEOVER"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_HISTORICAL_GAME_RECORDED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_HISTORICAL_GAME_VERIFIED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_CANCELLED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_COMMITTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_PHYSICAL_CONFIRMED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_PREPARED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_RECOVERY_AUTHORIZED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_RECOVERY_REQUIRED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_RESOLVED_PARTIAL"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_LEDGER_REVERSAL_COMMITTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_LOCAL_BACKUP_ROTATED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_MIGRATION_COMPLETED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_MIGRATION_FAILED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_MIGRATION_STARTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_OPENING_BALANCE_COMMITTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_PLAYER_ARCHIVED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_PLAYER_CREATED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_PLAYER_REACTIVATED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_PLAYER_RENAMED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_REBUY_COMMITTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_BLOCKED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_COMPLETED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_OBSERVATION_RECORDED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_STARTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_STEP_CANCELLED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_STEP_CONFIRMED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RECOVERY_STEP_PREPARED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_REFUND_COMMITTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RESERVE_TRANSFER_COMMITTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RESTORE_CANCELLED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RESTORE_COMPLETED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RESTORE_FAILED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_RESTORE_STARTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SAFETY_LOCK_ACTIVATED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SAFETY_LOCK_RESOLVED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_CANCELLED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_COUNTING_STARTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_CREATED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_PLAYER_ADDED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_PLAYER_REMOVED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_SETTLED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_SESSION_STARTED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_TRANSFER_CANCELLED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_TRANSFER_LOCKED"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuthorityContext"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuthorityReason"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_AuthorityStatus"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_B"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_BalanceChange"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Bucket"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_BudgetMemory"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_BudgetTime"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_BudgetWork"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_BuildIdentity"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashAssignment"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashCause"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashCompensation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashControlAssignment"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashControlEvidenceBatch"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashControlEvidenceInput"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashControlFact"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashCount"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashCountLine"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashCountLines"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashDenomination"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashMovementPlan"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashObservation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashResolution"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashSourceAllocation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CashTrigger"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipAssignment"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipCompensation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipControlCause"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipCount"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipMovementType"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipSetSnapshot"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ChipTrigger"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Chips"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Ciphertext"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ColorDefinition"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ColorName"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CommonPlan"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ComparisonCoverage"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ContractName"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CorrectionDraft"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CorrectionMode"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CorrectionParticipantProposal"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CorrectionProposalV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Counterpart"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_CountingDraft"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DBICheckId"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DataCompleteness"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Date"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Denomination"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DomainErrorCode"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DomainErrorV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DraftChipCount"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_DraftCount"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ErrorRef"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_EvidenceItemV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_EvidenceReferenceV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FactRef"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FileName"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FileSize"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FinalCount"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FinalTransitionReceipt"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FinancialComparisonSummary"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingBinding"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingClosure"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingCorrectionProposal"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingEvent"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingProof"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingProposal"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingProposalValues"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingProvenance"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingSource"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_GameSnapshotV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_GameVerification"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_H"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_HistoricalBalances"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_HistoricalParticipant"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_HomeBackupV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_HomeSnapshotV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_IV"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_InstallationAuthorityRecordV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_IntentStatus"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_InventoryColorCount"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_InventoryDifference"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_InventoryObservation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_IssuedChipCount"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_IssuedQuantity"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_K"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_LastWrite"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Ledger"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_LedgerTransactionType"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Lock"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_M"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MainTransitionReceipt"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ManualEvidenceV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationCheck"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationCheckId"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationDescriptorV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationKey"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationMismatch"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationProcessBinding"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MigrationValidationResultV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MovementEndpoint"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_MovementPlan"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_N"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Name"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Nonzero"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Null"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ObservationScope"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ObservedCashMovement"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ObservedChipMovement"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_OperationPayload"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_OperationType"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_OperationalParticipant"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_OperationalTotals"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_P"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ParticipantHistory"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PayloadText"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Percent"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PhysicalEffectPlan"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PhysicalObservation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PlannedLine"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PlannedMovement"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PlannedTransaction"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PlayerTarget"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_PreparationDraft"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ProtectedBranch"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_QuantityChange"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_QuickMoney"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RGB"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RankingMetric"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RecoveryAction"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RecoveryAuthorityBinding"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RecoveryResolution"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RecoveryStep"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ReferencedBalance"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ReferencedStock"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RefundChoice"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ResolutionEvidence"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Rev"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RootBackupProjection"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_RootTransition"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_S"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SafeFieldPath"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SafeRecordKey"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SafetyGates"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SafetyLock"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Salt"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Scope"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SelectedObservation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Session"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SettingKey"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SolverBudget"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SolverColor"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_SolverInputV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StandardReceipt"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartExecutionPlanV1"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartPlanPlayer"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartPlanRef"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartProfile"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartRevisions"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StartingMoney"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Status"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StockAction"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StockMovementCount"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StockQuantity"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StockThreshold"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_StoredOutcome"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_T"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_TableName"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Text"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Totals"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_TransitionBinding"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_TransitionStage"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_TransitionStageBeforeFinal"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_True"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_U"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_UTC"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_V"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ValidationIssue"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ValidationRule"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Verification"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_WriterLease"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_Zero"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_accounts"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_auditEvents"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_backupHistory"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_cashReconciliations"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_chipInventories"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_chipMovements"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_chipSets"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_deviceTransfers"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_gameDrafts"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_gameParticipants"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_gameRevisions"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_games"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ledgerEntries"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ledgerTransactions"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_metadata"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_migrationHistory"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_operationIntents"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_players"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_settings"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_historical_snapshot_cannot_contain_operational_references"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_money_and_provenance_fields_have_coupled_structure"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_observation_storage_and_input_select_disjoint_shapes"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_only_reversals_have_a_sparse_reversal_index_key"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_operational_snapshot_requires_two_to_twelve_players"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_primary_and_index_columns_exist_in_respective_shapes"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_transition_envelope_cannot_mix_scope_fields_between_stages"
+    },
+    {
+      "status": "PASS",
       "test": "test_retained.RetainedTests.test_backup_measures_received_json_whitespace_and_unicode_inside_each_record"
     },
     {
@@ -13498,7 +14814,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 241
+    "PASS": 570
   },
   "versionGates": {
     "AuditEventV1": {

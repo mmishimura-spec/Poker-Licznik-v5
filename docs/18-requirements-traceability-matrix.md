@@ -140,3 +140,5 @@ Obowiązuje [36](36-home-consolidation.md), katalog 35-home-active-tests.json; r
 | DEC-551 | Rekonstrukcja i końcowe rozliczenie mają różne dowody i receipt | `test_retained.RetainedTests.test_dec551_audit_stages_require_batch_or_new_observation_and_terminal_receipt`. |
 
 Źródło wyników sprawdzanych w CI i statusów 555 decyzji to [raport maszynowy](traceability/final-05-results.json). Zakres modeli i aktywnego katalogu są śledzone osobno. Szczegółowe mapowanie RTM pozostaje OPEN.
+
+FINAL-05-R1.1 wiąże wykaz strukturalny GAP-001 z testem dla każdego z 19 rekordów, każdego osiągalnego typu i każdego indeksu unikalnego. Wybrane zagnieżdżone FK i klucze zbiorów mają osobne próby dodatnie i ujemne. Zakres i wyniki są w [raporcie R1.1](70-final-05-r1-validation-report.md) oraz [macierzy wykonania](traceability/final-05-r1-results.json).

@@ -2,7 +2,11 @@
 
 Baza `90842ae763d052ce08a8460b63e2f5b37ac60f9a` (`main`). Wersja końcowa to head istniejącego [PR #1](https://github.com/mmishimura-spec/Poker-Licznik-v5/pull/1). Wcześniejszy zweryfikowany przebieg z 215 testami pozostaje w historii w `63f39261fb8c6053fec840ea30d6569da2b0e716`. **FINAL-05 OPEN**, **GAP-001/002/011 OPEN**, **G1 BLOCKED**. Zakres zmian obejmuje narzędzia walidacji, modele testowe, testy, artefakty i dokumentację.
 
-## Wynik
+## Kontynuacja FINAL-05-R1.1
+
+Aktualny przebieg strukturalny sprawdza 19 rekordów i osiągalne definicje zagnieżdżone, klucze, indeksy i wybrane rozstrzygnięte zależności lokalne. Liczby i wyniki tego przebiegu są w [raporcie R1.1](70-final-05-r1-validation-report.md) oraz [danych odtwarzalnych](traceability/final-05-r1-results.json). GAP-001 pozostaje OPEN do pełnej walidacji semantycznej.
+
+## Wynik przed R1.1
 
 Wykonano **241 testów, 241 PASS, 0 FAIL, 0 pominiętych**. Zachowano wszystkie 215 wcześniejszych przypadków. Elastyczne fixtures zmieniono tylko tam, gdzie rozstrzygnięty kontrakt wymaga dodatkowego obowiązkowego pola. Uruchomiono m.in. porównanie serializacji z Node.js, test kryptograficzny AES-256-GCM i fault injection z dwoma połączeniami SQLite. [Indywidualne wyniki](traceability/final-05-results.json).
 

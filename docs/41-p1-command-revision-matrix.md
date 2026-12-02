@@ -42,13 +42,13 @@ B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klas
 | CHIP_CONTROL_START | inventoryId:U,sessionId:U?,versionId:U,trigger:ControlTrigger | R | chipInventories |
 | CHIP_COUNT_RECORD | inventoryId:U,observationId:U,counts:InventoryColorCount[],reason:T? | R | chipInventories |
 | CHIP_CONTROL_RESOLVE | inventoryId:U,reason:T | R* | chipInventories |
-| INTENT_CONFIRM | intentId:U,observation:PhysicalObservation | R | operationIntents |
+| INTENT_CONFIRM | intentId:U,observation:PhysicalObservationInput | R | operationIntents |
 | INTENT_COMMIT | intentId:U | B* | operationIntents + plan tables |
 | INTENT_CANCEL | intentId:U,reason:T | R | operationIntents |
 | RECOVERY_AUTHORIZE | intentId:U,reason:T | R | operationIntents |
-| RECOVERY_OBSERVE | intentId:U,scope:Scope,observation:PhysicalObservation | R | operationIntents |
+| RECOVERY_OBSERVE | intentId:U,scope:Scope,observation:PhysicalObservationInput | R | operationIntents |
 | RECOVERY_STEP_PREPARE | intentId:U,stepId:U,action:RecoveryAction,reason:T | R | operationIntents |
-| RECOVERY_STEP_CONFIRM | intentId:U,stepId:U,observation:PhysicalObservation | R | operationIntents |
+| RECOVERY_STEP_CONFIRM | intentId:U,stepId:U,observation:PhysicalObservationInput | R | operationIntents |
 | RECOVERY_STEP_CANCEL | intentId:U,stepId:U,reason:T | R | operationIntents |
 | RECOVERY_RESOLVE | intentId:U,action:RecoveryResolution,selectedObservations:SelectedObservation[],reason:T | B* | operationIntents + plan tables |
 | SETTING_CHANGE | key:SettingKey,value:SettingValue,expectedSettingRevision:N | B/T | settings |

@@ -60,7 +60,8 @@ DEFS.update({
     }),
     "FinalCount": obj("participantId:U counts:ChipCount[]"),
     "RefundChoice": obj("fundingId:U action:REFUND|KEEP"),
-    "FundingClosure": obj("fundingId:U action:REFUND|KEEP refundedCashCents:M transactionIds:U[] movementIds:U[]"),
+    "FundingClosure": tagged("action", {"REFUND": "refundedCashCents:M", "KEEP": "refundedCashCents:=0"},
+                             "fundingId:U transactionIds:U[] movementIds:U[]"),
     "StockAction": choice("STOCK_ADD STOCK_REMOVE STOCK_DISABLE STOCK_ENABLE STOCK_MISSING STOCK_FOUND"),
     "StockMovementCount": obj("colorId:U quantity:P source:MovementEndpoint destination:MovementEndpoint"),
     "PlannedLine": obj("entryId:U accountId:U signedAmountCents:Nonzero lineNumber:N"),
@@ -96,16 +97,18 @@ RECORDS["gameDrafts"] = tagged("state", {
 CASH_MOVE = "direction:CASH_IN|CASH_OUT amountCents:P playerId:U? fundingId:U?"
 CHIP_MOVE = "colorId:U chipSetVersionId:U denominationCents:Denomination quantity:P source:MovementEndpoint destination:MovementEndpoint playerId:U?"
 MOVE_ORIGIN = {"PLANNED": "movementPlanId:U reason:T?", "UNPLANNED": "movementPlanId:Null reason:T"}
+OBSERVATION_FIELDS = (
+    "observationId:U observedAt:UTC cashInCents:M? cashOutCents:M? chipMovements:ObservedChipMovement[]? "
+    "cashMovements:ObservedCashMovement[]? confirmedByOperator:B reason:T? effect:FULL|PARTIAL|NONE|UNKNOWN"
+)
 DEFS.update({
     "CashMovementPlan": obj(f"movementPlanId:U {CASH_MOVE}"),
     "MovementPlan": obj(f"movementPlanId:U {CHIP_MOVE}"),
     "PhysicalEffectPlan": obj("cashInCents:M cashOutCents:M cashMovements:CashMovementPlan[] chipMovements:MovementPlan[]"),
     "ObservedCashMovement": tagged("kind", MOVE_ORIGIN, f"observationMovementId:U {CASH_MOVE}"),
     "ObservedChipMovement": tagged("kind", MOVE_ORIGIN, f"observationMovementId:U {CHIP_MOVE}"),
-    "PhysicalObservation": obj(
-        "observationId:U observedAt:UTC cashInCents:M? cashOutCents:M? chipMovements:ObservedChipMovement[]? "
-        "cashMovements:ObservedCashMovement[]? confirmedByOperator:B reason:T? effect:FULL|PARTIAL|NONE|UNKNOWN"
-    ),
+    "PhysicalObservationInput": obj(OBSERVATION_FIELDS),
+    "PhysicalObservation": obj(OBSERVATION_FIELDS + " dataGenerationId:U technicalRevision:N"),
     "Scope": tagged("kind", {"ORIGINAL": "", "STEP": "stepId:U"}, "intentId:U"),
     "SelectedObservation": obj("scope:Scope observationId:U"),
     "RecoveryAction": choice("FINISH REVERSE_PHYSICAL"),
@@ -145,3 +148,8 @@ RECORDS["operationIntents"] = obj(
     "fundingClosures:FundingClosure[] resolutionType:RecoveryResolution? resolutionReason:T? createdAt:UTC confirmedAt:UTC? resolvedAt:UTC?"
 )
 RECORDS["operationIntents"]["properties"]["activeSlot"] = literal("ACTIVE")
+RECORDS["operationIntents"].update({
+    "if": {"properties": {"status": choice("PREPARED PHYSICAL_CONFIRMED RECOVERY_REQUIRED")}},
+    "then": {"required": ["activeSlot"]},
+    "else": {"not": {"required": ["activeSlot"]}},
+})

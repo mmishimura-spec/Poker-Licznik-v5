@@ -11,6 +11,7 @@ sys.dont_write_bytecode = True
 import contracts
 from evidence import evidence
 from schemas import ROOT, schema
+from structure_r11 import structural_evidence
 
 
 class Capture(unittest.TextTestResult):
@@ -64,7 +65,11 @@ def main():
         raise RuntimeError("The test result count does not match the test runner")
     report = evidence(rows)
     report_json = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    structural_report = structural_evidence(rows)
     artifacts = {
+        ROOT / "docs/traceability/final-05-r1-results.json": json.dumps(
+            structural_report, ensure_ascii=False, indent=2, sort_keys=True
+        ) + "\n",
         ROOT / "docs/traceability/final-05-results.json": report_json,
         ROOT / "spec/schemas/final-05.schema.json": schema_json(schema()),
     }

@@ -2,7 +2,6 @@
 
 from collections import Counter, defaultdict
 from decimal import Decimal
-import re
 import unicodedata
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -13,17 +12,16 @@ from capacity import limit_errors, measure
 from coins import stock_errors
 from controls import cash_control_errors, chip_control_errors
 from funding import stored_funding_errors
+from record_links import nested_link_errors
 from versions import gate_error
-from schemas import DOCS, RECORDS, SAFE, validator
+from schemas import RECORDS, SAFE, validator
+from structure_r11 import CATALOG
 
 # The PK and index names come directly from the current model, not the historical schema.
-INDEXES = {}
-for match in re.finditer(r"^### \d+\. (\w+)\n[\s\S]*?^Indeksy: `([^\n]+)`",
-                         (DOCS / "21-database-integrity-and-data-model.md").read_text(encoding="utf-8"), re.MULTILINE):
-    table, definition = match.groups()
-    indexes = definition.split(", ")
-    INDEXES[table] = (indexes[0], tuple(tuple(key.strip("[]").split("+")) for key in
-                                       (part[1:] for part in indexes[1:] if part.startswith("&"))))
+INDEXES = {
+    table: (indexes[0], tuple(tuple(key[1:].strip("[]").split("+")) for key in indexes[1:] if key.startswith("&")))
+    for table, indexes in CATALOG.items()
+}
 
 
 def normalize_name(name):
@@ -370,6 +368,17 @@ def history_errors(before, after):
                     yield ("cash_history_changed", field)
 
 
+def index_errors(table, rows):
+    pk, keys = INDEXES[table]
+    if len(same_index(rows, pk)) != len(rows):
+        yield ("V3", "duplicate_primary", table, pk)
+    for fields in keys:
+        projected = [tuple(row.get(field) for field in fields) for row in rows]
+        present = [key for key in projected if None not in key]
+        if duplicated(present):
+            yield ("V3", "duplicate_index", table, fields)
+
+
 def check_database(data, *, snapshot=False, local=None):
     """Yield labelled errors; never substitute an unknown field or silently reset."""
     if set(data) != RECORDS.keys():
@@ -389,18 +398,14 @@ def check_database(data, *, snapshot=False, local=None):
     if not shapes_ok:
         return
     idx = {table: same_index(rows, INDEXES[table][0]) for table, rows in data.items()}
-    for table, (pk, keys) in INDEXES.items():
-        if len(idx[table]) != len(data[table]):
-            yield ("V3", "duplicate_primary", table, pk)
-        for fields in keys:
-            projected = [tuple(row.get(field) for field in fields) for row in data[table]]
-            present = [key for key in projected if None not in key]
-            if duplicated(present):
-                yield ("V3", "duplicate_index", table, fields)
+    for table, rows in data.items():
+        yield from index_errors(table, rows)
         for offset, row in enumerate(data[table]):
             for error in check_per_record(table, row, idx):
                 yield ("V2", error, table, offset)
     for error in audit_relation_errors(data["auditEvents"], idx):
+        yield ("V3", *error)
+    for error in nested_link_errors(data, idx):
         yield ("V3", *error)
     for error in reference_errors(data, idx):
         yield ("V3", *error)
