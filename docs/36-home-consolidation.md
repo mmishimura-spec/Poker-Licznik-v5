@@ -25,3 +25,5 @@ Obowiązuje [37](37-home-implementation-readiness.md). P1: GAP001/002/011, P2: G
 [38](38-p1-audit-variants.md), [39](39-p1-revisions-locks-capacity.md), [40](40-p1-settings-errors-commands.md). Szczegóły projektowe nie zastępują zatwierdzonych decyzji; GAP001/002/011 OPEN.
 
 [41](41-p1-command-revision-matrix.md): katalog poleceń i macierz P1-B (projekt). DEC-519–524 obowiązują.
+
+[42](42-p1-write-safety.md): propozycje domknięcia idempotencji, przejść uprawnień i pojemności. Wymagają akceptacji; G1 BLOCKED.
