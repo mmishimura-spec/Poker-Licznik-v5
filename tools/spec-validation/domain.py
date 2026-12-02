@@ -7,10 +7,13 @@ import unicodedata
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from audit import receipt_errors
+from audit_relations import audit_relation_errors
 from authority import local_errors, root_errors
 from capacity import limit_errors, measure
+from coins import stock_errors
 from controls import cash_control_errors, chip_control_errors
 from funding import stored_funding_errors
+from versions import gate_error
 from schemas import DOCS, RECORDS, SAFE, validator
 
 # The PK and index names come directly from the current model, not the historical schema.
@@ -339,6 +342,23 @@ def history_errors(before, after):
         new = same_index(after[table], "id")
         if any(new.get(key) != row for key, row in old.items()):
             yield ("DBI-30", table)
+    after_intents = same_index(after["operationIntents"], "id")
+    for row in before["operationIntents"]:
+        current = after_intents.get(row["id"])
+        if row["status"] in {"COMMITTED", "CANCELLED", "RESOLVED_PARTIAL"} and current != row:
+            yield ("FC-09", row["id"])
+        elif row["status"] not in {"COMMITTED", "CANCELLED", "RESOLVED_PARTIAL"}:
+            fields = ("plan", "payload", "operationType", "createdAt", "planHash", "idempotencyKey", "dataGenerationId", "authorityEpoch")
+            if current is None or any(current[field] != row[field] for field in fields):
+                yield ("NC-I11", row["id"])
+            if current is not None:
+                if current["observations"][:len(row["observations"])] != row["observations"]:
+                    yield ("NC-I12", row["id"])
+                steps = current["recoverySteps"]
+                for i, step in enumerate(row["recoverySteps"]):
+                    if (i >= len(steps) or step["stepId"] != steps[i]["stepId"] or step["plannedEffect"] != steps[i]["plannedEffect"]
+                        or steps[i]["observations"][:len(step["observations"])] != step["observations"]):
+                        yield ("NC-I12", step["stepId"])
     after_controls = same_index(after["cashReconciliations"], "id")
     for row in before["cashReconciliations"]:
         if row["id"] not in after_controls:
@@ -380,10 +400,14 @@ def check_database(data, *, snapshot=False, local=None):
         for offset, row in enumerate(data[table]):
             for error in check_per_record(table, row, idx):
                 yield ("V2", error, table, offset)
+    for error in audit_relation_errors(data["auditEvents"], idx):
+        yield ("V3", *error)
     for error in reference_errors(data, idx):
         yield ("V3", *error)
     for error in ledger_errors(data, idx):
         yield ("V4", error)
+    for error in stock_errors(data["chipMovements"], idx["chipMovements"]):
+        yield ("V4", *error)
     for error in stored_funding_errors(data, idx):
         yield ("V6", *error)
     if any(data.values()) and len(data["metadata"]) != 1:
@@ -391,6 +415,8 @@ def check_database(data, *, snapshot=False, local=None):
     if not data["metadata"]:
         return
     root = data["metadata"][0]
+    if gate_error("RootRecord", root):
+        yield ("V1", "unknown_schema")
     accounts = data["accounts"]
     if sum(row["type"] == "CASH" for row in accounts) != 1:
         yield ("V6", "DBI-02")
@@ -398,8 +424,10 @@ def check_database(data, *, snapshot=False, local=None):
     if reserves != Counter({player["id"]: 1 for player in data["players"]}):
         yield ("V6", "DBI-03")
     games = [row for row in data["games"] if row["origin"] == "OPERATIONAL"]
-    created_sessions = {row["payload"]["session"]["sessionId"] for row in data["auditEvents"]
-                        if row["payload"]["action"] == "SESSION_CREATED"}
+    created = [row["payload"]["session"] for row in data["auditEvents"] if row["payload"]["action"] == "SESSION_CREATED"]
+    created_sessions = {row["sessionId"] for row in created}
+    if len(created) != len(created_sessions) or len({row["gameId"] for row in created}) != len(created):
+        yield ("V6", "DBI-22", "session_id_reused")
     live_sessions = {row["sessionId"] for row in games}
     pools = Counter(row["ownerId"] for row in accounts if row["type"] == "GAME_POOL")
     if pools != Counter({session: 1 for session in created_sessions | live_sessions}):
@@ -451,7 +479,7 @@ def check_snapshot(snapshot, supported_schema_versions, environment):
     if not validator("HomeSnapshotV1").is_valid(snapshot):
         yield ("V1", "snapshot")
         return
-    if snapshot["schemaVersion"] not in supported_schema_versions:
+    if gate_error("HomeSnapshotV1", snapshot) or snapshot["schemaVersion"] not in supported_schema_versions:
         yield ("V1", "unknown_schema")
     if snapshot["environment"] != environment:
         yield ("V4", "DBI-26")

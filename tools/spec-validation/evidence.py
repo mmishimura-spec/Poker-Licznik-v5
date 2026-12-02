@@ -6,22 +6,25 @@ import json
 from audit import AUDIT_ROWS
 from capacity import COUNT_LIMIT, DEPTH_LIMIT, FAMILIES, FILE_LIMIT, NONE_OVERHEAD, PASSWORD_NONE_MAX, PASSWORD_OVERHEAD, RECORD_LIMIT, password_size
 from commands import COMMAND_ROWS, WRITE_MATRIX
+from closure_paths import CLOSURE_PATHS
+from versions import GATES
 from domain import INDEXES
 from schemas import DOCS, RECORDS
 
-BASE = "7841a09b7c6ea67d2fd0422ebff88105c369ddce"
+BASE = "90842ae763d052ce08a8460b63e2f5b37ac60f9a"
+PREVIOUS_EVIDENCE = "63f39261fb8c6053fec840ea30d6569da2b0e716"
 GAP_FINDINGS = (
-    "Schematy strukturalne są wykonywalne. Brakuje pełnych zależności historycznych i semantyki DBI/NC-I, w tym trwałego dowodu zamknięcia finansowania bez intentu.",
-    "Brak udowodnionej atomowej ścieżki bezfizycznego zamknięcia finansowania i pełnych symulacji wszystkich warunkowych zapisów oraz read set.",
+    "Schematy strukturalne są wykonywalne. Brakuje pełnych zależności historycznych i semantyki DBI/NC-I,. DEC-554 rozstrzyga trwałe źródło zamknięcia.",
+    "Testy DEC-554 obejmują awarie transakcji modelowych. Pozostałe warunkowe ścieżki wymagają pełnych read set i wykonania.",
     "Sprawdzono checksum dokładnego payloadu i testową obudowę AES-GCM. Pozostałe zachowane domeny hashy i wektory nie zostały ocenione.",
     "Generator PCG32 i jego wektory pozostają do oceny.",
     "Fixtures użyte przez walidator obejmują wybrane scenariusze. Pełny katalog fixtures nie ma wykonanych testów.",
     "GOLDEN pozostaje bez zmian. Nie wykonano niezależnego audytu wszystkich oczekiwań i regresji.",
-    "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 553 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
+    "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 555 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
     "Potwierdzono 596 ID, 28 wariantów i 621 historycznych ID. Dowody modelowe nie obejmują całego katalogu.",
-    "Opisano niespójność ścieżek zamknięcia finansowania. Pełny niezależny audyt dokumentów pozostaje otwarty.",
+    "Zaktualizowano zależne kontrakty po DEC-554/555. Pełny niezależny audyt dokumentów pozostaje otwarty.",
     "Pakiety i istniejące kryteria gotowości pozostają otwarte. Nie ukończono pełnego planu zadań wdrożeniowych.",
-    "Zmierzono format i granice oraz przetestowano preflight przekazanych obrazów. Brak kompletnego generatora legalnych i terminalnych obrazów, w tym bezfizycznego KEEP.",
+    "Zmierzono format i granice oraz przetestowano preflight przekazanych obrazów. Zmierzono pełne 19-tabelowe kształty DEC-554. Brak kompletnego generatora wszystkich legalnych obrazów terminalnych.",
     "Brak wyboru i walidacji hostingu TEST/PROD.",
     "Mapowanie źródeł i zgodność identyfikatorów nie ustalają równoważności semantycznej testów i wymagań.",
     "Nie dostarczono pełnych danych i niezależnych oczekiwań dla 17 regresji v4.",
@@ -29,6 +32,14 @@ GAP_FINDINGS = (
 
 # These are scoped claims, each linked to an actually executed assertion.
 RULE_EVIDENCE = {
+    "DEC-143": ("PARTIAL", "Wykryto ponowne użycie sessionId w zachowanej historii; faktyczne przydzielanie numeru wymaga pełnej symulacji.",
+                "test_retained.RetainedTests.test_restored_branch_session_identity_never_reused"),
+    "DEC-550": ("PARTIAL", "Sprawdzono zamknięte krawędzie, odwrócenie i ujemny zapas; rzeczywiste preconditions każdej operacji nadal wymagają dowodów.",
+                "test_retained.RetainedTests.test_dec550_exact_movement_edges_and_reversal"),
+    "DEC-554": ("PARTIAL", "Źródło i kopia audytowa zostały rozdzielone; rollback nie pozostawia części zamknięć, stanów lub dowodów.",
+                "test_continuation.ClosureAtomicityTests.test_record_only_closure_rollback_includes_roster_and_audit"),
+    "DEC-555": ("PARTIAL", "Aktualna migawka przechodzi V6 modelu bez fikcyjnej migracji; niewspierany numer blokuje odczyt.",
+                "test_continuation.VersionTests.test_clean_baseline_backup_requires_no_fictional_migration"),
     "DEC-111": ("PASS", "Rozliczenie blokuje zamiana kolorów nawet przy identycznej wartości puli.",
                 "test_domain.DomainTests.test_settlement_different_colors_equal_total_and_unknown_zero_are_rejected"),
     "DEC-450": ("PARTIAL", "Migawka obejmuje dokładnie 19 tabel, a wersję, ROOT i środowisko sprawdza model importu.",
@@ -82,23 +93,25 @@ def evidence(execution):
     historical = read("traceability/test-catalog.json")["tests"]
     old_review = {row["id"]: row for row in read("traceability/final-05a-decision-review.json")["rows"]}
     registry = read("traceability/decisions.json")["decisions"]
+    index = {row["decisionId"]: row for row in read("traceability/decision-home-index.json")["decisions"]}
     gaps = read("traceability/gaps.json")["gaps"]
     original = read("traceability/p1-final-review.json")
     audit_mapping = {row["action"]: row for row in original["auditActions"]}
     record_mapping = {row["table"]: row for row in original["tables"]}
     variant_count = sum(len(row["variants"]) for row in active)
-    if {len(active), variant_count, len(historical), len(registry), len(gaps)} != {596, 28, 621, 553, 14}:
+    if {len(active), variant_count, len(historical), len(registry), len(gaps)} != {596, 28, 621, 555, 14}:
         raise ValueError("Unexpected catalog counts")
     for rows in (active, historical, registry, gaps):
         if len({row["id"] for row in rows}) != len(rows):
             raise ValueError("Duplicate catalog ID")
-    if len(old_review) != len(registry) or set(old_review) != {row["id"] for row in registry}:
-        raise ValueError("Decision registry and baseline review are out of sync")
+    registry_ids = {row["id"] for row in registry}
+    if set(index) != registry_ids or registry_ids - set(old_review) != {"DEC-554", "DEC-555"}:
+        raise ValueError("Decision registry and review inventories are out of sync")
 
     decisions = []
     for decision in registry:
         key = decision["id"]
-        prior = old_review[key]
+        prior = old_review.get(key, {"supersededBy": index[key]["supersededBy"], "module": index[key]["candidateModule"]})
         reviewed = RULE_EVIDENCE.get(key)
         result = "NOT_EVALUATED"
         proof = []
@@ -127,6 +140,15 @@ def evidence(execution):
     decision_counts = Counter(row["result"] for row in decisions)
     return {
         "baseCommit": BASE,
+        "previousEvidenceCommit": PREVIOUS_EVIDENCE,
+        "continuation": {
+            "B01": {"decision": "DEC-554", "contractResolution": "CLOSED", "fullAcceptance": "NOT_EVALUATED",
+                    "sources": ["docs/38-p1-audit-variants.md", "docs/58-p1-final-approved-contracts.md",
+                                "docs/62-final-03-atomic-write-and-recovery-contracts.md"]},
+            "B02": {"decision": "DEC-555", "contractResolution": "CLOSED", "fullAcceptance": "NOT_EVALUATED",
+                    "ownerConfirmationCommit": BASE, "source": "docs/61-final-02-root-history-and-backup-contracts.md"},
+        },
+        "versionGates": {key: {"field": gate.field, "policy": gate.policy} for key, gate in GATES.items()},
         "final05": "OPEN",
         "g1": "BLOCKED",
         "acceptance": "NOT_EVALUATED",
@@ -136,6 +158,7 @@ def evidence(execution):
                                   uniqueIndexes=INDEXES[name][1], sourceAssessment=record_mapping[name]["review"])
                     for name in sorted(RECORDS)],
         "commands": [record_result("command", cmd, "command", writeBaseline=WRITE_MATRIX[cmd],
+                                   formalClosurePaths=CLOSURE_PATHS.get(cmd),
                                    structuralCoverage="EMPTY_REGISTERED_ADAPTER_CATALOG" if cmd == "MIGRATION" else "REQUEST_SHAPE")
                      for cmd, *_ in COMMAND_ROWS],
         "auditActions": [record_result("audit", action, "audit", eventType=kind, condition=condition,
@@ -157,19 +180,9 @@ def evidence(execution):
             "families": [{"family": family, "stagesInChecklist": sorted(stages), "proofOfCompleteness": "NOT_EVALUATED"}
                          for family, stages in FAMILIES.items()],
         },
-        "blockers": [
-            {
-                "id": "FUNDING-CLOSURE-WITHOUT-INTENT",
-                "sources": ["docs/58-p1-final-approved-contracts.md#1", "docs/60-final-02-operation-and-control-contracts.md#3",
-                            "docs/62-final-03-atomic-write-and-recovery-contracts.md#1"],
-                "details": "Legalne ewidencyjne REMOVE/CANCELLATION bez intentu wymagają trwałego dowodu fundingId/REFUND/KEEP. "
-                           "Zadeklarowane fundingClosures znajduje się w operationIntents, a obowiązujące payloady audytu nie mają tej relacji.",
-            },
-            {
-                "id": "RETAINED-SCHEMA-VERSION",
-                "sources": ["docs/61-final-02-root-history-and-backup-contracts.md#2", "docs/67-final-05-semantic-close.md#1"],
-                "details": "Brak katalogu historycznych deskryptorów dla kształtu sprzed DEC-553. "
-                           "Import wymaga jawnie obsługiwanej wersji, bez przebudowy historycznych hashy.",
-            },
+        "acceptanceOutstanding": [
+            {"id": "SEMANTIC-COVERAGE", "details": "Brak dowodu V0–V6 dla wszystkich zależności, wszystkich 86 akcji i pełnej macierzy 56 poleceń."},
+            {"id": "TERMINAL-IMAGES", "details": "Brak generatora wszystkich legalnych obrazów, w tym złożonych interakcji korekta/recovery/backup."},
+            {"id": "RTM", "details": "Pełna indywidualna weryfikacja decyzji oraz mapowanie katalogu testów nadal otwarte."},
         ],
     }

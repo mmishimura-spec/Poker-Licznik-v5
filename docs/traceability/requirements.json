@@ -676,5 +676,41 @@
       "evidenceRefs": [],
       "mappingVerified": false
     }
+  ],
+  "final05ModelEvidence": [
+    {
+      "decisions": [
+        "DEC-554"
+      ],
+      "requirements": [
+        "REQ-FIN-011",
+        "REQ-FIN-012",
+        "REQ-HOM-AUD",
+        "REQ-HOM-DB"
+      ],
+      "tests": [
+        "test_continuation.ClosureTests",
+        "test_continuation.ClosureAtomicityTests",
+        "test_retained.RetainedTests"
+      ],
+      "verifiedScope": "Tylko reguły zamknięć, deklaracje kształtów, atomowość i pojemność badanych obrazów.",
+      "status": "PARTIAL"
+    },
+    {
+      "decisions": [
+        "DEC-555"
+      ],
+      "requirements": [
+        "REQ-HOM-DB",
+        "REQ-HOM-MIG",
+        "REQ-HOM-BK",
+        "REQ-HOM-ERR"
+      ],
+      "tests": [
+        "test_continuation.VersionTests"
+      ],
+      "verifiedScope": "Bramy wersji, pusty katalog adapterów i odrzucanie nieobsługiwanej kopii.",
+      "status": "PARTIAL"
+    }
   ]
 }

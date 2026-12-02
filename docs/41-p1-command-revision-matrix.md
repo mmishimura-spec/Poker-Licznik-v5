@@ -46,7 +46,7 @@ B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klas
 | INTENT_COMMIT | intentId:U | B* | operationIntents + plan tables |
 | INTENT_CANCEL | intentId:U,reason:T | R | operationIntents |
 | RECOVERY_AUTHORIZE | intentId:U,reason:T | R | operationIntents |
-| RECOVERY_OBSERVE | intentId:U,scope:ObservationScope,observation:PhysicalObservation | R | operationIntents |
+| RECOVERY_OBSERVE | intentId:U,scope:Scope,observation:PhysicalObservation | R | operationIntents |
 | RECOVERY_STEP_PREPARE | intentId:U,stepId:U,action:RecoveryAction,reason:T | R | operationIntents |
 | RECOVERY_STEP_CONFIRM | intentId:U,stepId:U,observation:PhysicalObservation | R | operationIntents |
 | RECOVERY_STEP_CANCEL | intentId:U,stepId:U,reason:T | R | operationIntents |
@@ -150,6 +150,8 @@ DEC-536 zatwierdzone: mapowanie etapów w 43 §6. Standardowe operacje nadal jed
 DEC-536: 7 rodzajów przejść, 14 przypisań do istniejących akcji zweryfikowanych mechanicznie; [44 §2](44-p1-staged-receipts-and-validation.md). Otwarta ścieżka importu transferowego do RECOVERY_PENDING przed ACTIVATE; nie deklarować pełnego pokrycia. Klasy rewizji per commit, nie per całe przejście.
 
 Projekt unii RESTORE i bootstrap authority w [45 §1–3](45-p1-contract-completion-review.md); bez nowego dyskryminatora type. Nie traktować niezatwierdzonej propozycji jako finalnego kontraktu.
+
+RECOVERY_OBSERVE używa unii Scope z 59 §1.2. STEP wskazuje dokładny stepId, a intentId wewnątrz scope jest zgodne z kopertą. Audyt ma skrócony ORIGINAL/STEP i identyfikator obserwacji unikalny w intencie.
 
 DEC-537–539: obowiązują 46 §1–4; RECOVERY_OBSERVE/INTENT_CONFIRM/RECOVERY_STEP_CONFIRM przyjmują szczegółowe obserwacje gotówki; plan silnika obejmuje CashMovementPlan. Klasa faktycznego commita bez zmian.
 

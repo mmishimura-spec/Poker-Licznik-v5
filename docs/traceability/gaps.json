@@ -44,7 +44,8 @@
         "docs/67-final-05-semantic-close.md",
         "docs/69-final-05-validation-report.md",
         "docs/traceability/final-05-results.json"
-      ]
+      ],
+      "continuationAssessment": "B01/B02 rozstrzygnięte. Pełne DBI/NC-I i dowody dla wszystkich wariantów rekordów nadal wymagane."
     },
     {
       "id": "GAP-002",
@@ -87,7 +88,8 @@
         "docs/67-final-05-semantic-close.md",
         "docs/69-final-05-validation-report.md",
         "docs/traceability/final-05-results.json"
-      ]
+      ],
+      "continuationAssessment": "Zbadano źródło DEC-554, atomowy rollback, retry i generację. Brak pełnego modelu wszystkich warunkowych zapisów 56 poleceń."
     },
     {
       "id": "GAP-003",
@@ -193,7 +195,8 @@
         "docs/67-final-05-semantic-close.md",
         "docs/69-final-05-validation-report.md",
         "docs/traceability/final-05-results.json"
-      ]
+      ],
+      "continuationAssessment": "Zmierzono raportowane obudowy, pełne pola zamknięcia i odbierane bajty. Generator i dowód kompletności wszystkich legalnych obrazów nadal wymagane."
     },
     {
       "id": "GAP-012",

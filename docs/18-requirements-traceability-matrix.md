@@ -129,3 +129,14 @@ Obowiązuje [36](36-home-consolidation.md), katalog 35-home-active-tests.json; r
 
 ## Aktualizacja gotowości
 [37](37-home-implementation-readiness.md) obowiązuje. DEC511 pozostaje w mocy.
+
+## Kontynuacja FINAL-05 — dowody modeli
+
+| Decyzja | Reguła i zakres | Dowód wykonywalny |
+|---|---|---|
+| DEC-554 / FC-01–14 | Komplet zamknięć per uczestnik/sesja, źródło audytowe lub terminalny intent, jedna tożsamość w gałęzi | `test_continuation` sprawdza dowody, kontrolę powtórzeń i awarie transakcji. `test_retained` sprawdza rozmiar dwóch obrazów i aktualność kontroli. |
+| DEC-555 / NC-I01, NC-I23 | Pierwsza baza bez fikcyjnej migracji, odrębne katalogi wersji i odrzucanie nieznanych trwałych kształtów | `test_continuation.VersionTests` sprawdza wszystkie 24 pola wersji i walidację pełnej kopii. Potwierdzenie właściciela zapisano w commicie `90842ae`. |
+| DEC-550 / DBI-15, DBI-19 | Zatwierdzone krawędzie, dokładne odwrócenie i brak ujemnych ilości na końcu commita | `test_retained.RetainedTests.test_dec550_exact_movement_edges_and_reversal`. |
+| DEC-551 | Rekonstrukcja i końcowe rozliczenie mają różne dowody i receipt | `test_retained.RetainedTests.test_dec551_audit_stages_require_batch_or_new_observation_and_terminal_receipt`. |
+
+Źródło wyników sprawdzanych w CI i statusów 555 decyzji to [raport maszynowy](traceability/final-05-results.json). Zakres modeli i aktywnego katalogu są śledzone osobno. Szczegółowe mapowanie RTM pozostaje OPEN.

@@ -1,0 +1,87 @@
+"""Cross-check retained audit references and same-commit effects in the model."""
+
+from collections import defaultdict
+
+STRICT_REFERENCES = {
+    "playerId": "players",
+    "controlId": "cashReconciliations",
+    "cashReconciliationId": "cashReconciliations",
+    "inventoryId": "chipInventories",
+    "chipInventoryId": "chipInventories",
+    "migrationId": "migrationHistory",
+    "intentId": "operationIntents",
+    "originalTransactionId": "ledgerTransactions",
+    "reversalTransactionId": "ledgerTransactions",
+}
+EFFECT_TABLES = {"transactionIds": "ledgerTransactions", "movementIds": "chipMovements"}
+
+
+def audit_relation_errors(events, indexes):
+    effects = defaultdict(list)
+    for event in events:
+        effects[event["dataGenerationId"], event["technicalRevision"]].append(event)
+    for event in events:
+        pay = event["payload"]
+        action = pay["action"]
+        for field, table in STRICT_REFERENCES.items():
+            value = pay.get(field)
+            if value is not None and value not in indexes[table]:
+                yield ("DBI-12", event["id"], field)
+        if event["operationIntentId"] is not None and event["operationIntentId"] not in indexes["operationIntents"]:
+            yield ("DBI-12", event["id"], "operationIntentId")
+        for field in ("playerId", "intentId"):
+            envelope = "operationIntentId" if field == "intentId" else field
+            if pay.get(field) is not None and pay[field] != event[envelope]:
+                # PLAYER and intent are optional envelope context except for action families
+                # where the normative projection already binds them (DEC-554 checks separately).
+                if event[envelope] is not None:
+                    yield ("audit_context_mismatch", event["id"], field)
+
+        for schema_field, table in EFFECT_TABLES.items():
+            nested = "ledger" if schema_field == "transactionIds" else "chips"
+            ids = pay.get(schema_field, pay.get(nested, {}).get(schema_field, []))
+            if len(set(ids)) != len(ids):
+                yield ("audit_effect_duplicate", event["id"], schema_field)
+            for identity in ids:
+                effect = indexes[table].get(identity)
+                if effect is None:
+                    yield ("DBI-12", event["id"], schema_field)
+                elif action in {"SESSION_PLAYER_REMOVED", "SESSION_CANCELLED", "SESSION_SETTLED", "BUY_IN_COMMITTED",
+                                "REBUY_COMMITTED", "INTENT_COMMITTED", "INTENT_RESOLVED_PARTIAL", "CORRECTION_COMMITTED"}:
+                    if effect["businessRevision"] != event["businessRevision"]:
+                        yield ("audit_effect_wrong_commit", event["id"], schema_field)
+        if action == "RECOVERY_OBSERVATION_RECORDED":
+            intent = indexes["operationIntents"].get(pay["intentId"])
+            if intent:
+                originals = intent["observations"]
+                steps = (row for step in intent["recoverySteps"] for row in step["observations"])
+                candidates = originals if pay["scope"] == "ORIGINAL" else steps
+                if sum(row["observationId"] == pay["observationId"] for row in candidates) != 1:
+                    yield ("audit_recovery_observation_scope", event["id"])
+        if action == "CASH_MISMATCH_RESOLVED":
+            control = indexes["cashReconciliations"].get(pay["controlId"])
+            if control is None:
+                continue
+            observed = {row["observationId"]: row for row in control["observations"]}
+            observation = observed.get(pay["observationId"])
+            if observation is None:
+                yield ("DBI-12", event["id"], "observationId")
+            if pay["stage"] == "RECORD_COMMITTED":
+                batches = {row["batchId"]: row for row in control["resolutionEvidence"]}
+                batch = batches.get(pay["batchId"])
+                if (batch is None or batch["technicalRevision"] != event["technicalRevision"]
+                    or batch["dataGenerationId"] != event["dataGenerationId"]):
+                    yield ("audit_cash_batch_commit", event["id"])
+            else:
+                completions = [
+                    row for row in effects[event["dataGenerationId"], event["technicalRevision"]]
+                    if row["payload"]["action"] == "CASH_RECONCILIATION_COMPLETED"
+                    and row["payload"]["controlId"] == pay["controlId"] and row["sequenceInCommit"] > event["sequenceInCommit"]
+                    and row["receipt"] is not None
+                ]
+                latest_batch = max((batch["technicalRevision"] for batch in control["resolutionEvidence"]), default=-1)
+                if (not observation or observation["differenceCents"] != 0
+                    or observation["dataGenerationId"] != event["dataGenerationId"]
+                    or not latest_batch < observation["technicalRevision"] <= event["technicalRevision"]
+                    or len(completions) != 1):
+                    yield ("audit_cash_missing_terminal_receipt_or_count", event["id"])

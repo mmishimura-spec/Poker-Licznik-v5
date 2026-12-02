@@ -36,32 +36,35 @@ DeviceTransferRecord={id:U,databaseId:U,sourceInstallationId:U,targetInstallatio
 EMERGENCY: tylko RECOVERY_PENDING/ACTIVATED w istniejącej procedurze 31, rzeczywisty backup i source context z artefaktu, targetInstallationId i reason wymagane; sourceRetiredAt może pozostać null, bez fikcyjnego wycofania. Identyfikator awaryjnego transferu rezerwowany raz w binding. Nie synchronizować rekordów między urządzeniami. STANDARD RESTORE nie tworzy deviceTransfers. Dla kontroli ID wyłącznie rzeczywiste rekordy w docelowej generacji. backupId w provenance nie jest obowiązkową FK do lokalnego backupHistory jeśli kopia pochodzi spoza bieżącej gałęzi; wymagany dowód rzeczywistego artefaktu w procedurze i ślad audytu, nie fikcyjny rekord. 
 ## 6. ContractName — zamknięta lista bram wersji
 UNKNOWN_CONTRACT_VERSION tylko dla znanej ścisłej koperty i rzeczywiście odczytanej nieobsługiwanej wersji numerycznej N. Pole receivedVersion z 40 nie przyjmuje SemVer; nieobsługiwany build/solverVersion obsłużyć istniejącym VALIDATION_FAILED albo SOLVER_STALE_RESULT według kontekstu, bez sztucznego mapowania na integer. Nieznany dyskryminator lub typ pola -> VALIDATION_FAILED, nieznana wersja trwałego rekordu -> blokada bez resetu; brak wymaganej wersji to błąd schematu, nie zmyślone 0.
-| ContractName | Pole |
-|---|---|
-| HomeBackupV1 | backupVersion |
-| HomeSnapshotV1 | schemaVersion |
-| RootRecord | schemaVersion |
-| InstallationAuthorityRecordV1 | recordVersion |
-| CommandEnvelopeV1 | contractVersion |
-| CommandResultV1 | contractVersion |
-| DomainErrorV1 | errorSchemaVersion |
-| AuditEventV1 | eventSchemaVersion |
-| GameSnapshotV1 | snapshotSchemaVersion |
-| MigrationDescriptorV1 | descriptorVersion |
-| MigrationValidationResultV1 | validationVersion |
-| SolverInputV1 | contractVersion |
-| SolverResultV1 | contractVersion |
-| SolverProtocolV1 | protocolVersion |
-| SolverWorkUnit | workUnitVersion |
-| CheckpointV1 | checkpointVersion |
-| StatisticsExportV1 | exportFormatVersion |
-| StatisticsDefinition | statisticsDefinitionVersion |
-| PreparationDraft | payloadSchemaVersion |
-| CountingDraft | payloadSchemaVersion |
-| CorrectionDraft | payloadSchemaVersion |
-| SettingValue | valueSchemaVersion |
-| StartExecutionPlanV1 | version |
-| RecoveryStep | version |
+| ContractName | Pole | Polityka wersji |
+|---|---|---|
+| HomeBackupV1 | backupVersion | 1 |
+| HomeSnapshotV1 | schemaVersion | DB |
+| RootRecord | schemaVersion | DB |
+| InstallationAuthorityRecordV1 | recordVersion | 1 |
+| CommandEnvelopeV1 | contractVersion | 1 |
+| CommandResultV1 | contractVersion | 1 |
+| DomainErrorV1 | errorSchemaVersion | 1 |
+| AuditEventV1 | eventSchemaVersion | 1 |
+| GameSnapshotV1 | snapshotSchemaVersion | 1 |
+| MigrationDescriptorV1 | descriptorVersion | 1 |
+| MigrationValidationResultV1 | validationVersion | 1 |
+| SolverInputV1 | contractVersion | 1 |
+| SolverResultV1 | contractVersion | 1 |
+| SolverProtocolV1 | protocolVersion | 1 |
+| SolverWorkUnit | workUnitVersion | 1 |
+| CheckpointV1 | checkpointVersion | 1 |
+| StatisticsExportV1 | exportFormatVersion | 1 |
+| StatisticsDefinition | statisticsDefinitionVersion | STATISTICS_CATALOG |
+| PreparationDraft | payloadSchemaVersion | 1 |
+| CountingDraft | payloadSchemaVersion | 1 |
+| CorrectionDraft | payloadSchemaVersion | 1 |
+| SettingValue | valueSchemaVersion | 1 |
+| StartExecutionPlanV1 | version | 1 |
+| RecoveryStep | version | 1 |
+
+DEC-555 B i potwierdzenie właściciela z `90842ae763d052ce08a8460b63e2f5b37ac60f9a`: brak wcześniejszych trwałych danych v5 wymagających migracji. `DB` identyfikuje wspólny rejestr wersji ROOT i HomeSnapshotV1. Walidator specyfikacji używa pierwszego numeru schematu `1` dla testowanego kandydata bazy; kwalifikacja jako zatwierdzona baza wymaga kompletnej akceptacji. Wcześniejsze wersje dokumentacji nie są wersjami danych. Katalog rzeczywistych adapterów jest pusty. Wersja definicji statystyk nadal pochodzi z katalogu zgodnego modułu statystycznego (dodatni numer); brak katalogu nie oznacza obsługi wersji 1. SemVer kodu, pola schematu źródłowego/docelowego migracji i zakres zgodności buildu zachowują własne znaczenia. Brak lub zły typ wersji oznacza VALIDATION_FAILED; odczytana nieobsługiwana liczba oznacza UNKNOWN_CONTRACT_VERSION i blokadę bez resetu. Zasady historycznego bootstrapu, przyszłych migracji i regresji v4 pozostają obowiązujące.
+
 24 zamknięte nazwy bram, SolverWorkUnit/StatisticsDefinition wyodrębnione dla jednoznacznej diagnostyki odrębnych wersji numerycznych. RootRecord i HomeSnapshotV1 rozróżniają DB i zewnętrzną projekcję. OperationPayload bez niezależnej wersji, walidowany przez schemat operationIntents/ROOT.schemaVersion; RecoveryStep ma literal 1, nie wersję zmiany statusu. AcceptedAllocationV1, FundingEvent, EvidenceItemV1, ResolutionEvidence, TransitionBinding, receipt itd. bez własnej jawnej wersji, wersjonowane przez rodzica. BackupHistory.formatVersion kontrola HomeBackupV1, gameRevisions.snapshotSchemaVersion zgodna z GameSnapshotV1; nie tworzyć dodatkowych aliasów. Nie przywracać wycofanych formatów podpisanych i hashy. CapacityPreflightV1 jest wewnętrzną projekcją bez pola wersji w 39, nie samodzielna brama. Jeśli późniejszy przegląd ujawni rzeczywiste pole wersji nie ujęte w katalogu, nie uznać nieznanej nazwy za akceptowaną i skorygować specyfikację przed implementacją.
 ## 7. Status FINAL-02
 60 i 61 ustanawiają ścisłe deklaracje żądanych rodzin typów, aktualizacje w 21/25/30/31/34/40/06/58/59/44. Nie ma jeszcze pełnego dowodu semantycznego: w szczególności 60 §5 (dowód przeszłej operacji kasowej), ścieżka opakowań i identyfikacji artefaktu §4, rzeczywisty lifecycle migracji/PWA, kontrola aktualności i odtwarzanie RECOVERY_REQUIRED, spójność CSV/fixtures oraz pojemność. FINAL-02: główne deklaracje opracowane, pozostaje kontrola powiązań w FINAL-03 i konkretna decyzja, jeśli dowody nie wystarczą. Nie oznaczać GAP-001/002/011 CLOSED. Techniczne nazwy statusów, pól i katalogu ContractName są konwencjami na podstawie istniejących decyzji, bez rozszerzenia zasad biznesowych. Testów nie wykonano. 550 decyzji, 19 tabel, 56 poleceń, 24 typy/86 akcji, 23 błędy, 596 aktywnych ID +28 wariantów. G1 BLOCKED.

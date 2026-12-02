@@ -3,6 +3,7 @@
 from schemas import DEFS, RECORDS, array, choice, obj, ref, tagged
 
 CASH_DENOMINATIONS = (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000)
+CONTROL_OBSERVATION_REVISION = "dataGenerationId:U businessRevision:N technicalRevision:N"
 CASH_TRIGGERS = "INITIALIZATION BEFORE_GAME AFTER_GAME MANUAL AFTER_INTERRUPTION CORRECTION RESTORE TRANSFER"
 CHIP_COLUMNS = "available inGame disabled missing".split()
 CASH_RESOLUTIONS = {
@@ -20,11 +21,12 @@ DEFS.update({
     "CashCountLine": obj("denominationCents:CashDenomination quantity:N"),
     "CashCount": tagged("kind", {"TOTAL": "", "DENOMINATIONS": "denominations:CashCountLines"}, "totalCents:M"),
     "CashCountLines": array(ref("CashCountLine"), minItems=15, maxItems=15, uniqueItems=True),
-    "CashObservation": obj("observationId:U countedAt:UTC count:CashCount expectedCashCents:M differenceCents:S reason:T?"),
+    "CashObservation": obj(f"observationId:U countedAt:UTC count:CashCount expectedCashCents:M differenceCents:S reason:T? {CONTROL_OBSERVATION_REVISION}"),
     "InventoryColorCount": obj("colorId:U available:N inGame:N disabled:N missing:N"),
     "InventoryDifference": obj("colorId:U available:S inGame:S disabled:S missing:S"),
     "InventoryObservation": obj(
-        "observationId:U chipSetVersionId:U countedAt:UTC counts:InventoryColorCount[] expectedCounts:InventoryColorCount[] reason:T?"
+        "observationId:U chipSetVersionId:U countedAt:UTC counts:InventoryColorCount[] expectedCounts:InventoryColorCount[] reason:T? "
+        + CONTROL_OBSERVATION_REVISION
     ),
     "ChipControlCause": choice("COUNT_ERROR INTERRUPTED_OPERATION UNRECORDED_EXCHANGE CONFIRMED_LOSS FOUND DAMAGED RESTORED "
                               "STOCK_ADDED STOCK_REMOVED RECORD_ERROR UNKNOWN"),
@@ -54,9 +56,21 @@ def cash_count_errors(count):
             yield "cash_denomination_sum"
 
 
+
+def observation_order_errors(control):
+    previous_business = control["businessRevision"]
+    previous_technical = -1
+    for row in control["observations"]:
+        if row["dataGenerationId"] != control["dataGenerationId"]:
+            yield "control_observation_generation"
+        if not previous_business <= row["businessRevision"] <= row["technicalRevision"] or row["technicalRevision"] <= previous_technical:
+            yield "control_observation_order"
+        previous_business, previous_technical = row["businessRevision"], row["technicalRevision"]
+
 def cash_control_errors(control):
     status = control["status"]
     observations = control["observations"]
+    yield from observation_order_errors(control)
     complete = status in {"MATCHED", "RESOLVED"}
     terminal = [control[key] for key in ("finalExpectedCashCents", "finalActualCashCents", "resolvedAt")]
     if (complete and any(value is None for value in terminal)) or (not complete and any(value is not None for value in terminal)):
@@ -98,6 +112,7 @@ def cash_control_errors(control):
 def chip_control_errors(control):
     status = control["status"]
     observations = control["observations"]
+    yield from observation_order_errors(control)
     complete = status in {"MATCHED", "RESOLVED"}
     terminal = [control["finalCounts"], control["completedAt"]]
     if (complete and any(value is None for value in terminal)) or (not complete and any(value is not None for value in terminal)):

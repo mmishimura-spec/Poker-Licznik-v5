@@ -10,7 +10,7 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 - [RTM](docs/18-requirements-traceability-matrix.md)
 - [Luki](docs/traceability/gaps.json)
 
-555 decyzji historycznych, 24 typy audytu, 19 tabel (DEC-518), 596 aktywnych ID i 28 obowiązkowych wariantów. 621 historycznych ID zachowanych. Testy niewykonane. Backup JSON + SHA256, opcjonalne szyfrowanie, transfer jednym plikiem. Nie publikować rzeczywistych danych. Implementacja wymaga zaliczenia G1 i osobnej zgody właściciela.
+555 decyzji historycznych, 24 typy audytu, 19 tabel (DEC-518), 596 aktywnych ID i 28 obowiązkowych wariantów. 621 historycznych ID zachowanych. Dostępne są dowody testów modeli specyfikacji. Testy aplikacji pozostają do wykonania. Backup JSON + SHA256, opcjonalne szyfrowanie, transfer jednym plikiem. Nie publikować rzeczywistych danych. Implementacja wymaga zaliczenia G1 i osobnej zgody właściciela.
 
 
 **DEC-553 APPROVED (2026-12-02):** [66](docs/66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.

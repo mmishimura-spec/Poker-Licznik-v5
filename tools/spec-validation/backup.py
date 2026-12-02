@@ -9,6 +9,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from capacity import parse_strict
 from domain import check_snapshot
+from raw_records import check_received_records
 from schemas import validator
 
 AAD = b"POKER_LICZNIK_HOME_BACKUP:1:PASSWORD"
@@ -35,7 +36,9 @@ def read_snapshot(raw, *, password=None):
     checksum = hashlib.sha256(payload).hexdigest()
     if not hmac.compare_digest(checksum, envelope["checksum"]):
         raise ValueError("BACKUP_CHECKSUM_MISMATCH")
-    return parse_strict(payload)
+    snapshot = parse_strict(payload)
+    check_received_records(payload)
+    return snapshot
 
 
 def model_backup_errors(raw, supported_schema_versions, environment, *, password=None):

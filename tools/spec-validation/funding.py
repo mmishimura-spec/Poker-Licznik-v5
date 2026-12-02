@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 
+from closures import closure_errors
 from schemas import SAFE
 
 
@@ -238,7 +239,7 @@ def stored_funding_errors(data, index):
     """Check retained branch identity, separating source events from snapshot copies."""
     source = {}
     batch_ids, fact_ids, cash_entries, reconstructed_moves = set(), set(), set(), set()
-    closures = []
+    reconstructed_revisions = {}
     versions = {
         row["id"]: {c["colorId"]: c["denominationCents"] for c in row["colors"]}
         for row in data["chipSets"]
@@ -273,7 +274,6 @@ def stored_funding_errors(data, index):
             yield from ((failure, key) for failure in financial_errors(event, denomination_map))
 
     for intent in data["operationIntents"]:
-        closures.extend(intent["fundingClosures"])
         for event in intent["terminalFundingEvents"]:
             if event["provenance"]["kind"] != "ORIGINAL" or event["operationIntentId"] != intent["id"]:
                 yield ("original_provenance_intent", event["fundingId"])
@@ -313,19 +313,10 @@ def stored_funding_errors(data, index):
                 if rebuilt := set(event["movementIds"]) & reconstructed_moves:
                     yield ("reused_reconstructed_movement", sorted(rebuilt)[0])
                 reconstructed_moves.update(event["movementIds"])
+                reconstructed_revisions[event["fundingId"]] = batch["technicalRevision"]
                 yield from enroll(event, batch["fundingSessionId"])
 
-    closed = set()
-    for closure in closures:
-        key = closure["fundingId"]
-        if key in closed or key not in source:
-            yield ("duplicated_or_orphaned_closure", key)
-            continue
-        closed.add(key)
-        event, _ = source[key]
-        refunded = closure["refundedCashCents"]
-        if refunded > event["cashReceivedCents"] - event["cashReturnedCents"] or (closure["action"] == "KEEP" and refunded):
-            yield ("closure_refund_exceeds_gross", key)
+    yield from closure_errors(data, index, source, reconstructed_revisions)
     for revision in data["gameRevisions"]:
         snapshot = revision["snapshot"]
         events = snapshot["fundingEvents"] or []

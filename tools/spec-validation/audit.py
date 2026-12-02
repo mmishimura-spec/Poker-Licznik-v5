@@ -1,5 +1,6 @@
 """Translate the normative audit table and its later, explicit refinements."""
 
+from versions import CONTRACT_NAMES
 from schemas import DOCS, DEFS, RECORDS, array, choice, literal, obj, ref, tagged, union
 
 
@@ -118,16 +119,8 @@ CHECKS = (
     " ".join(f"DBI-{n:02}" for n in range(1, 31)),
     " ".join(f"AV-{n:02}" for n in range(1, 21)),
 )
-version_section = (DOCS / "61-final-02-root-history-and-backup-contracts.md").read_text(
-    encoding="utf-8"
-).split("## 6. ContractName", 1)[1].split("## 7.", 1)[0]
-CONTRACT_NAMES = [
-    line.split("|")[1].strip()
-    for line in version_section.splitlines()
-    if line.startswith("| ") and not line.startswith("| ContractName ")
-]
 DEFS.update({
-    "ContractName": {"enum": CONTRACT_NAMES},
+    "ContractName": {"enum": list(CONTRACT_NAMES)},
     "ValidationIssue": obj("path:SafeFieldPath rule:ValidationRule"),
     "SafeFieldPath": {"type": "string", "maxLength": 256, "pattern": r"^[A-Za-z0-9._\[\]]*(?![\s\S])"},
     "ValidationRule": choice("REQUIRED UNKNOWN_FIELD TYPE RANGE ENUM FORMAT DUPLICATE RELATION INVARIANT LIMIT"),

@@ -15,11 +15,11 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 | PLAYER_CHANGED | PLAYER_REACTIVATED | playerId:U | Przywrócenie istniejącego ID. |
 | SESSION_CREATED | SESSION_CREATED | session:Session chipSetVersionId:U startingLimitCents:M | Nowa sesja i pula. |
 | SESSION_ROSTER_CHANGED | SESSION_PLAYER_ADDED | session:Session participantId:U playerId:U position:N | PREPARATION. |
-| SESSION_ROSTER_CHANGED | SESSION_PLAYER_REMOVED | session:Session participantId:U playerId:U ledger:Ledger chips:Chips | Rozliczony zwrot przed usunięciem. |
+| SESSION_ROSTER_CHANGED | SESSION_PLAYER_REMOVED | session:Session participantId:U playerId:U ledger:Ledger chips:Chips fundingClosures:FundingClosure[] | Komplet zamknięć DEC-554 przed usunięciem. |
 | SESSION_STARTED | SESSION_STARTED | session:Session participantIds:U[] poolCents:M | 2–12 dodatnio finansowanych uczestników. |
 | SESSION_COUNTING_STARTED | SESSION_COUNTING_STARTED | session:Session draftId:U | Przejście do COUNTING. |
 | SESSION_SETTLED | SESSION_SETTLED | session:Session revision:Rev ledger:Ledger chips:Chips inventoryId:U cashCheckRequired:B closedPoolBalanceCents:Zero | Pełna zgodność kolorów, pula zero, kontrola gotówki wymagana. |
-| SESSION_CANCELLED | SESSION_CANCELLED | sessionId:U formerGameId:U gameNumber:P participants:ParticipantHistory[] transactionIds:U[] movementIds:U[] closedPoolBalanceCents:Zero cashReconciliationId:U chipInventoryId:U? numberReleased:True reason:T | Atomowe anulowanie i zwolnienie numeru. |
+| SESSION_CANCELLED | SESSION_CANCELLED | sessionId:U formerGameId:U gameNumber:P participants:ParticipantHistory[] transactionIds:U[] movementIds:U[] closedPoolBalanceCents:Zero cashReconciliationId:U chipInventoryId:U? numberReleased:True reason:T fundingClosures:FundingClosure[] | Atomowe anulowanie, komplet zamknięć DEC-554 i zwolnienie numeru. |
 | HISTORICAL_GAME_CHANGED | HISTORICAL_GAME_RECORDED | gameId:U revision:Rev verificationStatus:Verification | Bez księgowania. |
 | HISTORICAL_GAME_CHANGED | HISTORICAL_GAME_VERIFIED | gameId:U revision:Rev reason:T | Dowody zweryfikowane. |
 | FINANCIAL_OPERATION_COMMITTED | BUY_IN_COMMITTED | session:Session playerId:U fundingId:U ledger:Ledger chips:Chips + strict union {provenance:ORIGINAL,allocationId:U} or {provenance:RECONSTRUCTED,controlId:U,batchId:U} | Skuteczne wpisowe; rekonstrukcja wyłącznie DEC-553. |
@@ -89,6 +89,9 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 | APP_VERSION_CHANGED | APP_UPDATE_ACTIVATED | previousVersion:V newVersion:V schemaVersion:P | Kompletny zgodny build. |
 | APP_VERSION_CHANGED | APP_ROLLBACK_ACTIVATED | previousVersion:V newVersion:V schemaVersion:P reason:T | Wyłącznie zgodny kod. |
 | BUSINESS_SETTING_CHANGED | BUSINESS_SETTING_CHANGED | key:BusinessKey previousValue:SettingValue newValue:SettingValue | Typ zależny od klucza. |
+
+## DEC-554 — źródło zamknięcia w istniejących akcjach
+`SESSION_PLAYER_REMOVED` i `SESSION_CANCELLED` mają wymagane `fundingClosures` z 58. Bez intentu zdarzenie wraz z własnym receipt jest trwałym źródłem. Dla fizycznego skutku zdarzenie wskazuje terminalny intent i zachowuje jego identyczną listę jako projekcję bez drugiego receipt. Kontekst, kompletność i referencje waliduje się także po restore. [Reguły FC](58-p1-final-approved-contracts.md).
 
 ## Ograniczenia
 Kontrola strukturalna 86/86, 24 typy. Nie wykonano testów ani pełnej kontroli semantycznej. Warianty nie obejmują jeszcze nowych etapów transferu wymagających osobnego wpisu, jeżeli P3 potwierdzi taką potrzebę. GAP001 pozostaje OPEN.

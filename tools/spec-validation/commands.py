@@ -82,3 +82,14 @@ def check_inventory():
         missing = {token.strip() for token in write["receipt"].split("/")} - actions - {"CAS_ONLY"}
         if missing:
             raise ValueError(f"{cmd}: unknown receipt action(s) {sorted(missing)}")
+
+
+def command_context_errors(payload, indexes):
+    """Check branch-specific relations that strict JSON types cannot express."""
+    if payload["type"] == "RECOVERY_OBSERVE":
+        scope = payload["scope"]
+        intent = indexes["operationIntents"].get(payload["intentId"])
+        if not intent or scope["intentId"] != payload["intentId"]:
+            yield "recovery_observation_intent"
+        elif scope["kind"] == "STEP" and not any(step["stepId"] == scope["stepId"] for step in intent["recoverySteps"]):
+            yield "recovery_observation_step"

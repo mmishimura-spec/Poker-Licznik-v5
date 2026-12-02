@@ -1,5 +1,19 @@
 {
   "acceptance": "NOT_EVALUATED",
+  "acceptanceOutstanding": [
+    {
+      "details": "Brak dowodu V0–V6 dla wszystkich zależności, wszystkich 86 akcji i pełnej macierzy 56 poleceń.",
+      "id": "SEMANTIC-COVERAGE"
+    },
+    {
+      "details": "Brak generatora wszystkich legalnych obrazów, w tym złożonych interakcji korekta/recovery/backup.",
+      "id": "TERMINAL-IMAGES"
+    },
+    {
+      "details": "Pełna indywidualna weryfikacja decyzji oraz mapowanie katalogu testów nadal otwarte.",
+      "id": "RTM"
+    }
+  ],
   "auditActions": [
     {
       "baselineCandidateOwners": [
@@ -141,7 +155,7 @@
       "baselineCandidateOwners": [
         "SESSION_PLAYER_REMOVE"
       ],
-      "condition": "Rozliczony zwrot przed usunięciem.",
+      "condition": "Komplet zamknięć DEC-554 przed usunięciem.",
       "eventType": "SESSION_ROSTER_CHANGED",
       "group": "audit",
       "id": "SESSION_PLAYER_REMOVED",
@@ -189,7 +203,7 @@
       "baselineCandidateOwners": [
         "GAME_CANCELLATION"
       ],
-      "condition": "Atomowe anulowanie i zwolnienie numeru.",
+      "condition": "Atomowe anulowanie, komplet zamknięć DEC-554 i zwolnienie numeru.",
       "eventType": "SESSION_CANCELLED",
       "group": "audit",
       "id": "SESSION_CANCELLED",
@@ -999,26 +1013,7 @@
       "structuralResult": "PASS"
     }
   ],
-  "baseCommit": "7841a09b7c6ea67d2fd0422ebff88105c369ddce",
-  "blockers": [
-    {
-      "details": "Legalne ewidencyjne REMOVE/CANCELLATION bez intentu wymagają trwałego dowodu fundingId/REFUND/KEEP. Zadeklarowane fundingClosures znajduje się w operationIntents, a obowiązujące payloady audytu nie mają tej relacji.",
-      "id": "FUNDING-CLOSURE-WITHOUT-INTENT",
-      "sources": [
-        "docs/58-p1-final-approved-contracts.md#1",
-        "docs/60-final-02-operation-and-control-contracts.md#3",
-        "docs/62-final-03-atomic-write-and-recovery-contracts.md#1"
-      ]
-    },
-    {
-      "details": "Brak katalogu historycznych deskryptorów dla kształtu sprzed DEC-553. Import wymaga jawnie obsługiwanej wersji, bez przebudowy historycznych hashy.",
-      "id": "RETAINED-SCHEMA-VERSION",
-      "sources": [
-        "docs/61-final-02-root-history-and-backup-contracts.md#2",
-        "docs/67-final-05-semantic-close.md#1"
-      ]
-    }
-  ],
+  "baseCommit": "90842ae763d052ce08a8460b63e2f5b37ac60f9a",
   "capacity": {
     "families": [
       {
@@ -1200,6 +1195,7 @@
   },
   "commands": [
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "PLAYER_CREATE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1215,6 +1211,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "PLAYER_RENAME",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1230,6 +1227,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "PLAYER_ARCHIVE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1245,6 +1243,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "PLAYER_REACTIVATE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1260,6 +1259,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "SESSION_CREATE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1275,6 +1275,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "SESSION_PLAYER_ADD",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1290,6 +1291,170 @@
       }
     },
     {
+      "formalClosurePaths": {
+        "abort": "No write or receipt; external effects are not rolled back; durable intent survives",
+        "branches": {
+          "no_effect": {
+            "closureOwner": "audit",
+            "deltaBRT": [
+              1,
+              1,
+              1
+            ],
+            "phase": "NON_PHYSICAL",
+            "predicate": "No effective funding or physical effect",
+            "receipt": "SESSION_PLAYER_REMOVED",
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "gameParticipants",
+              "gameDrafts"
+            ]
+          },
+          "physical_confirmed": {
+            "deltaBRT": [
+              0,
+              1,
+              1
+            ],
+            "phase": "PHYSICAL_CONFIRMED",
+            "predicate": "Full matching physical observation",
+            "receipt": "INTENT_PHYSICAL_CONFIRMED",
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "operationIntents"
+            ]
+          },
+          "physical_final": {
+            "additionalCas": [
+              "intentId",
+              "intentRevision"
+            ],
+            "closureOwner": "terminal_intent",
+            "companionAudit": "SESSION_PLAYER_REMOVED",
+            "deltaBRT": [
+              1,
+              1,
+              1
+            ],
+            "effectDependentWrites": [
+              "ledgerTransactions",
+              "ledgerEntries",
+              "chipMovements",
+              "cashReconciliations",
+              "chipInventories"
+            ],
+            "phase": "FINAL",
+            "predicate": "Known legally reconciled facts, current controls, CAS and preflight",
+            "receipt": [
+              "INTENT_COMMITTED",
+              "INTENT_RESOLVED_PARTIAL"
+            ],
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "gameParticipants",
+              "gameDrafts",
+              "operationIntents"
+            ]
+          },
+          "physical_prepared": {
+            "deltaBRT": [
+              0,
+              1,
+              1
+            ],
+            "phase": "PREPARED",
+            "predicate": "Known plan, current controls and revalidated reserve",
+            "receipt": "INTENT_PREPARED",
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "operationIntents"
+            ]
+          },
+          "record_final": {
+            "closureOwner": "audit",
+            "deltaBRT": [
+              1,
+              1,
+              1
+            ],
+            "effectDependentWrites": [
+              "ledgerTransactions",
+              "ledgerEntries",
+              "chipMovements",
+              "cashReconciliations",
+              "chipInventories"
+            ],
+            "phase": "NON_PHYSICAL",
+            "predicate": "All closing sources are resolved and a legal nonphysical pattern applies",
+            "receipt": "SESSION_PLAYER_REMOVED",
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "gameParticipants",
+              "gameDrafts"
+            ]
+          },
+          "recovery_required": {
+            "deltaBRT": {
+              "already_locked": [
+                0,
+                1,
+                1
+              ],
+              "new_lock": [
+                1,
+                1,
+                1
+              ]
+            },
+            "phase": "PREPARED",
+            "predicate": "Partially known, unknown or conflicting observation",
+            "receipt": [
+              "INTENT_RECOVERY_REQUIRED",
+              "RECOVERY_OBSERVATION_RECORDED"
+            ],
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "operationIntents"
+            ]
+          }
+        },
+        "cas": [
+          "dataGenerationId",
+          "authorityEpoch",
+          "writerFencingToken",
+          "businessRevision",
+          "recoveryRevision",
+          "technicalRevision",
+          "draftId",
+          "draftRevision"
+        ],
+        "local": "ROOT/LOCAL concordant, current exclusive authority; ordinary write leaves LOCAL unchanged",
+        "readSet": [
+          "metadata",
+          "games",
+          "gameParticipants",
+          "gameDrafts",
+          "operationIntents",
+          "cashReconciliations",
+          "chipInventories",
+          "accounts",
+          "ledgerTransactions",
+          "ledgerEntries",
+          "chipMovements",
+          "auditEvents"
+        ],
+        "restore": "Preserve both historical proofs and only reactivate existing recovery under current generation",
+        "retry": "Current authority first, immutable receipt before stale revision CAS, no physical replay",
+        "states": [
+          "PREPARATION"
+        ]
+      },
       "group": "command",
       "id": "SESSION_PLAYER_REMOVE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1305,6 +1470,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "SESSION_START",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1320,6 +1486,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "COUNTING_START",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1335,6 +1502,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "COUNTING_RETURN_TO_PLAY",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1350,6 +1518,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "COMPLETED_RETURN_READY",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1365,6 +1534,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "DRAFT_SAVE_PREPARATION",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1380,6 +1550,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "DRAFT_SAVE_COUNTING",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1395,6 +1566,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "DRAFT_SAVE_CORRECTION",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1410,6 +1582,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "ALLOCATION_ACCEPT",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1425,6 +1598,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "OPENING_BALANCE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1440,6 +1614,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "BUY_IN",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1455,6 +1630,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "REBUY",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1470,6 +1646,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CASH_WITHDRAWAL",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1485,6 +1662,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "GAME_SETTLEMENT",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1500,6 +1678,178 @@
       }
     },
     {
+      "formalClosurePaths": {
+        "abort": "No write or receipt; external effects are not rolled back; durable intent survives",
+        "branches": {
+          "no_effect": {
+            "closureOwner": "audit",
+            "deltaBRT": [
+              1,
+              1,
+              1
+            ],
+            "phase": "FINAL",
+            "predicate": "No effective funding or physical effect",
+            "receipt": "SESSION_CANCELLED",
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "games",
+              "gameParticipants",
+              "gameDrafts",
+              "accounts"
+            ]
+          },
+          "physical_confirmed": {
+            "deltaBRT": [
+              0,
+              1,
+              1
+            ],
+            "phase": "PHYSICAL_CONFIRMED",
+            "predicate": "Full matching physical observation",
+            "receipt": "INTENT_PHYSICAL_CONFIRMED",
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "operationIntents"
+            ]
+          },
+          "physical_final": {
+            "additionalCas": [
+              "intentId",
+              "intentRevision"
+            ],
+            "closureOwner": "terminal_intent",
+            "companionAudit": "SESSION_CANCELLED",
+            "deltaBRT": [
+              1,
+              1,
+              1
+            ],
+            "effectDependentWrites": [
+              "ledgerTransactions",
+              "ledgerEntries",
+              "chipMovements",
+              "cashReconciliations",
+              "chipInventories"
+            ],
+            "phase": "FINAL",
+            "predicate": "Known legally reconciled facts, current controls, CAS and preflight",
+            "receipt": [
+              "INTENT_COMMITTED",
+              "INTENT_RESOLVED_PARTIAL"
+            ],
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "games",
+              "gameParticipants",
+              "gameDrafts",
+              "accounts",
+              "operationIntents"
+            ]
+          },
+          "physical_prepared": {
+            "deltaBRT": [
+              0,
+              1,
+              1
+            ],
+            "phase": "PREPARED",
+            "predicate": "Known plan, current controls and revalidated reserve",
+            "receipt": "INTENT_PREPARED",
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "operationIntents"
+            ]
+          },
+          "record_final": {
+            "closureOwner": "audit",
+            "deltaBRT": [
+              1,
+              1,
+              1
+            ],
+            "effectDependentWrites": [
+              "ledgerTransactions",
+              "ledgerEntries",
+              "chipMovements",
+              "cashReconciliations",
+              "chipInventories"
+            ],
+            "phase": "FINAL",
+            "predicate": "All closing sources are resolved and a legal nonphysical pattern applies",
+            "receipt": "SESSION_CANCELLED",
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "games",
+              "gameParticipants",
+              "gameDrafts",
+              "accounts"
+            ]
+          },
+          "recovery_required": {
+            "deltaBRT": {
+              "already_locked": [
+                0,
+                1,
+                1
+              ],
+              "new_lock": [
+                1,
+                1,
+                1
+              ]
+            },
+            "phase": "PREPARED",
+            "predicate": "Partially known, unknown or conflicting observation",
+            "receipt": [
+              "INTENT_RECOVERY_REQUIRED",
+              "RECOVERY_OBSERVATION_RECORDED"
+            ],
+            "writeSet": [
+              "metadata",
+              "auditEvents",
+              "operationIntents"
+            ]
+          }
+        },
+        "cas": [
+          "dataGenerationId",
+          "authorityEpoch",
+          "writerFencingToken",
+          "businessRevision",
+          "recoveryRevision",
+          "technicalRevision",
+          "draftId",
+          "draftRevision"
+        ],
+        "local": "ROOT/LOCAL concordant, current exclusive authority; ordinary write leaves LOCAL unchanged",
+        "readSet": [
+          "metadata",
+          "games",
+          "gameParticipants",
+          "gameDrafts",
+          "operationIntents",
+          "cashReconciliations",
+          "chipInventories",
+          "accounts",
+          "ledgerTransactions",
+          "ledgerEntries",
+          "chipMovements",
+          "auditEvents"
+        ],
+        "restore": "Preserve both historical proofs and only reactivate existing recovery under current generation",
+        "retry": "Current authority first, immutable receipt before stale revision CAS, no physical replay",
+        "states": [
+          "PREPARATION",
+          "IN_PROGRESS",
+          "COUNTING"
+        ]
+      },
       "group": "command",
       "id": "GAME_CANCELLATION",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1515,6 +1865,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CORRECTION_START",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1530,6 +1881,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CORRECTION_CANCEL",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1545,6 +1897,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CORRECTION",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1560,6 +1913,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "HISTORICAL_GAME_RECORD",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1575,6 +1929,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "HISTORICAL_GAME_VERIFY",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1590,6 +1945,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CHIP_SET_VERSION_CREATE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1605,6 +1961,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CHIP_EXCHANGE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1620,6 +1977,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CHIP_STOCK_CHANGE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1635,6 +1993,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CASH_CONTROL_START",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1650,6 +2009,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CASH_COUNT_RECORD",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1665,6 +2025,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CASH_CONTROL_RESOLVE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1680,6 +2041,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CASH_SHORTAGE_REPLENISH",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1695,6 +2057,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CHIP_CONTROL_START",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1710,6 +2073,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CHIP_COUNT_RECORD",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1725,6 +2089,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "CHIP_CONTROL_RESOLVE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1740,6 +2105,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "INTENT_CONFIRM",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1755,6 +2121,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "INTENT_COMMIT",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1770,6 +2137,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "INTENT_CANCEL",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1785,6 +2153,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "RECOVERY_AUTHORIZE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1800,6 +2169,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "RECOVERY_OBSERVE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1815,6 +2185,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "RECOVERY_STEP_PREPARE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1830,6 +2201,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "RECOVERY_STEP_CONFIRM",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1845,6 +2217,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "RECOVERY_STEP_CANCEL",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1860,6 +2233,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "RECOVERY_RESOLVE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1875,6 +2249,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "SETTING_CHANGE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1890,6 +2265,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "BACKUP_RECORD",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1905,6 +2281,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "RESTORE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1920,6 +2297,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "TRANSFER_BEGIN",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1935,6 +2313,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "TRANSFER_RETIRE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1950,6 +2329,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "TRANSFER_CANCEL",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1965,6 +2345,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "TRANSFER_ACTIVATE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1980,6 +2361,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "EMERGENCY_TAKEOVER",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -1995,6 +2377,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "MIGRATION",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -2010,6 +2393,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "APP_UPDATE_ACTIVATE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -2025,6 +2409,7 @@
       }
     },
     {
+      "formalClosurePaths": null,
       "group": "command",
       "id": "APP_ROLLBACK_ACTIVATE",
       "semanticAcceptance": "NOT_EVALUATED",
@@ -2040,10 +2425,29 @@
       }
     }
   ],
+  "continuation": {
+    "B01": {
+      "contractResolution": "CLOSED",
+      "decision": "DEC-554",
+      "fullAcceptance": "NOT_EVALUATED",
+      "sources": [
+        "docs/38-p1-audit-variants.md",
+        "docs/58-p1-final-approved-contracts.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ]
+    },
+    "B02": {
+      "contractResolution": "CLOSED",
+      "decision": "DEC-555",
+      "fullAcceptance": "NOT_EVALUATED",
+      "ownerConfirmationCommit": "90842ae763d052ce08a8460b63e2f5b37ac60f9a",
+      "source": "docs/61-final-02-root-history-and-backup-contracts.md"
+    }
+  },
   "decisionSummary": {
     "FAIL": 0,
-    "NOT_EVALUATED": 533,
-    "PARTIAL": 15,
+    "NOT_EVALUATED": 531,
+    "PARTIAL": 19,
     "PASS": 5
   },
   "decisions": [
@@ -3503,9 +3907,15 @@
     {
       "decisionId": "DEC-143",
       "module": "MOD-DB",
-      "proof": [],
+      "proof": [
+        {
+          "executedResult": "PASS",
+          "rule": "Wykryto ponowne użycie sessionId w zachowanej historii; faktyczne przydzielanie numeru wymaga pełnej symulacji.",
+          "test": "test_retained.RetainedTests.test_restored_branch_session_identity_never_reused"
+        }
+      ],
       "registryStatus": "APPROVED",
-      "result": "NOT_EVALUATED",
+      "result": "PARTIAL",
       "rule": "Ponowne wykorzystanie numeru anulowanej sesji.",
       "source": "docs/09-project-decisions.md",
       "supersededBy": []
@@ -7921,9 +8331,15 @@
     {
       "decisionId": "DEC-550",
       "module": null,
-      "proof": [],
+      "proof": [
+        {
+          "executedResult": "PASS",
+          "rule": "Sprawdzono zamknięte krawędzie, odwrócenie i ujemny zapas; rzeczywiste preconditions każdej operacji nadal wymagają dowodów.",
+          "test": "test_retained.RetainedTests.test_dec550_exact_movement_edges_and_reversal"
+        }
+      ],
       "registryStatus": "APPROVED",
-      "result": "NOT_EVALUATED",
+      "result": "PARTIAL",
       "rule": "Konserwatywna macierz istniejących ruchów żetonów: usunięcie tylko fizycznie dostępnych lub wyłączonych poza grą, utrata z rzeczywiście ustalonego koszyka poza grą, odnalezienie do udokumentowanego dostępnego lub wyłączonego; korekta inwentaryzacyjna tylko rzeczywisty udokumentowany dozwolony kierunek, odwrócenie dokładnie odwrotne do oryginału. Bez fikcyjnego uzgodnienia kolorów, zmiany wyniku, MISSING->EXTERNAL bez odrębnej zatwierdzonej procedury, nowych typów ruchów i funkcjonalności. DEC-111/534 zachowane.",
       "source": "docs/09-project-decisions.md",
       "supersededBy": []
@@ -7975,18 +8391,50 @@
       "rule": "Wariant B – rekonstrukcja na podstawie rzeczywistych dowodów. Dopuszcza się ewidencyjną rekonstrukcję rzeczywiście wykonanego, pominiętego finansowania aktywnej gry bez istniejącego OperationIntent, wyłącznie na podstawie kompletnych, spójnych i zweryfikowanych dowodów oraz zgodnie z istniejącymi regułami finansowymi. Kompletny skuteczny FundingEvent zostaje utrwalony w istniejącym CashControlEvidenceBatch z jednoznacznym provenance rekonstrukcji. Standardowe finansowania i finansowania zrekonstruowane tworzą wspólną projekcję skutecznego finansowania aktywnej sesji, z globalną kontrolą unikalności i zakazem podwójnego rozliczenia. Rekonstrukcja wymaga atomowego zapisu wszystkich skutków księgowych, ruchów żetonów, dowodów, rewizji, audytu i receipt, z zachowaniem CAS, generation, idempotencji i preflight pojemności. Nie tworzy się fikcyjnego OperationIntent, fikcyjnej wcześniejszej rewizji gry ani nie powtarza się fizycznej operacji. Blokada pozostaje aktywna do wykonania wymaganych ponownych kontroli fizycznych i potwierdzenia zgodności zgodnie z obowiązującymi regułami. Jeżeli istnieje wcześniejszy OperationIntent, stosuje się standardowe recovery. Jeżeli dowody są niekompletne, sprzeczne lub nie pozwalają odtworzyć legalnego finansowania, rekonstrukcja jest niedopuszczalna. Bez nowych tabel, poleceń, akcji audytowych i rozszerzania funkcjonalności biznesowej. Zachować DEC-540, DEC-542, DEC-547 i DEC-551 oraz jawnie ujednolicić kontrakt DEC-546 w zakresie źródeł finansowania aktywnej sesji.",
       "source": "docs/09-project-decisions.md",
       "supersededBy": []
+    },
+    {
+      "decisionId": "DEC-554",
+      "module": null,
+      "proof": [
+        {
+          "executedResult": "PASS",
+          "rule": "Źródło i kopia audytowa zostały rozdzielone; rollback nie pozostawia części zamknięć, stanów lub dowodów.",
+          "test": "test_continuation.ClosureAtomicityTests.test_record_only_closure_rollback_includes_roster_and_audit"
+        }
+      ],
+      "registryStatus": "APPROVED",
+      "result": "PARTIAL",
+      "rule": "Wariant A. Dopuszcza się utrwalanie zamknięć skutecznych źródeł finansowania w istniejących obowiązkowych zdarzeniach audytowych SESSION_PLAYER_REMOVED i SESSION_CANCELLED. Payloady obu akcji zawierają obowiązkową, ścisłą listę FundingClosure. Dla legalnych operacji niewymagających fizycznego OperationIntent zdarzenie audytowe stanowi normatywne trwałe źródło dowodu zamknięcia finansowania. Dla operacji fizycznych źródłem pozostaje terminalny OperationIntent, a zdarzenie audytowe zawiera jego zgodną projekcję, która nie stanowi odrębnego zamknięcia. Wszystkie źródła zamknięcia tworzą wspólną projekcję skutecznego finansowania z globalną kontrolą unikalności fundingId w zachowanej gałęzi historii. Zamknięcia, skutki księgowe, zmiany uczestników lub gry, wymagane rewizje, audyt i receipt są zapisywane atomowo, zgodnie z CAS, generacją, idempotencją i preflight pojemności. Nie dopuszcza się fikcyjnych intentów, fikcyjnych transakcji, ponownego rozliczenia, reaktywacji zamkniętego finansowania ani wnioskowania o zamknięciu wyłącznie z salda. Zachować dotychczasowe zasady REFUND i KEEP oraz wszystkie warunki kontroli fizycznych. Bez nowych tabel, poleceń, akcji audytowych i rozszerzania funkcjonalności biznesowej.",
+      "source": "docs/09-project-decisions.md",
+      "supersededBy": []
+    },
+    {
+      "decisionId": "DEC-555",
+      "module": null,
+      "proof": [
+        {
+          "executedResult": "PASS",
+          "rule": "Aktualna migawka przechodzi V6 modelu bez fikcyjnej migracji; niewspierany numer blokuje odczyt.",
+          "test": "test_continuation.VersionTests.test_clean_baseline_backup_requires_no_fictional_migration"
+        }
+      ],
+      "registryStatus": "APPROVED",
+      "result": "PARTIAL",
+      "rule": "Wariant B. Właściciel potwierdza, że wcześniejsze projektowane kształty trwałych rekordów Poker Licznik v5 nie były wykorzystywane do zapisu danych wymagających zachowania lub migracji. Pierwszy kompletny i zatwierdzony zestaw formalnych kontraktów v5 stanowi bazową wersję trwałego modelu danych. Wcześniejsze wersje dokumentacji są historią projektową, a nie automatycznie wspieranymi wersjami trwałych danych. Nie tworzy się adapterów, deskryptorów migracji ani fikcyjnych rekordów historii migracji dla niewdrożonych formatów. Zachować wszystkie obowiązujące bramy wersji, ścisłą walidację V0–V6, kontrolę zgodności backupów oraz mechanizmy przyszłych migracji, aktualizacji i rollbacku. Nieznane i niewspierane wersje danych podlegają odrzuceniu bez automatycznego resetu, niejawnej konwersji lub nadpisania. Zachować historię dokumentacji, decyzji, testów oraz zatwierdzone zasady historycznego bootstrapu i regresji v4. Jeżeli zostanie ujawniony rzeczywisty wcześniejszy format danych wymagający zachowania, jego obsługa wymaga odrębnego zatwierdzonego kontraktu migracyjnego. Bez rozszerzania funkcjonalności biznesowej.",
+      "source": "docs/09-project-decisions.md",
+      "supersededBy": []
     }
   ],
   "final05": "OPEN",
   "g1": "BLOCKED",
   "gaps": [
     {
-      "assessment": "Schematy strukturalne są wykonywalne. Brakuje pełnych zależności historycznych i semantyki DBI/NC-I, w tym trwałego dowodu zamknięcia finansowania bez intentu.",
+      "assessment": "Schematy strukturalne są wykonywalne. Brakuje pełnych zależności historycznych i semantyki DBI/NC-I,. DEC-554 rozstrzyga trwałe źródło zamknięcia.",
       "id": "GAP-001",
       "status": "OPEN"
     },
     {
-      "assessment": "Brak udowodnionej atomowej ścieżki bezfizycznego zamknięcia finansowania i pełnych symulacji wszystkich warunkowych zapisów oraz read set.",
+      "assessment": "Testy DEC-554 obejmują awarie transakcji modelowych. Pozostałe warunkowe ścieżki wymagają pełnych read set i wykonania.",
       "id": "GAP-002",
       "status": "OPEN"
     },
@@ -8011,7 +8459,7 @@
       "status": "OPEN"
     },
     {
-      "assessment": "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 553 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
+      "assessment": "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 555 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
       "id": "GAP-007",
       "status": "OPEN"
     },
@@ -8021,7 +8469,7 @@
       "status": "OPEN"
     },
     {
-      "assessment": "Opisano niespójność ścieżek zamknięcia finansowania. Pełny niezależny audyt dokumentów pozostaje otwarty.",
+      "assessment": "Zaktualizowano zależne kontrakty po DEC-554/555. Pełny niezależny audyt dokumentów pozostaje otwarty.",
       "id": "GAP-009",
       "status": "OPEN"
     },
@@ -8031,7 +8479,7 @@
       "status": "OPEN"
     },
     {
-      "assessment": "Zmierzono format i granice oraz przetestowano preflight przekazanych obrazów. Brak kompletnego generatora legalnych i terminalnych obrazów, w tym bezfizycznego KEEP.",
+      "assessment": "Zmierzono format i granice oraz przetestowano preflight przekazanych obrazów. Zmierzono pełne 19-tabelowe kształty DEC-554. Brak kompletnego generatora wszystkich legalnych obrazów terminalnych.",
       "id": "GAP-011",
       "status": "OPEN"
     },
@@ -8051,6 +8499,7 @@
       "status": "OPEN"
     }
   ],
+  "previousEvidenceCommit": "63f39261fb8c6053fec840ea30d6569da2b0e716",
   "records": [
     {
       "group": "record",
@@ -12171,6 +12620,70 @@
     },
     {
       "status": "PASS",
+      "test": "test_continuation.ClosureAtomicityTests.test_cancel_reply_loss_replays_no_new_ledger_and_generation_fences_old_receipt"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.ClosureAtomicityTests.test_physical_closure_commits_one_evidence_source_and_one_audit_copy"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.ClosureAtomicityTests.test_record_only_closure_rollback_includes_roster_and_audit"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.ClosureTests.test_audit_and_terminal_intent_history_remain_immutable"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.ClosureTests.test_both_existing_actions_require_the_exact_nested_field"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.ClosureTests.test_closure_footprint_is_counted_once_or_twice_as_actually_persisted"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.ClosureTests.test_fictional_refund_or_missing_effect_reference_is_rejected"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.ClosureTests.test_no_funding_is_the_only_reason_for_an_empty_list"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.ClosureTests.test_no_intent_cancellation_uses_audited_roster_after_game_removal"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.ClosureTests.test_physical_refund_matches_terminal_intent_without_double_counting"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.ClosureTests.test_unordered_or_unknown_source_and_wrong_receipt_fail_closed"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.VersionTests.test_clean_baseline_backup_requires_no_fictional_migration"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.VersionTests.test_distinct_catalogs_and_types_for_all_24_version_gates"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.VersionTests.test_legacy_fields_and_unknown_direct_root_version_fail_without_mutation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_continuation.VersionTests.test_unknown_adapter_rejects_migration_but_historical_bootstrap_record_stays_supported"
+    },
+    {
+      "status": "PASS",
       "test": "test_domain.DomainTests.test_cash_final_requires_a_real_new_observation_of_zero_difference"
     },
     {
@@ -12264,6 +12777,46 @@
     {
       "status": "PASS",
       "test": "test_protocols.ProtocolTests.test_update_or_rollback_failure_requires_exact_source_build_and_v6"
+    },
+    {
+      "status": "PASS",
+      "test": "test_retained.RetainedTests.test_backup_measures_received_json_whitespace_and_unicode_inside_each_record"
+    },
+    {
+      "status": "PASS",
+      "test": "test_retained.RetainedTests.test_control_observations_require_generation_and_order_from_their_actual_commit"
+    },
+    {
+      "status": "PASS",
+      "test": "test_retained.RetainedTests.test_dec550_exact_movement_edges_and_reversal"
+    },
+    {
+      "status": "PASS",
+      "test": "test_retained.RetainedTests.test_dec551_audit_stages_require_batch_or_new_observation_and_terminal_receipt"
+    },
+    {
+      "status": "PASS",
+      "test": "test_retained.RetainedTests.test_dec554_conditional_matrix_preparation_and_terminal_writes_differ"
+    },
+    {
+      "status": "PASS",
+      "test": "test_retained.RetainedTests.test_dec554_control_freshness_uses_real_effects_and_generation_not_equal_total"
+    },
+    {
+      "status": "PASS",
+      "test": "test_retained.RetainedTests.test_dec554_preflight_full_19_table_images_reject_missing_intent_copy"
+    },
+    {
+      "status": "PASS",
+      "test": "test_retained.RetainedTests.test_funding_history_and_recovery_cannot_rewrite_plans_or_observations"
+    },
+    {
+      "status": "PASS",
+      "test": "test_retained.RetainedTests.test_recovery_step_observation_requires_an_unambiguous_scoped_step"
+    },
+    {
+      "status": "PASS",
+      "test": "test_retained.RetainedTests.test_restored_branch_session_identity_never_reused"
     },
     {
       "status": "PASS",
@@ -12945,6 +13498,104 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 215
+    "PASS": 241
+  },
+  "versionGates": {
+    "AuditEventV1": {
+      "field": "eventSchemaVersion",
+      "policy": "1"
+    },
+    "CheckpointV1": {
+      "field": "checkpointVersion",
+      "policy": "1"
+    },
+    "CommandEnvelopeV1": {
+      "field": "contractVersion",
+      "policy": "1"
+    },
+    "CommandResultV1": {
+      "field": "contractVersion",
+      "policy": "1"
+    },
+    "CorrectionDraft": {
+      "field": "payloadSchemaVersion",
+      "policy": "1"
+    },
+    "CountingDraft": {
+      "field": "payloadSchemaVersion",
+      "policy": "1"
+    },
+    "DomainErrorV1": {
+      "field": "errorSchemaVersion",
+      "policy": "1"
+    },
+    "GameSnapshotV1": {
+      "field": "snapshotSchemaVersion",
+      "policy": "1"
+    },
+    "HomeBackupV1": {
+      "field": "backupVersion",
+      "policy": "1"
+    },
+    "HomeSnapshotV1": {
+      "field": "schemaVersion",
+      "policy": "DB"
+    },
+    "InstallationAuthorityRecordV1": {
+      "field": "recordVersion",
+      "policy": "1"
+    },
+    "MigrationDescriptorV1": {
+      "field": "descriptorVersion",
+      "policy": "1"
+    },
+    "MigrationValidationResultV1": {
+      "field": "validationVersion",
+      "policy": "1"
+    },
+    "PreparationDraft": {
+      "field": "payloadSchemaVersion",
+      "policy": "1"
+    },
+    "RecoveryStep": {
+      "field": "version",
+      "policy": "1"
+    },
+    "RootRecord": {
+      "field": "schemaVersion",
+      "policy": "DB"
+    },
+    "SettingValue": {
+      "field": "valueSchemaVersion",
+      "policy": "1"
+    },
+    "SolverInputV1": {
+      "field": "contractVersion",
+      "policy": "1"
+    },
+    "SolverProtocolV1": {
+      "field": "protocolVersion",
+      "policy": "1"
+    },
+    "SolverResultV1": {
+      "field": "contractVersion",
+      "policy": "1"
+    },
+    "SolverWorkUnit": {
+      "field": "workUnitVersion",
+      "policy": "1"
+    },
+    "StartExecutionPlanV1": {
+      "field": "version",
+      "policy": "1"
+    },
+    "StatisticsDefinition": {
+      "field": "statisticsDefinitionVersion",
+      "policy": "STATISTICS_CATALOG"
+    },
+    "StatisticsExportV1": {
+      "field": "exportFormatVersion",
+      "policy": "1"
+    }
   }
 }

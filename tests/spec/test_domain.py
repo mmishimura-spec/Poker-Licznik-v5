@@ -124,13 +124,15 @@ class DomainTests(unittest.TestCase):
             resolvedAt=TS, finalExpectedCashCents=1000, finalActualCashCents=1000, expectedCashCents=1000, actualCashCents=500,
             differenceCents=-500, count=count, observations=[{
                 "observationId": ident(301), "countedAt": TS, "count": count, "expectedCashCents": 1000,
-                "differenceCents": -500, "reason": None,
+                "differenceCents": -500, "reason": None, "businessRevision": 1, "technicalRevision": 1,
+                "dataGenerationId": control["dataGenerationId"],
             }],
         )
         data["cashReconciliations"] = [control]
         self.assertIn(("V2", "cash_terminal_not_matched", "cashReconciliations", 0), list(check_database(data, local=local)))
         control["observations"].append({"observationId": ident(302), "countedAt": TS,
-            "count": {"kind": "TOTAL", "totalCents": 1000}, "expectedCashCents": 1000, "differenceCents": 0, "reason": None})
+            "count": {"kind": "TOTAL", "totalCents": 1000}, "expectedCashCents": 1000, "differenceCents": 0, "reason": None,
+            "businessRevision": 1, "technicalRevision": 2, "dataGenerationId": control["dataGenerationId"]})
         self.assertEqual(list(check_database(data, local=local)), [])
         control["causeCode"] = "CR10"
         self.assertIn(("V2", "cash_invalid_resolution", "cashReconciliations", 0), list(check_database(data, local=local)))
