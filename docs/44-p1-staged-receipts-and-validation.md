@@ -63,3 +63,6 @@ Kontrola logiczna (nie test aplikacji): 7/7 rodzajów i 14/14 przypisań akcji; 
 | GAP-002 | OPEN | Pełny kontrakt importu transferu, mapowanie wyniku nieukończonego przejścia, bootstrap pre-main, kontrola wewnętrznych zapisów i warunkowych akcji |
 | GAP-011 | OPEN | Pełna granica obowiązkowych rekordów, domknięcie bootstrap i importu; pomiary i testy w TEST |
 Nie dodano decyzji biznesowych, tabel, poleceń, nazw akcji, typów audytu, test ID ani funkcjonalności. Rozszerzenie etapowych payloadów wynika z DEC-536. G1 BLOCKED. Bez implementacji.
+
+## 6. Kolejne doprecyzowania
+[45](45-p1-contract-completion-review.md) zawiera projekt RESTORE STANDARD/TRANSFER, wynik nieterminalny, bootstrap, szczegółowe schematy zależne i wzorce kompensacji. Otwarte warunki pozostają OPEN.

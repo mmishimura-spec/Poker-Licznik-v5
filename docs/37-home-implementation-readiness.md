@@ -32,3 +32,5 @@ Przebieg czterech obszarów P1: [43](43-p1-transition-recovery-closure.md), maci
 DEC-536 zatwierdzone: dwa niezmienne potwierdzenia etapowe, zob. 43 §6. Usunięto bloker wyboru wariantu; mapowanie rzeczywistych akcji, indeksów i bootstrapu do końcowej weryfikacji. GAP-001/002/011 OPEN; G1 BLOCKED.
 
 Przebieg DEC-536: [44](44-p1-staged-receipts-and-validation.md). Rozwiązano projekt indeksów i rozdzielenie faktów etapowych; pozostaje ścieżka importu transferu, publiczny wynik nieterminalny, bootstrap i kompletność schematów. G1 BLOCKED.
+
+Przebieg P1: [45](45-p1-contract-completion-review.md). Uzupełniono typy, wzorce księgowe, projekt importu i bootstrap; pełne warunki G1 nadal niespełnione. GAP-001/002/011 OPEN.

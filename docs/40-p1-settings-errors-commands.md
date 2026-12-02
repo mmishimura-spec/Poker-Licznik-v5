@@ -76,3 +76,5 @@ Proponowany ścisły payload istniejącego REVISION_CONFLICT: revisionKind BUSIN
 DEC-536: MAIN_COMMITTED to etap wewnętrzny, nie piąta publiczna faza wyniku. Nie zwracać FINAL przed krokiem 5. Wznowienie pod aktualnym kontekstem i binding, bez autoryzacji starego polecenia do zapisu w nowej generacji. Dokładne mapowanie odpowiedzi nieterminalnej w CommandResultV1 pozostaje otwarte; nie utożsamiać jej z nieznanym skutkiem fizycznym.
 
 Proponowana techniczna reprezentacja odpowiedzi nieukończonego przejścia DEC-536: [44 §3](44-p1-staged-receipts-and-validation.md), PREPARED z jawnie wskazanym stage, bez piątej publicznej fazy. Wymaga kontroli zgodności z DEC-528. Import transferu w istniejących poleceniach wymaga doprecyzowania, nie dodawać polecenia.
+
+Projekt wyniku nieterminalnego i bootstrap authority w [45 §2–3](45-p1-contract-completion-review.md); nie wprowadzać fikcyjnych rewizji przed ROOT.

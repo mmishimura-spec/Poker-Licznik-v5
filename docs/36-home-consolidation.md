@@ -41,3 +41,5 @@ Aktualny przegląd czterech obszarów P1: [43](43-p1-transition-recovery-closure
 DEC-536 zatwierdzone: wariant D; aktualny kontrakt etapowy w [43 §6](43-p1-transition-recovery-closure.md). GAP-001/002/011 OPEN.
 
 Kontrola techniczna DEC-536: [44](44-p1-staged-receipts-and-validation.md); 14 przypisań etapowych, indeksy, otwarte kontrakty. GAP-001/002/011 OPEN.
+
+Aktualny przebieg P1: [45](45-p1-contract-completion-review.md), konkretne doprecyzowania i pozostałe warunki. GAP-001/002/011 OPEN.

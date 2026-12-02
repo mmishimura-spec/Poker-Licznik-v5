@@ -41,3 +41,5 @@ Bootstrap i granice referencji: [43 §3–4](43-p1-transition-recovery-closure.m
 DEC-536: krok 3 zapisuje skutek main i jego niezmienne potwierdzenie; krok 5 zapisuje odrębne FINAL i finalizuje ROOT w tej samej transakcji po sprawdzeniu zgodnego local pod Web Lock. Wznowienie korzysta z istniejącego binding, nie wykonuje ponownie kroku 3. Bootstrap podlega tej samej zasadzie z wyjątkiem kolejności pierwszego zapisu local. Szczegóły 43 §6. Brak dowodu pełnej kompletności.
 
 Kontrakt DEC-536 po kontroli: [44 §3/5](44-p1-staged-receipts-and-validation.md). FINAL usuwa wyłącznie blokadę przejścia. W preflight liczyć oba obowiązkowe receipt/payloady, binding i miejsce na staging/ochronę starej gałęzi. GAP-011 OPEN.
+
+Doprecyzowanie bootstrap i ograniczeń pojemności w [45 §3/6](45-p1-contract-completion-review.md); nie tworzyć fikcyjnego ROOT ani wyliczać limitu rebuy z tablicy UUID.

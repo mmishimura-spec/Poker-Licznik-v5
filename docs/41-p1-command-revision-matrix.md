@@ -148,3 +148,5 @@ Cztery obszary P1: [43](43-p1-transition-recovery-closure.md). Wznowienie przej�
 DEC-536 zatwierdzone: mapowanie etapów w 43 §6. Standardowe operacje nadal jeden receipt na klucz etapu; wyjątek wyłącznie dla przejść ROOT/LOCAL. Nie rozszerzać na migrację bez wykazania, że rzeczywiście obejmuje oba magazyny.
 
 DEC-536: 7 rodzajów przejść, 14 przypisań do istniejących akcji zweryfikowanych mechanicznie; [44 §2](44-p1-staged-receipts-and-validation.md). Otwarta ścieżka importu transferowego do RECOVERY_PENDING przed ACTIVATE; nie deklarować pełnego pokrycia. Klasy rewizji per commit, nie per całe przejście.
+
+Projekt unii RESTORE i bootstrap authority w [45 §1–3](45-p1-contract-completion-review.md); bez nowego dyskryminatora type. Nie traktować niezatwierdzonej propozycji jako finalnego kontraktu.
