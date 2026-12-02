@@ -48,7 +48,7 @@ Pola: key:string; value:typed JSON; valueSchemaVersion:int; revision:R; updatedA
 Indeksy: `key`.
 
 ### 12. metadata
-Pola: id:ROOT; databaseId,installationId,dataGenerationId:UUID; schemaVersion:int; businessRevision,technicalRevision:R; initializationMarker:enum; environment:TEST/PROD; authorityEpoch:int; authorityStatus:enum; activeGameId,activeDraftId,activeOperationIntentId:UUID?; nextGameNumber:int; cashCheckRequired,chipInventoryRequired:boolean; activatedAt,lastTransferAt:TS?; transferId:UUID?; lastBusinessCommitAt,lastTechnicalCommitAt:TS?; createdAt:TS.
+Pola: ścisły ROOT z [61 §1](61-final-02-root-history-and-backup-contracts.md), SafetyGates, authority context, lease, transition, recoveryRevision, lastWrite. Backup projekcja §2. LOCAL poza 19 tabelami.
 Indeksy: `id`.
 
 ### 13. migrationHistory
@@ -72,11 +72,11 @@ Pola: ścisły ChipInventory z [60 §4](60-final-02-operation-and-control-contra
 Indeksy: `id, chipSetId, chipSetVersionId, sessionId, status, createdAt`.
 
 ### 18. backupHistory
-Pola: id:UUID; backupType:LOCAL/EXTERNAL/TRANSFER; databaseId,dataGenerationId:UUID; businessRevision,technicalRevision:R; schemaVersion,formatVersion:int; environment:TEST/PROD; checksum:H; fileSize:int; fileName:string?; encryptionType:AES_256_GCM/NONE; status:enum; createdAt:TS; exportedAt,verifiedAt:TS?; errorCode:string?.
+Pola: ścisły BackupHistoryRecord z [61 §4](61-final-02-root-history-and-backup-contracts.md), statusy GENERATED/EXPORTED/VERIFIED/FAILED i rzeczywisty dowód pliku; brak encryptionType.
 Indeksy: `id, backupType, status, businessRevision, createdAt, verifiedAt`.
 
 ### 19. deviceTransfers
-Pola: id,databaseId:UUID; sourceInstallationId,targetInstallationId:UUID?; sourceEpoch,targetEpoch:int; backupId:UUID?; transferType:PLANNED/EMERGENCY; status:enum; sourceBusinessRevision:R; cashReconciliationId,chipInventoryId:UUID?; createdAt:TS; sourceRetiredAt,activatedAt,completedAt:TS?; reason:string?.
+Pola: ścisły DeviceTransferRecord z [61 §5](61-final-02-root-history-and-backup-contracts.md), transferType PLANNED/EMERGENCY, siedem statusów, checksum i epoch, kontrole aktywacji, brak nonce/podpisów.
 Indeksy: `id, status, databaseId, backupId, createdAt`.
 
 ColorDefinition: colorId UUID, displayName string, displayColor HEX RGB, denominationCents M, displayOrder int, status ACTIVE/DISABLED/ARCHIVED, lowStockThreshold procent lub sztuki, createdAt TS, archivedAt TS?. 1–12 aktywnych, unikalne nazwy i nominały 5–10000 gr, niezmienne wersje. Settings: finance.startingLimitCents, finance.defaultBuyInCents, finance.quickRebuyAmounts, chips.activeChipSetVersionId, chips.startProfile, chips.rebuyProfile, ui.theme, ui.language, backup.reminders, application.preferences; ścisły schemat per klucz. Nazwy NFC, trim, redukcja spacji, ujednolicenie wielkości liter, zachowanie polskich znaków. Bez automatycznego scalania. Archiwizacja tylko bez dodatniego salda i aktywnego uczestnictwa.

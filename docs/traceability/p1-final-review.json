@@ -1532,5 +1532,21 @@
       "FINAL-03 complete write paths",
       "FINAL-04 exact terminal capacity"
     ]
+  },
+  "final02Close": {
+    "baseCommit": "b92bee6f1dd32488bb31da3ac0652872d8758d74",
+    "status": "SCHEMAS_SPECIFIED_VALIDATION_OPEN",
+    "semanticComplete": false,
+    "evidenceRefs": [
+      "docs/60-final-02-operation-and-control-contracts.md",
+      "docs/61-final-02-root-history-and-backup-contracts.md"
+    ],
+    "remaining": [
+      "historical non-funding cash evidence",
+      "backup artifact identity and process lifecycle",
+      "FINAL-03 conditional receipts and process recovery",
+      "FINAL-04 capacity proof",
+      "report fixtures semantic verification"
+    ]
   }
 }

@@ -16,3 +16,5 @@ DEC-161–186: sześć statusów uprawnień; Web Locks/fencing CAS; podpisany tr
 DEC-202–203: zweryfikowane wyniki historyczne w rankingach; kwalifikacja per KPI, brak pełnego wkładu wyklucza parę z ROI, null zamiast zera.
 
 [23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).
+
+DEC-549: wspólny pierwszy commit historii i otwarcia zgodnie z 58; historyczna ścisła gałąź GameSnapshotV1 oraz surowe historicalBalances w [61 §3](61-final-02-root-history-and-backup-contracts.md). Nie wnioskować o wpłatach z bilansu. Bez późniejszego dopisywania historii.
