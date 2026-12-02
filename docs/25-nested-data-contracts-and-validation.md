@@ -20,13 +20,13 @@ DEC-253: procenty jako skończone liczby dziesiętne 0–100 (20.5 oznacza 20,5%
 |gameDrafts|PreparationDraft/CountingDraft/CorrectionDraft|
 |settings|unia per key/valueSchemaVersion|
 |metadata|ROOT, AuthorityContext, SafetyGates|
-|migrationHistory|MigrationValidationResult|
-|auditEvents|AuditPayload, łańcuch hashy|
+|migrationHistory|INITIALIZATION/SCHEMA wg 63 §2 i 64 §2; odrębne próby DEC-552|
+|auditEvents|AuditEventV1, ścisłe warianty 38/44/64; bez łańcucha hashy|
 |operationIntents|OperationPayload, PhysicalEffectPlan, PhysicalObservation, RecoveryStep — 60 §1–3|
-|cashReconciliations|CashCount, CashObservation, CashResolutionType — 60 §4|
+|cashReconciliations|CashCount, CashObservation, CashResolutionType — 60 §4; CashControlEvidenceBatch, FundingProof i fundingBindings wg 64/66/67|
 |chipInventories|InventoryColorCount, InventoryDifference, InventoryObservation, ChipControlCause — 60 §4|
-|backupHistory|BackupVerification, BackupFingerprint|
-|deviceTransfers|TransferBinding, TransferReceipt|
+|backupHistory|BackupHistoryRecord wg 61 §4 i 63/64|
+|deviceTransfers|DeviceTransferRecord wg 61 §5|
 Pełne deklaracje pól głównych w 21/22; nie dodawać tabel.
 
 ## 3. Polecenia finansowe
@@ -34,10 +34,10 @@ CommandEnvelope: contractVersion,commandId,idempotencyKey,authority{databaseId,i
 Unie według typu: OPENING_BALANCE (gracze,rezerwy,gotówka,kontrola); BUY_IN (sesja,gracz,gotówka,rezerwa,cel,przydział,hash planu); REBUY (sesja,gracz,źródło CASH/RESERVE,kwota,przydział); CARRY_IN (sesja,gracz,kwota); RESERVE_TRANSFER (źródło,cel,kwota,operacja nadrzędna); GAME_SETTLEMENT (sesja,końcowe ilości,rewizja); CASH_WITHDRAWAL (gracz,kwota); REFUND (źródło,kwota,powód); GAME_CANCELLATION (sesja,decyzje zwrotów,żetony); REVERSAL (oryginalna transakcja,powód); CORRECTION (gra,rewizja,migawka,powód,skutki fizyczne). Silnik generuje pozycje i przelicza wartości, UI nie dostarcza dowolnych pozycji. Brak samodzielnej wpłaty.
 
 ## 4. Migawki i szkice
-GameSnapshotV1 ścisła unia OPERATIONAL/HISTORICAL wg [61 §3](61-final-02-root-history-and-backup-contracts.md); historyczne surowe bilanse zachowane odrębnie od wkładu, bez księgi. FundingEvent wg 48/49/55/58, EvidenceItemV1 i GameVerification.evidenceItems wg 54/55. PreparationDraft wg 53/58 (startExecutionPlan), CountingDraft wg 53, CorrectionDraft.proposal wg 54/55. Bez aliasów i skutków księgowych szkicu.
+GameSnapshotV1 ścisła unia OPERATIONAL/HISTORICAL wg [61 §3](61-final-02-root-history-and-backup-contracts.md); historyczne surowe bilanse zachowane odrębnie od wkładu, bez księgi. FundingEvent wg 48/49/55/58/66/67, z rozłącznym provenance ORIGINAL/CORRECTED/RECONSTRUCTED zgodnie z DEC-553, EvidenceItemV1 i GameVerification.evidenceItems wg 54/55. PreparationDraft wg 53/58 (startExecutionPlan), CountingDraft wg 53, CorrectionDraft.proposal wg 54/55. Bez aliasów i skutków księgowych szkicu.
 
 ## 5. Żetony i ustawienia
-ChipCount={colorId,quantity}; pełna lista aktywnych kolorów także z zerem, null tylko nieukończone liczenie; ruchy dodatnie. ColorDefinition wg 20/21; StockThreshold unia PERCENT{percent}/COUNT{quantity}. Plan ruchu: movementPlanId,colorId,chipSetVersionId,denominationCents,quantity,source,destination,playerId|null. Ustawienia ścisłe per klucz: finance.startingLimitCents/defaultBuyInCents/quickRebuyAmounts, chips.activeChipSetVersionId/startProfile/rebuyProfile, ui.theme/language, backup.reminders, statistics.rankingMetric/minimumEfficiencyGames/movingAverageWindow/includeArchivedPlayers/timeZone, application.preferences. Finanse i konfiguracja żetonów biznesowe; prezentacja i filtry techniczne, wpływ na hash projekcji. Nie wyłączać obowiązkowych zabezpieczeń.
+ChipCount={colorId,quantity}; pełna lista aktywnych kolorów także z zerem, null tylko nieukończone liczenie; ruchy dodatnie. ColorDefinition wg 20/21; StockThreshold unia PERCENT{percent}/COUNT{quantity}. Plan ruchu: movementPlanId,colorId,chipSetVersionId,denominationCents,quantity,source,destination,playerId|null. Ustawienia ścisłe per klucz: finance.startingLimitCents/defaultBuyInCents/quickRebuyAmounts, chips.activeChipSetVersionId/startProfile/rebuyProfile, ui.theme/language, backup.reminders, statistics.rankingMetric/minimumEfficiencyGames/movingAverageWindow/includeArchivedPlayers/timeZone. Finanse i konfiguracja żetonów biznesowe; prezentacja i filtry techniczne, wpływ na hash projekcji. Nie wyłączać obowiązkowych zabezpieczeń.
 
 ## 6. Recovery i audyt
 Ścisłe rekordy i OperationPayload wg [60](60-final-02-operation-and-control-contracts.md), plany i fakty wg 46–49, 58–60. Jeden aktywny intent, brak automatycznego replay. Audyt Home wg 38/44, bez łańcucha hashy. SESSION_CANCELLED zachowuje pełny skład i rzeczywiste skutki wg 38. Nie akceptować starych aliasów.
