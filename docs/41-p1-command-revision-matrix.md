@@ -1,0 +1,72 @@
+# 41 — P1-A/B: katalog poleceń i macierz ścieżek zapisu
+Status: projekt kontraktów do kontroli semantycznej; nie implementacja. DEC-519–524 zatwierdzone. Źródła 13,14,17,19,21,25,27,30–34,38–40. Nie rozszerzać dostępnych przejść domenowych na podstawie samej nazwy polecenia.
+## Notacja i granice
+U UUIDv4; N nieujemny safe integer; P dodatni safe integer (dla kwoty obowiązuje limit 21); M nieujemne grosze safe integer; T uzasadnienie 1..2000 znaków; Name znormalizowana nazwa gracza wg 21, 1..80 znaków; Date rzeczywista YYYY-MM-DD; ? jawne null. Każdy obiekt strict, wszystkie pola wymagane, tablice unikalne według domenowego ID, bez coercion. Payload ma type równy nazwie wiersza i dokładnie wymienione pola. Identyfikatory tworzone raz przed próbą i zachowywane w retry. Zewnętrzny plik/hasło nie jest polem trwałego polecenia: jednorazowe wejście do staging, bez logowania. Backup/restore/transfer/migracja/aktualizacja to wewnętrzne polecenia koordynatora, nie dowolne wywołania z UI. OPENING_BALANCE jest bootstrapem, nie wymaga ACTIVE przed inicjalizacją; wymaga pustej bazy, lokalnego kontekstu inicjalizacji i trwałego protokołu 39, nie można użyć do naprawy istniejącej bazy. Dokładna koperta bootstrapu do P1-C.
+## Katalog
+B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klasę zależną od rzeczywistego skutku; samo PREPARED/obserwacja R, końcowy zapis B tylko jeśli zmienia dane biznesowe. Każda trwała zmiana blokady bezpieczeństwa B zgodnie z 21; zwykła obserwacja R. Każda transakcja main obejmuje ROOT i wymagany audyt. Tabele w wierszu są głównymi skutkami, nie zamkniętym zakresem transakcji; walidacyjne odczyty i dodatkowe zależności zgodnie z 21. Fizyczne operacje zawsze przez durable intent 19; żaden wiersz nie upoważnia do fizycznego skutku przed PREPARED.
+| type | payload poza type | klasa docelowa | główne tabele |
+|---|---|---|---|
+| PLAYER_CREATE | playerId:U,displayName:Name | B | players |
+| PLAYER_RENAME | playerId:U,displayName:Name,expectedPlayerRevision:N | B | players |
+| PLAYER_ARCHIVE | playerId:U,expectedPlayerRevision:N,reason:T | B | players |
+| PLAYER_REACTIVATE | playerId:U,expectedPlayerRevision:N | B | players |
+| SESSION_CREATE | gameId:U,sessionId:U,gameDate:Date | B | games,accounts,gameDrafts |
+| SESSION_PLAYER_ADD | sessionId:U,playerId:U | B | gameParticipants,gameDrafts |
+| SESSION_PLAYER_REMOVE | sessionId:U,participantId:U,refundChoices:RefundChoice[] | B* | gameParticipants,gameDrafts |
+| SESSION_START | sessionId:U | B | games,gameDrafts |
+| COUNTING_START | sessionId:U | B | games,gameDrafts |
+| COUNTING_RETURN_TO_PLAY | sessionId:U | B | games,gameDrafts |
+| COMPLETED_RETURN_READY | gameId:U | B* | metadata |
+| DRAFT_SAVE_PREPARATION | sessionId:U,draft:PreparationDraft | R | gameDrafts |
+| DRAFT_SAVE_COUNTING | sessionId:U,draft:CountingDraft | R | gameDrafts |
+| DRAFT_SAVE_CORRECTION | gameId:U,draft:CorrectionDraft | R | gameDrafts |
+| ALLOCATION_ACCEPT | sessionId:U,allocation:AcceptedAllocationV1 | R | gameDrafts |
+| OPENING_BALANCE | players:OpeningPlayer[],cash:CashCount,chipSet:InitialChipSet,inventory:InventoryColorCount[] | B* | players,accounts,chipSets,chipMovements,ledgerTransactions,ledgerEntries,cashReconciliations,chipInventories,settings,migrationHistory |
+| BUY_IN | sessionId:U,participantId:U,cashOfferedCents:M,targetCents:P,allocation:AcceptedAllocationV1 | B* | ledgerTransactions,ledgerEntries,chipMovements,gameDrafts |
+| REBUY | sessionId:U,participantId:U,source:CASH/RESERVE,requestedCents:P,allocation:AcceptedAllocationV1 | B* | ledgerTransactions,ledgerEntries,chipMovements |
+| CASH_WITHDRAWAL | playerId:U,requestedCents:P | B* | ledgerTransactions,ledgerEntries |
+| GAME_SETTLEMENT | sessionId:U,counts:FinalCount[] | B* | games,gameRevisions,ledgerTransactions,ledgerEntries,chipMovements,accounts,gameDrafts |
+| GAME_CANCELLATION | sessionId:U,refundChoices:RefundChoice[],returnedChips:ChipCount[],reason:T | B* | games,gameParticipants,gameDrafts,accounts,ledgerTransactions,ledgerEntries,chipMovements |
+| CORRECTION_START | gameId:U,baseRevisionId:U,mode:CorrectionMode,reason:T | B | gameDrafts |
+| CORRECTION_CANCEL | gameId:U,reason:T | B | gameDrafts |
+| CORRECTION | gameId:U,baseRevisionId:U,proposedSnapshot:GameSnapshotV1,mode:CorrectionMode,reason:T | B* | games,gameRevisions,ledgerTransactions,ledgerEntries,chipMovements,gameDrafts |
+| HISTORICAL_GAME_RECORD | gameId:U,sessionId:U,snapshot:GameSnapshotV1 | B | games,gameParticipants,gameRevisions |
+| HISTORICAL_GAME_VERIFY | gameId:U,baseRevisionId:U,reason:T | B | games,gameRevisions |
+| CHIP_SET_VERSION_CREATE | previousVersionId:U,colors:ColorDefinition[],reason:T | B | chipSets,settings |
+| CHIP_EXCHANGE | sessionId:U,playerId:U,returned:ChipCount[],issued:ChipCount[] | B* | chipMovements |
+| CHIP_STOCK_CHANGE | versionId:U,action:StockAction,counts:ChipCount[],reason:T | B* | chipMovements |
+| CASH_CONTROL_START | controlId:U,sessionId:U?,trigger:ControlTrigger | R | cashReconciliations |
+| CASH_COUNT_RECORD | controlId:U,observationId:U,count:CashCount,reason:T? | R | cashReconciliations |
+| CASH_CONTROL_RESOLVE | controlId:U,cause:CR01..CR10,reason:T | R* | cashReconciliations |
+| CASH_SHORTAGE_REPLENISH | controlId:U,amountCents:P,reason:T | R* | cashReconciliations |
+| CHIP_CONTROL_START | inventoryId:U,sessionId:U?,versionId:U,trigger:ControlTrigger | R | chipInventories |
+| CHIP_COUNT_RECORD | inventoryId:U,observationId:U,counts:InventoryColorCount[],reason:T? | R | chipInventories |
+| CHIP_CONTROL_RESOLVE | inventoryId:U,reason:T | R* | chipInventories |
+| INTENT_CONFIRM | intentId:U,observation:PhysicalObservation | R | operationIntents |
+| INTENT_COMMIT | intentId:U | B* | operationIntents + plan tables |
+| INTENT_CANCEL | intentId:U,reason:T | R | operationIntents |
+| RECOVERY_AUTHORIZE | intentId:U,reason:T | R | operationIntents |
+| RECOVERY_OBSERVE | intentId:U,observation:PhysicalObservation | R | operationIntents |
+| RECOVERY_STEP_PREPARE | intentId:U,stepId:U,action:RecoveryAction,reason:T | R | operationIntents |
+| RECOVERY_STEP_CONFIRM | intentId:U,stepId:U,observation:PhysicalObservation | R | operationIntents |
+| RECOVERY_STEP_CANCEL | intentId:U,stepId:U,reason:T | R | operationIntents |
+| RECOVERY_RESOLVE | intentId:U,action:RecoveryResolution,reason:T | B* | operationIntents + plan tables |
+| SETTING_CHANGE | key:SettingKey,value:SettingValue,expectedSettingRevision:N | B/T | settings |
+| BACKUP_RECORD | backupId:U,action:BackupAction | T | backupHistory |
+| RESTORE | backupId:U,reason:T | R | all 19 |
+| TRANSFER_BEGIN | transferId:U | R | deviceTransfers |
+| TRANSFER_RETIRE | transferId:U | R | deviceTransfers |
+| TRANSFER_CANCEL | transferId:U,reason:T | R | deviceTransfers |
+| TRANSFER_ACTIVATE | transferId:U,sourceRetiredConfirmed:true | R | deviceTransfers |
+| EMERGENCY_TAKEOVER | backupId:U,reason:T | R | deviceTransfers |
+| MIGRATION | migrationKey:MigrationKey | R | all affected tables |
+| APP_UPDATE_ACTIVATE | version:SemVer | R | metadata |
+| APP_ROLLBACK_ACTIVATE | version:SemVer,reason:T | R | metadata |
+## Struktury pomocnicze
+OpeningPlayer={playerId:U,displayName:Name,reserveCents:M}; unikalne ID i normalizedName; suma rezerw równa rzeczywistej gotówce. InitialChipSet={chipSetId:U,versionId:U,colors:ColorDefinition[]}; 1–12 ACTIVE, unikalne nominały aktywne i colorId; bez inGame przy otwarciu. ChipCount={colorId:U,quantity:N} (limit 100000 per kolor); pełne liczenie obejmuje wszystkie aktywne kolory, również zero; ruchy wyłącznie dodatnie. FinalCount={participantId:U,counts:ChipCount[]}; każdy SELECTED dokładnie raz i pełne kolory właściwej migawki. RefundChoice={fundingId:U,action:REFUND/KEEP}; decyzja dla każdego właściwego finansowania gotówką, rezerwa wraca wg 13/15; nie pozwala dowolnie zmienić salda. CashCount wg 25/19, DENOMINATIONS: denominations:[{denominationCents:enum 1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,quantity:N}], totalCents:M; pełne unikalne nominały, suma dokładna. InventoryColorCount wg 25: colorId,available,inGame,disabled,missing wszystkie N, suma <=100000. StockAction=STOCK_ADD/STOCK_REMOVE/STOCK_DISABLE/STOCK_ENABLE/STOCK_MISSING/STOCK_FOUND; korekta ewidencyjna i odwrócenie wewnętrzne, nie dowolny ruch. CorrectionMode=METADATA_ONLY/RECORD_CORRECTION/PHYSICAL_CORRECTION. RecoveryAction=FINISH/REVERSE_PHYSICAL (plan generuje silnik z ustalonych faktów); RecoveryResolution=COMMIT_FULL/COMMIT_PARTIAL/CANCEL_NO_NET_EFFECT. To proponowane nazwy techniczne; nie zmieniają 19. ControlTrigger proponowany zamknięty zbiór INITIALIZATION/BEFORE_GAME/AFTER_GAME/MANUAL/AFTER_INTERRUPTION/CORRECTION/RESTORE/TRANSFER/CHIP_CONFIGURATION/COLOR_MISMATCH; ograniczyć per typ kontroli wg 19. BackupAction=GENERATED/EXPORTED/VERIFIED/FAILED/ROTATED; status i checksum wynikają wyłącznie z rzeczywiście wykonanej procedury 30, nie z deklaracji UI. SettingKey/Value wg 40 (bez application.preferences), CashCount/PhysicalObservation/RecoveryStep/PreparationDraft/CountingDraft/CorrectionDraft wg 25 i 27, GameSnapshotV1 wg 25/27, AcceptedAllocationV1 wg 27F. Nie akceptować gotowej migawki korekty jako dowodu prawidłowości: silnik odtwarza derived values i porównuje referencje, nie ufa ID transakcji z UI. Pozostaje potrzeba domknięcia dokładnych pól tych odwołanych struktur i triggerów, zwłaszcza planu recovery.
+## Wynik i ponowienia
+CommandResultV1 proponowana unia: wspólne contractVersion=1,commandId,correlationId,status; COMMITTED/ALREADY_COMMITTED mają result:{businessRevision,technicalRevision,recoveryRevision,dataGenerationId,intentId:U?,transactionIds:U[],movementIds:U[],auditEventIds:U[]}; REJECTED ma error:DomainErrorV1; RECOVERY_REQUIRED ma intentId:U? i error:DomainErrorV1. COMMITTED przy przygotowaniu oznacza wyłącznie trwały PREPARED, nie zatwierdzenie finansowe; proponowane rozdzielenie receipt phase PREPARED/PHYSICAL_CONFIRMED/FINAL/NON_PHYSICAL w result wymaga potwierdzenia. Idempotentny zwrot musi odpowiadać etapowi, nie powodować ponownej instrukcji fizycznej. Dla fizycznych operacji trwały intent + klucze księgi/ruchów; dla operacji nie-fizycznych z audytem proponowany trwały receipt w wymaganym zdarzeniu (wymaga zmiany koperty audytu, analizy rozmiaru i jednoznacznego klucza); dla autosave i ustawień technicznych CAS i porównanie aktualnego rekordu nie gwarantują historycznego wyniku po kolejnej zmianie. Nie deklarować pełnej idempotencji bez rozstrzygnięcia tych przypadków. Nie dodawać tabeli.
+## P1-B — reguły
+Dla B: +1 business,technical,recovery; R: +1 technical,recovery; T: +1 technical; brak zapisu: zero. Zmiana draft/intent/setting/player zwiększa właściwą rewizję raz na commit; startowe wartości wg 21 do ujednolicenia. Mieszany commit max B>R>T. Klasyfikacja po faktycznych polach, nie wyłącznie nazwie. Zmiana blokady bezpieczeństwa B, nie R (rozstrzygnięcie sprzeczności z 39 na podstawie 21). Techniczne: bookkeeping backupu, UI/statystyki, techniczny lease i timestamp bez zmiany uprawnień. Dodatkowe wewnętrzne ścieżki: INTENT_PREPARE/PHYSICAL_CONFIRM/RECOVERY_MARK R; księgowe CARRY_IN/RESERVE_TRANSFER/REFUND/REVERSAL B w partii nadrzędnej; ustawienie/usunięcie trwałej blokady B; authority transition R (B jeśli zmiana blokady biznesowej); lease renew/acquire T bez zmiany uprawnień; rezerwa techniczna poza main bez inkrementacji; staging/odczyt/solver/statystyki/eksport/no-op/abort bez zapisu; audit dziedziczy klasę transakcji. APP_UPDATE/ROLLBACK konserwatywnie R. Restore nowa generacja i rewizje źródłowe + commit, wykluczyć stare fencing; szczegóły P1-C. Nieznana ścieżka blokowana przed zapisem. Nie wykluczać nieznanej zmiany z recoveryRevision. Przypomnienia obowiązkowe, niezmienny true; język i REBUY literal, no-op przy identycznej wartości.
+## Status
+56 proponowanych dyskryminatorów poleceń, wszystkie z przypisaną klasą; nie liczba nowych funkcji. Pełne pokrycie wszystkich ścieżek niepotwierdzone, zwłaszcza bootstrap, recovery i idempotencja bez ledger/intent. SafeCheckId/ContractName nadal wymagają zamkniętej listy. Nie zamykać GAP001/002/011. Testy HOM01/05/06/08/12, NC23–49, NC96, FT/SM/AR/CE/TR wg katalogu; bez nowych ID i bez wykonania.

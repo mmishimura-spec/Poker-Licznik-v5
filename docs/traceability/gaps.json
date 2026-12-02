@@ -12,7 +12,8 @@
       "deadlineNote": "Przed G1.",
       "evidenceRefs": [
         "docs/38-p1-audit-variants.md",
-        "docs/40-p1-settings-errors-commands.md"
+        "docs/40-p1-settings-errors-commands.md",
+        "docs/41-p1-command-revision-matrix.md"
       ]
     },
     {
@@ -24,7 +25,8 @@
       "workStatus": "IN_PROGRESS",
       "deadlineNote": "Przed G1.",
       "evidenceRefs": [
-        "docs/39-p1-revisions-locks-capacity.md"
+        "docs/39-p1-revisions-locks-capacity.md",
+        "docs/41-p1-command-revision-matrix.md"
       ]
     },
     {
