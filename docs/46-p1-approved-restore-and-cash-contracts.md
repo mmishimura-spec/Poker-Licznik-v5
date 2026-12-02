@@ -40,3 +40,5 @@ DEC-537–539 usuwają trzy rozstrzygnięcia wymagające akceptacji. Nie dodano 
 
 ## 8. P1-FIN
 Szczegółowy kontrakt dowodów, przypisań i kompensacji w [47](47-p1-fin-evidence-and-corrections.md). Zachować obowiązkowe księgowanie brutto z 19 B; nie kompensować go automatycznie. Finansowanie po korekcie i grupowe przypisania nadal OPEN.
+
+P1-INIT: [50](50-p1-init-bootstrap-contract.md) — bootstrap authority, pierwszy commit, bezpieczne wznowienie i proponowana rezygnacja pre-main oparta na local CAS. Granica wyjątku idempotencji wymaga akceptacji, pozostałe zależności P1-DATA/P1-FINAL otwarte. G1 BLOCKED.

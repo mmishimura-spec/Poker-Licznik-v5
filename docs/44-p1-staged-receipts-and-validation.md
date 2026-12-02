@@ -66,3 +66,5 @@ Nie dodano decyzji biznesowych, tabel, poleceń, nazw akcji, typów audytu, test
 
 ## 6. Kolejne doprecyzowania
 [45](45-p1-contract-completion-review.md) zawiera projekt RESTORE STANDARD/TRANSFER, wynik nieterminalny, bootstrap, szczegółowe schematy zależne i wzorce kompensacji. Otwarte warunki pozostają OPEN.
+
+P1-INIT: [50](50-p1-init-bootstrap-contract.md) — bootstrap authority, pierwszy commit, bezpieczne wznowienie i proponowana rezygnacja pre-main oparta na local CAS. Granica wyjątku idempotencji wymaga akceptacji, pozostałe zależności P1-DATA/P1-FINAL otwarte. G1 BLOCKED.

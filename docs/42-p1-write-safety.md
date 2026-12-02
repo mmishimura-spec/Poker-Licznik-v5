@@ -112,3 +112,5 @@ Kontrakt szczegółowy 43 §6 ma pierwszeństwo przed wcześniejszymi propozycja
 
 ## 18. DEC-537–539
 Zatwierdzone rozwiązania A/B/C i aktualne kontrakty [46](46-p1-approved-restore-and-cash-contracts.md). Plan gotówki i obserwacje szczegółowe zastępują wcześniejszy model samych agregatów jako wystarczającego dowodu. GAP pozostają OPEN.
+
+P1-INIT: [50](50-p1-init-bootstrap-contract.md) — bootstrap authority, pierwszy commit, bezpieczne wznowienie i proponowana rezygnacja pre-main oparta na local CAS. Granica wyjątku idempotencji wymaga akceptacji, pozostałe zależności P1-DATA/P1-FINAL otwarte. G1 BLOCKED.

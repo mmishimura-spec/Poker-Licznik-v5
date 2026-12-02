@@ -107,3 +107,5 @@ Dla przejść ROOT/LOCAL dopuszczalne dwa niezmienne wpisy receipt w istniejący
 Aktualizacja DEC-536: [44 §1–2](44-p1-staged-receipts-and-validation.md) określa rozłączną unię receipt, zastępuje wcześniejszy indeks commandKey i doprecyzowuje warunki 14 przypisań etapowych. 86 nazw akcji/24 typy bez zmian; liczba ścisłych wariantów payloadów wzrasta przez stage, nie nowe akcje. Import transferowy i pełne zależności pozostają OPEN.
 
 DEC-537: RESTORE_COMPLETED ścisła unia mode STANDARD/TRANSFER i transitionStage wg [46 §1](46-p1-approved-restore-and-cash-contracts.md). DEC-539: istniejące akcje obserwacji wskazują trwały observationId, nie powielają przepływów w audycie. Bez nowych nazw akcji.
+
+P1-INIT: [50](50-p1-init-bootstrap-contract.md) — bootstrap authority, pierwszy commit, bezpieczne wznowienie i proponowana rezygnacja pre-main oparta na local CAS. Granica wyjątku idempotencji wymaga akceptacji, pozostałe zależności P1-DATA/P1-FINAL otwarte. G1 BLOCKED.
