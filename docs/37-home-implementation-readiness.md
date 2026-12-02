@@ -36,3 +36,5 @@ Przebieg DEC-536: [44](44-p1-staged-receipts-and-validation.md). Rozwiązano pro
 Przebieg P1: [45](45-p1-contract-completion-review.md). Uzupełniono typy, wzorce księgowe, projekt importu i bootstrap; pełne warunki G1 nadal niespełnione. GAP-001/002/011 OPEN.
 
 A/B/C zatwierdzone jako DEC-537–539; [46](46-p1-approved-restore-and-cash-contracts.md). Usunięto trzy blokery akceptacji; techniczne warunki nadal OPEN. G1 BLOCKED.
+
+P1-FIN: [47](47-p1-fin-evidence-and-corrections.md), ścisła unia dowodów i kontrola wzorców. Pozostaje pochodzenie finansowania po korekcie i przypisania grupowe. G1 BLOCKED.

@@ -152,3 +152,5 @@ DEC-536: 7 rodzajów przejść, 14 przypisań do istniejących akcji zweryfikowa
 Projekt unii RESTORE i bootstrap authority w [45 §1–3](45-p1-contract-completion-review.md); bez nowego dyskryminatora type. Nie traktować niezatwierdzonej propozycji jako finalnego kontraktu.
 
 DEC-537–539: obowiązują 46 §1–4; RECOVERY_OBSERVE/INTENT_CONFIRM/RECOVERY_STEP_CONFIRM przyjmują szczegółowe obserwacje gotówki; plan silnika obejmuje CashMovementPlan. Klasa faktycznego commita bez zmian.
+
+P1-FIN: terminalny commit z evidence wg [47](47-p1-fin-evidence-and-corrections.md); klasy rewizji i katalog poleceń bez zmian. Nie deklarować kompletności grupowych przypisań i korekt.

@@ -37,3 +37,6 @@ Kontrola logiczna przypadków: STANDARD z TRANSFER -> odrzucenie; TRANSFER bez p
 | GAP-002 | OPEN | Bootstrap pre-main i rezygnacja, pokrycie wszystkich wewnętrznych zapisów, pełne warunkowe CAS/audyt |
 | GAP-011 | OPEN | Granice przyszłych obowiązkowych rekordów zależne od GAP-001, bootstrap i pełna kontrola ścieżek |
 DEC-537–539 usuwają trzy rozstrzygnięcia wymagające akceptacji. Nie dodano tabel, poleceń, typów ani nazw akcji audytu, test ID lub funkcjonalności. Zapisano techniczne konwencje identyfikacji planu gotówki i dowodu kompensacji; nie są pełnym dowodem kompletności. 539 wpisów decyzji, 19 tabel, 56 poleceń, 24 typy/86 nazw akcji, 596 aktywnych ID i 28 obowiązkowych wariantów. Bez kodu, testów aplikacji i formalnego dowodu współbieżności. G1 BLOCKED.
+
+## 8. P1-FIN
+Szczegółowy kontrakt dowodów, przypisań i kompensacji w [47](47-p1-fin-evidence-and-corrections.md). Zachować obowiązkowe księgowanie brutto z 19 B; nie kompensować go automatycznie. Finansowanie po korekcie i grupowe przypisania nadal OPEN.

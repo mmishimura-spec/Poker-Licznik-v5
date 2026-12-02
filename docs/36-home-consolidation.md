@@ -45,3 +45,5 @@ Kontrola techniczna DEC-536: [44](44-p1-staged-receipts-and-validation.md); 14 p
 Aktualny przebieg P1: [45](45-p1-contract-completion-review.md), konkretne doprecyzowania i pozostałe warunki. GAP-001/002/011 OPEN.
 
 DEC-537–539 zatwierdzone, [46](46-p1-approved-restore-and-cash-contracts.md); aktualny stan P1, trzy GAP OPEN.
+
+P1-FIN: [47](47-p1-fin-evidence-and-corrections.md); dowody i wzorce uszczegółowione, finansowanie po korekcie nadal OPEN. GAP-001/002/011 OPEN.

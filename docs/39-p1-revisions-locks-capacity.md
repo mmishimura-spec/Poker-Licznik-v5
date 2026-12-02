@@ -45,3 +45,5 @@ Kontrakt DEC-536 po kontroli: [44 §3/5](44-p1-staged-receipts-and-validation.md
 Doprecyzowanie bootstrap i ograniczeń pojemności w [45 §3/6](45-p1-contract-completion-review.md); nie tworzyć fikcyjnego ROOT ani wyliczać limitu rebuy z tablicy UUID.
 
 DEC-539: preflight obejmuje szczegółowe plany i obserwacje gotówki, kompensacje i evidence; [46 §6](46-p1-approved-restore-and-cash-contracts.md). Brak kompletnej granicy obowiązkowych rekordów nadal blokuje GAP-011.
+
+P1-FIN: preflight obejmuje pełne evidence, kompensacje, przypisania i obie rewizje korekty, zob. [47 §5](47-p1-fin-evidence-and-corrections.md). Brak kompletnej granicy pochodzenia finansowania nadal blokuje GAP-011.

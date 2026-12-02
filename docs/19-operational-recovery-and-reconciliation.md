@@ -112,3 +112,5 @@ Oczekiwane ilości wynikają z zatwierdzonej ewidencji netto danej sesji (w tym 
 ## Klasyfikacja skutków recovery — DEC-535
 Wariant A, doprecyzowanie DEC-533: PARTIAL obejmuje wszystkie znane, niezerowe skutki fizyczne niezgodne z planem, w tym wykonanie częściowe, przekroczenie planowanej ilości i odmienne ruchy. Jeśli choć jeden wymagany skutek pozostaje nieznany, obowiązuje UNKNOWN. NONE wymaga potwierdzenia braku skutków fizycznych brutto, nie tylko zerowego bilansu netto. FULL oznacza znany skutek w pełni zgodny z planem. Klasyfikacja nie stanowi zgody na automatyczne rozliczenie; zachować DEC-111, DEC-532–534 i trwały plan przed każdym dodatkowym krokiem fizycznym. Bez dodatkowych klasyfikacji, stanów, tabel, poleceń, zdarzeń audytowych i funkcjonalności.
 Szczegóły: [42 §13](42-p1-write-safety.md). Nie zmienia statusów OperationIntent ani warunków rozliczenia.
+
+P1-FIN: [47 §1–2](47-p1-fin-evidence-and-corrections.md). Kompensacja nie zastępuje obowiązkowego ujęcia rzeczywistych przepływów brutto (wzorzec B); dowody rozliczenia pozostają w istniejącym zamiarze.
