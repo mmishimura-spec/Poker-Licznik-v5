@@ -71,3 +71,5 @@ Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktua
 DEC-546–550 APPROVED. Rozstrzygnięcia właściciela zapisane w rejestrze; konsolidacja techniczna i dowód pojemności nadal wymagane. GAP-001/002/011 OPEN, G1 BLOCKED.
 
 DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+FINAL-03-CLOSE: [62](62-final-03-atomic-write-and-recovery-contracts.md) oraz [63](63-final-03-technical-process-contracts.md) — aktualna macierz i procesy techniczne, jawne blokery semantyki dowodów i nieudanych procesów. GAP-001/002/011 OPEN, G1 BLOCKED; bez implementacji.

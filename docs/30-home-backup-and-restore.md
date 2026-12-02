@@ -24,3 +24,5 @@ Macierz w 30-home-backup-test-impact.json: wszystkie 210 DR/TR/NC, wstępna klas
 DEC450 pełny HomeSnapshotV1, 451 pojedynczy checksum dokładnego UTF8 payloadu, 452 NONE domyślny i PASSWORD opcjonalny, 453 lokalny NONE bez klucza, 454 brak kompresji, 455 recoveryRevision atomowo, 456 aktualność wg tożsamości i rewizji, 457 retencja i ponowny odczyt, 458 atomowy restore i staging, 459 blokady fizyczne i nowa generacja, 460 limity i testy pojemności, 461 zachowanie historii decyzji/testów i przegląd 28F. Zatwierdzone DEC-450–461. Brak implementacji.
 
 Ścisła RootBackupProjection i rekord backupHistory, statusy oraz import projection: [61 §2/4](61-final-02-root-history-and-backup-contracts.md). 30 pozostaje źródłem formatu obudowy i retencji. Szczegóły identyfikacji różnych opakowań tego samego payloadu i etapów plik/main FINAL-03.
+
+FINAL-03-CLOSE: [62](62-final-03-atomic-write-and-recovery-contracts.md) oraz [63](63-final-03-technical-process-contracts.md) — aktualna macierz i procesy techniczne, jawne blokery semantyki dowodów i nieudanych procesów. GAP-001/002/011 OPEN, G1 BLOCKED; bez implementacji.

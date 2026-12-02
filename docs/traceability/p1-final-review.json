@@ -1548,5 +1548,38 @@
       "FINAL-04 capacity proof",
       "report fixtures semantic verification"
     ]
+  },
+  "final03Close": {
+    "baseCommit": "7f705a905f01258cbc7aa7a1a1e8d9f0a60474b7",
+    "status": "MATRIX_SPECIFIED_DECISION_BLOCKERS_OPEN",
+    "semanticComplete": false,
+    "commandsCovered": 56,
+    "auditActionsRetained": 86,
+    "evidenceRefs": [
+      "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+      "docs/63-final-03-technical-process-contracts.md"
+    ],
+    "remaining": [
+      {
+        "id": "F03-CASH-EVIDENCE",
+        "subject": "Typed non-funding cash facts and receipt before recount",
+        "requiresOwnerDecision": true
+      },
+      {
+        "id": "F03-PROCESS-FAILURE",
+        "subject": "Single terminal receipt for failed migration/PWA process and preservation of migration attempts",
+        "requiresOwnerDecision": true
+      },
+      {
+        "id": "FINAL-04",
+        "subject": "Capacity proof on final types",
+        "requiresOwnerDecision": false
+      },
+      {
+        "id": "FINAL-02-REVIEW",
+        "subject": "Cross-contract semantic and fixture checks",
+        "requiresOwnerDecision": false
+      }
+    ]
   }
 }

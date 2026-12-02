@@ -159,3 +159,5 @@ Dokładne schematy podpisywanych pakietów, format podpisu i odcisku, wektory kr
 
 ## DEC-245–280
 Typowany manifest, cztery pakiety, P1363 64B Base64, JWK P-256; dokładne warianty i wykluczenia recoveryStateHash do finalizacji. Szczegóły: [25](25-nested-data-contracts-and-validation.md).
+
+FINAL-03-CLOSE: [62](62-final-03-atomic-write-and-recovery-contracts.md) oraz [63](63-final-03-technical-process-contracts.md) — aktualna macierz i procesy techniczne, jawne blokery semantyki dowodów i nieudanych procesów. GAP-001/002/011 OPEN, G1 BLOCKED; bez implementacji.

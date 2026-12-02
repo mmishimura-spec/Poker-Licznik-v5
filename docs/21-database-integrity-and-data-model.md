@@ -52,7 +52,7 @@ Pola: ścisły ROOT z [61 §1](61-final-02-root-history-and-backup-contracts.md)
 Indeksy: `id`.
 
 ### 13. migrationHistory
-Pola: id:UUID; migrationKey:string; migrationType:INITIALIZATION/SCHEMA; source:string; fromSchemaVersion:int?; toSchemaVersion:int; historicalGameId,backupId:UUID?; status:enum; startedAt:TS; migratedAt:TS?; validationResult:Snapshot?; errorCode:string?.
+Pola: ścisłe warianty INITIALIZATION/SCHEMA z [63 §2](63-final-03-technical-process-contracts.md), descriptor, processBinding i zwięzły dowód 55. &migrationKey zachowany; powtórna próba po FAILED pozostaje nierozstrzygnięta.
 Indeksy: `id, &migrationKey, migrationType, status, toSchemaVersion, startedAt`.
 
 ### 14. auditEvents
@@ -251,3 +251,5 @@ P1-FINAL (2026-12-02): [56](56-p1-final-audit.md) i [macierz przeglądu](traceab
 Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktualne delty, dodatkowe warunki FINAL-05–07 oraz wzmocniony rachunek dolnej granicy pojemności. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
 DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+FINAL-03-CLOSE: [62](62-final-03-atomic-write-and-recovery-contracts.md) oraz [63](63-final-03-technical-process-contracts.md) — aktualna macierz i procesy techniczne, jawne blokery semantyki dowodów i nieudanych procesów. GAP-001/002/011 OPEN, G1 BLOCKED; bez implementacji.
