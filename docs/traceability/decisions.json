@@ -3662,6 +3662,12 @@
       "text": "Wariant A, doprecyzowanie DEC-533: PARTIAL obejmuje wszystkie znane, niezerowe skutki fizyczne niezgodne z planem, w tym wykonanie częściowe, przekroczenie planowanej ilości i odmienne ruchy. Jeśli choć jeden wymagany skutek pozostaje nieznany, obowiązuje UNKNOWN. NONE wymaga potwierdzenia braku skutków fizycznych brutto, nie tylko zerowego bilansu netto. FULL oznacza znany skutek w pełni zgodny z planem. Klasyfikacja nie stanowi zgody na automatyczne rozliczenie; zachować DEC-111, DEC-532–534 i trwały plan przed każdym dodatkowym krokiem fizycznym. Bez dodatkowych klasyfikacji, stanów, tabel, poleceń, zdarzeń audytowych i funkcjonalności.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
+    },
+    {
+      "id": "DEC-536",
+      "text": "Wariant D, doprecyzowanie DEC-525/528: dla istniejących przejść ROOT/LOCAL dopuszcza się dwa powiązane, niezmienne potwierdzenia etapowe w auditEvents. Pierwsze atomowo z trwałym skutkiem głównej operacji, drugie atomowo z finalizacją protokołu po potwierdzeniu zgodności obu magazynów. Powiązanie przez TransitionBinding, transitionId, identyfikator i hash pierwotnego polecenia oraz kontekst generacji. MAIN_COMMITTED pozostaje etapem wewnętrznym, FINAL wyłącznie po wszystkich wymaganych etapach. Ponowienie nie może powtórzyć skutku main; wznowienie pod aktualnymi uprawnieniami, Web Locks, CAS, fencing i trwałymi blokadami. Niezmienność audytu i dotychczasowe zasady idempotencji pozostałych operacji zachowane. Bez nowych tabel, publicznych poleceń, typów audytu i funkcjonalności. Dopuszczalne doprecyzowanie istniejących akcji audytu o rzeczywisty etap, bez fikcyjnego zdarzenia i bez zmiany znaczenia historycznych danych.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }

@@ -28,3 +28,5 @@ DEC-535 zatwierdzone (wariant A): usunięto niejednoznaczność klasyfikacji zna
 Przebieg po DEC-535: doprecyzowano kopertę audytu, zakres obserwacji, kierunki i preflight; pozostają blokery domenowe kierunków, referencji faktów, bootstrap i atomowego potwierdzenia przejść. Zob. 42 §14. GAP-001/002/011 OPEN.
 
 Przebieg czterech obszarów P1: [43](43-p1-transition-recovery-closure.md), macierz zależności wszystkich 19 tabel i projekty transition/evidence/bootstrap/preflight. GAP-001/002/011 OPEN; brak dowodu pełnej kompletności. G1 BLOCKED.
+
+DEC-536 zatwierdzone: dwa niezmienne potwierdzenia etapowe, zob. 43 §6. Usunięto bloker wyboru wariantu; mapowanie rzeczywistych akcji, indeksów i bootstrapu do końcowej weryfikacji. GAP-001/002/011 OPEN; G1 BLOCKED.

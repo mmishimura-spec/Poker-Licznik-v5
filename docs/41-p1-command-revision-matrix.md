@@ -74,7 +74,7 @@ Dla B: +1 business,technical,recovery; R: +1 technical,recovery; T: +1 technical
 Proponowane rozstrzygnięcia otwartych kwestii w [42](42-p1-write-safety.md). DEC-525–530 obowiązują; 42 określa zakres zatwierdzonych rozstrzygnięć i pozostałe blokery.
 
 ## Kontrola pokrycia receipt — 2026-12-02
-Poniższa macierz obejmuje wszystkie 56 istniejące dyskryminatory; nie jest nowym katalogiem poleceń. Przy fizycznym PREPARED receipt w INTENT_PREPARED, przy potwierdzeniu INTENT_PHYSICAL_CONFIRMED, przy terminalnym skutku właściwa akcja poniżej albo INTENT_COMMITTED dla osobnego INTENT_COMMIT. Dokładnie jeden receipt na klucz etapu; audyt towarzyszący bez receipt. Nie nadawać dwóch receipt temu samemu commitowi polecenia. Nie tworzyć zdarzenia tylko dla receipt. Jeżeli obowiązkowa akcja nie występuje, nie udawać pokrycia.
+Poniższa macierz obejmuje wszystkie 56 istniejące dyskryminatory; nie jest nowym katalogiem poleceń. Przy fizycznym PREPARED receipt w INTENT_PREPARED, przy potwierdzeniu INTENT_PHYSICAL_CONFIRMED, przy terminalnym skutku właściwa akcja poniżej albo INTENT_COMMITTED dla osobnego INTENT_COMMIT. Dokładnie jeden receipt na klucz etapu; audyt towarzyszący bez receipt. Nie nadawać dwóch receipt temu samemu commitowi polecenia; DEC-536 dopuszcza dwa receipt w dwóch odrębnych commitach przejścia ROOT/LOCAL. Nie tworzyć zdarzenia tylko dla receipt. Jeżeli obowiązkowa akcja nie występuje, nie udawać pokrycia.
 
 | Polecenie | Istniejąca akcja lub wyjątek / luka |
 |---|---|
@@ -144,3 +144,5 @@ Kontrola statyczna: 56 unikalnych wierszy poleceń, 56 wierszy receipt, każdy d
 Klasyfikacja PARTIAL obejmuje również znane skutki nadmiarowe i odmienne. RECOVERY_OBSERVE/INTENT_CONFIRM/RECOVERY_STEP_CONFIRM wykorzystują zakres obserwacji opisany w 42 §14; nie sumować ponownych pomiarów. Dla operacji między magazynami pozostaje konflikt terminu obowiązkowego receipt z trwałym skutkiem main i końcem przejścia, opisany w 42 §14.3. Nie oznaczać wszystkich ścieżek jako zamkniętych na podstawie samego przypisania akcji.
 
 Cztery obszary P1: [43](43-p1-transition-recovery-closure.md). Wznowienie przejścia z trwałego binding nie jest replay starego polecenia. Atomowy terminalny commit recovery ma jednoznacznie wskazywać wybrane fakty i referencje; dokładny kontrakt jeszcze otwarty.
+
+DEC-536 zatwierdzone: mapowanie etapów w 43 §6. Standardowe operacje nadal jeden receipt na klucz etapu; wyjątek wyłącznie dla przejść ROOT/LOCAL. Nie rozszerzać na migrację bez wykazania, że rzeczywiście obejmuje oba magazyny.
