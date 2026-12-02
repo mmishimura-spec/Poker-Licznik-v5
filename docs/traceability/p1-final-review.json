@@ -1,0 +1,1471 @@
+{
+  "formatVersion": 1,
+  "baseCommit": "5ba5cc598152ab2861558299e49f621b43c27488",
+  "status": "REVIEWED_WITH_BLOCKERS",
+  "semanticComplete": false,
+  "counts": {
+    "tables": 19,
+    "commands": 56,
+    "receiptRows": 56,
+    "auditActions": 86,
+    "auditTypes": 24,
+    "decisions": 545,
+    "activeTests": 596
+  },
+  "tables": [
+    {
+      "table": "players",
+      "sources": "21/40/41",
+      "review": "Nazwa i CAS; brak pełnego kontraktu normalizacji Unicode i unikalności na wszystkich ścieżkach importu."
+    },
+    {
+      "table": "accounts",
+      "sources": "13/21/49",
+      "review": "Klucz typowany i saldo pochodne; ownerId zależny od typu; OPENING_EQUITY zero, nie konto różnic."
+    },
+    {
+      "table": "games",
+      "sources": "14/21/45/55",
+      "review": "Stan i wskaźnik rewizji; nie przechowywać CORRECTION jako dodatkowego statusu games; brak ścisłego ChipSetSnapshot."
+    },
+    {
+      "table": "gameParticipants",
+      "sources": "21/33/41",
+      "review": "SELECTED/REMOVED; pozycja zachowana, brak limitu wszystkich historycznych REMOVED; audyt anulowania musi objąć wszystkich."
+    },
+    {
+      "table": "gameRevisions",
+      "sources": "25/45/48/49/55",
+      "review": "FundingEvent i dowody określone rozproszenie; wymagany jeden ścisły snapshot, historyczne warianty i referencje."
+    },
+    {
+      "table": "ledgerTransactions",
+      "sources": "13/21/47–49/53",
+      "review": "cashEffectType określony; brak zamkniętego enum wszystkich type i pełnej macierzy odwróceń/źródeł."
+    },
+    {
+      "table": "ledgerEntries",
+      "sources": "13/21/47/48",
+      "review": "Signed nonzero, Wn=Ma; grupowe przypisania i zakres korekty wymagają walidacji per wzorzec."
+    },
+    {
+      "table": "chipSets",
+      "sources": "20/21/25",
+      "review": "Niezmienne wersje; aktywne <=12 nie ogranicza historycznych kolorów w rekordzie; typ progu i archiwizacja."
+    },
+    {
+      "table": "chipMovements",
+      "sources": "17/21/42/47",
+      "review": "Kierunki i koszyki wymagają pełnej zamkniętej macierzy, zwłaszcza STOCK_REMOVE/FOUND/ADJUSTMENT i reversal."
+    },
+    {
+      "table": "gameDrafts",
+      "sources": "41/45/53/55",
+      "review": "CAS lastWrite, CorrectionProposal; częściowy START i trwały dowód zaakceptowanego wejścia nadal niespójne."
+    },
+    {
+      "table": "settings",
+      "sources": "40/53",
+      "review": "Unia per key i B/T; sprawdzić zależności konfiguracji i zmiany w trakcie sesji."
+    },
+    {
+      "table": "metadata",
+      "sources": "39/43/44/50",
+      "review": "ROOT/LOCAL binding i fencing; pełna unia blokad, kroków oraz pól importowanych/wykluczanych nie skonsolidowana."
+    },
+    {
+      "table": "migrationHistory",
+      "sources": "53/54/55",
+      "review": "Zwięzłe porównanie DEC-544; typy statusu/źródła i trwałe ścieżki rozpoczęcia/abort wymagają konsolidacji."
+    },
+    {
+      "table": "auditEvents",
+      "sources": "38/44/46",
+      "review": "86 akcji, indeksy receipt; brak pełnego dowodu obowiązkowości i odtwarzania wyników warunkowych."
+    },
+    {
+      "table": "operationIntents",
+      "sources": "42–49",
+      "review": "Trwały plan i fakty; brak jednego ścisłego OperationPayload per typ, obserwacje i dawne pola agregatów do ujednolicenia."
+    },
+    {
+      "table": "cashReconciliations",
+      "sources": "19/25/47/53",
+      "review": "CashCount i obserwacje; zamknięta unia trigger/resolution/status i granice liczby obserwacji."
+    },
+    {
+      "table": "chipInventories",
+      "sources": "17/19/25/42",
+      "review": "InventoryColorCount, różnice signed; causeCodes/trigger/resolution i historyczne wersje do ścisłej unii."
+    },
+    {
+      "table": "backupHistory",
+      "sources": "30/33/39",
+      "review": "RecoveryRevision, NONE/PASSWORD; retencja referencji do plików a rekordów, ścisły status i błędy."
+    },
+    {
+      "table": "deviceTransfers",
+      "sources": "31/33/44/46",
+      "review": "Bez nonce/podpisów; aktualny rekord i historia źródło/cel, obowiązkowe kontrole i referencje backupu."
+    }
+  ],
+  "commands": [
+    {
+      "command": "PLAYER_CREATE",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "PLAYER_CREATED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "PLAYER_RENAME",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "PLAYER_RENAMED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "PLAYER_ARCHIVE",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "PLAYER_ARCHIVED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "PLAYER_REACTIVATE",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "PLAYER_REACTIVATED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "SESSION_CREATE",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "SESSION_CREATED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "SESSION_PLAYER_ADD",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "SESSION_PLAYER_ADDED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "SESSION_PLAYER_REMOVE",
+      "revision": "B*",
+      "receipt": "STANDARD",
+      "actions": [
+        "SESSION_PLAYER_REMOVED",
+        "INTENT_PREPARED"
+      ],
+      "notes": "Fizyczne rozpoczęcie PREPARED; osobne INTENT_CONFIRM/COMMIT; bezpośrednia gałąź tylko przy braku fizycznego skutku."
+    },
+    {
+      "command": "SESSION_START",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "SESSION_STARTED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "COUNTING_START",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "SESSION_COUNTING_STARTED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "COUNTING_RETURN_TO_PLAY",
+      "revision": "B",
+      "receipt": "CAS",
+      "actions": [],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "COMPLETED_RETURN_READY",
+      "revision": "B*",
+      "receipt": "CAS",
+      "actions": [],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "DRAFT_SAVE_PREPARATION",
+      "revision": "R",
+      "receipt": "CAS",
+      "actions": [],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "DRAFT_SAVE_COUNTING",
+      "revision": "R",
+      "receipt": "CAS",
+      "actions": [],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "DRAFT_SAVE_CORRECTION",
+      "revision": "R",
+      "receipt": "CAS",
+      "actions": [],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "ALLOCATION_ACCEPT",
+      "revision": "R",
+      "receipt": "CAS",
+      "actions": [],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "OPENING_BALANCE",
+      "revision": "B*",
+      "receipt": "TRANSITION",
+      "actions": [
+        "OPENING_BALANCE_COMMITTED",
+        "DATABASE_INITIALIZED"
+      ],
+      "notes": "Dwa etapy, 44/46/50."
+    },
+    {
+      "command": "BUY_IN",
+      "revision": "B*",
+      "receipt": "STANDARD",
+      "actions": [
+        "BUY_IN_COMMITTED",
+        "INTENT_PREPARED"
+      ],
+      "notes": "Fizyczne rozpoczęcie PREPARED; osobne INTENT_CONFIRM/COMMIT; bezpośrednia gałąź tylko przy braku fizycznego skutku."
+    },
+    {
+      "command": "REBUY",
+      "revision": "B*",
+      "receipt": "STANDARD",
+      "actions": [
+        "REBUY_COMMITTED",
+        "INTENT_PREPARED"
+      ],
+      "notes": "Fizyczne rozpoczęcie PREPARED; osobne INTENT_CONFIRM/COMMIT; bezpośrednia gałąź tylko przy braku fizycznego skutku."
+    },
+    {
+      "command": "CASH_WITHDRAWAL",
+      "revision": "B*",
+      "receipt": "STANDARD",
+      "actions": [
+        "CASH_WITHDRAWAL_COMMITTED",
+        "INTENT_PREPARED"
+      ],
+      "notes": "Fizyczne rozpoczęcie PREPARED; osobne INTENT_CONFIRM/COMMIT; bezpośrednia gałąź tylko przy braku fizycznego skutku."
+    },
+    {
+      "command": "GAME_SETTLEMENT",
+      "revision": "B*",
+      "receipt": "STANDARD",
+      "actions": [
+        "SESSION_SETTLED",
+        "INTENT_PREPARED"
+      ],
+      "notes": "Fizyczne rozpoczęcie PREPARED; osobne INTENT_CONFIRM/COMMIT; bezpośrednia gałąź tylko przy braku fizycznego skutku."
+    },
+    {
+      "command": "GAME_CANCELLATION",
+      "revision": "B*",
+      "receipt": "STANDARD",
+      "actions": [
+        "SESSION_CANCELLED",
+        "INTENT_PREPARED"
+      ],
+      "notes": "Fizyczne rozpoczęcie PREPARED; osobne INTENT_CONFIRM/COMMIT; bezpośrednia gałąź tylko przy braku fizycznego skutku."
+    },
+    {
+      "command": "CORRECTION_START",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "CORRECTION_STARTED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "CORRECTION_CANCEL",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "CORRECTION_CANCELLED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "CORRECTION",
+      "revision": "B*",
+      "receipt": "STANDARD",
+      "actions": [
+        "CORRECTION_COMMITTED",
+        "INTENT_PREPARED"
+      ],
+      "notes": "Fizyczne rozpoczęcie PREPARED; osobne INTENT_CONFIRM/COMMIT; bezpośrednia gałąź tylko przy braku fizycznego skutku."
+    },
+    {
+      "command": "HISTORICAL_GAME_RECORD",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "HISTORICAL_GAME_RECORDED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "HISTORICAL_GAME_VERIFY",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "HISTORICAL_GAME_VERIFIED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "CHIP_SET_VERSION_CREATE",
+      "revision": "B",
+      "receipt": "STANDARD",
+      "actions": [
+        "CHIP_SET_VERSION_CREATED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "CHIP_EXCHANGE",
+      "revision": "B*",
+      "receipt": "STANDARD",
+      "actions": [
+        "CHIP_EXCHANGE_COMMITTED",
+        "INTENT_PREPARED"
+      ],
+      "notes": "Fizyczne rozpoczęcie PREPARED; osobne INTENT_CONFIRM/COMMIT; bezpośrednia gałąź tylko przy braku fizycznego skutku."
+    },
+    {
+      "command": "CHIP_STOCK_CHANGE",
+      "revision": "B*",
+      "receipt": "STANDARD",
+      "actions": [
+        "CHIP_STOCK_ADDED",
+        "CHIP_STOCK_REMOVED",
+        "CHIP_STOCK_DISABLED",
+        "CHIP_STOCK_ENABLED",
+        "CHIP_STOCK_MISSING",
+        "CHIP_STOCK_FOUND",
+        "INTENT_PREPARED"
+      ],
+      "notes": "Fizyczne rozpoczęcie PREPARED; osobne INTENT_CONFIRM/COMMIT; bezpośrednia gałąź tylko przy braku fizycznego skutku."
+    },
+    {
+      "command": "CASH_CONTROL_START",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "CASH_RECONCILIATION_STARTED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "CASH_COUNT_RECORD",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "CASH_COUNT_RECORDED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "CASH_CONTROL_RESOLVE",
+      "revision": "R*",
+      "receipt": "STANDARD",
+      "actions": [
+        "CASH_MISMATCH_RESOLVED",
+        "CASH_RECONCILIATION_COMPLETED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "CASH_SHORTAGE_REPLENISH",
+      "revision": "R*",
+      "receipt": "STANDARD",
+      "actions": [
+        "CASH_SHORTAGE_REPLENISHED",
+        "INTENT_PREPARED"
+      ],
+      "notes": "Fizyczne rozpoczęcie PREPARED; osobne INTENT_CONFIRM/COMMIT; bezpośrednia gałąź tylko przy braku fizycznego skutku."
+    },
+    {
+      "command": "CHIP_CONTROL_START",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "CHIP_INVENTORY_STARTED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "CHIP_COUNT_RECORD",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "CHIP_INVENTORY_COUNT_RECORDED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "CHIP_CONTROL_RESOLVE",
+      "revision": "R*",
+      "receipt": "STANDARD",
+      "actions": [
+        "CHIP_MISMATCH_RESOLVED",
+        "CHIP_INVENTORY_COMPLETED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "INTENT_CONFIRM",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "INTENT_PHYSICAL_CONFIRMED"
+      ],
+      "notes": "UNKNOWN/PARTIAL wymagają kontroli właściwej akcji i trwałej blokady; nie deklarować pełnego potwierdzenia."
+    },
+    {
+      "command": "INTENT_COMMIT",
+      "revision": "B*",
+      "receipt": "STANDARD",
+      "actions": [
+        "INTENT_COMMITTED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "INTENT_CANCEL",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "INTENT_CANCELLED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "RECOVERY_AUTHORIZE",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "INTENT_RECOVERY_AUTHORIZED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "RECOVERY_OBSERVE",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "RECOVERY_OBSERVATION_RECORDED"
+      ],
+      "notes": "Wymagany jawny scope; aktualny payload nie identyfikuje STEP."
+    },
+    {
+      "command": "RECOVERY_STEP_PREPARE",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "RECOVERY_STEP_PREPARED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "RECOVERY_STEP_CONFIRM",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "RECOVERY_STEP_CONFIRMED"
+      ],
+      "notes": "UNKNOWN/PARTIAL wymagają kontroli właściwej akcji i trwałej blokady; nie deklarować pełnego potwierdzenia."
+    },
+    {
+      "command": "RECOVERY_STEP_CANCEL",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "RECOVERY_STEP_CANCELLED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "RECOVERY_RESOLVE",
+      "revision": "B*",
+      "receipt": "STANDARD",
+      "actions": [
+        "INTENT_COMMITTED",
+        "INTENT_RESOLVED_PARTIAL",
+        "INTENT_CANCELLED"
+      ],
+      "notes": "Wymaga jawnego wyboru obserwacji; obecny payload nie zawiera selekcji."
+    },
+    {
+      "command": "SETTING_CHANGE",
+      "revision": "B/T",
+      "receipt": "STANDARD_OR_CAS",
+      "actions": [
+        "BUSINESS_SETTING_CHANGED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "BACKUP_RECORD",
+      "revision": "T",
+      "receipt": "STANDARD",
+      "actions": [
+        "BACKUP_GENERATED",
+        "BACKUP_EXPORTED",
+        "BACKUP_VERIFIED",
+        "BACKUP_FAILED",
+        "LOCAL_BACKUP_ROTATED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "RESTORE",
+      "revision": "R",
+      "receipt": "TRANSITION",
+      "actions": [
+        "RESTORE_COMPLETED"
+      ],
+      "notes": "Dwa etapy, 44/46/50."
+    },
+    {
+      "command": "TRANSFER_BEGIN",
+      "revision": "R",
+      "receipt": "TRANSITION",
+      "actions": [
+        "TRANSFER_LOCKED"
+      ],
+      "notes": "Dwa etapy, 44/46/50."
+    },
+    {
+      "command": "TRANSFER_RETIRE",
+      "revision": "R",
+      "receipt": "TRANSITION",
+      "actions": [
+        "DEVICE_RETIRED"
+      ],
+      "notes": "Dwa etapy, 44/46/50."
+    },
+    {
+      "command": "TRANSFER_CANCEL",
+      "revision": "R",
+      "receipt": "TRANSITION",
+      "actions": [
+        "TRANSFER_CANCELLED"
+      ],
+      "notes": "Dwa etapy, 44/46/50."
+    },
+    {
+      "command": "TRANSFER_ACTIVATE",
+      "revision": "R",
+      "receipt": "TRANSITION",
+      "actions": [
+        "DEVICE_ACTIVATED"
+      ],
+      "notes": "Dwa etapy, 44/46/50."
+    },
+    {
+      "command": "EMERGENCY_TAKEOVER",
+      "revision": "R",
+      "receipt": "TRANSITION",
+      "actions": [
+        "EMERGENCY_TAKEOVER"
+      ],
+      "notes": "Dwa etapy, 44/46/50."
+    },
+    {
+      "command": "MIGRATION",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "MIGRATION_COMPLETED"
+      ],
+      "notes": "Wieloetapowość main/versionchange i receipt do rozstrzygnięcia."
+    },
+    {
+      "command": "APP_UPDATE_ACTIVATE",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "APP_UPDATE_ACTIVATED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    },
+    {
+      "command": "APP_ROLLBACK_ACTIVATE",
+      "revision": "R",
+      "receipt": "STANDARD",
+      "actions": [
+        "APP_ROLLBACK_ACTIVATED"
+      ],
+      "notes": "Warunki i CAS wg 41/42; odczyt wyniku tylko z trwałego dowodu."
+    }
+  ],
+  "auditActions": [
+    {
+      "type": "DATABASE_INITIALIZED",
+      "action": "DATABASE_INITIALIZED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "OPENING_BALANCE"
+      ],
+      "condition": "Inicjalizacja kompletna, bez fikcyjnej migracji.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "DATABASE_INITIALIZED",
+      "action": "OPENING_BALANCE_COMMITTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "OPENING_BALANCE"
+      ],
+      "condition": "Rzeczywista gotówka i rezerwy zgodne.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "SAFETY_STATUS_CHANGED",
+      "action": "DATA_INTEGRITY_FAILED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Wykryto błąd; zapis tylko gdy bezpieczny.",
+      "review": "B jeśli trwała blokada; w uszkodzonej bazie brak wymuszonego zapisu"
+    },
+    {
+      "type": "SAFETY_STATUS_CHANGED",
+      "action": "DATA_INTEGRITY_RESTORED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Pełna walidacja poprawna.",
+      "review": "B przy usunięciu blokady po V6"
+    },
+    {
+      "type": "SAFETY_STATUS_CHANGED",
+      "action": "SAFETY_LOCK_ACTIVATED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Blokada trwała.",
+      "review": "B przy trwałej zmianie"
+    },
+    {
+      "type": "SAFETY_STATUS_CHANGED",
+      "action": "SAFETY_LOCK_RESOLVED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Przyczyna usunięta, nie bypass.",
+      "review": "B po usunięciu przyczyny"
+    },
+    {
+      "type": "PLAYER_CHANGED",
+      "action": "PLAYER_CREATED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "PLAYER_CREATE"
+      ],
+      "condition": "Nowy unikalny gracz.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "PLAYER_CHANGED",
+      "action": "PLAYER_RENAMED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "PLAYER_RENAME"
+      ],
+      "condition": "Zmiana nazwy bez zmiany ID.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "PLAYER_CHANGED",
+      "action": "PLAYER_ARCHIVED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "PLAYER_ARCHIVE"
+      ],
+      "condition": "Saldo zero, brak aktywnego udziału.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "PLAYER_CHANGED",
+      "action": "PLAYER_REACTIVATED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "PLAYER_REACTIVATE"
+      ],
+      "condition": "Przywrócenie istniejącego ID.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "SESSION_CREATED",
+      "action": "SESSION_CREATED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "SESSION_CREATE"
+      ],
+      "condition": "Nowa sesja i pula.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "SESSION_ROSTER_CHANGED",
+      "action": "SESSION_PLAYER_ADDED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "SESSION_PLAYER_ADD"
+      ],
+      "condition": "PREPARATION.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "SESSION_ROSTER_CHANGED",
+      "action": "SESSION_PLAYER_REMOVED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "SESSION_PLAYER_REMOVE"
+      ],
+      "condition": "Rozliczony zwrot przed usunięciem.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "SESSION_STARTED",
+      "action": "SESSION_STARTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "SESSION_START"
+      ],
+      "condition": "2–12 dodatnio finansowanych uczestników.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "SESSION_COUNTING_STARTED",
+      "action": "SESSION_COUNTING_STARTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "COUNTING_START"
+      ],
+      "condition": "Przejście do COUNTING.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "SESSION_SETTLED",
+      "action": "SESSION_SETTLED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "GAME_SETTLEMENT"
+      ],
+      "condition": "Pełna zgodność kolorów, pula zero, kontrola gotówki wymagana.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "SESSION_CANCELLED",
+      "action": "SESSION_CANCELLED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "GAME_CANCELLATION"
+      ],
+      "condition": "Atomowe anulowanie i zwolnienie numeru.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "HISTORICAL_GAME_CHANGED",
+      "action": "HISTORICAL_GAME_RECORDED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "HISTORICAL_GAME_RECORD"
+      ],
+      "condition": "Bez księgowania.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "HISTORICAL_GAME_CHANGED",
+      "action": "HISTORICAL_GAME_VERIFIED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "HISTORICAL_GAME_VERIFY"
+      ],
+      "condition": "Dowody zweryfikowane.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "FINANCIAL_OPERATION_COMMITTED",
+      "action": "BUY_IN_COMMITTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "BUY_IN"
+      ],
+      "condition": "Skuteczne wpisowe.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "FINANCIAL_OPERATION_COMMITTED",
+      "action": "REBUY_COMMITTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "REBUY"
+      ],
+      "condition": "Skuteczne dokupienie.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "FINANCIAL_OPERATION_COMMITTED",
+      "action": "CARRY_IN_COMMITTED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Przeniesienie rezerwy do puli.",
+      "review": "B partia BUY_IN"
+    },
+    {
+      "type": "FINANCIAL_OPERATION_COMMITTED",
+      "action": "RESERVE_TRANSFER_COMMITTED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Wyłącznie zatwierdzony proces.",
+      "review": "B partia nadrzędna"
+    },
+    {
+      "type": "FINANCIAL_OPERATION_COMMITTED",
+      "action": "CASH_WITHDRAWAL_COMMITTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CASH_WITHDRAWAL"
+      ],
+      "condition": "Potwierdzona wypłata poza grą.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "FINANCIAL_OPERATION_COMMITTED",
+      "action": "REFUND_COMMITTED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Zwrot powiązany z finansowaniem.",
+      "review": "B partia zwrotu/anulowania"
+    },
+    {
+      "type": "FINANCIAL_OPERATION_COMMITTED",
+      "action": "LEDGER_REVERSAL_COMMITTED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Dokładne odwrócenie, bez duplikatu.",
+      "review": "B partia korekty/odwrócenia"
+    },
+    {
+      "type": "CHIP_SET_CHANGED",
+      "action": "CHIP_SET_CREATED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Pierwsza wersja.",
+      "review": "B inicjalizacja"
+    },
+    {
+      "type": "CHIP_SET_CHANGED",
+      "action": "CHIP_SET_VERSION_CREATED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_SET_VERSION_CREATE"
+      ],
+      "condition": "Nowa niezmienna wersja.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_SET_CHANGED",
+      "action": "CHIP_COLOR_ADDED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Kolor w nowej wersji.",
+      "review": "B zmiana zestawu"
+    },
+    {
+      "type": "CHIP_SET_CHANGED",
+      "action": "CHIP_COLOR_ARCHIVED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Zachowana historia.",
+      "review": "B zmiana zestawu"
+    },
+    {
+      "type": "CHIP_MOVEMENT_COMMITTED",
+      "action": "CHIP_EXCHANGE_COMMITTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_EXCHANGE"
+      ],
+      "condition": "Równa wartość wymiany.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_MOVEMENT_COMMITTED",
+      "action": "CHIP_STOCK_ADDED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_STOCK_CHANGE"
+      ],
+      "condition": "Potwierdzony ruch.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_MOVEMENT_COMMITTED",
+      "action": "CHIP_STOCK_REMOVED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_STOCK_CHANGE"
+      ],
+      "condition": "Potwierdzony ruch.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_MOVEMENT_COMMITTED",
+      "action": "CHIP_STOCK_DISABLED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_STOCK_CHANGE"
+      ],
+      "condition": "Przeniesienie do disabled.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_MOVEMENT_COMMITTED",
+      "action": "CHIP_STOCK_ENABLED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_STOCK_CHANGE"
+      ],
+      "condition": "Przeniesienie z disabled.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_MOVEMENT_COMMITTED",
+      "action": "CHIP_STOCK_MISSING",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_STOCK_CHANGE"
+      ],
+      "condition": "Ubytek bez księgowania.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_MOVEMENT_COMMITTED",
+      "action": "CHIP_STOCK_FOUND",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_STOCK_CHANGE"
+      ],
+      "condition": "Odnalezienie bez księgowania.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_MOVEMENT_COMMITTED",
+      "action": "CHIP_INVENTORY_ADJUSTED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Udokumentowana korekta ilości.",
+      "review": "B zatwierdzony ruch"
+    },
+    {
+      "type": "CORRECTION_CHANGED",
+      "action": "CORRECTION_STARTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CORRECTION_START"
+      ],
+      "condition": "Ostatnia dopuszczalna gra.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CORRECTION_CHANGED",
+      "action": "CORRECTION_CANCELLED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CORRECTION_CANCEL"
+      ],
+      "condition": "Oryginał zachowany.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CORRECTION_CHANGED",
+      "action": "CORRECTION_COMMITTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CORRECTION"
+      ],
+      "condition": "Atomowe skutki, bez zbędnych księgowań.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "INTENT_STATUS_CHANGED",
+      "action": "INTENT_PREPARED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "SESSION_PLAYER_REMOVE",
+        "BUY_IN",
+        "REBUY",
+        "CASH_WITHDRAWAL",
+        "GAME_SETTLEMENT",
+        "GAME_CANCELLATION",
+        "CORRECTION",
+        "CHIP_EXCHANGE",
+        "CHIP_STOCK_CHANGE",
+        "CASH_SHORTAGE_REPLENISH"
+      ],
+      "condition": "Przed działaniem fizycznym.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "INTENT_STATUS_CHANGED",
+      "action": "INTENT_PHYSICAL_CONFIRMED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "INTENT_CONFIRM"
+      ],
+      "condition": "Trwałe potwierdzenie obserwacji.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "INTENT_STATUS_CHANGED",
+      "action": "INTENT_RECOVERY_REQUIRED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Niepewność blokuje finanse.",
+      "review": "R lub B przy zmianie blokady; receipt gałąź wymaga ujednolicenia"
+    },
+    {
+      "type": "INTENT_STATUS_CHANGED",
+      "action": "INTENT_COMMITTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "INTENT_COMMIT",
+        "RECOVERY_RESOLVE"
+      ],
+      "condition": "Atomowy commit.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "INTENT_STATUS_CHANGED",
+      "action": "INTENT_CANCELLED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "INTENT_CANCEL",
+        "RECOVERY_RESOLVE"
+      ],
+      "condition": "Brak nierozliczonych skutków.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "INTENT_STATUS_CHANGED",
+      "action": "INTENT_RESOLVED_PARTIAL",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "RECOVERY_RESOLVE"
+      ],
+      "condition": "Rzeczywisty częściowy skutek.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "INTENT_STATUS_CHANGED",
+      "action": "INTENT_RECOVERY_AUTHORIZED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "RECOVERY_AUTHORIZE"
+      ],
+      "condition": "Jawna autoryzacja po restore.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "RECOVERY_RECORDED",
+      "action": "RECOVERY_STARTED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Rozpoczęcie odzyskiwania.",
+      "review": "R lub B przy blokadzie; istniejąca akcja towarzysząca"
+    },
+    {
+      "type": "RECOVERY_RECORDED",
+      "action": "RECOVERY_OBSERVATION_RECORDED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "RECOVERY_OBSERVE"
+      ],
+      "condition": "Niezmienna obserwacja.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "RECOVERY_RECORDED",
+      "action": "RECOVERY_STEP_PREPARED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "RECOVERY_STEP_PREPARE"
+      ],
+      "condition": "Przed działaniem.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "RECOVERY_RECORDED",
+      "action": "RECOVERY_STEP_CONFIRMED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "RECOVERY_STEP_CONFIRM"
+      ],
+      "condition": "Potwierdzony skutek.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "RECOVERY_RECORDED",
+      "action": "RECOVERY_STEP_CANCELLED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "RECOVERY_STEP_CANCEL"
+      ],
+      "condition": "Bez nierozliczonego skutku.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "RECOVERY_RECORDED",
+      "action": "RECOVERY_COMPLETED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Stan terminalny.",
+      "review": "R/B terminalna partia"
+    },
+    {
+      "type": "RECOVERY_RECORDED",
+      "action": "RECOVERY_BLOCKED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Nieznany skutek.",
+      "review": "B przy blokadzie; nie fikcyjny audyt"
+    },
+    {
+      "type": "CASH_CONTROL_CHANGED",
+      "action": "CASH_RECONCILIATION_STARTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CASH_CONTROL_START"
+      ],
+      "condition": "Utrwalenie oczekiwania.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CASH_CONTROL_CHANGED",
+      "action": "CASH_COUNT_RECORDED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CASH_COUNT_RECORD"
+      ],
+      "condition": "Różnica actual minus expected.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CASH_CONTROL_CHANGED",
+      "action": "CASH_MISMATCH_DETECTED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Różnica niezerowa.",
+      "review": "B przy blokadzie, inaczej R"
+    },
+    {
+      "type": "CASH_CONTROL_CHANGED",
+      "action": "CASH_MISMATCH_RESOLVED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CASH_CONTROL_RESOLVE"
+      ],
+      "condition": "Końcowa różnica zero.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CASH_CONTROL_CHANGED",
+      "action": "CASH_SHORTAGE_REPLENISHED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CASH_SHORTAGE_REPLENISH"
+      ],
+      "condition": "Bez zwiększenia sald.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CASH_CONTROL_CHANGED",
+      "action": "CASH_RECONCILIATION_COMPLETED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CASH_CONTROL_RESOLVE"
+      ],
+      "condition": "Równość końcowa.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_CONTROL_CHANGED",
+      "action": "CHIP_INVENTORY_STARTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_CONTROL_START"
+      ],
+      "condition": "Zapis oczekiwań.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_CONTROL_CHANGED",
+      "action": "CHIP_INVENTORY_COUNT_RECORDED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_COUNT_RECORD"
+      ],
+      "condition": "Pełne liczenie.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_CONTROL_CHANGED",
+      "action": "CHIP_MISMATCH_DETECTED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Co najmniej jedna różnica koloru.",
+      "review": "B przy blokadzie, inaczej R"
+    },
+    {
+      "type": "CHIP_CONTROL_CHANGED",
+      "action": "CHIP_MISMATCH_RESOLVED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_CONTROL_RESOLVE"
+      ],
+      "condition": "Wszystkie różnice wyjaśnione.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "CHIP_CONTROL_CHANGED",
+      "action": "CHIP_INVENTORY_COMPLETED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "CHIP_CONTROL_RESOLVE"
+      ],
+      "condition": "Pełna zgodność.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "BACKUP_STATUS_CHANGED",
+      "action": "BACKUP_GENERATED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "BACKUP_RECORD"
+      ],
+      "condition": "Hash migawki sprzed zdarzenia.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "BACKUP_STATUS_CHANGED",
+      "action": "BACKUP_EXPORTED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "BACKUP_RECORD"
+      ],
+      "condition": "Eksport zakończony.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "BACKUP_STATUS_CHANGED",
+      "action": "BACKUP_VERIFIED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "BACKUP_RECORD"
+      ],
+      "condition": "Integralność, nie aktualność.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "BACKUP_STATUS_CHANGED",
+      "action": "BACKUP_FAILED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "BACKUP_RECORD"
+      ],
+      "condition": "Bez sekretów.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "BACKUP_STATUS_CHANGED",
+      "action": "LOCAL_BACKUP_ROTATED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "BACKUP_RECORD"
+      ],
+      "condition": "Retencja pięciu.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "RESTORE_STATUS_CHANGED",
+      "action": "RESTORE_STARTED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Przed zastąpieniem.",
+      "review": "R/B przygotowanie, bez receipt FINAL"
+    },
+    {
+      "type": "RESTORE_STATUS_CHANGED",
+      "action": "RESTORE_COMPLETED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "RESTORE"
+      ],
+      "condition": "Nowa generacja, zachowanie pochodzenia i blokada do kontroli.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "RESTORE_STATUS_CHANGED",
+      "action": "RESTORE_FAILED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Bez automatycznego resetu.",
+      "review": "R/B rzeczywisty błąd, nie ponawiać skutku"
+    },
+    {
+      "type": "RESTORE_STATUS_CHANGED",
+      "action": "RESTORE_CANCELLED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Przed zastąpieniem.",
+      "review": "R/B wyłącznie przed main; nie po wymianie"
+    },
+    {
+      "type": "DEVICE_TRANSFER_CHANGED",
+      "action": "TRANSFER_LOCKED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "TRANSFER_BEGIN"
+      ],
+      "condition": "Trwała blokada przed kopią.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "DEVICE_TRANSFER_CHANGED",
+      "action": "DEVICE_RETIRED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "TRANSFER_RETIRE"
+      ],
+      "condition": "Oba magazyny RETIRED przed udostępnieniem zamrożonego pliku.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "DEVICE_TRANSFER_CHANGED",
+      "action": "DEVICE_ACTIVATED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "TRANSFER_ACTIVATE"
+      ],
+      "condition": "Kontrole fizyczne oraz zgodność uprawnień, bez podpisu.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "DEVICE_TRANSFER_CHANGED",
+      "action": "TRANSFER_CANCELLED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "TRANSFER_CANCEL"
+      ],
+      "condition": "Przed RETIRED.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "DEVICE_TRANSFER_CHANGED",
+      "action": "EMERGENCY_TAKEOVER",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "EMERGENCY_TAKEOVER"
+      ],
+      "condition": "Jawne przejęcie, kontrole przed finansami.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "MIGRATION_STATUS_CHANGED",
+      "action": "MIGRATION_STARTED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Preflight i blokada.",
+      "review": "R/B przygotowanie; trwały preflight"
+    },
+    {
+      "type": "MIGRATION_STATUS_CHANGED",
+      "action": "MIGRATION_COMPLETED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "MIGRATION"
+      ],
+      "condition": "Trwały wynik szczegółowego porównania w migrationHistory.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "MIGRATION_STATUS_CHANGED",
+      "action": "MIGRATION_FAILED",
+      "role": "INTERNAL_OR_COMPANION",
+      "owners": [],
+      "condition": "Blokada, bez downgrade.",
+      "review": "R/B gdy zapis bezpieczny, bez downgrade"
+    },
+    {
+      "type": "APP_VERSION_CHANGED",
+      "action": "APP_UPDATE_ACTIVATED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "APP_UPDATE_ACTIVATE"
+      ],
+      "condition": "Kompletny zgodny build.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "APP_VERSION_CHANGED",
+      "action": "APP_ROLLBACK_ACTIVATED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "APP_ROLLBACK_ACTIVATE"
+      ],
+      "condition": "Wyłącznie zgodny kod.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    },
+    {
+      "type": "BUSINESS_SETTING_CHANGED",
+      "action": "BUSINESS_SETTING_CHANGED",
+      "role": "CANDIDATE_RECEIPT",
+      "owners": [
+        "SETTING_CHANGE"
+      ],
+      "condition": "Typ zależny od klucza.",
+      "review": "Zależne od faktycznej gałęzi, obowiązkowy dowód i zakres commita."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-002",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-011",
+      "status": "OPEN"
+    }
+  ]
+}

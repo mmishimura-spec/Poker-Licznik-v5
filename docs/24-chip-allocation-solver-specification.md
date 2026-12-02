@@ -217,3 +217,5 @@ DEC-253: procenty dziesiętne 0–100, dokładne ułamki bez float w ceil i por�
 P1-SOLVER: szczegółowe kontrakty wejścia/wyniku, dowodów i komunikatów w [51](51-p1-solver-contracts.md). Projekt workUnitVersion=1 nadal wymaga pełnego rozliczenia kosztów; P0–P7 bez zmian.
 
 P1-SOLVER: [52](52-p1-solver-work-proof-validation.md) — aktualny kontrakt jednostek pracy, dowodów, checkpointu, hash i AV-01–20. Główne kontrakty opracowane; zależności P1-DATA/P1-FINAL i testy nadal otwarte. G1 BLOCKED.
+
+P1-FINAL (2026-12-02): [56](56-p1-final-audit.md) i [macierz przeglądu](traceability/p1-final-review.json). 19/56/86 zinwentaryzowane; FINAL-01–04 pozostają rzeczywistymi blokerami kontraktów. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

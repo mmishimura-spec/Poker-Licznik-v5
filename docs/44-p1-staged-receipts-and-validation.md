@@ -68,3 +68,5 @@ Nie dodano decyzji biznesowych, tabel, poleceń, nazw akcji, typów audytu, test
 [45](45-p1-contract-completion-review.md) zawiera projekt RESTORE STANDARD/TRANSFER, wynik nieterminalny, bootstrap, szczegółowe schematy zależne i wzorce kompensacji. Otwarte warunki pozostają OPEN.
 
 P1-INIT: [50](50-p1-init-bootstrap-contract.md) — bootstrap authority, pierwszy commit, bezpieczne wznowienie i proponowana rezygnacja pre-main oparta na local CAS. Granica wyjątku idempotencji wymaga akceptacji, pozostałe zależności P1-DATA/P1-FINAL otwarte. G1 BLOCKED.
+
+P1-FINAL (2026-12-02): [56](56-p1-final-audit.md) i [macierz przeglądu](traceability/p1-final-review.json). 19/56/86 zinwentaryzowane; FINAL-01–04 pozostają rzeczywistymi blokerami kontraktów. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

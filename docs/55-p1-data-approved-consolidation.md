@@ -42,3 +42,5 @@ Macierz CH-01–12 z 54 zachowana. Dla n>1000 kolejnych punktów, grupować roz�
 
 ## 7. Kontrola i przekazanie do P1-FINAL
 DEC-542–545 APPROVED, 545 decyzji. Zaktualizowano główne kontrakty oraz techniczne propozycje CSV/redukcji. Pozostałe warunki: dokładna ścieżka częściowo sfinansowanego START (nie dodawać już zaksięgowanej gotówki do D), kompletne ContractName, semantyczne mapowanie wszystkich 56 poleceń i wewnętrznych zapisów/receipt, pełny kontrakt dowodów w atomowej korekcie i historycznej inicjalizacji, weryfikacja CSV i wykresów względem istniejących fixtures oraz ścisłe granice pojemności. Nie ukrywać tych warunków pod statusem CLOSED. P1-DATA główne decyzje rozstrzygnięte, gotowy do dalszej konsolidacji technicznej; GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji, testów aplikacji i zmian GOLDEN.
+
+P1-FINAL (2026-12-02): [56](56-p1-final-audit.md) i [macierz przeglądu](traceability/p1-final-review.json). 19/56/86 zinwentaryzowane; FINAL-01–04 pozostają rzeczywistymi blokerami kontraktów. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

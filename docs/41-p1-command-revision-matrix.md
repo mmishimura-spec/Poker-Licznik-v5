@@ -46,11 +46,11 @@ B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klas
 | INTENT_COMMIT | intentId:U | B* | operationIntents + plan tables |
 | INTENT_CANCEL | intentId:U,reason:T | R | operationIntents |
 | RECOVERY_AUTHORIZE | intentId:U,reason:T | R | operationIntents |
-| RECOVERY_OBSERVE | intentId:U,observation:PhysicalObservation | R | operationIntents |
+| RECOVERY_OBSERVE | intentId:U,scope:ObservationScope,observation:PhysicalObservation | R | operationIntents |
 | RECOVERY_STEP_PREPARE | intentId:U,stepId:U,action:RecoveryAction,reason:T | R | operationIntents |
 | RECOVERY_STEP_CONFIRM | intentId:U,stepId:U,observation:PhysicalObservation | R | operationIntents |
 | RECOVERY_STEP_CANCEL | intentId:U,stepId:U,reason:T | R | operationIntents |
-| RECOVERY_RESOLVE | intentId:U,action:RecoveryResolution,reason:T | B* | operationIntents + plan tables |
+| RECOVERY_RESOLVE | intentId:U,action:RecoveryResolution,selectedObservations:SelectedObservation[],reason:T | B* | operationIntents + plan tables |
 | SETTING_CHANGE | key:SettingKey,value:SettingValue,expectedSettingRevision:N | B/T | settings |
 | BACKUP_RECORD | backupId:U,action:BackupAction | T | backupHistory |
 | RESTORE | unia STANDARD/TRANSFER wg DEC-537, 46 §1 | R | all 19 |
@@ -170,3 +170,5 @@ P1-DATA: [53](53-p1-data-contracts.md) — aktualne doprecyzowania statystyk, mi
 DATA-01–04: [54](54-p1-data-resolution-review.md) — projekty DEC-542–545, warunkowe kontrakty dowodów, korekty i migracji oraz projekcje raportów/wykresów. Nie traktować propozycji jako zatwierdzonych. Pozostałe warunki jawnie OPEN; G1 BLOCKED.
 
 DEC-542–545 APPROVED. Aktualne kontrakty P1-DATA i doprecyzowania techniczne w [55](55-p1-data-approved-consolidation.md); wybrane warianty 54 zastępują wcześniejsze propozycje. Pozostałe warunki OPEN, G1 BLOCKED.
+
+P1-FINAL: [56 §3–4](56-p1-final-audit.md) — jawny scope i wybór obserwacji, rzeczywiste nierozstrzygnięte gałęzie receipt. Nie deklarować kompletności.
