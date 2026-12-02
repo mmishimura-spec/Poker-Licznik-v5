@@ -20,3 +20,6 @@ decision-home-index.json przypisuje 518 decyzji do roboczego obszaru odpowiedzia
 
 ## Blokery G1
 Obowiązuje [37](37-home-implementation-readiness.md). P1: GAP001/002/011, P2: GAP007/008, P3: GAP009, P4: GAP010. Pozostałe GAP wg klasyfikacji A/B/C, krytyczne oczekiwania przed odpowiednim kodem. G1 BLOCKED, osobna zgoda na implementację.
+
+## Pakiet P1 (projekty do domknięcia)
+[38](38-p1-audit-variants.md), [39](39-p1-revisions-locks-capacity.md), [40](40-p1-settings-errors-commands.md). Szczegóły projektowe nie zastępują zatwierdzonych decyzji; GAP001/002/011 OPEN.
