@@ -49,3 +49,5 @@ DEC-539: preflight obejmuje szczegółowe plany i obserwacje gotówki, kompensac
 P1-FIN: preflight obejmuje pełne evidence, kompensacje, przypisania i obie rewizje korekty, zob. [47 §5](47-p1-fin-evidence-and-corrections.md). Brak kompletnej granicy pochodzenia finansowania nadal blokuje GAP-011.
 
 P1-FIN po DEC-540: [48](48-p1-fin-final-contracts.md) — tożsamość finansowania, dowody przypisania grupowego i atomowa korekta; pozostałe warunki jawnie OPEN. Bez zmiany reguł finansowych.
+
+P1-FIN: [49](49-p1-fin-funding-surplus-contract.md) — cashReturnedCents, skuteczna nadwyżka E, równanie D+R=A+E+F, zachowanie brutto i zakaz ponownego zwrotu. Zależności P1-DATA/P1-FINAL nadal OPEN; G1 BLOCKED.

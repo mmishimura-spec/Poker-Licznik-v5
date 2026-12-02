@@ -41,3 +41,5 @@ Oczekiwane ilości wynikają z zatwierdzonej ewidencji netto danej sesji (w tym 
 P1-FIN: [47](47-p1-fin-evidence-and-corrections.md) doprecyzowuje dowody fizyczne i wzorce bez zmian reguł księgi. Korekta ewidencyjna nie tworzy fikcyjnego zamiaru ani przepływu. Kontrakt pochodzenia funding nadal OPEN.
 
 P1-FIN po DEC-540: [48](48-p1-fin-final-contracts.md) — tożsamość finansowania, dowody przypisania grupowego i atomowa korekta; pozostałe warunki jawnie OPEN. Bez zmiany reguł finansowych.
+
+P1-FIN: [49](49-p1-fin-funding-surplus-contract.md) — cashReturnedCents, skuteczna nadwyżka E, równanie D+R=A+E+F, zachowanie brutto i zakaz ponownego zwrotu. Zależności P1-DATA/P1-FINAL nadal OPEN; G1 BLOCKED.

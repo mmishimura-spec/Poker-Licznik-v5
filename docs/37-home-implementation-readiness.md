@@ -40,3 +40,5 @@ A/B/C zatwierdzone jako DEC-537–539; [46](46-p1-approved-restore-and-cash-cont
 P1-FIN: [47](47-p1-fin-evidence-and-corrections.md), ścisła unia dowodów i kontrola wzorców. Pozostaje pochodzenie finansowania po korekcie i przypisania grupowe. G1 BLOCKED.
 
 P1-FIN po DEC-540: [48](48-p1-fin-final-contracts.md) — tożsamość finansowania, dowody przypisania grupowego i atomowa korekta; pozostałe warunki jawnie OPEN. Bez zmiany reguł finansowych.
+
+P1-FIN: [49](49-p1-fin-funding-surplus-contract.md) — cashReturnedCents, skuteczna nadwyżka E, równanie D+R=A+E+F, zachowanie brutto i zakaz ponownego zwrotu. Zależności P1-DATA/P1-FINAL nadal OPEN; G1 BLOCKED.
