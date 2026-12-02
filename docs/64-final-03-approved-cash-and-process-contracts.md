@@ -34,3 +34,6 @@ DEC-551–552 APPROVED; [64](64-final-03-approved-cash-and-process-contracts.md)
 
 
 **DEC-553 APPROVED (2026-12-02):** [66](66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.
+
+
+FINAL-05: [67](67-final-05-semantic-close.md) — ścisły projekt wejścia DEC-553, macierz i rachunek parametryczny; pełna walidacja nadal OPEN. G1 BLOCKED.

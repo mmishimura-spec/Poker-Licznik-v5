@@ -20,3 +20,6 @@ Dla konkretnego zaakceptowanego wejścia dodać pełny obraz RECORD_COMMITTED: i
 ## Kontrola przekrojowa — wynik dokumentacyjny
 19/58: konflikt dopuszczalności źródła rozstrzygnięty DEC-553. 48/49: odrębne provenance, równanie zachowane. 64/62: istniejąca ścieżka NON_PHYSICAL i receipt, brak nowego polecenia. 21/25/27/60/61: wymagają ścisłego wejścia, walidacji referencji, kompatybilności snapshotów i pełnego sprawdzenia schematów. 13/15: wzorce księgowe bez zmian; wymagane sprawdzenie każdego legalnego wariantu brutto/carry. 65: rodzina rozszerzona symbolicznie, brak kompletnego dowodu liczności. Nie wykonano niezależnego walidatora 19 rekordów/86 wariantów ani testów.
 GAP-001 OPEN: ścisły dowód wejściowy i walidacja przekrojowa. GAP-002 OPEN: pełna macierz skutków i dowodów dla tej gałęzi oraz niezależna kontrola. GAP-011 OPEN: kompletność I i quota/benchmarki. G1 BLOCKED; 553 decyzje, brak zgody na implementację. Techniczne nazwy RECONSTRUCTED/fundingEvents/fundingSessionId są wyborem realizacyjnym, nie nową decyzją biznesową.
+
+
+FINAL-05: [67](67-final-05-semantic-close.md) — ścisły projekt wejścia DEC-553, macierz i rachunek parametryczny; pełna walidacja nadal OPEN. G1 BLOCKED.
