@@ -75,3 +75,5 @@ Samodzielnie przyjęto techniczne nazwy startExecutionPlan/terminalFundingEvents
 FINAL-02-CLOSE: [60](60-final-02-operation-and-control-contracts.md) zastępuje projekty §1.1–1.2 w zakresie OperationPayload, intentu i kontroli; pozostaje sprawdzenie §5 i FINAL-03/04. Nie traktować nazw kandydackich z 59 jako równoległego schematu.
 
 FINAL-02-CLOSE: [60](60-final-02-operation-and-control-contracts.md) oraz [61](61-final-02-root-history-and-backup-contracts.md) mają pierwszeństwo przed niepełnymi definicjami §1; ścisłe typy opracowane, pozostałe warunki 60 §5/61 §7 i FINAL-03/04. GAP-001/002/011 OPEN.
+
+FINAL-03-CLOSE: [62](62-final-03-atomic-write-and-recovery-contracts.md) zastępuje niepełną macierz §2; procesy techniczne wg 63, jawne blokery zachowane.

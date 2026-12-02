@@ -94,3 +94,5 @@ P1-FINAL: ContractName HomeBackupV1 wg 30, nie BackupEnvelopeV1. Pełna lista za
 Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktualne delty, dodatkowe warunki FINAL-05–07 oraz wzmocniony rachunek dolnej granicy pojemności. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
 DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+CommandResultV1 i utrwalony StoredOutcome wg [62 §2](62-final-03-atomic-write-and-recovery-contracts.md), bez nowych publicznych statusów/kodów. RECOVERY_REQUIRED po trwałym zapisie różni się od braku commita. Procesy techniczne wg 63.

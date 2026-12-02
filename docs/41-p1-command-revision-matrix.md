@@ -180,3 +180,5 @@ DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approve
 DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
 OperationPayload i ścisłe kontrole wg [60](60-final-02-operation-and-control-contracts.md); publiczne polecenia nadal 56, payload intentu nie jest publiczną komendą. CASH_CONTROL_RESOLVE/CHIP_CONTROL_RESOLVE tylko w rzeczywiście dopuszczonych przypadkach 19; warunki zapisów FINAL-03.
+
+Normatywna macierz warunkowych commitów 56 poleceń: [62 §1](62-final-03-atomic-write-and-recovery-contracts.md); zastępuje niepełne mapowania receipt powyżej, zachowuje payload 41 i warunki domenowe. Procesy techniczne wg 63. Pozostały blokery wskazane w 62 §5 i 63, nie implementować.
