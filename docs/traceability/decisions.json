@@ -3640,6 +3640,12 @@
       "status": "APPROVED"
     },
     {
+      "id": "DEC-532",
+      "text": "Wariant B: rejestrowanie rzeczywistych nieplanowanych ruchów gotówki i żetonów w istniejących kontraktach PhysicalObservation i RecoveryStep; rozróżnienie PLANNED (powiązanie z trwałym planem) i UNPLANNED (bez fikcyjnego powiązania, z uzasadnieniem). Plan niezmienny, obserwacje trwałe; obserwacja sama nie zmienia księgi ani ewidencji żetonów. Rozliczenie rzeczywistych skutków wyłącznie po pełnej walidacji domenowej, CAS, idempotencji i obowiązkowym audycie. Niewyjaśnione skutki utrzymują blokadę zgodnie z DEC-533; każdy dodatkowy krok fizyczny wymaga wcześniejszego trwałego planu. Bez dodatkowych tabel, poleceń, typów audytu i funkcjonalności.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
       "id": "DEC-533",
       "text": "Klasyfikacja skutków fizycznych w recovery w istniejących kontraktach PhysicalObservation i RecoveryStep: FULL (pełny), PARTIAL (częściowy, znany), NONE (potwierdzony brak skutku), UNKNOWN (nieznany, utrzymuje blokadę). Rozliczenie wyłącznie na podstawie ustalonych rzeczywistych skutków z zachowaniem reguł finansowych i integralności, w tym DEC-111. Null nie oznacza zera. Plan niezmienny, obserwacje trwałe, każdy dodatkowy krok fizyczny poprzedzony trwałym planem; zakaz automatycznego ponawiania. Bez nowych funkcjonalności, tabel, poleceń, typów audytu i stanów głównych.",
       "source": "docs/09-project-decisions.md",
