@@ -24,3 +24,11 @@ Kontrola dokumentacyjna, bez implementacji i bez wykonania testów. Decyzje zatw
 | GAP-011 | OPEN | Web Locks rozstrzygnięte, lecz dokładny kontrakt ROOT/local i dozwolone przejścia etapów, kontrola współbieżności i granice rozmiaru finalnych rekordów/snapshotu nadal wymagają udokumentowania. Brak gwarancji quota i skończonej liczby recovery. |
 
 Nie dodano tabel, poleceń, typów audytu ani identyfikatorów testów. Zachowano 19 tabel, 56 dyskryminatorów i 24 typy audytu. G1 BLOCKED; osobna zgoda właściciela przed implementacją.
+
+## 7. Drugi przebieg konsolidacyjny P1 — 2026-12-02
+- 41: mechaniczna inwentaryzacja wszystkich 56 poleceń i porównanie nazw pojedynczych akcji z 38. Brakujące przypadki: COUNTING_RETURN_TO_PLAY, COMPLETED_RETURN_READY, ALLOCATION_ACCEPT; nie rozszerzać DEC-526 samodzielnie. Warianty warunkowe wymagają semantycznej kontroli obowiązkowości; wieloetapowe przejścia wymagają rozdzielenia receipt od finalizacji dwóch magazynów.
+- 39: jawny wzór rozmiaru NONE/PASSWORD, granice per obraz i reguły fail closed; sześć par stanów ROOT/local i wyścig zwykłego writera z blokadą. Bootstrap nadal otwarty.
+- 40: DBI-01–30 zweryfikowane z 21; identyfikatory testów nie są automatycznie kontrolami runtime.
+- 25: istniejący plan ruchu ma movementPlanId, colorId, chipSetVersionId, denominationCents, quantity, source, destination, playerId|null. PhysicalObservation i RecoveryStep zachowują pola z 25; nie rozstrzygnięto sposobu reprezentacji ruchu nieplanowanego w recovery (19 dopuszcza udokumentowaną niezarejestrowaną wymianę), statusów częściowego/nieznanego kroku ani jego związku z planem. Nie wymuszać fikcyjnego dopasowania. Nie zamykać GAP-001.
+
+GAP-001/002/011 nadal OPEN. To częściowe domknięcie dokumentacji, nie formalny dowód ani pełny audyt wszystkich struktur. G1 BLOCKED. Bez nowych funkcji i kodu.

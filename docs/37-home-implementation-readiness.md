@@ -10,3 +10,5 @@ Szkielet/CI → kontrakty → IndexedDB/CAS → finanse/gracze/żetony → solve
 596 aktywnych ID +28 wariantów, niezależne oracle, 95% linii krytycznych domen, wszystkie krytyczne gałęzie, fizyczne iPadOS/iOS/Android, zero Critical/High, niezależny audyt, G2–G5 i osobna zgoda. Bez redukcji kryteriów.
 
 Kontrola P1 z 2026-12-02: DEC-525–530 zatwierdzone; GAP-001/002/011 pozostają OPEN z przyczyn kompletności kontraktów opisanych w [42](42-p1-write-safety.md), nie z powodu braku zgody na te decyzje.
+
+Drugi przebieg P1: macierz receipt wszystkich poleceń w 41, metoda preflight i stany ROOT/local w 39, pozostałe blokery w 42 §7. Trzy GAP nadal OPEN.

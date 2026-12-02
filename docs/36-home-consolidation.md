@@ -27,3 +27,5 @@ Obowiązuje [37](37-home-implementation-readiness.md). P1: GAP001/002/011, P2: G
 [41](41-p1-command-revision-matrix.md): katalog poleceń i macierz P1-B (projekt). DEC-519–524 obowiązują.
 
 [42](42-p1-write-safety.md): propozycje domknięcia idempotencji, przejść uprawnień i pojemności. DEC-525–530 zatwierdzone; obowiązują rozstrzygnięcia w 42, z zastrzeżeniem otwartych szczegółów wskazanych w kontroli końcowej. G1 BLOCKED.
+
+Drugi przebieg konsolidacyjny P1: [39](39-p1-revisions-locks-capacity.md), [41](41-p1-command-revision-matrix.md), [42 §7](42-p1-write-safety.md). Brak zgody na rozszerzenie wyjątków idempotencji; G1 BLOCKED.

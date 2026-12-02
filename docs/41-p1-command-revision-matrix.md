@@ -72,3 +72,67 @@ Dla B: +1 business,technical,recovery; R: +1 technical,recovery; T: +1 technical
 56 proponowanych dyskryminatorów poleceń, wszystkie z przypisaną klasą; nie liczba nowych funkcji. Pełne pokrycie wszystkich ścieżek niepotwierdzone, zwłaszcza bootstrap, recovery i idempotencja bez ledger/intent. SafeCheckId/ContractName nadal wymagają zamkniętej listy. Nie zamykać GAP001/002/011. Testy HOM01/05/06/08/12, NC23–49, NC96, FT/SM/AR/CE/TR wg katalogu; bez nowych ID i bez wykonania.
 
 Proponowane rozstrzygnięcia otwartych kwestii w [42](42-p1-write-safety.md). DEC-525–530 obowiązują; 42 określa zakres zatwierdzonych rozstrzygnięć i pozostałe blokery.
+
+## Kontrola pokrycia receipt — 2026-12-02
+Poniższa macierz obejmuje wszystkie 56 istniejące dyskryminatory; nie jest nowym katalogiem poleceń. Przy fizycznym PREPARED receipt w INTENT_PREPARED, przy potwierdzeniu INTENT_PHYSICAL_CONFIRMED, przy terminalnym skutku właściwa akcja poniżej albo INTENT_COMMITTED dla osobnego INTENT_COMMIT. Dokładnie jeden receipt na klucz etapu; audyt towarzyszący bez receipt. Nie nadawać dwóch receipt temu samemu commitowi polecenia. Nie tworzyć zdarzenia tylko dla receipt. Jeżeli obowiązkowa akcja nie występuje, nie udawać pokrycia.
+
+| Polecenie | Istniejąca akcja lub wyjątek / luka |
+|---|---|
+| PLAYER_CREATE | PLAYER_CREATED |
+| PLAYER_RENAME | PLAYER_RENAMED |
+| PLAYER_ARCHIVE | PLAYER_ARCHIVED |
+| PLAYER_REACTIVATE | PLAYER_REACTIVATED |
+| SESSION_CREATE | SESSION_CREATED |
+| SESSION_PLAYER_ADD | SESSION_PLAYER_ADDED |
+| SESSION_PLAYER_REMOVE | SESSION_PLAYER_REMOVED |
+| SESSION_START | SESSION_STARTED |
+| COUNTING_START | SESSION_COUNTING_STARTED |
+| COUNTING_RETURN_TO_PLAY | BRAK obowiązkowej akcji — decyzja właściciela |
+| COMPLETED_RETURN_READY | BRAK obowiązkowej akcji — decyzja właściciela |
+| DRAFT_SAVE_PREPARATION | CAS lastWrite DEC-526 |
+| DRAFT_SAVE_COUNTING | CAS lastWrite DEC-526 |
+| DRAFT_SAVE_CORRECTION | CAS lastWrite DEC-526 |
+| ALLOCATION_ACCEPT | BRAK jednoznacznego wyjątku DEC-526 — decyzja właściciela |
+| OPENING_BALANCE | OPENING_BALANCE_COMMITTED |
+| BUY_IN | BUY_IN_COMMITTED |
+| REBUY | REBUY_COMMITTED |
+| CASH_WITHDRAWAL | CASH_WITHDRAWAL_COMMITTED |
+| GAME_SETTLEMENT | SESSION_SETTLED |
+| GAME_CANCELLATION | SESSION_CANCELLED |
+| CORRECTION_START | CORRECTION_STARTED |
+| CORRECTION_CANCEL | CORRECTION_CANCELLED |
+| CORRECTION | CORRECTION_COMMITTED |
+| HISTORICAL_GAME_RECORD | HISTORICAL_GAME_RECORDED |
+| HISTORICAL_GAME_VERIFY | HISTORICAL_GAME_VERIFIED |
+| CHIP_SET_VERSION_CREATE | CHIP_SET_VERSION_CREATED |
+| CHIP_EXCHANGE | CHIP_EXCHANGE_COMMITTED |
+| CHIP_STOCK_CHANGE | CHIP_STOCK_ADDED/REMOVED/DISABLED/ENABLED/MISSING/FOUND według action |
+| CASH_CONTROL_START | CASH_RECONCILIATION_STARTED |
+| CASH_COUNT_RECORD | CASH_COUNT_RECORDED |
+| CASH_CONTROL_RESOLVE | CASH_MISMATCH_RESOLVED albo CASH_RECONCILIATION_COMPLETED według skutku; wymaga rozłącznego warunku |
+| CASH_SHORTAGE_REPLENISH | CASH_SHORTAGE_REPLENISHED |
+| CHIP_CONTROL_START | CHIP_INVENTORY_STARTED |
+| CHIP_COUNT_RECORD | CHIP_INVENTORY_COUNT_RECORDED |
+| CHIP_CONTROL_RESOLVE | CHIP_MISMATCH_RESOLVED albo CHIP_INVENTORY_COMPLETED według skutku; wymaga rozłącznego warunku |
+| INTENT_CONFIRM | INTENT_PHYSICAL_CONFIRMED |
+| INTENT_COMMIT | INTENT_COMMITTED |
+| INTENT_CANCEL | INTENT_CANCELLED |
+| RECOVERY_AUTHORIZE | INTENT_RECOVERY_AUTHORIZED |
+| RECOVERY_OBSERVE | RECOVERY_OBSERVATION_RECORDED |
+| RECOVERY_STEP_PREPARE | RECOVERY_STEP_PREPARED |
+| RECOVERY_STEP_CONFIRM | RECOVERY_STEP_CONFIRMED |
+| RECOVERY_STEP_CANCEL | RECOVERY_STEP_CANCELLED |
+| RECOVERY_RESOLVE | INTENT_COMMITTED / INTENT_RESOLVED_PARTIAL / INTENT_CANCELLED według wyniku; RECOVERY_COMPLETED pozostaje audytem towarzyszącym |
+| SETTING_CHANGE | BUSINESS_SETTING_CHANGED dla B; CAS lastWrite DEC-526 dla T |
+| BACKUP_RECORD | BACKUP_GENERATED/EXPORTED/VERIFIED/FAILED lub LOCAL_BACKUP_ROTATED według action |
+| RESTORE | RESTORE_COMPLETED |
+| TRANSFER_BEGIN | TRANSFER_LOCKED |
+| TRANSFER_RETIRE | DEVICE_RETIRED |
+| TRANSFER_CANCEL | TRANSFER_CANCELLED |
+| TRANSFER_ACTIVATE | DEVICE_ACTIVATED |
+| EMERGENCY_TAKEOVER | EMERGENCY_TAKEOVER |
+| MIGRATION | MIGRATION_COMPLETED |
+| APP_UPDATE_ACTIVATE | APP_UPDATE_ACTIVATED |
+| APP_ROLLBACK_ACTIVATE | APP_ROLLBACK_ACTIVATED |
+
+Kontrola mechaniczna nazw pojedynczych akcji względem 38: bez brakujących nazw. Nie jest to dowód semantyczny obowiązkowości akcji w każdej gałęzi. Trzy ścieżki bez jednoznacznego receipt/wyjątku pozostają otwarte. Dla RESTORE/TRANSFER/MIGRATION wieloetapowe receipt wymagają osobnego sprawdzenia zakresu generacji i terminalności; nie utożsamiać MAIN_COMMITTED z finalizacją obu magazynów.

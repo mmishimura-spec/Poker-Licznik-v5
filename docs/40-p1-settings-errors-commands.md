@@ -62,3 +62,6 @@ Zachować 25: contractVersion=1, commandId:UUID, idempotencyKey:ASCII 1..256 (pr
 CARRY_IN, RESERVE_TRANSFER, REFUND, REVERSAL nie są samodzielnymi publicznymi poleceniami. UI nie dostarcza ledgerEntries ani arbitralnej kwoty skutku. Plan niezmienny, obserwacje osobne. Nie uznawać tej listy za pełną ścisłą unię payloadów; dokładne pola zagnieżdżone, wszystkie polecenia pozafinansowe i wynik COMMITTED/ALREADY_COMMITTED/REJECTED/RECOVERY_REQUIRED nadal do finalizacji. Zachować 25/27 i reguły 13/14/19.
 ## Testy i otwarte kwestie
 NC23,NC25–32,NC41–49,NC96,HOM01,HOM08,HOM09,HOM12. Nie dodano ID. GAP001 nadal OPEN, nie wykonano testów.
+
+## Kontrola identyfikatorów błędów
+DBI: zamknięta lista DBI-01–DBI-30 dokładnie wg 21. NC i AV są identyfikatorami testów, nie automatycznie identyfikatorami kontroli runtime; nie dopuszczać całych zakresów ani RTM bez przypisania do rzeczywistej kontroli. Finalny SafeCheckId i ContractName pozostają otwarte do ścisłej inwentaryzacji walidatorów/kontraktów, bez dowolnych stringów. Nie deklarować kompletności.
