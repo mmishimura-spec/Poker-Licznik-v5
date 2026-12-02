@@ -810,7 +810,11 @@
     {
       "id": "DEC-161",
       "text": "Sześć statusów, w tym ACTIVATION_PENDING i RECOVERY_PENDING.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-464"
+      ]
     },
     {
       "id": "DEC-162",
@@ -820,17 +824,33 @@
     {
       "id": "DEC-163",
       "text": "Wieloetapowy transfer z potwierdzeniem gotowości i aktywacji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-462",
+        "DEC-465",
+        "DEC-466",
+        "DEC-467"
+      ]
     },
     {
       "id": "DEC-164",
       "text": "Obowiązkowe powiązanie transferu z konkretną instalacją.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-467",
+        "DEC-473"
+      ]
     },
     {
       "id": "DEC-165",
       "text": "ECDSA P-256 i lokalne klucze nieeksportowalne.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-463"
+      ]
     },
     {
       "id": "DEC-166",
@@ -840,12 +860,21 @@
     {
       "id": "DEC-167",
       "text": "Anulowanie wyłącznie przed trwałym wycofaniem źródła i wydaniem pakietu aktywacyjnego.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-469"
+      ]
     },
     {
       "id": "DEC-168",
       "text": "Trwałe etapy, bezpieczne wznowienie, bez automatycznego odblokowania.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-470"
+      ],
+      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie."
     },
     {
       "id": "DEC-169",
@@ -1374,12 +1403,23 @@
     {
       "id": "DEC-266",
       "text": "Cztery podpisane pakiety związane z celem.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-462",
+        "DEC-463"
+      ],
+      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie."
     },
     {
       "id": "DEC-267",
       "text": "JWK P-256, P1363 64 B, Base64, SHA-256.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-463"
+      ],
+      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie."
     },
     {
       "id": "DEC-268",
@@ -1889,7 +1929,12 @@
     {
       "id": "DEC-368",
       "text": "Typowane zdarzenia powiązane z pakietami i zmianami uprawnień.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-472"
+      ],
+      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie."
     },
     {
       "id": "DEC-369",
@@ -2072,62 +2117,117 @@
     {
       "id": "DEC-393",
       "text": "Cztery ścisłe warianty SignedTransferPackageV1.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-462",
+        "DEC-463"
+      ]
     },
     {
       "id": "DEC-394",
       "text": "Pierwsze żądanie nie wymaga jeszcze identyfikatora bazy ani hashy migawki.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-462"
+      ]
     },
     {
       "id": "DEC-395",
       "text": "Losowy transferNonce o długości 32 bajtów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-463"
+      ]
     },
     {
       "id": "DEC-396",
       "text": "Pełne powiązanie instalacji, kluczy, epok, żądania i migawki.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-462",
+        "DEC-467",
+        "DEC-468"
+      ]
     },
     {
       "id": "DEC-397",
       "text": "Podpisane potwierdzenie zweryfikowanej migawki bez aktywacji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-466",
+        "DEC-467"
+      ]
     },
     {
       "id": "DEC-398",
       "text": "Powiązanie z trwałym zdarzeniem DEVICE_RETIRED.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-465"
+      ]
     },
     {
       "id": "DEC-399",
       "text": "Powiązanie nowej generacji, zdarzenia aktywacji i kontroli fizycznych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-471",
+        "DEC-472"
+      ]
     },
     {
       "id": "DEC-400",
       "text": "Rozdzielenie hashy migawki, manifestu i późniejszych zdarzeń protokołu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-466"
+      ],
+      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie."
     },
     {
       "id": "DEC-401",
       "text": "Ścisły publiczny profil EC P-256 z polami kty, crv, x, y.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-463"
+      ]
     },
     {
       "id": "DEC-402",
       "text": "RFC 7638, SHA-256, prezentacja szesnastkowa.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-463"
+      ]
     },
     {
       "id": "DEC-403",
       "text": "ECDSA P-256 SHA-256, P1363 64 B, Base64, JCS bez signature.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-463"
+      ]
     },
     {
       "id": "DEC-404",
       "text": "InstallationAuthorityRecordV1 poza importowanym backupem i 19 tabelami.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-468"
+      ],
+      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie."
     },
     {
       "id": "DEC-405",
@@ -2330,17 +2430,33 @@
     {
       "id": "DEC-443",
       "text": "Weryfikacja kopii transferowej względem zamrożonej migawki i podpisanego protokołu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-466"
+      ]
     },
     {
       "id": "DEC-444",
       "text": "Trwały AuthorityTransitionIntentV1 w magazynie technicznym.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-468",
+        "DEC-470"
+      ],
+      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie."
     },
     {
       "id": "DEC-445",
       "text": "Blokada finansów przy niedokończonym przejściu; zgodność obu magazynów przed aktywacją lub wydaniem pakietu.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-465",
+        "DEC-468"
+      ],
+      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie."
     },
     {
       "id": "DEC-446",
@@ -2431,6 +2547,78 @@
     {
       "id": "DEC-461",
       "text": "Zachowanie zastąpionych decyzji i testów oraz konsolidacja podczas 28F.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-462",
+      "text": "Jeden plik HomeSnapshotV1 w formacie .pokerbackup.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-463",
+      "text": "Rezygnacja z ECDSA, JWK, podpisów i dodatkowych pakietów.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-464",
+      "text": "Pięć statusów; zastąpienie ACTIVATION_PENDING przez RECOVERY_PENDING.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-465",
+      "text": "Trwały RETIRED przed pierwszym udostępnieniem pliku transferowego.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-466",
+      "text": "Trwała zamrożona kopia, ponowny eksport i obowiązkowa weryfikacja.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-467",
+      "text": "Ręczne potwierdzenie wycofania źródła bez dowodu kryptograficznego.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-468",
+      "text": "Minimalny rekord uprawnień poza importowaną bazą; blokada przy niespójności.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-469",
+      "text": "Anulowanie wyłącznie przed rozpoczęciem trwałego wycofania.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-470",
+      "text": "Idempotentne etapy bez automatycznej reaktywacji.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-471",
+      "text": "Nowa generacja, kontrola fizyczna i wyjaśnienie operacji po backupie.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-472",
+      "text": "Minimalna historia transferu bez synchronizacji i potwierdzeń zwrotnych.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-473",
+      "text": "Akceptacja braku globalnej gwarancji jednego aktywnego urządzenia.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
     }

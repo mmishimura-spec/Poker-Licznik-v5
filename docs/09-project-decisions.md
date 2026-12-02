@@ -559,3 +559,42 @@ Poprzedni niezatwierdzony pakiet propozycji 27G.3 wycofany. Szczegóły 28A: [30
 - DEC-385 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-455
 - DEC-391 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-460
 Pozostałe decyzje zachowane; transfer 28B do akceptacji.
+
+## DEC-462–473 – zatwierdzone 28B
+- DEC-462: Jeden plik HomeSnapshotV1 w formacie .pokerbackup.
+- DEC-463: Rezygnacja z ECDSA, JWK, podpisów i dodatkowych pakietów.
+- DEC-464: Pięć statusów; zastąpienie ACTIVATION_PENDING przez RECOVERY_PENDING.
+- DEC-465: Trwały RETIRED przed pierwszym udostępnieniem pliku transferowego.
+- DEC-466: Trwała zamrożona kopia, ponowny eksport i obowiązkowa weryfikacja.
+- DEC-467: Ręczne potwierdzenie wycofania źródła bez dowodu kryptograficznego.
+- DEC-468: Minimalny rekord uprawnień poza importowaną bazą; blokada przy niespójności.
+- DEC-469: Anulowanie wyłącznie przed rozpoczęciem trwałego wycofania.
+- DEC-470: Idempotentne etapy bez automatycznej reaktywacji.
+- DEC-471: Nowa generacja, kontrola fizyczna i wyjaśnienie operacji po backupie.
+- DEC-472: Minimalna historia transferu bez synchronizacji i potwierdzeń zwrotnych.
+- DEC-473: Akceptacja braku globalnej gwarancji jednego aktywnego urządzenia.
+- DEC-161 SUPERSEDED → DEC-464
+- DEC-163 SUPERSEDED → DEC-462, DEC-465, DEC-466, DEC-467
+- DEC-164 SUPERSEDED → DEC-467, DEC-473
+- DEC-165 SUPERSEDED → DEC-463
+- DEC-167 SUPERSEDED → DEC-469
+- DEC-393 SUPERSEDED → DEC-462, DEC-463
+- DEC-394 SUPERSEDED → DEC-462
+- DEC-395 SUPERSEDED → DEC-463
+- DEC-396 SUPERSEDED → DEC-462, DEC-467, DEC-468
+- DEC-397 SUPERSEDED → DEC-466, DEC-467
+- DEC-398 SUPERSEDED → DEC-465
+- DEC-399 SUPERSEDED → DEC-471, DEC-472
+- DEC-401 SUPERSEDED → DEC-463
+- DEC-402 SUPERSEDED → DEC-463
+- DEC-403 SUPERSEDED → DEC-463
+- DEC-443 SUPERSEDED → DEC-466
+- DEC-168 PARTIALLY_SUPERSEDED → DEC-470
+- DEC-266 PARTIALLY_SUPERSEDED → DEC-462, DEC-463
+- DEC-267 PARTIALLY_SUPERSEDED → DEC-463
+- DEC-368 PARTIALLY_SUPERSEDED → DEC-472
+- DEC-400 PARTIALLY_SUPERSEDED → DEC-466
+- DEC-404 PARTIALLY_SUPERSEDED → DEC-468
+- DEC-444 PARTIALLY_SUPERSEDED → DEC-468, DEC-470
+- DEC-445 PARTIALLY_SUPERSEDED → DEC-465, DEC-468
+28C do zatwierdzenia.

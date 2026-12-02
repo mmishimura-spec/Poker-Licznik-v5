@@ -1,0 +1,559 @@
+{
+  "status": "PROPOSED",
+  "sourceCount": 92,
+  "targetCount": 24,
+  "mapping": [
+    {
+      "old": "DATABASE_INITIALIZED",
+      "target": "DATABASE_INITIALIZED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Zapis inicjalizacji i referencje do sald, kontroli gotówki i inwentaryzacji."
+    },
+    {
+      "old": "OPENING_BALANCE_COMMITTED",
+      "target": "DATABASE_INITIALIZED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Zapis inicjalizacji i referencje do sald, kontroli gotówki i inwentaryzacji."
+    },
+    {
+      "old": "DATA_INTEGRITY_FAILED",
+      "target": "SAFETY_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Zmiana trwałej blokady, przyczyna i dowód usunięcia; błąd uszkodzonej bazy tylko jeśli zapis bezpieczny."
+    },
+    {
+      "old": "DATA_INTEGRITY_RESTORED",
+      "target": "SAFETY_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Zmiana trwałej blokady, przyczyna i dowód usunięcia; błąd uszkodzonej bazy tylko jeśli zapis bezpieczny."
+    },
+    {
+      "old": "SAFETY_LOCK_ACTIVATED",
+      "target": "SAFETY_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Zmiana trwałej blokady, przyczyna i dowód usunięcia; błąd uszkodzonej bazy tylko jeśli zapis bezpieczny."
+    },
+    {
+      "old": "SAFETY_LOCK_RESOLVED",
+      "target": "SAFETY_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Zmiana trwałej blokady, przyczyna i dowód usunięcia; błąd uszkodzonej bazy tylko jeśli zapis bezpieczny."
+    },
+    {
+      "old": "PLAYER_CREATED",
+      "target": "PLAYER_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja CREATE/RENAME/ARCHIVE/REACTIVATE, ID i poprzednie/nowe dane."
+    },
+    {
+      "old": "PLAYER_RENAMED",
+      "target": "PLAYER_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja CREATE/RENAME/ARCHIVE/REACTIVATE, ID i poprzednie/nowe dane."
+    },
+    {
+      "old": "PLAYER_ARCHIVED",
+      "target": "PLAYER_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja CREATE/RENAME/ARCHIVE/REACTIVATE, ID i poprzednie/nowe dane."
+    },
+    {
+      "old": "PLAYER_REACTIVATED",
+      "target": "PLAYER_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja CREATE/RENAME/ARCHIVE/REACTIVATE, ID i poprzednie/nowe dane."
+    },
+    {
+      "old": "SESSION_CREATED",
+      "target": "SESSION_CREATED",
+      "disposition": "KEEP_OR_ADAPT",
+      "rule": "Trwałe ID sesji, numer i konfiguracja."
+    },
+    {
+      "old": "SESSION_PLAYER_ADDED",
+      "target": "SESSION_ROSTER_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "ADD/REMOVE i referencje zwrotów."
+    },
+    {
+      "old": "SESSION_PLAYER_REMOVED",
+      "target": "SESSION_ROSTER_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "ADD/REMOVE i referencje zwrotów."
+    },
+    {
+      "old": "SESSION_STARTED",
+      "target": "SESSION_STARTED",
+      "disposition": "KEEP_OR_ADAPT",
+      "rule": "Uczestnicy i finansowanie."
+    },
+    {
+      "old": "SESSION_COUNTING_STARTED",
+      "target": "SESSION_COUNTING_STARTED",
+      "disposition": "KEEP_OR_ADAPT",
+      "rule": "Referencja szkicu."
+    },
+    {
+      "old": "SESSION_SETTLED",
+      "target": "SESSION_SETTLED",
+      "disposition": "KEEP_OR_ADAPT",
+      "rule": "Rewizja, transakcje, ruchy i uzgodnienie kolorów."
+    },
+    {
+      "old": "SESSION_CANCELLED",
+      "target": "SESSION_CANCELLED",
+      "disposition": "KEEP_OR_ADAPT",
+      "rule": "Zachować pełny kontrakt anulowania i zwolnienia numeru."
+    },
+    {
+      "old": "HISTORICAL_GAME_RECORDED",
+      "target": "HISTORICAL_GAME_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "RECORDED/VERIFIED, rewizja i dowody."
+    },
+    {
+      "old": "HISTORICAL_GAME_VERIFIED",
+      "target": "HISTORICAL_GAME_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "RECORDED/VERIFIED, rewizja i dowody."
+    },
+    {
+      "old": "BUY_IN_COMMITTED",
+      "target": "FINANCIAL_OPERATION_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ księgowania i referencje do trwałych transakcji; wpisowe, rebuy, wypłata, zwrot, odwrócenie."
+    },
+    {
+      "old": "REBUY_COMMITTED",
+      "target": "FINANCIAL_OPERATION_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ księgowania i referencje do trwałych transakcji; wpisowe, rebuy, wypłata, zwrot, odwrócenie."
+    },
+    {
+      "old": "CARRY_IN_COMMITTED",
+      "target": "FINANCIAL_OPERATION_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ księgowania i referencje do trwałych transakcji; wpisowe, rebuy, wypłata, zwrot, odwrócenie."
+    },
+    {
+      "old": "RESERVE_TRANSFER_COMMITTED",
+      "target": "FINANCIAL_OPERATION_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ księgowania i referencje do trwałych transakcji; wpisowe, rebuy, wypłata, zwrot, odwrócenie."
+    },
+    {
+      "old": "CASH_WITHDRAWAL_COMMITTED",
+      "target": "FINANCIAL_OPERATION_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ księgowania i referencje do trwałych transakcji; wpisowe, rebuy, wypłata, zwrot, odwrócenie."
+    },
+    {
+      "old": "REFUND_COMMITTED",
+      "target": "FINANCIAL_OPERATION_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ księgowania i referencje do trwałych transakcji; wpisowe, rebuy, wypłata, zwrot, odwrócenie."
+    },
+    {
+      "old": "LEDGER_REVERSAL_COMMITTED",
+      "target": "FINANCIAL_OPERATION_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ księgowania i referencje do trwałych transakcji; wpisowe, rebuy, wypłata, zwrot, odwrócenie."
+    },
+    {
+      "old": "CHIP_SET_CREATED",
+      "target": "CHIP_SET_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Wersja poprzednia/nowa, akcja, powód."
+    },
+    {
+      "old": "CHIP_SET_VERSION_CREATED",
+      "target": "CHIP_SET_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Wersja poprzednia/nowa, akcja, powód."
+    },
+    {
+      "old": "CHIP_COLOR_ADDED",
+      "target": "CHIP_SET_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Wersja poprzednia/nowa, akcja, powód."
+    },
+    {
+      "old": "CHIP_COLOR_ARCHIVED",
+      "target": "CHIP_SET_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Wersja poprzednia/nowa, akcja, powód."
+    },
+    {
+      "old": "CHIP_EXCHANGE_COMMITTED",
+      "target": "CHIP_MOVEMENT_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ ruchu, identyfikatory ruchów i kontroli."
+    },
+    {
+      "old": "CHIP_STOCK_ADDED",
+      "target": "CHIP_MOVEMENT_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ ruchu, identyfikatory ruchów i kontroli."
+    },
+    {
+      "old": "CHIP_STOCK_REMOVED",
+      "target": "CHIP_MOVEMENT_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ ruchu, identyfikatory ruchów i kontroli."
+    },
+    {
+      "old": "CHIP_STOCK_DISABLED",
+      "target": "CHIP_MOVEMENT_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ ruchu, identyfikatory ruchów i kontroli."
+    },
+    {
+      "old": "CHIP_STOCK_ENABLED",
+      "target": "CHIP_MOVEMENT_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ ruchu, identyfikatory ruchów i kontroli."
+    },
+    {
+      "old": "CHIP_STOCK_MISSING",
+      "target": "CHIP_MOVEMENT_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ ruchu, identyfikatory ruchów i kontroli."
+    },
+    {
+      "old": "CHIP_STOCK_FOUND",
+      "target": "CHIP_MOVEMENT_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ ruchu, identyfikatory ruchów i kontroli."
+    },
+    {
+      "old": "CHIP_INVENTORY_ADJUSTED",
+      "target": "CHIP_MOVEMENT_COMMITTED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Typ ruchu, identyfikatory ruchów i kontroli."
+    },
+    {
+      "old": "CORRECTION_STARTED",
+      "target": "CORRECTION_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "STARTED/CANCELLED/COMMITTED; przy commit zachować rewizje, odwrócenia i efekty fizyczne."
+    },
+    {
+      "old": "CORRECTION_CANCELLED",
+      "target": "CORRECTION_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "STARTED/CANCELLED/COMMITTED; przy commit zachować rewizje, odwrócenia i efekty fizyczne."
+    },
+    {
+      "old": "CORRECTION_COMMITTED",
+      "target": "CORRECTION_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "STARTED/CANCELLED/COMMITTED; przy commit zachować rewizje, odwrócenia i efekty fizyczne."
+    },
+    {
+      "old": "INTENT_PREPARED",
+      "target": "INTENT_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Poprzedni/nowy status, rewizja zamiaru, planHash, obserwacje, autoryzacja generacji."
+    },
+    {
+      "old": "INTENT_PHYSICAL_CONFIRMED",
+      "target": "INTENT_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Poprzedni/nowy status, rewizja zamiaru, planHash, obserwacje, autoryzacja generacji."
+    },
+    {
+      "old": "INTENT_RECOVERY_REQUIRED",
+      "target": "INTENT_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Poprzedni/nowy status, rewizja zamiaru, planHash, obserwacje, autoryzacja generacji."
+    },
+    {
+      "old": "INTENT_COMMITTED",
+      "target": "INTENT_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Poprzedni/nowy status, rewizja zamiaru, planHash, obserwacje, autoryzacja generacji."
+    },
+    {
+      "old": "INTENT_CANCELLED",
+      "target": "INTENT_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Poprzedni/nowy status, rewizja zamiaru, planHash, obserwacje, autoryzacja generacji."
+    },
+    {
+      "old": "INTENT_RESOLVED_PARTIAL",
+      "target": "INTENT_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Poprzedni/nowy status, rewizja zamiaru, planHash, obserwacje, autoryzacja generacji."
+    },
+    {
+      "old": "INTENT_RECOVERY_AUTHORIZED",
+      "target": "INTENT_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Poprzedni/nowy status, rewizja zamiaru, planHash, obserwacje, autoryzacja generacji."
+    },
+    {
+      "old": "RECOVERY_STARTED",
+      "target": "RECOVERY_RECORDED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, ID obserwacji/kroku, trwały stan i powód."
+    },
+    {
+      "old": "RECOVERY_OBSERVATION_RECORDED",
+      "target": "RECOVERY_RECORDED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, ID obserwacji/kroku, trwały stan i powód."
+    },
+    {
+      "old": "RECOVERY_STEP_PREPARED",
+      "target": "RECOVERY_RECORDED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, ID obserwacji/kroku, trwały stan i powód."
+    },
+    {
+      "old": "RECOVERY_STEP_CONFIRMED",
+      "target": "RECOVERY_RECORDED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, ID obserwacji/kroku, trwały stan i powód."
+    },
+    {
+      "old": "RECOVERY_STEP_CANCELLED",
+      "target": "RECOVERY_RECORDED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, ID obserwacji/kroku, trwały stan i powód."
+    },
+    {
+      "old": "RECOVERY_COMPLETED",
+      "target": "RECOVERY_RECORDED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, ID obserwacji/kroku, trwały stan i powód."
+    },
+    {
+      "old": "RECOVERY_BLOCKED",
+      "target": "RECOVERY_RECORDED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, ID obserwacji/kroku, trwały stan i powód."
+    },
+    {
+      "old": "CASH_RECONCILIATION_STARTED",
+      "target": "CASH_CONTROL_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, kontrola, obserwacja, pierwotna i końcowa różnica; uzupełnienie z intentId."
+    },
+    {
+      "old": "CASH_COUNT_RECORDED",
+      "target": "CASH_CONTROL_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, kontrola, obserwacja, pierwotna i końcowa różnica; uzupełnienie z intentId."
+    },
+    {
+      "old": "CASH_MISMATCH_DETECTED",
+      "target": "CASH_CONTROL_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, kontrola, obserwacja, pierwotna i końcowa różnica; uzupełnienie z intentId."
+    },
+    {
+      "old": "CASH_MISMATCH_RESOLVED",
+      "target": "CASH_CONTROL_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, kontrola, obserwacja, pierwotna i końcowa różnica; uzupełnienie z intentId."
+    },
+    {
+      "old": "CASH_SHORTAGE_REPLENISHED",
+      "target": "CASH_CONTROL_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, kontrola, obserwacja, pierwotna i końcowa różnica; uzupełnienie z intentId."
+    },
+    {
+      "old": "CASH_RECONCILIATION_COMPLETED",
+      "target": "CASH_CONTROL_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, kontrola, obserwacja, pierwotna i końcowa różnica; uzupełnienie z intentId."
+    },
+    {
+      "old": "CHIP_INVENTORY_STARTED",
+      "target": "CHIP_CONTROL_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, kontrola, obserwacja, różnice kolorów."
+    },
+    {
+      "old": "CHIP_INVENTORY_COUNT_RECORDED",
+      "target": "CHIP_CONTROL_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, kontrola, obserwacja, różnice kolorów."
+    },
+    {
+      "old": "CHIP_MISMATCH_DETECTED",
+      "target": "CHIP_CONTROL_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, kontrola, obserwacja, różnice kolorów."
+    },
+    {
+      "old": "CHIP_MISMATCH_RESOLVED",
+      "target": "CHIP_CONTROL_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, kontrola, obserwacja, różnice kolorów."
+    },
+    {
+      "old": "CHIP_INVENTORY_COMPLETED",
+      "target": "CHIP_CONTROL_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "Akcja, kontrola, obserwacja, różnice kolorów."
+    },
+    {
+      "old": "BACKUP_GENERATED",
+      "target": "BACKUP_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "GENERATED/EXPORTED/VERIFIED/FAILED/ROTATED; checksum payloadu, bez starych hashy."
+    },
+    {
+      "old": "BACKUP_EXPORTED",
+      "target": "BACKUP_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "GENERATED/EXPORTED/VERIFIED/FAILED/ROTATED; checksum payloadu, bez starych hashy."
+    },
+    {
+      "old": "BACKUP_VERIFIED",
+      "target": "BACKUP_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "GENERATED/EXPORTED/VERIFIED/FAILED/ROTATED; checksum payloadu, bez starych hashy."
+    },
+    {
+      "old": "BACKUP_FAILED",
+      "target": "BACKUP_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "GENERATED/EXPORTED/VERIFIED/FAILED/ROTATED; checksum payloadu, bez starych hashy."
+    },
+    {
+      "old": "LOCAL_BACKUP_ROTATED",
+      "target": "BACKUP_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "GENERATED/EXPORTED/VERIFIED/FAILED/ROTATED; checksum payloadu, bez starych hashy."
+    },
+    {
+      "old": "RESTORE_STARTED",
+      "target": "RESTORE_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "STARTED/COMPLETED/FAILED/CANCELLED; przy commit źródło, poprzednia kopia i nowa generacja."
+    },
+    {
+      "old": "RESTORE_COMPLETED",
+      "target": "RESTORE_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "STARTED/COMPLETED/FAILED/CANCELLED; przy commit źródło, poprzednia kopia i nowa generacja."
+    },
+    {
+      "old": "RESTORE_FAILED",
+      "target": "RESTORE_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "STARTED/COMPLETED/FAILED/CANCELLED; przy commit źródło, poprzednia kopia i nowa generacja."
+    },
+    {
+      "old": "RESTORE_CANCELLED",
+      "target": "RESTORE_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "STARTED/COMPLETED/FAILED/CANCELLED; przy commit źródło, poprzednia kopia i nowa generacja."
+    },
+    {
+      "old": "TRANSFER_LOCKED",
+      "target": "DEVICE_TRANSFER_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "LOCKED/RETIRED/ACTIVATED/CANCELLED/EMERGENCY; lokalne etapy bez podpisów."
+    },
+    {
+      "old": "DEVICE_RETIRED",
+      "target": "DEVICE_TRANSFER_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "LOCKED/RETIRED/ACTIVATED/CANCELLED/EMERGENCY; lokalne etapy bez podpisów."
+    },
+    {
+      "old": "DEVICE_ACTIVATED",
+      "target": "DEVICE_TRANSFER_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "LOCKED/RETIRED/ACTIVATED/CANCELLED/EMERGENCY; lokalne etapy bez podpisów."
+    },
+    {
+      "old": "TRANSFER_CANCELLED",
+      "target": "DEVICE_TRANSFER_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "LOCKED/RETIRED/ACTIVATED/CANCELLED/EMERGENCY; lokalne etapy bez podpisów."
+    },
+    {
+      "old": "EMERGENCY_TAKEOVER",
+      "target": "DEVICE_TRANSFER_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "LOCKED/RETIRED/ACTIVATED/CANCELLED/EMERGENCY; lokalne etapy bez podpisów."
+    },
+    {
+      "old": "MIGRATION_STARTED",
+      "target": "MIGRATION_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "STARTED/COMPLETED/FAILED; wersje, backup i wynik porównania."
+    },
+    {
+      "old": "MIGRATION_COMPLETED",
+      "target": "MIGRATION_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "STARTED/COMPLETED/FAILED; wersje, backup i wynik porównania."
+    },
+    {
+      "old": "MIGRATION_FAILED",
+      "target": "MIGRATION_STATUS_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "STARTED/COMPLETED/FAILED; wersje, backup i wynik porównania."
+    },
+    {
+      "old": "APP_UPDATE_ACTIVATED",
+      "target": "APP_VERSION_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "UPDATE/ROLLBACK, wersje i zgodność schematu."
+    },
+    {
+      "old": "APP_ROLLBACK_ACTIVATED",
+      "target": "APP_VERSION_CHANGED",
+      "disposition": "CONSOLIDATE",
+      "rule": "UPDATE/ROLLBACK, wersje i zgodność schematu."
+    },
+    {
+      "old": "BUSINESS_SETTING_CHANGED",
+      "target": "BUSINESS_SETTING_CHANGED",
+      "disposition": "KEEP_OR_ADAPT",
+      "rule": "Klucz i typowane stare/nowe wartości."
+    },
+    {
+      "old": "CHIP_ALLOCATION_ACCEPTED",
+      "target": null,
+      "disposition": "REMOVE_EVENT_ONLY",
+      "rule": "Przydział zapisany w planie i szkicu; trwała akceptacja nadal obowiązkowa."
+    },
+    {
+      "old": "TRANSFER_REQUESTED",
+      "target": null,
+      "disposition": "REMOVE_EVENT_ONLY",
+      "rule": "Brak podpisanego żądania w Home."
+    },
+    {
+      "old": "TRANSFER_TARGET_READY",
+      "target": null,
+      "disposition": "REMOVE_EVENT_ONLY",
+      "rule": "Brak podpisanego potwierdzenia gotowości."
+    },
+    {
+      "old": "TRANSFER_COMPLETED",
+      "target": null,
+      "disposition": "REMOVE_EVENT_ONLY",
+      "rule": "Brak zwrotnego potwierdzenia aktywacji; źródło nie zna stanu celu."
+    },
+    {
+      "old": "TECHNICAL_SETTING_CHANGED",
+      "target": null,
+      "disposition": "REMOVE_EVENT_ONLY",
+      "rule": "Ustawienia prezentacyjne w settings; bez trwałego audytu."
+    },
+    {
+      "old": "STATISTICS_EXPORTED",
+      "target": null,
+      "disposition": "REMOVE_EVENT_ONLY",
+      "rule": "Eksport statystyk bez trwałego audytu."
+    }
+  ]
+}
