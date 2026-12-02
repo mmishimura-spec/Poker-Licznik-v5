@@ -421,7 +421,11 @@
     {
       "id": "DEC-084",
       "text": "Obowiązkowe AES-256-GCM z hasłem operatora.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-452"
+      ]
     },
     {
       "id": "DEC-085",
@@ -851,42 +855,81 @@
     {
       "id": "DEC-170",
       "text": "Wersjonowany JSON, minimalny nagłówek i zaszyfrowany manifest.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-450",
+        "DEC-452"
+      ]
     },
     {
       "id": "DEC-171",
       "text": "PBKDF2-SHA256, domyślnie 600000, maksymalnie 2000000 iteracji.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-452"
+      ],
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
     },
     {
       "id": "DEC-172",
       "text": "Minimum 12 znaków dla nowych kopii, bez zapisywania i resetowania hasła.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-452"
+      ],
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
     },
     {
       "id": "DEC-173",
       "text": "RFC 8785 z regułami domenowymi i SHA-256.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-451"
+      ],
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
     },
     {
       "id": "DEC-174",
       "text": "Opcjonalna GZIP przed szyfrowaniem.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-454"
+      ]
     },
     {
       "id": "DEC-175",
       "text": "Limity bezpieczeństwa z rozdziału 10, do weryfikacji na urządzeniach.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-460"
+      ],
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
     },
     {
       "id": "DEC-176",
       "text": "Rewizja biznesowa i recoveryStateHash obejmujący szkice i zamiary.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-455",
+        "DEC-456"
+      ]
     },
     {
       "id": "DEC-177",
       "text": "Szyfrowane osobnym lokalnym kluczem, nadal pięć snapshotów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-453",
+        "DEC-457"
+      ]
     },
     {
       "id": "DEC-178",
@@ -1386,7 +1429,12 @@
     {
       "id": "DEC-277",
       "text": "RFC8785, reguły domenowe i rozdzielenie domen hashy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-451"
+      ],
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
     },
     {
       "id": "DEC-278",
@@ -1891,57 +1939,110 @@
     {
       "id": "DEC-378",
       "text": "Ścisły BackupManifestV1 z niezależnymi wersjami kanonizacji i hashy.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-450",
+        "DEC-451"
+      ]
     },
     {
       "id": "DEC-379",
       "text": "Minimalny nagłówek zewnętrzny bez danych biznesowych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-450",
+        "DEC-452"
+      ],
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
     },
     {
       "id": "DEC-380",
       "text": "Uwierzytelnienie wszystkich pól nagłówka poza payload.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-452"
+      ],
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
     },
     {
       "id": "DEC-381",
       "text": "Odrębne funkcje fileChecksum, tableHash, snapshotHash i recoveryStateHash.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-451",
+        "DEC-455"
+      ]
     },
     {
       "id": "DEC-382",
       "text": "Zakres recoveryStateHash według rozdziału 7 etapu 27D.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-455"
+      ]
     },
     {
       "id": "DEC-383",
       "text": "Uwzględnienie tożsamości, uprawnień, stanu i blokad bezpieczeństwa.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-455",
+        "DEC-456"
+      ],
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
     },
     {
       "id": "DEC-384",
       "text": "Uwzględnienie ustawień biznesowych, wyłączenie prezentacyjnych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-455"
+      ],
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
     },
     {
       "id": "DEC-385",
       "text": "Rozdzielenie zastosowania biznesowego i prezentacyjnego strefy czasowej.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-455"
+      ],
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
     },
     {
       "id": "DEC-386",
       "text": "Zamknięta lista siedmiu typów zdarzeń wyłączonych z projekcji aktualności.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-455"
+      ]
     },
     {
       "id": "DEC-387",
       "text": "Wyłączenie hashy łańcucha i technicznych rewizji z projekcji audytu, zachowanie kolejności.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-455"
+      ]
     },
     {
       "id": "DEC-388",
       "text": "Ocena na podstawie businessRevision i recoveryStateHash.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-456"
+      ]
     },
     {
       "id": "DEC-389",
@@ -1956,7 +2057,12 @@
     {
       "id": "DEC-391",
       "text": "Zachowanie zatwierdzonych limitów bez usuwania historii.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-460"
+      ],
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają."
     },
     {
       "id": "DEC-392",
@@ -2206,12 +2312,20 @@
     {
       "id": "DEC-441",
       "text": "LocalBackupEnvelopeV1 z kluczem LOCAL_KEY.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-453"
+      ]
     },
     {
       "id": "DEC-442",
       "text": "Pełne rekordy szkiców, zamiarów, migracji i transferów z zatwierdzonymi wykluczeniami.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-455"
+      ]
     },
     {
       "id": "DEC-443",
@@ -2247,6 +2361,78 @@
       "id": "DEC-449",
       "text": "Wariant B – Domowy bezpieczny: minimalizacja złożoności technicznej przy zachowaniu integralności finansowej, bezpieczeństwa operacyjnego, odporności na awarie i funkcjonalności użytkowych.",
       "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-450",
+      "text": "Pełna wersjonowana kopia JSON wszystkich tabel aktualnego schematu.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-451",
+      "text": "Pojedynczy SHA-256 dokładnych bajtów UTF-8 payloadu, bez kanonizacji backupu.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-452",
+      "text": "NONE domyślny, PASSWORD opcjonalny AES-256-GCM.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-453",
+      "text": "Kopie lokalne bez szyfrowania i dodatkowego klucza.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-454",
+      "text": "Rezygnacja z GZIP.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-455",
+      "text": "Atomowe zwiększanie recoveryRevision przy każdej zmianie istotnej dla odzyskiwania.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-456",
+      "text": "Aktualność według tożsamości bazy, generacji, schematu i rewizji.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-457",
+      "text": "Pięć kopii lokalnych i pięć zewnętrznych, ponowny odczyt obowiązkowych kopii.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-458",
+      "text": "Walidacja tymczasowa i atomowe zastąpienie bazy.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-459",
+      "text": "Nowa generacja, obowiązkowe kontrole fizyczne, brak automatycznego ponawiania operacji.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-460",
+      "text": "Kontrola rozmiaru, pojemności i poprawności bez obcinania historii.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-461",
+      "text": "Zachowanie zastąpionych decyzji i testów oraz konsolidacja podczas 28F.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }

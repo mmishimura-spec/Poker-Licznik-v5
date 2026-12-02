@@ -518,3 +518,44 @@ Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logic
 ## DEC-449 – Home Edition
 - DEC-449: Wariant B – Domowy bezpieczny: minimalizacja złożoności technicznej przy zachowaniu integralności finansowej, bezpieczeństwa operacyjnego, odporności na awarie i funkcjonalności użytkowych.
 Poprzedni niezatwierdzony pakiet propozycji 27G.3 wycofany. Szczegóły 28A: [30](30-home-backup-and-restore.md), do zatwierdzenia.
+
+## DEC-450–461 – zatwierdzone 28A
+- DEC-450: Pełna wersjonowana kopia JSON wszystkich tabel aktualnego schematu.
+- DEC-451: Pojedynczy SHA-256 dokładnych bajtów UTF-8 payloadu, bez kanonizacji backupu.
+- DEC-452: NONE domyślny, PASSWORD opcjonalny AES-256-GCM.
+- DEC-453: Kopie lokalne bez szyfrowania i dodatkowego klucza.
+- DEC-454: Rezygnacja z GZIP.
+- DEC-455: Atomowe zwiększanie recoveryRevision przy każdej zmianie istotnej dla odzyskiwania.
+- DEC-456: Aktualność według tożsamości bazy, generacji, schematu i rewizji.
+- DEC-457: Pięć kopii lokalnych i pięć zewnętrznych, ponowny odczyt obowiązkowych kopii.
+- DEC-458: Walidacja tymczasowa i atomowe zastąpienie bazy.
+- DEC-459: Nowa generacja, obowiązkowe kontrole fizyczne, brak automatycznego ponawiania operacji.
+- DEC-460: Kontrola rozmiaru, pojemności i poprawności bez obcinania historii.
+- DEC-461: Zachowanie zastąpionych decyzji i testów oraz konsolidacja podczas 28F.
+
+### Status zastąpienia
+- DEC-084 SUPERSEDED → DEC-452
+- DEC-170 SUPERSEDED → DEC-450, DEC-452
+- DEC-174 SUPERSEDED → DEC-454
+- DEC-176 SUPERSEDED → DEC-455, DEC-456
+- DEC-177 SUPERSEDED → DEC-453, DEC-457
+- DEC-378 SUPERSEDED → DEC-450, DEC-451
+- DEC-381 SUPERSEDED → DEC-451, DEC-455
+- DEC-382 SUPERSEDED → DEC-455
+- DEC-386 SUPERSEDED → DEC-455
+- DEC-387 SUPERSEDED → DEC-455
+- DEC-388 SUPERSEDED → DEC-456
+- DEC-441 SUPERSEDED → DEC-453
+- DEC-442 SUPERSEDED → DEC-455
+- DEC-171 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-452
+- DEC-172 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-452
+- DEC-173 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-451
+- DEC-175 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-460
+- DEC-277 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-451
+- DEC-379 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-450, DEC-452
+- DEC-380 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-452
+- DEC-383 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-455, DEC-456
+- DEC-384 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-455
+- DEC-385 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-455
+- DEC-391 PARTIALLY_SUPERSEDED (zakres backupu) → DEC-460
+Pozostałe decyzje zachowane; transfer 28B do akceptacji.
