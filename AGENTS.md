@@ -1,5 +1,5 @@
 # AGENTS.md — obowiązujące instrukcje Codex
-Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty domeny. G1 BLOCKED: nie implementuj bez osobnej zgody właściciela i zamknięcia wymaganych luk. Nie rozwiązuj niejasności reguł biznesowych samodzielnie. Rejestruj GAP. Nie używaj historycznych specyfikacji sprzecznych z Home (30–35). Zachowaj historię decyzji i testów.
+Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty domeny. G1 BLOCKED: nie implementuj aplikacji bez osobnej zgody właściciela i zamknięcia wymaganych luk. Nie rozwiązuj niejasności reguł biznesowych samodzielnie. Rejestruj GAP. Nie używaj historycznych specyfikacji sprzecznych z Home (30–35). Zachowaj historię decyzji i testów.
 
 ## Niezmienne zasady
 - Całkowite grosze, bezpieczna arytmetyka, podwójny zapis, niezmienna księga i korekty przez odwrócenie. DEC111/534: pełna zgodność wartości puli i każdego koloru względem zatwierdzonej ewidencji netto sesji, w tym zweryfikowanych ruchów recovery; zero tolerancji, brak bypass.
@@ -12,3 +12,6 @@ Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty 
 
 ## Kolejność
 Pakiety P1–P4 i kryteria G1 wg docs/37-home-implementation-readiness.md; pełne mapowanie RTM przed G1, krytyczne oczekiwania przed odpowiednim kodem, pozostałe zadania TEST wg GAP. Osobna zgoda na implementację. Po rozpoczęciu implementacji małe PR, testy i przegląd. PROD wyłącznie po G2–G5 i zgodzie właściciela.
+
+## Zatwierdzony wyjątek FINAL-05 (2026-12-02)
+Właściciel zezwolił wyłącznie na implementację narzędzi walidacyjnych specyfikacji, niezależnych modeli testowych, formalnych schematów, testów i CI. Obowiązuje [zadanie FINAL-05](tasks/FINAL-05-FORMAL-VALIDATION.md). Kod walidacyjny oddziel od aplikacji; nie implementuj produkcyjnego UI, silnika, solvera ani warstwy danych. G1 BLOCKED pozostaje bez zmian. Pracuj na osobnej gałęzi i przygotuj PR bez automatycznego merge. Nie zamykaj GAP bez dowodów.
