@@ -22,7 +22,7 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 | SESSION_CANCELLED | SESSION_CANCELLED | sessionId:U formerGameId:U gameNumber:P participants:ParticipantHistory[] transactionIds:U[] movementIds:U[] closedPoolBalanceCents:Zero cashReconciliationId:U chipInventoryId:U? numberReleased:True reason:T | Atomowe anulowanie i zwolnienie numeru. |
 | HISTORICAL_GAME_CHANGED | HISTORICAL_GAME_RECORDED | gameId:U revision:Rev verificationStatus:Verification | Bez księgowania. |
 | HISTORICAL_GAME_CHANGED | HISTORICAL_GAME_VERIFIED | gameId:U revision:Rev reason:T | Dowody zweryfikowane. |
-| FINANCIAL_OPERATION_COMMITTED | BUY_IN_COMMITTED | session:Session playerId:U fundingId:U allocationId:U ledger:Ledger chips:Chips | Skuteczne wpisowe. |
+| FINANCIAL_OPERATION_COMMITTED | BUY_IN_COMMITTED | session:Session playerId:U fundingId:U ledger:Ledger chips:Chips + strict union {provenance:ORIGINAL,allocationId:U} or {provenance:RECONSTRUCTED,controlId:U,batchId:U} | Skuteczne wpisowe; rekonstrukcja wyłącznie DEC-553. |
 | FINANCIAL_OPERATION_COMMITTED | REBUY_COMMITTED | session:Session playerId:U fundingId:U source:FundingSource ledger:Ledger chips:Chips | Skuteczne dokupienie. |
 | FINANCIAL_OPERATION_COMMITTED | CARRY_IN_COMMITTED | session:Session playerId:U amountCents:M ledger:Ledger | Przeniesienie rezerwy do puli. |
 | FINANCIAL_OPERATION_COMMITTED | RESERVE_TRANSFER_COMMITTED | session:Session playerId:U amountCents:M ledger:Ledger | Wyłącznie zatwierdzony proces. |
@@ -125,3 +125,5 @@ DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.m
 Normatywne warunki wystąpienia akcji i StoredOutcome w istniejącym STANDARD wg [62](62-final-03-atomic-write-and-recovery-contracts.md); nie emitować CASH_MISMATCH_RESOLVED przed rzeczywistą końcową zgodnością bez zatwierdzonej zmiany kontraktu. 86 nazw bez zmian.
 
 DEC-551–552 APPROVED: [64](64-final-03-approved-cash-and-process-contracts.md) — normatywne dowody kasowe, rozłączne stage CASH_MISMATCH_RESOLVED, terminalne PROCESS_FAILED i historia prób migracji. Zastępuje wcześniejsze otwarte propozycje, bez rozszerzenia funkcjonalności. GAP-001/002/011 do kontroli końcowej, G1 BLOCKED.
+
+DEC-553, wariant B zatwierdzony przez właściciela: BUY_IN_COMMITTED ma rozłączny strict payload ORIGINAL (allocationId rzeczywiste, wymagane) albo RECONSTRUCTED (controlId i batchId wymagane, allocationId niedopuszczalne). Oba zachowują session, playerId, fundingId, ledger, chips. RECONSTRUCTED wyłącznie jako towarzysząca akcja RECORD_COMMITTED dla udowodnionego legalnego OPENING aktywnej gry; receipt wyłącznie CASH_MISMATCH_RESOLVED. Brak planu w zachowanej historii nie zwalnia z dowodu legalności pierwotnego finansowania i START; nie tworzyć planu, intentu ani fikcyjnej alokacji, nie autoryzować nowego START ani wydania żetonów. Jeśli nie można wykazać legalności, odmowa. Istniejący intent => recovery. Nie zmieniać liczby nazw akcji.

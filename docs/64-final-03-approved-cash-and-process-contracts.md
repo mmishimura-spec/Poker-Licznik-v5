@@ -37,3 +37,8 @@ DEC-551–552 APPROVED; [64](64-final-03-approved-cash-and-process-contracts.md)
 
 
 FINAL-05: [67](67-final-05-semantic-close.md) — ścisły projekt wejścia DEC-553, macierz i rachunek parametryczny; pełna walidacja nadal OPEN. G1 BLOCKED.
+
+
+## Doprecyzowanie audytu DEC-553
+DEC-553, wariant B zatwierdzony przez właściciela: BUY_IN_COMMITTED ma rozłączny strict payload ORIGINAL (allocationId rzeczywiste, wymagane) albo RECONSTRUCTED (controlId i batchId wymagane, allocationId niedopuszczalne). Oba zachowują session, playerId, fundingId, ledger, chips. RECONSTRUCTED wyłącznie jako towarzysząca akcja RECORD_COMMITTED dla udowodnionego legalnego OPENING aktywnej gry; receipt wyłącznie CASH_MISMATCH_RESOLVED. Brak planu w zachowanej historii nie zwalnia z dowodu legalności pierwotnego finansowania i START; nie tworzyć planu, intentu ani fikcyjnej alokacji, nie autoryzować nowego START ani wydania żetonów. Jeśli nie można wykazać legalności, odmowa. Istniejący intent => recovery. Nie zmieniać liczby nazw akcji.
+Pełna walidacja pozostałych schematów i ścieżek nie została wykonana. GAP-001/002/011 OPEN; G1 BLOCKED.
