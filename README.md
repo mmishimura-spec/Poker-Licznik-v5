@@ -20,3 +20,5 @@ FINAL-05: [67](docs/67-final-05-semantic-close.md) — ścisły projekt wejścia
 
 ## Przekazanie do Codex — FINAL-05
 [Zadanie formalnej walidacji](tasks/FINAL-05-FORMAL-VALIDATION.md) — zatwierdzony wyjątek obejmuje wyłącznie narzędzia walidacyjne specyfikacji, testy i CI. [Konsolidacja 19 schematów](docs/68-final-05a-canonical-data-contracts.md) nie jest jeszcze zweryfikowanym SSOT. Pracować na osobnej gałęzi, PR do main bez automatycznego merge. GAP-001/002/011 OPEN; FINAL-05 OPEN; G1 BLOCKED. Implementacja aplikacji nadal zabroniona.
+
+[Raport walidacji FINAL-05 i instrukcja odtworzenia](docs/69-final-05-validation-report.md). Wyniki modeli i schematów utrwalono w [raporcie maszynowym](docs/traceability/final-05-results.json).

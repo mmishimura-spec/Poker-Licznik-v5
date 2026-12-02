@@ -1,0 +1,88 @@
+"""Run FINAL-05 evidence, regenerate schemas, and fail closed at the acceptance gate."""
+
+import argparse
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.dont_write_bytecode = True
+
+import contracts
+from evidence import evidence
+from schemas import ROOT, schema
+
+
+class Capture(unittest.TextTestResult):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.executed = {}
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        self.executed[test.id()] = "PASS"
+
+    def addFailure(self, test, err):
+        super().addFailure(test, err)
+        self.executed[test.id()] = "FAIL"
+
+    def addError(self, test, err):
+        super().addError(test, err)
+        self.executed[test.id()] = "FAIL"
+
+    def addSkip(self, test, reason):
+        super().addSkip(test, reason)
+        self.executed[test.id()] = "NOT_EVALUATED"
+
+    def addSubTest(self, test, subtest, err):
+        super().addSubTest(test, subtest, err)
+        if err is not None:
+            self.executed[test.id()] = "FAIL"
+
+
+def as_json(value, compact=False):
+    if compact:
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
+    return json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify-artifacts", action="store_true", help="Verify repeatability; return 0 if all component tests pass")
+    mode.add_argument("--write-artifacts", action="store_true", help="Recreate checked-in evidence; enforce acceptance gate")
+    parser.add_argument("--output", type=Path, help="Also write the newly generated machine-readable report here")
+    args = parser.parse_args()
+    suite = unittest.defaultTestLoader.discover(str(ROOT / "tests/spec"))
+    runner = unittest.TextTestRunner(resultclass=Capture, verbosity=1)
+    result = runner.run(suite)
+    rows = [{"test": name, "status": status} for name, status in sorted(result.executed.items())]
+    if len(rows) != result.testsRun:
+        raise RuntimeError("The test result count does not match the test runner")
+    report = evidence(rows)
+    report_json = as_json(report)
+    artifacts = {
+        ROOT / "docs/traceability/final-05-results.json": report_json,
+        ROOT / "spec/schemas/final-05.schema.json": as_json(schema(), compact=True),
+    }
+    if args.output:
+        args.output.write_text(report_json, encoding="utf-8")
+    if args.write_artifacts:
+        for path, content in artifacts.items():
+            path.write_text(content, encoding="utf-8")
+    if args.verify_artifacts:
+        mismatches = [str(path.relative_to(ROOT)) for path, content in artifacts.items()
+                      if not path.is_file() or path.read_text(encoding="utf-8") != content]
+        if mismatches:
+            print("Wyniki różnią się od repozytorium:", ", ".join(mismatches), file=sys.stderr)
+            return 1
+    print(f"FINAL-05 {report['final05']}; G1 {report['g1']}; {report['testSummary']}", file=sys.stderr)
+    if not result.wasSuccessful():
+        return 1
+    if args.verify_artifacts:
+        return 0
+    return 0 if report["final05"] == "CLOSED" else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -122,7 +122,7 @@ DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approve
 
 DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
-Normatywne warunki wystąpienia akcji i StoredOutcome w istniejącym STANDARD wg [62](62-final-03-atomic-write-and-recovery-contracts.md); nie emitować CASH_MISMATCH_RESOLVED przed rzeczywistą końcową zgodnością bez zatwierdzonej zmiany kontraktu. 86 nazw bez zmian.
+Normatywne warunki wystąpienia akcji i StoredOutcome w istniejącym STANDARD wg [62](62-final-03-atomic-write-and-recovery-contracts.md); CASH_MISMATCH_RESOLVED FINAL_RECONCILED tylko po rzeczywistej końcowej zgodności. Wcześniejszy RECORD_COMMITTED jest osobnym wariantem zatwierdzonym przez DEC-551 i dokumentuje rzeczywisty zapis bez zdjęcia blokady. 86 nazw bez zmian.
 
 DEC-551–552 APPROVED: [64](64-final-03-approved-cash-and-process-contracts.md) — normatywne dowody kasowe, rozłączne stage CASH_MISMATCH_RESOLVED, terminalne PROCESS_FAILED i historia prób migracji. Zastępuje wcześniejsze otwarte propozycje, bez rozszerzenia funkcjonalności. GAP-001/002/011 do kontroli końcowej, G1 BLOCKED.
 

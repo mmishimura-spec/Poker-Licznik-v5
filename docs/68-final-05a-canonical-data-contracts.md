@@ -2,6 +2,8 @@
 
 Baza: 37f07027c216a1f228998b09175c38a052b55f7d. Wyłącznie specyfikacja. Katalog konsoliduje zatwierdzone kontrakty; nie ustanawia nowych reguł biznesowych. W razie nierozstrzygniętej sprzeczności obowiązuje decyzja właściciela, a zapis jest blokowany. GAP-001 pozostaje OPEN do pełnej walidacji semantycznej.
 
+Przebieg FINAL-05 udostępnia [generowany JSON Schema Draft 2020-12](../spec/schemas/final-05.schema.json) i [wyniki walidacji](69-final-05-validation-report.md). Reguły referencyjne, domenowe, historyczne i atomowe wymagają dodatkowych testów. Status całego kontraktu nadal OPEN.
+
 ## 1. Rekordy i indeksy
 
 UUID v4, TS ISO 8601 UTC, Date YYYY-MM-DD, R nieujemna bezpieczna liczba całkowita, M nieujemne całkowite grosze, H SHA-256 hex, ? nullable, Snapshot wersjonowany ścisły JSON. Enum zamknięty. BigInt pośrednio, zapis wyłącznie safe integer. Pierwsze pole deklaracji Dexie to PK, & unikalny, [] złożony. Brak wartości opcjonalnego indeksu rzadkiego oznacza pominięcie pola. 

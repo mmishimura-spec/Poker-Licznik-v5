@@ -1,0 +1,30 @@
+name: FINAL-05 specification validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install -r tools/spec-validation/requirements.txt
+      - run: python tools/spec-validation/validate.py --verify-artifacts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-05-specification-evidence
+          path: docs/traceability/final-05-results.json
