@@ -51,3 +51,5 @@ Zachować 2 MiB rekord, 256 MiB plik/payload, depth32, 5 mln rekordów. 582,70 M
 
 ## 6. Status
 DEC-546–550 zatwierdzone, FINAL-01/05/06/07 rozstrzygnięcia wariantów domknięte, FINAL-04 granica gwarancji rozstrzygnięta, szczegółowe typy/ścieżki i wyliczalność pozostają zależne od FINAL-02/03/04. GAP-001/002/011 OPEN, G1 BLOCKED. Bez kodu, testów i nowych funkcji. Techniczne nazwy pól i historyczny subreceipt przyjęto w celu realizacji decyzji, wymagają sprawdzenia pełnego kontraktu.
+
+Konkretny rekord zamiaru i kontrole, w tym trwałe finansowanie START, w [60](60-final-02-operation-and-control-contracts.md).

@@ -60,15 +60,15 @@ Rekord AuditEventV1 normatywnie w 27 (DEC-438); payloady w 28 po akceptacji.
 Indeksy: `id, &eventKey, eventType, sessionId, playerId, operationIntentId, correlationId, &[technicalRevision+sequenceInCommit], occurredAt`.
 
 ### 15. operationIntents
-Pola: id:UUID; idempotencyKey:string; payloadHash:H; operationType:enum; sessionId,playerId:UUID?; status:PREPARED/PHYSICAL_CONFIRMED/RECOVERY_REQUIRED/COMMITTED/CANCELLED/RESOLVED_PARTIAL; activeSlot:ACTIVE or absent; expectedBusinessRevision,intentRevision:R; dataGenerationId:UUID; authorityEpoch:int; amountCents:M?; plannedCashInCents,plannedCashOutCents,cashBeforeCents:M; actualCashInCents,actualCashOutCents:M?; plannedChipMovements:array; actualChipMovements:array?; recoverySteps:array; payload:Snapshot; committedTransactionIds,committedMovementIds:UUID[]; resolutionType:enum?; resolutionReason:string?; createdAt:TS; confirmedAt,resolvedAt:TS?.
+Pola: ścisły OperationIntent z [60 §3](60-final-02-operation-and-control-contracts.md), OperationPayload i plan §1–2. Zastępuje stare planned/actual/payloadHash. Sześć statusów, sparse activeSlot, terminalFundingEvents/fundingClosures, plan i dowody niezmienne.
 Indeksy: `id, &idempotencyKey, &activeSlot, status, sessionId, playerId, createdAt`.
 
 ### 16. cashReconciliations
-Pola: id:UUID; sessionId:UUID?; trigger:enum; businessRevision:R; expectedCashCents:M; actualCashCents:M?; differenceCents:signed M?; denominationCounts:array?; status:PENDING/MATCHED/MISMATCH/RESOLVED; causeCode:CR01–CR10?; reason:string?; resolutionType:enum?; resolutionTransactionIds,operationIntentIds:UUID[]; finalExpectedCashCents,finalActualCashCents:M?; observations:array; createdAt:TS; resolvedAt:TS?.
+Pola: ścisły CashReconciliation z [60 §4](60-final-02-operation-and-control-contracts.md); count zamiast denominationCounts, pierwsze i końcowe liczenie, generation, cztery statusy, CR01–10 i CashResolutionType.
 Indeksy: `id, sessionId, status, trigger, businessRevision, createdAt`.
 
 ### 17. chipInventories
-Pola: id,chipSetId,chipSetVersionId:UUID; sessionId:UUID?; trigger:enum; businessRevision:R; expectedCounts:array; actualCounts,differences,finalCounts:array?; status:enum; causeCodes:array; reason:string?; movementIds,operationIntentIds:UUID[]; observations:array; createdAt:TS; completedAt:TS?.
+Pola: ścisły ChipInventory z [60 §4](60-final-02-operation-and-control-contracts.md); expected/actual/final, observations, cztery statusy, ChipControlCause, generation, rzeczywiste dowody ruchów.
 Indeksy: `id, chipSetId, chipSetVersionId, sessionId, status, createdAt`.
 
 ### 18. backupHistory

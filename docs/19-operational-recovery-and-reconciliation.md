@@ -43,7 +43,8 @@ Per kolor całkowite = dostępne + w grze + wyłączone + brakujące. Inwentaryz
 ## Blokady
 Niepewny zamiar lub nieznana różnica kasowa: blokada nowych finansów, rozdawania, wymiany, rozliczenia, aktualizacji i zwykłego importu; dozwolone odczyt, kontrola, inwentaryzacja, odzyskanie, eksport i ściśle naprawcza operacja. Niezgodna kasetka: blokada nowej gry, wydawania i rozliczenia przy różnicy kolorów; wypłata tylko poza grą przy zgodnej gotówce i braku niepewności. Brak administracyjnego obejścia. Specjalne odtworzenie zgodnie z 16, nie jako sposób ominięcia blokady.
 ## Model (19 tabel)
-operationIntents: zachować dotychczasowe pola; plannedCashInCents, plannedCashOutCents, actualCashInCents, actualCashOutCents, plannedChipMovements, actualChipMovements, cashBeforeCents, recoverySteps, resolutionType, committedTransactionIds, confirmedAt. Sześć statusów powyżej. cashReconciliations: denominationCounts, causeCode, resolutionType, operationIntentIds, finalExpectedCashCents, finalActualCashCents obok dotychczasowych pól. chipInventories: causeCodes, operationIntentIds, finalCounts obok dotychczasowych pól. Historia kroków trwała, nie nadpisywać potwierdzonych obserwacji. Indeksy i ograniczenie pojedynczego aktywnego zamiaru do szczegółowego projektu.
+Normatywne ścisłe rekordy operationIntents/cashReconciliations/chipInventories w [60](60-final-02-operation-and-control-contracts.md). Reguły domenowe i sześć statusów intentu powyżej bez zmian. Cztery statusy kontroli, macierze przyczyn/rozwiązań i pełna historia obserwacji; żadnego bypass.
+
 ## Testy
 - AR01: Awaria przed zapisem zamiaru: brak skutków.
 - AR02: Awaria po zapisie: odzyskiwanie.

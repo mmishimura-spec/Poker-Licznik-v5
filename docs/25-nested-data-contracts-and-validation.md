@@ -22,9 +22,9 @@ DEC-253: procenty jako skończone liczby dziesiętne 0–100 (20.5 oznacza 20,5%
 |metadata|ROOT, AuthorityContext, SafetyGates|
 |migrationHistory|MigrationValidationResult|
 |auditEvents|AuditPayload, łańcuch hashy|
-|operationIntents|OperationPayload, PhysicalEffectPlan, PhysicalObservation, RecoveryStep|
-|cashReconciliations|CashCount, CashObservation|
-|chipInventories|InventoryCounts, InventoryDifference, InventoryObservation|
+|operationIntents|OperationPayload, PhysicalEffectPlan, PhysicalObservation, RecoveryStep — 60 §1–3|
+|cashReconciliations|CashCount, CashObservation, CashResolutionType — 60 §4|
+|chipInventories|InventoryColorCount, InventoryDifference, InventoryObservation, ChipControlCause — 60 §4|
 |backupHistory|BackupVerification, BackupFingerprint|
 |deviceTransfers|TransferBinding, TransferReceipt|
 Pełne deklaracje pól głównych w 21/22; nie dodawać tabel.
@@ -42,9 +42,7 @@ PreparationDraft: gameDate,selectedPlayerIds,fundingProposals,acceptedAllocation
 ChipCount={colorId,quantity}; pełna lista aktywnych kolorów także z zerem, null tylko nieukończone liczenie; ruchy dodatnie. ColorDefinition wg 20/21; StockThreshold unia PERCENT{percent}/COUNT{quantity}. Plan ruchu: movementPlanId,colorId,chipSetVersionId,denominationCents,quantity,source,destination,playerId|null. Ustawienia ścisłe per klucz: finance.startingLimitCents/defaultBuyInCents/quickRebuyAmounts, chips.activeChipSetVersionId/startProfile/rebuyProfile, ui.theme/language, backup.reminders, statistics.rankingMetric/minimumEfficiencyGames/movingAverageWindow/includeArchivedPlayers/timeZone, application.preferences. Finanse i konfiguracja żetonów biznesowe; prezentacja i filtry techniczne, wpływ na hash projekcji. Nie wyłączać obowiązkowych zabezpieczeń.
 
 ## 6. Recovery i audyt
-PhysicalEffectPlan={cashInCents,cashOutCents,chipMovements}; PhysicalObservation={observationId,observedAt,cashInCents|null,cashOutCents|null,chipMovements|null,confirmedByOperator,reason|null}. Plan niezmienny, obserwacje trwałe, append-only. RecoveryStep={stepId,version,sequence,action,status,plannedEffect|null,observations,createdAt,confirmedAt|null,reason}. Przed fizycznym krokiem trwały zapis. Jeden root zamiar; nie powtarzać fizycznych działań automatycznie.
-CashCount TOTAL{totalCents}/DENOMINATIONS{denominations,totalCents}; CashObservation={observationId,countedAt,count,expectedCashCents,differenceCents,reason|null}. InventoryColorCount={colorId,available,inGame,disabled,missing}; InventoryObservation={observationId,chipSetVersionId,countedAt,counts,reason|null}. Zachować pierwotne i końcowe różnice. Missing ewidencyjne, nie automatyczna klasyfikacja.
-AuditPayload ścisła unia według typu z 21/22. SESSION_CANCELLED: sessionId,formerGameId,gameNumber,participantIds,transactionIds,movementIds,closedPoolBalanceCents=0,cashReconciliationId,chipInventoryId|null,numberReleased=true,reason. Hash bez eventHash, z previousEventHash, kolejność technicalRevision+sequenceInCommit. CAS głowy audytu. Pełny katalog payloadów do finalizacji.
+Ścisłe rekordy i OperationPayload wg [60](60-final-02-operation-and-control-contracts.md), plany i fakty wg 46–49, 58–60. Jeden aktywny intent, brak automatycznego replay. Audyt Home wg 38/44, bez łańcucha hashy. SESSION_CANCELLED zachowuje pełny skład i rzeczywiste skutki wg 38. Nie akceptować starych aliasów.
 
 ## 7. Backup, transfer, migracje
 EncryptedBackupV1 i manifest zgodnie z 22: AES256GCM, PBKDF2-SHA256 600000–2000000, salt16B, IV12B, tag128, Base64, opcjonalne GZIP, JCS AAD nagłówka bez payload. BackupPayload={manifest,tables}, dokładnie 19 tabel. Bez kluczy prywatnych, haseł, cache, checkpointów. tableHash wiąże nazwę tabeli; snapshotHash wersję schematu i hashe tabel. recoveryStateHash obejmuje księgę, gry, szkice, zamiary, konfigurację, ruchy, kontrole, uprawnienia i blokady bezpieczeństwa. Wykluczenia tylko bookkeeping backupu, prezentacja UI/statystyk, blokady procesowe i techniczne znaczniki zapisu oraz odpowiadające im zdarzenia audytu. Zamknięta lista konkretnych pól i zdarzeń do finalizacji, nie wykluczać nieznanych domyślnie. Aktualność businessRevision + recoveryStateHash. Restore nowa generacja i atomowa wymiana.

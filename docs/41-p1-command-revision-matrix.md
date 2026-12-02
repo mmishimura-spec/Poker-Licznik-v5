@@ -178,3 +178,5 @@ Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktua
 DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approved-contracts.md) — START, ACTIVATE, bootstrap, ruchy i granica pojemności. Pozostałe warunki FINAL-02/03/04, GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
 DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+OperationPayload i ścisłe kontrole wg [60](60-final-02-operation-and-control-contracts.md); publiczne polecenia nadal 56, payload intentu nie jest publiczną komendą. CASH_CONTROL_RESOLVE/CHIP_CONTROL_RESOLVE tylko w rzeczywiście dopuszczonych przypadkach 19; warunki zapisów FINAL-03.
