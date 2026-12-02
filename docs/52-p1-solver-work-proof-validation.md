@@ -62,3 +62,5 @@ Przy błędnym kontrakcie przed AV VALIDATION_FAILED/UNKNOWN_CONTRACT_VERSION wg
 
 ## 6. Wynik i ograniczenia
 Przegląd dokumentacyjny: 20/20 AV przypisanych, 10 statusów i 9 nazw komunikatów zachowane; korekta typu procentów i domen hash, rozliczalny model workUnitVersion=1, warunki dowodów i checkpoint opisane. Nie wykonano testów solvera, benchmarków, pełnego oracle ani dowodu poprawności kodu. Pozostają zależności P1-DATA (pełny plan finansowy/szkic, unia błędów) i P1-FINAL (spójność granic, pojemność i ścieżki zapisu), oraz przyszła weryfikacja instrumentacji i fizycznych urządzeń w TEST. P1-SOLVER: główne kontrakty opracowane, nie formalne CLOSED. GAP-001/002/011 OPEN, G1 BLOCKED. Bez nowych decyzji biznesowych, tabel, poleceń, statusów solvera, akcji audytu, test ID i funkcjonalności.
+
+P1-DATA: [53](53-p1-data-contracts.md) — aktualne doprecyzowania statystyk, migracji, szkiców, dowodów, błędów i referencji; wcześniejsze propozycje sprzeczne z tym dokumentem wymagają ujednolicenia. Otwarte warunki jawnie w §7; GAP-001/002/011 OPEN, G1 BLOCKED.

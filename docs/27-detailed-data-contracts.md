@@ -266,3 +266,5 @@ Szczegółowy projekt katalogu: [28](28-audit-event-contracts.md). LocalBackupEn
 Doprecyzowania SolverInputV1/SolverResultV1 i komunikatów 27F w [51](51-p1-solver-contracts.md). Otwarte jednostki pracy i pełna kontrola typów pomocniczych; nie zmieniać celów solvera.
 
 P1-SOLVER: [52](52-p1-solver-work-proof-validation.md) — aktualny kontrakt jednostek pracy, dowodów, checkpointu, hash i AV-01–20. Główne kontrakty opracowane; zależności P1-DATA/P1-FINAL i testy nadal otwarte. G1 BLOCKED.
+
+P1-DATA: [53](53-p1-data-contracts.md) — aktualne doprecyzowania statystyk, migracji, szkiców, dowodów, błędów i referencji; wcześniejsze propozycje sprzeczne z tym dokumentem wymagają ujednolicenia. Otwarte warunki jawnie w §7; GAP-001/002/011 OPEN, G1 BLOCKED.

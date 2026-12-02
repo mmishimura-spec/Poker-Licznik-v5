@@ -35,3 +35,5 @@ DEC-540 APPROVED. P1-FIN: decyzja pochodzenia finansowania rozwiązana, projekt 
 
 ## 7. Kontrola zwrotu nadwyżki
 Aktualny kontrakt [49](49-p1-fin-funding-surplus-contract.md) zastępuje wcześniejszą niejednoznaczność i równanie bez zwrotu. Pozostałe zależności P1-DATA/P1-FINAL nadal OPEN.
+
+P1-DATA: [53](53-p1-data-contracts.md) — aktualne doprecyzowania statystyk, migracji, szkiców, dowodów, błędów i referencji; wcześniejsze propozycje sprzeczne z tym dokumentem wymagają ujednolicenia. Otwarte warunki jawnie w §7; GAP-001/002/011 OPEN, G1 BLOCKED.

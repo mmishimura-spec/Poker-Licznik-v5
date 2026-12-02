@@ -256,3 +256,5 @@ Web Worker dla dużych zbiorów, mapy ID, bez wielokrotnego skanowania księgi p
 
 ## DEC-245–280
 Agregaty jako ciągi groszy, dokładne ułamki, jawne null z przyczyną, HALF_AWAY_FROM_ZERO tylko prezentacja, średnia od pierwszej gry, pseudonimizacja bez trwałych ID. Szczegóły: [25](25-nested-data-contracts-and-validation.md).
+
+P1-DATA: [53](53-p1-data-contracts.md) — aktualne doprecyzowania statystyk, migracji, szkiców, dowodów, błędów i referencji; wcześniejsze propozycje sprzeczne z tym dokumentem wymagają ujednolicenia. Otwarte warunki jawnie w §7; GAP-001/002/011 OPEN, G1 BLOCKED.
