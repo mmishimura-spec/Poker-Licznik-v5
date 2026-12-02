@@ -6,21 +6,21 @@ Wspólny rekord wg 21: key, value, valueSchemaVersion=1, revision:R, updatedAt:U
 |---|---|---|---|
 | finance.startingLimitCents | positive safe integer grosze | BUSINESS | 1000; zakres 1..10000000 |
 | finance.defaultBuyInCents | positive safe integer grosze | BUSINESS | 1000; zakres 1..10000000 |
-| finance.quickRebuyAmounts | ordered unique positive money[] | BUSINESS | 0..12 elementów (propozycja techniczna), każda 1..10000000; domyślne kwoty do potwierdzenia |
+| finance.quickRebuyAmounts | ordered unique positive money[] | BUSINESS | 0..12 elementów (propozycja techniczna), każda 1..10000000; domyślnie [500,1000,2000,5000], własna kwota niezależnie od listy (DEC-519) |
 | finance.businessTimeZone | IANA zone | BUSINESS | Europe/Warsaw; nie zmienia zapisanej gameDate |
 | chips.activeChipSetVersionId | UUIDv4 | BUSINESS | istniejąca wersja chipSets; zmiana wg 20 |
 | chips.startProfile | {smallPercent,mediumPercent,largePercent} | BUSINESS | 20/50/30, każdy 0..100 max 4 miejsca, suma dokładnie 100 |
-| chips.rebuyProfile | literal MIN_CHIP_COUNT | BUSINESS | stały zatwierdzony cel P0–P7; brak alternatyw bez decyzji |
-| ui.theme | LIGHT/DARK | TECHNICAL | DARK proponowany w 05 |
-| ui.language | literal pl-PL | TECHNICAL | proponowany zakres pierwszego wydania; języki dodatkowe wymagają decyzji |
-| backup.reminders | literal true | TECHNICAL | przypomnienia obowiązkowe DEC086/457; nie wyłączać |
+| chips.rebuyProfile | literal MIN_CHIP_COUNT | BUSINESS | stały zatwierdzony cel REBUY wg 24, DEC-524 |
+| ui.theme | LIGHT/DARK | TECHNICAL | DARK (DEC-520) |
+| ui.language | literal pl-PL | TECHNICAL | DEC-521, polski w pierwszym PROD |
+| backup.reminders | literal true | TECHNICAL | przypomnienia obowiązkowe DEC-522; nie wyłączać |
 | statistics.rankingMetric | NET/ROI/WIN_RATE/MEAN_NET/GAME_COUNT/BEST_NET/PROFIT_FACTOR | TECHNICAL | NET; definicje 23 |
 | statistics.minimumEfficiencyGames | positive safe integer | TECHNICAL | 5; gier kwalifikowanych, limit techniczny do potwierdzenia |
 | statistics.movingAverageWindow | positive safe integer | TECHNICAL | 5; limit techniczny do potwierdzenia |
 | statistics.includeArchivedPlayers | boolean | TECHNICAL | false |
 | statistics.timeZone | IANA zone | TECHNICAL | Europe/Warsaw |
-| application.preferences | brak określonych pól | OPEN | rekomendacja usunięcia klucza po potwierdzeniu zakresu, nie akceptować dowolnego JSON |
-Strefa: walidować znaną strefę IANA, nie dowolny offset; data biznesowa bez ponownego przeliczenia historii. Profil REBUY nie zmienia priorytetów. Limity finansowe 21 obowiązują niezależnie od ustawień. Ustawienia nie mogą omijać obowiązkowych blokad. Zmiany biznesowe tylko w dopuszczonym stanie i z audytem. TECHNICAL według 39, zmiana statystyk unieważnia odpowiedni hash projekcji, nie recoveryRevision. Do rozstrzygnięcia: domyślne szybkie kwoty, zakres języków, usunięcie application.preferences, reprezentacja przypomnień i REBUY; nie przedstawiać jako zatwierdzonych nowych decyzji.
+
+Strefa: walidować znaną strefę IANA, nie dowolny offset; data biznesowa bez ponownego przeliczenia historii. Profil REBUY nie zmienia priorytetów. Limity finansowe 21 obowiązują niezależnie od ustawień. Ustawienia nie mogą omijać obowiązkowych blokad. Zmiany biznesowe tylko w dopuszczonym stanie i z audytem. TECHNICAL według 39, zmiana statystyk unieważnia odpowiedni hash projekcji, nie recoveryRevision. DEC-519–524 zatwierdzone. application.preferences odrzucony jako nieznany klucz (DEC-523). Limit liczby szybkich kwot i okien statystycznych pozostaje techniczny do przeglądu.
 ## DomainErrorV1
 Koperta 27F: errorSchemaVersion=1,code enum poniżej,severity INFO/WARNING/ERROR/CRITICAL,messageKey,correlationId UUID,retryable boolean,recoveryRequired boolean,details ścisły obiekt zależny od code. Wszystkie pola wymagane, ? jawne null. U/H/N/P/M wg 28; brak dowolnych tekstów wejściowych w details. SafeFieldPath wyłącznie ścieżka z nazw pól znanego schematu i indeksów numerycznych, bez wartości, max 256 ASCII; ValidationRule proponowany enum REQUIRED/UNKNOWN_FIELD/TYPE/RANGE/ENUM/FORMAT/DUPLICATE/RELATION/INVARIANT/LIMIT; max 100 issues, nie zwracać surowego wejścia. ContractName i SafeCheckId zamknięte katalogi kontraktów i kontroli (DBI/NC/AV/RTM), wymagają finalnej listy. AuthorityReason proponowany enum NOT_ACTIVE/TRANSITION_PENDING/LOCAL_MISSING/CONTEXT_MISMATCH/SAFETY_LOCK. messageKey deterministycznie error.<code> (propozycja); nie dowolny komunikat. retryable nigdy nie zezwala na powtórzenie fizycznego skutku; niepewność zawsze recoveryRequired, blokada. Szczegółowy mapping severity/retryable zależny od kontekstu, nie od samego kodu.
 | code | details |

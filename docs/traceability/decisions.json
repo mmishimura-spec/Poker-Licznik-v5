@@ -3560,6 +3560,42 @@
       "text": "Model startowy i docelowy Home: 19 tabel logicznych, zachowanie osobnej gameParticipants; bez konsolidacji uczestników w games.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
+    },
+    {
+      "id": "DEC-519",
+      "text": "Szybkie kwoty dokupienia domyślnie 500,1000,2000,5000 groszy; edycja i własna kwota.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-520",
+      "text": "Motyw DARK domyślnie, LIGHT dostępny.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-521",
+      "text": "Język polski (pl-PL) w pierwszym PROD.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-522",
+      "text": "Obowiązkowe przypomnienia backupu bez trwałego wyłączenia.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-523",
+      "text": "Usunięcie ogólnego klucza application.preferences.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-524",
+      "text": "REBUY zachowuje zatwierdzony cel minimalizacji liczby żetonów, bez dodatkowych profili.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 518,
+  "count": 524,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -7102,6 +7102,84 @@
       "candidateModule": "MOD-DB",
       "candidateTestFamilies": [
         "DI",
+        "NC",
+        "HOM"
+      ],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-519",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-SET",
+      "candidateTestFamilies": [
+        "NC",
+        "HOM"
+      ],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-520",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-SET",
+      "candidateTestFamilies": [
+        "NC",
+        "HOM"
+      ],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-521",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-SET",
+      "candidateTestFamilies": [
+        "NC",
+        "HOM"
+      ],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-522",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-SET",
+      "candidateTestFamilies": [
+        "NC",
+        "HOM"
+      ],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-523",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-SET",
+      "candidateTestFamilies": [
+        "NC",
+        "HOM"
+      ],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-524",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-SET",
+      "candidateTestFamilies": [
         "NC",
         "HOM"
       ],

@@ -698,3 +698,11 @@ Statusy i zakres zastąpienia w traceability/decisions.json. Aktywny katalog 596
 - DEC-517: Zachowanie wszystkich zatwierdzonych kryteriów jakości, niezależnego audytu i testów fizycznych przed publikacją.
 - DEC-518: Model startowy i docelowy Home: 19 tabel logicznych, zachowanie osobnej gameParticipants; bez konsolidacji uczestników w games.
 DEC-484/485 zastąpione, 486/487 częściowo zastąpione wyłącznie w zakresie embedded. G1 BLOCKED.
+
+## DEC-519–524 — zatwierdzone ustawienia P1-A
+- DEC-519: Szybkie kwoty dokupienia domyślnie 500,1000,2000,5000 groszy; edycja i własna kwota.
+- DEC-520: Motyw DARK domyślnie, LIGHT dostępny.
+- DEC-521: Język polski (pl-PL) w pierwszym PROD.
+- DEC-522: Obowiązkowe przypomnienia backupu bez trwałego wyłączenia.
+- DEC-523: Usunięcie ogólnego klucza application.preferences.
+- DEC-524: REBUY zachowuje zatwierdzony cel minimalizacji liczby żetonów, bez dodatkowych profili.
