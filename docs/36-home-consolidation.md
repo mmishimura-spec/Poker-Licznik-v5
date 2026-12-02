@@ -1,11 +1,11 @@
 # 36 — Home Edition: nadrzędny indeks konsolidacji (28G)
-Stan: DEC-001–533 (533 wpisy w rejestrze, w tym historyczne statusy); 596 aktywnych ID, 28 obowiązkowych wariantów, 9 wycofanych, 621 historycznych. G1 BLOCKED. Bez implementacji.
+Stan: DEC-001–534 (534 wpisy w rejestrze, w tym historyczne statusy); 596 aktywnych ID, 28 obowiązkowych wariantów, 9 wycofanych, 621 historycznych. G1 BLOCKED. Bez implementacji.
 
 ## Hierarchia normatywna
 Zatwierdzone decyzje i zakresy supersession w traceability/decisions.json są nadrzędne. Dokumenty 30–35 obowiązują względem sprzecznych fragmentów starszych specyfikacji. Nie interpretować nowszej daty dokumentu jako samodzielnej zgody na zmianę reguł. Przy nierozstrzygniętej sprzeczności zarejestrować GAP, nie implementować. 16/22/28/29 zachowane jako historyczne źródła w zakresie zastąpionym; 16/22 nadal źródło niezmienionych reguł recovery/migracji. 21/25/27 stosować po nałożeniu zmian 30–34. 18 obowiązuje jako proces RTM. 26 zachowuje fixtures, z wyjątkiem wycofanych mechanizmów.
 
 ## Aktualne reguły i źródła
-- 01/02/13/14/15/19: reguły finansowe i stany, DEC111 bez wyjątków; jedna nierozliczona operacja, zero tolerancji, podwójny zapis i całkowite grosze.
+- 01/02/13/14/15/19: reguły finansowe i stany, DEC111 bez wyjątków, doprecyzowana przez DEC-534; jedna nierozliczona operacja, zero tolerancji, podwójny zapis i całkowite grosze.
 - 17/20/24: dynamiczne 1–12 kolorów, solver P0–P7, niezależna walidacja.
 - 23: 28 KPI, 12 wykresów, dokładne porównania, aktualna rewizja, archiwalni domyślnie wyłączeni.
 - 30: HomeSnapshotV1, SHA256 dokładnego payloadu, NONE domyślny, PASSWORD opcjonalny, bez GZIP, 5 lokalnych/5 zewnętrznych, recoveryRevision, atomowy restore.
@@ -16,7 +16,7 @@ Zatwierdzone decyzje i zakresy supersession w traceability/decisions.json są na
 - 35: zatwierdzony aktywny katalog, wszystkie warianty, 95% krytycznych domen, zero Critical/High przed PROD.
 
 ## RTM
-decision-home-index.json przypisuje 533 decyzje do roboczego obszaru odpowiedzialności i kandydatów rodzin testów; nie jest potwierdzonym mapowaniem semantycznym. requirements.json: 22 wymagania/grupy, SPECIFIED, mappingVerified=false. Nie tworzyć fikcyjnych kryteriów ani dowodów. Testy aktywne w 35-home-active-tests.json, historyczne w traceability/test-catalog.json.
+decision-home-index.json przypisuje 534 decyzje do roboczego obszaru odpowiedzialności i kandydatów rodzin testów; nie jest potwierdzonym mapowaniem semantycznym. requirements.json: 22 wymagania/grupy, SPECIFIED, mappingVerified=false. Nie tworzyć fikcyjnych kryteriów ani dowodów. Testy aktywne w 35-home-active-tests.json, historyczne w traceability/test-catalog.json.
 
 ## Blokery G1
 Obowiązuje [37](37-home-implementation-readiness.md). P1: GAP001/002/011, P2: GAP007/008, P3: GAP009, P4: GAP010. Pozostałe GAP wg klasyfikacji A/B/C, krytyczne oczekiwania przed odpowiednim kodem. G1 BLOCKED, osobna zgoda na implementację.

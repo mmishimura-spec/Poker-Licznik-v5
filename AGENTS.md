@@ -2,7 +2,7 @@
 Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty domeny. G1 BLOCKED: nie implementuj bez osobnej zgody właściciela i zamknięcia wymaganych luk. Nie rozwiązuj niejasności reguł biznesowych samodzielnie. Rejestruj GAP. Nie używaj historycznych specyfikacji sprzecznych z Home (30–35). Zachowaj historię decyzji i testów.
 
 ## Niezmienne zasady
-- Całkowite grosze, bezpieczna arytmetyka, podwójny zapis, niezmienna księga i korekty przez odwrócenie. DEC111: pełna zgodność każdego koloru przed rozliczeniem; zero tolerancji, brak bypass.
+- Całkowite grosze, bezpieczna arytmetyka, podwójny zapis, niezmienna księga i korekty przez odwrócenie. DEC111/534: pełna zgodność wartości puli i każdego koloru względem zatwierdzonej ewidencji netto sesji, w tym zweryfikowanych ruchów recovery; zero tolerancji, brak bypass.
 - Jeden nierozliczony zamiar, trwały plan przed fizycznym działaniem, brak automatycznego ponowienia. Atomowość, CAS, idempotencja, generacja, authorityEpoch i fencing. Fail closed przy konflikcie magazynów.
 - Zod strict, jedno źródło kontraktów, V0–V6. DATA_INVALID bez resetu. 19 tabel logicznych, osobna gameParticipants (DEC-518).
 - Backup HomeSnapshotV1, SHA256 payloadu, NONE domyślnie, PASSWORD opcjonalnie, bez GZIP, recoveryRevision, pięć lokalnych/pięć zewnętrznych, obowiązkowy ponowny odczyt. Restore atomowy i nowa generacja z kontrolami fizycznymi.

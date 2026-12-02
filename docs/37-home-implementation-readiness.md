@@ -17,4 +17,6 @@ DEC-533 zatwierdzone: klasyfikacja skutków fizycznych recovery, zob. 42 §8. Ni
 
 DEC-531 zatwierdzone: wyjątek CAS-only dla trzech poleceń, zob. 41 i 42 §9. GAP-001/002/011 nadal OPEN do domknięcia kontraktów.
 
-DEC-532 zatwierdzone: wariant B, obserwacje nieplanowanych ruchów; zob. 42 §10. DEC-525–533 zatwierdzone, lecz GAP-001/002/011 pozostają OPEN do technicznego domknięcia. DEC-111 bez zmian; rekomendacja doprecyzowania w 42 §10.
+DEC-532 zatwierdzone: wariant B, obserwacje nieplanowanych ruchów; zob. 42 §10. DEC-525–533 zatwierdzone, lecz GAP-001/002/011 pozostają OPEN do technicznego domknięcia. DEC-111 pozostaje zatwierdzona; doprecyzowanie zatwierdzono jako DEC-534, 42 §11.
+
+DEC-534 zatwierdzone: zgodność wartości puli i każdego koloru względem uzgodnionej ewidencji. Bez zmiany kryteriów bezpieczeństwa i bez zamknięcia GAP.
