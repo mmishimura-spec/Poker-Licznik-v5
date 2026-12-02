@@ -32,3 +32,15 @@ Nie dodano tabel, poleceń, typów audytu ani identyfikatorów testów. Zachowan
 - 25: istniejący plan ruchu ma movementPlanId, colorId, chipSetVersionId, denominationCents, quantity, source, destination, playerId|null. PhysicalObservation i RecoveryStep zachowują pola z 25; nie rozstrzygnięto sposobu reprezentacji ruchu nieplanowanego w recovery (19 dopuszcza udokumentowaną niezarejestrowaną wymianę), statusów częściowego/nieznanego kroku ani jego związku z planem. Nie wymuszać fikcyjnego dopasowania. Nie zamykać GAP-001.
 
 GAP-001/002/011 nadal OPEN. To częściowe domknięcie dokumentacji, nie formalny dowód ani pełny audyt wszystkich struktur. G1 BLOCKED. Bez nowych funkcji i kodu.
+
+## 8. DEC-533 — zatwierdzone 2026-12-02
+Klasyfikacja skutków fizycznych w recovery w istniejących kontraktach PhysicalObservation i RecoveryStep: FULL (pełny), PARTIAL (częściowy, znany), NONE (potwierdzony brak skutku), UNKNOWN (nieznany, utrzymuje blokadę). Rozliczenie wyłącznie na podstawie ustalonych rzeczywistych skutków z zachowaniem reguł finansowych i integralności, w tym DEC-111. Null nie oznacza zera. Plan niezmienny, obserwacje trwałe, każdy dodatkowy krok fizyczny poprzedzony trwałym planem; zakaz automatycznego ponawiania. Bez nowych funkcjonalności, tabel, poleceń, typów audytu i stanów głównych.
+
+| Klasyfikacja | Warunek | Dopuszczalne postępowanie |
+|---|---|---|
+| FULL | Znane wszystkie wymagane skutki, zgodne z planem | Walidacja i zatwierdzenie zgodnie z regułami domeny |
+| PARTIAL | Znany niepełny skutek | Rozliczenie rzeczywistego skutku jeśli dopuszczalne, kontrolowane dokończenie lub fizyczne odwrócenie |
+| NONE | Potwierdzony brak skutku fizycznego | Dopuszczalne anulowanie lub jawne kontrolowane wykonanie |
+| UNKNOWN | Nie można ustalić skutku | Utrzymanie blokady i dalsze uzgodnienie; bez automatycznego powtórzenia |
+
+Klasyfikacja niezależna od statusu OperationIntent i fazy wyniku DEC-528; sama nie upoważnia do księgowania ani zdjęcia blokady. Dokładne pola i walidacja PhysicalObservation/RecoveryStep nadal wymagają domknięcia; reprezentacja ruchów nieplanowanych (DEC-532) i wyjątki CAS (DEC-531) niezatwierdzone. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji i bez wykonania testów.

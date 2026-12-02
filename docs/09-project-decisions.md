@@ -714,3 +714,7 @@ DEC-484/485 zastąpione, 486/487 częściowo zastąpione wyłącznie w zakresie 
 - DEC-528: Wynik polecenia rozróżnia fazy PREPARED, PHYSICAL_CONFIRMED, FINAL i NON_PHYSICAL.
 - DEC-529: Web Locks obowiązkowy dla operacji zmiany uprawnień między magazynami; fallback zachowany dla zwykłych zapisów.
 - DEC-530: Kontrola przewidywanego rozmiaru danych przed każdym nowym zobowiązaniem, bez arbitralnego limitu dokupień.
+
+## DEC-533 — zatwierdzone 2026-12-02
+- DEC-533: Klasyfikacja skutków fizycznych w recovery w istniejących kontraktach PhysicalObservation i RecoveryStep: FULL (pełny), PARTIAL (częściowy, znany), NONE (potwierdzony brak skutku), UNKNOWN (nieznany, utrzymuje blokadę). Rozliczenie wyłącznie na podstawie ustalonych rzeczywistych skutków z zachowaniem reguł finansowych i integralności, w tym DEC-111. Null nie oznacza zera. Plan niezmienny, obserwacje trwałe, każdy dodatkowy krok fizyczny poprzedzony trwałym planem; zakaz automatycznego ponawiania. Bez nowych funkcjonalności, tabel, poleceń, typów audytu i stanów głównych.
+DEC-531 i DEC-532 pozostają propozycjami; nie nadano im statusu APPROVED.

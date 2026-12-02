@@ -12,3 +12,5 @@ Szkielet/CI → kontrakty → IndexedDB/CAS → finanse/gracze/żetony → solve
 Kontrola P1 z 2026-12-02: DEC-525–530 zatwierdzone; GAP-001/002/011 pozostają OPEN z przyczyn kompletności kontraktów opisanych w [42](42-p1-write-safety.md), nie z powodu braku zgody na te decyzje.
 
 Drugi przebieg P1: macierz receipt wszystkich poleceń w 41, metoda preflight i stany ROOT/local w 39, pozostałe blokery w 42 §7. Trzy GAP nadal OPEN.
+
+DEC-533 zatwierdzone: klasyfikacja skutków fizycznych recovery, zob. 42 §8. Nie oznacza domknięcia schematów ani GAP-001/002/011; DEC-531/532 niezatwierdzone.
