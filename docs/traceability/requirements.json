@@ -426,6 +426,255 @@
       "supersededBy": null,
       "evidenceRefs": [],
       "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-HOM-BK",
+      "title": "Kopia Home i aktualność",
+      "description": "Pełna wersjonowana kopia JSON wszystkich tabel aktualnego schematu. Pojedynczy SHA-256 dokładnych bajtów UTF-8 payloadu, bez kanonizacji backupu. NONE domyślny, PASSWORD opcjonalny AES-256-GCM. Kopie lokalne bez szyfrowania i dodatkowego klucza. Rezygnacja z GZIP. Atomowe zwiększanie recoveryRevision przy każdej zmianie istotnej dla odzyskiwania. Aktualność według tożsamości bazy, generacji, schematu i rewizji. Pięć kopii lokalnych i pięć zewnętrznych, ponowny odczyt obowiązkowych kopii. Walidacja tymczasowa i atomowe zastąpienie bazy. Nowa generacja, obowiązkowe kontrole fizyczne, brak automatycznego ponawiania operacji. Kontrola rozmiaru, pojemności i poprawności bez obcinania historii. Atomowa aktualizacja recoveryRevision i zamknięta lista wyjątków technicznych.",
+      "decisionRefs": [
+        "DEC-450",
+        "DEC-451",
+        "DEC-452",
+        "DEC-453",
+        "DEC-454",
+        "DEC-455",
+        "DEC-456",
+        "DEC-457",
+        "DEC-458",
+        "DEC-459",
+        "DEC-460",
+        "DEC-498"
+      ],
+      "sourceRefs": [
+        "docs/09-project-decisions.md",
+        "docs/30-home-backup-and-restore.md"
+      ],
+      "primaryModule": "MOD-BK",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "HOM01",
+        "HOM02",
+        "HOM03",
+        "HOM04",
+        "TR39",
+        "TR41",
+        "NC58"
+      ],
+      "fixtureRefs": [],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-HOM-TR",
+      "title": "Transfer offline i blokady",
+      "description": "Jeden plik HomeSnapshotV1 w formacie .pokerbackup. Rezygnacja z ECDSA, JWK, podpisów i dodatkowych pakietów. Pięć statusów; zastąpienie ACTIVATION_PENDING przez RECOVERY_PENDING. Trwały RETIRED przed pierwszym udostępnieniem pliku transferowego. Trwała zamrożona kopia, ponowny eksport i obowiązkowa weryfikacja. Ręczne potwierdzenie wycofania źródła bez dowodu kryptograficznego. Minimalny rekord uprawnień poza importowaną bazą; blokada przy niespójności. Anulowanie wyłącznie przed rozpoczęciem trwałego wycofania. Idempotentne etapy bez automatycznej reaktywacji. Nowa generacja, kontrola fizyczna i wyjaśnienie operacji po backupie. Minimalna historia transferu bez synchronizacji i potwierdzeń zwrotnych. Akceptacja braku globalnej gwarancji jednego aktywnego urządzenia. Jedna ścieżka transakcyjna, CAS, idempotencja, authorityEpoch i fencing. Trwałe przejścia między magazynami z blokadą przy niezgodności.",
+      "decisionRefs": [
+        "DEC-462",
+        "DEC-463",
+        "DEC-464",
+        "DEC-465",
+        "DEC-466",
+        "DEC-467",
+        "DEC-468",
+        "DEC-469",
+        "DEC-470",
+        "DEC-471",
+        "DEC-472",
+        "DEC-473",
+        "DEC-496",
+        "DEC-497"
+      ],
+      "sourceRefs": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md"
+      ],
+      "primaryModule": "MOD-TR",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "HOM05",
+        "HOM10",
+        "TR09",
+        "TR21",
+        "TR26",
+        "TR27",
+        "DI54"
+      ],
+      "fixtureRefs": [],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-HOM-AUD",
+      "title": "Audyt 24 typów",
+      "description": "Redukcja z 92 do 24 typów zdarzeń zgodnie z dokumentem 32. Ścisłe warianty akcji wewnątrz skonsolidowanych typów. Odwołania do trwałych danych zamiast niepotrzebnego ich powielania. Zachowanie pełnej historii finansowej, żetonów i odzyskiwania. Rezygnacja z previousEventHash i eventHash. Niezmienność przez aplikację, atomowość i kolejność zdarzeń. Brak trwałego audytowania preferencji prezentacyjnych i eksportów statystyk. Czytelny dziennik operacji tylko do odczytu z filtrowaniem. Zachowanie informacji o źródle backupu i poprzedniej generacji po restore. Ścisłe warianty zdarzeń zgodnie z mapowaniem 92 → 24.",
+      "decisionRefs": [
+        "DEC-474",
+        "DEC-475",
+        "DEC-476",
+        "DEC-477",
+        "DEC-478",
+        "DEC-479",
+        "DEC-480",
+        "DEC-481",
+        "DEC-482",
+        "DEC-501"
+      ],
+      "sourceRefs": [
+        "docs/09-project-decisions.md",
+        "docs/32-home-audit.md"
+      ],
+      "primaryModule": "MOD-AUD",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "HOM08",
+        "DI57",
+        "NC50",
+        "NC51"
+      ],
+      "fixtureRefs": [],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-HOM-DB",
+      "title": "Schemat, uczestnicy i pojemność",
+      "description": "18 tabel logicznych przez konsolidację gameParticipants z games, pod warunkiem bezpiecznej pojemności. Zagnieżdżony GameParticipantEmbedded z zachowaniem UUID, statusu i pozycji. Unikalność uczestników, zachowanie pozycji i atomowość zmian składu. Zachowanie trwałych danych uczestników niezbędnych do odtworzenia historii anulowanych sesji. Osobne tabele księgi, ruchów żetonów i rewizji rozgrywek. Odrębne szkice, zamiary, kontrole gotówki i inwentaryzacje. Osobne tabele backupu, migracji i transferu. Usunięcie wyłącznie pól związanych z wycofanymi mechanizmami. Zachowanie limitów bezpieczeństwa i obowiązkowych testów przed ostatecznym zatwierdzeniem fizycznego schematu. CapacityPreflight i techniczna rezerwa miejsca, bez deklarowania nieosiągalnych gwarancji.",
+      "decisionRefs": [
+        "DEC-484",
+        "DEC-485",
+        "DEC-486",
+        "DEC-487",
+        "DEC-488",
+        "DEC-489",
+        "DEC-490",
+        "DEC-491",
+        "DEC-493",
+        "DEC-504"
+      ],
+      "sourceRefs": [
+        "docs/09-project-decisions.md",
+        "docs/33-home-data-model.md"
+      ],
+      "primaryModule": "MOD-DB",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "HOM06",
+        "HOM07",
+        "DI01",
+        "NC13"
+      ],
+      "fixtureRefs": [],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-HOM-MIG",
+      "title": "Migracje i restore",
+      "description": "Pełna kopia aktualnego schematu, bez fikcyjnej migracji przed pierwszym PROD. Szczegółowe porównanie danych biznesowych bez nadmiarowych hashy całych baz. Walidacja tymczasowa i atomowe zastąpienie bazy. Nowa generacja, obowiązkowe kontrole fizyczne, brak automatycznego ponawiania operacji.",
+      "decisionRefs": [
+        "DEC-492",
+        "DEC-500",
+        "DEC-458",
+        "DEC-459"
+      ],
+      "sourceRefs": [
+        "docs/09-project-decisions.md",
+        "docs/34-home-contracts-and-safety.md"
+      ],
+      "primaryModule": "MOD-MIG",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "HOM11",
+        "DR40"
+      ],
+      "fixtureRefs": [],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-HOM-ERR",
+      "title": "Błędy i walidacja",
+      "description": "Jedno źródło ścisłych kontraktów współdzielonych przez moduły. Wspólna warstwa walidacji z zachowaniem wszystkich kontroli V0–V6. BACKUP_CHECKSUM_MISMATCH zamiast TRANSFER_SIGNATURE_INVALID.",
+      "decisionRefs": [
+        "DEC-494",
+        "DEC-495",
+        "DEC-502"
+      ],
+      "sourceRefs": [
+        "docs/09-project-decisions.md",
+        "docs/34-home-contracts-and-safety.md"
+      ],
+      "primaryModule": "MOD-CON",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "HOM12",
+        "NC13"
+      ],
+      "fixtureRefs": [],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
+    },
+    {
+      "requirementId": "REQ-HOM-DATE",
+      "title": "Data biznesowa",
+      "description": "Rozdzielenie daty biznesowej i prezentacji statystyk, domyślnie Europe/Warsaw.",
+      "decisionRefs": [
+        "DEC-503"
+      ],
+      "sourceRefs": [
+        "docs/09-project-decisions.md",
+        "docs/34-home-contracts-and-safety.md"
+      ],
+      "primaryModule": "MOD-SET",
+      "relatedModules": [],
+      "priority": null,
+      "riskLevel": null,
+      "testRefs": [
+        "HOM09"
+      ],
+      "fixtureRefs": [],
+      "acceptanceRefs": [],
+      "verificationMethod": null,
+      "status": "SPECIFIED",
+      "supersededBy": null,
+      "evidenceRefs": [],
+      "mappingVerified": false
     }
   ]
 }

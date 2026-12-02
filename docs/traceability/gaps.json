@@ -9,12 +9,12 @@
     },
     {
       "id": "GAP-002",
-      "title": "Dokładna projekcja recoveryStateHash",
+      "title": "Kompletność atomowych aktualizacji recoveryRevision i wyjątków",
       "status": "OPEN"
     },
     {
       "id": "GAP-003",
-      "title": "Kompletne wektory kryptograficzne",
+      "title": "Wektory zachowanych hashy, checksum i opcjonalnego szyfrowania",
       "status": "OPEN"
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "id": "GAP-008",
-      "title": "Szczegółowe mapowanie 621 testów",
+      "title": "Semantyczne mapowanie 596 aktywnych ID i 28 wariantów",
       "status": "OPEN"
     },
     {

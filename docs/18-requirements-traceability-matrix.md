@@ -1,5 +1,5 @@
 # 18 — Requirements Traceability Matrix (RTM)
-Status: zasady zatwierdzone DEC-309–328. Szczegółowe mapowanie niekompletne. 328 decyzji, 621 scenariuszy (liczba bazowa do uzgodnienia z katalogiem), 19 tabel. Bez implementacji.
+Status: zasady zatwierdzone DEC-309–328. Szczegółowe mapowanie niekompletne. 511 decyzji historycznych, 596 aktywnych ID i 28 wariantów, 621 historycznych, 18 tabel warunkowo (19 fallback). Bez implementacji.
 ## 1–2. Cel i identyfikatory
 Dwukierunkowe relacje wiele-do-wielu DEC → REQ → MOD → test → RF → AC → EVD → audyt. REQ, MOD, AC, EVD, GAP to identyfikatory dokumentacyjne, nie rekordy biznesowe. Zachować istniejące ID i DEC-137.
 ## 3. Moduły
@@ -87,13 +87,13 @@ Kontrole dokumentacji/procesu nie zwiększają liczby 621.
 G0 zatwierdzenie projektu; G1 gotowość implementacyjna (RTM, zamknięte kontrakty, fixtures, audyt spójności); G2 implementacja i integracja; G3 odbiór TEST (regresja, awarie, bezpieczeństwo, benchmarki); G4 niezależny audyt, fizyczne urządzenia, zero Critical/High; G5 jawna zgoda właściciela na PROD. Obecnie przed G1.
 ## 16. Luki
 - GAP-001: Pełne schematy zagnieżdżone — OPEN.
-- GAP-002: Dokładna projekcja recoveryStateHash — OPEN.
+- GAP-002: Kompletność atomowych aktualizacji recoveryRevision — OPEN.
 - GAP-003: Kompletne wektory kryptograficzne — OPEN.
 - GAP-004: Dokładny generator PCG32 — OPEN.
 - GAP-005: Kompletne fixtures JSON — OPEN.
 - GAP-006: Niezależna weryfikacja GOLDEN — OPEN.
 - GAP-007: Szczegółowe mapowanie decyzji — OPEN.
-- GAP-008: Szczegółowe mapowanie 621 testów — OPEN.
+- GAP-008: Semantyczne mapowanie 596 aktywnych ID i 28 wariantów — OPEN.
 - GAP-009: Audyt spójności dokumentów — OPEN.
 - GAP-010: Plan zadań Codex — OPEN.
 - GAP-011: Bezpieczne zakończenie długiej gry przy limitach rekordów — OPEN.
@@ -123,3 +123,6 @@ Zakaz samodzielnego zamykania luk przez nieudokumentowane założenia biznesowe.
 
 ## Korekty po audycie
 Katalogi JSON istnieją, ale mapowania nie są kompletne. REQ-FIN-009: RF-FIN-008 sprawdza przygotowanie, nie aktywną grę. Nie uznawać za pełne pokrycie. GAP-013 i GAP-014 w gaps.json. G1 niezaliczona.
+
+## Home Edition (28G)
+Obowiązuje [36](36-home-consolidation.md), katalog 35-home-active-tests.json; roboczy indeks decyzji w traceability/decision-home-index.json. G1 BLOCKED. Historyczne liczby w sekcji decyzji pozostają historyczne. 22 rekordy/grupy wymagań, mapowanie niekompletne. Nie deklarować pokrycia.
