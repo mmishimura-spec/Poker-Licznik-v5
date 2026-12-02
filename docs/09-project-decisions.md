@@ -653,3 +653,29 @@ Pozostałe decyzje zachowane; transfer 28B do akceptacji.
 - DEC-322 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
 - DEC-404 PARTIALLY_SUPERSEDED (liczba tabel) → DEC-484, DEC-492
 28E do zatwierdzenia.
+
+## DEC-494–505 – zatwierdzone 28E
+- DEC-494: Jedno źródło ścisłych kontraktów współdzielonych przez moduły.
+- DEC-495: Wspólna warstwa walidacji z zachowaniem wszystkich kontroli V0–V6.
+- DEC-496: Jedna ścieżka transakcyjna, CAS, idempotencja, authorityEpoch i fencing.
+- DEC-497: Trwałe przejścia między magazynami z blokadą przy niezgodności.
+- DEC-498: Atomowa aktualizacja recoveryRevision i zamknięta lista wyjątków technicznych.
+- DEC-499: Zachowanie wyłącznie mechanizmów hashy i wersji wykorzystywanych przez Home Edition.
+- DEC-500: Szczegółowe porównanie danych biznesowych bez nadmiarowych hashy całych baz.
+- DEC-501: Ścisłe warianty zdarzeń zgodnie z mapowaniem 92 → 24.
+- DEC-502: BACKUP_CHECKSUM_MISMATCH zamiast TRANSFER_SIGNATURE_INVALID.
+- DEC-503: Rozdzielenie daty biznesowej i prezentacji statystyk, domyślnie Europe/Warsaw.
+- DEC-504: CapacityPreflight i techniczna rezerwa miejsca, bez deklarowania nieosiągalnych gwarancji.
+- DEC-505: Zachowanie solvera, statystyk i krytycznych celów bezpieczeństwa testów.
+- DEC-265 SUPERSEDED → DEC-498
+- DEC-432 SUPERSEDED → DEC-502
+- DEC-204 PARTIALLY_SUPERSEDED → DEC-503
+- DEC-268 PARTIALLY_SUPERSEDED → DEC-500
+- DEC-269 PARTIALLY_SUPERSEDED → DEC-499
+- DEC-277 PARTIALLY_SUPERSEDED → DEC-499
+- DEC-279 PARTIALLY_SUPERSEDED → DEC-504
+- DEC-407 PARTIALLY_SUPERSEDED → DEC-500
+- DEC-409 PARTIALLY_SUPERSEDED → DEC-500
+- DEC-444 PARTIALLY_SUPERSEDED → DEC-497
+- DEC-447 PARTIALLY_SUPERSEDED → DEC-504
+28F do zatwierdzenia.

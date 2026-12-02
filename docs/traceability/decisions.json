@@ -1147,7 +1147,12 @@
     {
       "id": "DEC-204",
       "text": "Biznesowa data gry, domyślna strefa Europe/Warsaw.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-503"
+      ],
+      "scopeNote": "Wyłącznie zakres zmieniony przez Home; pozostałe wymagania zachowane."
     },
     {
       "id": "DEC-205",
@@ -1476,7 +1481,11 @@
     {
       "id": "DEC-265",
       "text": "Jawna projekcja recoveryStateHash z zamkniętymi wykluczeniami.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-498"
+      ]
     },
     {
       "id": "DEC-266",
@@ -1502,12 +1511,22 @@
     {
       "id": "DEC-268",
       "text": "Typowany deskryptor migracji i szczegółowe porównanie integralności.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-500"
+      ],
+      "scopeNote": "Wyłącznie zakres zmieniony przez Home; pozostałe wymagania zachowane."
     },
     {
       "id": "DEC-269",
       "text": "Niezależne wersje kontraktów.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-499"
+      ],
+      "scopeNote": "Wyłącznie zakres zmieniony przez Home; pozostałe wymagania zachowane."
     },
     {
       "id": "DEC-270",
@@ -1551,9 +1570,10 @@
       "status": "PARTIALLY_SUPERSEDED",
       "supersededBy": [
         "DEC-451",
-        "DEC-478"
+        "DEC-478",
+        "DEC-499"
       ],
-      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają. Zmiana wyłącznie w zakresie uproszczonego audytu; zachować niezmienność, referencje, atomowość i pozostałe domeny hashy."
+      "scopeNote": "Wyłącznie zakres backupu/aktualności; pozostałe reguły pozostają. Zmiana wyłącznie w zakresie uproszczonego audytu; zachować niezmienność, referencje, atomowość i pozostałe domeny hashy. Wyłącznie zakres zmieniony przez Home; pozostałe wymagania zachowane."
     },
     {
       "id": "DEC-278",
@@ -1563,7 +1583,12 @@
     {
       "id": "DEC-279",
       "text": "Proponowane limity i weryfikacja bezpiecznego zakończenia długiej gry.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-504"
+      ],
+      "scopeNote": "Wyłącznie zakres zmieniony przez Home; pozostałe wymagania zachowane."
     },
     {
       "id": "DEC-280",
@@ -2378,7 +2403,12 @@
     {
       "id": "DEC-407",
       "text": "Ścisły MigrationDescriptorV1.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-500"
+      ],
+      "scopeNote": "Wyłącznie zakres zmieniony przez Home; pozostałe wymagania zachowane."
     },
     {
       "id": "DEC-408",
@@ -2388,7 +2418,12 @@
     {
       "id": "DEC-409",
       "text": "Ścisły MigrationValidationResultV1.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-500"
+      ],
+      "scopeNote": "Wyłącznie zakres zmieniony przez Home; pozostałe wymagania zachowane."
     },
     {
       "id": "DEC-410",
@@ -2503,7 +2538,11 @@
     {
       "id": "DEC-432",
       "text": "Zachowanie wszystkich 23 istniejących kodów podstawowych.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-502"
+      ]
     },
     {
       "id": "DEC-433",
@@ -2596,9 +2635,10 @@
       "status": "PARTIALLY_SUPERSEDED",
       "supersededBy": [
         "DEC-468",
-        "DEC-470"
+        "DEC-470",
+        "DEC-497"
       ],
-      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie."
+      "scopeNote": "Tylko rozbudowany protokół transferowy; zachować trwałe blokady, identyfikację i brak samoreferencji w odpowiednim zakresie. Wyłącznie zakres zmieniony przez Home; pozostałe wymagania zachowane."
     },
     {
       "id": "DEC-445",
@@ -2619,7 +2659,12 @@
     {
       "id": "DEC-447",
       "text": "CapacityPreflightV1 przed operacją fizyczną z uwzględnieniem rozliczenia i recovery.",
-      "source": "docs/09-project-decisions.md"
+      "source": "docs/09-project-decisions.md",
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-504"
+      ],
+      "scopeNote": "Wyłącznie zakres zmieniony przez Home; pozostałe wymagania zachowane."
     },
     {
       "id": "DEC-448",
@@ -2892,6 +2937,78 @@
     {
       "id": "DEC-493",
       "text": "Zachowanie limitów bezpieczeństwa i obowiązkowych testów przed ostatecznym zatwierdzeniem fizycznego schematu.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-494",
+      "text": "Jedno źródło ścisłych kontraktów współdzielonych przez moduły.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-495",
+      "text": "Wspólna warstwa walidacji z zachowaniem wszystkich kontroli V0–V6.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-496",
+      "text": "Jedna ścieżka transakcyjna, CAS, idempotencja, authorityEpoch i fencing.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-497",
+      "text": "Trwałe przejścia między magazynami z blokadą przy niezgodności.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-498",
+      "text": "Atomowa aktualizacja recoveryRevision i zamknięta lista wyjątków technicznych.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-499",
+      "text": "Zachowanie wyłącznie mechanizmów hashy i wersji wykorzystywanych przez Home Edition.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-500",
+      "text": "Szczegółowe porównanie danych biznesowych bez nadmiarowych hashy całych baz.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-501",
+      "text": "Ścisłe warianty zdarzeń zgodnie z mapowaniem 92 → 24.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-502",
+      "text": "BACKUP_CHECKSUM_MISMATCH zamiast TRANSFER_SIGNATURE_INVALID.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-503",
+      "text": "Rozdzielenie daty biznesowej i prezentacji statystyk, domyślnie Europe/Warsaw.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-504",
+      "text": "CapacityPreflight i techniczna rezerwa miejsca, bez deklarowania nieosiągalnych gwarancji.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-505",
+      "text": "Zachowanie solvera, statystyk i krytycznych celów bezpieczeństwa testów.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
     }
