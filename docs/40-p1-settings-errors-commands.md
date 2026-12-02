@@ -28,7 +28,7 @@ Koperta 27F: errorSchemaVersion=1,code enum poniżej,severity INFO/WARNING/ERROR
 | VALIDATION_FAILED | issues:[{path:SafeFieldPath,rule:ValidationRule}] |
 | UNKNOWN_CONTRACT_VERSION | contract:ContractName,receivedVersion:N |
 | DATA_INVALID | checkId:SafeCheckId |
-| REVISION_CONFLICT | revisionKind:BUSINESS/TECHNICAL/RECOVERY/DRAFT/INTENT,expected:N,actual:N |
+| REVISION_CONFLICT | revisionKind:BUSINESS/TECHNICAL/RECOVERY/DRAFT/INTENT/SETTING/PLAYER,expected:N,actual:N? |
 | GENERATION_MISMATCH | expected:U,actual:U |
 | FENCING_TOKEN_MISMATCH | expected:N,actual:N |
 | AUTHORITY_DENIED | status:AuthorityStatus,reason:AuthorityReason |
@@ -90,3 +90,5 @@ P1-SOLVER: [52](52-p1-solver-work-proof-validation.md) — aktualny kontrakt jed
 P1-DATA: [53](53-p1-data-contracts.md) — aktualne doprecyzowania statystyk, migracji, szkiców, dowodów, błędów i referencji; wcześniejsze propozycje sprzeczne z tym dokumentem wymagają ujednolicenia. Otwarte warunki jawnie w §7; GAP-001/002/011 OPEN, G1 BLOCKED.
 
 P1-FINAL: ContractName HomeBackupV1 wg 30, nie BackupEnvelopeV1. Pełna lista zależy od konsolidacji typów; [56](56-p1-final-audit.md).
+
+Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktualne delty, dodatkowe warunki FINAL-05–07 oraz wzmocniony rachunek dolnej granicy pojemności. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

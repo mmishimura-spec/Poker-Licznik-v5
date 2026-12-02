@@ -76,8 +76,8 @@ Pola: id:UUID; backupType:LOCAL/EXTERNAL/TRANSFER; databaseId,dataGenerationId:U
 Indeksy: `id, backupType, status, businessRevision, createdAt, verifiedAt`.
 
 ### 19. deviceTransfers
-Pola: id,databaseId:UUID; sourceInstallationId,targetInstallationId:UUID?; sourceEpoch,targetEpoch:int; backupId:UUID?; transferType:PLANNED/EMERGENCY; status:enum; transferNonce:string; sourceBusinessRevision:R; cashReconciliationId,chipInventoryId:UUID?; createdAt:TS; sourceRetiredAt,activatedAt,completedAt:TS?; reason:string?.
-Indeksy: `id, &transferNonce, status, databaseId, backupId, createdAt`.
+Pola: id,databaseId:UUID; sourceInstallationId,targetInstallationId:UUID?; sourceEpoch,targetEpoch:int; backupId:UUID?; transferType:PLANNED/EMERGENCY; status:enum; sourceBusinessRevision:R; cashReconciliationId,chipInventoryId:UUID?; createdAt:TS; sourceRetiredAt,activatedAt,completedAt:TS?; reason:string?.
+Indeksy: `id, status, databaseId, backupId, createdAt`.
 
 ColorDefinition: colorId UUID, displayName string, displayColor HEX RGB, denominationCents M, displayOrder int, status ACTIVE/DISABLED/ARCHIVED, lowStockThreshold procent lub sztuki, createdAt TS, archivedAt TS?. 1–12 aktywnych, unikalne nazwy i nominały 5–10000 gr, niezmienne wersje. Settings: finance.startingLimitCents, finance.defaultBuyInCents, finance.quickRebuyAmounts, chips.activeChipSetVersionId, chips.startProfile, chips.rebuyProfile, ui.theme, ui.language, backup.reminders, application.preferences; ścisły schemat per klucz. Nazwy NFC, trim, redukcja spacji, ujednolicenie wielkości liter, zachowanie polskich znaków. Bez automatycznego scalania. Archiwizacja tylko bez dodatniego salda i aktywnego uczestnictwa.
 
@@ -97,7 +97,7 @@ Zakresy zapisu (plus wszystkie odczyty walidacyjne, metadata i auditEvents):
 - anulowanie: games, gameParticipants, gameDrafts, accounts, ledgerTransactions, ledgerEntries, chipMovements, operationIntents;
 - kontrola gotówki: cashReconciliations; inwentaryzacja: chipInventories, chipMovements jeśli dotyczy; konfiguracja: chipSets, settings.
 businessRevision +1 przy zmianie biznesowej, technicalRevision +1 przy każdym zatwierdzonym zapisie głównej bazy; draftRevision i intentRevision +1 przy zmianie odpowiedniego rekordu. Numer rewizji gry osobny. Backup bookkeeping i motyw UI tylko techniczne. Blokady bezpieczeństwa biznesowe. CAS wewnątrz transakcji: databaseId, dataGenerationId, installationId, authorityEpoch, oczekiwana rewizja biznesowa oraz właściwa lokalna; dla zapisu technicznego odpowiednia rewizja/warunki. Po restore nowy dataGenerationId; stare instancje odrzucane nawet przy identycznej rewizji. Fizycznie wykonana operacja przy konflikcie wymaga recovery.
-Idempotencja: trwały klucz, hash niezmiennego planu, deterministyczne klucze podrzędne; zgodny retry zwraca zapisany wynik przed odrzuceniem starej rewizji, po sprawdzeniu kontekstu generacji i uprawnień. Inny hash = konflikt. Unikalny reversalKey tylko dla odwróceń. Aktywny zamiar activeSlot=ACTIVE, zakończony bez pola; ROOT zgodny. Audyt append-only z previousEventHash i eventHash SHA-256, kolejność technicalRevision+sequenceInCommit, nie zegar. Hash nie chroni przed pełnym przeliczeniem przez osobę kontrolującą bazę. Format kanoniczny hashy do doprecyzowania przed kodem.
+Idempotencja: trwały klucz, hash niezmiennego planu, deterministyczne klucze podrzędne; zgodny retry zwraca zapisany wynik przed odrzuceniem starej rewizji, po sprawdzeniu kontekstu generacji i uprawnień. Inny hash = konflikt. Unikalny reversalKey tylko dla odwróceń. Aktywny zamiar activeSlot=ACTIVE, zakończony bez pola; ROOT zgodny. Audyt Home append-only bez previousEventHash i eventHash (33/38/44), kolejność technicalRevision+sequenceInCommit w zachowanej gałęzi, nie zegar. Format kanoniczny hashy do doprecyzowania przed kodem.
 
 ## DBI
 - DBI-01: Dokładnie jeden ROOT.
@@ -247,3 +247,5 @@ Oczekiwane ilości wynikają z zatwierdzonej ewidencji netto danej sesji (w tym 
 P1-FIN po DEC-540: [48](48-p1-fin-final-contracts.md) — tożsamość finansowania, dowody przypisania grupowego i atomowa korekta; pozostałe warunki jawnie OPEN. Bez zmiany reguł finansowych.
 
 P1-FINAL (2026-12-02): [56](56-p1-final-audit.md) i [macierz przeglądu](traceability/p1-final-review.json). 19/56/86 zinwentaryzowane; FINAL-01–04 pozostają rzeczywistymi blokerami kontraktów. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktualne delty, dodatkowe warunki FINAL-05–07 oraz wzmocniony rachunek dolnej granicy pojemności. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

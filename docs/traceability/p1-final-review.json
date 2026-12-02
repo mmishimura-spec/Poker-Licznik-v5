@@ -1467,5 +1467,49 @@
       "id": "GAP-011",
       "status": "OPEN"
     }
-  ]
+  ],
+  "supplementalReview": {
+    "baseCommit": "1e3337ad7410ad0c327618e860c36efee1ff919d",
+    "evidenceRef": "docs/57-p1-final-reconciliation.md",
+    "status": "REVIEWED_WITH_BLOCKERS",
+    "semanticComplete": false,
+    "checks": {
+      "tableNamesMatch": true,
+      "commandsAndReceiptNamesMatch": true,
+      "auditActionCount": 86,
+      "auditTypeCount": 24,
+      "dbiCount": 30,
+      "avCount": 20,
+      "errorCodeCount": 23,
+      "capacityLowerBoundBytes": 611000003,
+      "capacityLimitBytes": 268435456
+    },
+    "additionalBlockers": [
+      {
+        "id": "FINAL-05",
+        "gaps": [
+          "GAP-001",
+          "GAP-002"
+        ],
+        "subject": "Aktywacja STANDARD RESTORE i EMERGENCY"
+      },
+      {
+        "id": "FINAL-06",
+        "gaps": [
+          "GAP-001",
+          "GAP-002"
+        ],
+        "subject": "Historyczna część jednorazowego bootstrapu"
+      },
+      {
+        "id": "FINAL-07",
+        "gaps": [
+          "GAP-001",
+          "GAP-002",
+          "GAP-011"
+        ],
+        "subject": "Kierunki stock/inventory"
+      }
+    ]
+  }
 }

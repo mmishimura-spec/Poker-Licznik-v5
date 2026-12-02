@@ -172,3 +172,5 @@ DATA-01–04: [54](54-p1-data-resolution-review.md) — projekty DEC-542–545, 
 DEC-542–545 APPROVED. Aktualne kontrakty P1-DATA i doprecyzowania techniczne w [55](55-p1-data-approved-consolidation.md); wybrane warianty 54 zastępują wcześniejsze propozycje. Pozostałe warunki OPEN, G1 BLOCKED.
 
 P1-FINAL: [56 §3–4](56-p1-final-audit.md) — jawny scope i wybór obserwacji, rzeczywiste nierozstrzygnięte gałęzie receipt. Nie deklarować kompletności.
+
+Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktualne delty, dodatkowe warunki FINAL-05–07 oraz wzmocniony rachunek dolnej granicy pojemności. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
