@@ -142,3 +142,5 @@ Kontrola statyczna: 56 unikalnych wierszy poleceń, 56 wierszy receipt, każdy d
 
 ## Kontrola po DEC-535
 Klasyfikacja PARTIAL obejmuje również znane skutki nadmiarowe i odmienne. RECOVERY_OBSERVE/INTENT_CONFIRM/RECOVERY_STEP_CONFIRM wykorzystują zakres obserwacji opisany w 42 §14; nie sumować ponownych pomiarów. Dla operacji między magazynami pozostaje konflikt terminu obowiązkowego receipt z trwałym skutkiem main i końcem przejścia, opisany w 42 §14.3. Nie oznaczać wszystkich ścieżek jako zamkniętych na podstawie samego przypisania akcji.
+
+Cztery obszary P1: [43](43-p1-transition-recovery-closure.md). Wznowienie przejścia z trwałego binding nie jest replay starego polecenia. Atomowy terminalny commit recovery ma jednoznacznie wskazywać wybrane fakty i referencje; dokładny kontrakt jeszcze otwarty.

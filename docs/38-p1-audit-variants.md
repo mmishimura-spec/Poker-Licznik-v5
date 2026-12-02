@@ -98,3 +98,5 @@ Koperta 27C z zachowanym kontekstem, bez eventHash/previousEventHash; receipt i 
 
 ## Ujednolicenie nazw koperty (doprecyzowanie techniczne)
 Zachować nazwy z pełnego kontraktu 27C: eventSchemaVersion=1 i operationIntentId (jawnie UUID|null). Skróty eventVersion/intentId w 32 traktować wyłącznie jako nazwy opisowe koperty; intentId w payloadach pozostaje bez zmian. Koperta dokładnie id,eventSchemaVersion,eventKey,eventType,databaseId,installationId,dataGenerationId,authorityEpoch,businessRevision,technicalRevision,sequenceInCommit,correlationId,occurredAt,sessionId|null,playerId|null,operationIntentId|null,payload,receipt oraz sparse commandKey wg 42. Nie ma eventHash/previousEventHash. receipt=null i brak commandKey dla zdarzeń bez receipt. Nie dopuszczać dwóch aliasów ani nadmiarowych pól. Typowanie receipt nadal do domknięcia w 42; nie uznawać koperty za kompletny schemat.
+
+Kontrola przejść: RESTORE_COMPLETED opisuje atomową wymianę z blokadą do kontroli; DEVICE_RETIRED/ACTIVATED wymagają zgodności obu magazynów. Nie zapisywać FINAL przed zakończeniem protokołu; otwarty problem receipt i historycznego dowodu w [43 §1](43-p1-transition-recovery-closure.md).

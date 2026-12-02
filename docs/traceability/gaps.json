@@ -15,7 +15,8 @@
         "docs/40-p1-settings-errors-commands.md",
         "docs/41-p1-command-revision-matrix.md",
         "docs/42-p1-write-safety.md",
-        "docs/37-home-implementation-readiness.md"
+        "docs/37-home-implementation-readiness.md",
+        "docs/43-p1-transition-recovery-closure.md"
       ]
     },
     {
@@ -30,7 +31,8 @@
         "docs/39-p1-revisions-locks-capacity.md",
         "docs/41-p1-command-revision-matrix.md",
         "docs/42-p1-write-safety.md",
-        "docs/37-home-implementation-readiness.md"
+        "docs/37-home-implementation-readiness.md",
+        "docs/43-p1-transition-recovery-closure.md"
       ]
     },
     {
@@ -108,7 +110,8 @@
       "evidenceRefs": [
         "docs/39-p1-revisions-locks-capacity.md",
         "docs/42-p1-write-safety.md",
-        "docs/37-home-implementation-readiness.md"
+        "docs/37-home-implementation-readiness.md",
+        "docs/43-p1-transition-recovery-closure.md"
       ]
     },
     {

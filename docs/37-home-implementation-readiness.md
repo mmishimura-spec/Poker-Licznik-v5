@@ -26,3 +26,5 @@ Końcowa kontrola techniczna P1 (2026-12-02): uzupełniono kontrakty i przeprowa
 DEC-535 zatwierdzone (wariant A): usunięto niejednoznaczność klasyfikacji znanego nadmiaru i odmiennego ruchu. Pozostałe warunki techniczne GAP-001/002/011 nadal otwarte, G1 BLOCKED. Zob. 42 §13.
 
 Przebieg po DEC-535: doprecyzowano kopertę audytu, zakres obserwacji, kierunki i preflight; pozostają blokery domenowe kierunków, referencji faktów, bootstrap i atomowego potwierdzenia przejść. Zob. 42 §14. GAP-001/002/011 OPEN.
+
+Przebieg czterech obszarów P1: [43](43-p1-transition-recovery-closure.md), macierz zależności wszystkich 19 tabel i projekty transition/evidence/bootstrap/preflight. GAP-001/002/011 OPEN; brak dowodu pełnej kompletności. G1 BLOCKED.

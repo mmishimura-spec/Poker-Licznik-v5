@@ -35,3 +35,5 @@ Przebieg techniczny DEC-525–534: aktualna kontrola P1 w [42 §12](42-p1-write-
 DEC-535 zatwierdzone: wariant A doprecyzowuje PARTIAL w DEC-533; obowiązuje 42 §13. GAP-001/002/011 nadal OPEN.
 
 Przebieg po DEC-535: [42 §14](42-p1-write-safety.md), doprecyzowanie 38–41. Trzy GAP nadal OPEN; G1 BLOCKED.
+
+Aktualny przegląd czterech obszarów P1: [43](43-p1-transition-recovery-closure.md). Wszystkie trzy GAP nadal OPEN; G1 BLOCKED.
