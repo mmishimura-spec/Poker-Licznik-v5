@@ -4,7 +4,7 @@ Baza `7841a09b7c6ea67d2fd0422ebff88105c369ddce` (`main`). Wersja końcowa jest w
 
 ## Wynik
 
-Wykonano 214 testów w Pythonie, w tym niezależne porównanie serializacji z Node.js, test kryptograficzny AES-256-GCM i testy transakcji z dwoma połączeniami SQLite. Przebieg dał **214 PASS, 0 FAIL, 0 pominiętych** wśród uruchomionych testów, po poprawieniu usterek pierwszego przebiegu. Akceptacja FINAL-05 wymaga osobnego dowodu pełnego pokrycia. [Wyniki indywidualne](traceability/final-05-results.json).
+Wykonano 215 testów w Pythonie, w tym niezależne porównanie serializacji z Node.js, test kryptograficzny AES-256-GCM i testy transakcji z dwoma połączeniami SQLite. Przebieg dał **215 PASS, 0 FAIL, 0 pominiętych** wśród uruchomionych testów, po poprawieniu usterek pierwszego przebiegu. Akceptacja FINAL-05 wymaga osobnego dowodu pełnego pokrycia. [Wyniki indywidualne](traceability/final-05-results.json).
 
 | Przedmiot | Wynik wykonanych kontroli | Stan pełnej akceptacji |
 |---|---|---|
@@ -20,7 +20,7 @@ Wykonano 214 testów w Pythonie, w tym niezależne porównanie serializacji z No
 |---|---|
 | 1–3 | Zweryfikowana baza i hierarchia decyzji. Model i narzędzia są odrębne od przyszłej aplikacji. |
 | 4–5 | Ścisłe obiekty i rozłączne unie dla 19 tabel, w tym ROOT/LOCAL, migawki, zamiary, dowody kasowe, szkice, backup, procesy i migracje. Wygenerowany schemat jest sprawdzany pod kątem nierozwiązanych lokalnych odwołań. Ograniczenia V2–V6 sprawdzają odrębne testy. Nie zweryfikowano pełnej semantyki wszystkich zależności, szczególnie historycznych danych i rozdzielenia kształtów według wersji. |
-| 6–7 | Testy duplikatów, referencji, ROOT/LOCAL, księgi, identyfikacji dowodu, rozbieżności kolorów, brutto i zamknięć. DEC-553 ma przykład rzeczywistej księgi modelowej z D=2000, F=500, A=1500, R=E=0 oraz negatywne warianty. Pozostaje brak kompletnej trwałej semantyki zamknięcia bez intentu. Tożsamość rzeczywistego faktu jest dostarczona jako niezależne założenie fixture, a brak jednoznacznego kontekstu blokuje sprawdzenie. |
+| 6–7 | Testy duplikatów, referencji, ROOT/LOCAL, księgi, identyfikacji dowodu, rozbieżności kolorów, brutto i zamknięć. DEC-553 sprawdza duplikaty w zachowanej gałęzi, dopuszcza wierną kopię źródła w migawce i ma przykład księgi modelowej z D=2000, F=500, A=1500, R=E=0 oraz negatywne warianty. Pozostaje brak kompletnej trwałej semantyki zamknięcia bez intentu. Tożsamość rzeczywistego faktu jest dostarczona jako niezależne założenie fixture, a brak jednoznacznego kontekstu blokuje sprawdzenie. |
 | 8–9 | SQLite potwierdził rollback w środku commita, brak zapisu przy przestarzałym CAS, zachowanie fizycznego faktu i odczyt receipt po utracie odpowiedzi. Oracle ROOT/LOCAL i procesów sprawdzają przerwane etapy, brak dowodu i `PROCESS_FAILED`. Pełna symulacja dla wszystkich warunkowych ścieżek 56 poleceń i odpowiadających im akcji pozostaje otwarta. |
 | 10 | Wykonano pomiary granic, escaping i obie obudowy, sprawdzono wymóg rezerwy dla każdej rodziny przekazanej do preflight. Generacja dokładnych legalnych obrazów i kompletność zbioru pozostają do dowiedzenia. |
 | 11–12 | Wynik decyzji oparty na wykonanym teście ma uzasadnienie i identyfikator testu. Zachowano wszystkie historyczne ID. Pełne scenariusze inicjalizacja–gra–rozliczenie, złożony częściowy START, wyjście uczestnika, korekty, restore–aktywacja, transfer i regresje v4 pozostają do odtworzenia ze ścisłymi danymi. |

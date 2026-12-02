@@ -40,10 +40,13 @@ class Capture(unittest.TextTestResult):
             self.executed[test.id()] = "FAIL"
 
 
-def as_json(value, compact=False):
-    if compact:
-        return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
-    return json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+def schema_json(document):
+    def inline(value):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+    definitions = ",\n".join(f"    {inline(name)}: {inline(node)}" for name, node in sorted(document["$defs"].items()))
+    metadata = ",\n".join(f"  {inline(name)}: {inline(value)}" for name, value in document.items() if name != "$defs")
+    return "{\n" + metadata + ',\n  "$defs": {\n' + definitions + "\n  }\n}\n"
 
 
 def main():
@@ -60,10 +63,10 @@ def main():
     if len(rows) != result.testsRun:
         raise RuntimeError("The test result count does not match the test runner")
     report = evidence(rows)
-    report_json = as_json(report)
+    report_json = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     artifacts = {
         ROOT / "docs/traceability/final-05-results.json": report_json,
-        ROOT / "spec/schemas/final-05.schema.json": as_json(schema(), compact=True),
+        ROOT / "spec/schemas/final-05.schema.json": schema_json(schema()),
     }
     if args.output:
         args.output.write_text(report_json, encoding="utf-8")

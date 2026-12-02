@@ -10,6 +10,7 @@ from audit import receipt_errors
 from authority import local_errors, root_errors
 from capacity import limit_errors, measure
 from controls import cash_control_errors, chip_control_errors
+from funding import stored_funding_errors
 from schemas import DOCS, RECORDS, SAFE, validator
 
 # The PK and index names come directly from the current model, not the historical schema.
@@ -383,6 +384,8 @@ def check_database(data, *, snapshot=False, local=None):
         yield ("V3", *error)
     for error in ledger_errors(data, idx):
         yield ("V4", error)
+    for error in stored_funding_errors(data, idx):
+        yield ("V6", *error)
     if any(data.values()) and len(data["metadata"]) != 1:
         yield ("V6", "DBI-01")
     if not data["metadata"]:

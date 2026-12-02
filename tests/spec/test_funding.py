@@ -6,8 +6,8 @@ import unittest
 from uuid import UUID
 
 import contracts
-from funding import VerifiedOpeningContext, active_projection, financial_errors, reconstruction_errors
-from schemas import validator
+from funding import VerifiedOpeningContext, active_projection, financial_errors, reconstruction_errors, stored_funding_errors
+from schemas import RECORDS, validator
 
 NOW = "2026-12-02T18:00:00.000Z"
 
@@ -149,3 +149,30 @@ class FundingTests(unittest.TestCase):
         self.assertEqual(list(financial_errors(event, {color: 5})), [])
         event["cashReturnedCents"] = 6
         self.assertIn("funding_balanced_gross", list(financial_errors(event, {color: 5})))
+
+    def test_retained_batch_identity_and_snapshot_copies_are_checked_separately(self):
+        control, batch, _, _, _, transactions, movements = fixture()
+        event = batch["fundingEvents"][0]
+        scope = {"id": control, "resolutionEvidence": [batch]}
+        snapshot = {"id": ident(502), "snapshot": {"fundingEvents": [deepcopy(event)], "sessionId": batch["fundingSessionId"]}}
+        data = {key: [] for key in RECORDS}
+        data["cashReconciliations"] = [scope]
+        data["gameRevisions"] = [snapshot]
+        index = {key: {} for key in RECORDS}
+        index["ledgerTransactions"] = transactions
+        index["chipMovements"] = movements
+        index["chipInventories"][batch["references"][0]["id"]] = {}
+        index["cashReconciliations"][control] = scope
+        version = next(iter(movements.values()))["chipSetVersionId"]
+        data["chipSets"] = [{"id": version, "colors": [
+            {"colorId": event["issuedChips"][0]["colorId"], "denominationCents": 500},
+        ]}]
+        self.assertEqual(list(stored_funding_errors(data, index)), [])
+        snapshot["snapshot"]["fundingEvents"][0]["cashReceivedCents"] -= 500
+        self.assertIn(("source_snapshot_funding_disagreement", event["fundingId"]), set(stored_funding_errors(data, index)))
+        repeat = deepcopy(batch)
+        scope["resolutionEvidence"].append(repeat)
+        failures = set(stored_funding_errors(data, index))
+        self.assertIn(("duplicate_cash_batch", batch["batchId"]), failures)
+        self.assertIn(("duplicate_funding_id", event["fundingId"]), failures)
+        self.assertIn(("reused_reconstruction_entry", batch["batchId"]), failures)

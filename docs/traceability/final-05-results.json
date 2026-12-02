@@ -2041,6 +2041,7 @@
     }
   ],
   "decisionSummary": {
+    "FAIL": 0,
     "NOT_EVALUATED": 533,
     "PARTIAL": 15,
     "PASS": 5
@@ -12230,6 +12231,10 @@
     },
     {
       "status": "PASS",
+      "test": "test_funding.FundingTests.test_retained_batch_identity_and_snapshot_copies_are_checked_separately"
+    },
+    {
+      "status": "PASS",
       "test": "test_funding.FundingTests.test_wrong_owner_and_same_value_different_color_fail"
     },
     {
@@ -12938,6 +12943,8 @@
     }
   ],
   "testSummary": {
-    "PASS": 214
+    "FAIL": 0,
+    "NOT_EVALUATED": 0,
+    "PASS": 215
   }
 }

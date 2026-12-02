@@ -123,12 +123,14 @@ def evidence(execution):
         return {"id": name, "group": group, "structuralResult": by_name.get(test, "NOT_EVALUATED"),
                 "structuralEvidence": test, "semanticAcceptance": "NOT_EVALUATED", **fields}
 
+    test_counts = Counter(row["status"] for row in execution)
+    decision_counts = Counter(row["result"] for row in decisions)
     return {
         "baseCommit": BASE,
         "final05": "OPEN",
         "g1": "BLOCKED",
         "acceptance": "NOT_EVALUATED",
-        "testSummary": dict(Counter(row["status"] for row in execution)),
+        "testSummary": {status: test_counts[status] for status in ("PASS", "FAIL", "NOT_EVALUATED")},
         "testExecution": execution,
         "records": [record_result("record", name, "record", primaryKey=INDEXES[name][0],
                                   uniqueIndexes=INDEXES[name][1], sourceAssessment=record_mapping[name]["review"])
@@ -139,7 +141,7 @@ def evidence(execution):
         "auditActions": [record_result("audit", action, "audit", eventType=kind, condition=condition,
                                        baselineCandidateOwners=audit_mapping[action]["owners"])
                          for kind, action, _, condition in AUDIT_ROWS],
-        "decisionSummary": dict(Counter(row["result"] for row in decisions)),
+        "decisionSummary": {status: decision_counts[status] for status in ("PASS", "PARTIAL", "FAIL", "NOT_EVALUATED")},
         "decisions": decisions,
         "testCatalog": {
             "active": [{"id": row["id"], "status": "NOT_EVALUATED",
