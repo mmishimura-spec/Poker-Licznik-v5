@@ -30,3 +30,5 @@ Przebieg po DEC-535: doprecyzowano kopertę audytu, zakres obserwacji, kierunki 
 Przebieg czterech obszarów P1: [43](43-p1-transition-recovery-closure.md), macierz zależności wszystkich 19 tabel i projekty transition/evidence/bootstrap/preflight. GAP-001/002/011 OPEN; brak dowodu pełnej kompletności. G1 BLOCKED.
 
 DEC-536 zatwierdzone: dwa niezmienne potwierdzenia etapowe, zob. 43 §6. Usunięto bloker wyboru wariantu; mapowanie rzeczywistych akcji, indeksów i bootstrapu do końcowej weryfikacji. GAP-001/002/011 OPEN; G1 BLOCKED.
+
+Przebieg DEC-536: [44](44-p1-staged-receipts-and-validation.md). Rozwiązano projekt indeksów i rozdzielenie faktów etapowych; pozostaje ścieżka importu transferu, publiczny wynik nieterminalny, bootstrap i kompletność schematów. G1 BLOCKED.

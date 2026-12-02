@@ -146,3 +146,5 @@ Klasyfikacja PARTIAL obejmuje również znane skutki nadmiarowe i odmienne. RECO
 Cztery obszary P1: [43](43-p1-transition-recovery-closure.md). Wznowienie przejścia z trwałego binding nie jest replay starego polecenia. Atomowy terminalny commit recovery ma jednoznacznie wskazywać wybrane fakty i referencje; dokładny kontrakt jeszcze otwarty.
 
 DEC-536 zatwierdzone: mapowanie etapów w 43 §6. Standardowe operacje nadal jeden receipt na klucz etapu; wyjątek wyłącznie dla przejść ROOT/LOCAL. Nie rozszerzać na migrację bez wykazania, że rzeczywiście obejmuje oba magazyny.
+
+DEC-536: 7 rodzajów przejść, 14 przypisań do istniejących akcji zweryfikowanych mechanicznie; [44 §2](44-p1-staged-receipts-and-validation.md). Otwarta ścieżka importu transferowego do RECOVERY_PENDING przed ACTIVATE; nie deklarować pełnego pokrycia. Klasy rewizji per commit, nie per całe przejście.

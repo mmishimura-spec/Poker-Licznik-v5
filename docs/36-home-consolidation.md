@@ -39,3 +39,5 @@ Przebieg po DEC-535: [42 §14](42-p1-write-safety.md), doprecyzowanie 38–41. T
 Aktualny przegląd czterech obszarów P1: [43](43-p1-transition-recovery-closure.md). Wszystkie trzy GAP nadal OPEN; G1 BLOCKED.
 
 DEC-536 zatwierdzone: wariant D; aktualny kontrakt etapowy w [43 §6](43-p1-transition-recovery-closure.md). GAP-001/002/011 OPEN.
+
+Kontrola techniczna DEC-536: [44](44-p1-staged-receipts-and-validation.md); 14 przypisań etapowych, indeksy, otwarte kontrakty. GAP-001/002/011 OPEN.

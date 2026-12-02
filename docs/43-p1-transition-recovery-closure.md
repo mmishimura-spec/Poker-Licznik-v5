@@ -97,3 +97,6 @@ Proponowana rozłączna unia receipt: STANDARD wg 42 §1/12.2, TRANSITION z comm
 | EMERGENCY | EMERGENCY_TAKEOVER z etapem main | EMERGENCY_TAKEOVER z etapem finalizacji |
 
 To kandydaci do ścisłej unii payloadów, nie potwierdzenie kompletności. Jeżeli nazwa lub dotychczasowy warunek akcji nie pozwala prawdziwie opisać wcześniejszego etapu, wymagane jest jawne etapowe doprecyzowanie warunku i odczytu, bez udawania terminalnego skutku. INITIALIZE nie może deklarować zakończenia przed spełnieniem obowiązkowych kontroli. FINAL nie oznacza ACTIVE: RESTORE/EMERGENCY mogą pozostawać RECOVERY_PENDING. Zwykłe finanse dopiero przy zgodności kontekstu, braku pending transition i spełnieniu warunków domeny. Nie dodano nowych nazw akcji/typów. Liczba 86 istniejących nazw akcji zachowana, lecz ścisłe warianty etapowe wymagają uzupełnienia. Przegląd wszystkich warunków, payloadów i mapowania odpowiedzi pozostaje do wykonania. GAP-001/002/011 OPEN, G1 BLOCKED; bez implementacji i testów.
+
+## 7. Kontrola po zatwierdzeniu DEC-536
+Aktualne doprecyzowanie [44](44-p1-staged-receipts-and-validation.md), z konkretnymi indeksami i warunkami etapów. Otwarty kontrakt importu transferowego, wynik nieterminalny, bootstrap pre-main i zależności. Nie uznawać poprzedniego wariantu NON_PHYSICAL za obowiązujący dla nieukończonego przejścia.

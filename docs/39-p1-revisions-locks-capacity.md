@@ -39,3 +39,5 @@ Preflight wymaga sprawdzenia każdej obowiązkowej postaci rekordu końcowego, w
 Bootstrap i granice referencji: [43 §3–4](43-p1-transition-recovery-closure.md). Pusta instalacja wymaga jawnego wyboru, wspólnego Web Lock i kontroli wszystkich tabel/local; brak local przy danych nie uprawnia do automatycznej rekonstrukcji. Protokół i pojemność pozostają otwarte do kompletności schematów.
 
 DEC-536: krok 3 zapisuje skutek main i jego niezmienne potwierdzenie; krok 5 zapisuje odrębne FINAL i finalizuje ROOT w tej samej transakcji po sprawdzeniu zgodnego local pod Web Lock. Wznowienie korzysta z istniejącego binding, nie wykonuje ponownie kroku 3. Bootstrap podlega tej samej zasadzie z wyjątkiem kolejności pierwszego zapisu local. Szczegóły 43 §6. Brak dowodu pełnej kompletności.
+
+Kontrakt DEC-536 po kontroli: [44 §3/5](44-p1-staged-receipts-and-validation.md). FINAL usuwa wyłącznie blokadę przejścia. W preflight liczyć oba obowiązkowe receipt/payloady, binding i miejsce na staging/ochronę starej gałęzi. GAP-011 OPEN.
