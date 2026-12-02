@@ -1427,7 +1427,7 @@
     },
     {
       "id": "DI01",
-      "description": "Dokładny zestaw tabel zatwierdzonego schematu Home (18 warunkowo, 19 fallback).",
+      "description": "Dokładnie 19 tabel logicznych wg DEC-518, w tym osobna gameParticipants; magazyn techniczny poza schematem.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
@@ -3797,7 +3797,7 @@
     },
     {
       "id": "NC13",
-      "description": "Ścisłe schematy wszystkich tabel Home, w tym embedded roster jeśli 18.",
+      "description": "Ścisłe schematy wszystkich 19 tabel Home, w tym osobna gameParticipants; odrzucenie nieznanych pól.",
       "source": "docs/25-nested-data-contracts-and-validation.md",
       "status": "SPECIFIED",
       "variants": []
@@ -4389,12 +4389,12 @@
     },
     {
       "id": "HOM07",
-      "description": "Embedded roster: wszystkie wybrane i REMOVED, unikalność globalna, zachowanie pozycji, anulowanie, brak osierocenia, restore; warunek 18 tabel.",
+      "description": "Osobna gameParticipants: unikalne ID i pary gameId+playerId/gameId+position, SELECTED/REMOVED, ponowny wybór, pozycje, atomowe zwroty, ślad anulowania, brak osierocenia, restore.",
       "decisions": [
-        "DEC-484",
-        "DEC-485",
+        "DEC-518",
         "DEC-486",
-        "DEC-487"
+        "DEC-487",
+        "DEC-252"
       ],
       "source": "docs/35-home-test-optimization.md",
       "status": "SPECIFIED",

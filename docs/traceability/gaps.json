@@ -9,7 +9,10 @@
       "phase": "PRE_IMPLEMENTATION",
       "package": "P1",
       "workStatus": "IN_PROGRESS",
-      "deadlineNote": "Przed G1."
+      "deadlineNote": "Przed G1.",
+      "evidenceRefs": [
+        "docs/38-p1-audit-variants.md"
+      ]
     },
     {
       "id": "GAP-002",
@@ -18,7 +21,10 @@
       "phase": "PRE_IMPLEMENTATION",
       "package": "P1",
       "workStatus": "IN_PROGRESS",
-      "deadlineNote": "Przed G1."
+      "deadlineNote": "Przed G1.",
+      "evidenceRefs": [
+        "docs/39-p1-revisions-locks-capacity.md"
+      ]
     },
     {
       "id": "GAP-003",
@@ -91,7 +97,10 @@
       "phase": "PRE_IMPLEMENTATION",
       "package": "P1",
       "workStatus": "IN_PROGRESS",
-      "deadlineNote": "Przed G1."
+      "deadlineNote": "Przed G1.",
+      "evidenceRefs": [
+        "docs/39-p1-revisions-locks-capacity.md"
+      ]
     },
     {
       "id": "GAP-012",
