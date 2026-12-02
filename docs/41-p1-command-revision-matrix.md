@@ -109,11 +109,11 @@ Poniższa macierz obejmuje wszystkie 56 istniejące dyskryminatory; nie jest now
 | CHIP_STOCK_CHANGE | CHIP_STOCK_ADDED/REMOVED/DISABLED/ENABLED/MISSING/FOUND według action |
 | CASH_CONTROL_START | CASH_RECONCILIATION_STARTED |
 | CASH_COUNT_RECORD | CASH_COUNT_RECORDED |
-| CASH_CONTROL_RESOLVE | CASH_MISMATCH_RESOLVED albo CASH_RECONCILIATION_COMPLETED według skutku; wymaga rozłącznego warunku |
+| CASH_CONTROL_RESOLVE | CASH_MISMATCH_RESOLVED RECORD_COMMITTED / CASH_RECONCILIATION_COMPLETED / INTENT_PREPARED według 64 |
 | CASH_SHORTAGE_REPLENISH | CASH_SHORTAGE_REPLENISHED |
 | CHIP_CONTROL_START | CHIP_INVENTORY_STARTED |
 | CHIP_COUNT_RECORD | CHIP_INVENTORY_COUNT_RECORDED |
-| CHIP_CONTROL_RESOLVE | CHIP_MISMATCH_RESOLVED albo CHIP_INVENTORY_COMPLETED według skutku; wymaga rozłącznego warunku |
+| CHIP_CONTROL_RESOLVE | CHIP_INVENTORY_ADJUSTED / CHIP_INVENTORY_COMPLETED / INTENT_PREPARED według 64 |
 | INTENT_CONFIRM | INTENT_PHYSICAL_CONFIRMED / INTENT_RECOVERY_REQUIRED / RECOVERY_OBSERVATION_RECORDED wg rzeczywistego stanu (59 §2) |
 | INTENT_COMMIT | INTENT_COMMITTED |
 | INTENT_CANCEL | INTENT_CANCELLED |
@@ -184,3 +184,5 @@ OperationPayload i ścisłe kontrole wg [60](60-final-02-operation-and-control-c
 Normatywna macierz warunkowych commitów 56 poleceń: [62 §1](62-final-03-atomic-write-and-recovery-contracts.md); zastępuje niepełne mapowania receipt powyżej, zachowuje payload 41 i warunki domenowe. Procesy techniczne wg 63. Pozostały blokery wskazane w 62 §5 i 63, nie implementować.
 
 DEC-551–552 APPROVED: [64](64-final-03-approved-cash-and-process-contracts.md) — normatywne dowody kasowe, rozłączne stage CASH_MISMATCH_RESOLVED, terminalne PROCESS_FAILED i historia prób migracji. Zastępuje wcześniejsze otwarte propozycje, bez rozszerzenia funkcjonalności. GAP-001/002/011 do kontroli końcowej, G1 BLOCKED.
+
+DEC-551–552 APPROVED; [64](64-final-03-approved-cash-and-process-contracts.md) oraz [65](65-final-04-capacity-proof.md) — aktualny kontrakt, dokładny rachunek pojemności i warunkowy dowód zachowania rezerwy. Wąski pozostały konflikt aktywnego pominiętego finansowania bez intentu/rewizji (§7 w 65), nie rozszerzać decyzji samodzielnie. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

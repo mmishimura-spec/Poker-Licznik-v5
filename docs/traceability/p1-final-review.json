@@ -1581,5 +1581,46 @@
         "requiresOwnerDecision": false
       }
     ]
+  },
+  "approved551552": {
+    "baseCommit": "06bc1ef668b82cf4c4486c047a2627b02cf9bd9a",
+    "status": "APPROVED_CONTRACTS_CONSOLIDATED",
+    "decisions": [
+      "DEC-551",
+      "DEC-552"
+    ],
+    "evidenceRef": "docs/64-final-03-approved-cash-and-process-contracts.md",
+    "priorDecisionBlockersResolved": true
+  },
+  "final04Proof": {
+    "status": "CONDITIONAL_PROOF_COMPLETE_IMAGE_COVERAGE_OPEN",
+    "evidenceRef": "docs/65-final-04-capacity-proof.md",
+    "checks": {
+      "noneEmptyPayloadOverhead": 167,
+      "passwordEmptyPayloadOverhead": 216,
+      "maxNoneBytesInsidePassword": 201326414,
+      "passwordBytesAtLimit": 268435456,
+      "passwordBytesOneByteOver": 268435460,
+      "recordLimitBytes": 2097152,
+      "fileLimitBytes": 268435456
+    },
+    "semanticComplete": false,
+    "remaining": [
+      {
+        "id": "F03-ACTIVE-OMITTED-FUNDING",
+        "subject": "Active funding reconstruction without intent or prior revision: lawful source and provenance",
+        "requiresOwnerDecision": true
+      },
+      {
+        "id": "FINAL-02-REVIEW",
+        "subject": "Cross-contract semantic and fixture checks",
+        "requiresOwnerDecision": false
+      },
+      {
+        "id": "QUOTA-TEST",
+        "subject": "Physical device quota and benchmark tests (not performed)",
+        "requiresOwnerDecision": false
+      }
+    ]
   }
 }

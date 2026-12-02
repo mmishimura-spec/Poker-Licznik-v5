@@ -26,3 +26,5 @@ DEC450 pełny HomeSnapshotV1, 451 pojedynczy checksum dokładnego UTF8 payloadu,
 Ścisła RootBackupProjection i rekord backupHistory, statusy oraz import projection: [61 §2/4](61-final-02-root-history-and-backup-contracts.md). 30 pozostaje źródłem formatu obudowy i retencji. Szczegóły identyfikacji różnych opakowań tego samego payloadu i etapów plik/main FINAL-03.
 
 FINAL-03-CLOSE: [62](62-final-03-atomic-write-and-recovery-contracts.md) oraz [63](63-final-03-technical-process-contracts.md) — aktualna macierz i procesy techniczne, jawne blokery semantyki dowodów i nieudanych procesów. GAP-001/002/011 OPEN, G1 BLOCKED; bez implementacji.
+
+DEC-551–552 APPROVED; [64](64-final-03-approved-cash-and-process-contracts.md) oraz [65](65-final-04-capacity-proof.md) — aktualny kontrakt, dokładny rachunek pojemności i warunkowy dowód zachowania rezerwy. Wąski pozostały konflikt aktywnego pominiętego finansowania bez intentu/rewizji (§7 w 65), nie rozszerzać decyzji samodzielnie. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
