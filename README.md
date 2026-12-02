@@ -10,7 +10,7 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 - [RTM](docs/18-requirements-traceability-matrix.md)
 - [Luki](docs/traceability/gaps.json)
 
-553 decyzji historycznych, 24 typy audytu, 19 tabel (DEC-518), 596 aktywnych ID i 28 obowiązkowych wariantów. 621 historycznych ID zachowanych. Testy niewykonane. Backup JSON + SHA256, opcjonalne szyfrowanie, transfer jednym plikiem. Nie publikować rzeczywistych danych. Implementacja wymaga zaliczenia G1 i osobnej zgody właściciela.
+555 decyzji historycznych, 24 typy audytu, 19 tabel (DEC-518), 596 aktywnych ID i 28 obowiązkowych wariantów. 621 historycznych ID zachowanych. Testy niewykonane. Backup JSON + SHA256, opcjonalne szyfrowanie, transfer jednym plikiem. Nie publikować rzeczywistych danych. Implementacja wymaga zaliczenia G1 i osobnej zgody właściciela.
 
 
 **DEC-553 APPROVED (2026-12-02):** [66](docs/66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.
@@ -22,3 +22,4 @@ FINAL-05: [67](docs/67-final-05-semantic-close.md) — ścisły projekt wejścia
 [Zadanie formalnej walidacji](tasks/FINAL-05-FORMAL-VALIDATION.md) — zatwierdzony wyjątek obejmuje wyłącznie narzędzia walidacyjne specyfikacji, testy i CI. [Konsolidacja 19 schematów](docs/68-final-05a-canonical-data-contracts.md) nie jest jeszcze zweryfikowanym SSOT. Pracować na osobnej gałęzi, PR do main bez automatycznego merge. GAP-001/002/011 OPEN; FINAL-05 OPEN; G1 BLOCKED. Implementacja aplikacji nadal zabroniona.
 
 [Raport walidacji FINAL-05 i instrukcja odtworzenia](docs/69-final-05-validation-report.md). Wyniki modeli i schematów utrwalono w [raporcie maszynowym](docs/traceability/final-05-results.json).
+DEC-554 A i DEC-555 B APPROVED (2026-12-02). [Kontynuacja PR #1](tasks/FINAL-05-CONTINUATION.md). GAP-001/002/011 OPEN, FINAL-05 OPEN, G1 BLOCKED.
