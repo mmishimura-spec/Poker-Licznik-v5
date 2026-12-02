@@ -142,3 +142,6 @@ Pełna walidacja pozostałych schematów i ścieżek nie została wykonana. GAP-
 
 ## 9. Bezpośrednia konsolidacja
 Zaktualizowano 48 (F i provenance), 58 (unia źródeł), 64 (ścisłe pola batch/input), 60 (rozróżnienie fizycznego OperationPayload od publicznej komendy), 62 (atomowa ścieżka). Kontrola statyczna pięciu asercji: gross field PASS; provenance PASS; projection PASS; batch PASS; input PASS. Nie jest to pełna walidacja semantyczna 19/56/86 ani dowód pojemności. GAP-001/002/011 OPEN, G1 BLOCKED.
+
+## 10. Uzupełnienie FINAL-04
+65 §8 zawiera rozszerzoną rodzinę obrazów DEC-553 i obliczone granice PASSWORD oraz tablicy bindings. Dowód warunkowy, nie pełna enumeracja. GAP-001/002/011 OPEN; G1 BLOCKED.
