@@ -5,72 +5,117 @@
     {
       "id": "GAP-001",
       "title": "Pełne schematy zagnieżdżone",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "PRE_IMPLEMENTATION",
+      "package": "P1",
+      "workStatus": "IN_PROGRESS",
+      "deadlineNote": "Przed G1."
     },
     {
       "id": "GAP-002",
       "title": "Kompletność atomowych aktualizacji recoveryRevision i wyjątków",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "PRE_IMPLEMENTATION",
+      "package": "P1",
+      "workStatus": "IN_PROGRESS",
+      "deadlineNote": "Przed G1."
     },
     {
       "id": "GAP-003",
       "title": "Wektory zachowanych hashy, checksum i opcjonalnego szyfrowania",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "TEST",
+      "package": null,
+      "deadlineNote": "Przed odbiorem odpowiedniego modułu."
     },
     {
       "id": "GAP-004",
       "title": "Dokładny generator PCG32",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "TEST",
+      "package": null,
+      "deadlineNote": "Przed testami generatywnymi."
     },
     {
       "id": "GAP-005",
       "title": "Kompletne fixtures JSON",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "TEST",
+      "package": null,
+      "deadlineNote": "Krytyczne oczekiwania przed odpowiednim kodem."
     },
     {
       "id": "GAP-006",
       "title": "Niezależna weryfikacja GOLDEN",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "TEST",
+      "package": null,
+      "deadlineNote": "Krytyczne oczekiwania przed odpowiednim kodem."
     },
     {
       "id": "GAP-007",
       "title": "Szczegółowe mapowanie decyzji",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "PRE_IMPLEMENTATION",
+      "package": "P2",
+      "deadlineNote": "Przed G1."
     },
     {
       "id": "GAP-008",
       "title": "Semantyczne mapowanie 596 aktywnych ID i 28 wariantów",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "PRE_IMPLEMENTATION",
+      "package": "P2",
+      "deadlineNote": "Przed G1."
     },
     {
       "id": "GAP-009",
       "title": "Audyt spójności dokumentów",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "PRE_IMPLEMENTATION",
+      "package": "P3",
+      "deadlineNote": "Przed G1."
     },
     {
       "id": "GAP-010",
       "title": "Plan zadań Codex",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "PRE_IMPLEMENTATION",
+      "package": "P4",
+      "deadlineNote": "Przed G1."
     },
     {
       "id": "GAP-011",
       "title": "Bezpieczne zakończenie długiej gry przy limitach rekordów",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "PRE_IMPLEMENTATION",
+      "package": "P1",
+      "workStatus": "IN_PROGRESS",
+      "deadlineNote": "Przed G1."
     },
     {
       "id": "GAP-012",
       "title": "Wybór hostingu TEST/PROD",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "PROD",
+      "package": null,
+      "deadlineNote": "TEST hosting przed testami zdalnymi, PROD przed publikacją."
     },
     {
       "id": "GAP-013",
       "title": "Pełna weryfikacja semantyczna powielonych opisów testów i mapowań RTM",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "TEST",
+      "package": null,
+      "deadlineNote": "Pełne mapowanie i krytyczne powiązania przed G1; szczegółowa kontrola modułowa do końca TEST."
     },
     {
       "id": "GAP-014",
       "title": "Pełne dane referencyjne 17 regresji v4",
-      "status": "OPEN"
+      "status": "OPEN",
+      "phase": "TEST",
+      "package": null,
+      "deadlineNote": "Przed odbiorem odpowiedniego modułu."
     }
   ]
 }

@@ -688,3 +688,13 @@ Pozostałe decyzje zachowane; transfer 28B do akceptacji.
 - DEC-510: Zachowanie krytycznych testów, regresji v4, niezależnych mechanizmów weryfikacji i progów jakości.
 - DEC-511: Pełne mapowanie aktywnych wymagań i testów przed zaliczeniem bramy G1.
 Statusy i zakres zastąpienia w traceability/decisions.json. Aktywny katalog 596 ID, 28 wariantów, 9 wycofanych, 12 HOM. G1 otwarta.
+
+## DEC-512–518 — zatwierdzone
+- DEC-512: Podział 14 luk na siedem blokerów startu, sześć zadań TEST i jedno zadanie hostingowe przed PROD.
+- DEC-513: Zmiana kryteriów gotowości G1 zgodnie z raportem 37, bez obniżania bezpieczeństwa finansowego.
+- DEC-514: Domknięcie projektu w czterech pakietach P1–P4, bez niepotrzebnego rozszerzania specyfikacji.
+- DEC-515: Realizacja przez Codex etapami, z testami i kontrolą każdego pakietu.
+- DEC-516: Krytyczne oczekiwania finansowe i recovery przed odpowiednim kodem, pozostałe fixtures i wektory etapowo w TEST.
+- DEC-517: Zachowanie wszystkich zatwierdzonych kryteriów jakości, niezależnego audytu i testów fizycznych przed publikacją.
+- DEC-518: Model startowy i docelowy Home: 19 tabel logicznych, zachowanie osobnej gameParticipants; bez konsolidacji uczestników w games.
+DEC-484/485 zastąpione, 486/487 częściowo zastąpione wyłącznie w zakresie embedded. G1 BLOCKED.

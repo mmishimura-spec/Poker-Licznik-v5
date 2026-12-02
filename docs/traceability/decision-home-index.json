@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 511,
+  "count": 518,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -4100,12 +4100,15 @@
     },
     {
       "decisionId": "DEC-308",
-      "status": "APPROVED",
+      "status": "PARTIALLY_SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-QA",
       "candidateTestFamilies": [],
       "requirementRefs": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-513",
+        "DEC-516"
+      ],
       "semanticVerified": false
     },
     {
@@ -4273,12 +4276,15 @@
     },
     {
       "decisionId": "DEC-325",
-      "status": "APPROVED",
+      "status": "PARTIALLY_SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-QA",
       "candidateTestFamilies": [],
       "requirementRefs": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-513",
+        "DEC-516"
+      ],
       "semanticVerified": false
     },
     {
@@ -4307,12 +4313,15 @@
     },
     {
       "decisionId": "DEC-328",
-      "status": "APPROVED",
+      "status": "PARTIALLY_SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-QA",
       "candidateTestFamilies": [],
       "requirementRefs": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-513",
+        "DEC-516"
+      ],
       "semanticVerified": false
     },
     {
@@ -6612,7 +6621,7 @@
     },
     {
       "decisionId": "DEC-484",
-      "status": "APPROVED",
+      "status": "SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-DB",
       "candidateTestFamilies": [
@@ -6623,12 +6632,14 @@
       "requirementRefs": [
         "REQ-HOM-DB"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-518"
+      ],
       "semanticVerified": false
     },
     {
       "decisionId": "DEC-485",
-      "status": "APPROVED",
+      "status": "SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-DB",
       "candidateTestFamilies": [
@@ -6639,12 +6650,14 @@
       "requirementRefs": [
         "REQ-HOM-DB"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-518"
+      ],
       "semanticVerified": false
     },
     {
       "decisionId": "DEC-486",
-      "status": "APPROVED",
+      "status": "PARTIALLY_SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-DB",
       "candidateTestFamilies": [
@@ -6655,12 +6668,14 @@
       "requirementRefs": [
         "REQ-HOM-DB"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-518"
+      ],
       "semanticVerified": false
     },
     {
       "decisionId": "DEC-487",
-      "status": "APPROVED",
+      "status": "PARTIALLY_SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-DB",
       "candidateTestFamilies": [
@@ -6671,7 +6686,9 @@
       "requirementRefs": [
         "REQ-HOM-DB"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-518"
+      ],
       "semanticVerified": false
     },
     {
@@ -7014,6 +7031,80 @@
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-QA",
       "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-512",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-QA",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-513",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-QA",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-514",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-QA",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-515",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-QA",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-516",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-QA",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-517",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-QA",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-518",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-DB",
+      "candidateTestFamilies": [
+        "DI",
+        "NC",
+        "HOM"
+      ],
       "requirementRefs": [],
       "supersededBy": [],
       "semanticVerified": false

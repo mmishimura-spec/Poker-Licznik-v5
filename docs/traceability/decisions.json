@@ -2050,7 +2050,12 @@
       "id": "DEC-308",
       "text": "100% obowiązkowych fixtures, minimum 95% linii, zero Critical/High, kontrola zmian oczekiwań.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-513",
+        "DEC-516"
+      ],
+      "scopeNote": "Zmiana terminów niekrytycznych fixtures i weryfikacji; pełne mapowanie przed G1."
     },
     {
       "id": "DEC-309",
@@ -2157,7 +2162,12 @@
       "id": "DEC-325",
       "text": "Sześć bram G0–G5.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-513",
+        "DEC-516"
+      ],
+      "scopeNote": "Zmiana terminów niekrytycznych fixtures i weryfikacji; pełne mapowanie przed G1."
     },
     {
       "id": "DEC-326",
@@ -2181,7 +2191,12 @@
       "id": "DEC-328",
       "text": "Zamknięcie wymaganych luk i audyt spójności przed implementacją.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-513",
+        "DEC-516"
+      ],
+      "scopeNote": "Zmiana terminów niekrytycznych fixtures i weryfikacji; pełne mapowanie przed G1."
     },
     {
       "id": "DEC-329",
@@ -3324,25 +3339,41 @@
       "id": "DEC-484",
       "text": "18 tabel logicznych przez konsolidację gameParticipants z games, pod warunkiem bezpiecznej pojemności.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-518"
+      ],
+      "scopeNote": "Wyłącznie model embedded; zachować UUID, pozycje, unikalność, atomowość i trwały ślad anulowania."
     },
     {
       "id": "DEC-485",
       "text": "Zagnieżdżony GameParticipantEmbedded z zachowaniem UUID, statusu i pozycji.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "SUPERSEDED",
+      "supersededBy": [
+        "DEC-518"
+      ],
+      "scopeNote": "Wyłącznie model embedded; zachować UUID, pozycje, unikalność, atomowość i trwały ślad anulowania."
     },
     {
       "id": "DEC-486",
       "text": "Unikalność uczestników, zachowanie pozycji i atomowość zmian składu.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-518"
+      ],
+      "scopeNote": "Wyłącznie model embedded; zachować UUID, pozycje, unikalność, atomowość i trwały ślad anulowania."
     },
     {
       "id": "DEC-487",
       "text": "Zachowanie trwałych danych uczestników niezbędnych do odtworzenia historii anulowanych sesji.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "PARTIALLY_SUPERSEDED",
+      "supersededBy": [
+        "DEC-518"
+      ],
+      "scopeNote": "Wyłącznie model embedded; zachować UUID, pozycje, unikalność, atomowość i trwały ślad anulowania."
     },
     {
       "id": "DEC-488",
@@ -3485,6 +3516,48 @@
     {
       "id": "DEC-511",
       "text": "Pełne mapowanie aktywnych wymagań i testów przed zaliczeniem bramy G1.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-512",
+      "text": "Podział 14 luk na siedem blokerów startu, sześć zadań TEST i jedno zadanie hostingowe przed PROD.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-513",
+      "text": "Zmiana kryteriów gotowości G1 zgodnie z raportem 37, bez obniżania bezpieczeństwa finansowego.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-514",
+      "text": "Domknięcie projektu w czterech pakietach P1–P4, bez niepotrzebnego rozszerzania specyfikacji.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-515",
+      "text": "Realizacja przez Codex etapami, z testami i kontrolą każdego pakietu.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-516",
+      "text": "Krytyczne oczekiwania finansowe i recovery przed odpowiednim kodem, pozostałe fixtures i wektory etapowo w TEST.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-517",
+      "text": "Zachowanie wszystkich zatwierdzonych kryteriów jakości, niezależnego audytu i testów fizycznych przed publikacją.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-518",
+      "text": "Model startowy i docelowy Home: 19 tabel logicznych, zachowanie osobnej gameParticipants; bez konsolidacji uczestników w games.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
     }

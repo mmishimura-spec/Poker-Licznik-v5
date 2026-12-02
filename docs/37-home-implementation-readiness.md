@@ -1,0 +1,10 @@
+# 37 — Gotowość Home Edition
+DEC-512–518 zatwierdzone. G1 BLOCKED. Bez implementacji.
+## G1
+Kompletne reguły biznesowe i kontrakty, 19 tabel, macierz rewizji, protokół blokad i pojemności, pełne mapowanie aktywnych wymagań/testów (DEC511), krytyczne kryteria odbioru, audyt spójności i plan Codex. Krytyczne oczekiwania finansowe/recovery niezależnie przed odpowiednim kodem; pozostałe fixtures, wektory i PCG32 etapowo TEST. Szczegółowa kontrola semantyczna modułowa do końca TEST. Osobna zgoda właściciela na kod.
+## GAP
+A: 001,002,007,008,009,010,011. B: 003,004,005,006,013,014. C: 012; TEST hosting przed testami zdalnymi. P1:001/002/011; P2:007/008; P3:009; P4:010. Wszystkie pozostają OPEN.
+## Realizacja
+Szkielet/CI → kontrakty → IndexedDB/CAS → finanse/gracze/żetony → solver/stany/recovery → rozliczenia/korekty → backup/transfer → statystyki/UI/PWA → integracja. Testy i audyt transakcyjny od pierwszego odpowiedniego modułu. Małe pakiety, niezależna kontrola i akceptacja.
+## PROD
+596 aktywnych ID +28 wariantów, niezależne oracle, 95% linii krytycznych domen, wszystkie krytyczne gałęzie, fizyczne iPadOS/iOS/Android, zero Critical/High, niezależny audyt, G2–G5 i osobna zgoda. Bez redukcji kryteriów.
