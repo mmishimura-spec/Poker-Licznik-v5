@@ -1,5 +1,5 @@
 # 18 — Requirements Traceability Matrix (RTM)
-Status: zasady zatwierdzone DEC-309–328. Szczegółowe mapowanie niekompletne. 511 decyzji historycznych, 596 aktywnych ID i 28 wariantów, 621 historycznych, 18 tabel warunkowo (19 fallback). Bez implementacji.
+Status: zasady zatwierdzone DEC-309–328. Szczegółowe mapowanie niekompletne. 518 decyzji historycznych, 596 aktywnych ID i 28 wariantów, 621 historycznych, 19 tabel (DEC-518). Bez implementacji.
 ## 1–2. Cel i identyfikatory
 Dwukierunkowe relacje wiele-do-wielu DEC → REQ → MOD → test → RF → AC → EVD → audyt. REQ, MOD, AC, EVD, GAP to identyfikatory dokumentacyjne, nie rekordy biznesowe. Zachować istniejące ID i DEC-137.
 ## 3. Moduły
@@ -84,7 +84,7 @@ Dashboard: liczba decyzji, wykonane i zaliczone testy, moduły, kompletność RT
 - RTM-I12: Otwarte Critical/High przed PROD = 0.
 Kontrole dokumentacji/procesu nie zwiększają liczby 621.
 ## 15. Bramy
-G0 zatwierdzenie projektu; G1 gotowość implementacyjna (RTM, zamknięte kontrakty, fixtures, audyt spójności); G2 implementacja i integracja; G3 odbiór TEST (regresja, awarie, bezpieczeństwo, benchmarki); G4 niezależny audyt, fizyczne urządzenia, zero Critical/High; G5 jawna zgoda właściciela na PROD. Obecnie przed G1.
+G0 zatwierdzenie projektu; G1 gotowość implementacyjna wg DEC512–518 i dokumentu 37 (pełne mapowanie RTM, zamknięte kontrakty, audyt, plan; etapowe fixtures zgodnie z 516); G2 implementacja i integracja; G3 odbiór TEST (regresja, awarie, bezpieczeństwo, benchmarki); G4 niezależny audyt, fizyczne urządzenia, zero Critical/High; G5 jawna zgoda właściciela na PROD. Obecnie przed G1.
 ## 16. Luki
 - GAP-001: Pełne schematy zagnieżdżone — OPEN.
 - GAP-002: Kompletność atomowych aktualizacji recoveryRevision — OPEN.
@@ -126,3 +126,6 @@ Katalogi JSON istnieją, ale mapowania nie są kompletne. REQ-FIN-009: RF-FIN-00
 
 ## Home Edition (28G)
 Obowiązuje [36](36-home-consolidation.md), katalog 35-home-active-tests.json; roboczy indeks decyzji w traceability/decision-home-index.json. G1 BLOCKED. Historyczne liczby w sekcji decyzji pozostają historyczne. 22 rekordy/grupy wymagań, mapowanie niekompletne. Nie deklarować pokrycia.
+
+## Aktualizacja gotowości
+[37](37-home-implementation-readiness.md) obowiązuje. DEC511 pozostaje w mocy.

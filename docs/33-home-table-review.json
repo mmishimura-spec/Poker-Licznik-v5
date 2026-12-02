@@ -1,7 +1,7 @@
 {
-  "status": "APPROVED_CONDITIONAL",
+  "status": "APPROVED",
   "sourceCount": 19,
-  "targetCount": 18,
+  "targetCount": 19,
   "tables": [
     {
       "table": "players",
@@ -20,8 +20,8 @@
     },
     {
       "table": "gameParticipants",
-      "disposition": "EMBED_IN_GAMES",
-      "reason": "Maks. 12 wybranych jednocześnie, pozycje i REMOVED zachowane; rozmiar wszystkich kiedykolwiek wybranych wymaga limitu pojemności."
+      "disposition": "KEEP",
+      "reason": "DEC-518: osobna tabela i indeksy wg 21."
     },
     {
       "table": "gameRevisions",

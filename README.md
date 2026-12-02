@@ -2,6 +2,7 @@
 Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i podstawowe urządzenie mobilne. TEST i PROD odseparowane, dane PROD wyłącznie lokalnie. Brak implementacji. G1 BLOCKED.
 
 ## Zacznij tutaj
+- [Gotowość G1 i pakiety P1–P4](docs/37-home-implementation-readiness.md)
 - [Hierarchia specyfikacji i blokery](docs/36-home-consolidation.md)
 - [Instrukcje Codex](AGENTS.md)
 - [Decyzje i statusy](docs/traceability/decisions.json)
@@ -9,4 +10,4 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 - [RTM](docs/18-requirements-traceability-matrix.md)
 - [Luki](docs/traceability/gaps.json)
 
-511 decyzji historycznych (414 APPROVED, 57 PARTIALLY_SUPERSEDED, 40 SUPERSEDED), 24 typy audytu, 18 tabel warunkowo (19 fallback), 596 aktywnych ID i 28 obowiązkowych wariantów. 621 historycznych ID zachowanych. Testy niewykonane. Backup JSON + SHA256, opcjonalne szyfrowanie, transfer jednym plikiem. Nie publikować rzeczywistych danych. Implementacja wymaga zaliczenia G1 i osobnej zgody właściciela.
+518 decyzji historycznych, 24 typy audytu, 19 tabel (DEC-518), 596 aktywnych ID i 28 obowiązkowych wariantów. 621 historycznych ID zachowanych. Testy niewykonane. Backup JSON + SHA256, opcjonalne szyfrowanie, transfer jednym plikiem. Nie publikować rzeczywistych danych. Implementacja wymaga zaliczenia G1 i osobnej zgody właściciela.

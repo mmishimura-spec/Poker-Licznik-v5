@@ -4,11 +4,11 @@ Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty 
 ## Niezmienne zasady
 - Całkowite grosze, bezpieczna arytmetyka, podwójny zapis, niezmienna księga i korekty przez odwrócenie. DEC111: pełna zgodność każdego koloru przed rozliczeniem; zero tolerancji, brak bypass.
 - Jeden nierozliczony zamiar, trwały plan przed fizycznym działaniem, brak automatycznego ponowienia. Atomowość, CAS, idempotencja, generacja, authorityEpoch i fencing. Fail closed przy konflikcie magazynów.
-- Zod strict, jedno źródło kontraktów, V0–V6. DATA_INVALID bez resetu. 18 tabel tylko po potwierdzeniu pojemności, inaczej 19; nie narzucaj samodzielnie ostatecznego schematu.
+- Zod strict, jedno źródło kontraktów, V0–V6. DATA_INVALID bez resetu. 19 tabel logicznych, osobna gameParticipants (DEC-518).
 - Backup HomeSnapshotV1, SHA256 payloadu, NONE domyślnie, PASSWORD opcjonalnie, bez GZIP, recoveryRevision, pięć lokalnych/pięć zewnętrznych, obowiązkowy ponowny odczyt. Restore atomowy i nowa generacja z kontrolami fizycznymi.
 - Transfer jednym plikiem, pięć stanów, RETIRED przed udostępnieniem; bez ECDSA/JWK/pakietów. Brak automatycznej reaktywacji. 24 typy audytu bez łańcucha hashy; ścisłe akcje i trwała historia.
 - Solver i statystyki bez redukcji funkcjonalności. Offline-first, spójne wersje PWA, TEST osobny origin/baza, PROD lokalnie i tylko zainstalowana mobilna PWA. Nie publikuj prawdziwych danych.
 - Aktywny katalog 596 ID + 28 wariantów, 12 HOM wliczone. Zachować niezależne oracle, fixtures, fault injection, regresje v4, testy fizyczne iPadOS/iOS/Android, minimum 95% linii krytycznych domen wg decyzji, wszystkie krytyczne gałęzie, zero Critical/High i niezależny audyt przed PROD. Nie deklaruj niewykonanych testów jako zaliczone. Nie zmieniaj GOLDEN bez zatwierdzenia.
 
 ## Kolejność
-Domknięcie GAP i RTM, niezależny audyt projektu, plan małych zadań Codex, osobna zgoda na implementację. Po rozpoczęciu implementacji małe PR, testy i przegląd. PROD wyłącznie po G2–G5 i zgodzie właściciela.
+Pakiety P1–P4 i kryteria G1 wg docs/37-home-implementation-readiness.md; pełne mapowanie RTM przed G1, krytyczne oczekiwania przed odpowiednim kodem, pozostałe zadania TEST wg GAP. Osobna zgoda na implementację. Po rozpoczęciu implementacji małe PR, testy i przegląd. PROD wyłącznie po G2–G5 i zgodzie właściciela.
