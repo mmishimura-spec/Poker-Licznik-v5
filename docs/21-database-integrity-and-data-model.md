@@ -56,8 +56,8 @@ Pola: id:UUID; migrationKey:string; migrationType:INITIALIZATION/SCHEMA; source:
 Indeksy: `id, &migrationKey, migrationType, status, toSchemaVersion, startedAt`.
 
 ### 14. auditEvents
-Pola: id:UUID; eventKey:string; type,entityType:enum; entityId,sessionId,operationIntentId:UUID?; businessRevision,technicalRevision:R; sequenceInCommit:int; installationId:UUID; authorityEpoch:int; timestamp:TS; reason:string?; payload:Snapshot; previousEventHash:H?; eventHash:H.
-Indeksy: `id, &eventKey, type, sessionId, [entityType+entityId], &[technicalRevision+sequenceInCommit], timestamp`.
+Rekord AuditEventV1 normatywnie w 27 (DEC-438); payloady w 28 po akceptacji.
+Indeksy: `id, &eventKey, eventType, sessionId, playerId, operationIntentId, correlationId, &[technicalRevision+sequenceInCommit], occurredAt`.
 
 ### 15. operationIntents
 Pola: id:UUID; idempotencyKey:string; payloadHash:H; operationType:enum; sessionId,playerId:UUID?; status:PREPARED/PHYSICAL_CONFIRMED/RECOVERY_REQUIRED/COMMITTED/CANCELLED/RESOLVED_PARTIAL; activeSlot:ACTIVE or absent; expectedBusinessRevision,intentRevision:R; dataGenerationId:UUID; authorityEpoch:int; amountCents:M?; plannedCashInCents,plannedCashOutCents,cashBeforeCents:M; actualCashInCents,actualCashOutCents:M?; plannedChipMovements:array; actualChipMovements:array?; recoverySteps:array; payload:Snapshot; committedTransactionIds,committedMovementIds:UUID[]; resolutionType:enum?; resolutionReason:string?; createdAt:TS; confirmedAt,resolvedAt:TS?.
@@ -76,7 +76,7 @@ Pola: id:UUID; backupType:LOCAL/EXTERNAL/TRANSFER; databaseId,dataGenerationId:U
 Indeksy: `id, backupType, status, businessRevision, createdAt, verifiedAt`.
 
 ### 19. deviceTransfers
-Pola: id,databaseId:UUID; sourceInstallationId,targetInstallationId:UUID?; sourceEpoch,targetEpoch:int; backupId:UUID; transferType:PLANNED/EMERGENCY; status:enum; transferNonce:string; sourceBusinessRevision:R; cashReconciliationId,chipInventoryId:UUID?; createdAt:TS; sourceRetiredAt,activatedAt,completedAt:TS?; reason:string?.
+Pola: id,databaseId:UUID; sourceInstallationId,targetInstallationId:UUID?; sourceEpoch,targetEpoch:int; backupId:UUID?; transferType:PLANNED/EMERGENCY; status:enum; transferNonce:string; sourceBusinessRevision:R; cashReconciliationId,chipInventoryId:UUID?; createdAt:TS; sourceRetiredAt,activatedAt,completedAt:TS?; reason:string?.
 Indeksy: `id, &transferNonce, status, databaseId, backupId, createdAt`.
 
 ColorDefinition: colorId UUID, displayName string, displayColor HEX RGB, denominationCents M, displayOrder int, status ACTIVE/DISABLED/ARCHIVED, lowStockThreshold procent lub sztuki, createdAt TS, archivedAt TS?. 1–12 aktywnych, unikalne nazwy i nominały 5–10000 gr, niezmienne wersje. Settings: finance.startingLimitCents, finance.defaultBuyInCents, finance.quickRebuyAmounts, chips.activeChipSetVersionId, chips.startProfile, chips.rebuyProfile, ui.theme, ui.language, backup.reminders, application.preferences; ścisły schemat per klucz. Nazwy NFC, trim, redukcja spacji, ujednolicenie wielkości liter, zachowanie polskich znaków. Bez automatycznego scalania. Archiwizacja tylko bez dodatniego salda i aktywnego uczestnictwa.

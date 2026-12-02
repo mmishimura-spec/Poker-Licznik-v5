@@ -2182,6 +2182,66 @@
       "id": "DEC-436",
       "text": "Wykorzystanie istniejących SV, AV, NC i ST bez zwiększania liczby 621.",
       "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-437",
+      "text": "Rozdzielenie reguł domenowych, schematów tabel i szczegółowych kontraktów.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-438",
+      "text": "AuditEventV1 zastępuje starszą definicję auditEvents.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-439",
+      "text": "Aktualizacja indeksów AuditEventV1.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-440",
+      "text": "Współdzielone ścisłe struktury pomocnicze i osobny kontrakt każdego z 92 zdarzeń.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-441",
+      "text": "LocalBackupEnvelopeV1 z kluczem LOCAL_KEY.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-442",
+      "text": "Pełne rekordy szkiców, zamiarów, migracji i transferów z zatwierdzonymi wykluczeniami.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-443",
+      "text": "Weryfikacja kopii transferowej względem zamrożonej migawki i podpisanego protokołu.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-444",
+      "text": "Trwały AuthorityTransitionIntentV1 w magazynie technicznym.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-445",
+      "text": "Blokada finansów przy niedokończonym przejściu; zgodność obu magazynów przed aktywacją lub wydaniem pakietu.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-446",
+      "text": "backupId jawne null przed utworzeniem zweryfikowanego backupu transferowego.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-447",
+      "text": "CapacityPreflightV1 przed operacją fizyczną z uwzględnieniem rozliczenia i recovery.",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-448",
+      "text": "Siedem pakietów 27G bez rozszerzania funkcjonalności i katalogu testów.",
+      "source": "docs/09-project-decisions.md"
     }
   ]
 }

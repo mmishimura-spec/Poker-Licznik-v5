@@ -247,3 +247,18 @@ SolverResultV1: contractVersion,requestId,attemptId,inputHash,solverVersion,work
 StatisticsProjectionContextV1: databaseId,dataGenerationId,businessRevision,statisticsDefinitionVersion,settingsHash,filtersHash. MetricValueV1: MONEY{cents},INTEGER{value},RATIONAL{value},DECIMAL{value,precision},SQUARE_ROOT{radicand},UNAVAILABLE{reason}. MetricResultV1: metricId,value,eligibleGameCount,excludedGameCount,totalGameCount,warnings. RankingEntryV1: playerId,playerName,rank|null,metricId,metricValue,eligibleGameCount,eligible,exclusionReason|null. Dokładne porównania, remisy 1,1,3; HALF_AWAY_FROM_ZERO tylko prezentacja.
 StatisticsExportV1: format=POKER_LICZNIK_STATISTICS,exportFormatVersion=1,statisticsDefinitionVersion,reportType,privacyMode FULL/PSEUDONYMIZED,currency=PLN,generatedAt,businessRevision|null,dataGenerationId|null,filters,players,metrics,warnings. Odrębne ścisłe warianty; pseudonimizowany bez trwałych ID, generacji i rewizji, pseudonimy per eksport. CSV UTF8 BOM, średnik, przecinek dziesiętny, CRLF, YYYY-MM-DD, ochrona tekstów przed formułami, nie zmieniać ujemnych kwot. PRINT przez systemowy druk.
 DomainErrorV1: errorSchemaVersion=1,code,severity INFO/WARNING/ERROR/CRITICAL,messageKey,correlationId,retryable,recoveryRequired,details ścisła unia wg 23 kodów z 25. Retryable nie powtarza fizycznych działań; niepewność oznacza recovery. Bez poufnych danych i stack trace. SV01–84, AV01–20, NC69–95, ST wg 23. Otwarte: typy pomocnicze, zakresy hashy, metryki, payloady błędów, eksport per raport. G1 i GAP-001 otwarte.
+
+## 27G – zatwierdzone decyzje
+- DEC-437: Rozdzielenie reguł domenowych, schematów tabel i szczegółowych kontraktów.
+- DEC-438: AuditEventV1 zastępuje starszą definicję auditEvents.
+- DEC-439: Aktualizacja indeksów AuditEventV1.
+- DEC-440: Współdzielone ścisłe struktury pomocnicze i osobny kontrakt każdego z 92 zdarzeń.
+- DEC-441: LocalBackupEnvelopeV1 z kluczem LOCAL_KEY.
+- DEC-442: Pełne rekordy szkiców, zamiarów, migracji i transferów z zatwierdzonymi wykluczeniami.
+- DEC-443: Weryfikacja kopii transferowej względem zamrożonej migawki i podpisanego protokołu.
+- DEC-444: Trwały AuthorityTransitionIntentV1 w magazynie technicznym.
+- DEC-445: Blokada finansów przy niedokończonym przejściu; zgodność obu magazynów przed aktywacją lub wydaniem pakietu.
+- DEC-446: backupId jawne null przed utworzeniem zweryfikowanego backupu transferowego.
+- DEC-447: CapacityPreflightV1 przed operacją fizyczną z uwzględnieniem rozliczenia i recovery.
+- DEC-448: Siedem pakietów 27G bez rozszerzania funkcjonalności i katalogu testów.
+Szczegółowy projekt katalogu: [28](28-audit-event-contracts.md). LocalBackupEnvelopeV1: format POKER_LICZNIK_LOCAL_BACKUP, backupFormatVersion=1,cipher AES-256-GCM,keySource LOCAL_KEY,keyId UUID,iv Base64 12B,tagLength128,compression NONE/GZIP,payload Base64; AAD bez payload. Pełne rekordy gameDrafts,operationIntents,migrationHistory,deviceTransfers w recoveryStateHash. AuthorityTransitionIntentV1: transitionId,contractVersion=1,databaseId,installationId,transferId|null,previousStatus,targetStatus,previousEpoch,targetEpoch,transitionStatus PREPARED/MAIN_COMMITTED/TECHNICAL_COMMITTED/COMPLETED,createdAt,completedAt|null. Niedokończone przejście blokuje finanse. CapacityPreflightV1 wymaga dalszego projektu. G1 otwarta.

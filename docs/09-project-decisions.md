@@ -500,3 +500,17 @@ Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logic
 - DEC-435: Bez haseł, kluczy, surowych payloadów i stack trace w komunikatach użytkownika.
 - DEC-436: Wykorzystanie istniejących SV, AV, NC i ST bez zwiększania liczby 621.
 436 decyzji zatwierdzonych; G1 otwarta.
+
+## DEC-437–448
+- DEC-437: Rozdzielenie reguł domenowych, schematów tabel i szczegółowych kontraktów.
+- DEC-438: AuditEventV1 zastępuje starszą definicję auditEvents.
+- DEC-439: Aktualizacja indeksów AuditEventV1.
+- DEC-440: Współdzielone ścisłe struktury pomocnicze i osobny kontrakt każdego z 92 zdarzeń.
+- DEC-441: LocalBackupEnvelopeV1 z kluczem LOCAL_KEY.
+- DEC-442: Pełne rekordy szkiców, zamiarów, migracji i transferów z zatwierdzonymi wykluczeniami.
+- DEC-443: Weryfikacja kopii transferowej względem zamrożonej migawki i podpisanego protokołu.
+- DEC-444: Trwały AuthorityTransitionIntentV1 w magazynie technicznym.
+- DEC-445: Blokada finansów przy niedokończonym przejściu; zgodność obu magazynów przed aktywacją lub wydaniem pakietu.
+- DEC-446: backupId jawne null przed utworzeniem zweryfikowanego backupu transferowego.
+- DEC-447: CapacityPreflightV1 przed operacją fizyczną z uwzględnieniem rozliczenia i recovery.
+- DEC-448: Siedem pakietów 27G bez rozszerzania funkcjonalności i katalogu testów.
