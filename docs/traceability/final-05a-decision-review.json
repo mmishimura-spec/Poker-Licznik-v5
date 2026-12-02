@@ -1,0 +1,4719 @@
+{
+  "baseCommit": "e4407d1f39a9aab395c4676ccc4b273263876a8e",
+  "method": "Registry identity and literal mention check only; not semantic proof. Ranges and indirect references not counted.",
+  "stats": {
+    "total": 553,
+    "unique": 553,
+    "indexCount": 553,
+    "missingIndex": 0,
+    "explicitMention": 81,
+    "supersessionLinks": 104,
+    "approved": 449,
+    "semanticVerified": 0
+  },
+  "rows": [
+    {
+      "id": "DEC-001",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-002",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-003",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-004",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-005",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-006",
+      "status": "SUPERSEDED",
+      "module": "MOD-GAME",
+      "supersededBy": [
+        "DEC-111"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-007",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-008",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-009",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-010",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-011",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-012",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-013",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-014",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-015",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-016",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-017",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-018",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-019",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-020",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-021",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-022",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-023",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-024",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-025",
+      "status": "SUPERSEDED",
+      "module": "MOD-GAME",
+      "supersededBy": [
+        "DEC-111"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-026",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-027",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-028",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-029",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-030",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-031",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-032",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-033",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-034",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-035",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-036",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-037",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-038",
+      "status": "APPROVED",
+      "module": "MOD-PWA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-039",
+      "status": "APPROVED",
+      "module": "MOD-INIT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-040",
+      "status": "APPROVED",
+      "module": "MOD-INIT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-041",
+      "status": "APPROVED",
+      "module": "MOD-INIT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-042",
+      "status": "APPROVED",
+      "module": "MOD-INIT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-043",
+      "status": "APPROVED",
+      "module": "MOD-INIT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-044",
+      "status": "APPROVED",
+      "module": "MOD-INIT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-045",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-046",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-047",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-048",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-049",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-050",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-051",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-052",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-053",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-054",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-055",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-056",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-057",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-058",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-059",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-060",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-061",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-062",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-063",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-064",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-065",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-066",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-067",
+      "status": "APPROVED",
+      "module": "MOD-GAME",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-068",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-GAME",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-069",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CHIP",
+      "supersededBy": [
+        "DEC-118",
+        "DEC-119",
+        "DEC-120"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-070",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-071",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-072",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-073",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-074",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-075",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-076",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CHIP",
+      "supersededBy": [
+        "DEC-111"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-077",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-078",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-079",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-080",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CHIP",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-081",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-082",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-083",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-084",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-452"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-085",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-086",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-087",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-088",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-089",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-090",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-091",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-092",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-093",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-094",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-095",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-096",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-097",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-098",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-099",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-100",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-101",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-102",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-103",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-104",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-105",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-106",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-107",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-108",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-109",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-110",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-111",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-112",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-113",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-114",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-115",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-REC",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-116",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-117",
+      "status": "APPROVED",
+      "module": "MOD-REC",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-118",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-119",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-120",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-121",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-122",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-123",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-124",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-125",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-126",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-127",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-128",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-129",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-130",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-131",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-132",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-133",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-134",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CHIP",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-135",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-136",
+      "status": "APPROVED",
+      "module": "MOD-CHIP",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-137",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-138",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-139",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-140",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-141",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-142",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-143",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-144",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-145",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-146",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-147",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-148",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-149",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-150",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-151",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-DB",
+      "supersededBy": [
+        "DEC-478",
+        "DEC-479"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-152",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-153",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-154",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-155",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-156",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-157",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-158",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-159",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-DB",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-160",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-161",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-464"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-162",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-163",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-462",
+        "DEC-465",
+        "DEC-466",
+        "DEC-467"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-164",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-467",
+        "DEC-473"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-165",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-463"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-166",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-167",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-469"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-168",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-470"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-169",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-170",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-450",
+        "DEC-452"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-171",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-452"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-172",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-452"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-173",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-451"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-174",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-454"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-175",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-460"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-176",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-455",
+        "DEC-456"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-177",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-453",
+        "DEC-457"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-178",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-179",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-180",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-181",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-182",
+      "status": "APPROVED",
+      "module": "MOD-MIG",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-183",
+      "status": "APPROVED",
+      "module": "MOD-MIG",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-184",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-MIG",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-185",
+      "status": "APPROVED",
+      "module": "MOD-MIG",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-186",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-MIG",
+      "supersededBy": [
+        "DEC-506",
+        "DEC-507",
+        "DEC-508",
+        "DEC-510"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-187",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-188",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-189",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-190",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-191",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-192",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-193",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-194",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-195",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-196",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-197",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-198",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-199",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-200",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-201",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-202",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-203",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-204",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-STAT",
+      "supersededBy": [
+        "DEC-503"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-205",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-206",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-207",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-208",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-209",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-210",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-211",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-STAT",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-212",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-213",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-214",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-215",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-216",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-217",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-218",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-219",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-220",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-221",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-222",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-223",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-224",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-225",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-226",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-227",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-228",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-229",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-230",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-231",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-232",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-233",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-234",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-235",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-236",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-237",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-238",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-239",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-240",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-241",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-242",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-243",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-SOL",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-244",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-245",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-246",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-247",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-248",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-249",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-250",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-251",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-252",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-253",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-254",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-255",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-256",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-257",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-258",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-259",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-260",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-261",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-262",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-263",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-264",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-265",
+      "status": "SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-498"
+      ],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-266",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-462",
+        "DEC-463"
+      ],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-267",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-463"
+      ],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-268",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-500"
+      ],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-269",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-499"
+      ],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-270",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-271",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-272",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-273",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-274",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-275",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-276",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-277",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-451",
+        "DEC-478",
+        "DEC-499"
+      ],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-278",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-279",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-504"
+      ],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-280",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-281",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-282",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-283",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-284",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-285",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-QA",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-286",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-287",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-288",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-289",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-290",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-291",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-292",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-293",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-294",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-295",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-296",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-297",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-QA",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-298",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-QA",
+      "supersededBy": [
+        "DEC-463",
+        "DEC-468"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-299",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-300",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-301",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-302",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-303",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-304",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-305",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-306",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-307",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-QA",
+      "supersededBy": [
+        "DEC-507",
+        "DEC-511"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-308",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-QA",
+      "supersededBy": [
+        "DEC-513",
+        "DEC-516"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-309",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-310",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-311",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-312",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-313",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-314",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-315",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-316",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-317",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-318",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-319",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-320",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-321",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-322",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-QA",
+      "supersededBy": [
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-323",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-324",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-325",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-QA",
+      "supersededBy": [
+        "DEC-513",
+        "DEC-516"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-326",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-327",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-QA",
+      "supersededBy": [
+        "DEC-506",
+        "DEC-507",
+        "DEC-509"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-328",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-QA",
+      "supersededBy": [
+        "DEC-513",
+        "DEC-516"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-329",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-330",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-331",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-332",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-333",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-334",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-335",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-336",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-337",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-338",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-507",
+        "DEC-509",
+        "DEC-511"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-339",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-340",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-341",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-342",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-343",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-344",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-345",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-346",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-347",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-348",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-349",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-350",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-351",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-352",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-353",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-354",
+      "status": "APPROVED",
+      "module": "MOD-FIN",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-355",
+      "status": "SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-474"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-356",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-474",
+        "DEC-475",
+        "DEC-478"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-357",
+      "status": "SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-474"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-358",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-359",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-476",
+        "DEC-477"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-360",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-361",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-362",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-363",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-364",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-365",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-366",
+      "status": "SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-451",
+        "DEC-476"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-367",
+      "status": "SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-478",
+        "DEC-482"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-368",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-472",
+        "DEC-474",
+        "DEC-475"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-369",
+      "status": "SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-478"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-370",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-371",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-372",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-373",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-374",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-375",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-376",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-507",
+        "DEC-509"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-377",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-378",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-450",
+        "DEC-451"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-379",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-450",
+        "DEC-452"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-380",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-452"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-381",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-451",
+        "DEC-455"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-382",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-455"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-383",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-455",
+        "DEC-456"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-384",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-455"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-385",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-455"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-386",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-455"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-387",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-455"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-388",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-456"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-389",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-390",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-391",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-460"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-392",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-506",
+        "DEC-508",
+        "DEC-509"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-393",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-462",
+        "DEC-463"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-394",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-462"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-395",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-463"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-396",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-462",
+        "DEC-467",
+        "DEC-468"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-397",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-466",
+        "DEC-467"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-398",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-465"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-399",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-471",
+        "DEC-472"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-400",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-466"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-401",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-463"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-402",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-463"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-403",
+      "status": "SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-463"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-404",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-468",
+        "DEC-484",
+        "DEC-492"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-405",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-406",
+      "status": "APPROVED",
+      "module": "MOD-MIG",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-407",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-MIG",
+      "supersededBy": [
+        "DEC-500"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-408",
+      "status": "APPROVED",
+      "module": "MOD-MIG",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-409",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-MIG",
+      "supersededBy": [
+        "DEC-500"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-410",
+      "status": "APPROVED",
+      "module": "MOD-MIG",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-411",
+      "status": "APPROVED",
+      "module": "MOD-MIG",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-412",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-MIG",
+      "supersededBy": [
+        "DEC-506",
+        "DEC-508",
+        "DEC-509"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-413",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-414",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-415",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-416",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-417",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-418",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-419",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-420",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-421",
+      "status": "APPROVED",
+      "module": "MOD-SOL",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-422",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-423",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-424",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-425",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-426",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-427",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-428",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-429",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-430",
+      "status": "APPROVED",
+      "module": "MOD-STAT",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-431",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-432",
+      "status": "SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-502"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-433",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-434",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-435",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-436",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-CON",
+      "supersededBy": [
+        "DEC-507",
+        "DEC-509"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-437",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-438",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-474",
+        "DEC-475",
+        "DEC-478"
+      ],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-439",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-479"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-440",
+      "status": "SUPERSEDED",
+      "module": "MOD-AUD",
+      "supersededBy": [
+        "DEC-474",
+        "DEC-475"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-441",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-453"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-442",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-455"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-443",
+      "status": "SUPERSEDED",
+      "module": "MOD-BK",
+      "supersededBy": [
+        "DEC-466"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-444",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-468",
+        "DEC-470",
+        "DEC-497"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-445",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-TR",
+      "supersededBy": [
+        "DEC-465",
+        "DEC-468"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-446",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-447",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-DB",
+      "supersededBy": [
+        "DEC-504"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-448",
+      "status": "SUPERSEDED",
+      "module": "MOD-QA",
+      "supersededBy": [
+        "DEC-449",
+        "DEC-461"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-449",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-450",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-451",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-452",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-453",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-454",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-455",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-456",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-457",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-458",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-459",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-460",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-461",
+      "status": "APPROVED",
+      "module": "MOD-BK",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-462",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-463",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-464",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-465",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-466",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-467",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-468",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-469",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-470",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-471",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-472",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-473",
+      "status": "APPROVED",
+      "module": "MOD-TR",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-474",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-475",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-476",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-477",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-478",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-479",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-480",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-481",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-482",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-483",
+      "status": "APPROVED",
+      "module": "MOD-AUD",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-484",
+      "status": "SUPERSEDED",
+      "module": "MOD-DB",
+      "supersededBy": [
+        "DEC-518"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-485",
+      "status": "SUPERSEDED",
+      "module": "MOD-DB",
+      "supersededBy": [
+        "DEC-518"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-486",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-DB",
+      "supersededBy": [
+        "DEC-518"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-487",
+      "status": "PARTIALLY_SUPERSEDED",
+      "module": "MOD-DB",
+      "supersededBy": [
+        "DEC-518"
+      ],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-488",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-489",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-490",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-491",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-492",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-493",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-494",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-495",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-496",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-497",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-498",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-499",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-500",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-501",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-502",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-503",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-504",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-505",
+      "status": "APPROVED",
+      "module": "MOD-CON",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-506",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-507",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-508",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-509",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-510",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-511",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-512",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-513",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-514",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-515",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-516",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-517",
+      "status": "APPROVED",
+      "module": "MOD-QA",
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-518",
+      "status": "APPROVED",
+      "module": "MOD-DB",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-519",
+      "status": "APPROVED",
+      "module": "MOD-SET",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-520",
+      "status": "APPROVED",
+      "module": "MOD-SET",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-521",
+      "status": "APPROVED",
+      "module": "MOD-SET",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-522",
+      "status": "APPROVED",
+      "module": "MOD-SET",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-523",
+      "status": "APPROVED",
+      "module": "MOD-SET",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-524",
+      "status": "APPROVED",
+      "module": "MOD-SET",
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-525",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-526",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-527",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-528",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-529",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-530",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-531",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-532",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-533",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-534",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-535",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-536",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-537",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-538",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": false,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-539",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-540",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-541",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-542",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-543",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-544",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-545",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-546",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-547",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-548",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-549",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-550",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-551",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-552",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    },
+    {
+      "id": "DEC-553",
+      "status": "APPROVED",
+      "module": null,
+      "supersededBy": [],
+      "explicitMention": true,
+      "semanticVerified": false
+    }
+  ]
+}
