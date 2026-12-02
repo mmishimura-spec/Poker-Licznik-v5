@@ -226,3 +226,5 @@ Wszystkie niewykonane. 96 NC, 24 NC-I, 95% linii i wszystkie krytyczne gałęzie
 - DEC-278: Typowane błędy, bezpieczna diagnostyka i recovery.
 - DEC-279: Proponowane limity i weryfikacja bezpiecznego zakończenia długiej gry.
 - DEC-280: 96 NC, 24 NC-I, 95% linii i krytyczne gałęzie.
+
+Doprecyzowania Home P1: DEC-532/533/535 i [42 §14](42-p1-write-safety.md) określają klasyfikację oraz proponowany zakres obserwacji. Nie sumować powtórnych pomiarów tego samego zakresu; nie utożsamiać obserwacji z zatwierdzonym ruchem. Pozostałe warunki kompletności według 42.
