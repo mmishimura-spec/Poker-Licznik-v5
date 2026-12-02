@@ -92,3 +92,6 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 
 ## Ograniczenia
 Kontrola strukturalna 86/86, 24 typy. Nie wykonano testów ani pełnej kontroli semantycznej. Warianty nie obejmują jeszcze nowych etapów transferu wymagających osobnego wpisu, jeżeli P3 potwierdzi taką potrzebę. GAP001 pozostaje OPEN.
+
+## Uzupełnienie koperty Home — DEC-525/527/528
+Koperta 27C z zachowanym kontekstem, bez eventHash/previousEventHash; receipt i sparse commandKey wg 42 §12.2. Wersja koperty: źródła 27C (eventSchemaVersion) i 32 (eventVersion) mają rozbieżną nazwę; przed finalnym ścisłym schematem wybrać jedną nazwę zgodną z istniejącą specyfikacją, nie akceptować dowolnie obu. Analogicznie operationIntentId/intentId. Nie deklarować kompletności schematu koperty, dopóki rozbieżność i typowanie receipt nie zostaną rozstrzygnięte. 24 typy i 86 wariantów bez zmian.

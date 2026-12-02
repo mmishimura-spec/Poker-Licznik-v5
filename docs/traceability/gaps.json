@@ -14,7 +14,8 @@
         "docs/38-p1-audit-variants.md",
         "docs/40-p1-settings-errors-commands.md",
         "docs/41-p1-command-revision-matrix.md",
-        "docs/42-p1-write-safety.md"
+        "docs/42-p1-write-safety.md",
+        "docs/37-home-implementation-readiness.md"
       ]
     },
     {
@@ -28,7 +29,8 @@
       "evidenceRefs": [
         "docs/39-p1-revisions-locks-capacity.md",
         "docs/41-p1-command-revision-matrix.md",
-        "docs/42-p1-write-safety.md"
+        "docs/42-p1-write-safety.md",
+        "docs/37-home-implementation-readiness.md"
       ]
     },
     {
@@ -105,7 +107,8 @@
       "deadlineNote": "Przed G1.",
       "evidenceRefs": [
         "docs/39-p1-revisions-locks-capacity.md",
-        "docs/42-p1-write-safety.md"
+        "docs/42-p1-write-safety.md",
+        "docs/37-home-implementation-readiness.md"
       ]
     },
     {
