@@ -39,3 +39,5 @@ Doprecyzowanie DEC-111: rozliczenie rozgrywki wymaga jednoczesnej pełnej zgodno
 Oczekiwane ilości wynikają z zatwierdzonej ewidencji netto danej sesji (w tym rzeczywistych, prawidłowo zatwierdzonych ruchów recovery), nie z samego planu wydania ani z niezatwierdzonej obserwacji. Pozostałe warunki domenowe i bezpieczeństwa zachowane. Szczegóły: [42 §11](42-p1-write-safety.md).
 
 P1-FIN: [47](47-p1-fin-evidence-and-corrections.md) doprecyzowuje dowody fizyczne i wzorce bez zmian reguł księgi. Korekta ewidencyjna nie tworzy fikcyjnego zamiaru ani przepływu. Kontrakt pochodzenia funding nadal OPEN.
+
+P1-FIN po DEC-540: [48](48-p1-fin-final-contracts.md) — tożsamość finansowania, dowody przypisania grupowego i atomowa korekta; pozostałe warunki jawnie OPEN. Bez zmiany reguł finansowych.

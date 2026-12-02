@@ -154,3 +154,5 @@ Projekt unii RESTORE i bootstrap authority w [45 §1–3](45-p1-contract-complet
 DEC-537–539: obowiązują 46 §1–4; RECOVERY_OBSERVE/INTENT_CONFIRM/RECOVERY_STEP_CONFIRM przyjmują szczegółowe obserwacje gotówki; plan silnika obejmuje CashMovementPlan. Klasa faktycznego commita bez zmian.
 
 P1-FIN: terminalny commit z evidence wg [47](47-p1-fin-evidence-and-corrections.md); klasy rewizji i katalog poleceń bez zmian. Nie deklarować kompletności grupowych przypisań i korekt.
+
+P1-FIN po DEC-540: [48](48-p1-fin-final-contracts.md) — tożsamość finansowania, dowody przypisania grupowego i atomowa korekta; pozostałe warunki jawnie OPEN. Bez zmiany reguł finansowych.

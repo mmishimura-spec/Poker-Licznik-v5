@@ -60,3 +60,6 @@ Wszystkie wzorce pieniężne A–E bilansują Wn/Ma, ale to nie dowód prawidło
 ## 5. Pojemność i status
 Przed nowym zobowiązaniem liczyć przyszłe evidence: wszystkie wybrane scope, referencje faktów, pary i przypisania, pełne ledger/movement IDs i aktualną migawkę; przy korekcie zarówno zachowaną historię jak nową rewizję oraz odwrócenia. Każda para/przypisanie ma konkretny rozmiar, lecz liczba faktów zależy od rzeczywistych operacji. Nie ograniczać arbitralnie dokupień. Brak pełnego kontraktu źródła finansowania i korekt uniemożliwia wykazanie pełnej granicy obowiązkowych rekordów.
 P1-FIN: uszczegółowiono ścisłą unię evidence i wzorce, ale OPEN dla pochodzenia finansowania po korekcie oraz kompletnego owner/funding/cashEffectType w grupowych zapisach. GAP-001/002/011 pozostają OPEN; nie wykonano testów ani dowodu wszystkich ścieżek. Brak nowych decyzji, tabel, poleceń, akcji audytu i funkcjonalności. G1 BLOCKED.
+
+## 6. DEC-540 — zatwierdzone
+Wariant C zatwierdzony; aktualny kontrakt i kontrola P1-FIN w [48](48-p1-fin-final-contracts.md). Historyczna propozycja §3 rozwiązana w zakresie decyzji; szczegóły semantyki zwrotów i dowodów pozostają otwarte.

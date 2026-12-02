@@ -47,3 +47,5 @@ Doprecyzowanie bootstrap i ograniczeń pojemności w [45 §3/6](45-p1-contract-c
 DEC-539: preflight obejmuje szczegółowe plany i obserwacje gotówki, kompensacje i evidence; [46 §6](46-p1-approved-restore-and-cash-contracts.md). Brak kompletnej granicy obowiązkowych rekordów nadal blokuje GAP-011.
 
 P1-FIN: preflight obejmuje pełne evidence, kompensacje, przypisania i obie rewizje korekty, zob. [47 §5](47-p1-fin-evidence-and-corrections.md). Brak kompletnej granicy pochodzenia finansowania nadal blokuje GAP-011.
+
+P1-FIN po DEC-540: [48](48-p1-fin-final-contracts.md) — tożsamość finansowania, dowody przypisania grupowego i atomowa korekta; pozostałe warunki jawnie OPEN. Bez zmiany reguł finansowych.

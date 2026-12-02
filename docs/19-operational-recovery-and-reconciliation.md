@@ -114,3 +114,5 @@ Wariant A, doprecyzowanie DEC-533: PARTIAL obejmuje wszystkie znane, niezerowe s
 Szczegóły: [42 §13](42-p1-write-safety.md). Nie zmienia statusów OperationIntent ani warunków rozliczenia.
 
 P1-FIN: [47 §1–2](47-p1-fin-evidence-and-corrections.md). Kompensacja nie zastępuje obowiązkowego ujęcia rzeczywistych przepływów brutto (wzorzec B); dowody rozliczenia pozostają w istniejącym zamiarze.
+
+P1-FIN po DEC-540: [48](48-p1-fin-final-contracts.md) — tożsamość finansowania, dowody przypisania grupowego i atomowa korekta; pozostałe warunki jawnie OPEN. Bez zmiany reguł finansowych.

@@ -38,3 +38,5 @@ Przebieg P1: [45](45-p1-contract-completion-review.md). Uzupełniono typy, wzorc
 A/B/C zatwierdzone jako DEC-537–539; [46](46-p1-approved-restore-and-cash-contracts.md). Usunięto trzy blokery akceptacji; techniczne warunki nadal OPEN. G1 BLOCKED.
 
 P1-FIN: [47](47-p1-fin-evidence-and-corrections.md), ścisła unia dowodów i kontrola wzorców. Pozostaje pochodzenie finansowania po korekcie i przypisania grupowe. G1 BLOCKED.
+
+P1-FIN po DEC-540: [48](48-p1-fin-final-contracts.md) — tożsamość finansowania, dowody przypisania grupowego i atomowa korekta; pozostałe warunki jawnie OPEN. Bez zmiany reguł finansowych.
