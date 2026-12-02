@@ -114,13 +114,13 @@ Poniższa macierz obejmuje wszystkie 56 istniejące dyskryminatory; nie jest now
 | CHIP_CONTROL_START | CHIP_INVENTORY_STARTED |
 | CHIP_COUNT_RECORD | CHIP_INVENTORY_COUNT_RECORDED |
 | CHIP_CONTROL_RESOLVE | CHIP_MISMATCH_RESOLVED albo CHIP_INVENTORY_COMPLETED według skutku; wymaga rozłącznego warunku |
-| INTENT_CONFIRM | INTENT_PHYSICAL_CONFIRMED |
+| INTENT_CONFIRM | INTENT_PHYSICAL_CONFIRMED / INTENT_RECOVERY_REQUIRED / RECOVERY_OBSERVATION_RECORDED wg rzeczywistego stanu (59 §2) |
 | INTENT_COMMIT | INTENT_COMMITTED |
 | INTENT_CANCEL | INTENT_CANCELLED |
 | RECOVERY_AUTHORIZE | INTENT_RECOVERY_AUTHORIZED |
 | RECOVERY_OBSERVE | RECOVERY_OBSERVATION_RECORDED |
 | RECOVERY_STEP_PREPARE | RECOVERY_STEP_PREPARED |
-| RECOVERY_STEP_CONFIRM | RECOVERY_STEP_CONFIRMED |
+| RECOVERY_STEP_CONFIRM | RECOVERY_STEP_CONFIRMED albo RECOVERY_OBSERVATION_RECORDED dla UNKNOWN (59 §2) |
 | RECOVERY_STEP_CANCEL | RECOVERY_STEP_CANCELLED |
 | RECOVERY_RESOLVE | INTENT_COMMITTED / INTENT_RESOLVED_PARTIAL / INTENT_CANCELLED według wyniku; RECOVERY_COMPLETED pozostaje audytem towarzyszącym |
 | SETTING_CHANGE | BUSINESS_SETTING_CHANGED dla B; CAS lastWrite DEC-526 dla T |
@@ -176,3 +176,5 @@ P1-FINAL: [56 §3–4](56-p1-final-audit.md) — jawny scope i wybór obserwacji
 Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktualne delty, dodatkowe warunki FINAL-05–07 oraz wzmocniony rachunek dolnej granicy pojemności. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
 DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approved-contracts.md) — START, ACTIVATE, bootstrap, ruchy i granica pojemności. Pozostałe warunki FINAL-02/03/04, GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

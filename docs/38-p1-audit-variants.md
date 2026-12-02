@@ -52,7 +52,7 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 | INTENT_STATUS_CHANGED | INTENT_RESOLVED_PARTIAL | intentId:U ledger:Ledger chips:Chips reason:T | Rzeczywisty częściowy skutek. |
 | INTENT_STATUS_CHANGED | INTENT_RECOVERY_AUTHORIZED | intentId:U previousGenerationId:U newGenerationId:U planHash:H reason:T | Jawna autoryzacja po restore. |
 | RECOVERY_RECORDED | RECOVERY_STARTED | intentId:U reason:T | Rozpoczęcie odzyskiwania. |
-| RECOVERY_RECORDED | RECOVERY_OBSERVATION_RECORDED | intentId:U observationId:U | Niezmienna obserwacja. |
+| RECOVERY_RECORDED | RECOVERY_OBSERVATION_RECORDED | intentId:U scope:ObservationScope observationId:U | Niezmienna obserwacja. |
 | RECOVERY_RECORDED | RECOVERY_STEP_PREPARED | intentId:U stepId:U | Przed działaniem. |
 | RECOVERY_RECORDED | RECOVERY_STEP_CONFIRMED | intentId:U stepId:U observationId:U | Potwierdzony skutek. |
 | RECOVERY_RECORDED | RECOVERY_STEP_CANCELLED | intentId:U stepId:U reason:T | Bez nierozliczonego skutku. |
@@ -119,3 +119,5 @@ P1-FINAL (2026-12-02): [56](56-p1-final-audit.md) i [macierz przeglądu](traceab
 Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktualne delty, dodatkowe warunki FINAL-05–07 oraz wzmocniony rachunek dolnej granicy pojemności. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
 DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approved-contracts.md) — START, ACTIVATE, bootstrap, ruchy i granica pojemności. Pozostałe warunki FINAL-02/03/04, GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

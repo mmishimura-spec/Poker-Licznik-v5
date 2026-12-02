@@ -92,3 +92,5 @@ P1-DATA: [53](53-p1-data-contracts.md) — aktualne doprecyzowania statystyk, mi
 P1-FINAL: ContractName HomeBackupV1 wg 30, nie BackupEnvelopeV1. Pełna lista zależy od konsolidacji typów; [56](56-p1-final-audit.md).
 
 Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktualne delty, dodatkowe warunki FINAL-05–07 oraz wzmocniony rachunek dolnej granicy pojemności. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.

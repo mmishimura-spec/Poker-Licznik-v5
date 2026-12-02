@@ -1511,5 +1511,26 @@
         "subject": "Kierunki stock/inventory"
       }
     ]
+  },
+  "approvedResolution": {
+    "baseCommit": "2273723c945a444a4a5aa8a1978574e8462ba01b",
+    "decisions": [
+      "DEC-546",
+      "DEC-547",
+      "DEC-548",
+      "DEC-549",
+      "DEC-550"
+    ],
+    "evidenceRefs": [
+      "docs/58-p1-final-approved-contracts.md",
+      "docs/59-p1-final-write-contracts.md"
+    ],
+    "status": "APPROVED_DECISIONS_TECHNICAL_OPEN",
+    "semanticComplete": false,
+    "remaining": [
+      "FINAL-02 strict types",
+      "FINAL-03 complete write paths",
+      "FINAL-04 exact terminal capacity"
+    ]
   }
 }
