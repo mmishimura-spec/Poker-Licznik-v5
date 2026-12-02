@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 541,
+  "count": 545,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -7349,6 +7349,46 @@
     },
     {
       "decisionId": "DEC-541",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-542",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-543",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-544",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-545",
       "status": "APPROVED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": null,

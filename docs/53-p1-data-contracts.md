@@ -72,3 +72,5 @@ Przegląd dokumentacyjny: 28 KPI,15 GKPI,12 CH,10 REP zachowane; 23 kody błęd�
 P1-DATA: uszczegółowiono statystyki, migrację, szkice, dowody, błędy i referencje. Nie deklarować CLOSED: nadal otwarte dokładne payloady eksportu i wykresów, znaczenie historycznych bilansów i dowody zewnętrzne, niepełny CorrectionDraft i częściowo sfinansowany START, reprezentacja KPI-21/PENDING w GKPI-15, granica trwałego dowodu migracji, pełny katalog ContractName i mapowanie receipt per akcja. P1-FINAL musi zweryfikować pełne ścieżki, pojemność i spójność. GAP-001/002/011 OPEN, G1 BLOCKED. Nie rozszerzać funkcjonalności, nie rozstrzygać nowych reguł biznesowych samodzielnie.
 
 DATA-01–04: [54](54-p1-data-resolution-review.md) — projekty DEC-542–545, warunkowe kontrakty dowodów, korekty i migracji oraz projekcje raportów/wykresów. Nie traktować propozycji jako zatwierdzonych. Pozostałe warunki jawnie OPEN; G1 BLOCKED.
+
+DEC-542–545 APPROVED. Aktualne kontrakty P1-DATA i doprecyzowania techniczne w [55](55-p1-data-approved-consolidation.md); wybrane warianty 54 zastępują wcześniejsze propozycje. Pozostałe warunki OPEN, G1 BLOCKED.

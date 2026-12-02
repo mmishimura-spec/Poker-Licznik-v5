@@ -57,3 +57,6 @@ UNAVAILABLE dopuszczalne w każdym szeregu z brakującymi danymi; okres bez gier
 
 ## Kontrola końcowa i granice
 DATA-01–03: przygotowano ścisłe projekty warunkowe; DATA-04: doprecyzowano 10 reportData i 12 chartId, 2 niejednoznaczności metryk oraz regułę przerwania serii do zatwierdzenia. DEC-542–545 PROPOSED, bez wpisu APPROVED. Nie uznawać pełnego zamknięcia P1-DATA przed akceptacją i konsolidacją. Nadal pozostają: pełne pokrycie warunkowych receipt 56 poleceń, ContractName, częściowo sfinansowany START, spójność eksportu i redukcji, pełne granice pojemności. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji i wykonanych testów. Nie zmieniono 541 decyzji, 19 tabel, 56 poleceń, 24 typów/86 nazw akcji, 23 błędów, 28+15 KPI, 10 raportów, 12 wykresów, 596 aktywnych ID+28 wariantów.
+
+## Aktualizacja 2026-12-02
+DEC-542–545 zatwierdzone w wariantach opisanych w [55](55-p1-data-approved-consolidation.md). Historyczne oznaczenia PROPOSED powyżej nie są aktualnym statusem. Obowiązują wybrane warianty B i DEC-545, z doprecyzowaniami 55; pozostałe techniczne warunki jawnie OPEN.

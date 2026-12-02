@@ -751,3 +751,15 @@ DEC-525 i DEC-528 pozostają APPROVED; zakres wyjątku ograniczony do istniejąc
 
 ## DEC-541 — zatwierdzone 2026-12-02
 - DEC-541: Wariant B: jawna rezygnacja z bootstrapu wyłącznie przed pierwszym trwałym commitem main, pod wspólnym Web Lock, po potwierdzeniu pustki wszystkich 19 tabel, braku skutku fizycznego wymagającego recovery i CAS pełnego lokalnego kontekstu. Zachować installationId i UNASSIGNED, usunąć wyłącznie niedokończony binding, zwiększyć monotoniczną local.revision. Stare koperty z poprzednią rewizją odrzucać, bez automatycznego rebase; nowa jawna próba otrzymuje nowy commandId/key/transitionId. Wznowienie tylko identycznego istniejącego bindingu. Kontrolowany wyjątek CAS-only bez historycznego receipt anulowania przed utworzeniem main; nie dotyczy RETIRED ani istniejących danych. Po MAIN_COMMITTED wyłącznie kontrolowane wznowienie. Bez dodatkowych tabel, poleceń, typów audytu i funkcjonalności.
+
+## DEC-542 — zatwierdzone 2026-12-02
+- DEC-542: Wariant B: typowane potwierdzenia operatora dla historycznych wyników i udokumentowanej rekonstrukcji finansowania w istniejących strukturach, z rzeczywistą podstawą, zakresem, kwotami i czasem potwierdzenia. Rozróżnić dowód wewnętrzny i ręczny; nie fabrykować referencji, zamiarów ani dat fizycznych. Nie zastępować kontroli finansowych ani traktować oświadczenia jako niezależnego dowodu autentyczności. Bez nowych tabel, załączników i funkcjonalności.
+
+## DEC-543 — zatwierdzone 2026-12-02
+- DEC-543: Wariant B: istniejący CorrectionDraft zawiera ścisłą roboczą CorrectionProposal z niepełnymi wartościami i bez fikcyjnych referencji przyszłych skutków; finalną migawkę i plan generuje silnik. Zachować CAS, reguły korekty, DEC-540, trwały zamiar przed skutkiem fizycznym i atomowość. Bez nowego typu szkicu, polecenia lub funkcjonalności.
+
+## DEC-544 — zatwierdzone 2026-12-02
+- DEC-544: Wariant B: pełne indywidualne porównanie danych migracji bez próbkowania, trwały ograniczony wynik pokrycia i niezgodności zamiast powielania wszystkich par. Zachować DEC-410/500, obowiązkową zweryfikowaną kopię, adapter, blokady i walidację, bez dodatkowych hashy pełnych baz ani tabel. Nie gwarantować późniejszego odtworzenia par po utracie kopii lub kodu.
+
+## DEC-545 — zatwierdzone 2026-12-02
+- DEC-545: KPI-21 jako INTEGER ze znakiem: dodatnia seria zysków, ujemna strat, zero neutralna; nieznany wynik przerywa ciągłość, nie jest neutralny, aktualna seria UNAVAILABLE gdy ostatni wynik nieznany lub brak kwalifikacji. KPI-19/20 nie łączą serii przez nieznany odcinek. GKPI-15 obejmuje historyczne UNVERIFIED i PENDING informacyjnie, GKPI-14 VERIFIED; PENDING poza rankingiem finansowym. Bez nowych KPI, statusów lub funkcjonalności.

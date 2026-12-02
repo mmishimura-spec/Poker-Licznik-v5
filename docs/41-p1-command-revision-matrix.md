@@ -29,9 +29,9 @@ B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klas
 | GAME_CANCELLATION | sessionId:U,refundChoices:RefundChoice[],returnedChips:ChipCount[],reason:T | B* | games,gameParticipants,gameDrafts,accounts,ledgerTransactions,ledgerEntries,chipMovements |
 | CORRECTION_START | gameId:U,baseRevisionId:U,mode:CorrectionMode,reason:T | B | gameDrafts |
 | CORRECTION_CANCEL | gameId:U,reason:T | B | gameDrafts |
-| CORRECTION | gameId:U,baseRevisionId:U,proposedSnapshot:GameSnapshotV1,mode:CorrectionMode,reason:T | B* | games,gameRevisions,ledgerTransactions,ledgerEntries,chipMovements,gameDrafts |
+| CORRECTION | gameId:U,baseRevisionId:U,proposal:CorrectionProposalV1,mode:CorrectionMode,reason:T | B* | games,gameRevisions,ledgerTransactions,ledgerEntries,chipMovements,gameDrafts |
 | HISTORICAL_GAME_RECORD | gameId:U,sessionId:U,snapshot:GameSnapshotV1 | B | games,gameParticipants,gameRevisions |
-| HISTORICAL_GAME_VERIFY | gameId:U,baseRevisionId:U,reason:T | B | games,gameRevisions |
+| HISTORICAL_GAME_VERIFY | gameId:U,baseRevisionId:U,reason:T,evidenceItems:EvidenceItemV1[] | B | games,gameRevisions |
 | CHIP_SET_VERSION_CREATE | previousVersionId:U,colors:ColorDefinition[],reason:T | B | chipSets,settings |
 | CHIP_EXCHANGE | sessionId:U,playerId:U,returned:ChipCount[],issued:ChipCount[] | B* | chipMovements |
 | CHIP_STOCK_CHANGE | versionId:U,action:StockAction,counts:ChipCount[],reason:T | B* | chipMovements |
@@ -168,3 +168,5 @@ P1-SOLVER: [52](52-p1-solver-work-proof-validation.md) — aktualny kontrakt jed
 P1-DATA: [53](53-p1-data-contracts.md) — aktualne doprecyzowania statystyk, migracji, szkiców, dowodów, błędów i referencji; wcześniejsze propozycje sprzeczne z tym dokumentem wymagają ujednolicenia. Otwarte warunki jawnie w §7; GAP-001/002/011 OPEN, G1 BLOCKED.
 
 DATA-01–04: [54](54-p1-data-resolution-review.md) — projekty DEC-542–545, warunkowe kontrakty dowodów, korekty i migracji oraz projekcje raportów/wykresów. Nie traktować propozycji jako zatwierdzonych. Pozostałe warunki jawnie OPEN; G1 BLOCKED.
+
+DEC-542–545 APPROVED. Aktualne kontrakty P1-DATA i doprecyzowania techniczne w [55](55-p1-data-approved-consolidation.md); wybrane warianty 54 zastępują wcześniejsze propozycje. Pozostałe warunki OPEN, G1 BLOCKED.
