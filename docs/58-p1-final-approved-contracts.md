@@ -55,3 +55,6 @@ DEC-546–550 zatwierdzone, FINAL-01/05/06/07 rozstrzygnięcia wariantów domkni
 Konkretny rekord zamiaru i kontrole, w tym trwałe finansowanie START, w [60](60-final-02-operation-and-control-contracts.md).
 
 Ścisły ROOT/LOCAL, historyczna migawka i statusy kopii/transferu w [61](61-final-02-root-history-and-backup-contracts.md); historyczny subreceipt zakres B:installationId wg 44 z wyjątkiem DEC-549. Pozostałe warunki FINAL-03/04.
+
+
+**DEC-553 APPROVED (2026-12-02):** [66](66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.

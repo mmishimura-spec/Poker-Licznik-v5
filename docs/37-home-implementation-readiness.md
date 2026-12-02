@@ -64,3 +64,6 @@ DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.m
 FINAL-03-CLOSE: [62](62-final-03-atomic-write-and-recovery-contracts.md) oraz [63](63-final-03-technical-process-contracts.md) — aktualna macierz i procesy techniczne, jawne blokery semantyki dowodów i nieudanych procesów. GAP-001/002/011 OPEN, G1 BLOCKED; bez implementacji.
 
 DEC-551–552 APPROVED; [64](64-final-03-approved-cash-and-process-contracts.md) oraz [65](65-final-04-capacity-proof.md) — aktualny kontrakt, dokładny rachunek pojemności i warunkowy dowód zachowania rezerwy. Wąski pozostały konflikt aktywnego pominiętego finansowania bez intentu/rewizji (§7 w 65), nie rozszerzać decyzji samodzielnie. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+
+**DEC-553 APPROVED (2026-12-02):** [66](66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.

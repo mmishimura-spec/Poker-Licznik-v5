@@ -31,3 +31,6 @@ UF: po U1, tylko przy rzeczywistym powrocie do dokładnego from.buildId, kompaty
 DEC-551 i DEC-552 usuwają dwa blokery decyzyjne 62/63. Typy i ścieżki powyżej normatywne. Szczegóły indeksu sukcesu, outcome i batch to techniczne wybory realizujące zatwierdzone warianty. Nie twierdzić, że dowiedziono semantykę wszystkich pól lub wykonano testy. FINAL-04-PROOF i końcowy przegląd przekrojowy pozostają; GAP-001/002/011 OPEN do wykazania warunków. Bez zmian katalogów.
 
 DEC-551–552 APPROVED; [64](64-final-03-approved-cash-and-process-contracts.md) oraz [65](65-final-04-capacity-proof.md) — aktualny kontrakt, dokładny rachunek pojemności i warunkowy dowód zachowania rezerwy. Wąski pozostały konflikt aktywnego pominiętego finansowania bez intentu/rewizji (§7 w 65), nie rozszerzać decyzji samodzielnie. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
+
+
+**DEC-553 APPROVED (2026-12-02):** [66](66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.

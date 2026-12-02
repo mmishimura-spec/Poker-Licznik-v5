@@ -72,3 +72,6 @@ Dodatkowo pełna semantyczna kontrola 19 ścisłych rekordów i 86 warunkowych w
 | GAP-002 | OPEN | ta sama ścieżka nie ma kompletnego trwałego skutku/receipt i źródła dla następnych operacji; P3 audyt niezależny |
 | GAP-011 | OPEN | warunkowy dowód logiczny i granice określone, kompletność obowiązkowych I zależna od wyżej wskazanego kontraktu; quota/benchmarki TEST pozostają warunkowe |
 DEC-551/552 zatwierdzone i ich wskazane blokery zamknięte na poziomie decyzji i kontraktów 64. 552 decyzje; nie tworzyć kolejnych APPROVED bez właściciela. G1 BLOCKED, brak zgody na implementację. Techniczne wybory: compact JSON/depth, generated UTC, T w preflight, konkretny sparse successKey, wzór rezerwy i obrazy analityczne; nie nowe reguły biznesowe. Nie wykonano testów aplikacji ani benchmarku. 
+
+
+**DEC-553 APPROVED (2026-12-02):** [66](66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.

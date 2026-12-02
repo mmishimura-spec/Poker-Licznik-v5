@@ -48,3 +48,6 @@ Wynik: ścisłe deklaracje OperationPayload (12 wariantów) i operationIntents, 
 FINAL-03: obserwacje kontroli z bieżącą generacją i rewizjami, autoryzacja po restore, zakres dowodów i pozostałe blokery [62 §3–5](62-final-03-atomic-write-and-recovery-contracts.md); nie używać starych obserwacji jako automatycznego uprawnienia.
 
 DEC-551–552 APPROVED: [64](64-final-03-approved-cash-and-process-contracts.md) — normatywne dowody kasowe, rozłączne stage CASH_MISMATCH_RESOLVED, terminalne PROCESS_FAILED i historia prób migracji. Zastępuje wcześniejsze otwarte propozycje, bez rozszerzenia funkcjonalności. GAP-001/002/011 do kontroli końcowej, G1 BLOCKED.
+
+
+**DEC-553 APPROVED (2026-12-02):** [66](66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.
