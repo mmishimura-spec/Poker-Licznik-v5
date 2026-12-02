@@ -37,7 +37,7 @@ B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klas
 | CHIP_STOCK_CHANGE | versionId:U,action:StockAction,counts:StockMovementCount[],reason:T | B* | chipMovements |
 | CASH_CONTROL_START | controlId:U,sessionId:U?,trigger:ControlTrigger | R | cashReconciliations |
 | CASH_COUNT_RECORD | controlId:U,observationId:U,count:CashCount,reason:T? | R | cashReconciliations |
-| CASH_CONTROL_RESOLVE | controlId:U,cause:CR01..CR10,reason:T | R* | cashReconciliations |
+| CASH_CONTROL_RESOLVE | ścisłe stage/evidence wg 64 §1, controlId:U,cause:CR01..CR10,reason:T | R* | cashReconciliations |
 | CASH_SHORTAGE_REPLENISH | controlId:U,amountCents:P,reason:T | R* | cashReconciliations |
 | CHIP_CONTROL_START | inventoryId:U,sessionId:U?,versionId:U,trigger:ControlTrigger | R | chipInventories |
 | CHIP_COUNT_RECORD | inventoryId:U,observationId:U,counts:InventoryColorCount[],reason:T? | R | chipInventories |
@@ -182,3 +182,5 @@ DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.m
 OperationPayload i ścisłe kontrole wg [60](60-final-02-operation-and-control-contracts.md); publiczne polecenia nadal 56, payload intentu nie jest publiczną komendą. CASH_CONTROL_RESOLVE/CHIP_CONTROL_RESOLVE tylko w rzeczywiście dopuszczonych przypadkach 19; warunki zapisów FINAL-03.
 
 Normatywna macierz warunkowych commitów 56 poleceń: [62 §1](62-final-03-atomic-write-and-recovery-contracts.md); zastępuje niepełne mapowania receipt powyżej, zachowuje payload 41 i warunki domenowe. Procesy techniczne wg 63. Pozostały blokery wskazane w 62 §5 i 63, nie implementować.
+
+DEC-551–552 APPROVED: [64](64-final-03-approved-cash-and-process-contracts.md) — normatywne dowody kasowe, rozłączne stage CASH_MISMATCH_RESOLVED, terminalne PROCESS_FAILED i historia prób migracji. Zastępuje wcześniejsze otwarte propozycje, bez rozszerzenia funkcjonalności. GAP-001/002/011 do kontroli końcowej, G1 BLOCKED.

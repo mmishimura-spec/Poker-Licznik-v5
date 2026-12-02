@@ -3,7 +3,7 @@ Stan 2026-12-02; baza przeglądu af579f2b16895af7efe46b4eb19f37abf4accc09. Dokum
 
 ## 1. Receipt i indeksy
 Wspólne prymitywy U UUIDv4, R safe integer >=0, H lowercase SHA256, K ASCII 1..256, UTC ISO, ? jawne null. Ścisła rozłączna unia:
-- STANDARD: {kind:STANDARD,commandId:U,commandKey:K,commandHash:H,phase:PREPARED|PHYSICAL_CONFIRMED|FINAL|NON_PHYSICAL,intentId:U?,businessRevision:R,technicalRevision:R,recoveryRevision:R,dataGenerationId:U,resultReferenceIds:U[]} wg 42; ostatnie pole nadal wymaga typowania per akcja.
+- STANDARD: {kind:STANDARD,commandId:U,commandKey:K,commandHash:H,phase:PREPARED|PHYSICAL_CONFIRMED|FINAL|NON_PHYSICAL,intentId:U?,businessRevision:R,technicalRevision:R,recoveryRevision:R,dataGenerationId:U,resultReferenceIds:U[],outcome:StoredOutcome} wg 62/64; resultReferenceIds=[własny auditEventId].
 - TRANSITION: {kind:TRANSITION,commandId:U,commandKey:K,commandHash:H,transitionId:U,transitionStage:MAIN_COMMITTED|FINAL,requestInstallationId:U,requestGenerationId:U?,committedGenerationId:U,businessRevision:R,technicalRevision:R,recoveryRevision:R,committedAt:UTC,mainEventId:U?}. MAIN_COMMITTED ma mainEventId=null; FINAL wskazuje ID istniejącego MAIN_COMMITTED. Nie dublować ledger/movement IDs w receipt przejścia, odczytać z właściwych payloadów i trwałych rekordów. requestGenerationId=null tylko gdy rzeczywiście nie było ROOT przed przyjęciem bootstrapu (także restore do nowej instalacji); nie używać null po utracie rekordu.
 - Bez receipt: receipt=null.
 Koperta 38, dodatkowe pola indeksowe wyprowadzane wyłącznie przez silnik, walidowane przy imporcie. Zastąpić poprzednią propozycję sparse commandKey w kopercie jednym zestawem:
@@ -74,3 +74,5 @@ P1-FINAL (2026-12-02): [56](56-p1-final-audit.md) i [macierz przeglądu](traceab
 DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approved-contracts.md) — START, ACTIVATE, bootstrap, ruchy i granica pojemności. Pozostałe warunki FINAL-02/03/04, GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
 STANDARD.outcome, ścisły wynik RECOVERY_REQUIRED i historyczny odczyt wg [62 §2](62-final-03-atomic-write-and-recovery-contracts.md); TRANSITION bez outcome. Nie stosować kandydackiego PROCESS_FAILED bez rozstrzygnięcia 63.
+
+DEC-551–552 APPROVED: [64](64-final-03-approved-cash-and-process-contracts.md) — normatywne dowody kasowe, rozłączne stage CASH_MISMATCH_RESOLVED, terminalne PROCESS_FAILED i historia prób migracji. Zastępuje wcześniejsze otwarte propozycje, bez rozszerzenia funkcjonalności. GAP-001/002/011 do kontroli końcowej, G1 BLOCKED.

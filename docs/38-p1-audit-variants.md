@@ -8,7 +8,7 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 | SAFETY_STATUS_CHANGED | DATA_INTEGRITY_FAILED | error:ErrorRef | Wykryto błąd; zapis tylko gdy bezpieczny. |
 | SAFETY_STATUS_CHANGED | DATA_INTEGRITY_RESTORED | reason:T | Pełna walidacja poprawna. |
 | SAFETY_STATUS_CHANGED | SAFETY_LOCK_ACTIVATED | lock:Lock reason:T | Blokada trwała. |
-| SAFETY_STATUS_CHANGED | SAFETY_LOCK_RESOLVED | lock:Lock reason:T | Przyczyna usunięta, nie bypass. |
+| SAFETY_STATUS_CHANGED | SAFETY_LOCK_RESOLVED | lock:Lock reason:T; wariant terminalnej awarii U wg 64 §2 | Przyczyna usunięta, nie bypass. |
 | PLAYER_CHANGED | PLAYER_CREATED | playerId:U name:T | Nowy unikalny gracz. |
 | PLAYER_CHANGED | PLAYER_RENAMED | playerId:U previousName:T newName:T | Zmiana nazwy bez zmiany ID. |
 | PLAYER_CHANGED | PLAYER_ARCHIVED | playerId:U reason:T | Saldo zero, brak aktywnego udziału. |
@@ -61,7 +61,7 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 | CASH_CONTROL_CHANGED | CASH_RECONCILIATION_STARTED | controlId:U expectedCashCents:M | Utrwalenie oczekiwania. |
 | CASH_CONTROL_CHANGED | CASH_COUNT_RECORDED | controlId:U observationId:U actualCashCents:M differenceCents:S | Różnica actual minus expected. |
 | CASH_CONTROL_CHANGED | CASH_MISMATCH_DETECTED | controlId:U observationId:U differenceCents:S | Różnica niezerowa. |
-| CASH_CONTROL_CHANGED | CASH_MISMATCH_RESOLVED | controlId:U observationId:U reason:T | Końcowa różnica zero. |
+| CASH_CONTROL_CHANGED | CASH_MISMATCH_RESOLVED | unia RECORD_COMMITTED/FINAL_RECONCILED wg 64 §1 | Pierwszy etap nie zdejmuje blokady; drugi rzeczywista końcowa różnica zero. |
 | CASH_CONTROL_CHANGED | CASH_SHORTAGE_REPLENISHED | controlId:U intentId:U amountCents:M | Bez zwiększenia sald. |
 | CASH_CONTROL_CHANGED | CASH_RECONCILIATION_COMPLETED | controlId:U finalExpectedCashCents:M finalActualCashCents:M | Równość końcowa. |
 | CHIP_CONTROL_CHANGED | CHIP_INVENTORY_STARTED | inventoryId:U versionId:U | Zapis oczekiwań. |
@@ -123,3 +123,5 @@ DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approve
 DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
 Normatywne warunki wystąpienia akcji i StoredOutcome w istniejącym STANDARD wg [62](62-final-03-atomic-write-and-recovery-contracts.md); nie emitować CASH_MISMATCH_RESOLVED przed rzeczywistą końcową zgodnością bez zatwierdzonej zmiany kontraktu. 86 nazw bez zmian.
+
+DEC-551–552 APPROVED: [64](64-final-03-approved-cash-and-process-contracts.md) — normatywne dowody kasowe, rozłączne stage CASH_MISMATCH_RESOLVED, terminalne PROCESS_FAILED i historia prób migracji. Zastępuje wcześniejsze otwarte propozycje, bez rozszerzenia funkcjonalności. GAP-001/002/011 do kontroli końcowej, G1 BLOCKED.

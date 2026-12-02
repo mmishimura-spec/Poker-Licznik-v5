@@ -40,11 +40,11 @@ Pola: id,operationId:UUID; movementKey:string; sessionId,playerId,transactionId,
 Indeksy: `id, &movementKey, operationId, sessionId, chipColorId, chipSetVersionId, transactionId, operationIntentId, &reversalKey, [sessionId+chipColorId], &[businessRevision+sequenceInCommit]`.
 
 ### 10. gameDrafts
-Pola: gameId,draftId:UUID; state:enum; draftRevision,baseBusinessRevision:R; baseGameRevisionId:UUID?; payload:Snapshot; payloadSchemaVersion:int; updatedAt:TS.
+Pola: gameId,draftId:UUID; state:enum; draftRevision,baseBusinessRevision:R; baseGameRevisionId:UUID?; payload:Snapshot; payloadSchemaVersion:int; updatedAt:TS; lastWrite:LastWrite?.
 Indeksy: `gameId, &draftId, state, updatedAt`.
 
 ### 11. settings
-Pola: key:string; value:typed JSON; valueSchemaVersion:int; revision:R; updatedAt:TS.
+Pola: key:string; value:typed JSON; valueSchemaVersion:int; revision:R; updatedAt:TS; lastWrite:LastWrite?.
 Indeksy: `key`.
 
 ### 12. metadata
@@ -52,12 +52,12 @@ Pola: ścisły ROOT z [61 §1](61-final-02-root-history-and-backup-contracts.md)
 Indeksy: `id`.
 
 ### 13. migrationHistory
-Pola: ścisłe warianty INITIALIZATION/SCHEMA z [63 §2](63-final-03-technical-process-contracts.md), descriptor, processBinding i zwięzły dowód 55. &migrationKey zachowany; powtórna próba po FAILED pozostaje nierozstrzygnięta.
-Indeksy: `id, &migrationKey, migrationType, status, toSchemaVersion, startedAt`.
+Pola: ścisłe warianty INITIALIZATION/SCHEMA z [63 §2](63-final-03-technical-process-contracts.md), descriptor, processBinding i zwięzły dowód 55. DEC-552: rekord per próba, migrationKey nieunikalny, sparse successKey wyłącznie po M2 COMMITTED, [64 §2](64-final-03-approved-cash-and-process-contracts.md).
+Indeksy: `id, migrationKey, &successKey, migrationType, status, toSchemaVersion, startedAt`.
 
 ### 14. auditEvents
 Rekord AuditEventV1 normatywnie w 27 (DEC-438); payloady w 28 po akceptacji.
-Indeksy: `id, &eventKey, eventType, sessionId, playerId, operationIntentId, correlationId, &[technicalRevision+sequenceInCommit], occurredAt`.
+Indeksy: `id, &eventKey, eventType, sessionId, playerId, operationIntentId, correlationId, &[technicalRevision+sequenceInCommit], &[requestScope+requestKey], &[transitionIndexId+transitionIndexStage], occurredAt`.
 
 ### 15. operationIntents
 Pola: ścisły OperationIntent z [60 §3](60-final-02-operation-and-control-contracts.md), OperationPayload i plan §1–2. Zastępuje stare planned/actual/payloadHash. Sześć statusów, sparse activeSlot, terminalFundingEvents/fundingClosures, plan i dowody niezmienne.
@@ -79,7 +79,7 @@ Indeksy: `id, backupType, status, businessRevision, createdAt, verifiedAt`.
 Pola: ścisły DeviceTransferRecord z [61 §5](61-final-02-root-history-and-backup-contracts.md), transferType PLANNED/EMERGENCY, siedem statusów, checksum i epoch, kontrole aktywacji, brak nonce/podpisów.
 Indeksy: `id, status, databaseId, backupId, createdAt`.
 
-ColorDefinition: colorId UUID, displayName string, displayColor HEX RGB, denominationCents M, displayOrder int, status ACTIVE/DISABLED/ARCHIVED, lowStockThreshold procent lub sztuki, createdAt TS, archivedAt TS?. 1–12 aktywnych, unikalne nazwy i nominały 5–10000 gr, niezmienne wersje. Settings: finance.startingLimitCents, finance.defaultBuyInCents, finance.quickRebuyAmounts, chips.activeChipSetVersionId, chips.startProfile, chips.rebuyProfile, ui.theme, ui.language, backup.reminders, application.preferences; ścisły schemat per klucz. Nazwy NFC, trim, redukcja spacji, ujednolicenie wielkości liter, zachowanie polskich znaków. Bez automatycznego scalania. Archiwizacja tylko bez dodatniego salda i aktywnego uczestnictwa.
+ColorDefinition: colorId UUID, displayName string, displayColor HEX RGB, denominationCents M, displayOrder int, status ACTIVE/DISABLED/ARCHIVED, lowStockThreshold procent lub sztuki, createdAt TS, archivedAt TS?. 1–12 aktywnych, unikalne nazwy i nominały 5–10000 gr, niezmienne wersje. Settings: ścisłe 15 kluczy wg 40, bez application.preferences (DEC-523). Nazwy NFC, trim, redukcja spacji, ujednolicenie wielkości liter, zachowanie polskich znaków. Bez automatycznego scalania. Archiwizacja tylko bez dodatniego salda i aktywnego uczestnictwa.
 
 ## Referencje i anulowanie
 FK logiczne, nie natywne: playerId → players; gameId → games; revisionId/baseGameRevisionId/currentRevisionId/previousRevisionId → gameRevisions (ta sama gra); accountId → accounts; transactionId i reversalOf księgi → ledgerTransactions; reversalOf ruchu → chipMovements; chipSetVersionId/previousVersionId → chipSets; operationIntentId i tablice ID → odpowiednie rekordy; backupId → backupHistory; transferId → deviceTransfers; cashReconciliationId → cashReconciliations; chipInventoryId → chipInventories; activeDraftId → gameDrafts.draftId. ownerId zależnie od typu: gracz, sesja albo null. accountKey CASH:PLN, RESERVE:<playerId>, POOL:<sessionId>, OPENING:PLN. Każda sesja operacyjna ma trwałe SESSION_CREATED w audycie. sessionId w księdze, ruchach, zamiarach, kontrolach i audycie wskazuje tę sesję nawet po usunięciu games. Zdarzenie zawiera numer, UUID gry i konfigurację. SESSION_CANCELLED zachowuje skład, wynik uzgodnienia i ID transakcji. Atomowo zamknąć pulę (zero), uzgodnić żetony i gotówkę, usunąć games, gameParticipants i gameDrafts, zachować księgę, ruchy, konto, zamiary i audyt. Bez CANCELLED w games. DEC-143: numer anulowanej gry wraca do nextGameNumber w tym samym commit; kolejna gra dostaje ten numer, ale nowe gameId i sessionId. Numer nie jest kluczem referencyjnym; unikalny tylko w istniejących games. Nie usuwać danych finansowych kaskadowo. Uczestnik REMOVED może zostać ponownie wybrany w przygotowaniu przez ten sam rekord, bez kolizji pozycji. 2–12 aktywnych przy starcie.
@@ -253,3 +253,5 @@ Uzupełniająca kontrola P1-FINAL: [57](57-p1-final-reconciliation.md) — aktua
 DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
 FINAL-03-CLOSE: [62](62-final-03-atomic-write-and-recovery-contracts.md) oraz [63](63-final-03-technical-process-contracts.md) — aktualna macierz i procesy techniczne, jawne blokery semantyki dowodów i nieudanych procesów. GAP-001/002/011 OPEN, G1 BLOCKED; bez implementacji.
+
+DEC-551–552 APPROVED: [64](64-final-03-approved-cash-and-process-contracts.md) — normatywne dowody kasowe, rozłączne stage CASH_MISMATCH_RESOLVED, terminalne PROCESS_FAILED i historia prób migracji. Zastępuje wcześniejsze otwarte propozycje, bez rozszerzenia funkcjonalności. GAP-001/002/011 do kontroli końcowej, G1 BLOCKED.

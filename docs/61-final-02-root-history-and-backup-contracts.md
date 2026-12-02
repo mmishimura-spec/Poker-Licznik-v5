@@ -69,3 +69,5 @@ UNKNOWN_CONTRACT_VERSION tylko dla znanej ścisłej koperty i rzeczywiście odcz
 FINAL-03: aktualność kontroli i autoryzacja zamiarów po restore wg [62 §3–4](62-final-03-atomic-write-and-recovery-contracts.md). Procesy techniczne i tożsamość backupu wg 63.
 
 FINAL-03-CLOSE: [62](62-final-03-atomic-write-and-recovery-contracts.md) oraz [63](63-final-03-technical-process-contracts.md) — aktualna macierz i procesy techniczne, jawne blokery semantyki dowodów i nieudanych procesów. GAP-001/002/011 OPEN, G1 BLOCKED; bez implementacji.
+
+DEC-551–552 APPROVED: [64](64-final-03-approved-cash-and-process-contracts.md) — normatywne dowody kasowe, rozłączne stage CASH_MISMATCH_RESOLVED, terminalne PROCESS_FAILED i historia prób migracji. Zastępuje wcześniejsze otwarte propozycje, bez rozszerzenia funkcjonalności. GAP-001/002/011 do kontroli końcowej, G1 BLOCKED.
