@@ -1,0 +1,1477 @@
+{
+  "status": "PROPOSED",
+  "baselineCount": 621,
+  "scope": "DR/TR/NC",
+  "tests": [
+    {
+      "id": "DR01",
+      "description": "Pełny backup wszystkich tabel.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR02",
+      "description": "Backup offline.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR03",
+      "description": "Snapshot aktywnej gry.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR04",
+      "description": "Szkic korekty i oryginał.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR05",
+      "description": "Zachowanie oczekującego zamiaru.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR06",
+      "description": "Poprawne hasło.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "ENCRYPTED_VARIANT"
+    },
+    {
+      "id": "DR07",
+      "description": "Błędne hasło: brak importu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "ENCRYPTED_VARIANT"
+    },
+    {
+      "id": "DR08",
+      "description": "Zmodyfikowany szyfrogram: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "ENCRYPTED_VARIANT"
+    },
+    {
+      "id": "DR09",
+      "description": "Uszkodzony plik: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR10",
+      "description": "Brak tabeli: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR11",
+      "description": "Niespójna księga: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR12",
+      "description": "Błędne referencje: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR13",
+      "description": "TEST do PROD: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR14",
+      "description": "PROD do TEST: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR15",
+      "description": "Starsza kopia: ostrzeżenie i akceptacja.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR16",
+      "description": "Nowszy schemat: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR17",
+      "description": "Starszy schemat: migracja.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR18",
+      "description": "Awaria importu: poprzednie dane.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR19",
+      "description": "Brak miejsca: bezpieczne przerwanie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR20",
+      "description": "Aktywna gra: brak ponownego księgowania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR21",
+      "description": "Korekta: zachowanie rewizji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR22",
+      "description": "Oczekująca wypłata: bez ponownej wypłaty.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR23",
+      "description": "Utrata urządzenia: kontrola fizyczna.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR24",
+      "description": "iPad do iPhone.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "DR25",
+      "description": "iPad do Android.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "DR26",
+      "description": "Android do iPad.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "DR27",
+      "description": "Stare urządzenie tylko odczyt.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "DR28",
+      "description": "Przerwany transfer: wznowienie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "DR29",
+      "description": "Powtórzony transfer: lokalna kontrola duplikatu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "DR30",
+      "description": "Migracja bez backupu: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR31",
+      "description": "Niezweryfikowany backup: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR32",
+      "description": "Migracja podczas gry: odroczenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR33",
+      "description": "Przerwana migracja: rollback lub odzyskanie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR34",
+      "description": "Nieuzasadniona zmiana salda: odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR35",
+      "description": "Stary kod z nowym schematem: blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR36",
+      "description": "Niekompletna aktualizacja: zachowanie działającej wersji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR37",
+      "description": "Stara instancja: aktualny snapshot lub blokada.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR38",
+      "description": "Usunięcie pamięci: brak pozornej automatycznej inicjalizacji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR39",
+      "description": "Złośliwy/duży plik: bezpieczne odrzucenie.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR40",
+      "description": "Nieaktualna kopia przed migracją: wymóg nowej.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "DR41",
+      "description": "Fizyczne testy eksportu/importu na trzech platformach.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "DR42",
+      "description": "Pełne odtworzenie katastroficzne.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR01",
+      "description": "Restart zachowuje identyfikatory instalacji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR02",
+      "description": "Restore tworzy nową generację.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR03",
+      "description": "Migracja w miejscu zachowuje generację.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR04",
+      "description": "Stara karta z identyczną rewizją odrzucona.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR05",
+      "description": "Nieaktualny fencing token odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR06",
+      "description": "Dwie instancje próbują zapisywać.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR07",
+      "description": "Brak BroadcastChannel nie narusza integralności.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR08",
+      "description": "Brak Web Locks – bezpieczny fallback.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR09",
+      "description": "RETIRED bez zapisu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR10",
+      "description": "Stara kopia nie aktywuje RETIRED.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR11",
+      "description": "Transfer iPad → iPhone.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR12",
+      "description": "Transfer iPad → Android.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR13",
+      "description": "Transfer Android → iPad.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR14",
+      "description": "Transfer podczas gry odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR15",
+      "description": "Transfer przy oczekującym zamiarze odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR16",
+      "description": "Transfer przy różnicy kasowej odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR17",
+      "description": "Transfer przy różnicy kolorów odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR18",
+      "description": "Nieprawidłowy podpis żądania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR19",
+      "description": "Niezgodny odcisk klucza.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR20",
+      "description": "Kopia przypisana do innego celu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR21",
+      "description": "Powtórzenie zakończonego transferu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR22",
+      "description": "Awaria przed blokadą źródła.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR23",
+      "description": "Awaria po blokadzie źródła.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR24",
+      "description": "Awaria podczas eksportu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR25",
+      "description": "Awaria podczas importu celu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR26",
+      "description": "Awaria po wycofaniu źródła.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR27",
+      "description": "Awaria po aktywacji celu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR28",
+      "description": "Anulowanie przed wycofaniem.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR29",
+      "description": "Anulowanie po wycofaniu odrzucone.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR30",
+      "description": "Ponowne udostępnienie pakietu aktywacyjnego.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "TR31",
+      "description": "Backup 19 tabel.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR32",
+      "description": "Poprawne hasło.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "ENCRYPTED_VARIANT"
+    },
+    {
+      "id": "TR33",
+      "description": "Błędne hasło.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "ENCRYPTED_VARIANT"
+    },
+    {
+      "id": "TR34",
+      "description": "Zmiana nagłówka AAD.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "ENCRYPTED_VARIANT"
+    },
+    {
+      "id": "TR35",
+      "description": "Zmiana szyfrogramu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "ENCRYPTED_VARIANT"
+    },
+    {
+      "id": "TR36",
+      "description": "Zmiana znacznika GCM.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "ENCRYPTED_VARIANT"
+    },
+    {
+      "id": "TR37",
+      "description": "Nieprawidłowy salt lub IV.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "ENCRYPTED_VARIANT"
+    },
+    {
+      "id": "TR38",
+      "description": "Niedozwolona liczba iteracji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "ENCRYPTED_VARIANT"
+    },
+    {
+      "id": "TR39",
+      "description": "Identyczne dane dają identyczny hash.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "TR40",
+      "description": "Kolejność rekordów nie zmienia hashy tabel.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "TR41",
+      "description": "Zmiana wartości zmienia hash.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "TR42",
+      "description": "Duplikaty kluczy JSON odrzucone.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR43",
+      "description": "Przekroczenie limitu pliku.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR44",
+      "description": "Przekroczenie limitu dekompresji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "RETIRE"
+    },
+    {
+      "id": "TR45",
+      "description": "Zmiana szkicu unieważnia aktualność kopii.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "TR46",
+      "description": "VERIFIED nie unieważnia kopii.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "TR47",
+      "description": "Retencja pięciu lokalnych snapshotów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR48",
+      "description": "Brak klucza lokalnego snapshotu – bezpieczny błąd.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "RETIRE"
+    },
+    {
+      "id": "TR49",
+      "description": "Restore na pustej instalacji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR50",
+      "description": "Starsza kopia z ostrzeżeniem.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR51",
+      "description": "Restore aktywnej gry.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR52",
+      "description": "Restore szkicu korekty.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR53",
+      "description": "Restore PREPARED.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR54",
+      "description": "Restore PHYSICAL_CONFIRMED.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR55",
+      "description": "Restore COMMITTED bez ponownego księgowania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR56",
+      "description": "Awaria atomowego zastępowania.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR57",
+      "description": "Brak miejsca podczas importu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR58",
+      "description": "Uszkodzona baza bez resetu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR59",
+      "description": "Awaryjne przejęcie utraconego urządzenia.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR60",
+      "description": "Różnica gotówki blokuje finanse.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR61",
+      "description": "Migracja pojedynczego schematu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR62",
+      "description": "Migracja kilku schematów.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR63",
+      "description": "Migracja starszego backupu tymczasowo.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR64",
+      "description": "Nowszy nieobsługiwany schemat odrzucony.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR65",
+      "description": "Migracja bez aktualnego backupu zablokowana.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR66",
+      "description": "Inna karta blokuje versionchange.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR67",
+      "description": "Awaria przed commit migracji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR68",
+      "description": "Awaria po commit migracji.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR69",
+      "description": "Niezgodność salda pojedynczego gracza.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR70",
+      "description": "Niekompletne zasoby PWA.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR71",
+      "description": "Stary kod nie otwiera nowego schematu do zapisu.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "TR72",
+      "description": "RPO/RTO na iPadOS, iOS i Android.",
+      "source": "docs/07-test-plan.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC01",
+      "description": "UUID poprawny.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC02",
+      "description": "UUID błędny.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC03",
+      "description": "Kwota ułamkowa.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC04",
+      "description": "Overflow.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC05",
+      "description": "Nominał 4.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC06",
+      "description": "Nominał 5.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC07",
+      "description": "Nominał 10000.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC08",
+      "description": "Nominał 10001.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC09",
+      "description": "Data.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC10",
+      "description": "UTC.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC11",
+      "description": "Enum.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC12",
+      "description": "Coercion.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC13",
+      "description": "19 schematów.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC14",
+      "description": "Brak pola.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC15",
+      "description": "Nieznane pole.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC16",
+      "description": "Unikalność nazw.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC17",
+      "description": "Archiwizacja z saldem.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC18",
+      "description": "accountKey.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC19",
+      "description": "Ponowny wybór.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC20",
+      "description": "Pozycja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC21",
+      "description": "activeSlot.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC22",
+      "description": "reversalKey.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC23",
+      "description": "Klucz ustawień.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC24",
+      "description": "Numer anulowany.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC25",
+      "description": "Wpisowe.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC26",
+      "description": "Rezerwa.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC27",
+      "description": "Nadwyżka.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC28",
+      "description": "Rebuy gotówką.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC29",
+      "description": "Rebuy rezerwą.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC30",
+      "description": "Zakaz dowolnych pozycji.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC31",
+      "description": "Plan kontra actual.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC32",
+      "description": "Bilans.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC33",
+      "description": "Migawka.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC34",
+      "description": "Niezgodność księgi.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC35",
+      "description": "Historia null.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC36",
+      "description": "Kompletność.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC37",
+      "description": "Brak koloru.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC38",
+      "description": "Różnica kolorów.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC39",
+      "description": "Szkic korekty.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC40",
+      "description": "Korekta bez duplikacji.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC41",
+      "description": "PREPARED.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC42",
+      "description": "Mutacja planu.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC43",
+      "description": "Null kontra zero.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC44",
+      "description": "Częściowy rebuy.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC45",
+      "description": "Częściowa wypłata.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC46",
+      "description": "Drugi zamiar.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC47",
+      "description": "Stara rewizja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC48",
+      "description": "Obserwacje.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC49",
+      "description": "Nowa generacja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC50",
+      "description": "Łańcuch audytu.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC51",
+      "description": "Mutacja audytu.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC52",
+      "description": "Anulowanie.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC53",
+      "description": "Manifest.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "NC54",
+      "description": "Brak tabeli.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC55",
+      "description": "Nadmiar tabeli.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC56",
+      "description": "Hash tabeli.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "RETIRE"
+    },
+    {
+      "id": "NC57",
+      "description": "snapshotHash.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "NC58",
+      "description": "recoveryStateHash.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "NC59",
+      "description": "Szkic unieważnia.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "NC60",
+      "description": "Motyw nie unieważnia.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "NC61",
+      "description": "VERIFIED nie unieważnia.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REWRITE"
+    },
+    {
+      "id": "NC62",
+      "description": "Limit pliku.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC63",
+      "description": "Limit dekompresji.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "RETIRE"
+    },
+    {
+      "id": "NC64",
+      "description": "Nieznana wersja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC65",
+      "description": "Podpis.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "NC66",
+      "description": "Zmiana payloadu.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "NC67",
+      "description": "Zły cel.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "NC68",
+      "description": "Brak RETIRED.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "REVIEW_28B"
+    },
+    {
+      "id": "NC69",
+      "description": "START.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC70",
+      "description": "REBUY.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC71",
+      "description": "Wersja solvera.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC72",
+      "description": "64 KiB.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC73",
+      "description": "inputHash.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC74",
+      "description": "Ułamek.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC75",
+      "description": "Wektor P0–P7.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC76",
+      "description": "Fałszywy dowód.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC77",
+      "description": "Stary requestId.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC78",
+      "description": "Checkpoint.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC79",
+      "description": "Limit prób.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC80",
+      "description": "Plan inny niż walidowany.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC81",
+      "description": "Kontekst projekcji.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC82",
+      "description": "Stara generacja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC83",
+      "description": "Duży agregat.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC84",
+      "description": "Zero mianownika.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC85",
+      "description": "Zaokrąglenie.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC86",
+      "description": "Ranking.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC87",
+      "description": "Niepełne okno.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC88",
+      "description": "Pseudonimizacja.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC89",
+      "description": "Kolejność kluczy.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC90",
+      "description": "Kolejność rekordów.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC91",
+      "description": "Kolejność biznesowa.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC92",
+      "description": "Duplikaty JSON.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC93",
+      "description": "Unicode.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC94",
+      "description": "Głębokość.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC95",
+      "description": "Domeny hashy.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    },
+    {
+      "id": "NC96",
+      "description": "CAS głowy audytu.",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "status": "SPECIFIED",
+      "proposedDisposition": "KEEP"
+    }
+  ]
+}

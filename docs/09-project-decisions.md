@@ -514,3 +514,7 @@ Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logic
 - DEC-446: backupId jawne null przed utworzeniem zweryfikowanego backupu transferowego.
 - DEC-447: CapacityPreflightV1 przed operacją fizyczną z uwzględnieniem rozliczenia i recovery.
 - DEC-448: Siedem pakietów 27G bez rozszerzania funkcjonalności i katalogu testów.
+
+## DEC-449 – Home Edition
+- DEC-449: Wariant B – Domowy bezpieczny: minimalizacja złożoności technicznej przy zachowaniu integralności finansowej, bezpieczeństwa operacyjnego, odporności na awarie i funkcjonalności użytkowych.
+Poprzedni niezatwierdzony pakiet propozycji 27G.3 wycofany. Szczegóły 28A: [30](30-home-backup-and-restore.md), do zatwierdzenia.

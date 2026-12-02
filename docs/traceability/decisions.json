@@ -2242,6 +2242,11 @@
       "id": "DEC-448",
       "text": "Siedem pakietów 27G bez rozszerzania funkcjonalności i katalogu testów.",
       "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-449",
+      "text": "Wariant B – Domowy bezpieczny: minimalizacja złożoności technicznej przy zachowaniu integralności finansowej, bezpieczeństwa operacyjnego, odporności na awarie i funkcjonalności użytkowych.",
+      "source": "docs/09-project-decisions.md"
     }
   ]
 }
