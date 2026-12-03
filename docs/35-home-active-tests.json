@@ -5244,5 +5244,105 @@
       "scenario": "S30",
       "source": "docs/12-regression-tests.md"
     }
-  ]
+  ],
+  "activeAcceptanceRefinements": {
+    "source": "docs/traceability/g1-final-results.json",
+    "precedence": "Oczekiwania tych wariantów obowiązują względem wcześniejszych sprzecznych oczekiwań ARCH-SIMPLIFY-05B. Bazowe 30 wpisów zachowuje historię. Pozostałe warunki scenariuszy obowiązują.",
+    "scenarios": {
+      "S08": {
+        "scope": "ACTIVE",
+        "decisionRefs": [
+          "DEC-573"
+        ],
+        "contracts": [
+          "docs/64-final-03-approved-cash-and-process-contracts.md",
+          "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+        ],
+        "expected": [
+          "Rzeczywisty poprzednik, właściciel, kwota i kierunek pozwalają na legalne odwrócenie i poprawny nowy zapis; poprzednia historia pozostaje.",
+          "CR04 bez intentu odmawia przed zapisem, także dla podanej kwoty, daty, opisu i ponownie nadanego factId. Księga, B/R/T i blokada pozostają; brak fizycznej wypłaty."
+        ],
+        "productionAcceptance": "NOT_EXECUTED"
+      },
+      "S10": {
+        "scope": "ACTIVE",
+        "decisionRefs": [
+          "DEC-573"
+        ],
+        "contracts": [
+          "docs/64-final-03-approved-cash-and-process-contracts.md",
+          "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+        ],
+        "expected": [
+          "Przerwanie po potwierdzonym fizycznym skutku wznawia wcześniej utrwalony intent wraz z obserwacją. Rozliczyć dokładnie potwierdzoną część raz, bez powtórzenia fizycznej wypłaty.",
+          "Brak śladu albo UNKNOWN utrzymuje recovery i blokadę. CR04 nie zastępuje źródłowego intentu."
+        ],
+        "productionAcceptance": "NOT_EXECUTED"
+      },
+      "S11": {
+        "scope": "ACTIVE",
+        "decisionRefs": [
+          "DEC-573",
+          "DEC-574"
+        ],
+        "contracts": [
+          "docs/64-final-03-approved-cash-and-process-contracts.md",
+          "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+          "docs/31-home-device-transfer.md"
+        ],
+        "expected": [
+          "Ten sam klucz zakończonego recovery lub samego przejęcia EMERGENCY odtwarza istniejący receipt. Sprawdzić jeden commit skutku i jeden import.",
+          "Ponowienie CR04 bez intentu albo EMERGENCY ACTIVATE po odmowie również odmawia. Nie powstaje receipt zatwierdzenia, nie ma ruchu gotówki ani zmiany authority."
+        ],
+        "productionAcceptance": "NOT_EXECUTED"
+      },
+      "S14": {
+        "scope": "ACTIVE",
+        "decisionRefs": [
+          "DEC-573",
+          "DEC-574"
+        ],
+        "contracts": [
+          "docs/64-final-03-approved-cash-and-process-contracts.md",
+          "docs/31-home-device-transfer.md",
+          "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+        ],
+        "expected": [
+          "Niepasujący właściciel, kierunek, generacja, powtórny fakt lub niewystarczający ślad odmawiają skutku bez usunięcia historii, resetu i zwolnienia blokady.",
+          "Poprawna struktura żądania EMERGENCY ACTIVATE nie wystarcza do przejścia bramy DEC-574."
+        ],
+        "productionAcceptance": "NOT_EXECUTED"
+      },
+      "S24": {
+        "scope": "LIMITED_BY_DEC_574",
+        "decisionRefs": [
+          "DEC-574"
+        ],
+        "contracts": [
+          "docs/31-home-device-transfer.md",
+          "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+        ],
+        "expected": [
+          "Poprawna EXTERNAL i jawne potwierdzenia pozwalają przejąć dane do RECOVERY_PENDING. Zgodne kontrole fizyczne także po restarcie nie pozwalają uruchomić finansów, gdy obecne wejścia nie rozstrzygają zobowiązań każdej osoby od punktu kopii.",
+          "Warunkowa aktywacja opisana w 05B nie ma dopuszczalnego wejścia w obecnej bazie. Próba ACTIVATE wykazuje odmowę przed PREPARE, bez DEVICE_ACTIVATED, receipt zatwierdzenia i zmiany danych."
+        ],
+        "productionAcceptance": "NOT_EXECUTED"
+      },
+      "S25": {
+        "scope": "ACTIVE",
+        "decisionRefs": [
+          "DEC-574"
+        ],
+        "contracts": [
+          "docs/31-home-device-transfer.md",
+          "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+        ],
+        "expected": [
+          "Dwie sytuacje o równych sumach i kolorach, ale z innymi wierzycielami, pozostają nieodróżnialne dla samych kontroli i kopii. Utrzymać RECOVERY_PENDING nawet po ponowieniu lub restarcie.",
+          "Nie pojawia się wypłata, zerowanie, rekonstrukcja, nowy zapis księgi ani automatyczna aktywacja."
+        ],
+        "productionAcceptance": "NOT_EXECUTED"
+      }
+    }
+  }
 }

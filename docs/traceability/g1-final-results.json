@@ -1,0 +1,193 @@
+{
+  "formatVersion": 1,
+  "scope": "G1-FINAL-CLOSE",
+  "report": "docs/83-g1-final-close.md",
+  "baselineHead": "59849e3a759d9fdf12614d6406eb1b434833f514",
+  "mainAtStart": "f450589e38cded0d6207e018f398998b6d8537fc",
+  "newDecisionIds": [
+    "DEC-573",
+    "DEC-574"
+  ],
+  "recommendation": "READY",
+  "g1RecordedStatus": "BLOCKED",
+  "ownerAcceptance": "PENDING",
+  "implementationAuthorization": "NOT_GRANTED",
+  "g2": "NOT_EVALUATED",
+  "blockers": [
+    {
+      "id": "CR04",
+      "decision": "DEC-573",
+      "projectStatus": "RESOLVED_BY_APPROVED_REFUSAL_WITHOUT_INTENT",
+      "contracts": [
+        "docs/64-final-03-approved-cash-and-process-contracts.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "acceptedExistingSources": [
+        "LEDGER_TRANSACTION i właściwy GAME_REVISION dla legalnej korekty z rzeczywistym poprzednikiem",
+        "OPERATION_INTENT i właściwa PHYSICAL_OBSERVATION dla dotychczasowego recovery (CR02)"
+      ],
+      "positiveCR04WithoutIntent": "DISABLED_ON_CURRENT_CONTRACTS",
+      "refusal": "Bez zmian księgi, historii, B/R/T i blokady. Bez ponownej wypłaty.",
+      "g2": "NOT_EXECUTED"
+    },
+    {
+      "id": "EMERGENCY_ACTIVATE",
+      "decision": "DEC-574",
+      "projectStatus": "RESOLVED_BY_APPROVED_RETENTION_OF_RECOVERY_PENDING",
+      "contracts": [
+        "docs/31-home-device-transfer.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/58-p1-final-approved-contracts.md"
+      ],
+      "existingSources": [
+        "EXTERNAL potwierdza punkt kopii",
+        "cashReconciliationId i chipInventoryId potwierdzają bieżące kontrole fizyczne",
+        "RecoveryAuthorityBinding i aktywny kontekst potwierdzają pochodzenie, generację i snapshot"
+      ],
+      "sufficientSourceForCurrentIndividualLiabilities": "NONE_ON_CURRENT_CONTRACTS",
+      "refusal": "Przed PREPARE. Nadal RECOVERY_PENDING, bez zmian księgi, authority, B/R/T i bez zatwierdzonego receipt aktywacji.",
+      "g2": "NOT_EXECUTED"
+    }
+  ],
+  "catalog": {
+    "path": "docs/35-home-active-tests.json",
+    "property": "activeAcceptanceRefinements.scenarios",
+    "scenarioCount": 30,
+    "affectedScenarioIds": [
+      "S08",
+      "S10",
+      "S11",
+      "S14",
+      "S24",
+      "S25"
+    ],
+    "v4Regressions": 17
+  },
+  "historicalEvidence": {
+    "scope": "HISTORICAL_MODEL_EVIDENCE",
+    "matrix": "docs/traceability/arch-simplify-05c-results.json",
+    "counts": {
+      "FAIL": 0,
+      "PASS": 735,
+      "SKIP": 0
+    },
+    "cr04TestLimitedToBookingShape": "test_r13_finance.FinanceTests.test_cash_control_reconstructs_real_withdrawal_without_physical_cash_out",
+    "emergencyTestLimitedToPendingTakeover": "test_arch_simplify_03.ArchitectureTests.test_dec563_emergency_requires_real_confirmation_and_keeps_finances_locked"
+  },
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Ścisłe typy, V0–V6 i odmowy CR04/EMERGENCY są określone.",
+      "beforeG2": "Wykonać walidację zależności, inwariantów finansowych i odczytu trwałych dowodów."
+    },
+    {
+      "id": "GAP-002",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Granice transakcji, CAS, receipt i ochrona authority są określone.",
+      "beforeG2": "Wykonać próby atomowości, awarii między magazynami, retry i wycofania źródła."
+    },
+    {
+      "id": "GAP-003",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Wejście NONE/SHA-256 określone.",
+      "beforeG2": "Wykonać niezależne wektory parsera, bajtów i projekcji."
+    },
+    {
+      "id": "GAP-004",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Zdefiniowano zastosowanie generatora do prób generatywnych.",
+      "beforeG2": "Sprawdzić wektory PCG32 przed użyciem."
+    },
+    {
+      "id": "GAP-005",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Plan fixture i oczekiwania krytyczne istnieją.",
+      "beforeG2": "Dostarczyć brakujące dane i niezależne oczekiwania przed testami modułów."
+    },
+    {
+      "id": "GAP-006",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Niezależne rachunki i GOLDEN zachowane.",
+      "beforeG2": "Zweryfikować niezależnie GOLDEN i krytyczne wyniki."
+    },
+    {
+      "id": "GAP-007",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Indywidualne decyzje, G1-REVIEW i rozstrzygnięcia mają ślad.",
+      "beforeG2": "Weryfikować kandydatów RTM i łączyć powiązania z właściwymi wykonaniami."
+    },
+    {
+      "id": "GAP-008",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Katalog 30 scenariuszy i doprecyzowanie S08, S10, S11, S14, S24, S25 dostępne.",
+      "beforeG2": "Wykonać scenariusze i wymagane warianty."
+    },
+    {
+      "id": "GAP-009",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Krytyczne bramy i precedencja DEC-573/574 są uzgodnione.",
+      "beforeG2": "Przeprowadzić przegląd zgodności kodu i niezależny audyt."
+    },
+    {
+      "id": "GAP-010",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Plan, zależności i warunki odbioru zdefiniowane w 05C.",
+      "beforeG2": "Realizacja po akceptacji G1 i osobnej zgodzie na kod."
+    },
+    {
+      "id": "GAP-011",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "CAP-01–05 określają konserwatywną rezerwę, odmowę i ochronę przyjętej operacji.",
+      "beforeG2": "Pomiary urządzenia CAP-06, quota, awarie i S26–S28."
+    },
+    {
+      "id": "GAP-012",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Normatywny rozdział TEST/PROD jest określony.",
+      "beforeG2": "Zweryfikować host, oddzielne originy, bazy i Service Worker przed odbiorem."
+    },
+    {
+      "id": "GAP-013",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Rozdzielono oczekiwania aktywne i historyczne w sześciu dotkniętych scenariuszach.",
+      "beforeG2": "Sprawdzić pozostałe semantyczne powiązania i dowody według modułów."
+    },
+    {
+      "id": "GAP-014",
+      "status": "OPEN",
+      "remainingG1Blocker": false,
+      "design": "Zachowano przypisania 17 regresji v4 i plan.",
+      "beforeG2": "Wykonać regresje i zweryfikować dane referencyjne na aplikacji."
+    }
+  ],
+  "g2Evidence": [
+    "S01–S30 i 17 regresji v4",
+    "Trwałość B06, IndexedDB/Dexie, Web Locks i magazyn plików",
+    "TRANSFER, awarie, quota i docelowe urządzenie",
+    "PWA, niezależny audyt, 95% linii krytycznych domen, wszystkie krytyczne gałęzie i zero Critical/High"
+  ],
+  "validation": {
+    "catalog": "python tools/spec-validation/validate.py --check-catalog",
+    "regression": "python tools/spec-validation/validate.py --verify-artifacts",
+    "executedRegression": null
+  },
+  "otherStatuses": {
+    "FINAL-05": "OPEN",
+    "B06": "OPEN",
+    "R1.4E": "PAUSED"
+  }
+}

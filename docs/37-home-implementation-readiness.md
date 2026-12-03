@@ -1,8 +1,8 @@
 # 37 — Gotowość Home Edition
 
-Obowiązują DEC-566–572. **G1 BLOCKED.** [Katalog 30 scenariuszy i zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md) · [Ocena 05C i plan implementacji](81c-arch-simplify-05c-consolidation.md)
+Obowiązują DEC-566–574. **G1 BLOCKED.** [Katalog 30 scenariuszy i zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md) · [Ocena 05C i plan implementacji](81c-arch-simplify-05c-consolidation.md)
 
-[G1-REVIEW](82-g1-review.md) ocenia pozostałe krytyczne warunki przed kodem oraz przypisuje dowody rzeczywistej technologii do implementacji i G2.
+[G1-FINAL-CLOSE](83-g1-final-close.md) zamyka warunki projektowe CR04 i EMERGENCY zgodnie z DEC-573/574. Rekomendacja to **READY**. Zapisany status G1 BLOCKED oczekuje akceptacji właściciela. [G1-REVIEW](82-g1-review.md) dokumentuje stan sprzed tych decyzji.
 
 ## G1 — IMPLEMENTATION READY
 
@@ -14,7 +14,7 @@ Wykonać 30 nadrzędnych scenariuszy z wariantami, asercjami i dodatkowymi testa
 
 ## GAP i realizacja
 
-Statusy 14 GAP pozostają w rejestrze. Macierz 05C odróżnia ich pozostałe warunki G1 od dowodów wykonywanych podczas implementacji i w G2. Katalog wcześniejszych modeli, wyniki i etykiety pozostają w historii. [Rejestr GAP](traceability/gaps.json) · [Macierz 05C](traceability/arch-simplify-05c-results.json)
+Statusy 14 GAP pozostają w rejestrze. [Macierz G1-FINAL-CLOSE](traceability/g1-final-results.json) rozdziela ustalone warunki projektu od dowodów wykonywanych podczas implementacji i przed G2. Katalog wcześniejszych modeli, wyniki i etykiety pozostają w historii. [Rejestr GAP](traceability/gaps.json) · [Macierz 05C](traceability/arch-simplify-05c-results.json)
 
 ## Historyczne przeglądy gotowości
 

@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 572,
+  "count": 574,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -7842,6 +7842,62 @@
       "affectedDecisionsInScope": [
         "DEC-457",
         "DEC-560"
+      ]
+    },
+    {
+      "decisionId": "DEC-573",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-REC",
+      "candidateTestFamilies": [],
+      "requirementRefs": [
+        "REQ-FIN-007",
+        "REQ-FIN-011",
+        "REQ-FIN-014"
+      ],
+      "supersededBy": [],
+      "supersedesInScope": [
+        "Dodatnia ścieżka CR04 bez intentu przy braku kontraktowego źródła tożsamości i nierozliczenia faktu."
+      ],
+      "consolidationRef": "docs/83-g1-final-close.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S08",
+        "S10",
+        "S11",
+        "S14"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-551",
+        "DEC-556",
+        "DEC-562"
+      ]
+    },
+    {
+      "decisionId": "DEC-574",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-TR",
+      "candidateTestFamilies": [],
+      "requirementRefs": [
+        "REQ-HOM-TR"
+      ],
+      "supersededBy": [],
+      "supersedesInScope": [
+        "Dopuszczenie aktywacji EMERGENCY na podstawie samego przejęcia, kontroli fizycznych i potwierdzeń operatora."
+      ],
+      "consolidationRef": "docs/83-g1-final-close.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S11",
+        "S14",
+        "S24",
+        "S25"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-548",
+        "DEC-556",
+        "DEC-563"
       ]
     }
   ]

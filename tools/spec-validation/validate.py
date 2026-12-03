@@ -61,11 +61,29 @@ def check_catalog(matrix):
         raise ValueError("Missing or repeated v4 regression")
     if not all(row["scenario"] in ids for row in catalog["v4Regressions"]):
         raise ValueError("Unknown v4 acceptance scenario")
+    final_review = read(ROOT / "docs/traceability/g1-final-results.json")
     registry = read(ROOT / "docs/traceability/decisions.json")["decisions"]
-    if {r["id"] for r in registry} != {r["id"] for r in matrix["decisions"]}:
+    active_ids = {row["id"] for row in registry}
+    final_ids = set(final_review["newDecisionIds"])
+    historical_ids = {row["id"] for row in matrix["decisions"]}
+    if (len(registry) != len(active_ids) or historical_ids & final_ids or active_ids != historical_ids | final_ids
+        or {row["id"] for row in registry if row["id"] in final_ids and row["status"] == "APPROVED"} != final_ids):
         raise ValueError("Decision assessment is incomplete")
+    home_index = read(ROOT / "docs/traceability/decision-home-index.json")
+    index_statuses = {row["decisionId"]: row["status"] for row in home_index["decisions"]}
+    if (len(active_ids) != len(home_index["decisions"]) or home_index["count"] != len(active_ids)
+        or index_statuses != {row["id"]: row["status"] for row in registry}):
+        raise ValueError("Decision index differs from the registry")
+    refinements = catalog["activeAcceptanceRefinements"]["scenarios"]
+    if (set(refinements) != set(final_review["catalog"]["affectedScenarioIds"])
+        or not set(refinements) <= ids
+        or {decision for row in refinements.values() for decision in row["decisionRefs"]} != final_ids
+        or any(not row["expected"] or row["productionAcceptance"] != "NOT_EXECUTED" for row in refinements.values())):
+        raise ValueError("Invalid acceptance refinements")
     gaps = read(ROOT / "docs/traceability/gaps.json")["gaps"]
-    if {r["id"]: r["status"] for r in gaps} != {r["id"]: r["assessment"] for r in matrix["gaps"]}:
+    gap_statuses = {row["id"]: row["status"] for row in gaps}
+    if (gap_statuses != {row["id"]: row["assessment"] for row in matrix["gaps"]}
+        or gap_statuses != {row["id"]: row["status"] for row in final_review["gaps"]}):
         raise ValueError("Gap assessment differs from the registry")
 
 

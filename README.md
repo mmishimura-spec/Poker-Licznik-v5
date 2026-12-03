@@ -6,12 +6,12 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 - [Hierarchia specyfikacji i blokery](docs/36-home-consolidation.md)
 - [Instrukcje Codex](AGENTS.md)
 - [Decyzje i statusy](docs/traceability/decisions.json)
-- [30 nadrzędnych scenariuszy odbioru](docs/81b-arch-simplify-05b-validation-simplification.md#katalog-30-scenariuszy)
+- [Aktywne oczekiwania 30 scenariuszy odbioru](docs/35-home-active-tests.json)
 - [Dotychczasowy katalog testów](docs/35-home-active-tests.json)
 - [RTM](docs/18-requirements-traceability-matrix.md)
 - [Luki](docs/traceability/gaps.json)
 
-572 wpisy w rejestrze decyzji, 19 tabel (DEC-518), 24 typy audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 3+1+2 w pełnym JSON NONE + SHA-256. Transfer używa jednego zamrożonego pliku. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
+574 wpisy w rejestrze decyzji, 19 tabel (DEC-518), 24 typy audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 3+1+2 w pełnym JSON NONE + SHA-256. Transfer używa jednego zamrożonego pliku. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
 
 
 **Historyczna DEC-553** szczegółowo opisana w [66](docs/66-final-04-approved-funding-reconstruction.md) została zastąpiona przez DEC-562. Obowiązuje zakaz nowego finansowania bez wcześniejszego trwałego intentu.
@@ -33,3 +33,5 @@ DEC-565 B APPROVED (2026-12-03). [Raport ARCH-SIMPLIFY-04B](docs/79-arch-simplif
 
 
 DEC-566–572 APPROVED (2026-12-03). [Raport ARCH-SIMPLIFY-05B](docs/81b-arch-simplify-05b-validation-simplification.md) przyjmuje 30 scenariuszy, CAP-01–06 oraz dwie bramy. Wyniki końcowej konsolidacji i pozostałe warunki G1 opisuje [raport ARCH-SIMPLIFY-05C](docs/81c-arch-simplify-05c-consolidation.md). G1 oznacza gotowość do implementacji po osobnej zgodzie właściciela. G2 oznacza gotowość produkcyjną po testach aplikacji i przed odrębną zgodą na publikację. **R1.4E PAUSED · B06 OPEN · FINAL-05 OPEN · G1 BLOCKED.**
+
+DEC-573 i DEC-574 B APPROVED. [G1-FINAL-CLOSE](docs/83-g1-final-close.md) rekomenduje **READY** do decyzji właściciela. Zapisany status **G1 BLOCKED** obowiązuje do jego akceptacji. Rozpoczęcie implementacji wymaga odrębnej zgody.

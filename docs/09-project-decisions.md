@@ -852,3 +852,13 @@ DEC-566–572 są APPROVED. Źródłem zatwierdzenia jest zlecenie właściciela
 
 ### DEC-572 — Backup 3+1+2
 - DEC-572: Zachować trzy rotowane lokalne kopie operacyjne, jedną niezależną lokalną kopię ostatniej rozliczonej gry poza rotacją operacyjną i dwie zewnętrzne. Każda zawiera pełny obraz bazy w JSON NONE z SHA-256. Poprawną kopię zastępować dopiero po trwałym zapisie i weryfikacji nowej. Rutynowy eksport zewnętrzny wyłącznie po rozliczeniu, z zachowanym zaleceniem po korekcie finansowej i obowiązkiem aktualnych kopii przed migracją lub transferem. Bez harmonogramów, przypomnień i konfiguracji retencji. Zachować DEC-565 i wszystkie blokady finansowe. Stosować tabelę DEC-560 po zmianie DEC-572 opisaną w dokumencie 30.
+
+## G1-FINAL-CLOSE — zatwierdzenie właściciela 2026-12-03
+
+DEC-573 i DEC-574 są APPROVED. Źródłem zatwierdzenia jest zlecenie właściciela G1-FINAL-CLOSE. [Wynik przeglądu kontraktów](83-g1-final-close.md).
+
+### DEC-573 — Pominięta operacja kasowa
+- DEC-573: Wariant B. Zachować legalną korektę istniejącego zapisu z jednoznacznym poprzednikiem i recovery wcześniejszego trwałego intentu. CR04 dopuszczalny tylko wtedy, gdy istniejący wiarygodny dowód jednoznacznie ustala rzeczywiste zdarzenie, właściciela, kwotę i kierunek oraz wyklucza wcześniejsze rozliczenie tego samego faktu. Sama deklaracja, kwota, data, opis lub nowy identyfikator nie wystarczają. Jeżeli istniejące kontrakty nie zapewniają takiego dowodu, wycofać dodatnią ścieżkę CR04 bez intentu. Przy braku dowodu zachować dane i blokadę finansową; nie ponawiać fizycznej wypłaty. Bez dodatkowego rejestru dowodów i nowej funkcjonalności. Doprecyzowuje DEC-551, DEC-556 i DEC-562.
+
+### DEC-574 — Aktywacja po EMERGENCY
+- DEC-574: Wariant B. Po zweryfikowaniu kopii EXTERNAL i spełnieniu dotychczasowych warunków awaryjnego przejęcia aktywację dopuścić wyłącznie na podstawie wiarygodnych dowodów braku późniejszych skutków finansowych albo pełnej zgodności aktualnych zobowiązań każdej osoby z odtworzoną księgą. Wymaga aktualnej kontroli gotówki i wszystkich kolorów żetonów oraz trwałego powiązania dowodów z aktywacją, docelową generacją i właściwym stanem bazy. Agregaty, checksum, data kopii i deklaracja operatora nie wystarczają. Jeżeli istniejące kontrakty nie zapewniają rozstrzygalnego dowodu kompletności zobowiązań, zachować RECOVERY_PENDING i blokadę finansową. Bez rekonstrukcji utraconej historii, nowych rejestrów i uznawania spornych roszczeń. Doprecyzowuje DEC-548, DEC-556 i DEC-563.
