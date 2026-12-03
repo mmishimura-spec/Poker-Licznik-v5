@@ -3782,6 +3782,24 @@
       "text": "Wariant B. Właściciel potwierdza, że wcześniejsze projektowane kształty trwałych rekordów Poker Licznik v5 nie były wykorzystywane do zapisu danych wymagających zachowania lub migracji. Pierwszy kompletny i zatwierdzony zestaw formalnych kontraktów v5 stanowi bazową wersję trwałego modelu danych. Wcześniejsze wersje dokumentacji są historią projektową, a nie automatycznie wspieranymi wersjami trwałych danych. Nie tworzy się adapterów, deskryptorów migracji ani fikcyjnych rekordów historii migracji dla niewdrożonych formatów. Zachować wszystkie obowiązujące bramy wersji, ścisłą walidację V0–V6, kontrolę zgodności backupów oraz mechanizmy przyszłych migracji, aktualizacji i rollbacku. Nieznane i niewspierane wersje danych podlegają odrzuceniu bez automatycznego resetu, niejawnej konwersji lub nadpisania. Zachować historię dokumentacji, decyzji, testów oraz zatwierdzone zasady historycznego bootstrapu i regresji v4. Jeżeli zostanie ujawniony rzeczywisty wcześniejszy format danych wymagający zachowania, jego obsługa wymaga odrębnego zatwierdzonego kontraktu migracyjnego. Bez rozszerzania funkcjonalności biznesowej.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
+    },
+    {
+      "id": "DEC-556",
+      "text": "Wariant B. Każdy dowód wymagany do ponownej walidacji zatwierdzonej operacji musi stanowić część trwałego modelu danych, być zapisany atomowo z operacją i zachować niezmienność zgodną z historią. Restart, backup w jednym pliku, restore i transfer urządzenia muszą umożliwiać pełną ponowną walidację bez ulotnego kontekstu poprzedniego procesu. Niezależny orakl testowy nie stanowi źródła danych produkcyjnych. Brak wymaganego dowodu oznacza odmowę i zachowanie obowiązujących blokad. Uwzględnić DEC-547 i DEC-555. Bez nowych tabel, poleceń, akcji audytowych i rozszerzania funkcjonalności biznesowej.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-557",
+      "text": "Wariant B. Każdy fakt wykorzystany do rekonstrukcji finansowania zgodnie z DEC-553 musi posiadać trwałe, zweryfikowane powiązanie z dowodem rzeczywistego zdarzenia. Wymagane są identyfikacja źródła dowodu, zakres jego obowiązywania, powiązanie z finansowaniem oraz kontrola ponownego użycia w zachowanej gałęzi historii. Sam nowy UUID, zgodność kwoty, czas wprowadzenia rekordu, niezweryfikowana deklaracja operatora ani zgodność końcowego salda nie stanowią wystarczającego dowodu. Jeżeli nie istnieje wiarygodna podstawa dowodowa, rekonstrukcja jest niedopuszczalna. Zapis poświadczenia nie tworzy sam w sobie dowodu rzeczywistego zdarzenia. Zachować DEC-553, DEC-554 i DEC-556 oraz istniejące zasady recovery.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-558",
+      "text": "Wariant B. Każda nieplanowana wymiana żetonów dopuszczona podczas recovery musi posiadać trwałe powiązanie wszystkich obserwowanych faktów należących do tej konkretnej wymiany. Zachować zgodność wartości każdej wymiany, właściciela, wersji zestawu żetonów, sesji i obserwacji fizycznych. Grupowanie nie może być generowane retrospektywnie na podstawie matematycznego dopasowania kwot. Przy niewystarczającym dowodzie zachować recovery i wymagane blokady. Zachować DEC-111, DEC-113, DEC-534, DEC-550 i DEC-556.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }
