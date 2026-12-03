@@ -7,7 +7,6 @@ import random
 import subprocess
 import unittest
 
-from cryptography.exceptions import InvalidTag
 
 from backup import read_snapshot
 from capacity import (
