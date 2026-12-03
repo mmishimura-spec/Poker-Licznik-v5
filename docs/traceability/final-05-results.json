@@ -8429,7 +8429,7 @@
   "g1": "BLOCKED",
   "gaps": [
     {
-      "assessment": "R1.2 dodaje dowody V0–V6 oraz macierz DBI/NC-I. Pełne zależności historyczne, korekty, recovery i CAS pozostają otwarte.",
+      "assessment": "R1.2 udokumentował V0–V6 i DBI/NC-I. R1.3 dodał finansowe dowody księgi, przypisań i korekt. Pełne zależności partii mieszanych, historii, recovery i CAS pozostają otwarte.",
       "id": "GAP-001",
       "status": "OPEN"
     },
@@ -14200,6 +14200,98 @@
     },
     {
       "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_booked_funding_has_actual_pool_credit_cash_gross_and_issue"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_cancelled_compensation_preserves_gross_and_funding_identity"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_cash_control_reconstructs_real_withdrawal_without_physical_cash_out"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_chip_limit_is_shared_across_versions_of_same_colour"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_corrected_chip_cut_uses_reversed_returns_and_same_value_recovery"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_correction_blocks_later_game_and_dependent_reserve_posting"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_correction_cannot_use_unproven_non_reversal_chip_movement"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_domain_rejects_cross_account_booking_in_a_complete_retained_image"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_exact_balance_limits_at_database_entry"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_exchange_value_and_journal_provenance"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_facts_cannot_be_substituted_across_observations"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_full_commit_cannot_book_a_different_plan_under_same_id"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_inclusive_cash_limit_across_individually_valid_reserves"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_metadata_only_retains_financial_state_without_fictional_effects"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_movement_and_intent_membership_same_commit_and_owner"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_posting_patterns_enforce_account_and_cash_direction"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_record_correction_reverses_prior_payout_and_validates_replacement"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_same_cash_with_wrong_funding_or_reserve_owner_fails"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_settlement_rejects_movement_without_audited_return_and_wrong_commit"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_settlement_reserve_split_and_exact_colours"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_snapshot_rejects_an_existing_effect_from_another_session_or_revision"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_terminal_cash_and_chip_proofs_cover_exactly_selected_effects"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r13_finance.FinanceTests.test_wrong_owners_and_foreign_session_cannot_balance_away"
+    },
+    {
+      "status": "PASS",
       "test": "test_retained.RetainedTests.test_backup_measures_received_json_whitespace_and_unicode_inside_each_record"
     },
     {
@@ -14918,7 +15010,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 596
+    "PASS": 619
   },
   "versionGates": {
     "AuditEventV1": {

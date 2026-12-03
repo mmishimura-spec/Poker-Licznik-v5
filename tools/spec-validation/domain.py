@@ -14,6 +14,9 @@ from capacity import limit_errors, measure
 from coins import stock_errors
 from controls import cash_control_errors, chip_control_errors
 from funding import stored_funding_errors
+from effect_proofs import cash_control_booking_errors, terminal_effect_errors
+from finance import exchange_errors, funding_booking_errors, posting_errors, snapshot_booking_reference_errors
+from settlements import terminal_projection_errors
 from integrity import audit_continuity_errors, domain_hash, plan_hash, retained_settlement_errors, snapshot_projection_errors
 from record_links import nested_link_errors
 from versions import gate_error
@@ -456,6 +459,13 @@ def check_database(data, *, snapshot=False, local=None):
         yield ("V4", error)
     for error in stock_errors(data["chipMovements"], idx["chipMovements"]):
         yield ("V4", *error)
+    yield from posting_errors(data, idx)
+    yield from funding_booking_errors(data, idx)
+    yield from snapshot_booking_reference_errors(data, idx)
+    yield from exchange_errors(data, idx)
+    yield from terminal_effect_errors(data, idx)
+    yield from cash_control_booking_errors(data, idx)
+    yield from terminal_projection_errors(data, idx)
     for error in retained_count_errors(data, idx):
         yield ("V6", *error)
     for error in retained_settlement_errors(data, idx):

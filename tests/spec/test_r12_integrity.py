@@ -150,10 +150,11 @@ class IntegrityTests(unittest.TestCase):
         data, local = minimal_database()
         data["metadata"][0].update(businessRevision=4, technicalRevision=4, recoveryRevision=4)
         opening = data["ledgerTransactions"][0]
-        posting(data, 90, 2, -1000, kind="REVERSAL", original=opening["id"])
+        posting(data, 90, 2, -1000, kind="REVERSAL", original=opening["id"])["cashEffectType"] = "RECORD_CORRECTION"
         self.assertEqual(list(check_database(data, local=local)), [])
-        posting(data, 100, 3, -1)
-        posting(data, 110, 3, 1)
+        # Synthetic offsetting accounting entries isolate the atomic balance boundary.
+        for n, cents in ((100, -1), (110, 1)):
+            posting(data, n, 3, cents, kind="CORRECTION")["cashEffectType"] = "RECORD_CORRECTION"
         self.assertEqual(list(check_database(data, local=local)), [])
         data["ledgerTransactions"][-1]["businessRevision"] = 4
         self.assertRule(list(check_database(data, local=local)), "DBI-06")

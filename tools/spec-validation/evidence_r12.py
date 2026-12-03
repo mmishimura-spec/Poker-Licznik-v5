@@ -2,6 +2,8 @@
 
 from collections import Counter
 
+from evidence_r13 import PREFIX as R13, financial_evidence
+
 R12 = "test_r12_integrity.IntegrityTests.test_"
 DOMAIN = "test_domain.DomainTests.test_"
 ATOMIC = "test_atomicity.AtomicityTests.test_"
@@ -48,10 +50,10 @@ DBI = {
     9: ("V6", "domain.check_database", CARDS, "Jedna aktywna gra", "Druga aktywna gra", None, "DEC-150 DEC-159", ""),
     10: ("V6", "domain.check_database", ACTIVE, "Jeden szkic", "Dwa różne ID szkicu", None, "DEC-150 DEC-159", ""),
     11: ("V6", "domain.check_database", ACTIVE, "Jeden aktywny intent", "Dwa aktywne intenty", None, "DEC-150 DEC-157", ""),
-    12: ("V3", "domain.reference_errors; record_links.nested_link_errors; audit_relations.audit_relation_errors",
+    12: ("V3", "domain.reference_errors; record_links.nested_link_errors; finance.posting_errors; effect_proofs.terminal_effect_errors",
          R11_KEYS + "all_declared_nested_reference_paths_check_the_corresponding_table", "Istniejąca referencja w poprawnej tabeli",
          "Brak właściwego celu mimo ID w innej tabeli", None, "DEC-144 DEC-501 DEC-553 DEC-554",
-         "Brakuje pełnych dowodów zgodności kontekstu i wystąpienia dla każdej historycznej akcji i ścieżki recovery."),
+         "R1.3 wiąże finansowe FK z grą, właścicielem, rewizją, commitem i wybranym faktem. Pełne przypisania partii mieszanych i pozafinansowe FK pozostają otwarte."),
     13: ("V6", "domain.check_database", DOMAIN + "double_reversal_detected_even_with_distinct_sparse_keys",
          "Pojedyncze dokładne odwrócenie przechodzi w próbie finansowej", "Dwa odwrócenia pod różnymi kluczami",
          None, "DEC-149 DEC-159", ""),
@@ -65,10 +67,10 @@ DBI = {
     21: ("V2/V3", "domain.check_per_record; domain.reference_errors", REVISIONS, "Pierwsza rewizja bez poprzednika", "Samoodwołanie łamie monotoniczność", "Rewizja 1 bez poprzednika", "DEC-149 DEC-159", ""),
     22: ("V6", "domain.check_database", CANCEL, "Ponowne użycie numeru po anulowaniu", "Powtórzony numer aktywnej gry lub sessionId w próbach uzupełniających", None, "DEC-142 DEC-143", ""),
     23: ("V2/V6", "domain.check_per_record; domain.check_database", REVISIONS, "Historyczna migawka bez księgowań", "Identyfikator transakcji domieszany do historii", None, "DEC-256 DEC-542", ""),
-    24: ("V4/V6", "integrity.settlement_request_errors; integrity.retained_settlement_errors", SETTLEMENT,
+    24: ("V4/V6", "integrity.settlement_request_errors; settlements.terminal_projection_errors", SETTLEMENT,
          "Kolory i pula zgodne po zatwierdzonym ruchu", "Zamiana kolorów przy tej samej wartości lub brak zatwierdzonego ruchu",
          "Zerowa ilość koloru w pełnej liście", "DEC-111 DEC-532 DEC-534",
-         "Brakuje pełnej rekonstrukcji wszystkich dopuszczonych ścieżek korekty i powiązania każdego ruchu recovery z jego wybraną obserwacją."),
+         "Odtworzono początkowe rozliczenie i księgowe lub żetonowe korekty, w tym odwrócenie zwrotu. Nie wykazano pełnej semantyki wszystkich nieplanowanych ruchów recovery."),
     25: ("V5", "integrity.same_branch_write_errors", AUTHORITY, "Właściwy aktywny kontekst", "RETIRED blokuje nawet replay", None, "DEC-464 DEC-468 DEC-496", ""),
     26: ("V4/V5/V6", "domain.check_snapshot; integrity.same_branch_write_errors; integrity.startup_errors", SHAPE,
          "Właściwe TEST", "Oczekiwane PROD przy danych TEST", None, "DEC-158 DEC-496", ""),
@@ -148,8 +150,16 @@ CLOSURE_RULES = {
 }
 
 ADDITIONAL = {
+    "DBI-05": [R13 + "exact_balance_limits_at_database_entry"],
+    "DBI-06": [R13 + "exact_balance_limits_at_database_entry"],
+    "DBI-07": [R13 + "domain_rejects_cross_account_booking_in_a_complete_retained_image"],
+    "DBI-08": [R13 + "settlement_reserve_split_and_exact_colours"],
+    "DBI-24": [R13 + "settlement_reserve_split_and_exact_colours", R13 + "record_correction_reverses_prior_payout_and_validates_replacement",
+               R13 + "corrected_chip_cut_uses_reversed_returns_and_same_value_recovery"],
     "DBI-01": [R12 + "v6_empty_database_with_unassigned_local_is_distinct_from_missing_root"],
-    "DBI-12": [R12 + "audit_revision_cannot_substitute_other_existing_revision", COUNTS, INITIALIZATION],
+    "DBI-12": [R12 + "audit_revision_cannot_substitute_other_existing_revision", COUNTS, INITIALIZATION,
+               R13 + "terminal_cash_and_chip_proofs_cover_exactly_selected_effects",
+               R13 + "snapshot_rejects_an_existing_effect_from_another_session_or_revision"],
     "DBI-13": [MONEY],
     "DBI-22": [CARDS, RETAINED + "restored_branch_session_identity_never_reused"],
     "DBI-26": [AUTHORITY, DOMAIN + "snapshot_identity_no_local_fields_no_cross_environment_and_unknown_schema"],
@@ -173,7 +183,9 @@ LEVELS = {
     "V1": ("PASS", [SHAPE, VERSION_TEST], "Ścisła struktura. Pełny odrębny dowód 19 schematów w artefakcie R1.1."),
     "V2": ("PARTIAL", [CHIPS, REVISIONS, PLAN, HISTORY_BALANCE, STATEMENT], "Zależności pól z przykładowymi pełnymi testami. Pozostały kompletne projekcje kontrolne i historyczne."),
     "V3": ("PARTIAL", [DBI[12][2], NC[8][2], COUNTS], "Klucze i typowane referencje. Brakuje pełnych zależności historycznego kontekstu."),
-    "V4": ("PARTIAL", [MONEY, SETTLEMENT, STOCK], "Księga i żetony na zatwierdzonych obrazach. Pozostały ścieżki korekty i komplet dowodów recovery."),
+    "V4": ("PARTIAL", [MONEY, SETTLEMENT, STOCK, R13 + "posting_patterns_enforce_account_and_cash_direction",
+                       R13 + "corrected_chip_cut_uses_reversed_returns_and_same_value_recovery"],
+           "R1.3 rozszerza księgę, przypisania i korekty. Pozostały pełne dowody dopuszczalności partii mieszanych oraz recovery."),
     "V5": ("PARTIAL", [AUTHORITY, NC[13][2], RECEIPT, TRANSITION, ATOMIC + "after_confirmation_faults_aborts_all_ledger_chip_audit_receipt_rows"],
            "Wykonywalna weryfikacja zwykłego stanu ACTIVE i model transakcji fizycznej. Pozostały pełne zależności CAS, przejść i dozwolonych blokad."),
     "V6": ("PARTIAL", [CARDS, AUDIT, BACKUP, COUNTS, INITIALIZATION, TRANSITION, PROTOCOL + "full_migration_comparison_detects_mismatched_individual_values"],
@@ -231,6 +243,7 @@ def r12_evidence(executed):
     return {
         "formatVersion": 1, "scope": "FINAL-05-R1.2", "baselineCommit": BASE, "gap001": "OPEN", "g1": "BLOCKED",
         "acceptance": "OPEN", "invariants": invariants, "levels": levels, "extensions": extensions,
+        "financialContinuation": financial_evidence(observed),
         "summary": {
             "invariants": dict(Counter(row["acceptance"] for row in invariants.values())),
             "levels": dict(Counter(row["acceptance"] for row in levels.values())),

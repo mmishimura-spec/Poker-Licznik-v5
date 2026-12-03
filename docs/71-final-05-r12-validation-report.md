@@ -21,6 +21,20 @@ Każdy z 54 wpisów DBI/NC-I i 14 rozszerzeń FC ma własny wiersz z odwołaniem
 - **NC-I14.** Plan operacji używa dokładnej projekcji dokumentu 60. Dla migawki gry uporządkowano zbiory ID transakcji i ruchów, zachowując kolejność tablic biznesowych. Testy obejmują prefiks domeny, klucze w kolejności UTF-16 i checksum odebranego payloadu. Wektory pozostałych zachowanych projekcji są otwarte.
 - **V5 i V6.** Wynik `CAS_MATCHED` potwierdza zgodność z przekazanym obrazem, a rzeczywisty rollback i widoczność sprawdzają modele SQLite. DEC-555 pozwala sprawdzić bazę bez fikcyjnego adaptera. Pełne ścieżki przejść i all-or-nothing wymagają swoich dowodów zgodnie z kontraktami.
 
+## Kontynuacja FINAL-05-R1.3 — księga, gotówka i żetony
+
+Baza R1.3 to `d2d8b790f0b790fe341b9a0f30bd0fe95b51c11e`. Wykonano **619 testów, 619 PASS, 0 FAIL, 0 pominiętych**. Zachowano wszystkie 596 identyfikatorów wcześniejszych przypadków. W jednym modelu granicy commita doprecyzowano klasyfikację dwóch syntetycznych zapisów zgodnie z kontraktem księgi.
+
+| Zakres | Wykonywalny dowód R1.3 | Status |
+|---|---|---|
+| Księga i salda | Wn/Ma, saldo naturalne i zobowiązania na granicy commita. Przypadki bilansu z błędem o grosz, granica rezerwy i granica całego CASH. Wzorce kont i kierunków fizycznych dla otwarcia, wpisowego, dokupienia, carry, transferu, wypłaty, zwrotu, rozliczenia i anulowania. | PASS dla wykonanych reguł |
+| Finansowa część DBI-12 | Konto odpowiada właścicielowi lub puli sesji. Ruch i transakcja mają właściwy commit i intent. Migawka odrzuca poprawne ID obcej sesji i referencje do późniejszej rewizji. Przypisanie gotówki odrzuca obcy fakt, konto przeciwstawne CASH i obcą rezerwę. | PARTIAL |
+| Skutki fizyczne | Rozłączne zbiory wybranych faktów, pełne pokrycie ilości i wartości, chronologiczna kompensacja, właściwe źródło brutto i porównanie pełnego commita z planem. Wymiana niebędąca księgowaniem ma dokładnie równą wartość obu kierunków. Limit koloru obejmuje wszystkie wersje razem. | PARTIAL |
+| DBI-24 | Po odtworzeniu puli i zwrotu sprawdzane są kwoty wypłaty per gracz oraz ilość każdego koloru, łącznie z zerami. Korekta żetonowa odwraca poprzedni zwrot, uwzględnia rzeczywistą zmienioną ewidencję i kontroluje kolejny zwrot. Przypadek tej samej wartości przy innym składzie kolorów zostaje odrzucony. | PARTIAL |
+| Korekty i kontrola kasy | Zachowanie oryginału, odwrócenie i ponowne rozliczenie, pochodzenie zmienionego finansowania, brak księgowań w METADATA_ONLY, blokada po późniejszej operacji zależnej i ewidencyjna pominięta wypłata z zachowaniem przypisania do rezerwy. | PARTIAL |
+
+Macierz dopisuje indywidualne reguły finansowe wraz ze źródłami, decyzjami, wykonanymi przypadkami i pozostałymi warunkami. Statusy V4, DBI-12 i DBI-24 pozostają **PARTIAL**. Wciąż potrzeba pełnego rozdziału części bezgotówkowej wspólnych pozycji, potwierdzenia warunków stanowych i przyczyn wszystkich dopuszczonych nieplanowanych ruchów oraz scenariuszy mieszanych z korektą i recovery. Dokument 48 §1 pozostawia split/merge finansowania poza zatwierdzonym kontraktem. R1.3 nie wprowadza takiej operacji. **GAP-001 OPEN, FINAL-05 OPEN, G1 BLOCKED.** [Wykonane próby finansowe](../tests/spec/test_r13_finance.py) · [Macierz z dowodami](traceability/final-05-r1-invariant-coverage.json).
+
 ## Niezależne odtworzenie
 
 Wymagane są Python 3.12 i Node.js 24. Uruchom w katalogu głównym istniejącej gałęzi PR #1.
@@ -29,8 +43,8 @@ Wymagane są Python 3.12 i Node.js 24. Uruchom w katalogu głównym istniejącej
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r tools/spec-validation/requirements.txt
-PYTHONPATH=tools/spec-validation:tests/spec python -m unittest -v test_r12_integrity
+PYTHONPATH=tools/spec-validation:tests/spec python -m unittest -v test_r13_finance
 python tools/spec-validation/validate.py --verify-artifacts
 ```
 
-Pierwszy przebieg testowy uruchamia 26 nowych przypadków. Drugi uruchamia wszystkie 596 przypadków i sprawdza deterministyczne artefakty. Oczekiwany kod obu przebiegów to `0`. Opcja `--write-artifacts` odtwarza artefakty i zwraca `2`, dopóki brama FINAL-05 pozostaje otwarta. Kod `1` oznacza niepowodzenie testu lub rozbieżność artefaktów.
+Pierwszy przebieg testowy uruchamia 23 przypadki R1.3. Drugi uruchamia wszystkie 619 przypadków i sprawdza deterministyczne artefakty. Oczekiwany kod obu przebiegów to `0`. Opcja `--write-artifacts` odtwarza artefakty i zwraca `2`, dopóki brama FINAL-05 pozostaje otwarta. Kod `1` oznacza niepowodzenie testu lub rozbieżność artefaktów.
