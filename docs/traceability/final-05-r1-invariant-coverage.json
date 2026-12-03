@@ -1,6 +1,88 @@
 {
   "acceptance": "OPEN",
   "baselineCommit": "1f5eb960adef930ef0904307b44b8e3bc0ad4608",
+  "blockerAssessment": {
+    "baselineCases": 635,
+    "baselineCommit": "96c64f4c24bf0547b49d8fc728346db2df75e4d2",
+    "blockers": {
+      "B03": {
+        "assessment": "CONDITIONAL",
+        "counterexampleReproduced": true,
+        "decisionRefs": [
+          "DEC-542",
+          "DEC-551",
+          "DEC-553",
+          "DEC-554"
+        ],
+        "ownerDecisionRequiredForFailClosed": false,
+        "ownerDecisionRequiredToAdmitUnresolvedCase": true,
+        "sufficientCaseVerified": true,
+        "tests": {
+          "counterexample": {
+            "status": "PASS",
+            "test": "test_r14a_blockers.BlockerTests.test_b03_same_records_can_describe_repeat_or_distinct_physical_facts"
+          },
+          "sufficientEvidence": {
+            "status": "PASS",
+            "test": "test_r14a_blockers.BlockerTests.test_b03_explicit_prior_intent_evidence_disambiguates"
+          }
+        }
+      },
+      "B04": {
+        "assessment": "CONDITIONAL",
+        "counterexampleReproduced": true,
+        "decisionRefs": [
+          "DEC-049",
+          "DEC-050",
+          "DEC-149",
+          "DEC-539",
+          "DEC-540",
+          "DEC-543"
+        ],
+        "ownerDecisionRequiredForFailClosed": false,
+        "ownerDecisionRequiredToAdmitUnresolvedCase": true,
+        "sufficientCaseVerified": true,
+        "tests": {
+          "counterexample": {
+            "status": "PASS",
+            "test": "test_r14a_blockers.BlockerTests.test_b04_same_durable_cash_links_leave_six_exact_carry_splits"
+          },
+          "sufficientEvidence": {
+            "status": "PASS",
+            "test": "test_r14a_blockers.BlockerTests.test_b04_existing_exclusive_transactions_make_the_split_unique"
+          }
+        }
+      },
+      "B05": {
+        "assessment": "CONDITIONAL",
+        "counterexampleReproduced": true,
+        "decisionRefs": [
+          "DEC-111",
+          "DEC-113",
+          "DEC-532",
+          "DEC-533",
+          "DEC-534",
+          "DEC-535",
+          "DEC-550"
+        ],
+        "ownerDecisionRequiredForFailClosed": false,
+        "ownerDecisionRequiredToAdmitUnresolvedCase": true,
+        "sufficientCaseVerified": true,
+        "tests": {
+          "counterexample": {
+            "status": "PASS",
+            "test": "test_r14a_blockers.BlockerTests.test_b05_identical_movements_allow_valid_and_invalid_exchange_histories"
+          },
+          "sufficientEvidence": {
+            "status": "PASS",
+            "test": "test_r14a_blockers.BlockerTests.test_b05_an_independently_identified_exchange_must_balance_on_its_own"
+          }
+        }
+      }
+    },
+    "report": "docs/72-final-05-r14a-blockers.md",
+    "scope": "FINAL-05-R1.4A"
+  },
   "extensions": {
     "FC-01": {
       "acceptance": "PASS",
@@ -2213,7 +2295,7 @@
       "PASS": 2
     },
     "suite": {
-      "PASS": 635
+      "PASS": 641
     }
   }
 }

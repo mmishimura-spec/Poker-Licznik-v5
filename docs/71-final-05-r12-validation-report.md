@@ -55,6 +55,8 @@ Baza R1.4 to `c6882864d490fc47005fc24f88525745b945765b`. Pełny przebieg obejmuj
 
 **GAP-001 OPEN, FINAL-05 OPEN, G1 BLOCKED.** [Próby R1.4](../tests/spec/test_r14_history.py) · [Macierz z dowodami](traceability/final-05-r1-invariant-coverage.json).
 
+Dalsza ocena granic dowodu zawiera wykonywalne kontrprzykłady i warianty rozstrzygnięcia. [R1.4A — B03–B05](72-final-05-r14a-blockers.md).
+
 ## Niezależne odtworzenie
 
 Wymagane są Python 3.12 i Node.js 24. Uruchom w katalogu głównym istniejącej gałęzi PR #1.

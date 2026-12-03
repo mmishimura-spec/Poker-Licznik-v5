@@ -14356,6 +14356,30 @@
     },
     {
       "status": "PASS",
+      "test": "test_r14a_blockers.BlockerTests.test_b03_explicit_prior_intent_evidence_disambiguates"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14a_blockers.BlockerTests.test_b03_same_records_can_describe_repeat_or_distinct_physical_facts"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14a_blockers.BlockerTests.test_b04_existing_exclusive_transactions_make_the_split_unique"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14a_blockers.BlockerTests.test_b04_same_durable_cash_links_leave_six_exact_carry_splits"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14a_blockers.BlockerTests.test_b05_an_independently_identified_exchange_must_balance_on_its_own"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14a_blockers.BlockerTests.test_b05_identical_movements_allow_valid_and_invalid_exchange_histories"
+    },
+    {
+      "status": "PASS",
       "test": "test_retained.RetainedTests.test_backup_measures_received_json_whitespace_and_unicode_inside_each_record"
     },
     {
@@ -15074,7 +15098,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 635
+    "PASS": 641
   },
   "versionGates": {
     "AuditEventV1": {

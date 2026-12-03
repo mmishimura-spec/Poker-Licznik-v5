@@ -4,6 +4,7 @@ from collections import Counter
 
 from evidence_r13 import PREFIX as R13, financial_evidence
 from evidence_r14 import PREFIX as R14, history_evidence
+from evidence_r14a import blocker_evidence
 
 R12 = "test_r12_integrity.IntegrityTests.test_"
 DOMAIN = "test_domain.DomainTests.test_"
@@ -253,6 +254,7 @@ def r12_evidence(executed):
         "acceptance": "OPEN", "invariants": invariants, "levels": levels, "extensions": extensions,
         "financialContinuation": financial_evidence(observed),
         "historicalContinuation": history_evidence(observed),
+        "blockerAssessment": blocker_evidence(observed),
         "summary": {
             "invariants": dict(Counter(row["acceptance"] for row in invariants.values())),
             "levels": dict(Counter(row["acceptance"] for row in levels.values())),
