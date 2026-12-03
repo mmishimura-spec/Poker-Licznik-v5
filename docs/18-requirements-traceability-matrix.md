@@ -150,3 +150,5 @@ Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe 
 ## ARCH-SIMPLIFY-03 — aktywny zakres i dowody
 
 [Macierz po zatwierdzeniu](traceability/arch-simplify-03-results.json) wiąże decyzje i oba katalogi testów z zakresem KEEP/MODIFY/SUPERSEDE i KEEP/REWRITE/RETIRE. ARCH-SIMPLIFY-04 zawiera poziomy oraz oczekiwane dowody wykonawcze. Nie przenosić PASS dowodu historycznej obudowy, importu oczekującego intentu i rekonstrukcji bez intentu na aktywny wariant. [Obowiązujące kontrakty](77-arch-simplify-03.md). GAP-001–014 zachowują statusy.
+
+[ARCH-SIMPLIFY-04A](78-arch-simplify-04a.md) wiąże DEC-560 z 12 ścieżkami zdarzeń, próbami trwałości i testami awarii. [Wykonywalne powiązania](traceability/arch-simplify-04a-results.json). Odrębne pytanie A04A-NEXT-GAME wymaga rozstrzygnięcia właściciela. Statusy istniejących GAP bez zmian.

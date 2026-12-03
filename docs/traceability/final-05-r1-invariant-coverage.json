@@ -2,6 +2,28 @@
   "acceptance": "OPEN",
   "archSimplify03": "docs/traceability/arch-simplify-03-results.json",
   "archivedR14EvidenceCommit": "d24057c178ef18773df720963e0d74482896e2ee",
+  "backupPolicyValidation": {
+    "artifact": "docs/traceability/arch-simplify-04a-results.json",
+    "blockers": [
+      {
+        "decision": "DEC-560",
+        "effect": "No new start gate in the model. Existing cash and chip safety controls are retained.",
+        "id": "A04A-NEXT-GAME",
+        "missingDecision": "Contract keeps the overdue settlement export obligation but does not state whether it gates the next game.",
+        "modelResult": "PASS",
+        "source": [
+          "docs/30-home-backup-and-restore.md",
+          "docs/19-operational-recovery-and-reconciliation.md",
+          "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+        ],
+        "status": "BLOCKED",
+        "test": "test_arch_simplify_04a.PolicyTests.test_unsettled_recovery_or_missing_copy_remains_distinct_from_start_policy"
+      }
+    ],
+    "eventsPassedInModel": 12,
+    "faultStagesPassedInModel": 7,
+    "sourceCommit": "13f95e58e76360a6988b232e4e4a0bed56066f41"
+  },
   "baselineCommit": "1f5eb960adef930ef0904307b44b8e3bc0ad4608",
   "extensions": {
     "FC-01": {
@@ -2182,7 +2204,7 @@
       "PASS": 2
     },
     "suite": {
-      "PASS": 652
+      "PASS": 685
     }
   }
 }

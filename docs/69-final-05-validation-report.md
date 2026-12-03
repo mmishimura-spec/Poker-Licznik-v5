@@ -4,6 +4,10 @@
 
 Baza `90842ae763d052ce08a8460b63e2f5b37ac60f9a` (`main`). Wersja końcowa to head istniejącego [PR #1](https://github.com/mmishimura-spec/Poker-Licznik-v5/pull/1). Wcześniejszy zweryfikowany przebieg z 215 testami pozostaje w historii w `63f39261fb8c6053fec840ea30d6569da2b0e716`. **FINAL-05 OPEN**, **GAP-001/002/011 OPEN**, **G1 BLOCKED**. Zakres zmian obejmuje narzędzia walidacji, modele testowe, testy, artefakty i dokumentację.
 
+## ARCH-SIMPLIFY-04A — polityka DEC-560
+
+Model potwierdził 12 zdarzeń, 7 punktów awarii i zachowanie wszystkich 652 przypadków bazowych. Wynik pełnego zestawu to 685 PASS. A04A-NEXT-GAME pozostaje otwartą decyzją dotyczącą wpływu zaległego eksportu na rozpoczęcie kolejnej gry. R1.4E PAUSED, B06 OPEN, FINAL-05 OPEN, G1 BLOCKED. [Raport](78-arch-simplify-04a.md) · [Macierz](traceability/arch-simplify-04a-results.json).
+
 ## Kontynuacja FINAL-05-R1.4D
 
 Sformalizowano DEC-556–558 z `f450589e`. Pełna regresja dała 676 PASS, w tym 659 zachowanych przypadków. Dwie utrwalone nieplanowane wymiany przechodzą standardowy cykl ponownej walidacji, a import transferowy modelu sprawdza zamrożone źródło i powiązania celu. B03 pozostaje zablokowany bez zatwierdzonej polityki wiarygodności rzeczywistego źródła. **B06 OPEN, V2–V6 i DBI-12/24 PARTIAL.** [Raport](75-final-05-r14d-durable-contracts.md) · [Macierz](traceability/final-05-r1-invariant-coverage.json).

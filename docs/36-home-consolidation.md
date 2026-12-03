@@ -10,7 +10,7 @@ Zatwierdzone decyzje i zakresy supersession w traceability/decisions.json są na
 - 01/02/13/14/15/19: reguły finansowe i stany, DEC111 bez wyjątków, doprecyzowana przez DEC-534; jedna nierozliczona operacja, zero tolerancji, podwójny zapis i całkowite grosze.
 - 17/20/24: dynamiczne 1–12 kolorów, solver P0–P7, niezależna walidacja.
 - 23: 28 KPI, 12 wykresów, dokładne porównania, aktualna rewizja, archiwalni domyślnie wyłączeni.
-- 30: HomeSnapshotV1, SHA256 dokładnego payloadu, NONE domyślny, PASSWORD opcjonalny, bez GZIP, 5 lokalnych/5 zewnętrznych, recoveryRevision, atomowy restore.
+- 30: HomeSnapshotV1, SHA256 dokładnego payloadu, jeden profil operacyjny NONE z DEC-559 i zdarzeniowa polityka DEC-560, 5 lokalnych/5 zewnętrznych, recoveryRevision, atomowy restore.
 - 31: jeden plik, pięć stanów, RETIRED przed udostępnieniem, bez podpisów, brak globalnej gwarancji offline.
 - 32: 24 typy audytu, ścisłe warianty, brak łańcucha hashy, zachować historię.
 - 33: 19 tabel, osobna gameParticipants (DEC-518).

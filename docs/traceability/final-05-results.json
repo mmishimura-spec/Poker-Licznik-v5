@@ -20,6 +20,28 @@
     "report": "docs/traceability/arch-simplify-03-results.json",
     "sourceCommit": "d24057c178ef18773df720963e0d74482896e2ee"
   },
+  "archSimplify04a": {
+    "artifact": "docs/traceability/arch-simplify-04a-results.json",
+    "blockers": [
+      {
+        "decision": "DEC-560",
+        "effect": "No new start gate in the model. Existing cash and chip safety controls are retained.",
+        "id": "A04A-NEXT-GAME",
+        "missingDecision": "Contract keeps the overdue settlement export obligation but does not state whether it gates the next game.",
+        "modelResult": "PASS",
+        "source": [
+          "docs/30-home-backup-and-restore.md",
+          "docs/19-operational-recovery-and-reconciliation.md",
+          "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+        ],
+        "status": "BLOCKED",
+        "test": "test_arch_simplify_04a.PolicyTests.test_unsettled_recovery_or_missing_copy_remains_distinct_from_start_policy"
+      }
+    ],
+    "eventsPassedInModel": 12,
+    "faultStagesPassedInModel": 7,
+    "sourceCommit": "13f95e58e76360a6988b232e4e4a0bed56066f41"
+  },
   "auditActions": [
     {
       "baselineCandidateOwners": [
@@ -12592,6 +12614,138 @@
     },
     {
       "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_after_commit_restarts_before_backup"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_before_migration"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_before_transfer"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_cancel"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_complete_rebuy_and_exchange_images_supply_committed_effects"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_correction"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_exchange"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_fault_after_write_before_record"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_fault_during_generation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_fault_during_partial_write"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_fault_during_readback"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_metadata_correction_does_not_schedule_financial_backup"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_missing_file_cannot_satisfy_gate_even_with_verified_record"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_new_process_after_commit_and_failed_readback"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_no_backup_by_time_or_extra_setting_and_no_local_confirmation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_one_local_artifact_for_multiple_effects_in_one_commit"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_prepare"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_process_exit_after_write_preserves_previous_copy_and_has_no_result"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_readback_race_rejects_stale_candidate_for_current_cut"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_rebuy"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_refund"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_refund_requires_cash_out_linked_to_the_refund_closure"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_refuses_open_discrepancy_and_incomplete_technical_process"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_refuses_pending_intent_and_unknown"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_reserve"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_rolls_back_financial_transaction_before_commit"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_settlement"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_settlement_external_obligation_survives_failure_restart_and_export"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_stable_active_game_defers_until_controls_are_complete"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_start"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_start_and_financial_correction_recommend_without_mandating_export"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_unsettled_recovery_or_missing_copy_remains_distinct_from_start_policy"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04a.PolicyTests.test_withdrawal"
+    },
+    {
+      "status": "PASS",
       "test": "test_atomicity.AtomicityTests.test_after_confirmation_faults_aborts_all_ledger_chip_audit_receipt_rows"
     },
     {
@@ -15170,7 +15324,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 652
+    "PASS": 685
   },
   "versionGates": {
     "AuditEventV1": {
