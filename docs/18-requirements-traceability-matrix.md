@@ -151,4 +151,16 @@ Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe 
 
 [Macierz po zatwierdzeniu](traceability/arch-simplify-03-results.json) wiąże decyzje i oba katalogi testów z zakresem KEEP/MODIFY/SUPERSEDE i KEEP/REWRITE/RETIRE. ARCH-SIMPLIFY-04 zawiera poziomy oraz oczekiwane dowody wykonawcze. Nie przenosić PASS dowodu historycznej obudowy, importu oczekującego intentu i rekonstrukcji bez intentu na aktywny wariant. [Obowiązujące kontrakty](77-arch-simplify-03.md). GAP-001–014 zachowują statusy.
 
-[ARCH-SIMPLIFY-04A](78-arch-simplify-04a.md) wiąże DEC-560 z 12 ścieżkami zdarzeń, próbami trwałości i testami awarii. [Wykonywalne powiązania](traceability/arch-simplify-04a-results.json). Odrębne pytanie A04A-NEXT-GAME wymaga rozstrzygnięcia właściciela. Statusy istniejących GAP bez zmian.
+[ARCH-SIMPLIFY-04A](78-arch-simplify-04a.md) wiąże DEC-560 z 12 ścieżkami zdarzeń, próbami trwałości i testami awarii. [Wykonywalne powiązania](traceability/arch-simplify-04a-results.json). Rozstrzygnięcie A04A-NEXT-GAME według DEC-565 B zweryfikowano w 04B. Statusy istniejących GAP bez zmian.
+
+
+### ARCH-SIMPLIFY-04B
+
+| Decyzje | Wymaganie | Dowód |
+|---|---|---|
+| DEC-560/565 | Obowiązek po rozliczeniu i odrębne dopuszczenie kolejnej gry | Nowy proces odtwarza projekcję z audytu, `backupHistory` i rzeczywistych bajtów. Przyjęty start z zachowanymi kontrolami i bramy dwóch bieżących kopii. |
+| DEC-451/459/460/559 | Integralność NONE i rotacja 5+5 | Ścisły pełny plik, niezależne SHA-256, 5+1 i trwały dowód rotacji. Środowiska urządzeń nadal wymagają prób. |
+| DEC-530/547 | Limity i rezerwa | Granice rzeczywistych bajtów, odmowa z brakującym obrazem, pomiary wybranych pełnych obrazów i osobny model zajętości. GAP-011 OPEN. |
+| DEC-561/563/564 | Rozdzielenie diagnostyki od importu | Projekcja prywatności i odrzucenie przed MAIN we wszystkich trzech trybach. Pełny import w 04C. |
+
+[Raport 04B](79-arch-simplify-04b.md) · [Macierz wykonań i 59 etykiet](traceability/arch-simplify-04b-results.json).

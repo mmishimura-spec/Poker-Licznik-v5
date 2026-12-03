@@ -82,7 +82,8 @@ def read(path):
 def arch03_evidence(executed):
     observed = {row["test"]: row["status"] for row in executed}
     forecast = read("traceability/arch-simplify-01-impact.json")
-    decisions = read("traceability/decisions.json")["decisions"]
+    decisions = [row for row in read("traceability/decisions.json")["decisions"]
+                 if int(row["id"].removeprefix("DEC-")) <= 564]
     index = {x["decisionId"]: x for x in read("traceability/decision-home-index.json")["decisions"]}
     prior = {row["id"]: row for row in forecast["decisions"]}
     active = {row["id"]: row for row in read("35-home-active-tests.json")["tests"]}

@@ -1,12 +1,16 @@
 # FINAL-05 — raport walidacji specyfikacji
 
-**Najnowszy zakres ARCH-SIMPLIFY-03:** [raport](77-arch-simplify-03.md) i [macierz](traceability/arch-simplify-03-results.json). Wyniki R1.4D i wcześniejsze opisane niżej są historyczne w zakresie wycofanych formatów, autoryzacji i rekonstrukcji. R1.4E PAUSED. B06 OPEN.
+**Najnowszy zakres ARCH-SIMPLIFY-04B:** [raport](79-arch-simplify-04b.md) i [macierz](traceability/arch-simplify-04b-results.json). Wyniki R1.4D i wcześniejsze opisane niżej są historyczne w zakresie wycofanych formatów, autoryzacji i rekonstrukcji. R1.4E PAUSED. B06 OPEN.
 
 Baza `90842ae763d052ce08a8460b63e2f5b37ac60f9a` (`main`). Wersja końcowa to head istniejącego [PR #1](https://github.com/mmishimura-spec/Poker-Licznik-v5/pull/1). Wcześniejszy zweryfikowany przebieg z 215 testami pozostaje w historii w `63f39261fb8c6053fec840ea30d6569da2b0e716`. **FINAL-05 OPEN**, **GAP-001/002/011 OPEN**, **G1 BLOCKED**. Zakres zmian obejmuje narzędzia walidacji, modele testowe, testy, artefakty i dokumentację.
 
+## ARCH-SIMPLIFY-04B — integralność kopii
+
+A04A-NEXT-GAME **CLOSED** w zakresie DEC-565 B. Pełny przebieg obejmuje **705 PASS, 0 FAIL, 0 SKIP**, w tym 685 testów zachowanych z 04A i 20 nowych. Wykonano granice formatu NONE, próby retencji z awariami i restartem, rezerwę testową oraz odrzucenie diagnostyki przed MAIN. **GAP-011 OPEN** z powodu niekompletnego pokrycia legalnych obrazów i fizycznej quota. Pełny import pozostaje w 04C. [Raport](79-arch-simplify-04b.md).
+
 ## ARCH-SIMPLIFY-04A — polityka DEC-560
 
-Model potwierdził 12 zdarzeń, 7 punktów awarii i zachowanie wszystkich 652 przypadków bazowych. Wynik pełnego zestawu to 685 PASS. A04A-NEXT-GAME pozostaje otwartą decyzją dotyczącą wpływu zaległego eksportu na rozpoczęcie kolejnej gry. R1.4E PAUSED, B06 OPEN, FINAL-05 OPEN, G1 BLOCKED. [Raport](78-arch-simplify-04a.md) · [Macierz](traceability/arch-simplify-04a-results.json).
+Model potwierdził 12 zdarzeń, 7 punktów awarii i zachowanie wszystkich 652 przypadków bazowych. Wynik pełnego zestawu to 685 PASS. A04A-NEXT-GAME był otwarty na końcu 04A i został zamknięty w 04B na podstawie DEC-565 B. R1.4E PAUSED, B06 OPEN, FINAL-05 OPEN, G1 BLOCKED. [Raport](78-arch-simplify-04a.md) · [Macierz](traceability/arch-simplify-04a-results.json).
 
 ## Kontynuacja FINAL-05-R1.4D
 

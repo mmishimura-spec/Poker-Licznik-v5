@@ -1,6 +1,6 @@
 # 30 — Home Edition: kopia operacyjna i import
 
-Obowiązują DEC-559–564 B w zakresie opisanym w [ARCH-SIMPLIFY-03](77-arch-simplify-03.md). Poprzedni tekst z DEC-449–461 pozostaje pod `d24057c`. **FINAL-05 OPEN, G1 BLOCKED.**
+Obowiązują DEC-559–565 B w zakresie opisanym w [ARCH-SIMPLIFY-03](77-arch-simplify-03.md). Poprzedni tekst z DEC-449–461 pozostaje pod `d24057c`. **FINAL-05 OPEN, G1 BLOCKED.**
 
 ## 1. Format i bezpieczeństwo
 
@@ -35,6 +35,14 @@ Automat uruchamia się po rzeczywistym zatwierdzeniu odpowiedniego skutku i osi�
 
 Klasyfikacja po commicie korzysta z rzeczywistych skutków. Zmiana rezerwy oznacza zmianę netto przypisaną do konta. Przeniesienie środków do rezerwy wyłącznie w ramach zwykłego anulowania zachowuje wiersz NONE. Anulowanie ze zwrotem oznacza rzeczywisty wypływ CASH powiązany z udokumentowanym REFUND. Zmiana metadanych bez księgowań nie jest korektą finansową. Jeden commit z kilkoma przesłankami wystarcza do jednego stabilnego obrazu lokalnego. Ponowny odczyt receipt nie jest przesłanką do nowej kopii. [Dowody 04A](78-arch-simplify-04a.md).
 
+### Obowiązek po rozliczeniu (DEC-565 B)
+
+Brak zweryfikowanej kopii zewnętrznej po rozliczeniu nie blokuje `SESSION_CREATE` ani `SESSION_START` po spełnieniu ich dotychczasowych oddzielnych warunków. Kontrole finansowe i fizyczne, DEC-546, authority i CAS nadal obowiązują. Obowiązek jest widoczny poza rozgrywką. Restart, rozpoczęcie następnej gry i zmiana rewizji nie usuwają nierozliczonego obowiązku. Bez przypomnień i nowych stanów operacji.
+
+Wyprowadzić listę rozliczeń z zatwierdzonych `SESSION_SETTLED` z ich niezmiennym ID, gałęzią i referencją do rewizji. Pokrycie jest wykazane przez rzeczywisty ponowny odczyt zgodnego pliku EXTERNAL, połączenie z `backupHistory` VERIFIED i `BACKUP_VERIFIED` oraz zachowanie tego samego zdarzenia rozliczenia w zweryfikowanym payloadzie. Jeden plik może pokryć kilka zachowanych rozliczeń. Brak pliku, brak udokumentowanego readback, błędna tożsamość lub plik sprzed danego rozliczenia nie dowodzą pokrycia. Oblicza się projekcję z istniejącej historii i dostępnych plików, bez osobnego outboxa. Brak dostępnego pliku po wcześniejszym prawidłowym A4 nie usuwa zdarzenia historycznego ani nie dowodzi, że eksport wcześniej się nie odbył.
+
+Kopia, która pokrywa rozliczenie, może być starsza od bieżącego obrazu. Przed migracją i transferem pod właściwym CAS nadal wymagane są dwie istniejące zweryfikowane kopie związane z bieżącym punktem z §2. `EXPORTED` i brak dostępnych bajtów nie zaspokajają tych bram. [Dowody 04B](79-arch-simplify-04b.md).
+
 ## 4. Retencja i pojemność
 
 Pięć poprawnych lokalnych kopii i pięć poprawnych zewnętrznych. Operator utrzymuje pliki zewnętrzne. Nie usuwać starszej lokalnej kopii przed trwałym zapisem i ponownym odczytem nowej. EXPORTED nie ustanawia VERIFIED. Awaria zapisu, ponownego odczytu lub rotacji zachowuje wcześniejszy poprawny punkt odzysku i jego historię. Limity to 256 MiB pliku i payloadu, 2 MiB rekordu, 5 mln rekordów i głębokość 32 dla każdego parsowanego JSON. Preflight mierzy faktyczny UTF-8 i escaping, pełne obrazy lokalnego recovery, terminalną rezerwę, staging i chwilowe pięć plus jeden plik przed rotacją. Brak miejsca lub nieznany obraz blokują nowe zobowiązanie zgodnie z DEC-547, bez obcinania dowodów. [Cykl artefaktu](63-final-03-technical-process-contracts.md).
@@ -45,4 +53,4 @@ STANDARD, TRANSFER i EMERGENCY używają tego samego odczytu, staging V0–V6 i 
 
 ## 6. Diagnostyka
 
-`DiagnosticExportV1` ma odrębną sygnaturę, minimalne agregaty obszaru i kodu błędu, środowisko oraz czas. Bez tabel, payloadu operacyjnego, nieprzetworzonej treści, sekretów i danych uczestników. Nie wpisywać do `backupHistory`, nie rotować jako kopii, nie oznaczać VERIFIED. Wszystkie trzy wejścia importu odrzucają diagnostykę na granicy obudowy. Gdy potrzebne jest zachowanie jedynych rzeczywistych dowodów, zabezpiecza się je osobno z zachowaniem autoryzacji i prywatności. Nie nadpisywać jedynej dostępnej gałęzi przy braku możliwości jej bezpiecznego zabezpieczenia.
+`DiagnosticExportV1` ma odrębną sygnaturę, minimalne agregaty obszaru i kodu błędu z dodatnią liczebnością każdej pary, środowisko oraz czas. Bez tabel, payloadu operacyjnego, nieprzetworzonej treści, sekretów i danych uczestników. Nie wpisywać do `backupHistory`, nie rotować jako kopii, nie oznaczać VERIFIED. Wszystkie trzy wejścia importu odrzucają diagnostykę na granicy obudowy. Gdy potrzebne jest zachowanie jedynych rzeczywistych dowodów, zabezpiecza się je osobno z zachowaniem autoryzacji i prywatności. Nie nadpisywać jedynej dostępnej gałęzi przy braku możliwości jej bezpiecznego zabezpieczenia.

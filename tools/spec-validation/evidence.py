@@ -21,7 +21,7 @@ GAP_FINDINGS = (
     "Generator PCG32 i jego wektory pozostają do oceny.",
     "Fixtures użyte przez walidator obejmują wybrane scenariusze. Pełny katalog fixtures nie ma wykonanych testów.",
     "GOLDEN pozostaje bez zmian. Nie wykonano niezależnego audytu wszystkich oczekiwań i regresji.",
-    "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 564 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
+    "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 565 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
     "Potwierdzono 589 ID, 25 wariantów i 621 historycznych ID. Dowody modelowe nie obejmują całego katalogu.",
     "Zaktualizowano zależne kontrakty po DEC-554/555. Pełny niezależny audyt dokumentów pozostaje otwarty.",
     "Pakiety i istniejące kryteria gotowości pozostają otwarte. Nie ukończono pełnego planu zadań wdrożeniowych.",
@@ -35,6 +35,8 @@ GAP_FINDINGS = (
 RULE_EVIDENCE = {
     **{decision: ("PARTIAL", "Próba konsolidacji ARCH-SIMPLIFY-03. Pełny przebieg ARCH-SIMPLIFY-04 oczekuje.",
                   ARCH_PREFIX + cases[0]) for decision, cases in ARCH_TESTS.items()},
+    "DEC-565": ("PASS", "Rozpoczęcie następnej gry bez zaległej kopii przechodzi istniejące bramy. Odtworzenie obowiązku po restarcie i rzeczywisty readback znajdują się w macierzy 04B.",
+                "test_arch_simplify_04b.OutcomeTests.test_dec565_start_cas_has_no_backup_dependency_and_preserves_safety_controls"),
     "DEC-143": ("PARTIAL", "Wykryto ponowne użycie sessionId w zachowanej historii; faktyczne przydzielanie numeru wymaga pełnej symulacji.",
                 "test_retained.RetainedTests.test_restored_branch_session_identity_never_reused"),
     "DEC-550": ("PARTIAL", "Sprawdzono zamknięte krawędzie, odwrócenie i ujemny zapas; rzeczywiste preconditions każdej operacji nadal wymagają dowodów.",
@@ -100,13 +102,13 @@ def evidence(execution):
     audit_mapping = {row["action"]: row for row in original["auditActions"]}
     record_mapping = {row["table"]: row for row in original["tables"]}
     variant_count = sum(len(row["variants"]) for row in active)
-    if {len(active), variant_count, len(historical), len(registry), len(gaps)} != {589, 25, 621, 564, 14}:
+    if {len(active), variant_count, len(historical), len(registry), len(gaps)} != {589, 25, 621, 565, 14}:
         raise ValueError("Unexpected catalog counts")
     for rows in (active, historical, registry, gaps):
         if len({row["id"] for row in rows}) != len(rows):
             raise ValueError("Duplicate catalog ID")
     registry_ids = {row["id"] for row in registry}
-    if set(index) != registry_ids or registry_ids - set(old_review) != {f"DEC-{value}" for value in range(554, 565)}:
+    if set(index) != registry_ids or registry_ids - set(old_review) != {f"DEC-{value}" for value in range(554, 566)}:
         raise ValueError("Decision registry and review inventories are out of sync")
 
     decisions = []

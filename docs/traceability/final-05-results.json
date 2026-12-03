@@ -24,23 +24,77 @@
     "artifact": "docs/traceability/arch-simplify-04a-results.json",
     "blockers": [
       {
-        "decision": "DEC-560",
-        "effect": "No new start gate in the model. Existing cash and chip safety controls are retained.",
+        "decision": "DEC-565",
+        "historicalStatus": "BLOCKED",
         "id": "A04A-NEXT-GAME",
-        "missingDecision": "Contract keeps the overdue settlement export obligation but does not state whether it gates the next game.",
-        "modelResult": "PASS",
-        "source": [
-          "docs/30-home-backup-and-restore.md",
-          "docs/19-operational-recovery-and-reconciliation.md",
-          "docs/62-final-03-atomic-write-and-recovery-contracts.md"
-        ],
-        "status": "BLOCKED",
-        "test": "test_arch_simplify_04a.PolicyTests.test_unsettled_recovery_or_missing_copy_remains_distinct_from_start_policy"
+        "status": "CLOSED",
+        "supersedingEvidence": "docs/traceability/arch-simplify-04b-results.json"
       }
     ],
     "eventsPassedInModel": 12,
     "faultStagesPassedInModel": 7,
     "sourceCommit": "13f95e58e76360a6988b232e4e4a0bed56066f41"
+  },
+  "archSimplify04b": {
+    "artifact": "docs/traceability/arch-simplify-04b-results.json",
+    "blockers": [
+      {
+        "gap": "GAP-011",
+        "id": "A04B-TERMINAL-IMAGES",
+        "reason": "Complete admitted images are measured only for individually evidenced labels. No full set of legal I(S') can be asserted from the current corpus. Import, bounded recovery and financial alternatives require 04C/04D. DEC-555 has no approved migration descriptor; do not fabricate one.",
+        "status": "PARTIAL"
+      },
+      {
+        "gap": "GAP-011",
+        "id": "A04B-DEVICE-STORAGE",
+        "reason": "Filesystem faults and the quota model do not establish browser durability, independent external files, eviction, or recovery headroom on target devices.",
+        "status": "PARTIAL"
+      }
+    ],
+    "dec565": {
+      "decision": "DEC-565",
+      "status": "CLOSED",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_start_cas_has_no_backup_dependency_and_preserves_safety_controls"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_cold_process_no_outbox_and_actual_external_coverage"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_stale_copy_covers_only_retained_settlements_and_never_current_cut"
+        }
+      ]
+    },
+    "scopeResults": {
+      "A04A-NEXT-GAME": {
+        "decision": "DEC-565",
+        "status": "CLOSED",
+        "tests": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_start_cas_has_no_backup_dependency_and_preserves_safety_controls"
+          },
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_cold_process_no_outbox_and_actual_external_coverage"
+          },
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_stale_copy_covers_only_retained_settlements_and_never_current_cut"
+          }
+        ]
+      },
+      "fileV0V6Model": "PARTIAL",
+      "fullImport": "DEFERRED_04C",
+      "physicalStorage": "PARTIAL",
+      "retentionModel": "PASS",
+      "terminalCapacity": "PARTIAL"
+    },
+    "sourceCommit": "bb34ff88fe963666202aab03bed12aa7663cffbe"
   },
   "auditActions": [
     {
@@ -1463,7 +1517,7 @@
       "writeBaseline": {
         "classification": "B",
         "phase": "NON_PHYSICAL",
-        "preconditions": "PREPARATION, pełny DEC-546, 2..12 dodatnich, pula i kolory zgodne",
+        "preconditions": "PREPARATION, pełny DEC-546, 2..12 dodatnich, pula i kolory zgodne. Zaległa kopia po rozliczeniu pozostaje obowiązkiem poza rozgrywką bez blokady startu (DEC-565 B).",
         "receipt": "SESSION_STARTED",
         "writes": "games+gameDrafts; zamrożony skład; ROOT slot"
       }
@@ -2415,7 +2469,7 @@
     "FAIL": 0,
     "NOT_EVALUATED": 536,
     "PARTIAL": 23,
-    "PASS": 5
+    "PASS": 6
   },
   "decisions": [
     {
@@ -8523,6 +8577,22 @@
       "rule": "Wariant B. Eksport diagnostyczny jest osobnym artefaktem. Nie stanowi kopii operacyjnej i nie jest dopuszczalnym wejściem restore.",
       "source": "docs/09-project-decisions.md",
       "supersededBy": []
+    },
+    {
+      "decisionId": "DEC-565",
+      "module": null,
+      "proof": [
+        {
+          "executedResult": "PASS",
+          "rule": "Rozpoczęcie następnej gry bez zaległej kopii przechodzi istniejące bramy. Odtworzenie obowiązku po restarcie i rzeczywisty readback znajdują się w macierzy 04B.",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_start_cas_has_no_backup_dependency_and_preserves_safety_controls"
+        }
+      ],
+      "registryStatus": "APPROVED",
+      "result": "PASS",
+      "rule": "Wariant B. Brak obowiązkowej zweryfikowanej kopii zewnętrznej po rozliczeniu gry nie blokuje rozpoczęcia następnej gry. Obowiązek wykonania kopii pozostaje trwały również po restarcie i jest widoczny poza rozgrywką, bez przypomnień czasowych ani dodatkowej interakcji podczas gry. Zachować wszystkie dotychczasowe kontrole finansowe i fizyczne oraz obowiązkowe bramy aktualnych kopii przed migracją i transferem. Niepowodzenie backupu nie wycofuje zatwierdzonego rozliczenia. Zachować DEC-560. Formalne zamknięcie A04A-NEXT-GAME wymaga aktualizacji kontraktów i dowodów testowych.",
+      "source": "docs/09-project-decisions.md",
+      "supersededBy": []
     }
   ],
   "final05": "OPEN",
@@ -8559,7 +8629,7 @@
       "status": "OPEN"
     },
     {
-      "assessment": "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 564 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
+      "assessment": "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 565 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
       "id": "GAP-007",
       "status": "OPEN"
     },
@@ -12746,6 +12816,86 @@
     },
     {
       "status": "PASS",
+      "test": "test_arch_simplify_04b.BackupFilesTests.test_envelope_snapshot_and_record_reject_unknown_fields_versions_and_compression"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.BackupFilesTests.test_file_validation_checks_cross_record_finance_authority_and_stability"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.BackupFilesTests.test_parser_refuses_invalid_utf8_bom_surrogates_duplicates_and_nonfinite"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.BackupFilesTests.test_strict_full_image_and_independent_sha256"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.BackupFilesTests.test_three_import_entry_points_reject_diagnostics_before_main"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_actual_complete_alternatives_quota_staging_five_plus_one_and_recovery_under_cas"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_actual_file_and_payload_byte_boundaries"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_received_count_and_depth_boundaries"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_received_record_byte_boundaries_include_utf8_and_escaping"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_cold_process_no_outbox_and_actual_external_coverage"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_stale_copy_covers_only_retained_settlements_and_never_current_cut"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_start_cas_has_no_backup_dependency_and_preserves_safety_controls"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.RotationTests.test_abrupt_rotation_process_exit_reopens_exact_durable_marker"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.RotationTests.test_external_operator_rotation_is_independent_and_lost_export_response_requires_readback"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.RotationTests.test_fault_before_after_a1_and_enospc_survive_restart"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.RotationTests.test_fault_during_readback_and_invalid_a4_never_delete_previous_copy"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.RotationTests.test_local_five_plus_one_readback_before_eviction_and_history_retained"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.RotationTests.test_rotate_cas_race_generation_revisions_and_atomic_marker"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+    },
+    {
+      "status": "PASS",
       "test": "test_atomicity.AtomicityTests.test_after_confirmation_faults_aborts_all_ledger_chip_audit_receipt_rows"
     },
     {
@@ -15324,7 +15474,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 685
+    "PASS": 705
   },
   "versionGates": {
     "AuditEventV1": {

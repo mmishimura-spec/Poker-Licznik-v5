@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+import re
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import NamedTuple
@@ -14,26 +15,28 @@ DEPTH_LIMIT = 32
 FORMAT = "POKER_LICZNIK_HOME_BACKUP"
 
 
+JSON_STRUCTURAL = re.compile(r'[\[\]{}"\\]')
+
+
 def scan_depth(source, maximum=DEPTH_LIMIT):
     depth, peak = 0, 0
-    in_string, escaping = False, False
-    for char in source:
-        if in_string:
-            if escaping:
-                escaping = False
-            elif char == "\\":
-                escaping = True
-            elif char == '"':
-                in_string = False
-        elif char == '"':
-            in_string = True
-        elif char in "[{":
-            depth += 1
-            peak = max(peak, depth)
-            if depth > maximum:
-                raise ValueError("DEPTH")
-        elif char in "]}":
-            depth -= 1
+    in_string, escaped_until = False, 0
+    for match in JSON_STRUCTURAL.finditer(source):
+        if match.start() < escaped_until:
+            continue
+        token = match[0]
+        if token == '"':
+            in_string = not in_string
+        elif in_string and token == "\\":
+            escaped_until = match.end() + 1
+        elif not in_string:
+            if token in "[{":
+                depth += 1
+                peak = max(peak, depth)
+                if depth > maximum:
+                    raise ValueError("DEPTH")
+            elif token in "]}":
+                depth -= 1
     return peak
 
 

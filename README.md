@@ -28,4 +28,4 @@ DEC-556/557/558 B APPROVED (2026-12-03). [Formalizacja R1.4D](docs/75-final-05-r
 
 DEC-559–564 B. [Konsolidacja ARCH-SIMPLIFY-03](docs/77-arch-simplify-03.md) i [macierz](docs/traceability/arch-simplify-03-results.json). R1.4E PAUSED, B06 OPEN, FINAL-05 OPEN, G1 BLOCKED.
 
-DEC-565 B APPROVED (2026-12-03). [ARCH-SIMPLIFY-04B](tasks/ARCH-SIMPLIFY-04B.md). A04A-NEXT-GAME: decyzja rozstrzygnięta, formalna walidacja oczekuje. G1 BLOCKED.
+DEC-565 B APPROVED (2026-12-03). [Raport ARCH-SIMPLIFY-04B](docs/79-arch-simplify-04b.md). A04A-NEXT-GAME CLOSED w modelu specyfikacji. GAP-011 i B06 OPEN, R1.4E PAUSED, G1 BLOCKED.

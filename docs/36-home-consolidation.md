@@ -1,6 +1,6 @@
 # 36 — Home Edition: nadrzędny indeks konsolidacji (28G)
 
-**Aktualny stan po ARCH-SIMPLIFY-03:** DEC-001–564, 19 tabel, 55 poleceń, 85 akcji w 24 typach, 589 aktywnych ID i 25 wariantów. Eksport NONE, import stabilnych obrazów i lokalny recovery według [30](30-home-backup-and-restore.md) oraz [77](77-arch-simplify-03.md). R1.4E PAUSED.
+**Aktualny stan po ARCH-SIMPLIFY-04B:** DEC-001–565, 19 tabel, 55 poleceń, 85 akcji w 24 typach, 589 aktywnych ID i 25 wariantów. Eksport NONE, import stabilnych obrazów i lokalny recovery według [30](30-home-backup-and-restore.md) oraz [77](77-arch-simplify-03.md). R1.4E PAUSED.
 Stan: DEC-001–552 (552 wpisów w rejestrze, w tym historyczne statusy); 596 aktywnych ID, 28 obowiązkowych wariantów, 9 wycofanych, 621 historycznych. G1 BLOCKED. Bez implementacji.
 
 ## Hierarchia normatywna
@@ -10,7 +10,7 @@ Zatwierdzone decyzje i zakresy supersession w traceability/decisions.json są na
 - 01/02/13/14/15/19: reguły finansowe i stany, DEC111 bez wyjątków, doprecyzowana przez DEC-534; jedna nierozliczona operacja, zero tolerancji, podwójny zapis i całkowite grosze.
 - 17/20/24: dynamiczne 1–12 kolorów, solver P0–P7, niezależna walidacja.
 - 23: 28 KPI, 12 wykresów, dokładne porównania, aktualna rewizja, archiwalni domyślnie wyłączeni.
-- 30: HomeSnapshotV1, SHA256 dokładnego payloadu, jeden profil operacyjny NONE z DEC-559 i zdarzeniowa polityka DEC-560, 5 lokalnych/5 zewnętrznych, recoveryRevision, atomowy restore.
+- 30: HomeSnapshotV1, SHA256 dokładnego payloadu, jeden profil operacyjny NONE z DEC-559 i zdarzeniowa polityka DEC-560, 5 lokalnych/5 zewnętrznych, recoveryRevision, atomowy restore. DEC-565 utrzymuje obowiązek po rozliczeniu poza rozgrywką i bez blokady następnego startu. [Dowody 04B](79-arch-simplify-04b.md).
 - 31: jeden plik, pięć stanów, RETIRED przed udostępnieniem, bez podpisów, brak globalnej gwarancji offline.
 - 32: 24 typy audytu, ścisłe warianty, brak łańcucha hashy, zachować historię.
 - 33: 19 tabel, osobna gameParticipants (DEC-518).

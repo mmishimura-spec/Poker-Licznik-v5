@@ -6,23 +6,77 @@
     "artifact": "docs/traceability/arch-simplify-04a-results.json",
     "blockers": [
       {
-        "decision": "DEC-560",
-        "effect": "No new start gate in the model. Existing cash and chip safety controls are retained.",
+        "decision": "DEC-565",
+        "historicalStatus": "BLOCKED",
         "id": "A04A-NEXT-GAME",
-        "missingDecision": "Contract keeps the overdue settlement export obligation but does not state whether it gates the next game.",
-        "modelResult": "PASS",
-        "source": [
-          "docs/30-home-backup-and-restore.md",
-          "docs/19-operational-recovery-and-reconciliation.md",
-          "docs/62-final-03-atomic-write-and-recovery-contracts.md"
-        ],
-        "status": "BLOCKED",
-        "test": "test_arch_simplify_04a.PolicyTests.test_unsettled_recovery_or_missing_copy_remains_distinct_from_start_policy"
+        "status": "CLOSED",
+        "supersedingEvidence": "docs/traceability/arch-simplify-04b-results.json"
       }
     ],
     "eventsPassedInModel": 12,
     "faultStagesPassedInModel": 7,
     "sourceCommit": "13f95e58e76360a6988b232e4e4a0bed56066f41"
+  },
+  "backupStorageValidation": {
+    "artifact": "docs/traceability/arch-simplify-04b-results.json",
+    "blockers": [
+      {
+        "gap": "GAP-011",
+        "id": "A04B-TERMINAL-IMAGES",
+        "reason": "Complete admitted images are measured only for individually evidenced labels. No full set of legal I(S') can be asserted from the current corpus. Import, bounded recovery and financial alternatives require 04C/04D. DEC-555 has no approved migration descriptor; do not fabricate one.",
+        "status": "PARTIAL"
+      },
+      {
+        "gap": "GAP-011",
+        "id": "A04B-DEVICE-STORAGE",
+        "reason": "Filesystem faults and the quota model do not establish browser durability, independent external files, eviction, or recovery headroom on target devices.",
+        "status": "PARTIAL"
+      }
+    ],
+    "dec565": {
+      "decision": "DEC-565",
+      "status": "CLOSED",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_start_cas_has_no_backup_dependency_and_preserves_safety_controls"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_cold_process_no_outbox_and_actual_external_coverage"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_stale_copy_covers_only_retained_settlements_and_never_current_cut"
+        }
+      ]
+    },
+    "scopeResults": {
+      "A04A-NEXT-GAME": {
+        "decision": "DEC-565",
+        "status": "CLOSED",
+        "tests": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_start_cas_has_no_backup_dependency_and_preserves_safety_controls"
+          },
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_cold_process_no_outbox_and_actual_external_coverage"
+          },
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_stale_copy_covers_only_retained_settlements_and_never_current_cut"
+          }
+        ]
+      },
+      "fileV0V6Model": "PARTIAL",
+      "fullImport": "DEFERRED_04C",
+      "physicalStorage": "PARTIAL",
+      "retentionModel": "PASS",
+      "terminalCapacity": "PARTIAL"
+    },
+    "sourceCommit": "bb34ff88fe963666202aab03bed12aa7663cffbe"
   },
   "baselineCommit": "1f5eb960adef930ef0904307b44b8e3bc0ad4608",
   "extensions": {
@@ -2204,7 +2258,7 @@
       "PASS": 2
     },
     "suite": {
-      "PASS": 685
+      "PASS": 705
     }
   }
 }

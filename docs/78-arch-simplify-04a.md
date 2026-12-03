@@ -45,6 +45,9 @@ Przy testach awarii sprawdzano zawartość zatwierdzonej księgi, obecność rec
 
 ## Obowiązek po rozliczeniu
 
+Aktualizacja po 04A. DEC-565 B dopuszcza rozpoczęcie kolejnej gry przy zaległym obowiązku. A04A-NEXT-GAME zamknięto po dowodach 04B. Poniżej historyczny wynik 04A. [Raport 04B](79-arch-simplify-04b.md).
+
+
 Po rozliczeniu obowiązek REQUIRED pozostaje po błędzie zapisu, po restarcie i po samym EXPORTED. Zamyka go modelowy VERIFIED po faktycznym readback aktualnej kopii. RECOMMENDED przy starcie i korekcie pozostaje zaleceniem. Zmiana rewizji między zapisem a utrwaleniem wyniku odrzuca próbę uznania starego punktu za bieżący. Brak odczytywalnego pliku mimo VERIFIED, sam EXPORTED albo nieaktualny punkt nie zaspokajają bram migracji i transferu. Wszystkie pola aktualności są porównywane pod bieżącym kontekstem. Zatwierdzone rozliczenie pozostaje w księdze nawet przy błędzie eksportu. [Aktualność i obowiązki](30-home-backup-and-restore.md#2-stabilność-i-aktualność) · [Techniczny readback](63-final-03-technical-process-contracts.md#1-backup--tożsamość-i-rzeczywiste-etapy).
 
 **A04A-NEXT-GAME — BLOCKED do decyzji właściciela.** DEC-560 wymaga zewnętrznej kopii po rozliczeniu. Kontrakt nie określa, czy jej brak po przejściu obowiązujących kontroli fizycznych blokuje następną grę. Wyraźne bramy aktualnych kopii są określone przed migracją i transferem. Model zachowuje wymagalność kopii po rozliczeniu, lecz nie dopisuje nowej bramy do SESSION_START. Rozstrzygnięcie ma określić, czy po zwykłych kontrolach zaległa kopia ma być wyłącznie obowiązkiem operatora, czy ma stanowić dodatkowy warunek rozpoczęcia. Zakres obowiązujących blokad gotówki i kolorów pozostaje. [Kontrole fizyczne](19-operational-recovery-and-reconciliation.md) · [Macierz poleceń](62-final-03-atomic-write-and-recovery-contracts.md).

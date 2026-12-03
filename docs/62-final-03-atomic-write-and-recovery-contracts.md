@@ -14,7 +14,7 @@ Każdy wiersz dziedziczy pełną V1–V5, autoryzację aktualnego kontekstu i lo
 | SESSION_CREATE | READY/COMPLETED; aktualna wymagana kontrola, brak blokad, numer z ROOT | games+accounts+gameDrafts; nowa pula 0; ROOT nextGameNumber | B | SESSION_CREATED | NON_PHYSICAL |
 | SESSION_PLAYER_ADD | PREPARATION, bez niedokończonego intentu; <=12 SELECTED; zgodność 58 | gameParticipants+gameDrafts; powrót REMOVED ten sam ID | B | SESSION_PLAYER_ADDED | NON_PHYSICAL |
 | SESSION_PLAYER_REMOVE | PREPARATION; bez finansowania i skutku: bez intentu; z finansowaniem: P lub legalna czysto ewidencyjna gałąź 13/58 | bez skutku: gameParticipants+gameDrafts; z fizycznym: P, potem F+roster/draft; bez fizycznego: F bez intentu | B/R* | SESSION_PLAYER_REMOVED / INTENT_PREPARED | NON_PHYSICAL/PREPARED |
-| SESSION_START | PREPARATION, pełny DEC-546, 2..12 dodatnich, pula i kolory zgodne | games+gameDrafts; zamrożony skład; ROOT slot | B | SESSION_STARTED | NON_PHYSICAL |
+| SESSION_START | PREPARATION, pełny DEC-546, 2..12 dodatnich, pula i kolory zgodne. Zaległa kopia po rozliczeniu pozostaje obowiązkiem poza rozgrywką bez blokady startu (DEC-565 B). | games+gameDrafts; zamrożony skład; ROOT slot | B | SESSION_STARTED | NON_PHYSICAL |
 | COUNTING_START | IN_PROGRESS; brak aktywnego intentu | games+gameDrafts; nowy szkic COUNTING | B | SESSION_COUNTING_STARTED | NON_PHYSICAL |
 | COUNTING_RETURN_TO_PLAY | COUNTING przed terminalnym rozliczeniem; CAS draft/ROOT | games+gameDrafts; unieważnij liczenie, metadata.lastWrite | B | CAS_ONLY | NON_PHYSICAL |
 | COMPLETED_RETURN_READY | COMPLETED, brak korekty; READY już osiągnięte = no-op | metadata.activeGameId i lastWrite; historia bez zmian | B | CAS_ONLY | NON_PHYSICAL |
