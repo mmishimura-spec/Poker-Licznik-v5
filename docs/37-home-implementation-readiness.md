@@ -1,6 +1,6 @@
 # 37 — Gotowość Home Edition
 
-Obowiązują DEC-566–572. **G1 BLOCKED.** [Katalog 30 scenariuszy i zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md) · [Końcowe zadanie 05C](../tasks/ARCH-SIMPLIFY-05C.md)
+Obowiązują DEC-566–572. **G1 BLOCKED.** [Katalog 30 scenariuszy i zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md) · [Ocena 05C i plan implementacji](81c-arch-simplify-05c-consolidation.md)
 
 ## G1 — IMPLEMENTATION READY
 
@@ -12,7 +12,7 @@ Wykonać 30 nadrzędnych scenariuszy z wariantami, asercjami i dodatkowymi testa
 
 ## GAP i realizacja
 
-Statusy 14 GAP pozostają w rejestrze. Macierz 05B odróżnia ich pozostałe warunki G1 od dowodów wykonywanych podczas implementacji i w G2. Katalog wcześniejszych modeli, wyniki i etykiety pozostają w historii. [Rejestr GAP](traceability/gaps.json) · [Macierz 05B](traceability/arch-simplify-05b-results.json)
+Statusy 14 GAP pozostają w rejestrze. Macierz 05C odróżnia ich pozostałe warunki G1 od dowodów wykonywanych podczas implementacji i w G2. Katalog wcześniejszych modeli, wyniki i etykiety pozostają w historii. [Rejestr GAP](traceability/gaps.json) · [Macierz 05C](traceability/arch-simplify-05c-results.json)
 
 ## Historyczne przeglądy gotowości
 

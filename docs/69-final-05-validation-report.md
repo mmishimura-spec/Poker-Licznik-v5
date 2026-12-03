@@ -1,6 +1,8 @@
 # FINAL-05 — raport walidacji specyfikacji
 
-**Najnowszy zakres ARCH-SIMPLIFY-04C.2:** [raport](80b-arch-simplify-04c2.md) i [macierz](traceability/arch-simplify-04c2-results.json). Wyniki R1.4D i wcześniejsze opisane niżej są historyczne w zakresie wycofanych formatów, autoryzacji i rekonstrukcji. R1.4E PAUSED. B06 OPEN.
+**Aktywna ocena ARCH-SIMPLIFY-05C.** [Raport](81c-arch-simplify-05c-consolidation.md) i [macierz](traceability/arch-simplify-05c-results.json) obejmują precedencję DEC-566–572, ocenę bram i bieżącą regresję z czystego archiwum (735 PASS, 0 FAIL, 0 SKIP). Poniższe wyniki zachowują historyczne zakresy i oczekiwania.
+
+**ARCH-SIMPLIFY-04C.2:** [raport](80b-arch-simplify-04c2.md) i [macierz](traceability/arch-simplify-04c2-results.json). Wyniki R1.4D i wcześniejsze opisane niżej są historyczne w zakresie wycofanych formatów, autoryzacji i rekonstrukcji. R1.4E PAUSED. B06 OPEN.
 
 Baza `90842ae763d052ce08a8460b63e2f5b37ac60f9a` (`main`). Wersja końcowa to head istniejącego [PR #1](https://github.com/mmishimura-spec/Poker-Licznik-v5/pull/1). Wcześniejszy zweryfikowany przebieg z 215 testami pozostaje w historii w `63f39261fb8c6053fec840ea30d6569da2b0e716`. **FINAL-05 OPEN**, **GAP-001/002/011 OPEN**, **G1 BLOCKED**. Zakres zmian obejmuje narzędzia walidacji, modele testowe, testy, artefakty i dokumentację.
 

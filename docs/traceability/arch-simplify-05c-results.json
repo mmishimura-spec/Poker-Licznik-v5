@@ -90,6 +90,25 @@
       ]
     }
   ],
+  "criticalCases": {
+    "cashCorrection": {
+      "contracts": [
+        "docs/64-final-03-approved-cash-and-process-contracts.md"
+      ],
+      "g1Evidence": "PARTIAL",
+      "missing": "Źródło odróżniające pominiętą rzeczywistą wypłatę od zwielokrotnionego opisu tego samego faktu w przyjmowanej klasie, oraz dowód pełnego cyklu dopuszczonej korekty.",
+      "test": "test_r13_finance.FinanceTests.test_cash_control_reconstructs_real_withdrawal_without_physical_cash_out"
+    },
+    "emergencyActivation": {
+      "contracts": [
+        "docs/31-home-device-transfer.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "g1Evidence": "PARTIAL",
+      "missing": "Dodatnia klasa z trwałym aktualnym indywidualnym uzgodnieniem zobowiązań oraz dowodem odrębnej aktywacji; odmowa przy dwóch zgodnych agregatach i różnych zobowiązaniach.",
+      "test": "test_arch_simplify_03.ArchitectureTests.test_dec563_emergency_requires_real_confirmation_and_keeps_finances_locked"
+    }
+  },
   "decisions": [
     {
       "applicability": "ACTIVE_OR_REQUIRES_SCOPE_REVIEW",
@@ -10698,6 +10717,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Egzekwowanie V0–V6 i testy odmowy, zobowiązania per właściciel.",
+      "finding05c": "Krytyczne referencje oraz dodatnia korekta i aktywacja EMERGENCY wymagają rozstrzygających dowodów.",
       "g2Evidence": "S01–14, S19–25.",
       "id": "GAP-001",
       "implementationBlocker": "G1: krytyczne inwarianty, legalne źródła dowodów, schematy dla aktywnych ścieżek.",
@@ -10709,6 +10729,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Rzeczywiste Dexie/IndexedDB, Web Locks i przerwania.",
+      "finding05c": "Zachowano projekt granic i dowody STANDARD; końcowe warunki TRANSFER/EMERGENCY wymagają uzupełnienia.",
       "g2Evidence": "S09–14, S18–25, S27–30.",
       "id": "GAP-002",
       "implementationBlocker": "G1: krytyczne granice atomowości, CAS, receipt/replay i B/R/T.",
@@ -10720,6 +10741,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Wspólne niezależne wektory parsera i istotnych projekcji.",
+      "finding05c": "Zachowano kontrakt i próby plików NONE; niezależne wektory parsera i projekcji rzeczywistej aplikacji w G2.",
       "g2Evidence": "S18–20, S22.",
       "id": "GAP-003",
       "implementationBlocker": "G1 tylko przy braku kontraktu aktywnego hasha.",
@@ -10731,6 +10753,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Jeśli wykorzystywane, niezależne wektory PCG32 przed testami generatywnymi.",
+      "finding05c": "Niezależne wektory PCG32 poprzedzają zastosowanie generatora do prób generatywnych.",
       "g2Evidence": "Powtarzalne wejścia i dowody dla przypadku generatywnego.",
       "id": "GAP-004",
       "implementationBlocker": "Brak samodzielnej bramy G1.",
@@ -10742,6 +10765,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Uzupełniać dane równolegle z modułami.",
+      "finding05c": "Istnieją obrazy krytyczne; uzupełnić brakujące fixture i oczekiwania przed testami danego modułu.",
       "g2Evidence": "Pakiety fixture dla 30 scenariuszy i zachowanych regresji.",
       "id": "GAP-005",
       "implementationBlocker": "G1: niezależne oczekiwania krytycznych ścieżek i plan fixture.",
@@ -10753,6 +10777,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Niezależna weryfikacja przy odbiorze modułów.",
+      "finding05c": "Zachowano GOLDEN i niezależne oczekiwania; odbiór krytycznych GOLDEN przed G2.",
       "g2Evidence": "Niezależny audyt krytycznych GOLDEN i zachowane progi jakości.",
       "id": "GAP-006",
       "implementationBlocker": "G1: krytyczny orakl finansów/recovery niezależny od implementacji i plan GOLDEN.",
@@ -10764,6 +10789,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Dołączać powiązania wykonania i dowody wspólne.",
+      "finding05c": "Ślad 572 decyzji z jawnymi kandydatami i brakami; zweryfikować ślad krytyczny.",
       "g2Evidence": "Sprawdzalny ślad każdej decyzji aktywnej.",
       "id": "GAP-007",
       "implementationBlocker": "G1: zidentyfikować źródła decyzji krytycznych i spójny plan śledzenia.",
@@ -10775,6 +10801,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Konsolidacja aktywnego katalogu w 05C, rozszerzenie wykonania w implementacji.",
+      "finding05c": "Katalog 30 scenariuszy jest zapisany; wykonanie na aplikacji pozostaje otwarte.",
       "g2Evidence": "30 scenariuszy, krytyczne warianty i regresje.",
       "id": "GAP-008",
       "implementationBlocker": "G1: plan 30 scenariuszy z rzeczywistymi asercjami i zachowane warianty ryzyka.",
@@ -10786,6 +10813,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Przegląd zgodności zmian technicznych z 05C.",
+      "finding05c": "Ujednolicono precedencję i wybrane rozbieżności; pozostają krytyczne przypadki i niezależny audyt.",
       "g2Evidence": "Niezależny audyt bezpieczeństwa i krytycznego kodu.",
       "id": "GAP-009",
       "implementationBlocker": "G1: spójność aktywnych kontraktów i wykaz precedencji.",
@@ -10797,6 +10825,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Wykonywanie planu i dowody integracyjne.",
+      "finding05c": "Plan zawiera kolejność i warunki wejścia; wymagana osobna zgoda właściciela.",
       "g2Evidence": "Plan zrealizowany w objętym wsparciem zakresie.",
       "id": "GAP-010",
       "implementationBlocker": "G1: jeden plan implementacji z zależnościami, odrębna zgoda właściciela.",
@@ -10808,6 +10837,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Rzeczywiste pomiary, odtworzenie i próby awarii.",
+      "finding05c": "CAP-01–05 określono na poziomie projektu, CAP-06 i S26–S28 wymagają rzeczywistej aplikacji.",
       "g2Evidence": "CAP-01–06 oraz S26–28.",
       "id": "GAP-011",
       "implementationBlocker": "G1: CAP-01–05 projekt i warunki odmowy/zakończenia.",
@@ -10819,6 +10849,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "TEST przed zdalnymi próbami. Oddzielny scope SW, baza i origin.",
+      "finding05c": "Normatywny rozdział TEST/PROD jest zachowany; wykonanie i dowód z docelowego wdrożenia w G2.",
       "g2Evidence": "PROD i docelowa instalacja przed publikacją.",
       "id": "GAP-012",
       "implementationBlocker": "Brak G1 dla wyboru hosta. Kontrakt rozdziału TEST/PROD przed kodem.",
@@ -10830,6 +10861,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Weryfikacja właściwych asercji razem z GAP-007/008.",
+      "finding05c": "Rozróżniono podstawowe odmowy i stabilne obrazy; przegląd pozostałych rozbieżności i dowodów otwarty.",
       "g2Evidence": "Użyć wspólnego dowodu tylko przy zachowaniu wymaganych różnic.",
       "id": "GAP-013",
       "implementationBlocker": "G1: usunąć rozbieżności krytyczne w RTM, m.in. odmowa przy aktywnej grze.",
@@ -10841,6 +10873,7 @@
     {
       "assessment": "OPEN",
       "duringImplementation": "Próby modułowe, SW i urządzenia według zakresu.",
+      "finding05c": "Przypisano 17 regresji v4 do scenariuszy; wykonać w aktualnym zakresie przed G2.",
       "g2Evidence": "Wszystkie 17 regresji v4 w aktualnym zakresie, z zachowaną historią.",
       "id": "GAP-014",
       "implementationBlocker": "G1: plan i niezależne oczekiwania krytycznych regresji.",
@@ -10865,7 +10898,27 @@
   "mainAtStart": "f450589e38cded0d6207e018f398998b6d8537fc",
   "mainOnlyCommits": 0,
   "prOnlyCommits": 24,
-  "regression": {},
+  "regression": {
+    "baselineCaseCount": 735,
+    "caseIdsSHA256": "05ce58610cd3be51899a29e908165093a4cb5d0d56699ee3e813c40668138474",
+    "command": "python tools/spec-validation/validate.py --verify-artifacts",
+    "failuresOrSkips": {},
+    "matchedCaseCount": 735,
+    "missingIds": [],
+    "newIds": [],
+    "summary": {
+      "FAIL": 0,
+      "PASS": 735,
+      "SKIP": 0
+    }
+  },
+  "regressionSource": {
+    "commit": "1e326bd14bbc3f7ed94e8ddb050e67af09471796",
+    "jsonschema": "4.26.0",
+    "method": "git archive",
+    "node": "24.22.3",
+    "python": "3.12.14"
+  },
   "report": "docs/81c-arch-simplify-05c-consolidation.md",
   "scenarioIds": [
     "S01",
@@ -10910,7 +10963,16 @@
   },
   "testRedactions": [
     {
+      "caseIds": [
+        "test_arch_simplify_03.ArchitectureTests.test_dec560_all_twelve_event_policies_and_no_reminder_setting",
+        "test_arch_simplify_04a.PolicyTests.test_start",
+        "test_arch_simplify_04a.PolicyTests.test_start_and_financial_correction_recommend_without_mandating_export"
+      ],
       "decision": "DEC-572",
+      "historicalEvidence": {
+        "artifact": "docs/traceability/final-05-results.json",
+        "commit": "63613095845821b978dc29fd15e61b13c6dd53d4"
+      },
       "new": "NONE przy starcie, RECOMMENDED po korekcie.",
       "old": "Zewnętrzne RECOMMENDED przy starcie.",
       "paths": [
@@ -10919,7 +10981,20 @@
       ]
     },
     {
+      "caseIds": [
+        "test_arch_simplify_04b.RotationTests.test_local_five_plus_one_readback_before_eviction_and_history_retained",
+        "test_arch_simplify_04b.RotationTests.test_fault_before_after_a1_and_enospc_survive_restart",
+        "test_arch_simplify_04b.RotationTests.test_fault_during_readback_and_invalid_a4_never_delete_previous_copy",
+        "test_arch_simplify_04b.RotationTests.test_rotate_cas_race_generation_revisions_and_atomic_marker",
+        "test_arch_simplify_04b.RotationTests.test_abrupt_rotation_process_exit_reopens_exact_durable_marker",
+        "test_arch_simplify_04b.RotationTests.test_external_operator_rotation_is_independent_and_lost_export_response_requires_readback",
+        "test_arch_simplify_04b.CapacityEvidenceTests.test_actual_complete_alternatives_quota_staging_five_plus_one_and_recovery_under_cas"
+      ],
       "decision": "DEC-572",
+      "historicalEvidence": {
+        "artifact": "docs/traceability/final-05-results.json",
+        "commit": "63613095845821b978dc29fd15e61b13c6dd53d4"
+      },
       "new": "Trzy rotowane, odrębna końcowa i dwie zewnętrzne. Zachowano przerwania i readback; test odrębnego slotu w dotychczasowym przypadku.",
       "old": "Pięć rotowanych lokalnych i pięć zewnętrznych. Osobny slot końcowy niebadany.",
       "paths": [
@@ -10927,7 +11002,15 @@
       ]
     },
     {
+      "caseIds": [
+        "test_arch_simplify_04c1.ImportTests.test_five_plus_one_quota_is_counted_only_when_present",
+        "test_arch_simplify_04c2.StandardTests.test_replace_with_current_local_and_five_plus_one"
+      ],
       "decision": "DEC-572",
+      "historicalEvidence": {
+        "artifact": "docs/traceability/final-05-results.json",
+        "commit": "63613095845821b978dc29fd15e61b13c6dd53d4"
+      },
       "new": "Cztery istniejące lokalne miejsca, w tym niezależne, i jeden kandydat w wykonywanym przekroju.",
       "old": "Modelowy przekrój pięć plus jeden.",
       "paths": [

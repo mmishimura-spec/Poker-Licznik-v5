@@ -1,5 +1,7 @@
 # 35 – Home Edition: optymalizacja testów (28F)
 
+Obowiązuje [katalog S01–S30 i przypisania 17 regresji v4](35-home-active-tests.json) oraz [ocena 05C](81c-arch-simplify-05c-consolidation.md). Poniższe zestawienie 28F stanowi historię połączeń, zastąpień i wariantów. DEC-559 usuwa aktywne ścieżki szyfrowania; DEC-569 uzależnia wsparcie platform od rzeczywistego odbioru.
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 Status: katalog zatwierdzony DEC506–511; mapowanie semantyczne nadal niekompletne. Nie wykonano testów ani implementacji.
 ## Wynik

@@ -21,7 +21,7 @@ Zatwierdzone decyzje i zakresy supersession w traceability/decisions.json są na
 decision-home-index.json przypisuje 552 decyzji do roboczego obszaru odpowiedzialności i kandydatów rodzin testów; nie jest potwierdzonym mapowaniem semantycznym. requirements.json: 22 wymagania/grupy, SPECIFIED, mappingVerified=false. Nie tworzyć fikcyjnych kryteriów ani dowodów. Testy aktywne w 35-home-active-tests.json, historyczne w traceability/test-catalog.json.
 
 ## Blokery G1
-Obowiązuje [37](37-home-implementation-readiness.md). P1: GAP001/002/011, P2: GAP007/008, P3: GAP009, P4: GAP010. Pozostałe GAP wg klasyfikacji A/B/C, krytyczne oczekiwania przed odpowiednim kodem. G1 BLOCKED, osobna zgoda na implementację.
+Obowiązuje [37](37-home-implementation-readiness.md) i [aktualna ocena 05C](81c-arch-simplify-05c-consolidation.md). Historyczne pakiety: P1: GAP001/002/011, P2: GAP007/008, P3: GAP009, P4: GAP010. Pozostałe GAP wg klasyfikacji A/B/C, krytyczne oczekiwania przed odpowiednim kodem. G1 BLOCKED, osobna zgoda na implementację.
 
 ## Pakiet P1 (projekty do domknięcia)
 [38](38-p1-audit-variants.md), [39](39-p1-revisions-locks-capacity.md), [40](40-p1-settings-errors-commands.md). Szczegóły projektowe nie zastępują zatwierdzonych decyzji; GAP001/002/011 OPEN.
