@@ -1,0 +1,1874 @@
+{
+  "scope": "ARCH-SIMPLIFY-05A",
+  "formatVersion": 1,
+  "reviewBase": {
+    "pr": 1,
+    "head": "63613095845821b978dc29fd15e61b13c6dd53d4",
+    "main": "f450589e38cded0d6207e018f398998b6d8537fc",
+    "mainOnlyCommits": 0,
+    "prOnlyCommits": 22,
+    "modelTests": {
+      "FAIL": 0,
+      "NOT_EVALUATED": 0,
+      "PASS": 735
+    },
+    "evidenceSource": "docs/traceability/final-05-results.json",
+    "decisionsApproved": "DEC-559–565",
+    "newFormalModels": 0
+  },
+  "grading": {
+    "R1": "Krytyczne — utrata, duplikacja lub niedozwolone przeniesienie zobowiązań, danych albo autoryzacji.",
+    "R2": "Wysokie — poważny wpływ na integralność, prywatność lub odtwarzanie, zwykle z istniejącą barierą lub inną możliwością wykrycia.",
+    "R3": "Umiarkowane — odwracalne skutki lub istotna jakość narzędzi i dowodów.",
+    "R4": "Niskie — duplikacja i dług dokumentacyjny bez wpływu na niezmiennik."
+  },
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "title": "Pełne schematy zagnieżdżone",
+      "sourceStatus": "OPEN",
+      "currentPhase": "PRE_IMPLEMENTATION",
+      "currentPackage": "P1",
+      "currentDeadline": "Przed G1.",
+      "risk": "R1",
+      "consequence": "Spójny składniowo rekord z błędnym wierzycielem, dowodem lub ruchem może utrwalić stratę i przejść restore.",
+      "existingEvidence": "19 formalnych struktur oraz próby DBI/NC-I. V0–V1 PASS w zakresie struktury, V2/V4/V5/V6 PARTIAL, V3 NOT_EVALUATED w pełnej akceptacji. STANDARD porównuje wszystkie tabele per rekord.",
+      "minimumMissingEvidence": "Wykonywalna macierz krytycznych konfliktów źródło–właściciel–intent–rewizja, rozliczenia per kolor i ledger/audit. Dla każdej dopuszczonej klasy odrzucenie danych bez dowodu i pozytywny przypadek bez orakla w RAM.",
+      "validationMethod": "Próby zmiany jednego linku lub koloru przy niezmienionych sumach oraz pełne obrazy przed/po i po rezygnacji. Audyt niezależny struktur i referencji.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/traceability/arch-simplify-04c2-results.json",
+        "docs/64-final-03-approved-cash-and-process-contracts.md"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Fizyczne zachowanie magazynu i integracyjne regresje wymagają działającej aplikacji. Semantyka i krytyczne orakle pozostają przed kodem."
+      }
+    },
+    {
+      "id": "GAP-002",
+      "title": "Kompletność atomowych aktualizacji recoveryRevision i wyjątków",
+      "sourceStatus": "OPEN",
+      "currentPhase": "PRE_IMPLEMENTATION",
+      "currentPackage": "P1",
+      "currentDeadline": "Przed G1.",
+      "risk": "R1",
+      "consequence": "Powtórne obciążenie rezerwy, częściowy commit, utrata receipt lub dwie aktywne gałęzie.",
+      "existingEvidence": "55 wierszy zapisów i 85 akcji w aktywnej macierzy. SQLite wykazał wybrane rollback/retry, 04C.1/2 sprawdziły ROOT/LOCAL i STANDARD ACTIVATE.",
+      "minimumMissingEvidence": "Spójny read/write set, B/R/T i CAS/receipt dla każdej odmiennej granicy skutku. Dowód braku efektu przy odmowie, pojedynczego skutku po replay oraz braku przedwczesnej aktywacji.",
+      "validationMethod": "Krytyczne wiersze z rzeczywistymi stanami i niezależnym oraklem, fault injection per odmienna granica. Później przerwania i równoległe writery w IndexedDB/Web Locks.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/final-05-results.json",
+        "docs/traceability/arch-simplify-04c1-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "SQLite nie dowodzi zachowania transaction lifetime, blokad i widoczności w przeglądarce."
+      }
+    },
+    {
+      "id": "GAP-003",
+      "title": "Wektory zachowanych hashy i checksum obudowy NONE",
+      "sourceStatus": "OPEN",
+      "currentPhase": "TEST",
+      "currentPackage": null,
+      "currentDeadline": "Przed odbiorem odpowiedniego modułu.",
+      "risk": "R2",
+      "consequence": "Rozjazd bajtów lub domeny hasha odrzuci poprawną kopię albo przepuści niewłaściwy plan lub świadectwo.",
+      "existingEvidence": "04B sprawdziło NONE SHA-256 z Node i znanym wektorem, składnię oraz ścisły UTF-8. NC-I14 ma dowód modelowy planu i migawki, szersza akceptacja PARTIAL.",
+      "minimumMissingEvidence": "Niezależna znana odpowiedź z dokładnymi bajtami dla każdej zachowanej projekcji i test rozbieżności krzyżowej domeny, Unicode i kolejności kluczy.",
+      "validationMethod": "Raz przygotować wektor i użyć tego samego oczekiwania w walidatorze i docelowym TypeScript. Odrzucić PASSWORD/GZIP na wejściu.",
+      "earliestRecommendedGate": "TEST_PRZED_ODBIOREM_MODUŁU",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/traceability/arch-simplify-04b-results.json",
+        "docs/29-backup-hash-projections.md"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Pary Python/Node już sprawdzają NONE. Rzeczywista zgodność docelowych API i modułów następuje przy odbiorze właściwego modułu."
+      }
+    },
+    {
+      "id": "GAP-004",
+      "title": "Dokładny generator PCG32",
+      "sourceStatus": "OPEN",
+      "currentPhase": "TEST",
+      "currentPackage": null,
+      "currentDeadline": "Przed testami generatywnymi.",
+      "risk": "R3",
+      "consequence": "Niereprodukowalne przypadki graniczne lub pozorne pokrycie losowego testu ukryją regresję.",
+      "existingEvidence": "DEC-303 określa wersjonowany PCG32, seed i stream. Rejestr wskazuje brak pełnej implementacji i wektorów PCG32.",
+      "minimumMissingEvidence": "Jedna niezależna sekwencja referencyjna dla zadanych seed/stream i test przepełnienia oraz ponownego odtworzenia w dwóch uruchomieniach.",
+      "validationMethod": "KAT generatora przed oceną wyników generatywnych i zapisywanie seed/stream. Krytyczne przypadki deterministyczne mogą działać bez tego generatora.",
+      "earliestRecommendedGate": "PRZED_TESTAMI_GENERATYWNYMI",
+      "sources": [
+        "docs/26-reference-test-fixtures.md",
+        "docs/traceability/final-05-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "TEST_PRZED_ODBIOREM_MODUŁU",
+        "rationale": "PCG32 zapewnia jakość narzędzia testowego i nie jest warunkiem wykonania orakli księgi lub rozpoczęcia kontraktów aplikacji."
+      }
+    },
+    {
+      "id": "GAP-005",
+      "title": "Kompletne fixtures JSON",
+      "sourceStatus": "OPEN",
+      "currentPhase": "TEST",
+      "currentPackage": null,
+      "currentDeadline": "Krytyczne oczekiwania przed odpowiednim kodem.",
+      "risk": "R2",
+      "consequence": "Brak rzeczywistych danych wejściowych i oczekiwanych efektów może ukryć błędne księgowania i rollback.",
+      "existingEvidence": "Katalog zawiera 197 pozycji fixture. Wykonane modele korzystają z wybranych syntetycznych obrazów, bez dowodu pełnego katalogu.",
+      "minimumMissingEvidence": "Przed kodem każdego krytycznego modułu pełen wejściowy i wyjściowy stan co najmniej dla odmiennych wzorców finansów, recovery i importu, w tym odmowy bez zmiany.",
+      "validationMethod": "Wspólny JSON fixture i niezależny rachunek. Parametryzować warianty, które dzielą ten sam mechanizm i zachować ich ID oraz odrębne oczekiwania.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/26-reference-test-fixtures.md",
+        "docs/traceability/fixture-catalog.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "TEST_PRZED_ODBIOREM_MODUŁU",
+        "rationale": "Reszta fixture dla UX, raportów i urządzeń zależy od interfejsów lub technologii. Pełny zakres zachować do odbioru modułu."
+      }
+    },
+    {
+      "id": "GAP-006",
+      "title": "Niezależna weryfikacja GOLDEN",
+      "sourceStatus": "OPEN",
+      "currentPhase": "TEST",
+      "currentPackage": null,
+      "currentDeadline": "Krytyczne oczekiwania przed odpowiednim kodem.",
+      "risk": "R1",
+      "consequence": "Wspólny błąd implementacji i GOLDEN zatwierdzi utratę lub podwójny zapis bez widocznego FAIL.",
+      "existingEvidence": "Rejestr fixture nie potwierdza niezależnego audytu GOLDEN. Istnieją niezależne wektory plików i wybrane orakle modelowe, ale nie pełne GOLDEN.",
+      "minimumMissingEvidence": "Niezależny podpisany przegląd oczekiwanych kwot, kolorów, właścicieli, stanów i odmów dla krytycznych fixture przed kodem.",
+      "validationMethod": "Ręczny rachunek lub drugi niezależny orakl z uzasadnieniem różnic. Zachować historię GOLDEN i wymóg zatwierdzania zmian.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/26-reference-test-fixtures.md",
+        "docs/traceability/fixture-catalog.json",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Pozakrytyczny przegląd etapami podczas TEST i niezależny audyt całości przed PROD."
+      }
+    },
+    {
+      "id": "GAP-007",
+      "title": "Szczegółowe mapowanie decyzji",
+      "sourceStatus": "OPEN",
+      "currentPhase": "PRE_IMPLEMENTATION",
+      "currentPackage": "P2",
+      "currentDeadline": "Przed G1.",
+      "risk": "R2",
+      "consequence": "Zastąpiona reguła albo przeoczone ograniczenie może wejść do kodu jako obowiązujące.",
+      "existingEvidence": "565 decyzji. Maszynowo 6 PASS, 23 PARTIAL, 536 NOT_EVALUATED. Indeks zawiera kandydatów i historię supersession.",
+      "minimumMissingEvidence": "Każda obowiązująca decyzja ma aktualny kontrakt i właściwy test lub dowód. Historyczne warianty mają ślad, aktywne konflikty są rozstrzygnięte.",
+      "validationMethod": "Przegląd semantyczny według niezmienników z relacją wiele-do-wielu. Łączyć dowody z GAP-008 i GAP-013.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/final-05-results.json",
+        "docs/traceability/arch-simplify-03-results.json",
+        "docs/18-requirements-traceability-matrix.md"
+      ]
+    },
+    {
+      "id": "GAP-008",
+      "title": "Semantyczne mapowanie 596 aktywnych ID i 28 wariantów",
+      "sourceStatus": "OPEN",
+      "currentPhase": "PRE_IMPLEMENTATION",
+      "currentPackage": "P2",
+      "currentDeadline": "Przed G1.",
+      "risk": "R2",
+      "consequence": "Pokrycie po ID może przeoczyć groźne warianty, np. odmowę przy aktywnej grze.",
+      "existingEvidence": "Aktywny katalog zawiera 589 ID i 25 wariantów. 596/28 to wcześniejszy katalog, a 621 ID obejmuje historię. Istnieje macierz dyspozycji 03.",
+      "minimumMissingEvidence": "Pełne mapowanie aktywnych ID/wariantów na właściwe wymagania i asercje, ze wskazaniem wejścia, oczekiwanej odmowy lub skutku i zakresu realizacji.",
+      "validationMethod": "Przegląd różnic wariantów zamiast liczenia nazw. Jeden test może pokryć kilka ID tylko po wykazaniu każdej różnicy semantycznej.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/arch-simplify-03-results.json",
+        "docs/35-home-active-tests.json",
+        "docs/18-requirements-traceability-matrix.md"
+      ],
+      "laterEvidence": {
+        "gate": "TEST_PRZED_ODBIOREM_MODUŁU",
+        "rationale": "Pełne mapowanie i krytyczne oczekiwania pozostają przed G1. Wykonanie integracyjne oraz szczegółowa rewizja modułowa wymagają kodu."
+      }
+    },
+    {
+      "id": "GAP-009",
+      "title": "Audyt spójności dokumentów",
+      "sourceStatus": "OPEN",
+      "currentPhase": "PRE_IMPLEMENTATION",
+      "currentPackage": "P3",
+      "currentDeadline": "Przed G1.",
+      "risk": "R2",
+      "consequence": "Różne dokumenty kierują wykonawcę do opcjonalnego szyfrowania, złej tabeli albo historycznego kontraktu krytycznego.",
+      "existingEvidence": "Konsolidacja 03 i hierarchia 36 rozstrzygają m.in. NONE oraz 19 tabel. REQ-HOM-BK i REQ-HOM-DB nadal zawierają odpowiednio PASSWORD i 18 tabel.",
+      "minimumMissingEvidence": "Niezależny audyt aktywnych sprzeczności z przypisaniem aktualnego źródła i zakresem supersession. W szczególności recovery, audyt, pojemność i import.",
+      "validationMethod": "Weryfikacja od zatwierdzonej decyzji do pracy wykonawczej. Oznaczyć historyczne akapity w raporcie i rejestrach na podstawie istniejących decyzji.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/requirements.json",
+        "docs/36-home-consolidation.md"
+      ]
+    },
+    {
+      "id": "GAP-010",
+      "title": "Plan zadań Codex",
+      "sourceStatus": "OPEN",
+      "currentPhase": "PRE_IMPLEMENTATION",
+      "currentPackage": "P4",
+      "currentDeadline": "Przed G1.",
+      "risk": "R3",
+      "consequence": "Błędna kolejność prac umożliwi kod bez kontraktów, orakli lub odbioru rezerwy.",
+      "existingEvidence": "37 zawiera kolejność P1–P4, 11 harmonogram i bramy. Brakuje kompletnego planu z warunkami zależności i dowodami.",
+      "minimumMissingEvidence": "Małe pakiety z poprzednikami, odpowiedzialnością, wejściami i jednoznacznym warunkiem odbioru. Osobna zgoda właściciela na kod.",
+      "validationMethod": "Sprawdzić graf zależności i przejścia bram z dowodami, wykorzystać istniejące zadania i macierze.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/37-home-implementation-readiness.md",
+        "docs/11-implementation-roadmap.md",
+        "docs/18-requirements-traceability-matrix.md"
+      ]
+    },
+    {
+      "id": "GAP-011",
+      "title": "Bezpieczne zakończenie długiej gry przy limitach rekordów",
+      "sourceStatus": "OPEN",
+      "currentPhase": "PRE_IMPLEMENTATION",
+      "currentPackage": "P1",
+      "currentDeadline": "Przed G1.",
+      "risk": "R1",
+      "consequence": "Brak miejsca po zaakceptowaniu fizycznego skutku uniemożliwi obowiązkowy settlement, anulowanie, korektę lub recovery.",
+      "existingEvidence": "04B przeszło limity formatu i model rezerwy, 04C.2 mierzy 23/59 przykładowych etykiet. 59/59 bezpiecznych odmów i 5/5 przykładowych transition.",
+      "minimumMissingEvidence": "Uzasadniona górna granica wszystkich obowiązkowych, skończonych alternatyw z konkretnego przyjętego stanu, rezerwa dla już podjętego zobowiązania i odmowa nowego po nieznanej granicy. Dowieść zachowania pośrednich etapów.",
+      "validationMethod": "Użyć analizy klas równoważności i monotoniczności oraz przypadków na granicy bajtowej i B/R/T. Przed PROD wykonać realne quota, staging, 5+1, ewikcję i przerwanie zapisu.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/65-final-04-capacity-proof.md",
+        "docs/traceability/arch-simplify-04b-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Faktyczna quota i ewikcja są zależne od urządzenia i przeglądarki. Dowód konserwatywnej rezerwy oraz fail closed są niezbędne przed kodem."
+      }
+    },
+    {
+      "id": "GAP-012",
+      "title": "Wybór hostingu TEST/PROD",
+      "sourceStatus": "OPEN",
+      "currentPhase": "PROD",
+      "currentPackage": null,
+      "currentDeadline": "TEST hosting przed testami zdalnymi, PROD przed publikacją.",
+      "risk": "R2",
+      "consequence": "Wspólny origin, zły build lub zły scope SW może pomieszać TEST i PROD albo ujawnić plik i dane produkcyjne.",
+      "existingEvidence": "10 i 34 opisują rozdział środowisk, a modelem sprawdzono odrzucanie innego środowiska. Brak dowodu wybranego wdrożenia.",
+      "minimumMissingEvidence": "Dwa faktycznie rozdzielone originy, różne bazy i scope SW oraz dowód braku przejścia danych między nimi i zgodnego offline boot.",
+      "validationMethod": "Przegląd konfiguracji i test rozdzielenia na zdalnym TEST przed jego uruchomieniem, następnie smoke zatwierdzonego release na PROD.",
+      "earliestRecommendedGate": "PRZED_TESTEM_ZDALNYM",
+      "sources": [
+        "docs/10-deployment.md",
+        "docs/34-home-contracts-and-safety.md",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Wybór dostawcy i pomiary zależą od wdrożenia. Wymóg separacji i lokalności danych obowiązuje od projektu."
+      }
+    },
+    {
+      "id": "GAP-013",
+      "title": "Pełna weryfikacja semantyczna powielonych opisów testów i mapowań RTM",
+      "sourceStatus": "OPEN",
+      "currentPhase": "TEST",
+      "currentPackage": null,
+      "currentDeadline": "Pełne mapowanie i krytyczne powiązania przed G1; szczegółowa kontrola modułowa do końca TEST.",
+      "risk": "R2",
+      "consequence": "Te same słowa w dwóch testach mogą skrywać różny stan, granicę albo warunek akceptacji.",
+      "existingEvidence": "RTM wskazuje RF-FIN-008 sprawdzający przygotowanie zamiast aktywnej gry dla REQ-FIN-009. Macierz 03 zachowuje warianty i historię.",
+      "minimumMissingEvidence": "Przed G1 pełne mapowanie i semantyczne dowody krytycznych powiązań. Dla każdego aliasu równoważność oczekiwań albo zachowany odrębny wariant.",
+      "validationMethod": "Porównać trójkę wejście–skutek–odmowa i źródło. Prowadzić jeden przegląd z 007/008 i użyć jednego wykonania tylko przy tej samej asercji.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/arch-simplify-03-results.json",
+        "docs/traceability/requirements.json"
+      ],
+      "laterEvidence": {
+        "gate": "TEST_PRZED_ODBIOREM_MODUŁU",
+        "rationale": "Szczegółowe porównanie mniej krytycznych duplikatów jest przewidziane do końca TEST, bez odraczania krytycznych powiązań."
+      }
+    },
+    {
+      "id": "GAP-014",
+      "title": "Pełne dane referencyjne 17 regresji v4",
+      "sourceStatus": "OPEN",
+      "currentPhase": "TEST",
+      "currentPackage": null,
+      "currentDeadline": "Przed odbiorem odpowiedniego modułu.",
+      "risk": "R2",
+      "consequence": "Powrót usterek v4 może nadpisać nowszy zapis, wykonać reset albo uznać równą wartość kolorów za rozliczenie.",
+      "existingEvidence": "17 przypadków z raportu v4. Wybrane analogi v5 wykonano w 04C.2 i R1, a pełne referencyjne dane i niezależne oczekiwania pozostają otwarte.",
+      "minimumMissingEvidence": "Syntetyczne fixture dla wszystkich 17, zwłaszcza W2, D1, K4 i F2, z niezależnym oczekiwaniem dla właściwego modułu i źródłem audytu.",
+      "validationMethod": "Przenieść asercję na v5 z zachowaniem ID. Przy błędach SW, timeout i własnościach mobilnych odtworzyć usterkę na rzeczywistej platformie.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/12-regression-tests.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "TEST_PRZED_ODBIOREM_MODUŁU",
+        "rationale": "Krytyczne oczekiwania z góry. Próby na rzeczywistym SW, nawigacja, timeout i cykl aplikacji wymagają gotowego modułu."
+      }
+    }
+  ],
+  "trackedRequirements": [
+    {
+      "id": "REQ-FIN-001",
+      "title": "Podwójny zapis",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-037",
+        "DEC-049"
+      ],
+      "candidateTests": [
+        "FT01",
+        "DI21",
+        "DI22"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-010"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Księga tworzy lub gubi środki.",
+      "existingEvidence": "DBI-05/07 i przykłady R1 sprawdzają bilans.",
+      "minimumMissingEvidence": "Orakl dla każdej odmiennej klasy posting, w tym storna i pełnego rollback.",
+      "validationMethod": "Rachunek signed per transakcja, pełny obraz rollback.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-002",
+      "title": "Bilans CASH",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-050"
+      ],
+      "candidateTests": [
+        "FT27",
+        "DI25"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-010"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Zgodna suma maskuje brak gotówki lub zły rozkład zobowiązań.",
+      "existingEvidence": "R1 kontroluje CASH, a 04C.2 odrzuca różnicę 1 gr.",
+      "minimumMissingEvidence": "CASH = rezerwy i pule oraz odmowa przy rozbieżności i niepełnym dowodzie indywidualnym.",
+      "validationMethod": "Osobne orakle księgi i fizycznego count, ponowny odczyt.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-003",
+      "title": "Finansowanie z rezerwy",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-019",
+        "DEC-051"
+      ],
+      "candidateTests": [
+        "FT04",
+        "FT05"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-001",
+        "RF-FIN-003"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Wkład obciąża cudzą rezerwę lub pozwala na saldo ujemne.",
+      "existingEvidence": "Próby finansowania i DBI-12 są częściowe.",
+      "minimumMissingEvidence": "Dwa źródła i dwóch właścicieli przy tej samej sumie, dokładna dostępna rezerwa i przekroczenie.",
+      "validationMethod": "Niezależny rachunek per źródło i owner.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-004",
+      "title": "Nadwyżka w rezerwie",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-020",
+        "DEC-051"
+      ],
+      "candidateTests": [
+        "FT03",
+        "FT07"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-002",
+        "RF-FIN-004"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Nadwyżka lub zwrot są księgowane dwa razy albo przypisane innej osobie.",
+      "existingEvidence": "R1 i kontrakt 49 obejmują kwoty brutto i resztę.",
+      "minimumMissingEvidence": "Przypadek D+R=A+E+F, ponowny wybór po REFUND/KEEP i częściowy zwrot.",
+      "validationMethod": "Orakl brutto z niezmiennym fundingId i śladem zwrotu.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-005",
+      "title": "Rebuy z rezerwy",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-052"
+      ],
+      "candidateTests": [
+        "FT08"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-005"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Retry zużywa tę samą rezerwę ponownie.",
+      "existingEvidence": "04A oczekuje jednego zatwierdzonego rebuy, R1 sprawdza jego efekty.",
+      "minimumMissingEvidence": "Granice całej rezerwy i +1 gr oraz dwóch writerów, jeden commit i jedno terminalne finansowanie.",
+      "validationMethod": "Rachunek per gracz i przebieg CAS/retry.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-006",
+      "title": "Zakaz samodzielnej wpłaty",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-053"
+      ],
+      "candidateTests": [
+        "FT31"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-009"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Nieudokumentowana wpłata tworzy roszczenie.",
+      "existingEvidence": "03 sprawdza brak nowego finansowania bez intentu DEC-562.",
+      "minimumMissingEvidence": "Odmowy w każdym zachowanym wejściu uzgodnienia, przy pełnych sumach, bez dopisania efektu.",
+      "validationMethod": "Negatywne ścieżki komendy i importu.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/arch-simplify-03-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-007",
+      "title": "Wypłata w groszach",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-004",
+        "DEC-138"
+      ],
+      "candidateTests": [],
+      "candidateFixtures": [
+        "RF-FIN-006",
+        "RF-FIN-016"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Zaokrąglenie lub zła referencja wypłaty uszczupla gotówkę.",
+      "existingEvidence": "04A sprawdza skutek i trigger wypłaty; R1 częściowo sprawdza ledger.",
+      "minimumMissingEvidence": "Wypłata 1 gr, nieprawidłowy owner/kwota, ponowienie receipt, brak nowego wpisu.",
+      "validationMethod": "Asercje CAS, dokładny signed ledger i fizyczny skutek.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-008",
+      "title": "Blokada nadmiernej wypłaty",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-004"
+      ],
+      "candidateTests": [
+        "FT12"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-007"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Wypłata powyżej dostępnej rezerwy tworzy niedobór.",
+      "existingEvidence": "Model sprawdza salda i częściowe ścieżki kontroli.",
+      "minimumMissingEvidence": "Dokładna rezerwa przechodzi, +1 gr i stale CAS odmawiają bez zamiaru/księgowania.",
+      "validationMethod": "Jedna transakcja i niezależny rachunek rezerwy.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-009",
+      "title": "Blokada wypłaty podczas gry",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-005",
+        "DEC-024"
+      ],
+      "candidateTests": [
+        "FT13",
+        "SM03"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-008"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Wypłata przy aktywnej grze pomija blokady stanu i zużywa zarezerwowaną gotówkę.",
+      "existingEvidence": "RTM dokumentuje, że RF-FIN-008 obejmuje przygotowanie.",
+      "minimumMissingEvidence": "Negatywny przypadek IN_PROGRESS, kontrole właściwych pozostałych stanów i brak fizycznego skutku.",
+      "validationMethod": "Test stanów z asercją braku side effect.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-010",
+      "title": "Zerowanie puli",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-049",
+        "DEC-050"
+      ],
+      "candidateTests": [
+        "FT10"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-010"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Pozostaje otwarte zobowiązanie albo wypłaty są błędne mimo wyzerowanej puli.",
+      "existingEvidence": "DBI-24 ma przykłady odmowy przy innej strukturze kolorów.",
+      "minimumMissingEvidence": "Niezależne oczekiwania per kolor, wracające ruchy, wypłaty i pula zero dla obowiązkowych wariantów rozliczenia.",
+      "validationMethod": "Pełny obraz przed/po, mutacja jednego koloru przy równej wartości.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-011",
+      "title": "Idempotencja",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-148"
+      ],
+      "candidateTests": [
+        "FT20",
+        "DI45",
+        "DI46"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-011",
+        "RF-FIN-012"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Ponowienie lub stara generacja wykonuje fizyczną operację drugi raz.",
+      "existingEvidence": "04A i 04C.1/2 wykonały wybrane replay po utracie odpowiedzi.",
+      "minimumMissingEvidence": "Powiązana komenda, fakty, receipt i ta sama generacja. Konflikt hasha i klucza oraz restart po commicie.",
+      "validationMethod": "Próby powtórzeń przed i po granicy zapisu.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-012",
+      "title": "Atomowość",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-157"
+      ],
+      "candidateTests": [
+        "FT21",
+        "DI37"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-015"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Księga, ruch, audyt i intent zapisują się częściowo.",
+      "existingEvidence": "Wykonano wybrane rollback SQLite i pełne MAIN STANDARD.",
+      "minimumMissingEvidence": "Read/write set i test błędu dla każdej odmiennej atomowej klasy zapisu finansów.",
+      "validationMethod": "Fault injection z porównaniem całości stanu przed i po.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-013",
+      "title": "Bezpieczna arytmetyka",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-138",
+        "DEC-154"
+      ],
+      "candidateTests": [
+        "FT22",
+        "DI18"
+      ],
+      "candidateFixtures": [],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Overflow, niedozwolona precyzja lub konwersja jednostek zmienia sumę.",
+      "existingEvidence": "R1.3 i parser 04B mają próby granic.",
+      "minimumMissingEvidence": "Granica w obliczeniu pośrednim, nigdy saturacja, grosze i pozytywny równoważny przypadek.",
+      "validationMethod": "Niezależna arytmetyka dokładna i wektory TypeScript.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-014",
+      "title": "Niezmienność księgi",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-149"
+      ],
+      "candidateTests": [
+        "FT30",
+        "DI26"
+      ],
+      "candidateFixtures": [
+        "RF-COR-001"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Cicha edycja przeszłości usuwa zobowiązania albo liczy je podwójnie.",
+      "existingEvidence": "R1 bada historyczne pochodzenie, 04C.2 porównuje wszystkie zachowane tabele.",
+      "minimumMissingEvidence": "Korekta jako powiązane odwrócenie, po ponownym importowaniu dowód braku mutacji i braku drugiego skutku.",
+      "validationMethod": "Porównać rekordy per ID, pozycje audytu oraz sumę.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-FIN-015",
+      "title": "Kontrola rewizji",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-147"
+      ],
+      "candidateTests": [
+        "FT23",
+        "DI41"
+      ],
+      "candidateFixtures": [
+        "RF-FIN-013",
+        "RF-FIN-014"
+      ],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Stary writer zatwierdza przestarzały stan.",
+      "existingEvidence": "04C.1/2 sprawdza B/R/T, LOCAL, epoch, fencing i generację w modelu.",
+      "minimumMissingEvidence": "Każda odmienna klasa CAS i odmowa wcześniejszej generacji z prawidłowym historycznym receipt.",
+      "validationMethod": "Test przewidywanych interleavingów i później rzeczywista przeglądarka.",
+      "earliestRecommendedGate": "PRZED_KODEM_DANEGO_MODUŁU",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-HOM-BK",
+      "title": "Kopia Home i aktualność",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-450",
+        "DEC-451",
+        "DEC-452",
+        "DEC-453",
+        "DEC-454",
+        "DEC-455",
+        "DEC-456",
+        "DEC-457",
+        "DEC-458",
+        "DEC-459",
+        "DEC-460",
+        "DEC-498"
+      ],
+      "candidateTests": [
+        "HOM01",
+        "HOM02",
+        "HOM03",
+        "HOM04",
+        "TR39",
+        "TR41",
+        "NC58"
+      ],
+      "candidateFixtures": [],
+      "mappingVerified": false,
+      "risk": "R2",
+      "consequence": "Fałszywe VERIFIED lub niebezpieczna rotacja usuwa ostatni poprawny punkt odzysku.",
+      "existingEvidence": "04A, 04B, 04C.2 sprawdzają politykę, realny odczyt, retencję modelową i aktualność.",
+      "minimumMissingEvidence": "Sprawdzić awarie produkcyjnego zapisu, rotacji i readback, w tym quota i cofnięcie obowiązku po utracie pliku.",
+      "validationMethod": "Wspólny wektor NONE i test na urządzeniu po przerwaniu zapisu.",
+      "earliestRecommendedGate": "TEST_PRZED_ODBIOREM_MODUŁU",
+      "sources": [
+        "docs/09-project-decisions.md",
+        "docs/30-home-backup-and-restore.md",
+        "docs/traceability/arch-simplify-04b-results.json"
+      ]
+    },
+    {
+      "id": "REQ-HOM-TR",
+      "title": "Transfer offline i blokady",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-462",
+        "DEC-463",
+        "DEC-464",
+        "DEC-465",
+        "DEC-466",
+        "DEC-467",
+        "DEC-468",
+        "DEC-469",
+        "DEC-470",
+        "DEC-471",
+        "DEC-472",
+        "DEC-473",
+        "DEC-496",
+        "DEC-497"
+      ],
+      "candidateTests": [
+        "HOM05",
+        "HOM10",
+        "TR09",
+        "TR21",
+        "TR26",
+        "TR27",
+        "DI54"
+      ],
+      "candidateFixtures": [],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Dwie gałęzie przyjmują zbędne płatności lub następuje przejęcie bez uzgodnień.",
+      "existingEvidence": "04C.1 sprawdza bramy typów i wspólny koordynator, 04C.2 ścieżki STANDARD.",
+      "minimumMissingEvidence": "RETIRED przed udostępnieniem, odmowa wcześniejszej aktywacji, utrata celu/źródła z nierozstrzygniętym skutkiem.",
+      "validationMethod": "Model dwóch trwałych historii i test dwóch urządzeń.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-HOM-AUD",
+      "title": "Audyt 24 typów",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-474",
+        "DEC-475",
+        "DEC-476",
+        "DEC-477",
+        "DEC-478",
+        "DEC-479",
+        "DEC-480",
+        "DEC-481",
+        "DEC-482",
+        "DEC-501"
+      ],
+      "candidateTests": [
+        "HOM08",
+        "DI57",
+        "NC50",
+        "NC51"
+      ],
+      "candidateFixtures": [],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Brak trwałego audytu uniemożliwi odróżnienie przerwania od zatwierdzonej wypłaty.",
+      "existingEvidence": "R1 sprawdza wybrane referencje, DBI-29 PARTIAL; STANDARD zawiera dwa receipt.",
+      "minimumMissingEvidence": "Orakl wymaganego audytu każdej odrębnej klasy skutku, wykrywający usunięcie pełnego commita obok legalnej luki T.",
+      "validationMethod": "Porównać obowiązkowe akcje i effect set między stanami.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/09-project-decisions.md",
+        "docs/32-home-audit.md",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-HOM-DB",
+      "title": "Schemat, uczestnicy i pojemność",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-484",
+        "DEC-485",
+        "DEC-486",
+        "DEC-487",
+        "DEC-488",
+        "DEC-489",
+        "DEC-490",
+        "DEC-491",
+        "DEC-493",
+        "DEC-504"
+      ],
+      "candidateTests": [
+        "HOM06",
+        "HOM07",
+        "DI01",
+        "NC13"
+      ],
+      "candidateFixtures": [],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Duplikaty, źle związane dane uczestnika lub niewystarczająca rezerwa tracą historię albo uniemożliwiają rozliczenie.",
+      "existingEvidence": "R1 sformalizowało 19 tabel, a 04C.2 mierzy 23 przykładowe etykiety.",
+      "minimumMissingEvidence": "Projekt 19 tabel i jednoznaczne indeksy/referencje oraz warunkowy dowód rezerwy w dopuszczonym zakresie.",
+      "validationMethod": "Walidacja semantyczna i analiza limitów, potem próby IndexedDB.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/09-project-decisions.md",
+        "docs/33-home-data-model.md",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-HOM-MIG",
+      "title": "Migracje i restore",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-492",
+        "DEC-500",
+        "DEC-458",
+        "DEC-459"
+      ],
+      "candidateTests": [
+        "HOM11",
+        "DR40"
+      ],
+      "candidateFixtures": [],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "Stary build lub fikcyjna migracja zniekształca bazę i autoryzuje koszty bez możliwości cofnięcia.",
+      "existingEvidence": "DEC-555 odrzuca inne wersje bazowe, 04C.2 sprawdza STANDARD z ochroną.",
+      "minimumMissingEvidence": "Nieznana wersja bez zmiany MAIN; przed wprowadzeniem rzeczywistego deskryptora pełne porównanie, abort i oba aktualne backupy.",
+      "validationMethod": "Test startu na obcej wersji i test upgrade wyłącznie zatwierdzonego adaptera.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/09-project-decisions.md",
+        "docs/34-home-contracts-and-safety.md",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-HOM-ERR",
+      "title": "Błędy i walidacja",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-494",
+        "DEC-495",
+        "DEC-502"
+      ],
+      "candidateTests": [
+        "HOM12",
+        "NC13"
+      ],
+      "candidateFixtures": [],
+      "mappingVerified": false,
+      "risk": "R1",
+      "consequence": "DATA_INVALID prowadzi do resetu lub pominięcia nieznanego skutku.",
+      "existingEvidence": "R1 i 04C.1 sprawdzają wspólne poziomy częściowo, 04C.2 odrzuca pozornie pusty cel.",
+      "minimumMissingEvidence": "Jednolite odmowy przy nieważnym pliku, ROOT/LOCAL, niepełnym dowodzie i obsłużone błędy z zachowaniem danych.",
+      "validationMethod": "Niezależne mutacje i kontrola, że odrzucone żądania nic nie zapisują.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/09-project-decisions.md",
+        "docs/34-home-contracts-and-safety.md",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Ten sam niezależny orakl ma być ponownie wykonany z rzeczywistym adapterem i hostem przy odbiorze. Model nie ustala zachowania implementacji."
+      }
+    },
+    {
+      "id": "REQ-HOM-DATE",
+      "title": "Data biznesowa",
+      "sourceStatus": "SPECIFIED",
+      "existingDecisionRefs": [
+        "DEC-503"
+      ],
+      "candidateTests": [
+        "HOM09"
+      ],
+      "candidateFixtures": [],
+      "mappingVerified": false,
+      "risk": "R3",
+      "consequence": "Gra przypisana do niewłaściwego dnia zaburza rankingi i historię.",
+      "existingEvidence": "DEC-503 definiuje rozdział daty biznesowej i prezentacji, a katalog obejmuje HOM09.",
+      "minimumMissingEvidence": "Północ, zmiana DST i eksport w innej strefie zmieniają wyłącznie prezentację.",
+      "validationMethod": "Niezależne wektory czasu i test aplikacji.",
+      "earliestRecommendedGate": "TEST_PRZED_ODBIOREM_MODUŁU",
+      "sources": [
+        "docs/09-project-decisions.md",
+        "docs/34-home-contracts-and-safety.md",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B04",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "consequence": "Pomyłka przypisuje część bezgotówkową innemu fundingId przy poprawnej sumie.",
+      "existingEvidence": "Odmowa niejednoznacznych podziałów i dodatnie odrębne legalne zapisy.",
+      "minimumMissingEvidence": "Po jednym dodatnim dowodzie każdej rzeczywiście legalnej mieszanej klasy i odmowa przy dwóch możliwych przypisaniach, również po restarcie i kopii.",
+      "validationMethod": "Orakl per fundingId, dowód jednej alokacji, porównanie obrazów bez skutków odmowy.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/75-final-05-r14d-durable-contracts.md"
+      ]
+    },
+    {
+      "id": "B05",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "consequence": "Matematyczne sparowanie żetonów może zmyślić realną wymianę i odblokować rozliczenie.",
+      "existingEvidence": "DEC-558 i R1.4D sprawdzają wcześniej zapisane granice i odrzucają skrzyżowania; 04C.2 zachowuje granice.",
+      "minimumMissingEvidence": "Częściowy i kompensowany efekt z zachowanym scope, odmowa retroaktywnego grupowania i niepełnego faktu.",
+      "validationMethod": "Niezależna rekonstrukcja per kolor i exchangeId na trwałych obserwacjach.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/75-final-05-r14d-durable-contracts.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "B06",
+      "sourceStatus": "OPEN",
+      "risk": "R1",
+      "consequence": "Restart, utrata nośnika lub transfer tracą dowody, a finansowy skutek zostaje powtórzony albo pominięty.",
+      "existingEvidence": "R1.4D oraz 04C.2 wykazują transport wybranych dowodów, a nie wszystkie ścieżki.",
+      "minimumMissingEvidence": "Wykazać trwałe źródło świadectwa u B04/B05 i DEC-556, odmowę przy brakach, oraz zgodny MAIN/LOCAL po przerwaniu i po późniejszym imporcie.",
+      "validationMethod": "Próby 04C.3–04C.5 i 04D z niezależnym stanem bez kontekstu procesu. Odrębny odbiór 04E.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/75-final-05-r14d-durable-contracts.md",
+        "docs/traceability/arch-simplify-04c2-results.json",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Pełny cykl aplikacyjny i utrata rzeczywistego nośnika wymagają urządzeń. Krytyczna semantyka i próby formalne pozostają przed kodem."
+      }
+    },
+    {
+      "id": "A04B-TERMINAL-IMAGES",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "consequence": "Nieznany obraz obowiązkowego commita czyni recovery niewykonalnym przy limicie.",
+      "existingEvidence": "23/59 kompletnych przykładów, 59/59 bezpiecznych odmów, brak dowodu całego zakresu.",
+      "minimumMissingEvidence": "Zamknięty zbiór znanych alternatyw lub zachowawcza granica dzieląca się na klasy skutku, z rezerwą po każdym commicie.",
+      "validationMethod": "Użyć istniejącego rachunku, zmierzyć skrajne obrazy i zachować odmowę dla nieprzewidzianego następnego kroku.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/65-final-04-capacity-proof.md",
+        "docs/traceability/arch-simplify-04b-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "A04B-DEVICE-STORAGE",
+      "sourceStatus": "PARTIAL",
+      "risk": "R2",
+      "consequence": "Ewikcja lub awaria zapisu może usunąć ostatni poprawny punkt odzysku.",
+      "existingEvidence": "04B sprawdziło pliki lokalne, brak miejsca, 5+1 i restart modelu.",
+      "minimumMissingEvidence": "Faktyczne zachowanie rezerwy i readback po restarcie/ewikcji oraz bezpieczna rotacja na iPadOS, iOS i Android.",
+      "validationMethod": "Próby ograniczonej quota i zabicia procesu na docelowych urządzeniach.",
+      "earliestRecommendedGate": "PRZED_PROD",
+      "sources": [
+        "docs/traceability/arch-simplify-04b-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "A04C1-QUOTA",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "consequence": "Brak przestrzeni na jednoczesne staging, stare dane, nowy MAIN i FINAL grozi zakleszczeniem trwałej blokady.",
+      "existingEvidence": "Po 04C.2 jest 5/5 etapów transition oraz przykłady bootstrap i STANDARD z kontrolami.",
+      "minimumMissingEvidence": "Granica wszystkich legalnych ścieżek importu i ochrony, przeżycie po awarii między MAIN a LOCAL.",
+      "validationMethod": "Analiza wspólnego maksimum oddzielnych alternatyw. Pomiary 04C.3–05 i test rzeczywistego urządzenia.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/65-final-04-capacity-proof.md",
+        "docs/traceability/arch-simplify-04c1-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Rozmiary logiczne i SQLite nie mierzą quota przeglądarki."
+      }
+    },
+    {
+      "id": "A04C1-V0-V6",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "consequence": "Poprawny plik z błędną semantyką biznesową lub błędnym źródłem może nadpisać poprawne dane.",
+      "existingEvidence": "Wspólny parser NONE, kontrola ścisłych typów, STANDARD z porównaniem 19 tabel i odmowami.",
+      "minimumMissingEvidence": "Macierz inwariantów dla aktywnych wejść i zachowanych dowodów, w tym legalne typy, źródła i mutacje bez zmiany MAIN.",
+      "validationMethod": "Rozszerzyć istniejące dowody na brakujące odrębne predykaty i potwierdzić je przed odbiorem.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/traceability/arch-simplify-04c1-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Zgodność rzeczywistego builda i parsera TypeScript sprawdza się na aplikacji."
+      }
+    },
+    {
+      "id": "A04C1-DEVICE-LOCKS",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "consequence": "Druga karta lub wznowiony proces z nieaktualną władzą może wykonać zapis obok restore.",
+      "existingEvidence": "SQLite i modelowa brama odmówiły równoległego i starego writera.",
+      "minimumMissingEvidence": "Test prawdziwych Web Locks, utraty kontekstu i rzeczywistego CAS w IndexedDB na wspieranych platformach.",
+      "validationMethod": "Dwie karty, przerwanie procesu między MAIN i LOCAL, usunięcie dostępu do Web Locks i asercja braku fallbacku.",
+      "earliestRecommendedGate": "PRZED_PROD",
+      "sources": [
+        "docs/traceability/arch-simplify-04c1-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json",
+        "docs/39-p1-revisions-locks-capacity.md"
+      ]
+    },
+    {
+      "id": "A04C1-MODES-FAULTS",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "consequence": "Zbyt wczesny eksport lub dopuszczenie finansów przed FINAL powoduje konflikt i podwójne zobowiązanie.",
+      "existingEvidence": "04C.1 sprawdza trzy wejścia. 04C.2 wykonuje STANDARD i wybrane awarie.",
+      "minimumMissingEvidence": "Pozostałe plany TRANSFER, EMERGENCY, odzyskanie w każdej odmiennej granicy skutku oraz odrębny odbiór.",
+      "validationMethod": "Wykonać 04C.3–04C.6 na wspólnych asercjach, następnie testy dwóch urządzeń.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-04c1-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Potwierdzenie prawdziwego wycofania, filesystem i Web Locks w sprzęcie nie wynikają z modelu."
+      }
+    },
+    {
+      "id": "SEMANTIC-COVERAGE",
+      "sourceStatus": "OPEN",
+      "risk": "R1",
+      "consequence": "Własności struktury 55 poleceń i 85 akcji mogą ukryć brak zależności księgowej albo niedozwolony skutek.",
+      "existingEvidence": "FINAL-05, R1 i 04C.2 sprawdzają wybrane pełne scenariusze.",
+      "minimumMissingEvidence": "Przypisać dowód do każdego odmiennego finansowego/nieodwracalnego predykatu i obowiązkowych skutków we wspólnej macierzy.",
+      "validationMethod": "Walidacja kontraktów, orakle efektów i mutacje już zidentyfikowanych niezmienników.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/final-05-results.json",
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "TERMINAL-IMAGES",
+      "sourceStatus": "OPEN",
+      "risk": "R1",
+      "consequence": "Nieudowodniona alternatywa blokuje zamknięcie przy już przyjętym zobowiązaniu.",
+      "existingEvidence": "Dokładne rachunki i próbki 04C.2.",
+      "minimumMissingEvidence": "Wspólny dowód A04B-TERMINAL-IMAGES i A04C1-QUOTA, szczególnie korekta–recovery–backup.",
+      "validationMethod": "To samo wykonanie co GAP-011 i dwie różne asercje dla rezerwy i zgodności danych.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/final-05-results.json",
+        "docs/65-final-04-capacity-proof.md",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "RTM",
+      "sourceStatus": "OPEN",
+      "risk": "R2",
+      "consequence": "Licznik dowodów udaje pełne mapowanie i pomija aktywną decyzję lub wariant.",
+      "existingEvidence": "Indeksy i 735 wykonanych prób przy niepełnym mapowaniu.",
+      "minimumMissingEvidence": "Kompletny aktywny RTM zgodny z DEC-511, w tym statusy dowodów i wszystkie wymagane warianty.",
+      "validationMethod": "Wspólny audyt GAP-007/008/013, zachowanie historii i odróżnienie dowodów ID od PASS.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-results.json",
+        "docs/traceability/arch-simplify-03-results.json"
+      ]
+    },
+    {
+      "id": "R1.4E",
+      "sourceStatus": "PAUSED",
+      "risk": "R1",
+      "consequence": "Wstrzymana walidacja przekrojowa pozostawia niezbadane rzadkie zdarzenia finansowe.",
+      "existingEvidence": "Okrojone do aktywnego zakresu kontrakty 03 i dotychczasowe dowody R1, 04C.2.",
+      "minimumMissingEvidence": "Uzgodnić zakres dalszej pracy po DEC-562, wykorzystać 04C/04D i wykazać spójne trwałe dowody w aktywnych ścieżkach.",
+      "validationMethod": "Zebrać i zweryfikować dowody w istniejących pakietach bez automatycznego wznowienia.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/75-final-05-r14d-durable-contracts.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "FINAL-05",
+      "sourceStatus": "OPEN",
+      "risk": "R1",
+      "consequence": "Niepełna akceptacja przekrojowa może ukryć błędny efekt w logicznie spójnej ścieżce.",
+      "existingEvidence": "735 zaliczonych modeli i trzy jawne pozycje acceptanceOutstanding.",
+      "minimumMissingEvidence": "SEMANTIC-COVERAGE, TERMINAL-IMAGES i RTM w zatwierdzonym zakresie oraz niezależny odbiór.",
+      "validationMethod": "Odbiór istniejących testów i wymagań, bez przepisywania działającej matrycy.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/final-05-results.json",
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/37-home-implementation-readiness.md"
+      ]
+    },
+    {
+      "id": "G1",
+      "sourceStatus": "BLOCKED",
+      "risk": "R1",
+      "consequence": "Start kodu przed stabilnymi regułami blokady, finansów i zamknięcia narusza zatwierdzoną bramę.",
+      "existingEvidence": "Pakiety P1–P4 określono. Wszystkie 14 GAP mają OPEN i istniejące kryteria G1.",
+      "minimumMissingEvidence": "Zaliczenie P1–P4, krytyczne orakle, pełny RTM zgodnie z 37 oraz osobna zgoda właściciela.",
+      "validationMethod": "Ocena bramy zgodnie z 37 i 18. Ta ocena nie stanowi zgody.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/37-home-implementation-readiness.md",
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/final-05-results.json"
+      ]
+    },
+    {
+      "id": "04C.3",
+      "sourceStatus": "PLANOWANE",
+      "risk": "R1",
+      "consequence": "Planowany transfer może pozostawić aktywne źródło lub utracić jedyny odczytywalny plik.",
+      "existingEvidence": "04C.1 sprawdza tryb i potwierdzenie, 04C.2 restart i ochronę celu w STANDARD.",
+      "minimumMissingEvidence": "Prawdziwy ślad RETIRED obu magazynów źródła przed pierwszym udostępnieniem, niezmienne frozen bytes i brak ponownej aktywacji.",
+      "validationMethod": "Niezależne źródło/cel, stare receipt, powtórny eksport tych samych bajtów i scenariusz przerwania.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-04c2-results.json",
+        "docs/31-home-device-transfer.md"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Zachowanie dwóch instalacji i przepływu pliku po pickerze wymaga sprzętu."
+      }
+    },
+    {
+      "id": "04C.4",
+      "sourceStatus": "PLANOWANE",
+      "risk": "R1",
+      "consequence": "Awaryjny import z prawidłowej, ale starej kopii może pominąć zobowiązania.",
+      "existingEvidence": "DEC-563 i potwierdzenia trybu z 04C.1, STANDARD ACTIVATE testowane w 04C.2.",
+      "minimumMissingEvidence": "Kontrprzykład płatności po kopii przy równych sumach. Dowód odmowy do ustalenia każdego istotnego zobowiązania, bez fikcyjnego RETIRED.",
+      "validationMethod": "Porównać odzyskany i rzeczywisty stan świata. Dwukrotny import i odmowa przy UNKNOWN.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-04c1-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Rzeczywista utrata i ponowne pojawienie się źródła wymagają prób dwóch urządzeń."
+      }
+    },
+    {
+      "id": "04C.5",
+      "sourceStatus": "PLANOWANE",
+      "risk": "R1",
+      "consequence": "Awaria między utrwaleniem danych, LOCAL, odpowiedzią i readback może pozostawić sprzeczne stany.",
+      "existingEvidence": "04A ma siedem punktów awarii, 04B rotację, 04C.2 wybrane wznowienia w nowym procesie.",
+      "minimumMissingEvidence": "Uzupełnić brakujące klasy przerwań dla przejść, ochrony i końcowej aktywacji, z odczytem bez stanu procesu.",
+      "validationMethod": "Wspólna macierz przerwań. Rozdzielić model transakcyjny od IndexedDB, systemu plików i odcięcia systemowego.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/arch-simplify-04b-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json",
+        "docs/77-arch-simplify-03.md"
+      ],
+      "laterEvidence": {
+        "gate": "PRZED_PROD",
+        "rationale": "Test faktycznej trwałości wymaga działającego stosu."
+      }
+    },
+    {
+      "id": "04C.6",
+      "sourceStatus": "PLANOWANE",
+      "risk": "R2",
+      "consequence": "Wyniki trzech trybów mogą pokrywać się w parserze, a mieć luki w autoryzacji i blokadach.",
+      "existingEvidence": "Wyniki wspólne i STANDARD są już śledzone maszynowo.",
+      "minimumMissingEvidence": "Niezależne potwierdzenie wspólnych i właściwych danemu trybowi dowodów oraz dopuszczonych odroczeń.",
+      "validationMethod": "Przegląd dowodów 04C.1–05, bez powtarzania już wykonanego parsera.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/arch-simplify-04c1-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json",
+        "docs/77-arch-simplify-03.md"
+      ]
+    },
+    {
+      "id": "04D",
+      "sourceStatus": "PLANOWANE",
+      "risk": "R1",
+      "consequence": "Niepewne skutki lub mieszane finansowanie mogą nadpisać ewidencję i zwolnić blokady.",
+      "existingEvidence": "R1.4B–D i DEC-562 zapewniają wybrane odmowy, 04C.2 transportuje historię.",
+      "minimumMissingEvidence": "Lokalne recovery, pochodzenie korekty, REFUND/KEEP, B04/B05 oraz brak zapisu/wypłaty/odblokowania przy utracie dowodów.",
+      "validationMethod": "Orakl niezależnej księgi i żetonów względem rzeczywistych faktów, z próbą restartu.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/77-arch-simplify-03.md",
+        "docs/75-final-05-r14d-durable-contracts.md"
+      ]
+    },
+    {
+      "id": "04E",
+      "sourceStatus": "PLANOWANE",
+      "risk": "R2",
+      "consequence": "Brak niezależnego odbioru zrównuje pojedynczy model z dowodem trwałości aplikacji.",
+      "existingEvidence": "Macierze 03–04C.2 wiążą zakres i wykonania.",
+      "minimumMissingEvidence": "Niezależny przegląd pakietów, decyzji, statusów i urządzeń oraz pomiar RPO/RTO.",
+      "validationMethod": "Odtworzyć archiwa i sprawdzić reprezentatywne urządzenia. Zachować bramy oraz testy poza modelem.",
+      "earliestRecommendedGate": "PRZED_PROD",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-04c2-results.json",
+        "docs/18-requirements-traceability-matrix.md"
+      ]
+    },
+    {
+      "id": "A04-POLICY",
+      "sourceStatus": "PARTIAL",
+      "risk": "R2",
+      "consequence": "Utracony obowiązek, wymuszane interakcje lub backup rollback zmieniają bezpieczeństwo i przebieg gry.",
+      "existingEvidence": "04A 12/12 zdarzeń i 7/7 punktów awarii; 04B zamyka A04A-NEXT-GAME, 04C.2 po zmianie generacji.",
+      "minimumMissingEvidence": "W działającej aplikacji potwierdzić brak przypomnień i zachowanie obowiązku po awarii, z rzeczywistym plikiem.",
+      "validationMethod": "Test integracyjny zdarzeń po commicie i brak interakcji wynikającej tylko z czasu.",
+      "earliestRecommendedGate": "PRZED_PROD",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-04b-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "A04-FORMAT",
+      "sourceStatus": "PARTIAL",
+      "risk": "R2",
+      "consequence": "Dopuszczenie niespójnego NONE lub diagnostyki sprowadza ryzyko niepoprawnego MAIN i prywatności.",
+      "existingEvidence": "04B przechodzi granice i diagnostykę w trzech trybach.",
+      "minimumMissingEvidence": "Spójność wszystkich zachowanych hashy i bezpieczny staging rzeczywistych plików.",
+      "validationMethod": "Ponownie użyć wektorów 04B, wykonać test runtime i powiązanie GAP-003.",
+      "earliestRecommendedGate": "TEST_PRZED_ODBIOREM_MODUŁU",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-04b-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "A04-IMPORT",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "consequence": "Import niechroniący gałęzi lub sync uprawnień przerywa utrwalone finanse.",
+      "existingEvidence": "04C.1/2 obejmują wspólną ścieżkę i STANDARD.",
+      "minimumMissingEvidence": "04C.3–06 i uzupełnienie B06.",
+      "validationMethod": "Współdzielić dowód z A04C1-MODES-FAULTS.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-04c1-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "A04-EFFECTS",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "consequence": "Uznanie niepewnego skutku albo zafałszowanie pary pogłębia stratę.",
+      "existingEvidence": "04B/04C.2 transportują wybrane dowody, R1.4B/D sprawdzają B04/B05.",
+      "minimumMissingEvidence": "04D z niezależnym oraklem, w tym próby odmów dla tej samej sumy i skutku po kopii.",
+      "validationMethod": "Ponownie wykorzystać testy FC, DBI i B03–06.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "A04-DEVICES",
+      "sourceStatus": "PARTIAL",
+      "risk": "R2",
+      "consequence": "Niesprawdzona retencja lub RPO/RTO utrudnia odzyskanie danych i utrzymanie finansów w blokadzie.",
+      "existingEvidence": "RPO/RTO pozostaje niezmierzone w 76 i 77. Modele mierzą pliki i wybrane obrazy.",
+      "minimumMissingEvidence": "Pomiar istniejących celów na iPadOS, iOS i Android, osobno wiek verified off-device i czas do technicznego FINAL oraz zwolnienia blokady.",
+      "validationMethod": "Odegrać utratę procesu, bazy i urządzenia z rzeczywistą kopią i zapis pomiarów czasu.",
+      "earliestRecommendedGate": "PRZED_PROD",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-04b-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json",
+        "docs/76-arch-simplify-01.md"
+      ]
+    },
+    {
+      "id": "FINAL-01",
+      "sourceStatus": "DOWODY_OTWARTE",
+      "risk": "R1",
+      "consequence": "Niepoprawne wznowienie częściowego START może pobrać pieniądze lub wydać żetony drugi raz.",
+      "existingEvidence": "DEC-546 rozstrzyga zachowanie planu i skutecznego terminalnego FundingEvent.",
+      "minimumMissingEvidence": "Częściowy START z przerwaniem i wznowieniem wyłącznie niewykonanego zakresu, później legalny REFUND/KEEP.",
+      "validationMethod": "Transakcje, zewnętrzny orakl i test odmowy ponownej alokacji częściowo wykonanego planu.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/58-p1-final-approved-contracts.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ]
+    },
+    {
+      "id": "FINAL-02",
+      "sourceStatus": "DOWODY_OTWARTE",
+      "risk": "R1",
+      "consequence": "Zagnieżdżona niespójność danych przeżywa startup/import.",
+      "existingEvidence": "R1.1 dowodzi grafu typów; inwarianty nie są kompletne semantycznie.",
+      "minimumMissingEvidence": "Wynieść brakujące asercje do SEMANTIC-COVERAGE dla aktywnych struktur, w tym wersjonowanie bez fikcji.",
+      "validationMethod": "Użyć 24 bram i orakla referencji z GAP-001.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/traceability/final-05-results.json",
+        "docs/61-final-02-root-history-and-backup-contracts.md"
+      ]
+    },
+    {
+      "id": "FINAL-03",
+      "sourceStatus": "DOWODY_OTWARTE",
+      "risk": "R1",
+      "consequence": "Kroki recovery lub techniczne niepowodzenie mają błędne receipt i odblokowują zapis przedwcześnie.",
+      "existingEvidence": "DEC-551/552 rozstrzygają kontrakt, 04C.1/2 obejmują część mechaniki.",
+      "minimumMissingEvidence": "Pełne warunkowe rodziny odmiennych write set i procesów, wyłącznie zatwierdzona baza wersji.",
+      "validationMethod": "Wspólna matryca GAP-002, orakle stanów i przerwań.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/64-final-03-approved-cash-and-process-contracts.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "FINAL-04-PROOF",
+      "sourceStatus": "DOWODY_OTWARTE",
+      "risk": "R1",
+      "consequence": "Niepełny dowód rezerwy pozwala przyjąć niezamykalne zobowiązanie.",
+      "existingEvidence": "65 ma rachunek warunkowy, a 04C.2 ma kompletne próbki.",
+      "minimumMissingEvidence": "Ten sam logiczny dowód TERMINAL-IMAGES po DEC-559/562.",
+      "validationMethod": "Analiza warunkowa kompletnej rodziny obowiązkowych obrazów.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/65-final-04-capacity-proof.md",
+        "docs/traceability/arch-simplify-04c2-results.json",
+        "docs/77-arch-simplify-03.md"
+      ]
+    },
+    {
+      "id": "FINAL-06",
+      "sourceStatus": "DOWODY_OTWARTE",
+      "risk": "R1",
+      "consequence": "Historyczne dane bootstrapu mogą wejść do operacyjnego ledger lub zostać zapisane dwukrotnie.",
+      "existingEvidence": "DEC-549 rozstrzyga jednorazową atomową inicjalizację. 04C.2 potwierdza pusty cel STANDARD w innym trybie.",
+      "minimumMissingEvidence": "Atomowy OPENING_BALANCE z/bez opcjonalnej historii, błędna historia przed MAIN i ponowienie dwóch właściwych receipt bez finansowego re-play.",
+      "validationMethod": "Niezależny orakl pierwszego commita, brak importera v4.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/58-p1-final-approved-contracts.md",
+        "docs/traceability/final-05-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "FINAL-07",
+      "sourceStatus": "DOWODY_OTWARTE",
+      "risk": "R1",
+      "consequence": "Niedozwolony kierunek lub ukryty niedobór fałszuje kasetkę.",
+      "existingEvidence": "DEC-550 zatwierdza katalog, a R1 i 558 zawierają wybrane ruchy i odmowy.",
+      "minimumMissingEvidence": "Przejście każdej odmiennej klasy krawędzi i odwrócenia oraz legalne udokumentowane INVENTORY_ADJUSTMENT.",
+      "validationMethod": "Orakl per kolor/koszyk, część B05, mutacja źródła przy tej samej sumie.",
+      "earliestRecommendedGate": "PRZED_G1",
+      "sources": [
+        "docs/58-p1-final-approved-contracts.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json",
+        "docs/75-final-05-r14d-durable-contracts.md"
+      ]
+    }
+  ],
+  "activeEvidenceQuestions": [
+    {
+      "id": "DECISION-EVIDENCE-CASH",
+      "risk": "R1",
+      "status": "WYMAGA_WYJAŚNIENIA_DODATNIEJ_ŚCIEŻKI",
+      "scope": "Zachowane DEC-551/562, ewidencyjna korekta rzeczywiście pominiętej wypłaty albo dowód istniejącego finansowania",
+      "consequence": "Dwa różne opisy mogą wskazać tę samą wypłatę i drugi raz zmniejszyć stan rezerwy.",
+      "evidence": "64 wymaga rzeczywistej podstawy, właściciela, istniejącego wzorca i kontroli powtórnego użycia. 77 wyklucza nowe finansowanie bez intentu. Historyczna luka B03 dotyczyła wycofanej ścieżki.",
+      "question": "Które legalnie dostępne dowody istniejącego skutku rozróżniają dwie wypłaty o tej samej kwocie i fakt użyty już w innej gałęzi zachowanej historii? Wymagana odpowiedź dla pozytywnej ścieżki tylko wtedy, gdy aktywne kontrakty nie rozstrzygają konkretnego źródła.",
+      "minimumMissingEvidence": "Dwa nierozróżnialne rekordowo, odmienne fizycznie przykłady oraz zaakceptowany dowód rozróżnienia, albo dowód obowiązującej odmowy dla takiego wejścia.",
+      "recommendation": "Najpierw podpiąć konkretny przypadek pod legalny istniejący intent albo referencję. Bez wystarczającego dowodu zachować blokadę. Jeśli produkt ma dopuścić skutek dotąd nierozstrzygalny, wymaga to jawnej decyzji właściciela.",
+      "sources": [
+        "docs/64-final-03-approved-cash-and-process-contracts.md",
+        "docs/77-arch-simplify-03.md",
+        "docs/75-final-05-r14d-durable-contracts.md"
+      ]
+    },
+    {
+      "id": "DECISION-EMERGENCY-OBLIGATIONS",
+      "risk": "R1",
+      "status": "WYMAGA_WYJAŚNIENIA_ZAKRESU_DOWODU",
+      "scope": "DEC-563 i EMERGENCY ACTIVATE po utracie zdarzeń po ostatniej zweryfikowanej kopii",
+      "consequence": "Zgodny CASH i zgodne kolory mogą maskować przeciwny rozkład zobowiązań między osobami.",
+      "evidence": "DEC-563 zachowuje blokadę do pełnego uzgodnienia rzeczywistych zobowiązań. 31 i 58 określają kontrole i jawne potwierdzenia. STANDARD w 04C.2 nie rozstrzyga rozbieżności po utracie danych.",
+      "question": "Dla dwóch historii o tych samych sumach i różnych wierzycielach wykazać, który już zatwierdzony dowód indywidualny pozwala na ACTIVATE. Przy braku podstawy wynik BLOCKED jest rozstrzygnięty. Nowa metoda rozstrzygania sporu wymaga osobnej decyzji.",
+      "minimumMissingEvidence": "Kontrprzykład dwóch indywidualnych rozkładów przy tych samych sumach, odrzucenie przy braku dowodu i dopuszczenie wyłącznie przy pełnym istniejącym wiarygodnym uzgodnieniu.",
+      "recommendation": "Domknąć w 04C.4/04D przed implementacją finansowego odblokowania. Zachować zakaz zerowania, fikcyjnych wpisów i automatycznego przeksięgowania.",
+      "sources": [
+        "docs/09-project-decisions.md",
+        "docs/77-arch-simplify-03.md",
+        "docs/31-home-device-transfer.md",
+        "docs/58-p1-final-approved-contracts.md",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    }
+  ],
+  "historicalDecisionsAndResolvedIssues": [
+    {
+      "id": "B03",
+      "status": "ZAKRES_HISTORYCZNY_I_REGRESJA_ODMOWY",
+      "risk": "R1",
+      "scope": "Zakaz według DEC-562. Pozytywna polityka DEC-553/557 dla nowego finansowania bez intentu została zastąpiona. Aktywne dowody legalnej korekty oceniono oddzielnie.",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/09-project-decisions.md",
+        "docs/75-final-05-r14d-durable-contracts.md"
+      ]
+    },
+    {
+      "id": "B01",
+      "status": "DECYZJA_ROZSTRZYGNIĘTA",
+      "risk": "R1",
+      "scope": "DEC-554 A rozstrzyga kontrakt, a pozostałe dowody atomowości i rezerwy pod FC-14/GAP-002/011.",
+      "sources": [
+        "docs/traceability/final-05-results.json",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ]
+    },
+    {
+      "id": "B02",
+      "status": "DECYZJA_ROZSTRZYGNIĘTA",
+      "risk": "R1",
+      "scope": "DEC-555 B i brak dawnych trwałych danych. Odrzucenie nieznanych wersji obowiązuje. Próby konkretnego adaptera dopiero przed jego wprowadzeniem.",
+      "sources": [
+        "docs/traceability/final-05-results.json",
+        "docs/09-project-decisions.md"
+      ]
+    },
+    {
+      "id": "A04A-NEXT-GAME",
+      "status": "CLOSED",
+      "risk": "R2",
+      "scope": "DEC-565 B i dowód w 04B, utrwalone zobowiązanie pozostaje. Regresja aktywacji w 04C.2.",
+      "sources": [
+        "docs/traceability/arch-simplify-04b-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    }
+  ],
+  "validationLevels": [
+    {
+      "id": "V0",
+      "sourceStatus": "PASS",
+      "scope": "Parser i limity wejścia modelu.",
+      "relatedAssessment": "A04-FORMAT"
+    },
+    {
+      "id": "V1",
+      "sourceStatus": "PASS",
+      "scope": "Ścisła struktura. Pełny odrębny dowód 19 schematów w artefakcie R1.1.",
+      "relatedAssessment": "A04-FORMAT"
+    },
+    {
+      "id": "V2",
+      "sourceStatus": "PARTIAL",
+      "scope": "Sprawdzono typed evidence i pochodzenie zmienionej rewizji. Pozostały kompletne projekcje kontrolne.",
+      "relatedAssessment": "A04C1-V0-V6"
+    },
+    {
+      "id": "V3",
+      "sourceStatus": "NOT_EVALUATED",
+      "scope": "Sprawdzono historyczne referencje finansowania. Nadal potrzebne są kompletne pozafinansowe konteksty i tożsamość ręcznych faktów.",
+      "relatedAssessment": "A04C1-V0-V6"
+    },
+    {
+      "id": "V4",
+      "sourceStatus": "PARTIAL",
+      "scope": "Zweryfikowano resztę carry i zamianę w recovery. Mieszane partie bez jawnego rozdziału i tożsamości ruchów pozostają otwarte.",
+      "relatedAssessment": "A04C1-V0-V6"
+    },
+    {
+      "id": "V5",
+      "sourceStatus": "PARTIAL",
+      "scope": "Wykonywalna weryfikacja zwykłego stanu ACTIVE i model transakcji fizycznej. Pozostały pełne zależności CAS, przejść i dozwolonych blokad.",
+      "relatedAssessment": "A04C1-V0-V6"
+    },
+    {
+      "id": "V6",
+      "sourceStatus": "PARTIAL",
+      "scope": "Zintegrowany startup i import. Pełna historia i ścieżki migracji wymagają uzupełnienia. Bazowy rejestr DEC-555 nie zawiera adaptera.",
+      "relatedAssessment": "A04C1-V0-V6"
+    }
+  ],
+  "relatedInvariants": [
+    {
+      "id": "DBI-12",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "relatedAssessment": "GAP-001",
+      "minimumMissingEvidence": "Powiązanie per źródło i niepoprawne FK także poza finansami.",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ]
+    },
+    {
+      "id": "DBI-24",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "relatedAssessment": "B05",
+      "minimumMissingEvidence": "Pula i każdy kolor przy częściowym lub kompensowanym skutku.",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ]
+    },
+    {
+      "id": "DBI-29",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "relatedAssessment": "SEMANTIC-COVERAGE",
+      "minimumMissingEvidence": "Wycięcie całego obowiązkowego audytu może przypominać legalną lukę T. Wymaga porównania efektu przed/po.",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ]
+    },
+    {
+      "id": "NC-I14",
+      "sourceStatus": "PARTIAL",
+      "risk": "R2",
+      "relatedAssessment": "GAP-003",
+      "minimumMissingEvidence": "Niezależne wektory każdej zachowanej domeny.",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ]
+    },
+    {
+      "id": "NC-I19",
+      "sourceStatus": "NOT_EVALUATED",
+      "risk": "R1",
+      "relatedAssessment": "A04C1-V0-V6",
+      "minimumMissingEvidence": "Historyczna referencja testu zawiera starą nazwę. Powiązać aktywny dowód odmowy starej generacji z 04C.1/2 i pozostałe tryby.",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ]
+    },
+    {
+      "id": "NC-I20",
+      "sourceStatus": "OUTSIDE_DATA_MODEL",
+      "risk": "R2",
+      "relatedAssessment": "GAP-002",
+      "minimumMissingEvidence": "Worker nie ma ścieżki zapisu. Projekt granicy przed kodem, dowód izolacji w docelowym buildzie.",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ]
+    },
+    {
+      "id": "NC-I21",
+      "sourceStatus": "OUTSIDE_DATA_MODEL",
+      "risk": "R1",
+      "relatedAssessment": "GAP-006",
+      "minimumMissingEvidence": "Przed modułem utrzymać niezależny walidator wyników solvera, bez dzielenia tej samej logiki z generatorem.",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ]
+    },
+    {
+      "id": "NC-I22",
+      "sourceStatus": "OUTSIDE_DATA_MODEL",
+      "risk": "R3",
+      "relatedAssessment": "GAP-005",
+      "minimumMissingEvidence": "Ranking przed zaokrągleniem z niepodzielnym wynikiem i remisem; odbiór modułu statystyk.",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ]
+    },
+    {
+      "id": "FC-14",
+      "sourceStatus": "PARTIAL",
+      "risk": "R1",
+      "relatedAssessment": "B06",
+      "minimumMissingEvidence": "Atomowy skutek, stan, B/R/T i audyt mają jedną granicę z ochroną rezerwy.",
+      "sources": [
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ]
+    }
+  ],
+  "proportionality": [
+    {
+      "id": "Wycofane mechanizmy",
+      "risk": "R4",
+      "overlapOrExcess": "PASSWORD, AES-GCM/PBKDF2, GZIP, podpisy transferu, łańcuch hashy audytu i nowa rekonstrukcja bez intentu.",
+      "retain": "Granica odmowy i historia.",
+      "rationale": "Nie planować pozytywnych dowodów tych mechanizmów. Mają aktywne rozstrzygnięcia DEC-559/562 oraz wcześniejszej konsolidacji.",
+      "recommendedTiming": "Dotychczasowe odmowy nadal sprawdzać w aktywnym zakresie.",
+      "sources": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-03-results.json"
+      ]
+    },
+    {
+      "id": "Powielone mapowania i opisy",
+      "risk": "R4",
+      "overlapOrExcess": "Dwa ręczne rejestry tej samej asercji i historyczne 596/28 jako rzekomy aktualny cel.",
+      "retain": "Jedno powiązanie semantyczne w RTM, z zachowaniem ID, odmiennego oczekiwania i historii.",
+      "rationale": "GAP-007/008/013 mogą korzystać z jednego audytu. Przykład RF-FIN-008 pozostaje odrębny od aktywnej gry.",
+      "recommendedTiming": "Krytyczne powiązania i pełne mapowanie przed G1, szczegółowe weryfikacje modułowe w TEST.",
+      "sources": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/traceability/arch-simplify-03-results.json"
+      ]
+    },
+    {
+      "id": "Enumeracja wszystkich możliwych rozmiarów",
+      "risk": "R2",
+      "overlapOrExcess": "Każda długość tekstu i dowolna przyszła historia w osobnym fixture.",
+      "retain": "Dowód ograniczenia górnego dla wszystkich obowiązkowych alternatyw z konkretnego stanu plus przypadki graniczne.",
+      "rationale": "Istniejąca analiza monotoniczności i maksimum rozłącznych światów jest rozstrzygająca pod warunkiem kompletności rodzin. 23 przykłady nie spełniają tego warunku.",
+      "recommendedTiming": "Dowód logiczny przed G1. Fizyczne quota po powstaniu stosu, przed PROD.",
+      "sources": [
+        "docs/65-final-04-capacity-proof.md",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "Powtarzanie wspólnej walidacji",
+      "risk": "R4",
+      "overlapOrExcess": "Trzy niezależne kopie identycznego parsera w dowodach trybów.",
+      "retain": "Jedna macierz wejścia NONE plus ścisłe i odrębne testy autoryzacji oraz zero zapisów po odmowie.",
+      "rationale": "Odmienny jest warunek trybu, a test wspólnej funkcji może stanowić dowód dla wszystkich wejść. Integracja musi wykazać, że każde wejście jej używa.",
+      "recommendedTiming": "Wspólna walidacja i specyficzne bramy przed odpowiednim kodem. Integracja na etapie TEST.",
+      "sources": [
+        "docs/traceability/arch-simplify-04b-results.json",
+        "docs/traceability/arch-simplify-04c1-results.json",
+        "docs/traceability/arch-simplify-04c2-results.json"
+      ]
+    },
+    {
+      "id": "Testy zależne od platformy",
+      "risk": "R2",
+      "overlapOrExcess": "Pomiary quota, ewikcji, Web Locks, IndexedDB, picker, SW, offline i RPO/RTO przed istnieniem gotowego stosu.",
+      "retain": "Przed kodem jawne zachowanie fail closed i protokół zapisów.",
+      "rationale": "Parametry i trwałość systemu bada się na właściwych nośnikach i przeglądarkach. Dane SQLite pozostają punktem odniesienia.",
+      "recommendedTiming": "TEST i fizyczne urządzenia przed PROD, istniejące 95% krytycznych linii, wszystkie krytyczne gałęzie i zero Critical/High zachowane.",
+      "sources": [
+        "docs/37-home-implementation-readiness.md",
+        "docs/traceability/arch-simplify-04c2-results.json",
+        "docs/76-arch-simplify-01.md"
+      ]
+    },
+    {
+      "id": "Nieużywany adapter migracji",
+      "risk": "R3",
+      "overlapOrExcess": "Dodatnia demonstracja migracji 0→1 lub wycofanego formatu bez trwałych danych.",
+      "retain": "Ścisła bazowa wersja, odmowa przy nieznanej i właściwy kontrakt przyszłego procesu.",
+      "rationale": "DEC-555 potwierdza brak danych v5 wymagających migracji. Próba wymyślonego adaptera nie zmniejsza ryzyka.",
+      "recommendedTiming": "Test realnego adaptera po jego zatwierdzeniu i przed udostępnieniem danego upgrade.",
+      "sources": [
+        "docs/09-project-decisions.md",
+        "docs/traceability/final-05-results.json",
+        "docs/64-final-03-approved-cash-and-process-contracts.md"
+      ]
+    },
+    {
+      "id": "Rzadkie lub odwracalne pokrycie testowe",
+      "risk": "R3",
+      "overlapOrExcess": "Pełny PCG32, niekrytyczne fixture UI i szczegółowy przegląd opisów przed krytycznymi kontraktami.",
+      "retain": "Niezależne krytyczne oczekiwania i pełne mapowanie dotychczasowych przypadków.",
+      "rationale": "Artyfakty niezwiązane z zatwierdzaniem skutku można przygotować w momencie testu modułu. PCG32 wciąż wymagany przed testami generatywnymi.",
+      "recommendedTiming": "TEST przed właściwym odbiorem, przy zachowaniu krytycznych oczekiwań przed kodem.",
+      "sources": [
+        "docs/26-reference-test-fixtures.md",
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/37-home-implementation-readiness.md"
+      ]
+    }
+  ],
+  "status": {
+    "R1.4E": "PAUSED",
+    "B06": "OPEN",
+    "FINAL-05": "OPEN",
+    "G1": "BLOCKED",
+    "allGapStatuses": "OPEN"
+  },
+  "reviewLimits": "Ocena ryzyka i rekomendacje kolejności. Nie zmienia obowiązujących kontraktów, bram, rejestrów i statusów. 735 to próby modelowe, nie odbiór aplikacji."
+}
