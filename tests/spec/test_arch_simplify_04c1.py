@@ -477,12 +477,12 @@ class ImportTests(unittest.TestCase):
         reserve = write(self.directory/"reserve", b"r"*12000)
         paths = []
         source, _ = read_import_source(self.proposal.protected_path.read_bytes(), "STANDARD", VERSIONS, "TEST")
-        for offset in range(6):
+        for offset in range(5):
             copy = {**source, "backupId": ident(15600+offset)}
             paths.append(write(self.directory/f"local-{offset}.none", pack(copy)))
         sizes = tuple(path.stat().st_size for path in paths)
         _, base = import_budget(self.initial, self.proposal, reserve=reserve.stat().st_size)
-        _, full = import_budget(self.initial, self.proposal, copies=sizes[:5], candidate=sizes[5],
+        _, full = import_budget(self.initial, self.proposal, copies=sizes[:4], candidate=sizes[4],
                                 reserve=reserve.stat().st_size)
         for stage in STAGES:
             self.assertEqual(full[stage]["peakCutBytes"] - base[stage]["peakCutBytes"], sum(sizes))
@@ -491,7 +491,7 @@ class ImportTests(unittest.TestCase):
         self.assertGreater(full["main_committed"]["previousCoexistingBytes"], 0)
         self.assertEqual(full["final"]["previousCoexistingBytes"], 0)
         self.assertEqual(reserve.read_bytes(), b"r"*12000)
-        self.import_measurements = {"standardProtected": base, "conditionalFivePlusOne": full}
+        self.import_measurements = {"standardProtected": base, "conditionalFourPlusOne": full}
 
     def test_old_ordinary_writer_wins_only_before_root_prepared(self):
         before = self.cut()

@@ -31,7 +31,7 @@ class ArchitectureTests(unittest.TestCase):
 
     def test_dec560_all_twelve_event_policies_and_no_reminder_setting(self):
         expected = (
-            ("PREPARE_GAME", "NONE", "NONE"), ("START_GAME", "AUTO", "RECOMMENDED"),
+            ("PREPARE_GAME", "NONE", "NONE"), ("START_GAME", "AUTO", "NONE"),
             ("REBUY", "AUTO", "NONE"), ("WITHDRAWAL", "AUTO", "NONE"),
             ("RESERVE_CHANGE", "AUTO", "NONE"), ("CHIP_EXCHANGE", "AUTO", "NONE"),
             ("SETTLE_GAME", "AUTO", "REQUIRED"), ("CANCEL_GAME", "NONE", "NONE"),

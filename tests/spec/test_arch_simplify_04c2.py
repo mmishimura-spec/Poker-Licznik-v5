@@ -565,22 +565,22 @@ with gate.hold() as token:
     def test_replace_with_current_local_and_five_plus_one(self):
         self.install(kind="LOCAL", current_source=True)
         cuts = []
-        for i in range(5):
+        for i in range(4):
             copy = {**self.source, "backupId": ident(17600+i)}
             path = write(self.directory/f"rotation-{i}.none", pack(copy))
             self.assertEqual(read_import_source(path.read_bytes(), "STANDARD", VERSIONS, "TEST")[0], copy)
             cuts.append(path.stat().st_size)
         self.run_restore()
         # A separate rotation cut. The protected LOCAL occupies one of the
-        # five retained slots; its bytes are counted once.
+        # four retained local slots (3 operational and 1 settlement); its bytes are counted once.
         before = self.initial
         size = measure_cut(before, before, self.source, self.proposal, stage="before", reserve=0,
-                           copies=tuple(cuts[:4]), candidate=cuts[4])[1]
+                           copies=tuple(cuts[:3]), candidate=cuts[3])[1]
         size["retainedIncludesProtection"] = True
-        self.assertEqual(len(size["retainedLocalFilesBytes"])+1, 5)
+        self.assertEqual(len(size["retainedLocalFilesBytes"])+1, 4)
         self.assertEqual(size["requiredBytes"] - self.import_measurements["initial"]["requiredBytes"]
-                         + self.import_measurements["initial"]["recoveryReserveBytes"], sum(cuts[:5]))
-        self.import_measurements["conditionalFivePlusOne"] = size
+                         + self.import_measurements["initial"]["recoveryReserveBytes"], sum(cuts[:4]))
+        self.import_measurements["conditionalFourPlusOne"] = size
 
     def test_replace_with_current_external(self):
         self.install(current_source=True)

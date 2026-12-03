@@ -34,7 +34,7 @@ TX, MOVE = ident(950), ident(951)
 # the signed examples in doc 15, with cents and exact doubles per transaction.
 CASES = {
     "prepare": ("PREPARE_GAME", "SESSION_CREATED", (), "NONE", "NONE"),
-    "start": ("START_GAME", "SESSION_STARTED", (), "AUTO", "RECOMMENDED"),
+    "start": ("START_GAME", "SESSION_STARTED", (), "AUTO", "NONE"),
     "rebuy": ("REBUY", "REBUY_COMMITTED", ((CASH, 2000), (POOL, -2000)), "AUTO", "NONE"),
     "withdrawal": ("WITHDRAWAL", "CASH_WITHDRAWAL_COMMITTED", ((RESERVE, 3000), (CASH, -3000)), "AUTO", "NONE"),
     "reserve": ("RESERVE_CHANGE", "RESERVE_TRANSFER_COMMITTED", ((POOL, 500), (RESERVE, -500)), "AUTO", "NONE"),
@@ -546,7 +546,7 @@ finally:
     def test_start_and_financial_correction_recommend_without_mandating_export(self):
         self.model.apply_effect("start")
         self.model.apply_effect("correction")
-        self.assertEqual(self.model.pending("EXTERNAL", "RECOMMENDED"), {1, 2})
+        self.assertEqual(self.model.pending("EXTERNAL", "RECOMMENDED"), {2})
         self.assertEqual(self.model.pending("EXTERNAL", "REQUIRED"), set())
         self.assertEqual(self.model.run_local()["covered"], [1, 2])
         self.assertFalse(list(self.directory.glob("EXTERNAL-*.none")))

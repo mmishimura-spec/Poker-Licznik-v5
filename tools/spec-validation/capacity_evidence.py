@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+from backup_policy import LOCAL_OPERATING_LIMIT, LOCAL_SETTLEMENT_LIMIT
 from capacity import CapacityResult, measure, preflight
 from schemas import validator
 
@@ -17,7 +18,7 @@ class StorageCut:
     remaining_recovery: int
 
     def bytes_required(self):
-        if len(self.local_files) > 5:
+        if len(self.local_files) > LOCAL_OPERATING_LIMIT + LOCAL_SETTLEMENT_LIMIT:
             raise ValueError("invalid input rotation cut")
         components = (self.main, self.staging, self.cache, self.overhead, *self.local_files,
                       self.candidate_file, self.remaining_recovery)

@@ -1,10 +1,10 @@
-"""DEC-560 triggers and the DEC-559/560 operational snapshot predicate."""
+"""DEC-560/572 triggers and the DEC-559/560 operational snapshot predicate."""
 
 from collections import Counter
 
 POLICY = {
     "PREPARE_GAME": ("NONE", "NONE"),
-    "START_GAME": ("AUTO", "RECOMMENDED"),
+    "START_GAME": ("AUTO", "NONE"),
     "REBUY": ("AUTO", "NONE"),
     "WITHDRAWAL": ("AUTO", "NONE"),
     "RESERVE_CHANGE": ("AUTO", "NONE"),
@@ -16,6 +16,15 @@ POLICY = {
     "BEFORE_MIGRATION": ("REQUIRED", "REQUIRED"),
     "BEFORE_TRANSFER": ("REQUIRED", "REQUIRED"),
 }
+
+LOCAL_OPERATING_LIMIT = 3
+LOCAL_SETTLEMENT_LIMIT = 1
+EXTERNAL_LIMIT = 2
+
+
+def local_settlement_policy(event):
+    return "AUTO" if event == "SETTLE_GAME" else "NONE"
+
 
 TERMINAL_INTENTS = {"COMMITTED", "CANCELLED", "RESOLVED_PARTIAL"}
 

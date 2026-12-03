@@ -527,11 +527,11 @@ class RotationTests(unittest.TestCase):
         self.history = []
         self.root, self.local = minimal_database()
         self.cut = Version(self.root["metadata"][0]["dataGenerationId"], 1, 1, 1)
-        for offset in range(5):
+        for offset in range(3):
             self.add_copy(offset)
         self.original = {row["id"]: self.model.read(row["id"]) for row in self.history}
-        self.proof = {"backupId": ident(9805), "removedBackupIds": [ident(9800)], "commandId": ident(9820),
-                      "commandKey": "rotate-9805", "commandHash": "1"*64}
+        self.proof = {"backupId": ident(9803), "removedBackupIds": [ident(9800)], "commandId": ident(9820),
+                      "commandKey": "rotate-9803", "commandHash": "1"*64}
 
     def add_copy(self, offset, fault=never, status="VERIFIED"):
         image = snapshot(self.root, self.local, identity=9800 + offset)
@@ -568,8 +568,15 @@ class RotationTests(unittest.TestCase):
         return parse_strict(main.read_bytes())["auditEvents"]
 
     def test_local_five_plus_one_readback_before_eviction_and_history_retained(self):
-        row = self.add_copy(5, status="GENERATED")
-        self.assertEqual(len(self.model.load()), 6)
+        # A local settlement image occupies an independent retention slot.
+        settled, local = settlement_image()
+        first = snapshot(settled, local, identity=9890)
+        first_raw = pack(first)
+        self.model.stage(first["backupId"], first_raw, never, settlement=True)
+        first_row = record(first, first_raw)
+        self.model.replace_settlement(None, first_row, self.cut, lambda: self.cut, never)
+        row = self.add_copy(3, status="GENERATED")
+        self.assertEqual(len(self.model.load()), 5)
         self.assert_original()
         with self.assertRaisesRegex(ValueError, "rotation_needs_verified"):
             self.rotate()
@@ -579,21 +586,33 @@ class RotationTests(unittest.TestCase):
         row.update(status="VERIFIED", verifiedAt=TS)
         self.assertIsNotNone(verified_copy(row, raw, VERSIONS, "TEST"))
         self.rotate()
-        self.assertEqual(len(self.model.load()), 5)
+        self.assertEqual(len(self.model.load()), 4)
         self.assertIsNone(self.model.read(ident(9800)))
-        self.assertEqual(len(self.history), 6)
+        self.assertEqual(len(self.history), 4)
         self.assertEqual(self.model.load()[row["id"]]["rotationProof"], self.proof)
         with self.assertRaisesRegex(ValueError, "rotation_needs_main_receipt"):
             self.model.cleanup(self.proof, [], never)
         self.model.cleanup(self.proof, self.rotation_audit(), never)
         self.assertIsNone(self.model.load()[row["id"]]["rotationProof"])
+        self.assertEqual(self.model.read(first["backupId"]), first_raw)
+        later = {**first, "backupId": ident(9891)}
+        later_raw = pack(later)
+        self.model.stage(later["backupId"], later_raw, never, settlement=True)
+        pending = record(later, later_raw, status="GENERATED")
+        with self.assertRaisesRegex(ValueError, "rotation_needs_verified"):
+            self.model.replace_settlement(first["backupId"], pending, self.cut, lambda: self.cut, never)
+        self.assertEqual(self.model.read(first["backupId"]), first_raw)
+        self.model.replace_settlement(first["backupId"], record(later, later_raw), self.cut, lambda: self.cut, never)
+        self.assertIsNone(self.model.read(first["backupId"]))
+        self.assertEqual(self.model.read(later["backupId"]), later_raw)
+
 
     def test_fault_before_after_a1_and_enospc_survive_restart(self):
         for point, ex in (("before_technical_commit", RuntimeError), ("before_technical_commit", OSError),
                           ("after_technical_commit", RuntimeError)):
             with self.subTest(point=point, error=ex.__name__):
                 self.path.unlink()
-                for offset in range(5):
+                for offset in range(3):
                     self.model.stage(ident(9800 + offset), self.original[ident(9800 + offset)], never)
                 if ex is OSError:
                     from errno import ENOSPC
@@ -604,20 +623,20 @@ class RotationTests(unittest.TestCase):
                 else:
                     fault = inject(point, ex)
                 with self.assertRaises(ex) as raised:
-                    self.add_copy(5, fault)
+                    self.add_copy(3, fault)
                 if ex is OSError:
                     self.assertEqual(raised.exception.errno, ENOSPC)
                 restarted = RotationModel(self.path, VERSIONS, "TEST")
                 self.assert_original(restarted)
-                self.assertEqual(len(restarted.load()), 6 if point.startswith("after") else 5)
-                before = restarted.read(ident(9805))
-                created = self.add_copy(5)
+                self.assertEqual(len(restarted.load()), 4 if point.startswith("after") else 3)
+                before = restarted.read(ident(9803))
+                created = self.add_copy(3)
                 if before is not None:
                     self.assertEqual(restarted.read(created["id"]), before)
                 self.history.pop()
 
     def test_fault_during_readback_and_invalid_a4_never_delete_previous_copy(self):
-        row = self.add_copy(5)
+        row = self.add_copy(3)
         raw = self.model.read(row["id"])
         for bad in (None, raw[:-1], raw + b"\n", raw.replace(b"123", b"zyx", 1) if b"123" in raw else b"{}"):
             with self.subTest(size=0 if bad is None else len(bad)):
@@ -627,11 +646,11 @@ class RotationTests(unittest.TestCase):
         row.update(status="FAILED", errorCode="VALIDATION_FAILED")
         with self.assertRaisesRegex(ValueError, "rotation_needs_verified"):
             self.rotate()
-        self.assertEqual(len(self.model.load()), 6)
+        self.assertEqual(len(self.model.load()), 4)
         self.assert_original()
 
     def test_rotate_cas_race_generation_revisions_and_atomic_marker(self):
-        newest = self.add_copy(5)
+        newest = self.add_copy(3)
         for rewrite in ({"generation": ident(9899)}, {"business": 2}, {"recovery": 2}, {"technical": 2}):
             with self.subTest(rewrite=rewrite), self.assertRaisesRegex(ValueError, "rotation_stale_cas"):
                 self.rotate(cas=lambda: replace(self.cut, **rewrite))
@@ -646,17 +665,17 @@ class RotationTests(unittest.TestCase):
         self.assertEqual(restarted.load()[newest["id"]]["rotationProof"], self.proof)
         self.assertIsNone(restarted.read(ident(9800)))
         self.rotate(restarted, cas=lambda: replace(self.cut, technical=99))
-        self.assertEqual(len(restarted.load()), 5)
+        self.assertEqual(len(restarted.load()), 3)
         for point in ("before_technical_commit", "after_technical_commit"):
             with self.subTest(point=point), self.assertRaises(RuntimeError):
                 restarted.cleanup(self.proof, self.rotation_audit(), inject(point))
-            self.assertEqual(len(restarted.load()), 5)
+            self.assertEqual(len(restarted.load()), 3)
             self.assertEqual(restarted.load()[newest["id"]]["rotationProof"],
                              self.proof if point.startswith("before") else None)
-        self.assertEqual(len(self.history), 6)
+        self.assertEqual(len(self.history), 4)
 
     def test_abrupt_rotation_process_exit_reopens_exact_durable_marker(self):
-        newest = self.add_copy(5)
+        newest = self.add_copy(3)
         image = self.directory / "fixture"
         write_data(image, {"proof": self.proof, "history": self.history, "cut": self.cut.__dict__})
         worker = """
@@ -678,7 +697,7 @@ model.rotate(image['proof'], image['history'], cut, lambda: cut, fault)
         result = subprocess.run([sys.executable, "-c", worker, str(image), str(self.path)], cwd=ROOT, check=False)
         self.assertEqual(result.returncode, 79)
         cold = RotationModel(self.path, VERSIONS, "TEST")
-        self.assertEqual(len(cold.load()), 5)
+        self.assertEqual(len(cold.load()), 3)
         self.assertEqual(cold.load()[newest["id"]]["rotationProof"], self.proof)
         self.assertIsNone(cold.read(self.proof["removedBackupIds"][0]))
         self.rotate(cold)
@@ -690,7 +709,7 @@ model.rotate(image['proof'], image['history'], cut, lambda: cut, fault)
         external = self.directory / "operator"
         external.mkdir()
         entries = []
-        for offset in range(6):
+        for offset in range(3):
             image = snapshot(identity=9840 + offset, kind="EXTERNAL")
             raw = pack(image)
             row = record(image, raw, status="GENERATED")
@@ -698,15 +717,15 @@ model.rotate(image['proof'], image['history'], cut, lambda: cut, fault)
             entries.append(row)
         last = entries[-1]
         newest = external / last["id"]
-        self.assertEqual(len(list(external.iterdir())), 6)
+        self.assertEqual(len(list(external.iterdir())), 3)
         self.assertIsNone(verified_copy(last, newest.read_bytes(), VERSIONS, "TEST"))
         last.update(status="VERIFIED", verifiedAt=TS)
         self.assertIsNotNone(verified_copy(last, newest.read_bytes(), VERSIONS, "TEST"))
         (external / entries[0]["id"]).unlink()  # operator choice
-        self.assertEqual(len(list(external.iterdir())), 5)
-        self.assertEqual(len(entries), 6)
+        self.assertEqual(len(list(external.iterdir())), 2)
+        self.assertEqual(len(entries), 3)
         self.assert_original()
-        self.assertEqual(len(self.model.load()), 5)
+        self.assertEqual(len(self.model.load()), 3)
 
 
 class CapacityEvidenceTests(unittest.TestCase):
@@ -771,7 +790,7 @@ class CapacityEvidenceTests(unittest.TestCase):
         stable = snapshot(data, local)
         _, financed, live_local, _ = b04_images()
         live = snapshot(financed, live_local)
-        copies = tuple(len(pack(snapshot(identity=9910 + offset))) for offset in range(5))
+        copies = tuple(len(pack(snapshot(identity=9910 + offset))) for offset in range(4))
         with TemporaryDirectory() as temp:
             path = Path(temp)
             staging, reserve = path / "staging", path / "reserve"

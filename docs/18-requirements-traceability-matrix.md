@@ -177,3 +177,8 @@ Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe 
 | DEC-530/547 | Pojemność etapowa | Pięć pełnych przykładów transition, 17/59 we wspólnej macierzy. Nieznana lub niedostateczna przestrzeń blokuje. GAP-011 OPEN. |
 
 [Raport](80a-arch-simplify-04c1.md) · [Macierz przejść i pomiary](traceability/arch-simplify-04c1-results.json).
+
+
+## Aktywna macierz po DEC-566–572
+
+[Macierz 05C](traceability/arch-simplify-05c-results.json) wiąże indywidualne decyzje, klasy dowodów, scenariusze i braki. [Aktywny katalog](35-home-active-tests.json) ma 30 nadrzędnych scenariuszy i przypięte 17 regresji v4. Dawne listy testów pozostają źródłowymi przypadkami i wariantami, a dawne G0–G5 opisem historycznym. Mapowania kandydackie wymagają kontroli semantycznej. Istniejące wykonania modelu nie zaliczają G2. W obowiązującym zakresie REQ-HOM-DB dotyczy 19 tabel, a REQ-HOM-BK wyłącznie NONE i 3+1+2. Przy krytycznym REQ-FIN-009 trzeba zbadać odmowę w aktywnej grze w S04. Sama próba w PREPARATION jej nie pokrywa.
