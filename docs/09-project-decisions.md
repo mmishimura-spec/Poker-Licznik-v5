@@ -824,3 +824,6 @@ Poniższe wpisy są konsolidacyjną redakcją zatwierdzonych wariantów B przeka
 
 ### DEC-564 — Oddzielny eksport diagnostyczny
 - DEC-564: Wariant B. Eksport diagnostyczny jest osobnym artefaktem. Nie stanowi kopii operacyjnej i nie jest dopuszczalnym wejściem restore.
+
+## DEC-565 — Zaległy backup a rozpoczęcie następnej gry — zatwierdzone 2026-12-03
+- DEC-565: Wariant B. Brak obowiązkowej zweryfikowanej kopii zewnętrznej po rozliczeniu gry nie blokuje rozpoczęcia następnej gry. Obowiązek wykonania kopii pozostaje trwały również po restarcie i jest widoczny poza rozgrywką, bez przypomnień czasowych ani dodatkowej interakcji podczas gry. Zachować wszystkie dotychczasowe kontrole finansowe i fizyczne oraz obowiązkowe bramy aktualnych kopii przed migracją i transferem. Niepowodzenie backupu nie wycofuje zatwierdzonego rozliczenia. Zachować DEC-560. Formalne zamknięcie A04A-NEXT-GAME wymaga aktualizacji kontraktów i dowodów testowych.

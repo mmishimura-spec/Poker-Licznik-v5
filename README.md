@@ -10,7 +10,7 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 - [RTM](docs/18-requirements-traceability-matrix.md)
 - [Luki](docs/traceability/gaps.json)
 
-564 decyzji historycznych, 24 typy audytu, 19 tabel (DEC-518), 589 aktywnych ID i 25 obowiązkowych wariantów. 621 historycznych ID zachowanych. Dostępne są dowody testów modeli specyfikacji. Testy aplikacji pozostają do wykonania. Stabilny backup JSON NONE + SHA-256, transfer jednym plikiem. Nie publikować rzeczywistych danych. Implementacja wymaga zaliczenia G1 i osobnej zgody właściciela.
+565 decyzji historycznych, 24 typy audytu, 19 tabel (DEC-518), 589 aktywnych ID i 25 obowiązkowych wariantów. 621 historycznych ID zachowanych. Dostępne są dowody testów modeli specyfikacji. Testy aplikacji pozostają do wykonania. Stabilny backup JSON NONE + SHA-256, transfer jednym plikiem. Nie publikować rzeczywistych danych. Implementacja wymaga zaliczenia G1 i osobnej zgody właściciela.
 
 
 **DEC-553 APPROVED (2026-12-02):** [66](docs/66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.
@@ -27,3 +27,5 @@ DEC-554 A i DEC-555 B APPROVED (2026-12-02). [Kontynuacja PR #1](tasks/FINAL-05-
 DEC-556/557/558 B APPROVED (2026-12-03). [Formalizacja R1.4D](docs/75-final-05-r14d-durable-contracts.md) i jej wykonane testy są dostępne. Pełna walidacja R1.4E pozostaje otwarta. B06 OPEN, GAP-001/002/011 OPEN, FINAL-05 OPEN, G1 BLOCKED. Zachować 19 tabel, 56 poleceń, 86 akcji audytowych; bez implementacji aplikacji.
 
 DEC-559–564 B. [Konsolidacja ARCH-SIMPLIFY-03](docs/77-arch-simplify-03.md) i [macierz](docs/traceability/arch-simplify-03-results.json). R1.4E PAUSED, B06 OPEN, FINAL-05 OPEN, G1 BLOCKED.
+
+DEC-565 B APPROVED (2026-12-03). [ARCH-SIMPLIFY-04B](tasks/ARCH-SIMPLIFY-04B.md). A04A-NEXT-GAME: decyzja rozstrzygnięta, formalna walidacja oczekuje. G1 BLOCKED.
