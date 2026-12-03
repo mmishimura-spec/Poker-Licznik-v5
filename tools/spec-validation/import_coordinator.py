@@ -6,13 +6,14 @@ from dataclasses import dataclass
 from threading import Lock
 
 from audit import receipt_errors
-from backup_evidence import read_import_source, verified_copy
+from backup_evidence import matches_verified_receipt, read_import_source, verified_copy
 from backup_policy import BACKUP_BINDING_FIELDS
 from capacity import CapacityResult, Version
 from domain import check_database
 from integrity import domain_hash, same_branch_write_errors
 from recovery_history import restore_funding_witness_errors
 from schemas import SAFE, validator
+from standard_controls import standard_control_errors
 
 STAGES = ("root_prepared", "local_prepared", "main_committed", "local_committed", "final")
 REVISIONS = ("businessRevision", "recoveryRevision", "technicalRevision")
@@ -73,8 +74,18 @@ class Proposal:
     final_event_id: str
     started_event_id: str
 
+    @property
+    def activation(self):
+        return self.command["payload"]["type"] == "TRANSFER_ACTIVATE"
+
     def capacity_identity(self):
-        return domain_hash("IMPORT_MODEL_PLAN", {"binding": self.binding, "main": self.main_image,
+        file_sizes = []
+        for path in (self.source_path, self.protected_path):
+            try:
+                file_sizes.append(path.stat().st_size if path is not None else None)
+            except FileNotFoundError:
+                file_sizes.append(None)
+        return domain_hash("IMPORT_MODEL_PLAN", {"binding": self.binding, "main": self.main_image, "files": file_sizes,
                                                   "final": self.final_event_id, "started": self.started_event_id})
 
     @property
@@ -161,10 +172,12 @@ def _request_binding(proposal):
     command, binding, mode = proposal.command, proposal.binding, proposal.mode
     demand(validator("CommandEnvelopeV1").is_valid(command) and (
         command["payload"]["type"], mode) in {("RESTORE", "STANDARD"), ("RESTORE", "TRANSFER"),
-                                             ("EMERGENCY_TAKEOVER", "EMERGENCY")}, "invalid_import_command")
+                                             ("EMERGENCY_TAKEOVER", "EMERGENCY"),
+                                             ("TRANSFER_ACTIVATE", "STANDARD")}, "invalid_import_command")
     demand(validator("TransitionBinding").is_valid(binding) and _identity(command) == {key: binding[key] for key in IDENTITY},
            "invalid_transition_binding")
-    demand(binding["kind"] == ("EMERGENCY" if mode == "EMERGENCY" else "RESTORE"), "invalid_transition_kind")
+    kind = "ACTIVATE" if proposal.activation else {"EMERGENCY": "EMERGENCY"}.get(mode, "RESTORE")
+    demand(binding["kind"] == kind, "invalid_transition_kind")
     demand(command["commandHash"] == model_command_hash(command), "invalid_command_hash")
 
 
@@ -172,9 +185,22 @@ def _authorize_entry(cut, proposal):
     command, binding, mode = proposal.command, proposal.binding, proposal.mode
     root, local = cut.root, cut.local
     source = local["context"]
+    if proposal.activation:
+        demand(root is not None and source["authorityStatus"] == "RECOVERY_PENDING"
+               and binding["to"] == {**source, "authorityStatus": "ACTIVE", "recoveryAuthorityBinding": None}
+               and binding["protectedBranch"] is None and binding["acceptedLocalRevision"] is None,
+               "activation_authority")
+        authority = command["authority"]
+        demand(all(root.get(key) == value for key, value in authority.items() if key != "fencingToken")
+               and authority["fencingToken"] == root["writerFencingToken"]
+               and command["revisions"]["expectedBusinessRevision"] == root["businessRevision"], "activation_cas")
+        issues = tuple(standard_control_errors(cut, command["payload"], binding))
+        demand(not issues, issues)
+        return
     if root is None:
         demand(source["authorityStatus"] == "UNASSIGNED" and command.get("expectedLocalRevision") == local["revision"]
                and binding["acceptedLocalRevision"] == local["revision"] and binding["protectedBranch"] is None
+               and proposal.protected_path is None
                and all(source.get(key) == value for key, value in command["authority"].items()), "bootstrap_cas")
     else:
         demand(binding["acceptedLocalRevision"] is None and "expectedLocalRevision" not in command, "invalid_active_request")
@@ -243,7 +269,7 @@ def _protect(cut, proposal, supported):
     demand(old_audit == {entry["id"]: entry for entry in cut.main["auditEvents"] if entry["id"] in old_audit}
            and any(entry["payload"]["action"] == "BACKUP_VERIFIED"
                    and entry["payload"]["backupId"] == row["id"] and entry["payload"]["checksum"] == row["checksum"]
-                   for entry in additions)
+                   and matches_verified_receipt(entry, row) for entry in additions)
            and all(_copy_paperwork(entry, row) or _own_start(entry, proposal, root)
                    for entry in additions), "previous_branch_audit_changed")
     demand([item for item in cut.main["backupHistory"] if item["id"] != row["id"]] == before["backupHistory"],
@@ -285,14 +311,47 @@ def _advance_root(root):
         root[revision] += 1
 
 
+def _activate_main(cut, proposal):
+    payload = proposal.command["payload"]
+    binding = proposal.binding
+    issues = tuple(standard_control_errors(cut, payload, binding))
+    demand(not issues, issues)
+    result = deepcopy(cut)
+    result.root.update(binding["to"])
+    _advance_root(result.root)
+    result.root.update(transition={"phase": "MAIN_COMMITTED", "binding": binding}, activatedAt=binding["createdAt"])
+    candidates = [row for row in proposal.main_image["auditEvents"] if row.get("transitionIndexId") == binding["transitionId"]]
+    demand(len(candidates) == 1 and validator("auditEvents").is_valid(candidates[0])
+           and candidates[0].get("transitionIndexStage") == "MAIN_COMMITTED", "activation_receipt_missing")
+    event = candidates[0]
+    expected = {key: value for key, value in payload.items() if key != "type"}
+    expected.update(action="DEVICE_ACTIVATED", transitionId=binding["transitionId"], transitionStage="MAIN_COMMITTED",
+                    checksum=binding["frozenChecksum"], newGenerationId=result.root["dataGenerationId"])
+    demand(event["payload"] == expected and all(event[key] == result.root[key] for key in
+           ("databaseId", "dataGenerationId", "installationId", "authorityEpoch", "technicalRevision", "businessRevision"))
+           and event["receipt"] is not None
+           and event["receipt"]["recoveryRevision"] == result.root["recoveryRevision"], "activation_receipt_context")
+    result.main["auditEvents"].append(deepcopy(event))
+    return result
+
+
 def _main(cut, proposal, supported):
+    if cut.root is None:
+        accepted = proposal.binding["acceptedLocalRevision"]
+        demand(accepted == proposal.command.get("expectedLocalRevision") and accepted == cut.local["revision"] - 1
+               and proposal.binding["protectedBranch"] is None and proposal.protected_path is None
+               and all(cut.local["context"].get(key) == value for key, value in proposal.command["authority"].items()),
+               "bootstrap_cas")
     image, digest = _source(cut, proposal, supported)
     _protect(cut, proposal, supported)
     binding = proposal.binding
     new = Cut(deepcopy(proposal.main_image), cut.local)
     _validate(new)
     root, incoming = new.root, image["data"]["metadata"][0]
-    demand(root["transition"] == {"phase": "MAIN_COMMITTED", "binding": binding}, "main_binding")
+    demand(root is not None and root["transition"] == {"phase": "MAIN_COMMITTED", "binding": binding}, "main_binding")
+    if proposal.mode == "STANDARD":
+        demand(root["schemaVersion"] == incoming["schemaVersion"] and root["lastRestoreId"] == binding["transitionId"],
+               "main_import_projection")
     demand(root["pendingMigrationId"] is None and root["appProcess"] is None and root["activatedAt"] is None,
            "imported_process_or_activation")
     demand(tuple(root[field] for field in REVISIONS) ==
@@ -356,8 +415,9 @@ def project(cut, proposal, label, supported):
         return cut, deepcopy(events["FINAL"]["receipt"])
     if label in {"root_prepared", "local_prepared"} and (cut.root is None or cut.root["transition"] is None):
         _authorize_entry(cut, proposal)
-        _source(cut, proposal, supported)
-        _protect(cut, proposal, supported)
+        if not proposal.activation:
+            _source(cut, proposal, supported)
+            _protect(cut, proposal, supported)
     result = deepcopy(cut)
     if label == "root_prepared":
         _advance_root(result.root)
@@ -369,11 +429,14 @@ def project(cut, proposal, label, supported):
     elif label == "local_prepared":
         result.local.update(transition=deepcopy(binding), revision=cut.local["revision"] + 1)
     elif label == "main_committed":
-        result = _main(cut, proposal, supported)
+        result = _activate_main(cut, proposal) if proposal.activation else _main(cut, proposal, supported)
     elif label == "local_committed":
         result.local.update(context=deepcopy(binding["to"]), transition=None,
                             lastCompletedTransitionId=binding["transitionId"], revision=cut.local["revision"] + 1)
     elif label == "final":
+        if proposal.activation:
+            issues = tuple(standard_control_errors(cut, proposal.command["payload"], binding))
+            demand(not issues, issues)
         _final(result, proposal, events["MAIN_COMMITTED"])
     _validate(result)
     return result, None
@@ -422,3 +485,18 @@ class Coordinator:
         if after != before:
             self.store.compare_and_commit(before, after)
         return receipt
+
+    def abandon_bootstrap(self, proposal, *, token, expected, confirmed):
+        """DEC-541. Restore pending before first MAIN contains only staged bytes."""
+        self.gate.check(token)
+        before = self.store.read()
+        demand(before.stamp() == expected, "stale_cas")
+        _validate(before)
+        _request_binding(proposal)
+        demand(confirmed is True and before.root is None and before.local["transition"] == proposal.binding
+               and proposal.binding["kind"] == "RESTORE", "bootstrap_abandon_denied")
+        after = deepcopy(before)
+        after.local.update(transition=None, revision=before.local["revision"] + 1)
+        _validate(after)
+        self.gate.check(token)
+        self.store.compare_and_commit(before, after)

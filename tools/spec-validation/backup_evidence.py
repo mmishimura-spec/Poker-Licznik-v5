@@ -89,7 +89,7 @@ def settlement_coverage(data, read_external, supported):
         if row["backupType"] != "EXTERNAL" or row["status"] != "VERIFIED":
             continue
         receipt_events = verifications.get((row["id"], row["checksum"]), ())
-        evidence = [entry for entry in receipt_events if _matches_a4(entry, row)]
+        evidence = [entry for entry in receipt_events if matches_verified_receipt(entry, row)]
         if not evidence:
             continue
         try:
@@ -107,7 +107,7 @@ def settlement_coverage(data, read_external, supported):
     return hits, current_ids
 
 
-def _matches_a4(event, row):
+def matches_verified_receipt(event, row):
     receipt = event.get("receipt")
     return (
         receipt is not None and validator("auditEvents").is_valid(event)

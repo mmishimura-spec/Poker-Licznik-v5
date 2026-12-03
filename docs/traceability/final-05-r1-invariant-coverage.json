@@ -2268,6 +2268,44 @@
     }
   },
   "scope": "FINAL-05-R1.2",
+  "standardRestoreValidation": {
+    "artifact": "docs/traceability/arch-simplify-04c2-results.json",
+    "blockers": [
+      {
+        "id": "A04B-TERMINAL-IMAGES",
+        "reason": "Measured model examples; legal alternatives unbounded.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-QUOTA",
+        "reason": "Logical byte bounds and SQLite sizes for selected cuts; browser quota and full legal paths unproven.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "GAP-011",
+        "reason": "Full terminal reserve, capacity of remaining paths and physical targets outstanding.",
+        "status": "OPEN"
+      },
+      {
+        "id": "A04C1-V0-V6",
+        "reason": "Executed STANDARD examples and negative controls; exhaustive V0–V6 and actual build compatibility remain open.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-DEVICE-LOCKS",
+        "reason": "SQLite transactions and a process-local gate; real Web Locks and device persistence remain unproven.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-MODES-FAULTS",
+        "reason": "TRANSFER, EMERGENCY and complete fault coverage are subsequent stages.",
+        "status": "PARTIAL"
+      }
+    ],
+    "completeExampleLabels": 23,
+    "safeRefusalLabels": 59,
+    "sourceCommit": "944e3833846c19b9369a0b919803b8a714284f2e"
+  },
   "summary": {
     "extensions": {
       "PARTIAL": 1,
@@ -2286,7 +2324,7 @@
       "PASS": 2
     },
     "suite": {
-      "PASS": 718
+      "PASS": 735
     }
   }
 }

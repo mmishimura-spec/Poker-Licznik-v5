@@ -124,6 +124,44 @@
     "measuredTransitionLabels": 5,
     "sourceCommit": "58aa589cba732f482ecdf21b56fa500822c3cb2e"
   },
+  "archSimplify04c2": {
+    "artifact": "docs/traceability/arch-simplify-04c2-results.json",
+    "blockers": [
+      {
+        "id": "A04B-TERMINAL-IMAGES",
+        "reason": "Measured model examples; legal alternatives unbounded.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-QUOTA",
+        "reason": "Logical byte bounds and SQLite sizes for selected cuts; browser quota and full legal paths unproven.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "GAP-011",
+        "reason": "Full terminal reserve, capacity of remaining paths and physical targets outstanding.",
+        "status": "OPEN"
+      },
+      {
+        "id": "A04C1-V0-V6",
+        "reason": "Executed STANDARD examples and negative controls; exhaustive V0–V6 and actual build compatibility remain open.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-DEVICE-LOCKS",
+        "reason": "SQLite transactions and a process-local gate; real Web Locks and device persistence remain unproven.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-MODES-FAULTS",
+        "reason": "TRANSFER, EMERGENCY and complete fault coverage are subsequent stages.",
+        "status": "PARTIAL"
+      }
+    ],
+    "completeExampleLabels": 23,
+    "safeRefusalLabels": 59,
+    "sourceCommit": "944e3833846c19b9369a0b919803b8a714284f2e"
+  },
   "auditActions": [
     {
       "baselineCandidateOwners": [
@@ -12976,6 +13014,74 @@
     },
     {
       "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_active_two_participants_and_individual_obligations"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_bootstrap_abandon_then_reject_old_local_cas"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_completed_and_corrected_image"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_dec558_two_documented_exchange_boundaries"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_dec565_historical_copy_can_cover_settlement_without_current_status"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_dec565_no_added_gate_after_restore_and_activation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_empty_external_and_model_quota"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_ineligible_targets_and_false_empty"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_physical_controls_exact_fresh_and_explicit_activation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_protection_readback_corruption_and_preflight_race"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_receipt_replay_old_request_and_generation_fence"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_replace_with_current_external"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_replace_with_current_local_and_five_plus_one"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_replace_with_older_stable_external"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_terminal_funding_closures_survive_without_second_cancellation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_verified_older_backup_is_not_protection"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c2.StandardTests.test_wrong_environment_wire_versions_nonterminal_and_unstable_sources"
+    },
+    {
+      "status": "PASS",
       "test": "test_atomicity.AtomicityTests.test_after_confirmation_faults_aborts_all_ledger_chip_audit_receipt_rows"
     },
     {
@@ -15554,7 +15660,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 718
+    "PASS": 735
   },
   "versionGates": {
     "AuditEventV1": {

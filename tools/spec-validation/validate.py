@@ -14,6 +14,7 @@ from evidence_arch03 import arch03_evidence
 from evidence_arch04a import ARTIFACT as ARCH04A_ARTIFACT, PREFIX as ARCH04A_PREFIX, arch04a_evidence
 from evidence_arch04b import ARTIFACT as ARCH04B_ARTIFACT, PREFIX as ARCH04B_PREFIX, arch04b_evidence
 from evidence_arch04c1 import ARTIFACT as ARCH04C1_ARTIFACT, PREFIX as ARCH04C1_PREFIX, arch04c1_evidence
+from evidence_arch04c2 import ARTIFACT as ARCH04C2_ARTIFACT, PREFIX as ARCH04C2_PREFIX, arch04c2_evidence
 from evidence_r12 import r12_evidence
 from schemas import ROOT, schema
 from structure_r11 import structural_evidence
@@ -71,11 +72,13 @@ def main():
     rows = [{"test": name, "status": status} for name, status in sorted(result.executed.items())]
     if len(rows) != result.testsRun:
         raise RuntimeError("The test result count does not match the test runner")
-    pre_04c1 = [row for row in rows if not row["test"].startswith(ARCH04C1_PREFIX)]
+    pre_04c2 = [row for row in rows if not row["test"].startswith(ARCH04C2_PREFIX)]
+    pre_04c1 = [row for row in pre_04c2 if not row["test"].startswith(ARCH04C1_PREFIX)]
     pre_04b = [row for row in pre_04c1 if not row["test"].startswith(ARCH04B_PREFIX)]
     policy_report = arch04a_evidence(pre_04b)
     storage_report = arch04b_evidence(pre_04c1)
-    import_report = arch04c1_evidence(rows, result.measurements, storage_report)
+    import_report = arch04c1_evidence(pre_04c2, result.measurements, storage_report)
+    standard_report = arch04c2_evidence(rows, result.measurements, import_report)
     report = evidence(rows)
     report["archSimplify04a"] = {
         "sourceCommit": policy_report["baseCommit"], "artifact": ARCH04A_ARTIFACT,
@@ -99,13 +102,21 @@ def main():
         "completeExampleLabels": import_report["capacity"]["labelsWithMeasuredSampleAfter"],
         "blockers": import_report["blockers"],
     }
+    report["archSimplify04c2"] = {
+        "sourceCommit": standard_report["baseCommit"], "artifact": ARCH04C2_ARTIFACT,
+        "completeExampleLabels": standard_report["capacity"]["labelsWithMeasuredSampleAfter"],
+        "safeRefusalLabels": standard_report["capacity"]["unknownImageRefusals"],
+        "blockers": standard_report["blockers"],
+    }
     report_json = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     structural_report = structural_evidence(rows)
     invariant_report = r12_evidence(rows)
     invariant_report["backupPolicyValidation"] = report["archSimplify04a"]
     invariant_report["backupStorageValidation"] = report["archSimplify04b"]
     invariant_report["commonImportValidation"] = report["archSimplify04c1"]
+    invariant_report["standardRestoreValidation"] = report["archSimplify04c2"]
     artifacts = {
+        ROOT / ARCH04C2_ARTIFACT: json.dumps(standard_report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         ROOT / ARCH04C1_ARTIFACT: json.dumps(import_report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         ROOT / ARCH04B_ARTIFACT: json.dumps(storage_report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         ROOT / ARCH04A_ARTIFACT: json.dumps(policy_report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
@@ -139,7 +150,10 @@ def main():
         or not storage_report["regression"]["allNewTestsMapped"]
         or not import_report["regression"]["allBaselineIdsPreserved"]
         or not import_report["regression"]["allNewTestsMapped"]
-        or import_report["capacity"]["measuredTransitionLabels"] != 5):
+        or import_report["capacity"]["measuredTransitionLabels"] != 5
+        or not standard_report["regression"]["allBaselineIdsPreserved"]
+        or not standard_report["regression"]["allNewTestsMapped"]
+        or any(row["modelResult"] != "PASS" for row in standard_report["standardPaths"].values())):
         return 1
     if args.verify_artifacts:
         return 0
