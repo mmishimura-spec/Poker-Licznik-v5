@@ -2,6 +2,8 @@
 
 Obowiązują DEC-566–572. **G1 BLOCKED.** [Katalog 30 scenariuszy i zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md) · [Ocena 05C i plan implementacji](81c-arch-simplify-05c-consolidation.md)
 
+[G1-REVIEW](82-g1-review.md) ocenia pozostałe krytyczne warunki przed kodem oraz przypisuje dowody rzeczywistej technologii do implementacji i G2.
+
 ## G1 — IMPLEMENTATION READY
 
 Wymaga rozstrzygniętych krytycznych reguł biznesowych, spójnych kontraktów i poprawnej matematyki finansowej. Określić atomowość, idempotencję, CAS i authority, źródła trwałych dowodów, warunki recovery i preflight, niedopuszczalne ścieżki oraz bezpieczne zakończenie przyjętego zobowiązania. Przygotować plan implementacji i 30 scenariuszy z niezależnymi oczekiwaniami krytycznymi. Przed kodem wymagana jest osobna zgoda właściciela, nawet po spełnieniu G1. Za rozstrzygnięcie nie wystarcza sam plan późniejszego testu.
