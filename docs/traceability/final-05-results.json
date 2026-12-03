@@ -8429,7 +8429,7 @@
   "g1": "BLOCKED",
   "gaps": [
     {
-      "assessment": "R1.2 udokumentował V0–V6 i DBI/NC-I. R1.3 dodał finansowe dowody księgi, przypisań i korekt. Pełne zależności partii mieszanych, historii, recovery i CAS pozostają otwarte.",
+      "assessment": "R1.4 weryfikuje zachowane dowody DEC-553/554, finansowe lineage, restore i recovery. Pełne dowody partii mieszanych, tożsamości ruchów i pozafinansowe konteksty pozostają otwarte.",
       "id": "GAP-001",
       "status": "OPEN"
     },
@@ -14292,6 +14292,70 @@
     },
     {
       "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_cash_split_preserves_explicit_non_cash_carry"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_closed_source_cannot_reappear_in_settlement_after_reselection"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_closure_cannot_duplicate_effect_reference_inside_audit"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_corrected_funding_has_new_id_and_exact_manual_evidence"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_cross_generation_recovery_requires_authorization_and_revalidation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_existing_intent_fact_cannot_be_reconstructed_as_new_funding"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_mixed_correction_compares_record_only_and_physical_parts_same_commit"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_original_funding_has_one_terminal_receipt_and_frozen_funding_id"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_reconstruction_rejects_plausible_but_unrelated_cash_entry"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_recorded_reconstruction_cross_checks_proof_audit_and_roster"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_recorded_reconstruction_rejects_relabelled_fact_with_same_net_cash"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_refund_reconstructed_remainder_and_keep_original_in_one_commit"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_removed_historical_terminal_action_is_detected"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_restore_witness_catches_changes_to_closed_funding_and_revision"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_restore_witness_verifies_received_bytes_and_unchanged_book"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14_history.HistoryTests.test_settlement_does_not_accept_unplanned_unequal_value_exchange"
+    },
+    {
+      "status": "PASS",
       "test": "test_retained.RetainedTests.test_backup_measures_received_json_whitespace_and_unicode_inside_each_record"
     },
     {
@@ -15010,7 +15074,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 619
+    "PASS": 635
   },
   "versionGates": {
     "AuditEventV1": {

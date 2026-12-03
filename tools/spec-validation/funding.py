@@ -235,6 +235,17 @@ EVIDENCE_TABLES = {
 }
 
 
+def reference_exists(reference, index):
+    kind = reference["kind"]
+    if kind in EVIDENCE_TABLES:
+        return reference["id"] in index[EVIDENCE_TABLES[kind]]
+    intent = index["operationIntents"].get(reference["intentId"])
+    if not intent:
+        return False
+    observations = [*intent["observations"], *(o for step in intent["recoverySteps"] for o in step["observations"])]
+    return any(o["observationId"] == reference["observationId"] for o in observations)
+
+
 def stored_funding_errors(data, index):
     """Check retained branch identity, separating source events from snapshot copies."""
     source = {}
@@ -245,15 +256,6 @@ def stored_funding_errors(data, index):
         for row in data["chipSets"]
     }
 
-    def reference_exists(reference):
-        kind = reference["kind"]
-        if kind in EVIDENCE_TABLES:
-            return reference["id"] in index[EVIDENCE_TABLES[kind]]
-        intent = index["operationIntents"].get(reference["intentId"])
-        if not intent:
-            return False
-        observations = [*intent["observations"], *(o for step in intent["recoverySteps"] for o in step["observations"])]
-        return any(o["observationId"] == reference["observationId"] for o in observations)
 
     def enroll(event, session):
         key = event["fundingId"]
@@ -294,7 +296,7 @@ def stored_funding_errors(data, index):
             references = [*batch["references"], *(r for fact in batch["facts"] for r in fact["referenceIds"]),
                           *(r for proof in batch["fundingProofs"] for r in proof["references"])]
             for reference in references:
-                if not reference_exists(reference):
+                if not reference_exists(reference, index):
                     yield ("funding_evidence_reference_missing", reference["kind"])
             if not batch["fundingEvents"]:
                 continue

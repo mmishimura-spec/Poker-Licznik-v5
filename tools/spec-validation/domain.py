@@ -14,6 +14,8 @@ from capacity import limit_errors, measure
 from coins import stock_errors
 from controls import cash_control_errors, chip_control_errors
 from funding import stored_funding_errors
+from retained_funding import funding_history_errors
+from recovery_history import recovery_history_errors, settlement_recovery_errors
 from effect_proofs import cash_control_booking_errors, terminal_effect_errors
 from finance import exchange_errors, funding_booking_errors, posting_errors, snapshot_booking_reference_errors
 from settlements import terminal_projection_errors
@@ -470,6 +472,9 @@ def check_database(data, *, snapshot=False, local=None):
         yield ("V6", *error)
     for error in retained_settlement_errors(data, idx):
         yield ("V6", *error)
+    yield from funding_history_errors(data, idx)
+    yield from recovery_history_errors(data, idx)
+    yield from settlement_recovery_errors(data, idx)
     for error in stored_funding_errors(data, idx):
         yield ("V6", *error)
     if any(data.values()) and len(data["metadata"]) != 1:

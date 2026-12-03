@@ -35,6 +35,26 @@ Baza R1.3 to `d2d8b790f0b790fe341b9a0f30bd0fe95b51c11e`. Wykonano **619 testów,
 
 Macierz dopisuje indywidualne reguły finansowe wraz ze źródłami, decyzjami, wykonanymi przypadkami i pozostałymi warunkami. Statusy V4, DBI-12 i DBI-24 pozostają **PARTIAL**. Wciąż potrzeba pełnego rozdziału części bezgotówkowej wspólnych pozycji, potwierdzenia warunków stanowych i przyczyn wszystkich dopuszczonych nieplanowanych ruchów oraz scenariuszy mieszanych z korektą i recovery. Dokument 48 §1 pozostawia split/merge finansowania poza zatwierdzonym kontraktem. R1.3 nie wprowadza takiej operacji. **GAP-001 OPEN, FINAL-05 OPEN, G1 BLOCKED.** [Wykonane próby finansowe](../tests/spec/test_r13_finance.py) · [Macierz z dowodami](traceability/final-05-r1-invariant-coverage.json).
 
+## Kontynuacja FINAL-05-R1.4 — historia finansowania, restore i recovery
+
+Baza R1.4 to `c6882864d490fc47005fc24f88525745b945765b`. Pełny przebieg obejmuje **635 testów, 635 PASS, 0 FAIL, 0 pominiętych**. Zachowano wszystkie 619 identyfikatorów wcześniejszych przypadków. W istniejącej próbie REFUND dopisano obowiązujące oznaczenie rzeczywistego przepływu `CASH_OUT`, które nowy walidator sprawdza wraz z przeciwstawną pozycją.
+
+| Zakres | Wykonany dowód R1.4 |
+|---|---|
+| ORIGINAL, RECONSTRUCTED i FundingProof | Źródło odpowiada dokładnie jednemu zdarzeniu audytu i właściwemu terminalnemu receipt lub commitowi kontroli gotówki. Dowód jest powiązany z właściwym uczestnikiem, kierunkiem i pozycją. Referencja do istniejącej obserwacji tego samego finansowania prowadzi do recovery. Za nowe źródło nie można uznać samego innego UUID. |
+| CORRECTED i niezmienność rewizji | Porównano skuteczną projekcję stanów przed korektą i po niej, nowe ID, poprzednika i dokładną treść dowodu. Usunięcie źródła z aktywnego składu nie pozwala wprowadzić go z kopii ani ponownie użyć w innej gałęzi korekty. |
+| REFUND i KEEP | Test łączy oba źródła w jednym fizycznym commicie i sprawdza granicę D−F. Błędne oznaczenie ewidencyjnego wpisu, podwójna referencja skutku albo receipt z innego kontekstu są odrzucane. |
+| Restore i recovery | Walidator odczytuje dokładne bajty kopii, sprawdza checksum i oba obrazy MAIN, a następnie porównuje archiwalne rewizje, księgę, ruchy, intenty, kontrole oraz audyt. Próby wykrywają podmianę zamknięcia i rewizji, utratę terminalnego audytu oraz brak nowej autoryzacji lub równoważnej obserwacji po zmianie generacji. |
+| DBI-12, DBI-24 i partie mieszane | Powiązano wpisy fizyczne i ewidencyjne z tym samym commitem korekty, sprawdzono pozostałą część carry oraz równość wartości nieplanowanej zamiany per właściciel i wersja. Próby odrzucają obcy commit, obcego właściciela, niedozwolony kierunek i sztuczne bilansowanie kolorów. |
+
+**V2, V3, V4, DBI-12 i DBI-24 pozostają PARTIAL.** Powody pozostałych braków zapisano per reguła w macierzy.
+
+- DEC-553 rozróżnia weryfikowalny zapis i rzeczywiste zdarzenie. Struktura oświadczenia nie rozstrzyga, czy dwie deklaracje bez niezależnej referencji opisują ten sam przepływ. Zgodność faktów o zachowanym zakresie oraz odmowa przy jawnej kolizji z istniejącym intentem są wykonywalne.
+- Mieszana partia z udokumentowanym carry ma dokładne rozliczenie reszty. W partii grupowej, której reszta bezgotówkowa nie jest rozdzielona per fundingId w trwałych danych, kontrola wartości i właścicieli nie rozstrzyga wszystkich podziałów.
+- Wariant `INVENTORY_ADJUSTMENT` niesie kierunek, ilość i uzasadnienie. Brakuje trwałej tożsamości konkretnej pary zamiany. Walidator sprawdza równość wartości per właściciel i wersja oraz odrzuca przykładowe niedozwolone ruchy. Zbiorcza zgodność pozostawia otwartą legalność poszczególnych operacji. Po restore testy wykazują równoważną ponowną obserwację. Inne formy weryfikacji z dokumentu 62 §3 wymagają swoich udokumentowanych powiązań.
+
+**GAP-001 OPEN, FINAL-05 OPEN, G1 BLOCKED.** [Próby R1.4](../tests/spec/test_r14_history.py) · [Macierz z dowodami](traceability/final-05-r1-invariant-coverage.json).
+
 ## Niezależne odtworzenie
 
 Wymagane są Python 3.12 i Node.js 24. Uruchom w katalogu głównym istniejącej gałęzi PR #1.
@@ -43,8 +63,8 @@ Wymagane są Python 3.12 i Node.js 24. Uruchom w katalogu głównym istniejącej
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r tools/spec-validation/requirements.txt
-PYTHONPATH=tools/spec-validation:tests/spec python -m unittest -v test_r13_finance
+PYTHONPATH=tools/spec-validation:tests/spec python -m unittest -v test_r14_history
 python tools/spec-validation/validate.py --verify-artifacts
 ```
 
-Pierwszy przebieg testowy uruchamia 23 przypadki R1.3. Drugi uruchamia wszystkie 619 przypadków i sprawdza deterministyczne artefakty. Oczekiwany kod obu przebiegów to `0`. Opcja `--write-artifacts` odtwarza artefakty i zwraca `2`, dopóki brama FINAL-05 pozostaje otwarta. Kod `1` oznacza niepowodzenie testu lub rozbieżność artefaktów.
+Pierwszy przebieg testowy uruchamia 16 przypadków R1.4. Drugi uruchamia wszystkie 635 przypadków i sprawdza deterministyczne artefakty. Oczekiwany kod obu przebiegów to `0`. Opcja `--write-artifacts` odtwarza artefakty i zwraca `2`, dopóki brama FINAL-05 pozostaje otwarta. Kod `1` oznacza niepowodzenie testu lub rozbieżność artefaktów.

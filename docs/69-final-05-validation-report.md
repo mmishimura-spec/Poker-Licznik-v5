@@ -2,6 +2,10 @@
 
 Baza `90842ae763d052ce08a8460b63e2f5b37ac60f9a` (`main`). Wersja końcowa to head istniejącego [PR #1](https://github.com/mmishimura-spec/Poker-Licznik-v5/pull/1). Wcześniejszy zweryfikowany przebieg z 215 testami pozostaje w historii w `63f39261fb8c6053fec840ea30d6569da2b0e716`. **FINAL-05 OPEN**, **GAP-001/002/011 OPEN**, **G1 BLOCKED**. Zakres zmian obejmuje narzędzia walidacji, modele testowe, testy, artefakty i dokumentację.
 
+## Kontynuacja FINAL-05-R1.4
+
+Pełny przebieg obejmuje 635 PASS, w tym 619 zachowanych przypadków. R1.4 wiąże historyczne źródła i dowody finansowania z audytem, rozliczeniem i kontrolą obrazu po restore. V2, V3, V4, DBI-12 i DBI-24 pozostają PARTIAL. [Raport](71-final-05-r12-validation-report.md) · [Macierz](traceability/final-05-r1-invariant-coverage.json).
+
 ## Kontynuacja FINAL-05-R1.3
 
 Pełny przebieg dał 619 PASS, w tym 596 zachowanych przypadków. R1.3 dokłada kontrole właścicieli księgowań, przypisania faktów fizycznych, finansowania brutto i korekt rozliczenia. V4, DBI-12 i DBI-24 pozostają PARTIAL. [Wyniki R1.3 i odtworzenie](71-final-05-r12-validation-report.md#kontynuacja-final-05-r13--księga-gotówka-i-żetony) · [Macierz](traceability/final-05-r1-invariant-coverage.json).

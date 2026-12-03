@@ -141,6 +141,7 @@ def cash_assignment_errors(intent, proof, facts, index, entries, used):
         yield ("V4", "cash_source_without_assignment", identity)
     if dict(allocations) != {key: abs(row["signedAmountCents"]) for key, row in physical_entries.items()}:
         yield ("V4", "cash_entry_coverage", identity)
+    yield from residual_funding_errors(intent, proof, index, entries, counterpart_used)
 
 
 def chip_assignment_errors(intent, proof, facts, index, used):
@@ -328,3 +329,28 @@ def cash_control_booking_errors(data, index):
                     yield ("V4", "cash_control_fact_coverage", identity)
                 if any(amount != abs(index["ledgerEntries"][key]["signedAmountCents"]) for key, amount in booked.items()):
                     yield ("V4", "cash_control_entry_coverage", identity)
+
+
+def residual_funding_errors(intent, proof, index, entries, counterpart_used):
+    """Match the post-allocation residual to the retained carry of BUY_IN/REBUY."""
+    funding = intent["terminalFundingEvents"]
+    if intent["operationType"] not in {"BUY_IN", "REBUY"} or intent["status"] == "CANCELLED" or len(funding) != 1:
+        return
+    row = funding[0]
+    if not set(row["transactionIds"]) <= set(proof["ledgerTransactionIds"]):
+        yield ("V3", "DBI-12", "funding_residual_transactions", intent["id"])
+        return
+    expected = Counter()
+    expected["PLAYER_RESERVE", row["playerId"]] = row["reserveUsedCents"]
+    expected["GAME_POOL", intent["sessionId"]] = -row["reserveUsedCents"]
+    actual = Counter()
+    for tx in row["transactionIds"]:
+        for line in entries[tx]:
+            account = index["accounts"].get(line["accountId"])
+            if account is None or account["type"] == "CASH":
+                continue
+            cents = line["signedAmountCents"]
+            paired = counterpart_used[line["id"]]
+            actual[account["type"], account["ownerId"]] += cents + (paired if cents < 0 else -paired)
+    if actual != expected:
+        yield ("V4", "funding_non_cash_carry_residual", intent["id"])

@@ -90,6 +90,10 @@
         {
           "status": "PASS",
           "test": "test_continuation.ClosureTests.test_fictional_refund_or_missing_effect_reference_is_rejected"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r14_history.HistoryTests.test_refund_reconstructed_remainder_and_keep_original_in_one_commit"
         }
       ],
       "validator": "closures.closure_errors"
@@ -110,6 +114,10 @@
         {
           "status": "PASS",
           "test": "test_continuation.ClosureTests.test_fictional_refund_or_missing_effect_reference_is_rejected"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r14_history.HistoryTests.test_closure_cannot_duplicate_effect_reference_inside_audit"
         }
       ],
       "validator": "closures.closure_errors"
@@ -166,6 +174,10 @@
         {
           "status": "PASS",
           "test": "test_r12_integrity.IntegrityTests.test_revision_lineage_historical_exclusion_and_frozen_snapshot"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r14_history.HistoryTests.test_restore_witness_catches_changes_to_closed_funding_and_revision"
         }
       ],
       "validator": "domain.history_errors"
@@ -186,6 +198,10 @@
         {
           "status": "PASS",
           "test": "test_continuation.ClosureAtomicityTests.test_cancel_reply_loss_replays_no_new_ledger_and_generation_fences_old_receipt"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r14_history.HistoryTests.test_closed_source_cannot_reappear_in_settlement_after_reselection"
         }
       ],
       "validator": "closures.closure_errors"
@@ -515,6 +531,199 @@
   "formatVersion": 1,
   "g1": "BLOCKED",
   "gap001": "OPEN",
+  "historicalContinuation": {
+    "baselineCases": 619,
+    "baselineCommit": "c6882864d490fc47005fc24f88525745b945765b",
+    "rules": {
+      "R14-CLOSURE": {
+        "acceptance": "PASS",
+        "decisionRefs": [
+          "DEC-554"
+        ],
+        "execution": "PASS",
+        "remaining": null,
+        "scope": "REFUND i KEEP w jednym commicie, granica D−F, pojedynczy właściciel receipt i brak reaktywacji.",
+        "source": "docs/58-p1-final-approved-contracts.md",
+        "tests": [
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_closed_source_cannot_reappear_in_settlement_after_reselection"
+          },
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_closure_cannot_duplicate_effect_reference_inside_audit"
+          },
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_refund_reconstructed_remainder_and_keep_original_in_one_commit"
+          }
+        ],
+        "validator": "closures.closure_errors; retained_funding.funding_projection_errors"
+      },
+      "R14-CORRECTED": {
+        "acceptance": "PASS",
+        "decisionRefs": [
+          "DEC-149",
+          "DEC-540",
+          "DEC-542",
+          "DEC-543"
+        ],
+        "execution": "PASS",
+        "remaining": null,
+        "scope": "Nowe ID, poprzednik, właściwa rewizja, ścisły dowód i zachowane kwoty.",
+        "source": "docs/48-p1-fin-final-contracts.md",
+        "tests": [
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_corrected_funding_has_new_id_and_exact_manual_evidence"
+          }
+        ],
+        "validator": "retained_funding.funding_projection_errors; retained_funding.corrected_evidence_errors"
+      },
+      "R14-DBI24": {
+        "acceptance": "PARTIAL",
+        "decisionRefs": [
+          "DEC-111",
+          "DEC-532",
+          "DEC-534",
+          "DEC-550"
+        ],
+        "execution": "PASS",
+        "remaining": "INVENTORY_ADJUSTMENT nie ma tożsamości pary ruchów. Ze zbiorczej ewidencji nie można niezależnie odróżnić kilku dopuszczonych zamian od kompensujących się niedopuszczalnych operacji.",
+        "scope": "Udokumentowane kierunki i zgodność wartości w obrębie tego samego właściciela i wersji.",
+        "source": "docs/13-financial-ledger-specification.md",
+        "tests": [
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_settlement_does_not_accept_unplanned_unequal_value_exchange"
+          }
+        ],
+        "validator": "recovery_history.settlement_recovery_errors; settlements.terminal_projection_errors"
+      },
+      "R14-MIXED": {
+        "acceptance": "PARTIAL",
+        "decisionRefs": [
+          "DEC-055",
+          "DEC-540",
+          "DEC-543"
+        ],
+        "execution": "PASS",
+        "remaining": "Nie każda zbiorcza partia zawiera trwały podział reszty bezgotówkowej per fundingId. Dowód obejmuje partycję znaną z jednego źródła, bez przyjmowania dowolnej proporcji.",
+        "scope": "Wspólny commit korekty, oddzielony efekt fizyczny i dokładna pozostała część carry.",
+        "source": "docs/48-p1-fin-final-contracts.md",
+        "tests": [
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_mixed_correction_compares_record_only_and_physical_parts_same_commit"
+          },
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_cash_split_preserves_explicit_non_cash_carry"
+          }
+        ],
+        "validator": "effect_proofs.residual_funding_errors; settlements.same_batch"
+      },
+      "R14-ORIGINAL": {
+        "acceptance": "PASS",
+        "decisionRefs": [
+          "DEC-546",
+          "DEC-553"
+        ],
+        "execution": "PASS",
+        "remaining": null,
+        "scope": "Dokładnie jeden skuteczny rekord źródłowy, właściwy intent i terminalny receipt.",
+        "source": "docs/58-p1-final-approved-contracts.md",
+        "tests": [
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_original_funding_has_one_terminal_receipt_and_frozen_funding_id"
+          }
+        ],
+        "validator": "retained_funding.funding_history_errors"
+      },
+      "R14-RECONSTRUCTED": {
+        "acceptance": "PARTIAL",
+        "decisionRefs": [
+          "DEC-542",
+          "DEC-551",
+          "DEC-553"
+        ],
+        "execution": "PASS",
+        "remaining": "Trwały kształt nie nadaje niezależnej tożsamości dwóm ręcznym oświadczeniom o tym samym fizycznym zdarzeniu. Potrzebny rzeczywisty dowód zewnętrzny lub zachowany wiążący fakt.",
+        "scope": "Dowód właściciela, rozłączność gross, przypisanie do pozycji, audit i odmowa podwójnego użycia faktu intentu.",
+        "source": "docs/66-final-04-approved-funding-reconstruction.md",
+        "tests": [
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_recorded_reconstruction_cross_checks_proof_audit_and_roster"
+          },
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_recorded_reconstruction_rejects_relabelled_fact_with_same_net_cash"
+          },
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_reconstruction_rejects_plausible_but_unrelated_cash_entry"
+          },
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_existing_intent_fact_cannot_be_reconstructed_as_new_funding"
+          }
+        ],
+        "validator": "retained_funding.retained_proof_errors; retained_funding.funding_history_errors; funding.reconstruction_errors"
+      },
+      "R14-RECOVERY": {
+        "acceptance": "PARTIAL",
+        "decisionRefs": [
+          "DEC-532",
+          "DEC-533",
+          "DEC-535",
+          "DEC-539"
+        ],
+        "execution": "PASS",
+        "remaining": "Nie wszystkie rodzaje udokumentowanej weryfikacji z 62 §3 zapisują jawne powiązanie starych i nowych faktów. Wykonany dowód obejmuje równoważną ponowną obserwację tego samego zakresu.",
+        "scope": "Autoryzacja w nowej generacji, ponowna równoważna obserwacja i akcja terminalna.",
+        "source": "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "tests": [
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_cross_generation_recovery_requires_authorization_and_revalidation"
+          },
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_removed_historical_terminal_action_is_detected"
+          }
+        ],
+        "validator": "recovery_history.recovery_history_errors; effect_proofs.terminal_effect_errors"
+      },
+      "R14-RESTORE": {
+        "acceptance": "PARTIAL",
+        "decisionRefs": [
+          "DEC-146",
+          "DEC-450",
+          "DEC-451",
+          "DEC-537",
+          "DEC-554"
+        ],
+        "execution": "PASS",
+        "remaining": "Dowód porównawczy wymaga obu dostępnych obrazów. Dane utracone poza zachowaną gałęzią pozostają nieobserwowalne.",
+        "scope": "Oryginalny SHA256, nowa generacja i ten sam zatwierdzony dziennik, dowody zamknięć i rewizje przed FINAL.",
+        "source": "docs/61-final-02-root-history-and-backup-contracts.md",
+        "tests": [
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_restore_witness_verifies_received_bytes_and_unchanged_book"
+          },
+          {
+            "status": "PASS",
+            "test": "test_r14_history.HistoryTests.test_restore_witness_catches_changes_to_closed_funding_and_revision"
+          }
+        ],
+        "validator": "backup.model_restore_funding_errors; recovery_history.restore_funding_witness_errors"
+      }
+    },
+    "scope": "FINAL-05-R1.4"
+  },
   "invariants": {
     "DBI-01": {
       "acceptance": "PASS",
@@ -781,7 +990,7 @@
       "level": "V3",
       "negative": "Brak właściwego celu mimo ID w innej tabeli",
       "positive": "Istniejąca referencja w poprawnej tabeli",
-      "remaining": "R1.3 wiąże finansowe FK z grą, właścicielem, rewizją, commitem i wybranym faktem. Pełne przypisania partii mieszanych i pozafinansowe FK pozostają otwarte.",
+      "remaining": "R1.4 wiąże źródło z audytem, poprzednikiem, aktywnym składem i faktami. Pełne przypisania partii mieszanych, niezależna tożsamość ręcznych faktów i pozafinansowe FK pozostają otwarte.",
       "source": "docs/21-database-integrity-and-data-model.md",
       "tests": [
         {
@@ -807,6 +1016,14 @@
         {
           "status": "PASS",
           "test": "test_r13_finance.FinanceTests.test_snapshot_rejects_an_existing_effect_from_another_session_or_revision"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r14_history.HistoryTests.test_recorded_reconstruction_cross_checks_proof_audit_and_roster"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r14_history.HistoryTests.test_cross_generation_recovery_requires_authorization_and_revalidation"
         }
       ],
       "validator": "domain.reference_errors; record_links.nested_link_errors; finance.posting_errors; effect_proofs.terminal_effect_errors"
@@ -1064,7 +1281,7 @@
       "level": "V4/V6",
       "negative": "Zamiana kolorów przy tej samej wartości lub brak zatwierdzonego ruchu",
       "positive": "Kolory i pula zgodne po zatwierdzonym ruchu",
-      "remaining": "Odtworzono początkowe rozliczenie i księgowe lub żetonowe korekty, w tym odwrócenie zwrotu. Nie wykazano pełnej semantyki wszystkich nieplanowanych ruchów recovery.",
+      "remaining": "R1.4 potwierdza kierunki i równowartość zweryfikowanej zamiany per właściciel i wersja. Nie wszystkie adjustmenty mają trwałe powiązanie konkretnej pary lub dowód trybu fizycznego.",
       "source": "docs/21-database-integrity-and-data-model.md",
       "tests": [
         {
@@ -1082,6 +1299,10 @@
         {
           "status": "PASS",
           "test": "test_r13_finance.FinanceTests.test_corrected_chip_cut_uses_reversed_returns_and_same_value_recovery"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r14_history.HistoryTests.test_settlement_does_not_accept_unplanned_unequal_value_exchange"
         }
       ],
       "validator": "integrity.settlement_request_errors; settlements.terminal_projection_errors"
@@ -1821,7 +2042,7 @@
     "V2": {
       "acceptance": "PARTIAL",
       "execution": "PASS",
-      "scope": "Zależności pól z przykładowymi pełnymi testami. Pozostały kompletne projekcje kontrolne i historyczne.",
+      "scope": "Sprawdzono typed evidence i pochodzenie zmienionej rewizji. Pozostały kompletne projekcje kontrolne.",
       "source": "docs/34-home-contracts-and-safety.md#2-walidacja",
       "tests": [
         {
@@ -1843,13 +2064,17 @@
         {
           "status": "PASS",
           "test": "test_r12_integrity.IntegrityTests.test_historical_statement_does_not_invent_amounts_or_context"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r14_history.HistoryTests.test_corrected_funding_has_new_id_and_exact_manual_evidence"
         }
       ]
     },
     "V3": {
       "acceptance": "PARTIAL",
       "execution": "PASS",
-      "scope": "Klucze i typowane referencje. Brakuje pełnych zależności historycznego kontekstu.",
+      "scope": "Sprawdzono historyczne referencje finansowania. Nadal potrzebne są kompletne pozafinansowe konteksty i tożsamość ręcznych faktów.",
       "source": "docs/34-home-contracts-and-safety.md#2-walidacja",
       "tests": [
         {
@@ -1863,13 +2088,17 @@
         {
           "status": "PASS",
           "test": "test_r12_integrity.IntegrityTests.test_count_audits_bound_to_actual_observation_and_historical_ledger"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r14_history.HistoryTests.test_existing_intent_fact_cannot_be_reconstructed_as_new_funding"
         }
       ]
     },
     "V4": {
       "acceptance": "PARTIAL",
       "execution": "PASS",
-      "scope": "R1.3 rozszerza księgę, przypisania i korekty. Pozostały pełne dowody dopuszczalności partii mieszanych oraz recovery.",
+      "scope": "Zweryfikowano resztę carry i zamianę w recovery. Mieszane partie bez jawnego rozdziału i tożsamości ruchów pozostają otwarte.",
       "source": "docs/34-home-contracts-and-safety.md#2-walidacja",
       "tests": [
         {
@@ -1891,6 +2120,14 @@
         {
           "status": "PASS",
           "test": "test_r13_finance.FinanceTests.test_corrected_chip_cut_uses_reversed_returns_and_same_value_recovery"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r14_history.HistoryTests.test_cash_split_preserves_explicit_non_cash_carry"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r14_history.HistoryTests.test_settlement_does_not_accept_unplanned_unequal_value_exchange"
         }
       ]
     },
@@ -1976,7 +2213,7 @@
       "PASS": 2
     },
     "suite": {
-      "PASS": 619
+      "PASS": 635
     }
   }
 }

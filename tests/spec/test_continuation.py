@@ -124,7 +124,8 @@ class ClosureTests(unittest.TestCase):
                                                                    "cashEntryId": ident(621), "amountCents": 800}]}}
         data["operationIntents"].append(intent)
         index["operationIntents"][INTENT] = intent
-        index["ledgerTransactions"][TX] = {"sessionId": SESSION, "businessRevision": 5, "operationIntentId": INTENT, "playerId": PLAYER}
+        index["ledgerTransactions"][TX] = {"sessionId": SESSION, "businessRevision": 5, "operationIntentId": INTENT,
+                                           "playerId": PLAYER, "cashEffectType": "CASH_OUT"}
         index["accounts"][CASH] = {"type": "CASH"}
         cash_entry = {"id": ident(621), "accountId": CASH, "transactionId": TX, "signedAmountCents": -800}
         data["ledgerEntries"].append(cash_entry)

@@ -8,14 +8,15 @@ from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from capacity import parse_strict
-from domain import check_snapshot
+from domain import check_database, check_snapshot
+from recovery_history import restore_funding_witness_errors
 from raw_records import check_received_records
 from schemas import validator
 
 AAD = b"POKER_LICZNIK_HOME_BACKUP:1:PASSWORD"
 
 
-def read_snapshot(raw, *, password=None):
+def _read_checked_snapshot(raw, *, password=None):
     """Validate before parsing the payload and keep auth/checksum failures distinct."""
     envelope = parse_strict(raw)
     if not validator("HomeBackupV1").is_valid(envelope):
@@ -38,9 +39,28 @@ def read_snapshot(raw, *, password=None):
         raise ValueError("BACKUP_CHECKSUM_MISMATCH")
     snapshot = parse_strict(payload)
     check_received_records(payload)
+    return snapshot, checksum
+
+
+def read_snapshot(raw, *, password=None):
+    snapshot, _ = _read_checked_snapshot(raw, password=password)
     return snapshot
 
 
 def model_backup_errors(raw, supported_schema_versions, environment, *, password=None):
     snapshot = read_snapshot(raw, password=password)
     yield from check_snapshot(snapshot, supported_schema_versions, environment)
+
+
+def model_restore_funding_errors(raw, target, local, transition_id, supported_schema_versions, environment, *, password=None):
+    """Verify the backup bytes and both images before comparing retained funding."""
+    snapshot, digest = _read_checked_snapshot(raw, password=password)
+    source_errors = list(check_snapshot(snapshot, supported_schema_versions, environment))
+    if source_errors:
+        yield from source_errors
+        return
+    target_errors = list(check_database(target, local=local))
+    if target_errors:
+        yield from target_errors
+        return
+    yield from restore_funding_witness_errors(snapshot, target, transition_id, digest=digest)

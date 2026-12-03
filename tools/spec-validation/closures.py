@@ -40,7 +40,8 @@ def closure_receipt_errors(event, by_commit):
         owners = [
             other for other in by_commit[event["technicalRevision"]]
             if other["payload"]["action"] in TERMINAL_ACTIONS
-            and other["dataGenerationId"] == event["dataGenerationId"]
+            and all(other[key] == event[key] for key in ("databaseId", "dataGenerationId", "installationId",
+                                                         "businessRevision", "authorityEpoch"))
             and other["operationIntentId"] == intent_id
             and other["payload"]["intentId"] == intent_id
             and other["receipt"] and other["receipt"]["kind"] == "STANDARD"
@@ -160,7 +161,9 @@ def closure_errors(data, index, sources, reconstructed_revisions):
                     line = index["ledgerEntries"].get(allocation["cashEntryId"])
                     if line and line["signedAmountCents"] < 0:
                         account = index["accounts"].get(line["accountId"])
-                        if not account or account["type"] != "CASH" or line["transactionId"] not in tx_ids:
+                        tx = index["ledgerTransactions"].get(line["transactionId"])
+                        if (not account or account["type"] != "CASH" or line["transactionId"] not in tx_ids
+                            or not tx or tx["cashEffectType"] != "CASH_OUT"):
                             yield ("FC-06", event_id)
                             continue
                         refund_by_funding[allocation["fundingId"], allocation["playerId"], line["transactionId"]] += allocation["amountCents"]
@@ -178,7 +181,8 @@ def closure_errors(data, index, sources, reconstructed_revisions):
                 yield ("FC-03", key)
             actual_tx = set(row["transactionIds"])
             close_moves = set(row["movementIds"])
-            if not actual_tx <= tx_ids or not close_moves <= moves:
+            if (not actual_tx <= tx_ids or not close_moves <= moves
+                or len(actual_tx) != len(row["transactionIds"]) or len(close_moves) != len(row["movementIds"])):
                 yield ("FC-06", key)
             for record_id in actual_tx:
                 tx = index["ledgerTransactions"].get(record_id)

@@ -14,7 +14,7 @@ from schemas import DOCS, RECORDS
 BASE = "90842ae763d052ce08a8460b63e2f5b37ac60f9a"
 PREVIOUS_EVIDENCE = "63f39261fb8c6053fec840ea30d6569da2b0e716"
 GAP_FINDINGS = (
-    "R1.2 udokumentował V0–V6 i DBI/NC-I. R1.3 dodał finansowe dowody księgi, przypisań i korekt. Pełne zależności partii mieszanych, historii, recovery i CAS pozostają otwarte.",
+    "R1.4 weryfikuje zachowane dowody DEC-553/554, finansowe lineage, restore i recovery. Pełne dowody partii mieszanych, tożsamości ruchów i pozafinansowe konteksty pozostają otwarte.",
     "Testy DEC-554 obejmują awarie transakcji modelowych. Pozostałe warunkowe ścieżki wymagają pełnych read set i wykonania.",
     "Sprawdzono checksum dokładnego payloadu i testową obudowę AES-GCM. Pozostałe zachowane domeny hashy i wektory nie zostały ocenione.",
     "Generator PCG32 i jego wektory pozostają do oceny.",

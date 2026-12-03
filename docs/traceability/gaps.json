@@ -45,7 +45,7 @@
         "docs/69-final-05-validation-report.md",
         "docs/traceability/final-05-results.json"
       ],
-      "continuationAssessment": "B01/B02 rozstrzygnięte. R1.2 wykonał próby V0–V6. R1.3 dodaje dowody powiązań finansowych, rozliczenia i korekty. Dowody partii mieszanych i pełne zależności recovery, historii i CAS pozostają otwarte.",
+      "continuationAssessment": "B01/B02 rozstrzygnięte. R1.4 dodaje dowody historycznych źródeł finansowania, restore i recovery. Pozostały partie bez trwałego rozdziału, niejednoznaczne przypisania fizyczne i pozafinansowe konteksty.",
       "r11Evidence": ["docs/70-final-05-r1-validation-report.md", "docs/traceability/final-05-r1-results.json"],
       "r12Evidence": ["docs/71-final-05-r12-validation-report.md", "docs/traceability/final-05-r1-invariant-coverage.json"]
     },

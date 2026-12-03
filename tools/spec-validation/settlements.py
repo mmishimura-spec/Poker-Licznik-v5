@@ -23,9 +23,13 @@ def same_batch(event, transactions, movements, revision, pool):
         return False
     if len(transactions) != len(payload["ledger"]["transactionIds"]) or len(movements) != len(payload["chips"]["movementIds"]):
         return False
-    if any(row["sessionId"] != session or row["businessRevision"] != event["businessRevision"]
-           or row["operationIntentId"] != event["operationIntentId"] for row in (*transactions, *movements)):
-        return False
+    for row in (*transactions, *movements):
+        if row["sessionId"] != session or row["businessRevision"] != event["businessRevision"]:
+            return False
+        if row["operationIntentId"] != event["operationIntentId"]:
+            if (payload.get("mode") != "PHYSICAL_CORRECTION" or row["operationIntentId"] is not None
+                or not (row["type"] == "REVERSAL" or row.get("cashEffectType") == "RECORD_CORRECTION")):
+                return False
     if payload["action"] == "CORRECTION_COMMITTED":
         if revision["correctionBatchId"] != payload["correctionBatchId"]:
             return False
