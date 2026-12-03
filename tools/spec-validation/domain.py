@@ -15,6 +15,8 @@ from coins import stock_errors
 from controls import cash_control_errors, chip_control_errors
 from funding import stored_funding_errors
 from retained_funding import funding_history_errors
+from blocker_guards import VerifiedEvidence, exchange_boundary_errors, reconstruction_identity_errors
+from funding_partition import funding_partition_errors
 from recovery_history import recovery_history_errors, settlement_recovery_errors
 from effect_proofs import cash_control_booking_errors, terminal_effect_errors
 from finance import exchange_errors, funding_booking_errors, posting_errors, snapshot_booking_reference_errors
@@ -427,7 +429,7 @@ def index_errors(table, rows):
             yield ("V3", "duplicate_index", table, fields)
 
 
-def check_database(data, *, snapshot=False, local=None):
+def check_database(data, *, snapshot=False, local=None, verified=None):
     """Yield labelled errors; never substitute an unknown field or silently reset."""
     if not isinstance(data, dict) or set(data) != RECORDS.keys():
         yield ("V1", "table_set")
@@ -463,6 +465,7 @@ def check_database(data, *, snapshot=False, local=None):
         yield ("V4", *error)
     yield from posting_errors(data, idx)
     yield from funding_booking_errors(data, idx)
+    yield from funding_partition_errors(data, idx)
     yield from snapshot_booking_reference_errors(data, idx)
     yield from exchange_errors(data, idx)
     yield from terminal_effect_errors(data, idx)
@@ -475,6 +478,9 @@ def check_database(data, *, snapshot=False, local=None):
     yield from funding_history_errors(data, idx)
     yield from recovery_history_errors(data, idx)
     yield from settlement_recovery_errors(data, idx)
+    verified = verified if verified is not None else VerifiedEvidence()
+    yield from reconstruction_identity_errors(data, idx, verified.reconstruction)
+    yield from exchange_boundary_errors(data, idx, verified.exchanges)
     for error in stored_funding_errors(data, idx):
         yield ("V6", *error)
     if any(data.values()) and len(data["metadata"]) != 1:
@@ -586,7 +592,7 @@ def check_database(data, *, snapshot=False, local=None):
             for error in transition_pair_errors(root, local):
                 yield ("V5", error)
 
-def check_snapshot(snapshot, supported_schema_versions, environment):
+def check_snapshot(snapshot, supported_schema_versions, environment, *, verified=None):
     if not validator("HomeSnapshotV1").is_valid(snapshot):
         yield ("V1", "snapshot")
         return
@@ -602,4 +608,15 @@ def check_snapshot(snapshot, supported_schema_versions, environment):
         yield ("V2", "snapshot_root", "installationId")
     for error in limit_errors(measure(snapshot), require_password=False):
         yield ("V0", error)
-    yield from check_database(snapshot["data"], snapshot=True)
+    yield from check_database(snapshot["data"], snapshot=True, verified=verified)
+
+
+def review_candidate(current, candidate, *, local, verified=None):
+    """Model the validation boundary, returning the unchanged image on denial."""
+    findings = tuple(check_database(candidate, local=local, verified=verified))
+    if not findings:
+        findings = tuple(history_errors(current, candidate))
+    if findings:
+        status = "RECOVERY_REQUIRED" if any("B05" in row for row in findings) else "REJECTED"
+        return status, current, findings
+    return "VALIDATED", candidate, ()

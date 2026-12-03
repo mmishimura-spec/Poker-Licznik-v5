@@ -31,7 +31,7 @@ def plan_hash(intent):
     return domain_hash("OPERATION_PLAN", {key: intent[key] for key in PLAN_FIELDS})
 
 
-def startup_errors(raw, local, environment):
+def startup_errors(raw, local, environment, *, verified=None):
     from domain import check_database
 
     try:
@@ -40,7 +40,7 @@ def startup_errors(raw, local, environment):
     except ValueError:
         yield ("V0", "invalid_input")
         return
-    yield from check_database(data, local=local)
+    yield from check_database(data, local=local, verified=verified)
     if isinstance(data, dict) and isinstance(data.get("metadata"), list):
         for root in data["metadata"]:
             if isinstance(root, dict) and "environment" in root and root["environment"] != environment:

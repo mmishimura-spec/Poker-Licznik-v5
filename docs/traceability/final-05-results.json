@@ -14380,6 +14380,54 @@
     },
     {
       "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b03_denial_leaves_control_lock_projections_and_receipts_untouched"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b03_refuses_reconstructed_duplicate_across_retained_generations"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b03_requires_independently_keyed_facts_even_with_valid_postings"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b04_accepts_a_shared_transaction_with_a_unique_residual"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b04_denial_keeps_ledger_and_revisions_in_existing_image"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b04_each_explicit_funding_can_remain_in_its_own_transaction"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b04_integral_flow_agrees_with_exhaustive_small_partitions"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b04_refuses_ambiguous_mixed_partition_after_exact_cash_split"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b05_candidate_audit_cannot_certify_its_own_exchange_boundary"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b05_refusal_keeps_active_recovery_without_financial_side_effects"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b05_refuses_unwitnessed_exchange_and_proves_documented_boundaries"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14b_guards.BlockerGuardTests.test_b05_unbound_in_game_adjustment_cannot_be_used_as_accounting_only"
+    },
+    {
+      "status": "PASS",
       "test": "test_retained.RetainedTests.test_backup_measures_received_json_whitespace_and_unicode_inside_each_record"
     },
     {
@@ -15098,7 +15146,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 641
+    "PASS": 653
   },
   "versionGates": {
     "AuditEventV1": {

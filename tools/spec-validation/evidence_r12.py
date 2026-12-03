@@ -5,6 +5,7 @@ from collections import Counter
 from evidence_r13 import PREFIX as R13, financial_evidence
 from evidence_r14 import PREFIX as R14, history_evidence
 from evidence_r14a import blocker_evidence
+from evidence_r14b import PREFIX as R14B, guard_evidence
 
 R12 = "test_r12_integrity.IntegrityTests.test_"
 DOMAIN = "test_domain.DomainTests.test_"
@@ -55,7 +56,7 @@ DBI = {
     12: ("V3", "domain.reference_errors; record_links.nested_link_errors; finance.posting_errors; effect_proofs.terminal_effect_errors",
          R11_KEYS + "all_declared_nested_reference_paths_check_the_corresponding_table", "Istniejąca referencja w poprawnej tabeli",
          "Brak właściwego celu mimo ID w innej tabeli", None, "DEC-144 DEC-501 DEC-553 DEC-554",
-         "R1.4 wiąże źródło z audytem, poprzednikiem, aktywnym składem i faktami. Pełne przypisania partii mieszanych, niezależna tożsamość ręcznych faktów i pozafinansowe FK pozostają otwarte."),
+         "R1.4B odrzuca nierozstrzygnięte fakty i podziały. Pozostały kompletne dowody pozafinansowych FK i innych legalnych wzorców partii mieszanych."),
     13: ("V6", "domain.check_database", DOMAIN + "double_reversal_detected_even_with_distinct_sparse_keys",
          "Pojedyncze dokładne odwrócenie przechodzi w próbie finansowej", "Dwa odwrócenia pod różnymi kluczami",
          None, "DEC-149 DEC-159", ""),
@@ -72,7 +73,7 @@ DBI = {
     24: ("V4/V6", "integrity.settlement_request_errors; settlements.terminal_projection_errors", SETTLEMENT,
          "Kolory i pula zgodne po zatwierdzonym ruchu", "Zamiana kolorów przy tej samej wartości lub brak zatwierdzonego ruchu",
          "Zerowa ilość koloru w pełnej liście", "DEC-111 DEC-532 DEC-534",
-         "R1.4 potwierdza kierunki i równowartość zweryfikowanej zamiany per właściciel i wersja. Nie wszystkie adjustmenty mają trwałe powiązanie konkretnej pary lub dowód trybu fizycznego."),
+         "R1.4B blokuje wymianę bez wykazanej granicy. Pełne dowody rozliczenia i pozostałe dopuszczalne kombinacje recovery nadal wymagają walidacji."),
     25: ("V5", "integrity.same_branch_write_errors", AUTHORITY, "Właściwy aktywny kontekst", "RETIRED blokuje nawet replay", None, "DEC-464 DEC-468 DEC-496", ""),
     26: ("V4/V5/V6", "domain.check_snapshot; integrity.same_branch_write_errors; integrity.startup_errors", SHAPE,
          "Właściwe TEST", "Oczekiwane PROD przy danych TEST", None, "DEC-158 DEC-496", ""),
@@ -159,13 +160,16 @@ ADDITIONAL = {
     "DBI-08": [R13 + "settlement_reserve_split_and_exact_colours"],
     "DBI-24": [R13 + "settlement_reserve_split_and_exact_colours", R13 + "record_correction_reverses_prior_payout_and_validates_replacement",
                R13 + "corrected_chip_cut_uses_reversed_returns_and_same_value_recovery",
-               R14 + "settlement_does_not_accept_unplanned_unequal_value_exchange"],
+               R14 + "settlement_does_not_accept_unplanned_unequal_value_exchange",
+               R14B + "b05_refusal_keeps_active_recovery_without_financial_side_effects"],
     "DBI-01": [R12 + "v6_empty_database_with_unassigned_local_is_distinct_from_missing_root"],
     "DBI-12": [R12 + "audit_revision_cannot_substitute_other_existing_revision", COUNTS, INITIALIZATION,
                R13 + "terminal_cash_and_chip_proofs_cover_exactly_selected_effects",
                R13 + "snapshot_rejects_an_existing_effect_from_another_session_or_revision",
                R14 + "recorded_reconstruction_cross_checks_proof_audit_and_roster",
-               R14 + "cross_generation_recovery_requires_authorization_and_revalidation"],
+               R14 + "cross_generation_recovery_requires_authorization_and_revalidation",
+               R14B + "b03_refuses_reconstructed_duplicate_across_retained_generations",
+               R14B + "b04_denial_keeps_ledger_and_revisions_in_existing_image"],
     "DBI-13": [MONEY],
     "DBI-22": [CARDS, RETAINED + "restored_branch_session_identity_never_reused"],
     "DBI-26": [AUTHORITY, DOMAIN + "snapshot_identity_no_local_fields_no_cross_environment_and_unknown_schema"],
@@ -255,6 +259,7 @@ def r12_evidence(executed):
         "financialContinuation": financial_evidence(observed),
         "historicalContinuation": history_evidence(observed),
         "blockerAssessment": blocker_evidence(observed),
+        "blockerEnforcement": guard_evidence(observed),
         "summary": {
             "invariants": dict(Counter(row["acceptance"] for row in invariants.values())),
             "levels": dict(Counter(row["acceptance"] for row in levels.values())),

@@ -170,12 +170,7 @@ def exchange_errors(data, index):
             yield ("V4", "chip_exchange_equal_value", event["id"])
 
 
-def funding_booking_errors(data, index):
-    """Tie a retained funding projection to its actual pool credit and issue."""
-    grouped_entries = entries_by_transaction(data["ledgerEntries"])
-    accounts = index["accounts"]
-    transactions = index["ledgerTransactions"]
-    movements = index["chipMovements"]
+def funding_groups(data):
     groups = []
     for intent in data["operationIntents"]:
         if intent["terminalFundingEvents"]:
@@ -188,7 +183,16 @@ def funding_booking_errors(data, index):
         image = revision["snapshot"]
         if image["fundingEvents"]:
             groups.append((image["sessionId"], image["fundingEvents"]))
-    for session, events in groups:
+    return groups
+
+
+def funding_booking_errors(data, index):
+    """Tie a retained funding projection to its actual pool credit and issue."""
+    grouped_entries = entries_by_transaction(data["ledgerEntries"])
+    accounts = index["accounts"]
+    transactions = index["ledgerTransactions"]
+    movements = index["chipMovements"]
+    for session, events in funding_groups(data):
         uses = Counter(key for event in events for key in set(event["transactionIds"]))
         issued = Counter(key for event in events for key in set(event["movementIds"]))
         if any(count > 1 for count in uses.values()):
@@ -242,8 +246,7 @@ def funding_booking_errors(data, index):
                 yield ("V4", "funding_booked_chip_quantities", key)
 
 
-def shared_funding_book_errors(events, session, usage, grouped_entries, accounts):
-    """Check each connected group of shared postings once, without reusing cash."""
+def shared_funding_components(events, usage):
     remaining = set(key for key, count in usage.items() if count > 1)
     events_by_transaction = defaultdict(set)
     for position, event in enumerate(events):
@@ -261,9 +264,14 @@ def shared_funding_book_errors(events, session, usage, grouped_entries, accounts
                 group_positions.add(position)
                 queue.update(set(events[position]["transactionIds"]) - group_transactions)
         remaining -= group_transactions
+        yield group_transactions, [events[position] for position in sorted(group_positions)]
+
+
+def shared_funding_book_errors(events, session, usage, grouped_entries, accounts):
+    """Check each connected group of shared postings once, without reusing cash."""
+    for group_transactions, members in shared_funding_components(events, usage):
         expected, actual = Counter(), Counter()
-        for position in group_positions:
-            event = events[position]
+        for event in members:
             expected["pool"] += event["allocatedCents"]
             expected["cash_in"] += event["cashReceivedCents"]
             expected["cash_out"] += event["cashReturnedCents"]
