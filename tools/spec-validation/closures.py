@@ -52,7 +52,7 @@ def closure_receipt_errors(event, by_commit):
             yield "FC-13"
 
 
-def closure_errors(data, index, sources, reconstructed_revisions):
+def closure_errors(data, index, sources):
     """Resolve closure provenance, then consume each effective funding ID once."""
     history = sorted(data["auditEvents"], key=audit_order)
     by_commit, opening, projections = defaultdict(list), defaultdict(list), Counter()
@@ -91,12 +91,7 @@ def closure_errors(data, index, sources, reconstructed_revisions):
         payload = evidence["payload"]
         if payload["session"]["sessionId"] != session or payload["playerId"] != funding["playerId"]:
             continue
-        provenance = funding["provenance"]["kind"]
-        if provenance == "ORIGINAL" and evidence["operationIntentId"] != funding["operationIntentId"]:
-            continue
-        if provenance == "RECONSTRUCTED" and (
-            evidence["operationIntentId"] is not None or evidence["technicalRevision"] != reconstructed_revisions.get(key)
-        ):
+        if evidence["operationIntentId"] != funding["operationIntentId"]:
             continue
         orders[key] = evidence["technicalRevision"]
 

@@ -13,7 +13,7 @@ CREATE TABLE root (id INTEGER PRIMARY KEY CHECK(id=1), generation TEXT, epoch IN
                    fence INTEGER, business INTEGER, recovery INTEGER, technical INTEGER);
 INSERT INTO root VALUES(1, 'source', 1, 1, 0, 0, 0);
 CREATE TABLE intent (id TEXT PRIMARY KEY, phase TEXT, active TEXT UNIQUE,
-                     generation TEXT, authorized_generation TEXT, observation TEXT);
+                     generation TEXT, observation TEXT);
 CREATE TABLE facts (intent TEXT PRIMARY KEY, effect TEXT);
 CREATE TABLE ledger (event TEXT PRIMARY KEY, signed_cents INTEGER);
 CREATE TABLE movement (event TEXT PRIMARY KEY, quantity INTEGER);
@@ -108,8 +108,8 @@ class Experiment:
     def prepare(self, context, intent, fault=None):
         def change(now):
             try:
-                self.db.execute("INSERT INTO intent VALUES(?, 'PREPARED', 'ACTIVE', ?, ?, NULL)",
-                                (intent, now.generation, now.generation))
+                self.db.execute("INSERT INTO intent VALUES(?, 'PREPARED', 'ACTIVE', ?, NULL)",
+                                (intent, now.generation))
             except sqlite3.IntegrityError as exc:
                 raise Rejected("active_intent") from exc
             return "PREPARED"
@@ -131,7 +131,7 @@ class Experiment:
         phase = "PHYSICAL_CONFIRMED" if observation == "FULL" else "RECOVERY_REQUIRED"
 
         def change(now):
-            record = self.db.execute("SELECT phase, authorized_generation FROM intent WHERE id=?", (intent,)).fetchone()
+            record = self.db.execute("SELECT phase, generation FROM intent WHERE id=?", (intent,)).fetchone()
             if record != ("PREPARED", now.generation):
                 raise Rejected("observation scope")
             fact = self.db.execute("SELECT effect FROM facts WHERE intent=?", (intent,)).fetchone()
@@ -146,7 +146,7 @@ class Experiment:
 
     def finish(self, context, intent, fault=None):
         def change(now):
-            record = self.db.execute("SELECT phase, authorized_generation, observation FROM intent WHERE id=?", (intent,)).fetchone()
+            record = self.db.execute("SELECT phase, generation, observation FROM intent WHERE id=?", (intent,)).fetchone()
             if record != ("PHYSICAL_CONFIRMED", now.generation, "FULL"):
                 raise Rejected("recovery required")
             self.db.executemany("INSERT INTO ledger VALUES(?,?)", ((intent + ":cash", 100), (intent + ":pool", -100)))
@@ -159,18 +159,9 @@ class Experiment:
 
     def new_generation(self, generation):
         with self.transaction():
+            if self.db.execute("SELECT 1 FROM intent WHERE active='ACTIVE'").fetchone():
+                raise Rejected("active_intent")
             self.db.execute(
                 "UPDATE root SET generation=?, epoch=epoch+1, fence=fence+1, "
                 "business=business+1, recovery=recovery+1, technical=technical+1", (generation,)
             )
-
-    def authorize_recovery(self, context, intent, fault=None):
-        def change(now):
-            row = self.db.execute("SELECT active, generation, authorized_generation FROM intent WHERE id=?", (intent,)).fetchone()
-            if not row or row[0] != "ACTIVE" or row[1] == now.generation or row[2] == now.generation:
-                raise Rejected("recovery binding")
-            self.db.execute("UPDATE intent SET phase='RECOVERY_REQUIRED', authorized_generation=? WHERE id=?",
-                            (now.generation, intent))
-            return "RECOVERY_REQUIRED"
-
-        return self.request(context, "authorize:" + intent, intent, "INTENT_RECOVERY_AUTHORIZED", change, "B", fault)

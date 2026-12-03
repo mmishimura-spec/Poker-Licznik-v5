@@ -102,25 +102,17 @@ DEFS = {
         ),
         "PHYSICAL_OBSERVATION": "intentId:U observationId:U",
     }),
-    "FundingProof": obj(
-        "sessionId:U participantId:U playerId:U type:OPENING|REBUY source:CASH|RESERVE|MIXED "
-        "receivedFactIds:U[] returnedFactIds:U[] reserveUsedCents:M allocatedCents:P cashAddedToReserveCents:M "
-        "issuedChips:IssuedChipCount[] occurredAt:UTC? basis:T references:EvidenceReferenceV1[]"
-    ),
     "CashControlFact": tagged("kind", {
         "OMITTED_RECEIPT": "playerId:U", "OMITTED_WITHDRAWAL": "playerId:U", "FOREIGN_CASH": "",
     }, "factId:U amountCents:P occurredAt:UTC? observedAt:UTC basis:T referenceIds:EvidenceReferenceV1[]"),
-    "CashControlEvidenceInput": obj("batchId:U facts:CashControlFact[] references:EvidenceReferenceV1[] fundingProofs:FundingProof[]"),
-    "FundingBinding": obj("proofIndex:N fundingId:U"),
+    "CashControlEvidenceInput": obj("batchId:U facts:CashControlFact[] references:EvidenceReferenceV1[]"),
     "CashControlAssignment": obj("factId:U entryId:U? amountCents:P"),
-    "HomeBackupV1": tagged("protection", {
-        "NONE": "checksum:H payload:PayloadText",
-        "PASSWORD": "kdf:=PBKDF2-SHA256 iterations:=600000 salt:Salt iv:IV cipher:=AES-256-GCM payload:Ciphertext",
-    }, "format:=POKER_LICZNIK_HOME_BACKUP backupVersion:=1"),
+    "HomeBackupV1": obj("format:=POKER_LICZNIK_HOME_BACKUP backupVersion:=1 protection:=NONE checksum:H payload:PayloadText"),
     "PayloadText": string(0),
-    "Salt": string(24, 24, pattern=r"^[A-Za-z0-9+/]{21}[AQgw]==(?![\s\S])"),
-    "IV": string(16, 16, pattern=r"^[A-Za-z0-9+/]{16}(?![\s\S])"),
-    "Ciphertext": string(24, pattern=r"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}[AEIMQUYcgkosw048]=|[A-Za-z0-9+/][AQgw]==)?(?![\s\S])"),
+    "DiagnosticIssue": obj("area:INPUT|BACKUP|RESTORE|RECOVERY|AUTHORITY|DATA code:DomainErrorCode count:P"),
+    "DiagnosticExportV1": obj(
+        "format:=POKER_LICZNIK_DIAGNOSTIC diagnosticVersion:=1 environment:TEST|PROD createdAt:UTC issues:DiagnosticIssue[]",
+    ),
 }
 DEFS["CashControlFact"]["oneOf"][-1] = obj(
     "kind:=FOREIGN_CASH factId:U amountCents:P occurredAt:UTC? observedAt:UTC basis:T referenceIds:EvidenceReferenceV1[]",
@@ -133,8 +125,7 @@ DEFS["EvidenceItemV1"] = tagged("kind", {
 })
 DEFS["FundingProvenance"] = tagged("kind", {
     "ORIGINAL": "",
-    "CORRECTED": "correctionBatchId:U previousRevisionId:U previousFundingId:U? physicalIntentId:U? evidence:EvidenceItemV1[]",
-    "RECONSTRUCTED": "controlId:U batchId:U",
+    "CORRECTED": "correctionBatchId:U previousRevisionId:U previousFundingId:U physicalIntentId:U? evidence:EvidenceItemV1[]",
 })
 FUNDING_FIELDS = (
     "fundingId:U playerId:U type:OPENING|REBUY cashReceivedCents:M cashReturnedCents:M reserveUsedCents:M "
@@ -149,21 +140,13 @@ DEFS["FundingEvent"] = {
         }
         for kind, constraints in (
             ("ORIGINAL", {"operationIntentId": ref("U"), "confirmedAt": ref("UTC")}),
-            ("RECONSTRUCTED", {"operationIntentId": {"type": "null"}}),
         )
     ],
 }
 DEFS["CashControlEvidenceBatch"] = obj(
     "batchId:U cause:CR03|CR04|CR05|CR06|CR08|CR09 kind:RECORD_CORRECTION|FOREIGN_CASH_RETURN "
-    "facts:CashControlFact[] references:EvidenceReferenceV1[] assignments:CashControlAssignment[] fundingSessionId:U? "
-    "fundingEvents:FundingEvent[] fundingProofs:FundingProof[] fundingBindings:FundingBinding[] transactionIds:U[] "
+    "facts:CashControlFact[] references:EvidenceReferenceV1[] assignments:CashControlAssignment[] transactionIds:U[] "
     "operationIntentId:U? reason:T confirmedAt:UTC technicalRevision:N dataGenerationId:U"
-)
-
-# DEC-557: a typed locator makes a claim traceable, but never establishes trust.
-DEFS["FundingFactSource"] = obj("factId:U fundingId:U source:EvidenceReferenceV1 sourceFactId:U")
-DEFS["CashControlEvidenceBatch"]["properties"]["fundingFactSources"] = array(
-    ref("FundingFactSource"), minItems=1, uniqueItems=True,
 )
 
 RECORDS = {
@@ -257,8 +240,8 @@ DEFS.update({
             "closingMeaning:FINAL_CHIP_VALUE|OTHER_COMPARABLE_BALANCE confirmedNetCents:S knownOpeningContributionCents:M? "
             "knownRebuyContributionCents:M? knownTotalContributionCents:M? knownFinalValueCents:M? knownRebuyCount:N?"
         ),
-        "FUNDING_RECONSTRUCTION": (
-            "baseRevisionId:U previousFundingId:U? fundingType:OPENING|REBUY cashReceivedCents:M reserveUsedCents:M "
+        "FUNDING_CORRECTION": (
+            "baseRevisionId:U previousFundingId:U fundingType:OPENING|REBUY cashReceivedCents:M reserveUsedCents:M "
             "allocatedCents:P cashAddedToReserveCents:M cashReturnedCents:M issuedChips:IssuedChipCount[] actualConfirmedAt:UTC?"
         ),
     }, "gameId:U playerId:U basis:T confirmedAt:UTC confirmedByOperator:True"),
@@ -335,7 +318,7 @@ RECORDS.update({
     "backupHistory": obj(
         "id:U backupType:LOCAL|EXTERNAL|TRANSFER databaseId:U sourceInstallationId:U dataGenerationId:U businessRevision:N "
         "technicalRevision:N recoveryRevision:N schemaVersion:P formatVersion:=1 environment:TEST|PROD checksum:H fileSize:FileSize "
-        "fileName:FileName? protection:NONE|PASSWORD status:GENERATED|EXPORTED|VERIFIED|FAILED createdAt:UTC exportedAt:UTC? "
+        "fileName:FileName? protection:=NONE status:GENERATED|EXPORTED|VERIFIED|FAILED createdAt:UTC exportedAt:UTC? "
         "verifiedAt:UTC? errorCode:DomainErrorCode?"
     ),
     "deviceTransfers": obj(
@@ -351,7 +334,7 @@ DEFS.update({
     "DomainErrorCode": choice(
         "VALIDATION_FAILED UNKNOWN_CONTRACT_VERSION DATA_INVALID REVISION_CONFLICT GENERATION_MISMATCH FENCING_TOKEN_MISMATCH "
         "AUTHORITY_DENIED IDEMPOTENCY_CONFLICT INSUFFICIENT_RESERVE INSUFFICIENT_CHIPS CASH_MISMATCH CHIP_COLOR_MISMATCH "
-        "ACTIVE_INTENT_EXISTS RECOVERY_REQUIRED BACKUP_AUTHENTICATION_FAILED BACKUP_LIMIT_EXCEEDED BACKUP_CHECKSUM_MISMATCH "
+        "ACTIVE_INTENT_EXISTS RECOVERY_REQUIRED BACKUP_LIMIT_EXCEEDED BACKUP_CHECKSUM_MISMATCH "
         "TRANSFER_TARGET_MISMATCH MIGRATION_FAILED SOLVER_STALE_RESULT SOLVER_INVALID_RESULT STORAGE_QUOTA_EXCEEDED TRANSACTION_ABORTED"
     ),
 })

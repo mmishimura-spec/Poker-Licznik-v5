@@ -1,4 +1,6 @@
 # 60 — FINAL-02-CLOSE: OperationPayload, zamiary i kontrole fizyczne
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; źródło 40218b989a03463dd4b0a2d338847a59a54a7643. Wyłącznie specyfikacja. DEC-100–117, 525–550, 13–21, 41–49, 58–59 obowiązują. Niniejszy dokument zastępuje niepełne techniczne propozycje tych struktur w 19/21/25/59, bez zmiany dopuszczonych operacji biznesowych. U UUIDv4; N safe integer >=0; P dodatni safe integer; M nieujemne grosze safe integer; S signed safe integer; H lowercase SHA256; K ASCII 1..256; UTC ISO; T uzasadnienie 1..2000 znaków; ? jawne null. Każdy obiekt strict, brak coercion. Unikalność tablic wg kluczy domenowych; nie przyjmować nieznanych pól. Limity 21/39/DEC-547. G1 BLOCKED.
 
 ## 1. OperationPayload — rozłączna unia

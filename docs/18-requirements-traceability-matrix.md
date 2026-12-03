@@ -146,3 +146,7 @@ FINAL-05-R1.1 wiąże wykaz strukturalny GAP-001 z testem dla każdego z 19 reko
 ## Dowody modelowe FINAL-05-R1.2
 
 Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe warunki dla V0–V6, DBI, NC-I i FC. GAP-001 i pełne mapowanie katalogu pozostają OPEN. [Raport R1.2](71-final-05-r12-validation-report.md) · [Wyniki maszynowe](traceability/final-05-r1-invariant-coverage.json).
+
+## ARCH-SIMPLIFY-03 — aktywny zakres i dowody
+
+[Macierz po zatwierdzeniu](traceability/arch-simplify-03-results.json) wiąże decyzje i oba katalogi testów z zakresem KEEP/MODIFY/SUPERSEDE i KEEP/REWRITE/RETIRE. ARCH-SIMPLIFY-04 zawiera poziomy oraz oczekiwane dowody wykonawcze. Nie przenosić PASS dowodu historycznej obudowy, importu oczekującego intentu i rekonstrukcji bez intentu na aktywny wariant. [Obowiązujące kontrakty](77-arch-simplify-03.md). GAP-001–014 zachowują statusy.

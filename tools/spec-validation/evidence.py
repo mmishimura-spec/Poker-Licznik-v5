@@ -4,10 +4,10 @@ from collections import Counter
 import json
 
 from audit import AUDIT_ROWS
-from capacity import COUNT_LIMIT, DEPTH_LIMIT, FAMILIES, FILE_LIMIT, NONE_OVERHEAD, PASSWORD_NONE_MAX, PASSWORD_OVERHEAD, RECORD_LIMIT, password_size
+from capacity import COUNT_LIMIT, DEPTH_LIMIT, FAMILIES, FILE_LIMIT, NONE_OVERHEAD, RECORD_LIMIT
 from commands import COMMAND_ROWS, WRITE_MATRIX
 from closure_paths import CLOSURE_PATHS
-from evidence_r14d import CASES as R14D_CASES, PREFIX as R14D_PREFIX, r14d_evidence
+from evidence_arch03 import BASE as ARCH_BASE, PREFIX as ARCH_PREFIX, TESTS as ARCH_TESTS
 from versions import GATES
 from domain import INDEXES
 from schemas import DOCS, RECORDS
@@ -15,14 +15,14 @@ from schemas import DOCS, RECORDS
 BASE = "90842ae763d052ce08a8460b63e2f5b37ac60f9a"
 PREVIOUS_EVIDENCE = "63f39261fb8c6053fec840ea30d6569da2b0e716"
 GAP_FINDINGS = (
-    "R1.4D formalizuje trwałe powiązania i odtwarza zapisane grupy B05. Polityka wiarygodności B03 nadal wymaga decyzji właściciela. B06 i pełne pokrycie pozostają OPEN.",
+    "ARCH-SIMPLIFY-03 stosuje DEC-562 i stabilne obrazy. B06, lokalny recovery i pełne pokrycie importu pozostają do weryfikacji ARCH-SIMPLIFY-04.",
     "Testy DEC-554 obejmują awarie transakcji modelowych. Pozostałe warunkowe ścieżki wymagają pełnych read set i wykonania.",
-    "Sprawdzono checksum dokładnego payloadu i testową obudowę AES-GCM. Pozostałe zachowane domeny hashy i wektory nie zostały ocenione.",
+    "Aktywna obudowa NONE. Sprawdzono checksum dokładnego payloadu, pozostałe domeny i wektory pozostają otwarte.",
     "Generator PCG32 i jego wektory pozostają do oceny.",
     "Fixtures użyte przez walidator obejmują wybrane scenariusze. Pełny katalog fixtures nie ma wykonanych testów.",
     "GOLDEN pozostaje bez zmian. Nie wykonano niezależnego audytu wszystkich oczekiwań i regresji.",
-    "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 558 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
-    "Potwierdzono 596 ID, 28 wariantów i 621 historycznych ID. Dowody modelowe nie obejmują całego katalogu.",
+    "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 564 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
+    "Potwierdzono 589 ID, 25 wariantów i 621 historycznych ID. Dowody modelowe nie obejmują całego katalogu.",
     "Zaktualizowano zależne kontrakty po DEC-554/555. Pełny niezależny audyt dokumentów pozostaje otwarty.",
     "Pakiety i istniejące kryteria gotowości pozostają otwarte. Nie ukończono pełnego planu zadań wdrożeniowych.",
     "Zmierzono format i granice oraz przetestowano preflight przekazanych obrazów. Zmierzono pełne 19-tabelowe kształty DEC-554. Brak kompletnego generatora wszystkich legalnych obrazów terminalnych.",
@@ -33,14 +33,8 @@ GAP_FINDINGS = (
 
 # These are scoped claims, each linked to an actually executed assertion.
 RULE_EVIDENCE = {
-    **{
-        decision: ("PARTIAL", finding, R14D_PREFIX + R14D_CASES[decision][offset])
-        for decision, (finding, offset) in {
-            "DEC-556": ("Zweryfikowano odmowę po usunięciu dowodu z przeliczonej kopii.", 0),
-            "DEC-557": ("Utrwalone powiązanie o poprawnym kształcie i z istniejącą referencją nie rozstrzyga wiarygodności.", 1),
-            "DEC-558": ("Dwie wcześniej zapisane granice i ich przypisania przeszły pełny standardowy cykl po restarcie.", 1),
-        }.items()
-    },
+    **{decision: ("PARTIAL", "Próba konsolidacji ARCH-SIMPLIFY-03. Pełny przebieg ARCH-SIMPLIFY-04 oczekuje.",
+                  ARCH_PREFIX + cases[0]) for decision, cases in ARCH_TESTS.items()},
     "DEC-143": ("PARTIAL", "Wykryto ponowne użycie sessionId w zachowanej historii; faktyczne przydzielanie numeru wymaga pełnej symulacji.",
                 "test_retained.RetainedTests.test_restored_branch_session_identity_never_reused"),
     "DEC-550": ("PARTIAL", "Sprawdzono zamknięte krawędzie, odwrócenie i ujemny zapas; rzeczywiste preconditions każdej operacji nadal wymagają dowodów.",
@@ -55,13 +49,12 @@ RULE_EVIDENCE = {
                 "test_domain.DomainTests.test_snapshot_identity_no_local_fields_no_cross_environment_and_unknown_schema"),
     "DEC-451": ("PASS", "Checksum zlicza dokładne bajty UTF-8 treści, w tym whitespace i escape; whitespace koperty nie zmienia sumy.",
                 "test_capacity.CapacityTests.test_actual_payload_checksum_and_outer_prefix_whitespace"),
-    "DEC-452": ("PARTIAL", "Dwie ścisłe obudowy; faktyczne AES-256-GCM potwierdza tag, rozmiar i odrzucenie zmiany szyfrogramu.",
-                "test_capacity.CapacityTests.test_actual_aes_gcm_tag_envelope_size_and_authentication"),
+
     "DEC-454": ("PASS", "Obudowy mają zamkniętą listę pól i algorytmów; nie przyjmują GZIP ani dodatkowych parametrów.",
                 "test_structure.StructureTests.test_backup_schema_rejects_versions_algorithms_and_crossed_envelope"),
     "DEC-455": ("PARTIAL", "Podział B/R/T i utrwalenie księgi/audytu/receipt są sprawdzane na rzeczywistych transakcjach SQLite modelu.",
                 "test_atomicity.AtomicityTests.test_revision_delta_for_b_r_t_and_abort"),
-    "DEC-474": ("PASS", "Zachowano dokładnie 24 typy w 86 nazwach akcji i testy zgodności dyskryminatorów.",
+    "DEC-474": ("PASS", "Zachowano dokładnie 24 typy w 85 nazwach akcji i testy zgodności dyskryminatorów.",
                 "test_structure.StructureTests.test_graph_and_source_inventories"),
     "DEC-475": ("PARTIAL", "Dla każdej akcji działa ścisłe wejście i odrzucenie nadmiarowego pola. Pełne warunki domenowe pozostają otwarte.",
                 "test_structure.StructureTests.test_audit_BUY_IN_COMMITTED"),
@@ -87,8 +80,7 @@ RULE_EVIDENCE = {
                 "test_domain.DomainTests.test_cash_final_requires_a_real_new_observation_of_zero_difference"),
     "DEC-552": ("PARTIAL", "Terminalne niepowodzenie wymaga pełnego dowodu źródłowego schematu oraz typowanego PROCESS_FAILED.",
                 "test_protocols.ProtocolTests.test_migration_terminal_failure_requires_actual_abort_and_own_receipt"),
-    "DEC-553": ("PARTIAL", "Odrębne dowody brutto, pozycje CASH, kolory oraz kontekst identyfikują legalne częściowe dokupienie bez fikcyjnego intentu.",
-                "test_funding.FundingTests.test_partial_rebuy_reconstruction_uses_both_in_and_out_entries"),
+
 }
 
 
@@ -108,19 +100,19 @@ def evidence(execution):
     audit_mapping = {row["action"]: row for row in original["auditActions"]}
     record_mapping = {row["table"]: row for row in original["tables"]}
     variant_count = sum(len(row["variants"]) for row in active)
-    if {len(active), variant_count, len(historical), len(registry), len(gaps)} != {596, 28, 621, 558, 14}:
+    if {len(active), variant_count, len(historical), len(registry), len(gaps)} != {589, 25, 621, 564, 14}:
         raise ValueError("Unexpected catalog counts")
     for rows in (active, historical, registry, gaps):
         if len({row["id"] for row in rows}) != len(rows):
             raise ValueError("Duplicate catalog ID")
     registry_ids = {row["id"] for row in registry}
-    if set(index) != registry_ids or registry_ids - set(old_review) != {f"DEC-{value}" for value in range(554, 559)}:
+    if set(index) != registry_ids or registry_ids - set(old_review) != {f"DEC-{value}" for value in range(554, 565)}:
         raise ValueError("Decision registry and review inventories are out of sync")
 
     decisions = []
     for decision in registry:
         key = decision["id"]
-        prior = old_review.get(key, {"supersededBy": index[key]["supersededBy"], "module": index[key]["candidateModule"]})
+        prior = old_review.get(key, {"module": index[key]["candidateModule"]})
         reviewed = RULE_EVIDENCE.get(key)
         result = "NOT_EVALUATED"
         proof = []
@@ -132,7 +124,7 @@ def evidence(execution):
         decisions.append({
             "decisionId": key,
             "registryStatus": decision["status"],
-            "supersededBy": prior["supersededBy"],
+            "supersededBy": index[key]["supersededBy"],
             "module": prior["module"],
             "source": decision["source"],
             "rule": decision["text"],
@@ -158,7 +150,8 @@ def evidence(execution):
                     "ownerConfirmationCommit": BASE, "source": "docs/61-final-02-root-history-and-backup-contracts.md"},
         },
         "versionGates": {key: {"field": gate.field, "policy": gate.policy} for key, gate in GATES.items()},
-        "durableContracts": r14d_evidence(by_name),
+        "archSimplify03": {"sourceCommit": ARCH_BASE, "report": "docs/traceability/arch-simplify-03-results.json",
+                           "r14e": "PAUSED", "b06": "OPEN"},
         "final05": "OPEN",
         "g1": "BLOCKED",
         "acceptance": "NOT_EVALUATED",
@@ -185,13 +178,12 @@ def evidence(execution):
                  for gap, finding in zip(gaps, GAP_FINDINGS, strict=True)],
         "capacity": {
             "recordBytes": RECORD_LIMIT, "fileAndPayloadBytes": FILE_LIMIT, "maxCount": COUNT_LIMIT, "maxDepth": DEPTH_LIMIT,
-            "noneOverhead": NONE_OVERHEAD, "passwordOverhead": PASSWORD_OVERHEAD, "largestNoneForPassword": PASSWORD_NONE_MAX,
-            "passwordBoundary": [{"none": n, "password": password_size(n)} for n in range(PASSWORD_NONE_MAX - 1, PASSWORD_NONE_MAX + 2)],
+            "noneOverhead": NONE_OVERHEAD,
             "families": [{"family": family, "stagesInChecklist": sorted(stages), "proofOfCompleteness": "NOT_EVALUATED"}
                          for family, stages in FAMILIES.items()],
         },
         "acceptanceOutstanding": [
-            {"id": "SEMANTIC-COVERAGE", "details": "Brak dowodu V0–V6 dla wszystkich zależności, wszystkich 86 akcji i pełnej macierzy 56 poleceń."},
+            {"id": "SEMANTIC-COVERAGE", "details": "Brak dowodu V0–V6 dla wszystkich zależności, wszystkich 85 akcji i pełnej macierzy 55 poleceń."},
             {"id": "TERMINAL-IMAGES", "details": "Brak generatora wszystkich legalnych obrazów, w tym złożonych interakcji korekta/recovery/backup."},
             {"id": "RTM", "details": "Pełna indywidualna weryfikacja decyzji oraz mapowanie katalogu testów nadal otwarte."},
         ],

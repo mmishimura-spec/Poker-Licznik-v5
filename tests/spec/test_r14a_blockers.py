@@ -14,56 +14,14 @@ import unittest
 import contracts
 from effect_proofs import cash_assignment_errors, chip_assignment_errors
 from finance import entries_by_transaction, funding_booking_errors
-from funding import reconstruction_errors, reference_exists
 from recovery_history import settlement_recovery_errors
-from retained_funding import retained_proof_errors
 from schemas import validator
-from test_funding import fixture, ident
+from test_funding import ident
 from test_r13_finance import CASH, INTENT, PLAYER1, POOL, RES1, SESSION, data_for, index, move, tx
-from test_r14_history import reconstruction
 
 
-def single_receipt():
-    control, batch, contexts, accounts, entries, transactions, movements = fixture()
-    proof = batch["fundingProofs"][0]
-    source = batch["fundingEvents"][0]
-    omitted = proof["returnedFactIds"].pop()
-    batch["facts"] = [row for row in batch["facts"] if row["factId"] != omitted]
-    batch["assignments"] = [row for row in batch["assignments"] if row["factId"] != omitted]
-    omitted_tx = batch["transactionIds"].pop()
-    source.update(cashReturnedCents=0, cashAddedToReserveCents=500)
-    source["transactionIds"].remove(omitted_tx)
-    proof["cashAddedToReserveCents"] = 500
-    entries = {key: row for key, row in entries.items() if row["transactionId"] != omitted_tx}
-    del transactions[omitted_tx]
-    contexts = {key: replace(value, physical_fact_identity={
-        fact: token for fact, token in value.physical_fact_identity.items() if fact != omitted
-    }) for key, value in contexts.items()}
-    return control, batch, contexts, accounts, entries, transactions, movements
 
 
-def second_reconstruction():
-    control_id, batch, contexts, accounts, entries, transactions, movements = single_receipt()
-    source = batch["fundingEvents"][0]
-    remap = {
-        key: ident(3000 + position) for position, key in enumerate(
-            [control_id, batch["batchId"], source["fundingId"], *entries, *transactions, *movements,
-             *(row["factId"] for row in batch["facts"])]
-        )
-    }
-
-    def new_ids(value):
-        if isinstance(value, dict):
-            return {remap.get(key, key): new_ids(child) for key, child in value.items()}
-        if isinstance(value, list):
-            return [new_ids(child) for child in value]
-        if isinstance(value, str):
-            return remap.get(value, value)
-        return value
-
-    return [new_ids(value) for value in (control_id, batch)] + [
-        contexts, accounts, new_ids(entries), new_ids(transactions), new_ids(movements),
-    ]
 
 
 def carry_image():
@@ -142,44 +100,7 @@ def exchange_values(rows, pairs):
 
 
 class BlockerTests(unittest.TestCase):
-    def test_b03_same_records_can_describe_repeat_or_distinct_physical_facts(self):
-        _, old_batch, old_contexts, _, old_entries, _, old_moves = single_receipt()
-        args = second_reconstruction()
-        batch = args[1]
-        old_ids = [row["factId"] for row in old_batch["facts"]]
-        ids = [row["factId"] for row in batch["facts"]]
-        self.assertTrue(set(old_ids).isdisjoint(ids))
-        self.assertEqual([row["referenceIds"] for row in old_batch["facts"]],
-                         [row["referenceIds"] for row in batch["facts"]])
-        self.assertTrue(validator("CashControlEvidenceBatch").is_valid(old_batch))
-        self.assertTrue(validator("CashControlEvidenceBatch").is_valid(batch))
-        frozen = deepcopy(batch)
-        player, context = next(iter(old_contexts.items()))
-        options = {"previous_funding_ids": [row["fundingId"] for row in old_batch["fundingEvents"]],
-                   "previous_fact_ids": old_ids, "previous_identities": context.physical_fact_identity.values(),
-                   "previous_entry_ids": old_entries, "previous_movements": old_moves}
 
-        def verify(identities):
-            args[2] = {player: replace(context, physical_fact_identity=identities)}
-            return list(reconstruction_errors(*args, **options))
-
-        repeated = {new: context.physical_fact_identity[old] for old, new in zip(old_ids, ids)}
-        distinct = {new: f"separately-verified-{n}" for n, new in enumerate(ids)}
-        self.assertIn("funding_fact_reuse_or_identity_unknown", verify(repeated))
-        self.assertEqual(verify(distinct), [])
-        self.assertEqual(batch, frozen)
-
-    def test_b03_explicit_prior_intent_evidence_disambiguates(self):
-        _, lookup, batch = reconstruction()
-        proof = batch["fundingProofs"][0]
-        self.assertEqual(list(retained_proof_errors(batch, lookup)), [])
-        ref = {"kind": "PHYSICAL_OBSERVATION", "intentId": INTENT, "observationId": ident(1639)}
-        batch["facts"][0]["referenceIds"].append(ref)
-        lookup["operationIntents"][INTENT] = {"sessionId": proof["sessionId"], "playerId": proof["playerId"],
-                                              "operationType": "REBUY", "payload": {"fundingId": ident(1638)},
-                                              "observations": [{"observationId": ref["observationId"]}], "recoverySteps": []}
-        self.assertTrue(reference_exists(ref, lookup))
-        self.assertTrue(any("funding_fact_already_belongs_to_intent" in row for row in retained_proof_errors(batch, lookup)))
 
     def test_b04_same_durable_cash_links_leave_six_exact_carry_splits(self):
         data, intent, proof, facts = carry_image()

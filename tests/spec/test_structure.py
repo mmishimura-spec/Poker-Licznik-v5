@@ -84,9 +84,9 @@ class StructureTests(unittest.TestCase):
         check_inventory()
         self.assertEqual(len(INDEXES), 19)
         self.assertEqual(set(INDEXES), set(RECORDS))
-        self.assertEqual(len({action for _, action, *_ in AUDIT_ROWS}), 86)
+        self.assertEqual(len({action for _, action, *_ in AUDIT_ROWS}), 85)
         self.assertEqual(len({event_type for event_type, *_ in AUDIT_ROWS}), 24)
-        self.assertEqual(len(ERROR_ROWS), 23)
+        self.assertEqual(len(ERROR_ROWS), 22)
 
     def test_rejects_bad_reference_or_open_object_in_formal_graph(self):
         for invalid in ({"$ref": "#/$defs/Missing"}, {"type": "object"}, {}, True):
@@ -109,13 +109,10 @@ class StructureTests(unittest.TestCase):
         self.assertFalse(validator("FileName").is_valid("../sekrety"))
 
     def test_backup_schema_rejects_versions_algorithms_and_crossed_envelope(self):
-        for variant in DEFS["HomeBackupV1"]["oneOf"]:
-            fixture = synthesize(variant)
-            assert_strict(self, "HomeBackupV1", fixture)
-            self.assertFalse(validator("HomeBackupV1").is_valid({**fixture, "backupVersion": 2}))
-        password = synthesize(DEFS["HomeBackupV1"]["oneOf"][1])
-        for mutation in ({"checksum": H}, {"iterations": 1}, {"salt": "X" * 22 + "=="}, {"payload": "X" * 21 + "B=="}):
-            self.assertFalse(validator("HomeBackupV1").is_valid({**password, **mutation}))
+        envelope = synthesize(DEFS["HomeBackupV1"])
+        assert_strict(self, "HomeBackupV1", envelope)
+        for mutation in ({"backupVersion": 2}, {"protection": "PASSWORD"}, {"cipher": "AES-256-GCM"}):
+            self.assertFalse(validator("HomeBackupV1").is_valid({**envelope, **mutation}))
 
     def test_provenance_fields_are_disjoint(self):
         for branch in DEFS["FundingProvenance"]["oneOf"]:
@@ -126,14 +123,12 @@ class StructureTests(unittest.TestCase):
                     altered = {**fixture, "kind": synthesize(another)["kind"]}
                     self.assertFalse(validator("FundingProvenance").is_valid(altered))
 
-    def test_reconstructed_buyin_has_no_allocation_and_does_not_own_receipt(self):
-        event = audit_event("BUY_IN_COMMITTED")
-        reconstructed = synthesize(DEFS["Audit_BUY_IN_COMMITTED"]["oneOf"][1])
-        event["payload"] = reconstructed
-        self.assertTrue(validator("auditEvents").is_valid(event))
-        self.assertFalse(validator("Audit_BUY_IN_COMMITTED").is_valid({**reconstructed, "allocationId": UUID}))
-        event.update(receipt=synthesize(DEFS["StandardReceipt"]), requestKey="test-key", requestScope=f"G:{UUID}:{UUID}")
-        self.assertIn("reconstructed_opening_receipt_belongs_to_cash_control", list(receipt_errors(event, {})))
+    def test_reconstructed_buyin_is_not_an_active_audit_variant(self):
+        value = audit_event("BUY_IN_COMMITTED")["payload"]
+        self.assertTrue(validator("Audit_BUY_IN_COMMITTED").is_valid(value))
+        value.update(provenance="RECONSTRUCTED", batchId=UUID, controlId=UUID)
+        del value["allocationId"]
+        self.assertFalse(validator("Audit_BUY_IN_COMMITTED").is_valid(value))
 
     def test_removed_setting(self):
         engine = validator("Command_SETTING_CHANGE")
@@ -141,7 +136,7 @@ class StructureTests(unittest.TestCase):
                                          "value": {}, "expectedSettingRevision": 0}))
         self.assertFalse(engine.is_valid({"type": "SETTING_CHANGE", "key": "backup.reminders",
                                          "value": False, "expectedSettingRevision": 0}))
-        self.assertTrue(engine.is_valid({"type": "SETTING_CHANGE", "key": "backup.reminders",
+        self.assertFalse(engine.is_valid({"type": "SETTING_CHANGE", "key": "backup.reminders",
                                         "value": True, "expectedSettingRevision": 0}))
 
     def test_final_cash_payload_has_no_batch(self):

@@ -38,8 +38,7 @@ KEYED_COLLECTIONS = {
                          ("payload", "planData", "stock"): ("colorId", "chipSetVersionId", "bucket")},
     "auditEvents": {("payload", "participants"): ("playerId",),
                     ("payload", "fundingClosures"): ("fundingId",)},
-    "cashReconciliations": {("resolutionEvidence", "*", "facts"): ("factId",),
-                            ("resolutionEvidence", "*", "fundingBindings"): ("proofIndex",)},
+    "cashReconciliations": {("resolutionEvidence", "*", "facts"): ("factId",)},
     "chipInventories": {("expectedCounts",): ("colorId",), ("actualCounts",): ("colorId",),
                         ("finalCounts",): ("colorId",), ("differences",): ("colorId",)},
 }

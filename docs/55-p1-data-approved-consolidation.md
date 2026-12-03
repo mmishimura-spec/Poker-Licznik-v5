@@ -1,4 +1,6 @@
 # 55 — P1-DATA: zatwierdzone DEC-542–545 i konsolidacja
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza 3fb8a70fba4d72ca95d0405bedb18a88fa2f88e3. Wyłącznie specyfikacja. Właściciel zatwierdził cztery decyzje. 54 jest dokumentem historycznego przeglądu, jego warianty B i semantyka DEC-545 obowiązują z doprecyzowaniami poniżej. Bez nowych funkcjonalności, tabel, poleceń, akcji audytu, testów. G1 BLOCKED.
 
 ## 1. Obowiązujące rozstrzygnięcia

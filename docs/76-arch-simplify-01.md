@@ -1,5 +1,7 @@
 # ARCH-SIMPLIFY-01 — przegląd architektury Poker Licznik v5
 
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
+
 Baza przeglądu to `139b11964c9a380a8df0303740d350e194c008a7` na PR #1 po R1.4D. Warianty i macierze są propozycją do decyzji właściciela. **R1.4E wstrzymano na czas przeglądu. B06 OPEN, GAP-001 OPEN, FINAL-05 OPEN, G1 BLOCKED.** [Wynik R1.4D](75-final-05-r14d-durable-contracts.md) · [Macierz wpływu](traceability/arch-simplify-01-impact.json).
 
 ## Warianty i rekomendacja

@@ -1,4 +1,6 @@
 # 22 – Protokół transferu, migracji i odtwarzania
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 DEC-161–186 zatwierdzone 2026-12-01. Dokumentacja, nie implementacja.
 ## 1. Zakres
 Offline First, lokalna PROD, jeden uprawniony zapisujący, 19 tabel, izolacja TEST/PROD, bez scalania ksiąg, bez automatycznego resetu. Brak globalnej blokady niezależnych urządzeń offline.

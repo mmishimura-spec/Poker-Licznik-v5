@@ -6,7 +6,7 @@ from itertools import product
 import unittest
 
 import contracts
-from blocker_guards import exchange_boundary_errors, reconstruction_identity_errors
+from blocker_guards import exchange_boundary_errors
 from domain import review_candidate
 from funding_partition import assignment_status, funding_partition_errors, partition_status
 from integrity import plan_hash
@@ -15,21 +15,10 @@ from test_continuation import event
 from test_domain import minimal_database
 from test_funding import ident
 from test_r13_finance import CASH, INTENT, PLAYER1, POOL, RES1, SESSION, index, tx
-from test_r14a_blockers import carry_image, carry_splits, exchange_image, second_reconstruction, single_receipt
+from test_r14a_blockers import carry_image, carry_splits, exchange_image
 from test_structure import TS, synthesize
 
 
-def reconstruction_branch(*batches):
-    data = {"operationIntents": [], "cashReconciliations": [], "ledgerEntries": []}
-    lookup = defaultdict(dict)
-    for control, batch, _, accounts, entries, transactions, movements in batches:
-        data["cashReconciliations"].append({"id": control, "resolutionEvidence": [batch]})
-        data["ledgerEntries"].extend({"id": identity, **row} for identity, row in entries.items())
-        for table, rows in (("accounts", accounts), ("ledgerTransactions", transactions), ("chipMovements", movements)):
-            lookup[table].update(rows)
-        for ref in batch["references"]:
-            lookup["chipInventories"][ref["id"]] = {"id": ref["id"]}
-    return data, lookup
 
 
 def observed_exchange():
@@ -46,59 +35,8 @@ class BlockerGuardTests(unittest.TestCase):
     def assertRule(self, errors, rule):
         self.assertTrue(any(rule in item for item in errors), errors)
 
-    def test_b03_requires_independently_keyed_facts_even_with_valid_postings(self):
-        original = single_receipt()
-        data, lookup = reconstruction_branch(original)
-        before = deepcopy(data)
-        key = original[1]["batchId"]
-        self.assertRule(list(reconstruction_identity_errors(data, lookup, {})), "missing_independently_verified_context")
-        self.assertEqual(list(reconstruction_identity_errors(data, lookup, {key: original[2]})), [])
-        self.assertEqual(data, before)
 
-    def test_b03_refuses_reconstructed_duplicate_across_retained_generations(self):
-        from dataclasses import replace
 
-        old, new = single_receipt(), second_reconstruction()
-        new[1].update(technicalRevision=old[1]["technicalRevision"] + 1, dataGenerationId=ident(3666))
-        data, lookup = reconstruction_branch(old, new)
-        before = deepcopy(data)
-        person, context = next(iter(old[2].items()))
-        new_fact = new[1]["facts"][0]["factId"]
-        ids = {old[1]["batchId"]: old[2],
-               new[1]["batchId"]: {person: replace(context, physical_fact_identity={
-                   new_fact: next(iter(context.physical_fact_identity.values())),
-               })}}
-        self.assertRule(list(reconstruction_identity_errors(data, lookup, ids)), "funding_fact_reuse_or_identity_unknown")
-        ids[new[1]["batchId"]][person] = replace(context, physical_fact_identity={new_fact: "verified-second-receipt"})
-        self.assertEqual(list(reconstruction_identity_errors(data, lookup, ids)), [])
-        self.assertEqual(data, before)
-
-    def test_b03_denial_leaves_control_lock_projections_and_receipts_untouched(self):
-        current, local = minimal_database()
-        root = current["metadata"][0]
-        root["safetyGates"].update(cashCheckRequired=True, locks=[{
-            "lock": "CASH_MISMATCH", "reason": "Niejednoznaczna tożsamość", "activatedAt": TS,
-        }])
-        control_id, batch, *_ = single_receipt()
-        control = synthesize(RECORDS["cashReconciliations"])
-        control.update(id=control_id, resolutionEvidence=[], sessionId=batch["fundingSessionId"],
-                       status="MISMATCH", operationIntentIds=[], resolutionTransactionIds=[])
-        current["cashReconciliations"] = [control]
-        candidate = deepcopy(current)
-        proposed_control = candidate["cashReconciliations"][0]
-        proposed_control.update(resolutionEvidence=[batch], resolutionTransactionIds=batch["transactionIds"])
-        candidate["metadata"][0]["safetyGates"].update(cashCheckRequired=False, locks=[])
-        self.assertTrue(validator("cashReconciliations").is_valid(proposed_control))
-        snapshot = deepcopy(current)
-        status, retained, findings = review_candidate(current, candidate, local=local)
-        self.assertEqual(status, "REJECTED")
-        self.assertRule(findings, "B03")
-        self.assertIs(retained, current)
-        self.assertEqual(retained, snapshot)
-        self.assertTrue(retained["metadata"][0]["safetyGates"]["cashCheckRequired"])
-        self.assertEqual(retained["cashReconciliations"][0]["resolutionEvidence"], [])
-        self.assertEqual(retained["cashReconciliations"][0]["status"], "MISMATCH")
-        self.assertEqual(retained["auditEvents"], [])
 
     def test_b04_refuses_ambiguous_mixed_partition_after_exact_cash_split(self):
         data, intent, proof, _ = carry_image()
@@ -140,7 +78,7 @@ class BlockerGuardTests(unittest.TestCase):
         self.assertRule(list(funding_partition_errors(data, index(data))), "IMPOSSIBLE")
 
     def test_b04_denial_keeps_ledger_and_revisions_in_existing_image(self):
-        from test_funding import fixture
+        from test_funding import funding_example
 
         current, local = minimal_database()
         candidate = deepcopy(current)
@@ -159,7 +97,7 @@ class BlockerGuardTests(unittest.TestCase):
         revision = synthesize(RECORDS["gameRevisions"])
         revision["snapshot"] = synthesize(DEFS["GameSnapshotV1"]["oneOf"][0])
         revision["snapshot"]["sessionId"] = SESSION
-        prototype = fixture()[1]["fundingEvents"][0]
+        prototype = funding_example()
         revision["snapshot"]["fundingEvents"] = [
             {**prototype, **funding} for funding in data["gameRevisions"][0]["snapshot"]["fundingEvents"]
         ]

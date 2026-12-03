@@ -1,6 +1,6 @@
 {
   "status": "APPROVED",
-  "count": 596,
+  "count": 589,
   "mappingComplete": false,
   "tests": [
     {
@@ -635,21 +635,21 @@
     },
     {
       "id": "DR03",
-      "description": "Snapshot aktywnej gry.",
+      "description": "Pełny backup stabilnej aktywnej gry. Odmowa przy niepewności bez dodatkowej interakcji podczas gry.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
     },
     {
       "id": "DR04",
-      "description": "Szkic korekty i oryginał.",
+      "description": "Stabilny szkic korekty i oryginał. Niestabilny skutek fizyczny blokuje kopię.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
     },
     {
       "id": "DR05",
-      "description": "Zachowanie oczekującego zamiaru.",
+      "description": "Pending intent pozostaje lokalny. Operacyjny backup odrzucony. Diagnostyka nie jest wejściem restore.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
@@ -733,7 +733,7 @@
     },
     {
       "id": "DR20",
-      "description": "Aktywna gra: brak ponownego księgowania.",
+      "description": "Restore stabilnej aktywnej gry bez ponownego księgowania, z kontrolami fizycznymi.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
@@ -747,14 +747,14 @@
     },
     {
       "id": "DR22",
-      "description": "Oczekująca wypłata: bez ponownej wypłaty.",
+      "description": "Oczekująca wypłata odzyskiwana lokalnie. Zakaz importu oczekującej wypłaty i zakaz ponowienia skutku.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
     },
     {
       "id": "DR23",
-      "description": "Utrata urządzenia: kontrola fizyczna.",
+      "description": "Utrata urządzenia: uzgodnienie gotówki, żetonów i rzeczywistych zobowiązań przed finansami.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
@@ -852,7 +852,7 @@
     },
     {
       "id": "DR42",
-      "description": "Pełne odtworzenie katastroficzne.",
+      "description": "Katastroficzna utrata i niepełny dowód: brak fikcyjnego wpisu, brak zerowania i trwała blokada.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
@@ -2082,86 +2082,6 @@
       "variants": []
     },
     {
-      "id": "TR32",
-      "description": "Poprawne hasło.",
-      "source": "docs/07-test-plan.md",
-      "status": "SPECIFIED",
-      "condition": "PASSWORD",
-      "variants": [
-        {
-          "legacyId": "DR06",
-          "description": "Poprawne hasło.",
-          "source": "docs/07-test-plan.md",
-          "condition": "PASSWORD",
-          "preserveTestLevel": true
-        }
-      ]
-    },
-    {
-      "id": "TR33",
-      "description": "Błędne hasło.",
-      "source": "docs/07-test-plan.md",
-      "status": "SPECIFIED",
-      "condition": "PASSWORD",
-      "variants": [
-        {
-          "legacyId": "DR07",
-          "description": "Błędne hasło: brak importu.",
-          "source": "docs/07-test-plan.md",
-          "condition": "PASSWORD",
-          "preserveTestLevel": true
-        }
-      ]
-    },
-    {
-      "id": "TR34",
-      "description": "Mutacja pól obudowy PASSWORD odrzucona przez ścisły parser lub GCM.",
-      "source": "docs/07-test-plan.md",
-      "status": "SPECIFIED",
-      "condition": "PASSWORD",
-      "variants": []
-    },
-    {
-      "id": "TR35",
-      "description": "Zmiana szyfrogramu.",
-      "source": "docs/07-test-plan.md",
-      "status": "SPECIFIED",
-      "condition": "PASSWORD",
-      "variants": [
-        {
-          "legacyId": "DR08",
-          "description": "Zmodyfikowany szyfrogram: odrzucenie.",
-          "source": "docs/07-test-plan.md",
-          "condition": "PASSWORD",
-          "preserveTestLevel": true
-        }
-      ]
-    },
-    {
-      "id": "TR36",
-      "description": "Zmiana znacznika GCM.",
-      "source": "docs/07-test-plan.md",
-      "status": "SPECIFIED",
-      "condition": "PASSWORD",
-      "variants": []
-    },
-    {
-      "id": "TR37",
-      "description": "Nieprawidłowy salt lub IV.",
-      "source": "docs/07-test-plan.md",
-      "status": "SPECIFIED",
-      "condition": "PASSWORD",
-      "variants": []
-    },
-    {
-      "id": "TR38",
-      "description": "Profil PASSWORD odrzuca iteracje inne niż 600000.",
-      "source": "docs/07-test-plan.md",
-      "status": "SPECIFIED",
-      "condition": "PASSWORD",
-      "variants": []
-    },
-    {
       "id": "TR39",
       "description": "Identyczny dokładny UTF8 payload daje identyczny SHA256.",
       "source": "docs/07-test-plan.md",
@@ -2249,7 +2169,7 @@
     },
     {
       "id": "TR51",
-      "description": "Restore aktywnej gry.",
+      "description": "Restore wyłącznie stabilnej aktywnej gry, w RECOVERY_PENDING.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
@@ -2263,14 +2183,14 @@
     },
     {
       "id": "TR53",
-      "description": "Restore PREPARED.",
+      "description": "Operacyjny backup i restore odrzucają PREPARED. Lokalny recovery zachowuje plan.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
     },
     {
       "id": "TR54",
-      "description": "Restore PHYSICAL_CONFIRMED.",
+      "description": "Operacyjny backup i restore odrzucają PHYSICAL_CONFIRMED. Lokalny recovery ustala rzeczywisty skutek.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
@@ -2305,7 +2225,7 @@
     },
     {
       "id": "TR59",
-      "description": "Awaryjne przejęcie utraconego urządzenia.",
+      "description": "EMERGENCY używa wspólnego staging, oddzielnej autoryzacji i blokady do pełnego uzgodnienia.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
@@ -2396,7 +2316,7 @@
     },
     {
       "id": "TR72",
-      "description": "RPO/RTO na iPadOS, iOS i Android.",
+      "description": "RPO/RTO iPadOS, iOS i Android dla stabilnych punktów, osobno czas fizycznego uzgodnienia.",
       "source": "docs/07-test-plan.md",
       "status": "SPECIFIED",
       "variants": []
@@ -4354,7 +4274,7 @@
     },
     {
       "id": "HOM04",
-      "description": "Obudowa NONE: ostrzeżenie prywatności, checksum exact payload, whitespace zewnętrzny, duplikaty kluczy obu poziomów.",
+      "description": "NONE: checksum dokładnych bajtów, prywatność, ścisły parser; odmowa PASSWORD i pliku diagnostycznego.",
       "decisions": [
         "DEC-450",
         "DEC-451",
@@ -4377,7 +4297,7 @@
     },
     {
       "id": "HOM06",
-      "description": "CapacityPreflight: wzrost rekordów, koszt JSON escaping/Base64, zapas na settlement/cancellation/recovery, zwolnienie rezerwy i awaria quota.",
+      "description": "CapacityPreflight NONE: UTF-8 i escaping, zapas na wszystkie wymagane obrazy i awaria quota.",
       "decisions": [
         "DEC-447",
         "DEC-493",
@@ -4425,7 +4345,7 @@
     },
     {
       "id": "HOM10",
-      "description": "Import RETIRED, zwykła kopia kontra transfer, jawne przejęcie, brak automatycznej reaktywacji; powtórzenie importu.",
+      "description": "Wspólny staging dla trzech trybów, RETIRED i ochrona gałęzi; brak re-aktywacji i powtórnego zapisu.",
       "decisions": [
         "DEC-465",
         "DEC-470",
@@ -4448,7 +4368,7 @@
     },
     {
       "id": "HOM12",
-      "description": "BACKUP_CHECKSUM_MISMATCH kontra BACKUP_AUTHENTICATION_FAILED; błędy bez sekretów; retry nie powtarza fizycznego skutku.",
+      "description": "Błędny checksum i niedozwolona obudowa odrzucane rozłącznie. Bez sekretów i fizycznego replay.",
       "decisions": [
         "DEC-502",
         "DEC-434"

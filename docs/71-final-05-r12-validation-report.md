@@ -1,5 +1,7 @@
 # FINAL-05-R1.2 — walidacja semantyczna integralności danych
 
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
+
 **R1.2 OPEN. GAP-001 OPEN. FINAL-05 OPEN. G1 BLOCKED.** Zakres obejmuje modele i narzędzia walidacyjne w istniejącym PR #1. Baza pomiaru to `1f5eb960adef930ef0904307b44b8e3bc0ad4608`. Wykonano **596 testów, 596 PASS, 0 FAIL, 0 pominiętych**. Zachowano wszystkie 570 przypadków z R1.1, w tym 241 wcześniejszych. 26 nowych przypadków ma indywidualne wyniki w raporcie maszynowym. [Wyniki wszystkich testów](traceability/final-05-results.json) · [Macierz R1.2](traceability/final-05-r1-invariant-coverage.json).
 
 | Poziom | Akceptacja | Wykonany dowód |

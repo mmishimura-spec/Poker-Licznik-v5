@@ -48,7 +48,6 @@ DEFS.update({
     ),
     "FundingCorrectionProposal": tagged("action", {
         "KEEP": "previousFundingId:U", "REMOVE": "previousFundingId:U", "REPLACE": "previousFundingId:U values:FundingProposalValues",
-        "RECONSTRUCT": "values:FundingProposalValues",
     }),
     "CorrectionProposalV1": obj("gameDate:Date? participants:CorrectionParticipantProposal[] funding:FundingCorrectionProposal[]"),
     "CorrectionDraft": obj(

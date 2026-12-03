@@ -1,4 +1,6 @@
 # 36 — Home Edition: nadrzędny indeks konsolidacji (28G)
+
+**Aktualny stan po ARCH-SIMPLIFY-03:** DEC-001–564, 19 tabel, 55 poleceń, 85 akcji w 24 typach, 589 aktywnych ID i 25 wariantów. Eksport NONE, import stabilnych obrazów i lokalny recovery według [30](30-home-backup-and-restore.md) oraz [77](77-arch-simplify-03.md). R1.4E PAUSED.
 Stan: DEC-001–552 (552 wpisów w rejestrze, w tym historyczne statusy); 596 aktywnych ID, 28 obowiązkowych wariantów, 9 wycofanych, 621 historycznych. G1 BLOCKED. Bez implementacji.
 
 ## Hierarchia normatywna

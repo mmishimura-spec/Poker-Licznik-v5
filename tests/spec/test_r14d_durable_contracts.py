@@ -9,25 +9,14 @@ from backup import model_backup_errors, model_restore_funding_errors
 from blocker_guards import exchange_boundary_errors
 from capacity import Version, compact, measure, none_envelope, preflight
 from domain import INDEXES, check_database, history_errors, review_candidate, same_index
-from durable_proofs import funding_source_errors
-from recovery_history import same_verified_effect
 from schemas import RECORDS, validator
 from test_domain import minimal_database
 from test_funding import ident
 from test_r14_history import restore_images
-from test_r14c_lifecycle import audited, b03_images, b05_images, run_lifecycle
+from test_r14c_lifecycle import audited, b05_images, run_lifecycle
 from test_structure import synthesize
 
 
-def add_funding_claims(candidate):
-    batch = candidate["cashReconciliations"][0]["resolutionEvidence"][0]
-    source = batch["fundingProofs"][0]["references"][0]
-    batch["fundingFactSources"] = [
-        {"factId": fact["factId"], "fundingId": batch["fundingEvents"][0]["fundingId"],
-         "source": deepcopy(source), "sourceFactId": ident(880 + position)}
-        for position, fact in enumerate(batch["facts"])
-    ]
-    return batch
 
 
 def documented_exchange():
@@ -74,14 +63,14 @@ def transfer_images():
            "recoveryAuthorityBinding": {"reason": "PLANNED_TRANSFER", "transferId": transfer_id,
                                         "backupId": source["backupId"], "checksum": digest,
                                         "newGenerationId": after["dataGenerationId"]}}
-    binding.update({"from": start, "to": end, "frozenChecksum": digest})
+    binding.update({"from": start, "to": end, "frozenChecksum": digest, "protectedBranch": None})
     after.update(end)
     local.update(context=start, transition=binding)
     audit = target["auditEvents"][-1]
     audit.update(installationId=recipient, requestScope=f"B:{recipient}")
     audit["receipt"].update(requestInstallationId=recipient, requestGenerationId=None)
     audit["payload"].update(mode="TRANSFER", transferId=transfer_id, sourceInstallationId=before["installationId"],
-                            sourceRetiredConfirmed=True, checksum=digest, previousGenerationId=None)
+                            sourceRetiredConfirmed=True, checksum=digest, previousGenerationId=None, previousBranchBackupId=None)
     target["deviceTransfers"] = [{**frozen, "status": "RECOVERY_PENDING", "targetInstallationId": recipient,
                                   "backupId": source["backupId"], "checksum": digest}]
     return envelope, target, local, transition
@@ -91,50 +80,8 @@ class DurableContractTests(unittest.TestCase):
     def assertRule(self, issues, rule):
         self.assertTrue(any(rule in item for item in issues), issues)
 
-    def test_dec557_strict_reference_and_locator_shape(self):
-        _, candidate, _, _ = b03_images()
-        batch = add_funding_claims(candidate)
-        self.assertTrue(validator("CashControlEvidenceBatch").is_valid(batch))
-        link = batch["fundingFactSources"][0]
-        for field in link:
-            self.assertFalse(validator("FundingFactSource").is_valid({key: value for key, value in link.items() if key != field}))
-        self.assertFalse(validator("FundingFactSource").is_valid({**link, "verified": True}))
-        self.assertFalse(validator("FundingFactSource").is_valid({**link, "source": {"kind": "MANUAL", "id": ident(50)}}))
-        self.assertFalse(validator("CashControlEvidenceBatch").is_valid({**batch, "fundingFactSources": []}))
 
-    def test_dec557_valid_shape_and_existing_reference_cannot_authorize_funding(self):
-        current, candidate, local, _ = b03_images()
-        add_funding_claims(candidate)
-        status, retained, findings = review_candidate(current, candidate, local=local)
-        self.assertEqual(status, "REJECTED")
-        self.assertIs(retained, current)
-        self.assertEqual({row[3] for row in findings}, {"durable_funding_source_trust_unapproved"})
-        self.assertTrue(retained["metadata"][0]["safetyGates"]["cashCheckRequired"])
-        results, unchanged, applied, _, _ = run_lifecycle(candidate, local)
-        self.assertTrue(unchanged)
-        self.assertFalse(applied)
-        for stage in ("startup", "backup", "restore", "target_candidate"):
-            self.assertRule(results[stage], "durable_funding_source_trust_unapproved")
 
-    def test_dec557_requires_full_scope_real_reference_and_unique_source_across_generations(self):
-        _, candidate, local, _ = b03_images()
-        batch = add_funding_claims(candidate)
-        other = deepcopy(batch)
-        other.update(batchId=ident(893), dataGenerationId=ident(894))
-        other["fundingFactSources"][0]["sourceFactId"] = batch["fundingFactSources"][0]["sourceFactId"].upper()
-        other["fundingFactSources"][1]["source"]["id"] = ident(895)
-        # Keep the second batch independent of the full posting fixture. This
-        # test isolates the cross-batch source locator even after generation changes.
-        other["fundingFactSources"][1]["fundingId"] = ident(896)
-        candidate["cashReconciliations"][0]["resolutionEvidence"].append(other)
-        index = {name: same_index(rows, INDEXES[name][0]) for name, rows in candidate.items()}
-        findings = list(funding_source_errors(candidate, index))
-        for rule in ("durable_funding_source_coverage", "durable_funding_source_reference",
-                     "durable_funding_source_reused", "durable_funding_source_trust_unapproved"):
-            self.assertRule(findings, rule)
-        changed = deepcopy(candidate)
-        changed["cashReconciliations"][0]["resolutionEvidence"][0]["fundingFactSources"].pop()
-        self.assertRule(list(history_errors(candidate, changed)), "cash_history_changed")
 
     def test_dec558_observation_and_resolution_contracts_are_strict(self):
         _, candidate, _ = documented_exchange()
@@ -260,7 +207,7 @@ class DurableContractTests(unittest.TestCase):
         del intent["observations"][0]["exchangeBoundaries"]
         del intent["resolutionEvidence"]["exchangeIds"]
         measured, smaller = measure(snapshot), measure(without)
-        for metric in ("payload_bytes", "none_bytes", "password_bytes"):
+        for metric in ("payload_bytes", "none_bytes"):
             self.assertGreater(getattr(measured, metric), getattr(smaller, metric))
         version = Version(snapshot["dataGenerationId"], snapshot["businessRevision"], snapshot["recoveryRevision"],
                           snapshot["data"]["metadata"][0]["technicalRevision"])
@@ -291,13 +238,6 @@ class DurableContractTests(unittest.TestCase):
         group = {(observation["observationId"], row["observationMovementId"]) for row in (first, opposite)}
         self.assertEqual(list(exchange_boundary_errors(data, index, {intent["id"]: [group]})), [])
 
-    def test_dec558_reverification_must_preserve_physical_groups_as_well_as_totals(self):
-        _, data, _ = documented_exchange()
-        original = data["operationIntents"][0]["observations"][0]
-        modified = deepcopy(original)
-        self.assertTrue(same_verified_effect(original, modified))
-        swap_edges(modified["exchangeBoundaries"])
-        self.assertFalse(same_verified_effect(original, modified))
 
 
 def swap_edges(groups):

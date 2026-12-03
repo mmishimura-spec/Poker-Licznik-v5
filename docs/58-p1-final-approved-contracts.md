@@ -1,4 +1,6 @@
 # 58 — P1-FINAL: zatwierdzone DEC-546–550 i kontrakty wykonania
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza 1680dbfb027605b3a20ecb9a4da0077fa407e755. Wyłącznie specyfikacja. DEC-546–550 APPROVED w rejestrze 09/traceability. Poniższe kontrakty mają pierwszeństwo przed sprzecznymi propozycjami 56/57. Bez nowych tabel, poleceń, akcji audytu, typów ruchów, funkcjonalności i testów. G1 BLOCKED. U UUIDv4,N nieujemny safe integer,P dodatni,M nieujemne grosze,H SHA256 lowercase,UTC ISO,K ASCII 1..256,T uzasadnienie 1..2000,? null; wszystkie obiekty strict.
 
 ## 1. FINAL-01 / DEC-546 — częściowy START

@@ -1,5 +1,7 @@
 # 68 — FINAL-05A: normatywny katalog 19 schematów
 
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
+
 Baza: 37f07027c216a1f228998b09175c38a052b55f7d. Wyłącznie specyfikacja. Katalog konsoliduje zatwierdzone kontrakty; nie ustanawia nowych reguł biznesowych. W razie nierozstrzygniętej sprzeczności obowiązuje decyzja właściciela, a zapis jest blokowany. GAP-001 pozostaje OPEN do pełnej walidacji semantycznej.
 
 Przebieg FINAL-05 udostępnia [generowany JSON Schema Draft 2020-12](../spec/schemas/final-05.schema.json) i [wyniki walidacji](69-final-05-validation-report.md). Reguły referencyjne, domenowe, historyczne i atomowe wymagają dodatkowych testów. Status całego kontraktu nadal OPEN.

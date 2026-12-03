@@ -2,7 +2,7 @@
   "acceptance": "NOT_EVALUATED",
   "acceptanceOutstanding": [
     {
-      "details": "Brak dowodu V0–V6 dla wszystkich zależności, wszystkich 86 akcji i pełnej macierzy 56 poleceń.",
+      "details": "Brak dowodu V0–V6 dla wszystkich zależności, wszystkich 85 akcji i pełnej macierzy 55 poleceń.",
       "id": "SEMANTIC-COVERAGE"
     },
     {
@@ -14,6 +14,12 @@
       "id": "RTM"
     }
   ],
+  "archSimplify03": {
+    "b06": "OPEN",
+    "r14e": "PAUSED",
+    "report": "docs/traceability/arch-simplify-03-results.json",
+    "sourceCommit": "d24057c178ef18773df720963e0d74482896e2ee"
+  },
   "auditActions": [
     {
       "baselineCandidateOwners": [
@@ -562,18 +568,6 @@
       "id": "INTENT_RESOLVED_PARTIAL",
       "semanticAcceptance": "NOT_EVALUATED",
       "structuralEvidence": "test_structure.StructureTests.test_audit_INTENT_RESOLVED_PARTIAL",
-      "structuralResult": "PASS"
-    },
-    {
-      "baselineCandidateOwners": [
-        "RECOVERY_AUTHORIZE"
-      ],
-      "condition": "Jawna autoryzacja po restore.",
-      "eventType": "INTENT_STATUS_CHANGED",
-      "group": "audit",
-      "id": "INTENT_RECOVERY_AUTHORIZED",
-      "semanticAcceptance": "NOT_EVALUATED",
-      "structuralEvidence": "test_structure.StructureTests.test_audit_INTENT_RECOVERY_AUTHORIZED",
       "structuralResult": "PASS"
     },
     {
@@ -1152,45 +1146,12 @@
           "U3",
           "UF"
         ]
-      },
-      {
-        "family": "reconstruction",
-        "proofOfCompleteness": "NOT_EVALUATED",
-        "stagesInChecklist": [
-          "after_bookkeeping",
-          "backup",
-          "cancellation",
-          "cash_recount",
-          "chip_recount",
-          "correction",
-          "final_reconciled",
-          "keep",
-          "record_committed",
-          "refund",
-          "settlement"
-        ]
       }
     ],
     "fileAndPayloadBytes": 268435456,
-    "largestNoneForPassword": 201326414,
     "maxCount": 5000000,
     "maxDepth": 32,
     "noneOverhead": 167,
-    "passwordBoundary": [
-      {
-        "none": 201326413,
-        "password": 268435456
-      },
-      {
-        "none": 201326414,
-        "password": 268435456
-      },
-      {
-        "none": 201326415,
-        "password": 268435460
-      }
-    ],
-    "passwordOverhead": 216,
     "recordBytes": 2097152
   },
   "commands": [
@@ -2035,9 +1996,9 @@
       "writeBaseline": {
         "classification": "R/B*",
         "phase": "NON_PHYSICAL/PREPARED",
-        "preconditions": "MISMATCH, fakty i legalne CR; zakończenie tylko nowe zgodne liczenie; fizyczny zwrot CR08 P",
+        "preconditions": "MISMATCH i dopuszczona ewidencja DEC-551/562; brak nowego finansowania bez intentu",
         "receipt": "CASH_MISMATCH_RESOLVED / CASH_RECONCILIATION_COMPLETED / INTENT_PREPARED",
-        "writes": "RECORD_COMMITTED: cashReconciliations+ledgerTransactions+ledgerEntries+chipMovements gdy DEC-553, ROOT metadata i audit atomowo; bez intentu; FINAL_RECONCILED wg 64; CR08 fizyczny P/F"
+        "writes": "RECORD_COMMITTED: cashReconciliations+legalne istniejące skutki księgowe+ROOT i audyt; FINAL_RECONCILED wg 64; CR08 fizyczny P/F"
       }
     },
     {
@@ -2150,22 +2111,6 @@
         "preconditions": "dowód braku nierozliczonego skutku netto; nie CANCELLED przy UNKNOWN",
         "receipt": "INTENT_CANCELLED",
         "writes": "F wyłącznie jeśli rzeczywiste obowiązkowe brutto; terminal evidence+ROOT"
-      }
-    },
-    {
-      "formalClosurePaths": null,
-      "group": "command",
-      "id": "RECOVERY_AUTHORIZE",
-      "semanticAcceptance": "NOT_EVALUATED",
-      "structuralCoverage": "REQUEST_SHAPE",
-      "structuralEvidence": "test_structure.StructureTests.test_command_RECOVERY_AUTHORIZE",
-      "structuralResult": "PASS",
-      "writeBaseline": {
-        "classification": "R/B*",
-        "phase": "NON_PHYSICAL",
-        "preconditions": "RECOVERY_PENDING po restore, właściwy intent źródłowy, operator jawnie potwierdza, 62 §3",
-        "receipt": "INTENT_RECOVERY_AUTHORIZED",
-        "writes": "operationIntents intentRevision/status + ROOT; audit autoryzacji"
       }
     },
     {
@@ -2291,7 +2236,7 @@
       "writeBaseline": {
         "classification": "B/R*",
         "phase": "TRANSITION",
-        "preconditions": "STANDARD/TRANSFER 46, staging i ochrona, Web Lock, 39/44/61",
+        "preconditions": "STANDARD/TRANSFER, stabilna kopia, wspólny staging i ochrona, Web Lock, 39/44/61",
         "receipt": "RESTORE_COMPLETED",
         "writes": "przejście 1–5, krok 3 all19 atomowo i nowa generacja, krok 5 ROOT"
       }
@@ -2307,7 +2252,7 @@
       "writeBaseline": {
         "classification": "B/R*",
         "phase": "TRANSITION",
-        "preconditions": "ACTIVE READY/COMPLETED, zgodne kontrole, aktualna zewnętrzna kopia wg 30",
+        "preconditions": "ACTIVE READY/COMPLETED, zgodne kontrole, aktualne zweryfikowane kopie lokalna i zewnętrzna wg 30",
         "receipt": "TRANSFER_LOCKED",
         "writes": "1–5 ROOT/local+deviceTransfers PREPARING; następnie frozen artefakt"
       }
@@ -2371,7 +2316,7 @@
       "writeBaseline": {
         "classification": "B/R*",
         "phase": "TRANSITION",
-        "preconditions": "jawne przejęcie 31, rzeczywista kopia, ochrona i staging, Web Lock",
+        "preconditions": "jawne przejęcie 31, stabilna zewnętrzna kopia, ochrona i wspólny staging, Web Lock",
         "receipt": "EMERGENCY_TAKEOVER",
         "writes": "1–5 all19+ROOT/local+deviceTransfers; RECOVERY_PENDING"
       }
@@ -2387,7 +2332,7 @@
       "writeBaseline": {
         "classification": "B/R*",
         "phase": "PROCESS",
-        "preconditions": "rzeczywisty descriptor z katalogu, READY/COMPLETED, aktualna kopia i zgodny kod",
+        "preconditions": "rzeczywisty descriptor z katalogu, READY/COMPLETED, aktualne zweryfikowane kopie lokalna i zewnętrzna i zgodny kod",
         "receipt": "MIGRATION_COMPLETED / MIGRATION_FAILED",
         "writes": "binding+lock/start, versionchange+pełne porównanie+historia, final/failed wg 63"
       }
@@ -2446,8 +2391,8 @@
   },
   "decisionSummary": {
     "FAIL": 0,
-    "NOT_EVALUATED": 531,
-    "PARTIAL": 22,
+    "NOT_EVALUATED": 536,
+    "PARTIAL": 23,
     "PASS": 5
   },
   "decisions": [
@@ -3323,11 +3268,13 @@
       "decisionId": "DEC-086",
       "module": "MOD-BK",
       "proof": [],
-      "registryStatus": "APPROVED",
+      "registryStatus": "SUPERSEDED",
       "result": "NOT_EVALUATED",
       "rule": "Przypomnienia po rozliczeniu, korekcie, wypłacie i anulowaniu gry.",
       "source": "docs/09-project-decisions.md",
-      "supersededBy": []
+      "supersededBy": [
+        "DEC-560"
+      ]
     },
     {
       "decisionId": "DEC-087",
@@ -4219,24 +4166,26 @@
       "decisionId": "DEC-171",
       "module": "MOD-BK",
       "proof": [],
-      "registryStatus": "PARTIALLY_SUPERSEDED",
+      "registryStatus": "SUPERSEDED",
       "result": "NOT_EVALUATED",
       "rule": "PBKDF2-SHA256, domyślnie 600000, maksymalnie 2000000 iteracji.",
       "source": "docs/09-project-decisions.md",
       "supersededBy": [
-        "DEC-452"
+        "DEC-452",
+        "DEC-559"
       ]
     },
     {
       "decisionId": "DEC-172",
       "module": "MOD-BK",
       "proof": [],
-      "registryStatus": "PARTIALLY_SUPERSEDED",
+      "registryStatus": "SUPERSEDED",
       "result": "NOT_EVALUATED",
       "rule": "Minimum 12 znaków dla nowych kopii, bez zapisywania i resetowania hasła.",
       "source": "docs/09-project-decisions.md",
       "supersededBy": [
-        "DEC-452"
+        "DEC-452",
+        "DEC-559"
       ]
     },
     {
@@ -4338,11 +4287,13 @@
       "decisionId": "DEC-181",
       "module": "MOD-BK",
       "proof": [],
-      "registryStatus": "APPROVED",
+      "registryStatus": "SUPERSEDED",
       "result": "NOT_EVALUATED",
       "rule": "Zachowanie ID i planu, jawna autoryzacja wznowienia w nowej generacji.",
       "source": "docs/09-project-decisions.md",
-      "supersededBy": []
+      "supersededBy": [
+        "DEC-560"
+      ]
     },
     {
       "decisionId": "DEC-182",
@@ -6431,12 +6382,13 @@
       "decisionId": "DEC-380",
       "module": "MOD-BK",
       "proof": [],
-      "registryStatus": "PARTIALLY_SUPERSEDED",
+      "registryStatus": "SUPERSEDED",
       "result": "NOT_EVALUATED",
       "rule": "Uwierzytelnienie wszystkich pól nagłówka poza payload.",
       "source": "docs/09-project-decisions.md",
       "supersededBy": [
-        "DEC-452"
+        "DEC-452",
+        "DEC-559"
       ]
     },
     {
@@ -7259,18 +7211,14 @@
     {
       "decisionId": "DEC-452",
       "module": "MOD-BK",
-      "proof": [
-        {
-          "executedResult": "PASS",
-          "rule": "Dwie ścisłe obudowy; faktyczne AES-256-GCM potwierdza tag, rozmiar i odrzucenie zmiany szyfrogramu.",
-          "test": "test_capacity.CapacityTests.test_actual_aes_gcm_tag_envelope_size_and_authentication"
-        }
-      ],
-      "registryStatus": "APPROVED",
-      "result": "PARTIAL",
+      "proof": [],
+      "registryStatus": "SUPERSEDED",
+      "result": "NOT_EVALUATED",
       "rule": "NONE domyślny, PASSWORD opcjonalny AES-256-GCM.",
       "source": "docs/09-project-decisions.md",
-      "supersededBy": []
+      "supersededBy": [
+        "DEC-559"
+      ]
     },
     {
       "decisionId": "DEC-453",
@@ -7500,7 +7448,7 @@
       "proof": [
         {
           "executedResult": "PASS",
-          "rule": "Zachowano dokładnie 24 typy w 86 nazwach akcji i testy zgodności dyskryminatorów.",
+          "rule": "Zachowano dokładnie 24 typy w 85 nazwach akcji i testy zgodności dyskryminatorów.",
           "test": "test_structure.StructureTests.test_graph_and_source_inventories"
         }
       ],
@@ -7858,11 +7806,13 @@
       "decisionId": "DEC-508",
       "module": "MOD-QA",
       "proof": [],
-      "registryStatus": "APPROVED",
+      "registryStatus": "PARTIALLY_SUPERSEDED",
       "result": "NOT_EVALUATED",
       "rule": "Dostosowanie opisów testów do Home Edition i zachowanie testów opcjonalnego szyfrowania.",
       "source": "docs/09-project-decisions.md",
-      "supersededBy": []
+      "supersededBy": [
+        "DEC-559"
+      ]
     },
     {
       "decisionId": "DEC-509",
@@ -8004,11 +7954,13 @@
       "decisionId": "DEC-522",
       "module": "MOD-SET",
       "proof": [],
-      "registryStatus": "APPROVED",
+      "registryStatus": "SUPERSEDED",
       "result": "NOT_EVALUATED",
       "rule": "Obowiązkowe przypomnienia backupu bez trwałego wyłączenia.",
       "source": "docs/09-project-decisions.md",
-      "supersededBy": []
+      "supersededBy": [
+        "DEC-560"
+      ]
     },
     {
       "decisionId": "DEC-523",
@@ -8354,11 +8306,13 @@
           "test": "test_domain.DomainTests.test_cash_final_requires_a_real_new_observation_of_zero_difference"
         }
       ],
-      "registryStatus": "APPROVED",
+      "registryStatus": "PARTIALLY_SUPERSEDED",
       "result": "PARTIAL",
       "rule": "Wariant B: typowane potwierdzenie rzeczywistych pominiętych operacji kasowych w istniejącej cashReconciliations, bez fikcyjnego intentu, właściciela, czasu, wpłaty lub ponownego skutku fizycznego; wyłącznie legalne wzorce 13/19 i rzeczywiste dowody. Istniejąca CASH_MISMATCH_RESOLVED rozróżnia RECORD_COMMITTED (legalna rekonstrukcja ewidencyjna, blokada pozostaje) i FINAL_RECONCILED (ponowne pełne liczenie i rzeczywista różnica zero). Zachować DEC-542, zależności, CAS, receipt, audyt, zero tolerancji, bez nowego konta, tabeli, polecenia, nazwy akcji ani funkcjonalności.",
       "source": "docs/09-project-decisions.md",
-      "supersededBy": []
+      "supersededBy": [
+        "DEC-562"
+      ]
     },
     {
       "decisionId": "DEC-552",
@@ -8379,18 +8333,14 @@
     {
       "decisionId": "DEC-553",
       "module": null,
-      "proof": [
-        {
-          "executedResult": "PASS",
-          "rule": "Odrębne dowody brutto, pozycje CASH, kolory oraz kontekst identyfikują legalne częściowe dokupienie bez fikcyjnego intentu.",
-          "test": "test_funding.FundingTests.test_partial_rebuy_reconstruction_uses_both_in_and_out_entries"
-        }
-      ],
-      "registryStatus": "APPROVED",
-      "result": "PARTIAL",
+      "proof": [],
+      "registryStatus": "SUPERSEDED",
+      "result": "NOT_EVALUATED",
       "rule": "Wariant B – rekonstrukcja na podstawie rzeczywistych dowodów. Dopuszcza się ewidencyjną rekonstrukcję rzeczywiście wykonanego, pominiętego finansowania aktywnej gry bez istniejącego OperationIntent, wyłącznie na podstawie kompletnych, spójnych i zweryfikowanych dowodów oraz zgodnie z istniejącymi regułami finansowymi. Kompletny skuteczny FundingEvent zostaje utrwalony w istniejącym CashControlEvidenceBatch z jednoznacznym provenance rekonstrukcji. Standardowe finansowania i finansowania zrekonstruowane tworzą wspólną projekcję skutecznego finansowania aktywnej sesji, z globalną kontrolą unikalności i zakazem podwójnego rozliczenia. Rekonstrukcja wymaga atomowego zapisu wszystkich skutków księgowych, ruchów żetonów, dowodów, rewizji, audytu i receipt, z zachowaniem CAS, generation, idempotencji i preflight pojemności. Nie tworzy się fikcyjnego OperationIntent, fikcyjnej wcześniejszej rewizji gry ani nie powtarza się fizycznej operacji. Blokada pozostaje aktywna do wykonania wymaganych ponownych kontroli fizycznych i potwierdzenia zgodności zgodnie z obowiązującymi regułami. Jeżeli istnieje wcześniejszy OperationIntent, stosuje się standardowe recovery. Jeżeli dowody są niekompletne, sprzeczne lub nie pozwalają odtworzyć legalnego finansowania, rekonstrukcja jest niedopuszczalna. Bez nowych tabel, poleceń, akcji audytowych i rozszerzania funkcjonalności biznesowej. Zachować DEC-540, DEC-542, DEC-547 i DEC-551 oraz jawnie ujednolicić kontrakt DEC-546 w zakresie źródeł finansowania aktywnej sesji.",
       "source": "docs/09-project-decisions.md",
-      "supersededBy": []
+      "supersededBy": [
+        "DEC-562"
+      ]
     },
     {
       "decisionId": "DEC-554",
@@ -8427,15 +8377,9 @@
     {
       "decisionId": "DEC-556",
       "module": null,
-      "proof": [
-        {
-          "executedResult": "PASS",
-          "rule": "Zweryfikowano odmowę po usunięciu dowodu z przeliczonej kopii.",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_revalidation_rejects_evidence_removed_from_checksummed_backup"
-        }
-      ],
+      "proof": [],
       "registryStatus": "APPROVED",
-      "result": "PARTIAL",
+      "result": "NOT_EVALUATED",
       "rule": "Wariant B. Każdy dowód wymagany do ponownej walidacji zatwierdzonej operacji musi stanowić część trwałego modelu danych, być zapisany atomowo z operacją i zachować niezmienność zgodną z historią. Restart, backup w jednym pliku, restore i transfer urządzenia muszą umożliwiać pełną ponowną walidację bez ulotnego kontekstu poprzedniego procesu. Niezależny orakl testowy nie stanowi źródła danych produkcyjnych. Brak wymaganego dowodu oznacza odmowę i zachowanie obowiązujących blokad. Uwzględnić DEC-547 i DEC-555. Bez nowych tabel, poleceń, akcji audytowych i rozszerzania funkcjonalności biznesowej.",
       "source": "docs/09-project-decisions.md",
       "supersededBy": []
@@ -8443,198 +8387,127 @@
     {
       "decisionId": "DEC-557",
       "module": null,
-      "proof": [
-        {
-          "executedResult": "PASS",
-          "rule": "Utrwalone powiązanie o poprawnym kształcie i z istniejącą referencją nie rozstrzyga wiarygodności.",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec557_valid_shape_and_existing_reference_cannot_authorize_funding"
-        }
-      ],
-      "registryStatus": "APPROVED",
-      "result": "PARTIAL",
+      "proof": [],
+      "registryStatus": "SUPERSEDED",
+      "result": "NOT_EVALUATED",
       "rule": "Wariant B. Każdy fakt wykorzystany do rekonstrukcji finansowania zgodnie z DEC-553 musi posiadać trwałe, zweryfikowane powiązanie z dowodem rzeczywistego zdarzenia. Wymagane są identyfikacja źródła dowodu, zakres jego obowiązywania, powiązanie z finansowaniem oraz kontrola ponownego użycia w zachowanej gałęzi historii. Sam nowy UUID, zgodność kwoty, czas wprowadzenia rekordu, niezweryfikowana deklaracja operatora ani zgodność końcowego salda nie stanowią wystarczającego dowodu. Jeżeli nie istnieje wiarygodna podstawa dowodowa, rekonstrukcja jest niedopuszczalna. Zapis poświadczenia nie tworzy sam w sobie dowodu rzeczywistego zdarzenia. Zachować DEC-553, DEC-554 i DEC-556 oraz istniejące zasady recovery.",
       "source": "docs/09-project-decisions.md",
-      "supersededBy": []
+      "supersededBy": [
+        "DEC-562"
+      ]
     },
     {
       "decisionId": "DEC-558",
       "module": null,
+      "proof": [],
+      "registryStatus": "APPROVED",
+      "result": "NOT_EVALUATED",
+      "rule": "Wariant B. Każda nieplanowana wymiana żetonów dopuszczona podczas recovery musi posiadać trwałe powiązanie wszystkich obserwowanych faktów należących do tej konkretnej wymiany. Zachować zgodność wartości każdej wymiany, właściciela, wersji zestawu żetonów, sesji i obserwacji fizycznych. Grupowanie nie może być generowane retrospektywnie na podstawie matematycznego dopasowania kwot. Przy niewystarczającym dowodzie zachować recovery i wymagane blokady. Zachować DEC-111, DEC-113, DEC-534, DEC-550 i DEC-556.",
+      "source": "docs/09-project-decisions.md",
+      "supersededBy": []
+    },
+    {
+      "decisionId": "DEC-559",
+      "module": null,
       "proof": [
         {
           "executedResult": "PASS",
-          "rule": "Dwie wcześniej zapisane granice i ich przypisania przeszły pełny standardowy cykl po restarcie.",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_retained_boundaries_admit_two_exchanges_through_cold_restore"
+          "rule": "Próba konsolidacji ARCH-SIMPLIFY-03. Pełny przebieg ARCH-SIMPLIFY-04 oczekuje.",
+          "test": "test_arch_simplify_03.ArchitectureTests.test_dec559_only_none_and_no_legacy_adapter"
         }
       ],
       "registryStatus": "APPROVED",
       "result": "PARTIAL",
-      "rule": "Wariant B. Każda nieplanowana wymiana żetonów dopuszczona podczas recovery musi posiadać trwałe powiązanie wszystkich obserwowanych faktów należących do tej konkretnej wymiany. Zachować zgodność wartości każdej wymiany, właściciela, wersji zestawu żetonów, sesji i obserwacji fizycznych. Grupowanie nie może być generowane retrospektywnie na podstawie matematycznego dopasowania kwot. Przy niewystarczającym dowodzie zachować recovery i wymagane blokady. Zachować DEC-111, DEC-113, DEC-534, DEC-550 i DEC-556.",
+      "rule": "Wariant B. Jedynym formatem odtwarzalnym jest ścisły JSON NONE z SHA-256 dokładnych bajtów UTF-8 payloadu HomeSnapshotV1. Bez aktywnego PASSWORD, AES-GCM, PBKDF2 i kompresji. Zachować ścisły walidator, limity, osobny TEST/PROD i DEC-555.",
+      "source": "docs/09-project-decisions.md",
+      "supersededBy": []
+    },
+    {
+      "decisionId": "DEC-560",
+      "module": null,
+      "proof": [
+        {
+          "executedResult": "PASS",
+          "rule": "Próba konsolidacji ARCH-SIMPLIFY-03. Pełny przebieg ARCH-SIMPLIFY-04 oczekuje.",
+          "test": "test_arch_simplify_03.ArchitectureTests.test_dec560_all_twelve_event_policies_and_no_reminder_setting"
+        }
+      ],
+      "registryStatus": "APPROVED",
+      "result": "PARTIAL",
+      "rule": "Wariant B. Kopia operacyjna jest dopuszczalna wyłącznie w stabilnym stanie. Obowiązuje ostateczna tabela dwunastu zdarzeń w dokumencie 77, z retencją 5+5, readback przed rotacją, bez harmonogramów, przypomnień i dodatkowej interakcji podczas gry. Niepowodzenie kopii nie cofa zatwierdzonej operacji finansowej.",
+      "source": "docs/09-project-decisions.md",
+      "supersededBy": []
+    },
+    {
+      "decisionId": "DEC-561",
+      "module": null,
+      "proof": [
+        {
+          "executedResult": "PASS",
+          "rule": "Próba konsolidacji ARCH-SIMPLIFY-03. Pełny przebieg ARCH-SIMPLIFY-04 oczekuje.",
+          "test": "test_arch_simplify_03.ArchitectureTests.test_dec561_standard_and_transfer_share_the_same_fail_closed_import"
+        }
+      ],
+      "registryStatus": "APPROVED",
+      "result": "PARTIAL",
+      "rule": "Wariant B. STANDARD, TRANSFER i EMERGENCY współdzielą staging i koordynator importu. Zachować odrębne warunki autoryzacji, RETIRED, ROOT/LOCAL, generację, authorityEpoch, CAS, Web Locks, receipt, ochronę poprzedniej gałęzi i obowiązkowe kontrole fizyczne.",
+      "source": "docs/09-project-decisions.md",
+      "supersededBy": []
+    },
+    {
+      "decisionId": "DEC-562",
+      "module": null,
+      "proof": [
+        {
+          "executedResult": "PASS",
+          "rule": "Próba konsolidacji ARCH-SIMPLIFY-03. Pełny przebieg ARCH-SIMPLIFY-04 oczekuje.",
+          "test": "test_arch_simplify_03.ArchitectureTests.test_dec562_rejects_reconstruction_shapes_and_new_funding_from_cash_control"
+        }
+      ],
+      "registryStatus": "APPROVED",
+      "result": "PARTIAL",
+      "rule": "Wariant B. Zastąpić DEC-553. Wyeliminować nowe rekonstruowane finansowanie bez wcześniejszego trwałego OperationIntent. Uzgodnić DEC-551 i DEC-557 z zakazem, zachowując legalne korekty istniejącego finansowania oraz DEC-554, DEC-556 i DEC-558. Nierozliczone operacje odzyskiwać z lokalnej bazy. Nie tworzyć fikcyjnych danych ani migracji niewdrożonych kształtów.",
+      "source": "docs/09-project-decisions.md",
+      "supersededBy": []
+    },
+    {
+      "decisionId": "DEC-563",
+      "module": null,
+      "proof": [
+        {
+          "executedResult": "PASS",
+          "rule": "Próba konsolidacji ARCH-SIMPLIFY-03. Pełny przebieg ARCH-SIMPLIFY-04 oczekuje.",
+          "test": "test_arch_simplify_03.ArchitectureTests.test_dec563_emergency_requires_real_confirmation_and_keeps_finances_locked"
+        }
+      ],
+      "registryStatus": "APPROVED",
+      "result": "PARTIAL",
+      "rule": "Wariant B. Zachować trwałą blokadę finansów po utracie danych do pełnego uzgodnienia rzeczywistych zobowiązań. Brak nowego rozliczania spornych roszczeń, fikcyjnych operacji i automatycznego zerowania sald.",
+      "source": "docs/09-project-decisions.md",
+      "supersededBy": []
+    },
+    {
+      "decisionId": "DEC-564",
+      "module": null,
+      "proof": [
+        {
+          "executedResult": "PASS",
+          "rule": "Próba konsolidacji ARCH-SIMPLIFY-03. Pełny przebieg ARCH-SIMPLIFY-04 oczekuje.",
+          "test": "test_arch_simplify_03.ArchitectureTests.test_dec564_diagnostic_is_typed_but_restore_rejects_it"
+        }
+      ],
+      "registryStatus": "APPROVED",
+      "result": "PARTIAL",
+      "rule": "Wariant B. Eksport diagnostyczny jest osobnym artefaktem. Nie stanowi kopii operacyjnej i nie jest dopuszczalnym wejściem restore.",
       "source": "docs/09-project-decisions.md",
       "supersededBy": []
     }
   ],
-  "durableContracts": {
-    "baselineCases": 659,
-    "baselineCommit": "ba93136bc9460ed696a2814077060d2fee99b803",
-    "coverage": {
-      "DBI-12": "PARTIAL",
-      "DBI-24": "PARTIAL",
-      "V2": "PARTIAL",
-      "V3": "PARTIAL",
-      "V4": "PARTIAL",
-      "V5": "PARTIAL",
-      "V6": "PARTIAL"
-    },
-    "execution": "PASS",
-    "findings": {
-      "B03": "TRUST_POLICY_REQUIRES_OWNER_APPROVAL",
-      "B04": "EXISTING_UNIQUE_ALLOCATIONS_ONLY",
-      "B05": "RETAINED_POSTED_GROUPS_VALIDATED_IN_MODEL",
-      "B06": "OPEN"
-    },
-    "gaps": {
-      "GAP-001": "OPEN",
-      "GAP-002": "OPEN",
-      "GAP-003": "OPEN",
-      "GAP-011": "OPEN"
-    },
-    "mainApproval": "f450589e38cded0d6207e018f398998b6d8537fc",
-    "report": "docs/75-final-05-r14d-durable-contracts.md",
-    "scope": "FINAL-05-R1.4D",
-    "tests": {
-      "DEC-556": [
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_revalidation_rejects_evidence_removed_from_checksummed_backup"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_transfer_checks_frozen_source_and_installs_only_pending_authority"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_restore_preserves_a_valid_but_differently_renamed_boundary"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_transfer_and_standard_restore_are_disjoint"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_observation_and_terminal_effects_are_atomic_in_fault_probe"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_preflight_counts_boundary_fields_in_snapshot_and_envelopes"
-        }
-      ],
-      "DEC-557": [
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec557_strict_reference_and_locator_shape"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec557_valid_shape_and_existing_reference_cannot_authorize_funding"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec557_requires_full_scope_real_reference_and_unique_source_across_generations"
-        }
-      ],
-      "DEC-558": [
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_observation_and_resolution_contracts_are_strict"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_retained_boundaries_admit_two_exchanges_through_cold_restore"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_rejects_retroactive_groups_even_if_postings_balance"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_refuses_missing_duplicate_unowned_and_crossed_membership"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_reverification_must_preserve_physical_groups_as_well_as_totals"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_cancelled_exchange_still_requires_a_group_for_compensated_facts"
-        }
-      ]
-    },
-    "writeContractDeltas": {
-      "CASH_CONTROL_RESOLVE/RECORD_COMMITTED": {
-        "atomic": [
-          "cashReconciliations.resolutionEvidence",
-          "ledgerTransactions",
-          "ledgerEntries",
-          "chipMovements",
-          "metadata",
-          "auditEvents/receipt"
-        ],
-        "condition": "BLOCKED_FOR_RECONSTRUCTION_UNTIL_TRUST_APPROVED",
-        "read": [
-          "ROOT",
-          "cashReconciliations",
-          "operationIntents",
-          "fundingSources",
-          "ledger",
-          "chipMovements"
-        ]
-      },
-      "INTENT_COMMIT/INTENT_CANCEL/RECOVERY_RESOLVE": {
-        "atomic": [
-          "operationIntents.resolutionEvidence",
-          "applicable ledgerTransactions/ledgerEntries",
-          "applicable chipMovements",
-          "metadata",
-          "auditEvents/receipt"
-        ],
-        "read": [
-          "ROOT",
-          "operationIntents/retained selected observations",
-          "ledger",
-          "chipMovements"
-        ]
-      },
-      "INTENT_CONFIRM/RECOVERY_OBSERVE/RECOVERY_STEP_CONFIRM": {
-        "atomic": [
-          "operationIntents.observations_or_recoveryStep.observations",
-          "metadata",
-          "auditEvents/receipt"
-        ],
-        "read": [
-          "ROOT",
-          "operationIntents",
-          "applicablePhysicalPlan"
-        ]
-      },
-      "RESTORE/STANDARD_OR_TRANSFER": {
-        "atomic": [
-          "all 19 snapshot tables at MAIN_COMMITTED",
-          "ROOT/RESTORE_COMPLETED receipt"
-        ],
-        "followup": "Separate LOCAL and FINAL stages, mandatory cash and chip checks before activation",
-        "read": [
-          "checked full HomeSnapshotV1",
-          "protected target",
-          "ROOT/LOCAL binding"
-        ]
-      }
-    }
-  },
   "final05": "OPEN",
   "g1": "BLOCKED",
   "gaps": [
     {
-      "assessment": "R1.4D formalizuje trwałe powiązania i odtwarza zapisane grupy B05. Polityka wiarygodności B03 nadal wymaga decyzji właściciela. B06 i pełne pokrycie pozostają OPEN.",
+      "assessment": "ARCH-SIMPLIFY-03 stosuje DEC-562 i stabilne obrazy. B06, lokalny recovery i pełne pokrycie importu pozostają do weryfikacji ARCH-SIMPLIFY-04.",
       "id": "GAP-001",
       "status": "OPEN"
     },
@@ -8644,7 +8517,7 @@
       "status": "OPEN"
     },
     {
-      "assessment": "Sprawdzono checksum dokładnego payloadu i testową obudowę AES-GCM. Pozostałe zachowane domeny hashy i wektory nie zostały ocenione.",
+      "assessment": "Aktywna obudowa NONE. Sprawdzono checksum dokładnego payloadu, pozostałe domeny i wektory pozostają otwarte.",
       "id": "GAP-003",
       "status": "OPEN"
     },
@@ -8664,12 +8537,12 @@
       "status": "OPEN"
     },
     {
-      "assessment": "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 558 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
+      "assessment": "Opublikowano dowody dla wybranych reguł i indywidualne wpisy 564 decyzji. Nie potwierdzono semantycznego mapowania wszystkich.",
       "id": "GAP-007",
       "status": "OPEN"
     },
     {
-      "assessment": "Potwierdzono 596 ID, 28 wariantów i 621 historycznych ID. Dowody modelowe nie obejmują całego katalogu.",
+      "assessment": "Potwierdzono 589 ID, 25 wariantów i 621 historycznych ID. Dowody modelowe nie obejmują całego katalogu.",
       "id": "GAP-008",
       "status": "OPEN"
     },
@@ -10466,56 +10339,6 @@
       },
       {
         "id": "TR31",
-        "status": "NOT_EVALUATED",
-        "variants": []
-      },
-      {
-        "id": "TR32",
-        "status": "NOT_EVALUATED",
-        "variants": [
-          {
-            "id": "DR06",
-            "status": "NOT_EVALUATED"
-          }
-        ]
-      },
-      {
-        "id": "TR33",
-        "status": "NOT_EVALUATED",
-        "variants": [
-          {
-            "id": "DR07",
-            "status": "NOT_EVALUATED"
-          }
-        ]
-      },
-      {
-        "id": "TR34",
-        "status": "NOT_EVALUATED",
-        "variants": []
-      },
-      {
-        "id": "TR35",
-        "status": "NOT_EVALUATED",
-        "variants": [
-          {
-            "id": "DR08",
-            "status": "NOT_EVALUATED"
-          }
-        ]
-      },
-      {
-        "id": "TR36",
-        "status": "NOT_EVALUATED",
-        "variants": []
-      },
-      {
-        "id": "TR37",
-        "status": "NOT_EVALUATED",
-        "variants": []
-      },
-      {
-        "id": "TR38",
         "status": "NOT_EVALUATED",
         "variants": []
       },
@@ -12737,6 +12560,38 @@
   "testExecution": [
     {
       "status": "PASS",
+      "test": "test_arch_simplify_03.ArchitectureTests.test_dec559_only_none_and_no_legacy_adapter"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_03.ArchitectureTests.test_dec560_all_twelve_event_policies_and_no_reminder_setting"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_03.ArchitectureTests.test_dec560_failed_backup_cannot_reverse_a_committed_financial_effect"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_03.ArchitectureTests.test_dec560_local_recovery_survives_but_never_enters_operational_backup"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_03.ArchitectureTests.test_dec561_standard_and_transfer_share_the_same_fail_closed_import"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_03.ArchitectureTests.test_dec562_rejects_reconstruction_shapes_and_new_funding_from_cash_control"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_03.ArchitectureTests.test_dec563_emergency_requires_real_confirmation_and_keeps_finances_locked"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_03.ArchitectureTests.test_dec564_diagnostic_is_typed_but_restore_rejects_it"
+    },
+    {
+      "status": "PASS",
       "test": "test_atomicity.AtomicityTests.test_after_confirmation_faults_aborts_all_ledger_chip_audit_receipt_rows"
     },
     {
@@ -12757,7 +12612,7 @@
     },
     {
       "status": "PASS",
-      "test": "test_atomicity.AtomicityTests.test_restore_generation_requires_new_authority_for_existing_intent"
+      "test": "test_atomicity.AtomicityTests.test_pending_intent_blocks_generation_replacement"
     },
     {
       "status": "PASS",
@@ -12777,10 +12632,6 @@
     },
     {
       "status": "PASS",
-      "test": "test_capacity.CapacityTests.test_actual_aes_gcm_tag_envelope_size_and_authentication"
-    },
-    {
-      "status": "PASS",
       "test": "test_capacity.CapacityTests.test_actual_payload_checksum_and_outer_prefix_whitespace"
     },
     {
@@ -12797,10 +12648,6 @@
     },
     {
       "status": "PASS",
-      "test": "test_capacity.CapacityTests.test_exact_password_boundaries_and_original_none_import"
-    },
-    {
-      "status": "PASS",
       "test": "test_capacity.CapacityTests.test_exact_record_boundary_using_real_serialization"
     },
     {
@@ -12810,6 +12657,10 @@
     {
       "status": "PASS",
       "test": "test_capacity.CapacityTests.test_json_stringify_differential_against_node"
+    },
+    {
+      "status": "PASS",
+      "test": "test_capacity.CapacityTests.test_none_backup_uses_full_file_limit"
     },
     {
       "status": "PASS",
@@ -12853,7 +12704,7 @@
     },
     {
       "status": "PASS",
-      "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+      "test": "test_continuation.ClosureTests.test_multiple_keep_include_originals_without_closing_intent"
     },
     {
       "status": "PASS",
@@ -12926,34 +12777,6 @@
     {
       "status": "PASS",
       "test": "test_funding.FundingTests.test_financial_identity_uses_exact_large_integer_intermediates"
-    },
-    {
-      "status": "PASS",
-      "test": "test_funding.FundingTests.test_funding_closure_applies_to_original_and_reconstructed_exactly_once"
-    },
-    {
-      "status": "PASS",
-      "test": "test_funding.FundingTests.test_partial_rebuy_reconstruction_uses_both_in_and_out_entries"
-    },
-    {
-      "status": "PASS",
-      "test": "test_funding.FundingTests.test_reconstruct_bijection_and_no_fictional_intent"
-    },
-    {
-      "status": "PASS",
-      "test": "test_funding.FundingTests.test_rejects_equal_net_cash_using_unproven_gross_or_identity"
-    },
-    {
-      "status": "PASS",
-      "test": "test_funding.FundingTests.test_rejects_repeated_reconstruction_by_funding_fact_entry_and_physical_identity"
-    },
-    {
-      "status": "PASS",
-      "test": "test_funding.FundingTests.test_retained_batch_identity_and_snapshot_copies_are_checked_separately"
-    },
-    {
-      "status": "PASS",
-      "test": "test_funding.FundingTests.test_wrong_owner_and_same_value_different_color_fail"
     },
     {
       "status": "PASS",
@@ -13309,10 +13132,6 @@
     },
     {
       "status": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_RECOVERY_AUTHORIZED"
-    },
-    {
-      "status": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_RECOVERY_REQUIRED"
     },
     {
@@ -13597,10 +13416,6 @@
     },
     {
       "status": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_Ciphertext"
-    },
-    {
-      "status": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_ColorDefinition"
     },
     {
@@ -13713,10 +13528,6 @@
     },
     {
       "status": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_FundingBinding"
-    },
-    {
-      "status": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_FundingClosure"
     },
     {
@@ -13726,14 +13537,6 @@
     {
       "status": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_FundingEvent"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_FundingFactSource"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_FundingProof"
     },
     {
       "status": "PASS",
@@ -13778,10 +13581,6 @@
     {
       "status": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_HomeSnapshotV1"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_IV"
     },
     {
       "status": "PASS",
@@ -14054,10 +13853,6 @@
     {
       "status": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_SafetyLock"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_Salt"
     },
     {
       "status": "PASS",
@@ -14521,14 +14316,6 @@
     },
     {
       "status": "PASS",
-      "test": "test_r14_history.HistoryTests.test_cross_generation_recovery_requires_authorization_and_revalidation"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14_history.HistoryTests.test_existing_intent_fact_cannot_be_reconstructed_as_new_funding"
-    },
-    {
-      "status": "PASS",
       "test": "test_r14_history.HistoryTests.test_mixed_correction_compares_record_only_and_physical_parts_same_commit"
     },
     {
@@ -14537,19 +14324,7 @@
     },
     {
       "status": "PASS",
-      "test": "test_r14_history.HistoryTests.test_reconstruction_rejects_plausible_but_unrelated_cash_entry"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14_history.HistoryTests.test_recorded_reconstruction_cross_checks_proof_audit_and_roster"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14_history.HistoryTests.test_recorded_reconstruction_rejects_relabelled_fact_with_same_net_cash"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14_history.HistoryTests.test_refund_reconstructed_remainder_and_keep_original_in_one_commit"
+      "test": "test_r14_history.HistoryTests.test_refund_original_remainder_and_keep_other_in_one_commit"
     },
     {
       "status": "PASS",
@@ -14569,14 +14344,6 @@
     },
     {
       "status": "PASS",
-      "test": "test_r14a_blockers.BlockerTests.test_b03_explicit_prior_intent_evidence_disambiguates"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14a_blockers.BlockerTests.test_b03_same_records_can_describe_repeat_or_distinct_physical_facts"
-    },
-    {
-      "status": "PASS",
       "test": "test_r14a_blockers.BlockerTests.test_b04_existing_exclusive_transactions_make_the_split_unique"
     },
     {
@@ -14590,18 +14357,6 @@
     {
       "status": "PASS",
       "test": "test_r14a_blockers.BlockerTests.test_b05_identical_movements_allow_valid_and_invalid_exchange_histories"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14b_guards.BlockerGuardTests.test_b03_denial_leaves_control_lock_projections_and_receipts_untouched"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14b_guards.BlockerGuardTests.test_b03_refuses_reconstructed_duplicate_across_retained_generations"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14b_guards.BlockerGuardTests.test_b03_requires_independently_keyed_facts_even_with_valid_postings"
     },
     {
       "status": "PASS",
@@ -14638,10 +14393,6 @@
     {
       "status": "PASS",
       "test": "test_r14b_guards.BlockerGuardTests.test_b05_unbound_in_game_adjustment_cannot_be_used_as_accounting_only"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14c_lifecycle.LifecycleTests.test_b03_oracle_accepts_but_restart_and_restore_have_no_physical_identity"
     },
     {
       "status": "PASS",
@@ -14689,18 +14440,6 @@
     },
     {
       "status": "PASS",
-      "test": "test_r14d_durable_contracts.DurableContractTests.test_dec557_requires_full_scope_real_reference_and_unique_source_across_generations"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14d_durable_contracts.DurableContractTests.test_dec557_strict_reference_and_locator_shape"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14d_durable_contracts.DurableContractTests.test_dec557_valid_shape_and_existing_reference_cannot_authorize_funding"
-    },
-    {
-      "status": "PASS",
       "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_cancelled_exchange_still_requires_a_group_for_compensated_facts"
     },
     {
@@ -14718,10 +14457,6 @@
     {
       "status": "PASS",
       "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_retained_boundaries_admit_two_exchanges_through_cold_restore"
-    },
-    {
-      "status": "PASS",
-      "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_reverification_must_preserve_physical_groups_as_well_as_totals"
     },
     {
       "status": "PASS",
@@ -14954,10 +14689,6 @@
     {
       "status": "PASS",
       "test": "test_structure.StructureTests.test_audit_INTENT_PREPARED"
-    },
-    {
-      "status": "PASS",
-      "test": "test_structure.StructureTests.test_audit_INTENT_RECOVERY_AUTHORIZED"
     },
     {
       "status": "PASS",
@@ -15273,10 +15004,6 @@
     },
     {
       "status": "PASS",
-      "test": "test_structure.StructureTests.test_command_RECOVERY_AUTHORIZE"
-    },
-    {
-      "status": "PASS",
       "test": "test_structure.StructureTests.test_command_RECOVERY_OBSERVE"
     },
     {
@@ -15353,7 +15080,7 @@
     },
     {
       "status": "PASS",
-      "test": "test_structure.StructureTests.test_reconstructed_buyin_has_no_allocation_and_does_not_own_receipt"
+      "test": "test_structure.StructureTests.test_reconstructed_buyin_is_not_an_active_audit_variant"
     },
     {
       "status": "PASS",
@@ -15443,7 +15170,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 676
+    "PASS": 652
   },
   "versionGates": {
     "AuditEventV1": {

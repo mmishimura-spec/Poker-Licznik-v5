@@ -10,62 +10,31 @@ from closures import closure_errors
 from effect_proofs import residual_funding_errors
 from finance import entries_by_transaction
 from recovery_history import recovery_history_errors, restore_funding_witness_errors, settlement_recovery_errors
-from retained_funding import funding_history_errors, funding_projection_errors, retained_proof_errors
+from retained_funding import funding_history_errors, funding_projection_errors
 from settlements import same_batch
 from schemas import DEFS
 from test_continuation import (event, history, removal, close, FIRST, SECOND, SESSION_REF,
                                CASH as CLOSURE_CASH, INTENT as CLOSURE_INTENT, PLAYER as CLOSURE_PLAYER,
                                SESSION as CLOSURE_SESSION, TX as CLOSURE_TX)
 from test_domain import minimal_database
-from test_funding import fixture, ident
+from test_funding import funding_example, ident
 from test_r13_finance import index, terminal_fixture, move, SESSION, INTENT, PLAYER1, BLUE, RED, POOL, RES1, tx
 from test_structure import H, TS, synthesize
 
 
-def reconstruction():
-    control_id, batch, _, accounts, entries, transactions, movements = fixture()
-    item = batch["fundingEvents"][0]
-    proof = batch["fundingProofs"][0]
-    marker = event("CASH_MISMATCH_RESOLVED", 3, {"stage": "RECORD_COMMITTED", "batchId": batch["batchId"],
-                   "controlId": control_id}, receipt_phase="NON_PHYSICAL")
-    issue = event("REBUY_COMMITTED", 3, {
-        "source": "CASH", "session": {"sessionId": proof["sessionId"], "gameId": SESSION_REF["gameId"], "gameNumber": 1},
-        "playerId": item["playerId"], "fundingId": item["fundingId"],
-        "ledger": {"transactionIds": item["transactionIds"]}, "chips": {"movementIds": item["movementIds"]},
-    }, player=item["playerId"], sequence=1)
-    issue.update(sessionId=proof["sessionId"], dataGenerationId=batch["dataGenerationId"])
-    marker["dataGenerationId"] = batch["dataGenerationId"]
-    joined = event("SESSION_PLAYER_ADDED", 1, {
-        "session": issue["payload"]["session"], "playerId": item["playerId"], "participantId": proof["participantId"],
-    })
-    for row in (*transactions.values(), *movements.values()):
-        row.update(sessionId=proof["sessionId"], businessRevision=3, operationIntentId=None)
-    data = {"auditEvents": [joined, marker, issue], "operationIntents": [],
-            "cashReconciliations": [{"id": control_id, "resolutionEvidence": [batch]}]}
-    idx = index(data)
-    idx.update(accounts=accounts, ledgerEntries=entries, ledgerTransactions=transactions, chipMovements=movements)
-    return data, idx, batch
 
 
-def recovery_witness():
-    origin, generation = ident(660), ident(661)
-    observation = {"observationId": ident(710), "dataGenerationId": origin, "technicalRevision": 1,
-                   "confirmedByOperator": True, "effect": "PARTIAL", "cashInCents": 10, "cashOutCents": 0,
-                   "cashMovements": [{"direction": "CASH_IN", "amountCents": 10, "playerId": PLAYER1, "fundingId": ident(919)}],
-                   "chipMovements": []}
-    confirmed = {**deepcopy(observation), "observationId": ident(711), "dataGenerationId": generation, "technicalRevision": 4}
-    select = {"scope": {"kind": "ORIGINAL", "intentId": INTENT}, "observationId": observation["observationId"]}
-    intent = {"id": INTENT, "dataGenerationId": origin, "planHash": H, "status": "RESOLVED_PARTIAL",
-              "observations": [observation, confirmed],
-              "recoverySteps": [], "selectedObservations": [select]}
-    restore = event("RESTORE_COMPLETED", 2, {"transitionStage": "MAIN_COMMITTED"})
-    authorization = event("INTENT_RECOVERY_AUTHORIZED", 3, {"intentId": INTENT, "previousGenerationId": origin,
-                          "newGenerationId": generation, "planHash": H}, intent=INTENT, receipt_phase="NON_PHYSICAL")
-    terminal = event("INTENT_RESOLVED_PARTIAL", 5, {"intentId": INTENT}, intent=INTENT, receipt_phase="FINAL")
-    for item in (restore, authorization, terminal):
-        item["dataGenerationId"] = generation
-    data = {"auditEvents": [restore, authorization, terminal], "operationIntents": [intent]}
-    return data, intent, authorization, confirmed
+
+
+def original_funding_history():
+    from test_r14c_lifecycle import b04_images
+
+    _, data, _, _ = b04_images()
+    intent = data["operationIntents"][0]
+    # One reserve funding before the later settlement/removal scenarios.
+    data["operationIntents"] = [intent]
+    data["auditEvents"] = [event for event in data["auditEvents"] if event["technicalRevision"] <= 3]
+    return data, index(data), intent["terminalFundingEvents"][0]
 
 
 def restore_images(data=None, local=None):
@@ -91,9 +60,14 @@ def restore_images(data=None, local=None):
                   "reason": "RESTORE", "restoreId": transition, "backupId": source["backupId"], "checksum": digest,
                   "newGenerationId": generation,
               }}
+    prior_snapshot = {**source, "backupId": ident(813)}
+    prior_backup = none_envelope(compact(prior_snapshot))
+    protected = {key: prior_snapshot[key] for key in ("backupId", "databaseId", "sourceInstallationId", "dataGenerationId",
+                                                       "environment", "schemaVersion", "businessRevision", "recoveryRevision")}
+    protected["checksum"] = prior_backup["checksum"]
     binding = {**synthesize(DEFS["TransitionBinding"]), "kind": "RESTORE", "transitionId": transition,
                "from": start, "to": target, "sourceBackupId": source["backupId"], "frozenChecksum": digest,
-               "acceptedLocalRevision": None, "protectedBranch": None}
+               "acceptedLocalRevision": None, "protectedBranch": protected}
     root.update(target)
     root.update(transition={"phase": "MAIN_COMMITTED", "binding": binding}, recoveryRevision=recovery, technicalRevision=technical,
                 writerFencingToken=0, lease=None, lastRestoreId=transition)
@@ -101,7 +75,7 @@ def restore_images(data=None, local=None):
     local["transition"] = binding
     audit = event("RESTORE_COMPLETED", technical, {
         "restoreId": transition, "transitionId": transition, "sourceBackupId": source["backupId"], "checksum": digest,
-        "previousGenerationId": start["dataGenerationId"], "previousBranchBackupId": None, "newGenerationId": generation,
+        "previousGenerationId": start["dataGenerationId"], "previousBranchBackupId": protected["backupId"], "newGenerationId": generation,
         "transitionStage": "MAIN_COMMITTED",
     }, player=None)
     receipt = {**synthesize(DEFS["MainTransitionReceipt"]), "commandId": binding["commandId"],
@@ -122,46 +96,13 @@ class HistoryTests(unittest.TestCase):
     def assertRule(self, errors, name):
         self.assertTrue(any(name in row for row in errors), name)
 
-    def test_recorded_reconstruction_cross_checks_proof_audit_and_roster(self):
-        data, idx, batch = reconstruction()
-        self.assertEqual(list(funding_history_errors(data, idx)), [])
-        batch["fundingProofs"][0]["participantId"] = ident(900)
-        self.assertRule(list(funding_history_errors(data, idx)), "funding_proof_participant_history")
-        data["auditEvents"][1]["receipt"] = None
-        self.assertRule(list(funding_history_errors(data, idx)), "funding_reconstructed_commit")
 
-    def test_recorded_reconstruction_rejects_relabelled_fact_with_same_net_cash(self):
-        _, idx, batch = reconstruction()
-        self.assertEqual(list(retained_proof_errors(batch, idx)), [])
-        proof = batch["fundingProofs"][0]
-        proof["returnedFactIds"] = proof["receivedFactIds"]
-        self.assertRule(list(retained_proof_errors(batch, idx)), "funding_proof_fact")
-        self.assertRule(list(retained_proof_errors(batch, idx)), "funding_proof_gross_or_chip_projection")
 
-    def test_reconstruction_rejects_plausible_but_unrelated_cash_entry(self):
-        _, idx, batch = reconstruction()
-        target = batch["assignments"][0]["entryId"]
-        idx["ledgerEntries"][target]["transactionId"] = ident(920)
-        self.assertRule(list(retained_proof_errors(batch, idx)), "funding_fact_booking")
-        batch["operationIntentId"] = ident(921)
-        self.assertRule(list(retained_proof_errors(batch, idx)), "reconstruction_illegal_batch")
 
     def test_original_funding_has_one_terminal_receipt_and_frozen_funding_id(self):
-        data, idx, batch = reconstruction()
-        funding = batch["fundingEvents"][0]
-        funding.update(provenance={"kind": "ORIGINAL"}, operationIntentId=INTENT, confirmedAt=TS)
-        participant = batch["fundingProofs"][0]["participantId"]
-        intent = {"id": INTENT, "sessionId": batch["fundingSessionId"], "status": "COMMITTED", "operationType": "REBUY",
-                  "terminalFundingEvents": [funding], "committedTransactionIds": funding["transactionIds"],
-                  "committedMovementIds": funding["movementIds"], "payload": {
-                      "fundingId": funding["fundingId"], "participantId": participant, "source": "CASH"}}
-        data["operationIntents"] = [intent]
-        data["cashReconciliations"].clear()
+        data, idx, funding = original_funding_history()
+        intent = data["operationIntents"][0]
         issue = data["auditEvents"][-1]
-        issue["operationIntentId"] = INTENT
-        for row in (*idx["ledgerTransactions"].values(), *idx["chipMovements"].values()):
-            row["operationIntentId"] = INTENT
-        data["auditEvents"][1] = event("INTENT_COMMITTED", 3, {"intentId": INTENT}, intent=INTENT, receipt_phase="FINAL")
         self.assertEqual(list(funding_history_errors(data, idx)), [])
         intent["payload"]["fundingId"] = ident(930)
         self.assertRule(list(funding_history_errors(data, idx)), "funding_original_commit")
@@ -172,10 +113,9 @@ class HistoryTests(unittest.TestCase):
         self.assertRule(list(funding_history_errors(data, idx)), "funding_id_reused")
 
     def test_closed_source_cannot_reappear_in_settlement_after_reselection(self):
-        data, idx, batch = reconstruction()
-        source = batch["fundingEvents"][0]
-        session = batch["fundingSessionId"]
-        joined = data["auditEvents"][0]
+        data, idx, source = original_funding_history()
+        session = data["operationIntents"][0]["sessionId"]
+        joined = next(row for row in data["auditEvents"] if row["payload"]["action"] == "SESSION_PLAYER_ADDED")
         closing = event("SESSION_PLAYER_REMOVED", 4, {
             "session": joined["payload"]["session"], "playerId": source["playerId"],
             "participantId": joined["payload"]["participantId"], "fundingClosures": [close(source["fundingId"])],
@@ -186,7 +126,7 @@ class HistoryTests(unittest.TestCase):
         end = event("SESSION_SETTLED", 6, {"revision": {"revisionId": revision_id}})
         idx["gameRevisions"][revision_id] = {"id": revision_id, "snapshot": {
             "origin": "OPERATIONAL", "sessionId": session, "fundingEvents": [],
-            "chipSet": {"colors": [{"colorId": source["issuedChips"][0]["colorId"], "denominationCents": 500}]},
+            "chipSet": {"colors": [{"colorId": source["issuedChips"][0]["colorId"], "denominationCents": 5}]},
         }}
         data["auditEvents"] += [closing, again, end]
         self.assertEqual(list(funding_history_errors(data, idx)), [])
@@ -194,12 +134,12 @@ class HistoryTests(unittest.TestCase):
         self.assertRule(list(funding_history_errors(data, idx)), "settlement_effective_funding_projection")
 
     def test_closure_cannot_duplicate_effect_reference_inside_audit(self):
-        data, index_map, sources, reconstructed = history(("ORIGINAL",))
+        data, index_map, sources = history(("ORIGINAL",))
         applied = removal(8, [close(FIRST)])
         data["auditEvents"].append(applied)
-        self.assertEqual(list(closure_errors(data, index_map, sources, reconstructed)), [])
+        self.assertEqual(list(closure_errors(data, index_map, sources)), [])
         applied["payload"]["fundingClosures"][0]["movementIds"] = [ident(130), ident(130)]
-        self.assertRule(list(closure_errors(data, index_map, sources, reconstructed)), "FC-06")
+        self.assertRule(list(closure_errors(data, index_map, sources)), "FC-06")
 
     def test_restore_witness_verifies_received_bytes_and_unchanged_book(self):
         source, envelope, target, local, identity = restore_images()
@@ -225,19 +165,6 @@ class HistoryTests(unittest.TestCase):
         self.assertIn(("V4", "DBI-30", "restore_retained_funding_changed", "auditEvents"), errors)
         self.assertIn(("V4", "DBI-30", "restore_retained_funding_changed", "gameRevisions"), errors)
 
-    def test_cross_generation_recovery_requires_authorization_and_revalidation(self):
-        data, intent, authorization, fresh = recovery_witness()
-        self.assertEqual(list(recovery_history_errors(data, index(data))), [])
-        authorization["payload"]["planHash"] = "1" * 64
-        self.assertRule(list(recovery_history_errors(data, index(data))), "recovery_authorization_context")
-        authorization["payload"]["planHash"] = H
-        fresh["technicalRevision"] = authorization["technicalRevision"]
-        self.assertRule(list(recovery_history_errors(data, index(data))), "recovery_observation_without_authorization")
-        fresh["technicalRevision"] += 1
-        fresh["cashMovements"][0]["playerId"] = ident(971)
-        self.assertRule(list(recovery_history_errors(data, index(data))), "recovery_observation_not_reverified")
-        data["auditEvents"].remove(authorization)
-        self.assertRule(list(recovery_history_errors(data, index(data))), "recovery_terminal_without_authorization")
 
     def test_settlement_does_not_accept_unplanned_unequal_value_exchange(self):
         old = move(981, "EXCHANGE_IN", 3, BLUE, 2, "IN_GAME", "AVAILABLE", intent=INTENT)
@@ -302,19 +229,18 @@ class HistoryTests(unittest.TestCase):
         self.assertRule(verify(9), "funding_non_cash_carry_residual")
 
     def test_corrected_funding_has_new_id_and_exact_manual_evidence(self):
-        data, idx, batch = reconstruction()
-        old = batch["fundingEvents"][0]
+        data, idx, old = original_funding_history()
         scope = data["auditEvents"][-1]["payload"]["session"]
         session, game_id = scope["sessionId"], scope["gameId"]
         initial_id, corrected_id, correction_batch, new_funding = map(ident, range(1010, 1014))
-        denominations = {"colors": [{"colorId": old["issuedChips"][0]["colorId"], "denominationCents": 500}]}
+        denominations = {"colors": [{"colorId": old["issuedChips"][0]["colorId"], "denominationCents": 5}]}
         initial = {"id": initial_id, "snapshot": {"origin": "OPERATIONAL", "sessionId": session, "gameId": game_id,
                                                  "chipSet": denominations, "fundingEvents": [old]}}
         row = deepcopy(old)
-        row.update(fundingId=new_funding, cashReceivedCents=1500, cashReturnedCents=0)
+        row.update(fundingId=new_funding, cashReceivedCents=10, reserveUsedCents=0, cashReturnedCents=5)
         claim = {key: row[key] for key in ("cashReceivedCents", "reserveUsedCents", "allocatedCents",
                  "cashAddedToReserveCents", "cashReturnedCents", "issuedChips")}
-        claim.update(scope="FUNDING_RECONSTRUCTION", gameId=game_id, playerId=row["playerId"],
+        claim.update(scope="FUNDING_CORRECTION", gameId=game_id, playerId=row["playerId"],
                      baseRevisionId=initial_id, previousFundingId=old["fundingId"],
                      fundingType=row["type"], actualConfirmedAt=row["confirmedAt"])
         row["provenance"] = {"kind": "CORRECTED", "previousRevisionId": initial_id,
@@ -339,12 +265,12 @@ class HistoryTests(unittest.TestCase):
         self.assertRule(verify(), "funding_retained_id_mutated")
 
     def test_removed_historical_terminal_action_is_detected(self):
-        data, _, _, _ = recovery_witness()
-        data["auditEvents"].pop()
-        self.assertRule(list(recovery_history_errors(data, index(data))), "intent_terminal_audit_required")
+        data, idx, _ = original_funding_history()
+        data["auditEvents"] = [row for row in data["auditEvents"] if row["payload"]["action"] != "INTENT_RESOLVED_PARTIAL"]
+        self.assertRule(list(recovery_history_errors(data, idx)), "intent_terminal_audit_cardinality")
 
-    def test_refund_reconstructed_remainder_and_keep_original_in_one_commit(self):
-        data, idx, sources, revisions = history()
+    def test_refund_original_remainder_and_keep_other_in_one_commit(self):
+        data, idx, sources = history()
         closures = [close(FIRST), close(SECOND, "REFUND", 800, [CLOSURE_TX])]
         row = removal(5, closures, intent=CLOSURE_INTENT)
         terminal = event("INTENT_COMMITTED", 5, {"intentId": CLOSURE_INTENT}, intent=CLOSURE_INTENT,
@@ -364,23 +290,13 @@ class HistoryTests(unittest.TestCase):
                                                 "operationIntentId": CLOSURE_INTENT, "playerId": CLOSURE_PLAYER,
                                                 "cashEffectType": "CASH_OUT"}
         idx["operationIntents"][CLOSURE_INTENT] = intent
-        self.assertEqual(list(closure_errors(data, idx, sources, revisions)), [])
+        self.assertEqual(list(closure_errors(data, idx, sources)), [])
         # The arithmetic boundary is 1000 received less the prior 200 returned.
         sources[SECOND][0]["cashReturnedCents"] += 1
-        self.assertRule(list(closure_errors(data, idx, sources, revisions)), "FC-05")
+        self.assertRule(list(closure_errors(data, idx, sources)), "FC-05")
         sources[SECOND][0]["cashReturnedCents"] -= 1
         idx["ledgerTransactions"][CLOSURE_TX]["cashEffectType"] = "RECORD_CORRECTION"
-        self.assertRule(list(closure_errors(data, idx, sources, revisions)), "FC-06")
+        self.assertRule(list(closure_errors(data, idx, sources)), "FC-06")
         idx["ledgerTransactions"][CLOSURE_TX]["cashEffectType"] = "CASH_OUT"
         terminal["authorityEpoch"] += 1
-        self.assertRule(list(closure_errors(data, idx, sources, revisions)), "FC-13")
-
-    def test_existing_intent_fact_cannot_be_reconstructed_as_new_funding(self):
-        _, idx, batch = reconstruction()
-        proof = batch["fundingProofs"][0]
-        self.assertEqual(list(retained_proof_errors(batch, idx)), [])
-        batch["facts"][0]["referenceIds"].append({"kind": "PHYSICAL_OBSERVATION", "intentId": INTENT,
-                                                  "observationId": ident(1050)})
-        idx["operationIntents"][INTENT] = {"sessionId": proof["sessionId"], "playerId": proof["playerId"],
-                                           "operationType": "REBUY", "payload": {"fundingId": ident(1051)}}
-        self.assertRule(list(retained_proof_errors(batch, idx)), "funding_fact_already_belongs_to_intent")
+        self.assertRule(list(closure_errors(data, idx, sources)), "FC-13")

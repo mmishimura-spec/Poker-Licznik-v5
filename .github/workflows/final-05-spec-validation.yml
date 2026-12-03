@@ -28,6 +28,7 @@ jobs:
         with:
           name: final-05-specification-evidence
           path: |
+            docs/traceability/arch-simplify-03-results.json
             docs/traceability/final-05-results.json
             docs/traceability/final-05-r1-results.json
             docs/traceability/final-05-r1-invariant-coverage.json

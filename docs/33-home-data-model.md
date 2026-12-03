@@ -1,4 +1,6 @@
 # 33 – Home Edition: model danych (28D)
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 Status: DEC-518 zatwierdzona; 19 tabel. DEC-484/485 zastąpione; 486/487 zachowują cele integralności. Źródła 21,30,31,32. Dokumentacja bez implementacji.
 ## Rekomendacja
 19 tabel logicznych wg 21 i DEC-518. Magazyn techniczny poza liczbą tabel.

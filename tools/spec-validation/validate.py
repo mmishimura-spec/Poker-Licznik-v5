@@ -10,6 +10,7 @@ sys.dont_write_bytecode = True
 
 import contracts
 from evidence import evidence
+from evidence_arch03 import arch03_evidence
 from evidence_r12 import r12_evidence
 from schemas import ROOT, schema
 from structure_r11 import structural_evidence
@@ -69,6 +70,9 @@ def main():
     structural_report = structural_evidence(rows)
     invariant_report = r12_evidence(rows)
     artifacts = {
+        ROOT / "docs/traceability/arch-simplify-03-results.json": json.dumps(
+            arch03_evidence(rows), ensure_ascii=False, indent=2, sort_keys=True
+        ) + "\n",
         ROOT / "docs/traceability/final-05-r1-invariant-coverage.json": json.dumps(
             invariant_report, ensure_ascii=False, indent=2, sort_keys=True
         ) + "\n",

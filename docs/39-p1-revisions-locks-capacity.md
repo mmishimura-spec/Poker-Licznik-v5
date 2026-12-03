@@ -1,4 +1,6 @@
 # P1 — rewizje, blokady i pojemność
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 Status: szczegółowa propozycja wykonawcza DEC-455,496–498,504,518; bez kodu. GAP002/011 pozostają OPEN do kontroli kompletności.
 ## Rewizje
 Każdy commit main dokładnie +1 technicalRevision; BUSINESS +1 business i recovery; RECOVERY +1 recovery; TECHNICAL tylko technical. Klasa wyliczana przez warstwę transakcyjną na podstawie operacji i zmienianych pól; UI nie wybiera. Mieszana transakcja najwyższa klasa BUSINESS > RECOVERY > TECHNICAL. Nieznana ścieżka blokowana do klasyfikacji, nie wolno dopuścić nieznanej zmiany biznesowej jako technicznej. Abort/no-op/read bez inkrementacji. Przepełnienie blokuje przed fizycznym krokiem. draftRevision i intentRevision +1 przy zmianie odpowiedniego rekordu, w tym obserwacji; inicjalizacja rekordów wg źródłowych kontraktów. Restore zachowuje rewizje źródła, nowa generacja i commit restore RECOVERY; nie porównywać różnych generacji.

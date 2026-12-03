@@ -1,5 +1,7 @@
 # FINAL-05-R1.4B — walidacja B03–B05
 
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
+
 Baza `0b9399945625c1b0cc0ea9ac8aed06d5b34ff31f` na gałęzi PR #1. **653 testy PASS, 0 FAIL, 0 pominiętych**. Zachowano wszystkie 641 wcześniejszych przypadków i wykonano 12 nowych prób. **GAP-001 OPEN, FINAL-05 OPEN, G1 BLOCKED.** Zakres obejmuje walidatory specyfikacji i testy. Schematy oraz zasady biznesowe pozostają bez zmian. [Próby wykonawcze](../tests/spec/test_r14b_guards.py) · [Macierz i wyniki](traceability/final-05-r1-invariant-coverage.json).
 
 | Kontrola | Akceptacja | Odmowa i skutek |

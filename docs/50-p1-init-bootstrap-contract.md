@@ -1,4 +1,6 @@
 # 50 — P1-INIT: pierwszy commit, rezygnacja i wznowienie
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza 7ec8399b57723e97faf148086440b5952b817478. Wyłącznie specyfikacja. DEC-039/097/525/526/529/530/536/537/538 oraz reguły 21/30/31 obowiązują. Bez nowych funkcji, tabel, poleceń, statusów uprawnień, typów i nazw akcji audytu. G1 BLOCKED. Niniejszy dokument określa techniczne doprecyzowanie wcześniejszych propozycji bootstrapu.
 
 ## 1. Warunki wejścia i ścisły kontekst

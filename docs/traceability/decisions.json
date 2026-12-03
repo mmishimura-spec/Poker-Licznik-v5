@@ -548,7 +548,7 @@
       "id": "DEC-086",
       "text": "Przypomnienia po rozliczeniu, korekcie, wypłacie i anulowaniu gry.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "SUPERSEDED"
     },
     {
       "id": "DEC-087",
@@ -1110,7 +1110,7 @@
       "id": "DEC-171",
       "text": "PBKDF2-SHA256, domyślnie 600000, maksymalnie 2000000 iteracji.",
       "source": "docs/09-project-decisions.md",
-      "status": "PARTIALLY_SUPERSEDED",
+      "status": "SUPERSEDED",
       "supersededBy": [
         "DEC-452"
       ],
@@ -1120,7 +1120,7 @@
       "id": "DEC-172",
       "text": "Minimum 12 znaków dla nowych kopii, bez zapisywania i resetowania hasła.",
       "source": "docs/09-project-decisions.md",
-      "status": "PARTIALLY_SUPERSEDED",
+      "status": "SUPERSEDED",
       "supersededBy": [
         "DEC-452"
       ],
@@ -1202,7 +1202,7 @@
       "id": "DEC-181",
       "text": "Zachowanie ID i planu, jawna autoryzacja wznowienia w nowej generacji.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "SUPERSEDED"
     },
     {
       "id": "DEC-182",
@@ -2562,7 +2562,7 @@
       "id": "DEC-380",
       "text": "Uwierzytelnienie wszystkich pól nagłówka poza payload.",
       "source": "docs/09-project-decisions.md",
-      "status": "PARTIALLY_SUPERSEDED",
+      "status": "SUPERSEDED",
       "supersededBy": [
         "DEC-452"
       ],
@@ -3147,7 +3147,7 @@
       "id": "DEC-452",
       "text": "NONE domyślny, PASSWORD opcjonalny AES-256-GCM.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "SUPERSEDED"
     },
     {
       "id": "DEC-453",
@@ -3499,7 +3499,7 @@
       "id": "DEC-508",
       "text": "Dostosowanie opisów testów do Home Edition i zachowanie testów opcjonalnego szyfrowania.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "PARTIALLY_SUPERSEDED"
     },
     {
       "id": "DEC-509",
@@ -3583,7 +3583,7 @@
       "id": "DEC-522",
       "text": "Obowiązkowe przypomnienia backupu bez trwałego wyłączenia.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "SUPERSEDED"
     },
     {
       "id": "DEC-523",
@@ -3757,7 +3757,7 @@
       "id": "DEC-551",
       "text": "Wariant B: typowane potwierdzenie rzeczywistych pominiętych operacji kasowych w istniejącej cashReconciliations, bez fikcyjnego intentu, właściciela, czasu, wpłaty lub ponownego skutku fizycznego; wyłącznie legalne wzorce 13/19 i rzeczywiste dowody. Istniejąca CASH_MISMATCH_RESOLVED rozróżnia RECORD_COMMITTED (legalna rekonstrukcja ewidencyjna, blokada pozostaje) i FINAL_RECONCILED (ponowne pełne liczenie i rzeczywista różnica zero). Zachować DEC-542, zależności, CAS, receipt, audyt, zero tolerancji, bez nowego konta, tabeli, polecenia, nazwy akcji ani funkcjonalności.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "PARTIALLY_SUPERSEDED"
     },
     {
       "id": "DEC-552",
@@ -3769,7 +3769,7 @@
       "id": "DEC-553",
       "text": "Wariant B – rekonstrukcja na podstawie rzeczywistych dowodów. Dopuszcza się ewidencyjną rekonstrukcję rzeczywiście wykonanego, pominiętego finansowania aktywnej gry bez istniejącego OperationIntent, wyłącznie na podstawie kompletnych, spójnych i zweryfikowanych dowodów oraz zgodnie z istniejącymi regułami finansowymi. Kompletny skuteczny FundingEvent zostaje utrwalony w istniejącym CashControlEvidenceBatch z jednoznacznym provenance rekonstrukcji. Standardowe finansowania i finansowania zrekonstruowane tworzą wspólną projekcję skutecznego finansowania aktywnej sesji, z globalną kontrolą unikalności i zakazem podwójnego rozliczenia. Rekonstrukcja wymaga atomowego zapisu wszystkich skutków księgowych, ruchów żetonów, dowodów, rewizji, audytu i receipt, z zachowaniem CAS, generation, idempotencji i preflight pojemności. Nie tworzy się fikcyjnego OperationIntent, fikcyjnej wcześniejszej rewizji gry ani nie powtarza się fizycznej operacji. Blokada pozostaje aktywna do wykonania wymaganych ponownych kontroli fizycznych i potwierdzenia zgodności zgodnie z obowiązującymi regułami. Jeżeli istnieje wcześniejszy OperationIntent, stosuje się standardowe recovery. Jeżeli dowody są niekompletne, sprzeczne lub nie pozwalają odtworzyć legalnego finansowania, rekonstrukcja jest niedopuszczalna. Bez nowych tabel, poleceń, akcji audytowych i rozszerzania funkcjonalności biznesowej. Zachować DEC-540, DEC-542, DEC-547 i DEC-551 oraz jawnie ujednolicić kontrakt DEC-546 w zakresie źródeł finansowania aktywnej sesji.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "SUPERSEDED"
     },
     {
       "id": "DEC-554",
@@ -3793,11 +3793,47 @@
       "id": "DEC-557",
       "text": "Wariant B. Każdy fakt wykorzystany do rekonstrukcji finansowania zgodnie z DEC-553 musi posiadać trwałe, zweryfikowane powiązanie z dowodem rzeczywistego zdarzenia. Wymagane są identyfikacja źródła dowodu, zakres jego obowiązywania, powiązanie z finansowaniem oraz kontrola ponownego użycia w zachowanej gałęzi historii. Sam nowy UUID, zgodność kwoty, czas wprowadzenia rekordu, niezweryfikowana deklaracja operatora ani zgodność końcowego salda nie stanowią wystarczającego dowodu. Jeżeli nie istnieje wiarygodna podstawa dowodowa, rekonstrukcja jest niedopuszczalna. Zapis poświadczenia nie tworzy sam w sobie dowodu rzeczywistego zdarzenia. Zachować DEC-553, DEC-554 i DEC-556 oraz istniejące zasady recovery.",
       "source": "docs/09-project-decisions.md",
-      "status": "APPROVED"
+      "status": "SUPERSEDED"
     },
     {
       "id": "DEC-558",
       "text": "Wariant B. Każda nieplanowana wymiana żetonów dopuszczona podczas recovery musi posiadać trwałe powiązanie wszystkich obserwowanych faktów należących do tej konkretnej wymiany. Zachować zgodność wartości każdej wymiany, właściciela, wersji zestawu żetonów, sesji i obserwacji fizycznych. Grupowanie nie może być generowane retrospektywnie na podstawie matematycznego dopasowania kwot. Przy niewystarczającym dowodzie zachować recovery i wymagane blokady. Zachować DEC-111, DEC-113, DEC-534, DEC-550 i DEC-556.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-559",
+      "text": "Wariant B. Jedynym formatem odtwarzalnym jest ścisły JSON NONE z SHA-256 dokładnych bajtów UTF-8 payloadu HomeSnapshotV1. Bez aktywnego PASSWORD, AES-GCM, PBKDF2 i kompresji. Zachować ścisły walidator, limity, osobny TEST/PROD i DEC-555.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-560",
+      "text": "Wariant B. Kopia operacyjna jest dopuszczalna wyłącznie w stabilnym stanie. Obowiązuje ostateczna tabela dwunastu zdarzeń w dokumencie 77, z retencją 5+5, readback przed rotacją, bez harmonogramów, przypomnień i dodatkowej interakcji podczas gry. Niepowodzenie kopii nie cofa zatwierdzonej operacji finansowej.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-561",
+      "text": "Wariant B. STANDARD, TRANSFER i EMERGENCY współdzielą staging i koordynator importu. Zachować odrębne warunki autoryzacji, RETIRED, ROOT/LOCAL, generację, authorityEpoch, CAS, Web Locks, receipt, ochronę poprzedniej gałęzi i obowiązkowe kontrole fizyczne.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-562",
+      "text": "Wariant B. Zastąpić DEC-553. Wyeliminować nowe rekonstruowane finansowanie bez wcześniejszego trwałego OperationIntent. Uzgodnić DEC-551 i DEC-557 z zakazem, zachowując legalne korekty istniejącego finansowania oraz DEC-554, DEC-556 i DEC-558. Nierozliczone operacje odzyskiwać z lokalnej bazy. Nie tworzyć fikcyjnych danych ani migracji niewdrożonych kształtów.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-563",
+      "text": "Wariant B. Zachować trwałą blokadę finansów po utracie danych do pełnego uzgodnienia rzeczywistych zobowiązań. Brak nowego rozliczania spornych roszczeń, fikcyjnych operacji i automatycznego zerowania sald.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-564",
+      "text": "Wariant B. Eksport diagnostyczny jest osobnym artefaktem. Nie stanowi kopii operacyjnej i nie jest dopuszczalnym wejściem restore.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
     }

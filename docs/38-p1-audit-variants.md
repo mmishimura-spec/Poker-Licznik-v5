@@ -22,7 +22,7 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 | SESSION_CANCELLED | SESSION_CANCELLED | sessionId:U formerGameId:U gameNumber:P participants:ParticipantHistory[] transactionIds:U[] movementIds:U[] closedPoolBalanceCents:Zero cashReconciliationId:U chipInventoryId:U? numberReleased:True reason:T fundingClosures:FundingClosure[] | Atomowe anulowanie, komplet zamknięć DEC-554 i zwolnienie numeru. |
 | HISTORICAL_GAME_CHANGED | HISTORICAL_GAME_RECORDED | gameId:U revision:Rev verificationStatus:Verification | Bez księgowania. |
 | HISTORICAL_GAME_CHANGED | HISTORICAL_GAME_VERIFIED | gameId:U revision:Rev reason:T | Dowody zweryfikowane. |
-| FINANCIAL_OPERATION_COMMITTED | BUY_IN_COMMITTED | session:Session playerId:U fundingId:U ledger:Ledger chips:Chips + strict union {provenance:ORIGINAL,allocationId:U} or {provenance:RECONSTRUCTED,controlId:U,batchId:U} | Skuteczne wpisowe; rekonstrukcja wyłącznie DEC-553. |
+| FINANCIAL_OPERATION_COMMITTED | BUY_IN_COMMITTED | session:Session playerId:U fundingId:U ledger:Ledger chips:Chips + provenance:ORIGINAL allocationId:U | Skuteczne wpisowe; rekonstrukcja wyłącznie DEC-553. |
 | FINANCIAL_OPERATION_COMMITTED | REBUY_COMMITTED | session:Session playerId:U fundingId:U source:FundingSource ledger:Ledger chips:Chips | Skuteczne dokupienie. |
 | FINANCIAL_OPERATION_COMMITTED | CARRY_IN_COMMITTED | session:Session playerId:U amountCents:M ledger:Ledger | Przeniesienie rezerwy do puli. |
 | FINANCIAL_OPERATION_COMMITTED | RESERVE_TRANSFER_COMMITTED | session:Session playerId:U amountCents:M ledger:Ledger | Wyłącznie zatwierdzony proces. |
@@ -50,7 +50,6 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 | INTENT_STATUS_CHANGED | INTENT_COMMITTED | intentId:U ledger:Ledger chips:Chips | Atomowy commit. |
 | INTENT_STATUS_CHANGED | INTENT_CANCELLED | intentId:U reason:T | Brak nierozliczonych skutków. |
 | INTENT_STATUS_CHANGED | INTENT_RESOLVED_PARTIAL | intentId:U ledger:Ledger chips:Chips reason:T | Rzeczywisty częściowy skutek. |
-| INTENT_STATUS_CHANGED | INTENT_RECOVERY_AUTHORIZED | intentId:U previousGenerationId:U newGenerationId:U planHash:H reason:T | Jawna autoryzacja po restore. |
 | RECOVERY_RECORDED | RECOVERY_STARTED | intentId:U reason:T | Rozpoczęcie odzyskiwania. |
 | RECOVERY_RECORDED | RECOVERY_OBSERVATION_RECORDED | intentId:U scope:ObservationScope observationId:U | Niezmienna obserwacja. |
 | RECOVERY_RECORDED | RECOVERY_STEP_PREPARED | intentId:U stepId:U | Przed działaniem. |
@@ -82,7 +81,7 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 | DEVICE_TRANSFER_CHANGED | DEVICE_RETIRED | transferId:U backupId:U checksum:H sourceEpoch:N targetEpoch:N | Oba magazyny RETIRED przed udostępnieniem zamrożonego pliku. |
 | DEVICE_TRANSFER_CHANGED | DEVICE_ACTIVATED | ścisła unia mode i transitionStage wg 58 §2; backupId:U checksum:H newGenerationId:U cashReconciliationId:U chipInventoryId:U | Kontrole fizyczne oraz zgodność uprawnień, bez podpisu. |
 | DEVICE_TRANSFER_CHANGED | TRANSFER_CANCELLED | transferId:U reason:T | Przed RETIRED. |
-| DEVICE_TRANSFER_CHANGED | EMERGENCY_TAKEOVER | transferId:U sourceBackupId:U newGenerationId:U targetEpoch:N reason:T | Jawne przejęcie, kontrole przed finansami. |
+| DEVICE_TRANSFER_CHANGED | EMERGENCY_TAKEOVER | transferId:U sourceBackupId:U checksum:H newGenerationId:U targetEpoch:N sourceUnavailableConfirmed:True noOtherActiveTargetConfirmed:True reason:T | Jawne przejęcie, kontrole przed finansami. |
 | MIGRATION_STATUS_CHANGED | MIGRATION_STARTED | migrationId:U backupId:U fromSchemaVersion:P toSchemaVersion:P migrationHash:H | Preflight i blokada. |
 | MIGRATION_STATUS_CHANGED | MIGRATION_COMPLETED | migrationId:U | Trwały wynik szczegółowego porównania w migrationHistory. |
 | MIGRATION_STATUS_CHANGED | MIGRATION_FAILED | migrationId:U error:ErrorRef | Blokada, bez downgrade. |
@@ -128,5 +127,3 @@ DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.m
 Normatywne warunki wystąpienia akcji i StoredOutcome w istniejącym STANDARD wg [62](62-final-03-atomic-write-and-recovery-contracts.md); CASH_MISMATCH_RESOLVED FINAL_RECONCILED tylko po rzeczywistej końcowej zgodności. Wcześniejszy RECORD_COMMITTED jest osobnym wariantem zatwierdzonym przez DEC-551 i dokumentuje rzeczywisty zapis bez zdjęcia blokady. 86 nazw bez zmian.
 
 DEC-551–552 APPROVED: [64](64-final-03-approved-cash-and-process-contracts.md) — normatywne dowody kasowe, rozłączne stage CASH_MISMATCH_RESOLVED, terminalne PROCESS_FAILED i historia prób migracji. Zastępuje wcześniejsze otwarte propozycje, bez rozszerzenia funkcjonalności. GAP-001/002/011 do kontroli końcowej, G1 BLOCKED.
-
-DEC-553, wariant B zatwierdzony przez właściciela: BUY_IN_COMMITTED ma rozłączny strict payload ORIGINAL (allocationId rzeczywiste, wymagane) albo RECONSTRUCTED (controlId i batchId wymagane, allocationId niedopuszczalne). Oba zachowują session, playerId, fundingId, ledger, chips. RECONSTRUCTED wyłącznie jako towarzysząca akcja RECORD_COMMITTED dla udowodnionego legalnego OPENING aktywnej gry; receipt wyłącznie CASH_MISMATCH_RESOLVED. Brak planu w zachowanej historii nie zwalnia z dowodu legalności pierwotnego finansowania i START; nie tworzyć planu, intentu ani fikcyjnej alokacji, nie autoryzować nowego START ani wydania żetonów. Jeśli nie można wykazać legalności, odmowa. Istniejący intent => recovery. Nie zmieniać liczby nazw akcji.

@@ -1,5 +1,7 @@
 # FINAL-05-R1.4C — samowystarczalność trwałych dowodów
 
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
+
 **B06 OPEN.** Obowiązujące kontrakty wystarczają do ponownej walidacji rozdzielnych księgowań w sprawdzonym przypadku B04 oraz planowanej wymiany z zachowanym planem w sprawdzonym przypadku B05. Wykonane kontrprzykłady wykazują brak trwałego dowodu tożsamości faktu B03 oraz granicy nieplanowanej wymiany B05. **659 testów PASS, 0 FAIL, 0 pominiętych**, w tym 653 zachowane przypadki z `51be5c8979437d9e8671b7701cd9f9906328dbd1`. **GAP-001 OPEN, FINAL-05 OPEN, G1 BLOCKED.** [Wyniki maszynowe](traceability/final-05-results.json) · [Macierz B06](traceability/final-05-r1-invariant-coverage.json).
 
 ## Granica zaufania i przebieg

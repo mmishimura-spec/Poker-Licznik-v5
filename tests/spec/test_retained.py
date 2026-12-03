@@ -81,7 +81,7 @@ class RetainedTests(unittest.TestCase):
         self.assertEqual(preflight(version, version, stages, {"record_final": keep}, 10**8, 10**7).status, "RESTRICTED")
         result = preflight(version, version, stages, {"record_final": keep, "physical_final": physical}, 10**8, 10**7)
         self.assertEqual(result.status, "PASS")
-        self.assertEqual(result.peak.password_bytes, physical.password_bytes)
+        self.assertEqual(result.peak.none_bytes, physical.none_bytes)
 
     def test_dec554_control_freshness_uses_real_effects_and_generation_not_equal_total(self):
         from freshness import ControlProof, control_is_current

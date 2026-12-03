@@ -91,20 +91,12 @@ class AtomicityTests(unittest.TestCase):
         self.assertEqual(self.reader.execute("SELECT COUNT(*) FROM movement").fetchone()[0], 1)
         self.assertEqual(self.reader.execute("SELECT COUNT(*) FROM facts").fetchone()[0], 1)
 
-    def test_restore_generation_requires_new_authority_for_existing_intent(self):
+    def test_pending_intent_blocks_generation_replacement(self):
         self.prepare_and_confirm()
-        old = self.model.context()
-        self.model.new_generation("restored")
-        with self.assertRaisesRegex(Rejected, "authority"):
-            self.model.finish(old, self.intent)
-        with self.assertRaisesRegex(Rejected, "recovery required"):
-            self.model.finish(self.model.context(), self.intent)
-        self.assertEqual(self.model.authorize_recovery(self.model.context(), self.intent),
-                         ("WRITTEN", "RECOVERY_REQUIRED"))
-        self.assertEqual(self.reader.execute("SELECT generation,authorized_generation FROM intent").fetchone(), ("source", "restored"))
-        with self.assertRaisesRegex(Rejected, "recovery required"):
-            self.model.finish(self.model.context(), self.intent)
-        self.assertEqual(self.reader.execute("SELECT COUNT(*) FROM ledger").fetchone()[0], 0)
+        before = self.model.projection()
+        with self.assertRaisesRegex(Rejected, "active_intent"):
+            self.model.new_generation("restored")
+        self.assertEqual(self.model.projection(), before)
 
     def test_stale_epoch_and_fence_rejected_even_for_existing_receipt(self):
         now = self.model.context()

@@ -127,30 +127,18 @@ def none_envelope(payload):
     return {"format": FORMAT, "backupVersion": 1, "protection": "NONE", "checksum": checksum, "payload": payload}
 
 
-def password_envelope(salt, iv, payload):
-    return {"format": FORMAT, "backupVersion": 1, "protection": "PASSWORD", "kdf": "PBKDF2-SHA256",
-            "iterations": 600000, "salt": salt, "iv": iv, "cipher": "AES-256-GCM", "payload": payload}
-
-
 NONE_OVERHEAD = bytes_of(compact(none_envelope("")))
-PASSWORD_OVERHEAD = bytes_of(compact(password_envelope("A" * 22 + "==", "A" * 16, "")))
-PASSWORD_NONE_MAX = 3 * ((FILE_LIMIT - PASSWORD_OVERHEAD) // 4) - 16
-
-
-def password_size(none_bytes):
-    return PASSWORD_OVERHEAD + 4 * ((none_bytes + 16 + 2) // 3)
 
 
 class Metrics(NamedTuple):
     record_bytes: int
     payload_bytes: int
     none_bytes: int
-    password_bytes: int
     count: int
     depth: int
 
 
-LIMITS = Metrics(RECORD_LIMIT, FILE_LIMIT, FILE_LIMIT, FILE_LIMIT, COUNT_LIMIT, DEPTH_LIMIT)
+LIMITS = Metrics(RECORD_LIMIT, FILE_LIMIT, FILE_LIMIT, COUNT_LIMIT, DEPTH_LIMIT)
 
 
 def measure(snapshot):
@@ -158,13 +146,13 @@ def measure(snapshot):
     payload = compact(snapshot)
     none_bytes = NONE_OVERHEAD + bytes_of(compact(payload)) - 2
     return Metrics(max((bytes_of(compact(row)) for row in records), default=0), bytes_of(payload),
-                   none_bytes, password_size(none_bytes), len(records), scan_depth(payload, maximum=float("inf")))
+                   none_bytes, len(records), scan_depth(payload, maximum=float("inf")))
 
 
-def limit_errors(metrics, require_password=True):
+def limit_errors(metrics):
     return [
         field for field, measured, limit in zip(Metrics._fields, metrics, LIMITS)
-        if measured > limit and (require_password or field != "password_bytes")
+        if measured > limit
     ]
 
 
@@ -190,8 +178,6 @@ FAMILIES = {
     "transition": {"local_prepared", "root_prepared", "main_committed", "local_committed", "final"},
     "migration": {"M1", "M2", "M3", "MF"},
     "update_rollback": {"U0", "U1", "U2", "U3", "UF"},
-    "reconstruction": {"record_committed", "cash_recount", "chip_recount", "final_reconciled", "refund", "keep",
-                       "settlement", "cancellation", "correction", "backup", "after_bookkeeping"},
 }
 
 

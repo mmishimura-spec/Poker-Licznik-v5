@@ -40,7 +40,7 @@ class ClosureExperiment(Experiment):
                 raise Rejected("physical effect requires intent")
             if intent is not None:
                 row = self.db.execute(
-                    "SELECT phase, authorized_generation, observation FROM intent WHERE id=?", (intent,)
+                    "SELECT phase, generation, observation FROM intent WHERE id=?", (intent,)
                 ).fetchone()
                 if row != ("PHYSICAL_CONFIRMED", now.generation, "FULL"):
                     raise Rejected("recovery required")

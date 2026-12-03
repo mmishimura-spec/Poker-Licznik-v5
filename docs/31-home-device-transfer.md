@@ -1,4 +1,6 @@
 # 31 – Home Edition: transfer urządzeń (28B)
+
+**DEC-560–561:** przed transferem aktualna kopia lokalna i zewnętrzna, następnie odrębny zamrożony plik stabilnego TRANSFER. Import wspólnym koordynatorem i odrębnymi bramami. Obowiązuje [77](77-arch-simplify-03.md).
 Status: DEC-462–473 zatwierdzone; nadrzędna specyfikacja transferu Home. Szczegóły magazynu i authorityEpoch do 28D/E. Bez implementacji.
 ## 1. Cel i ograniczenia
 Jedno podstawowe urządzenie, bez serwera i synchronizacji. Transfer planowany wyłącznie READY/COMPLETED, brak korekty, zamiaru, różnic gotówki/kolorów, pełna walidacja. Zachować databaseId, lokalny installationId, nową dataGenerationId po imporcie, CAS i fencing. Nie kopiować uprawnień z pliku. Usunąć ECDSA, JWK, odciski, nonce, cztery podpisane pakiety i obowiązkowe wiązanie z kluczem celu. Nie obiecywać globalnej wyłączności: plik można skopiować, operator może skłamać, usunięcie pamięci PWA usuwa lokalną blokadę. Brak zdalnego unieważnienia.

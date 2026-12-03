@@ -1,5 +1,7 @@
 # FINAL-05-R1.1 — integralność strukturalna
 
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
+
 Baza prac `022373b8edb6f2bb80d5fbd2d7ba0b5b321f4fda`. Wyniki dotyczą struktury rekordów, powiązanych kopert i deklarowanych kluczy. **GAP-001 OPEN. FINAL-05 OPEN. G1 BLOCKED.**
 
 ## Wykonane kontrole

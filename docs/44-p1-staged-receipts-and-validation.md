@@ -1,4 +1,6 @@
 # 44 — P1: techniczny kontrakt DEC-536 i kontrola zależności
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 Stan 2026-12-02; baza przeglądu af579f2b16895af7efe46b4eb19f37abf4accc09. Dokumentacja, nie implementacja. DEC-525–536 APPROVED. Nie zmieniać funkcjonalności, nie uruchamiać G1 bez kompletności. Niniejsze doprecyzowania techniczne zastępują wcześniejsze propozycje w 43 §6 w zakresie, w którym są jednoznaczne; pozostałe niejasności oznaczono OPEN.
 
 ## 1. Receipt i indeksy

@@ -1,5 +1,7 @@
 # FINAL-05-R1.4D — trwałe kontrakty DEC-556–558
 
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
+
 Podstawa zatwierdzenia to `f450589e38cded0d6207e018f398998b6d8537fc` z `main`, wariant B dla wszystkich trzech decyzji. Zachowano bazę 659 testów z `ba93136bc9460ed696a2814077060d2fee99b803` oraz 19 tabel, 56 poleceń, 86 nazw akcji audytu i 558 decyzji. **B06 OPEN, GAP-001 OPEN, FINAL-05 OPEN, G1 BLOCKED.** GAP-002, GAP-003 i GAP-011 również pozostają OPEN. [Decyzje](09-project-decisions.md) · [Wyniki maszynowe](traceability/final-05-results.json) · [Macierz pokrycia](traceability/final-05-r1-invariant-coverage.json).
 
 ## DEC-556 — ten sam dowód na każdej ścieżce

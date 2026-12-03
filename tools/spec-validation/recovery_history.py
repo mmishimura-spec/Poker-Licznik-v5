@@ -2,119 +2,38 @@
 
 from collections import Counter, defaultdict
 
-from closures import audit_order
 from effect_proofs import fact_key
 from retained_funding import owns_receipt
 
 TERMINAL_ACTIONS = {"INTENT_COMMITTED", "INTENT_CANCELLED", "INTENT_RESOLVED_PARTIAL"}
-REPLACEMENTS = {"RESTORE_COMPLETED", "EMERGENCY_TAKEOVER"}
 
 
 def observation_scopes(intent):
     return {None: intent["observations"], **{step["stepId"]: step["observations"] for step in intent["recoverySteps"]}}
 
 
-def scoped_facts(rows, keys, amount):
-    values = Counter()
-    for row in rows:
-        values[tuple(row[key] for key in keys)] += row[amount]
-    return values
-
-
-def verified_exchange_effect(observation, keys):
-    rows = {row["observationMovementId"]: row for row in observation["chipMovements"]}
-    return {
-        group["exchangeId"].lower(): scoped_facts(
-            (rows[key] for key in group["movementIds"] if key in rows), keys, "quantity",
-        )
-        for group in observation.get("exchangeBoundaries", ())
-    }
-
-
-def same_verified_effect(original, current):
-    if (current["effect"] == "UNKNOWN" or not current["confirmedByOperator"]
-        or any(row[field] is None for row in (original, current) for field in ("cashMovements", "chipMovements"))):
-        return False
-    if (original["cashInCents"], original["cashOutCents"]) != (current["cashInCents"], current["cashOutCents"]):
-        return False
-    cash = ("direction", "playerId", "fundingId")
-    chips = ("colorId", "chipSetVersionId", "denominationCents", "source", "destination", "playerId")
-    return (
-        scoped_facts(original["cashMovements"], cash, "amountCents") == scoped_facts(current["cashMovements"], cash, "amountCents")
-        and scoped_facts(original["chipMovements"], chips, "quantity") == scoped_facts(current["chipMovements"], chips, "quantity")
-        and verified_exchange_effect(original, chips) == verified_exchange_effect(current, chips)
-    )
-
-
 def recovery_history_errors(data, index):
-    generation_starts = defaultdict(list)
-    terminal, authorized = defaultdict(list), defaultdict(list)
+    terminal = defaultdict(list)
     for event in data["auditEvents"]:
-        payload = event["payload"]
-        action = payload["action"]
-        if action in REPLACEMENTS and payload.get("transitionStage") == "MAIN_COMMITTED":
-            generation_starts[event["dataGenerationId"]].append(event)
-        elif action == "INTENT_RECOVERY_AUTHORIZED":
-            authorized[payload["intentId"], event["dataGenerationId"]].append(event)
-        elif action in TERMINAL_ACTIONS:
-            terminal[payload["intentId"]].append(event)
-    for (identity, generation), events in authorized.items():
-        intent = index["operationIntents"].get(identity)
-        starts = generation_starts[generation]
-        if (intent is None or len(events) != 1 or len(starts) != 1
-            or audit_order(starts[0]) >= audit_order(events[0])):
-            yield ("V3", "DBI-12", "recovery_authorization_history", identity, generation)
-            continue
-        event = events[0]
-        payload = event["payload"]
-        if ((payload["previousGenerationId"], payload["newGenerationId"], payload["planHash"]) != (
-            intent["dataGenerationId"], generation, intent["planHash"]
-        ) or event["operationIntentId"] != identity or not owns_receipt(event, identity, "NON_PHYSICAL")
-            or any(audit_order(prior) <= audit_order(event) for prior in terminal[identity])):
-            yield ("V3", "DBI-12", "recovery_authorization_context", identity, generation)
+        if event["payload"]["action"] in TERMINAL_ACTIONS:
+            terminal[event["payload"]["intentId"]].append(event)
+    action_for_status = {"COMMITTED": "INTENT_COMMITTED", "RESOLVED_PARTIAL": "INTENT_RESOLVED_PARTIAL",
+                         "CANCELLED": "INTENT_CANCELLED"}
     for intent in data["operationIntents"]:
         identity = intent["id"]
-        scopes = observation_scopes(intent)
         final_events = terminal[identity]
-        status = intent["status"]
-        if len(final_events) > 1:
-            yield ("V3", "DBI-12", "intent_terminal_history_reused", identity)
-        if status in {"COMMITTED", "RESOLVED_PARTIAL", "CANCELLED"} and len(final_events) != 1:
-            yield ("V3", "DBI-12", "intent_terminal_audit_required", identity)
-        if len(final_events) == 1:
-            action_for_status = {"COMMITTED": "INTENT_COMMITTED", "RESOLVED_PARTIAL": "INTENT_RESOLVED_PARTIAL",
-                                 "CANCELLED": "INTENT_CANCELLED"}
-            if action_for_status.get(status) != final_events[0]["payload"]["action"]:
-                yield ("V3", "DBI-12", "intent_terminal_audit_status", identity)
-            if final_events[0]["operationIntentId"] != identity or not owns_receipt(final_events[0], identity, "FINAL"):
-                yield ("V3", "DBI-12", "intent_terminal_receipt_owner", identity)
+        expected = action_for_status.get(intent["status"])
+        if len(final_events) != int(expected is not None):
+            yield ("V3", "DBI-12", "intent_terminal_audit_cardinality", identity)
+        elif final_events:
             final = final_events[0]
-            generation = final["dataGenerationId"]
-            if generation != intent["dataGenerationId"]:
-                auth = authorized[identity, generation]
-                if len(auth) != 1 or audit_order(auth[0]) >= audit_order(final):
-                    yield ("V3", "DBI-12", "recovery_terminal_without_authorization", identity)
-                else:
-                    for selection in intent["selectedObservations"]:
-                        rows = scopes.get(selection["scope"].get("stepId"), ())
-                        original = next((row for row in rows if row["observationId"] == selection["observationId"]), None)
-                        if original is None:
-                            continue  # The scope/existence requirement is separately enforced.
-                        rechecked = any(
-                            row["dataGenerationId"] == generation
-                            and auth[0]["technicalRevision"] < row["technicalRevision"] <= final["technicalRevision"]
-                            and same_verified_effect(original, row) for row in rows
-                        )
-                        if not rechecked:
-                            yield ("V4", "recovery_observation_not_reverified", identity, original["observationId"])
-        for rows in scopes.values():
-            for observation in rows:
-                generation = observation["dataGenerationId"]
-                if generation == intent["dataGenerationId"]:
-                    continue
-                auth = authorized[identity, generation]
-                if len(auth) != 1 or auth[0]["technicalRevision"] >= observation["technicalRevision"]:
-                    yield ("V3", "DBI-12", "recovery_observation_without_authorization", identity)
+            if (final["payload"]["action"] != expected or final["operationIntentId"] != identity
+                or not owns_receipt(final, identity, "FINAL")
+                or final["dataGenerationId"] != intent["dataGenerationId"]):
+                yield ("V3", "DBI-12", "intent_terminal_receipt_context", identity)
+        for observations in observation_scopes(intent).values():
+            if any(row["dataGenerationId"] != intent["dataGenerationId"] for row in observations):
+                yield ("V3", "DBI-12", "recovery_observation_cross_generation", identity)
 
 
 def settlement_recovery_errors(data, index):
@@ -190,23 +109,67 @@ def restore_funding_witness_errors(snapshot, target, transition_id, *, digest):
     if any(audit_after.get(key) != row for key, row in audit_before.items()):
         yield ("V4", "DBI-30", "restore_retained_funding_changed", "auditEvents")
     additions = [row for key, row in audit_after.items() if key not in audit_before]
-    if (len(additions) != 1 or additions[0]["payload"]["action"] != "RESTORE_COMPLETED"
-        or additions[0]["payload"]["transitionStage"] != "MAIN_COMMITTED"
-        or additions[0]["payload"]["transitionId"] != transition_id
-        or additions[0]["payload"]["sourceBackupId"] != snapshot["backupId"]
-        or additions[0]["payload"]["checksum"] != digest
-        or additions[0]["dataGenerationId"] != after["dataGenerationId"]):
+    if len(additions) != 1 or transition is None:
         yield ("V3", "DBI-12", "restore_funding_audit")
         return
-    yield from restore_evidence_transport_errors(snapshot, target, additions[0]["payload"], digest)
+    event = additions[0]
+    payload = event["payload"]
+    kind = transition["binding"]["kind"]
+    action = {"RESTORE": "RESTORE_COMPLETED", "EMERGENCY": "EMERGENCY_TAKEOVER"}.get(kind)
+    if (action is None or payload["action"] != action or payload["transitionStage"] != "MAIN_COMMITTED"
+        or payload["transitionId"] != transition_id or payload["sourceBackupId"] != snapshot["backupId"]
+        or payload["checksum"] != digest or event["dataGenerationId"] != after["dataGenerationId"]):
+        yield ("V3", "DBI-12", "restore_funding_audit")
+        return
+    transition_binding = transition["binding"]
+    previous_context = transition_binding["from"]
+    protected = transition_binding["protectedBranch"]
+    if previous_context["databaseId"] is not None and (
+        protected is None or any(protected[field] != previous_context[field]
+                                for field in ("databaseId", "dataGenerationId", "environment"))
+        or protected["sourceInstallationId"] != previous_context["installationId"]
+    ):
+        yield ("V5", "B06", "restore_protected_branch_binding")
+    if kind == "RESTORE" and payload["previousBranchBackupId"] != (protected["backupId"] if protected else None):
+        yield ("V5", "B06", "restore_protected_branch_audit")
+    origin = previous_context["authorityStatus"]
+    mode = "EMERGENCY" if kind == "EMERGENCY" else payload["mode"]
+    if mode != "EMERGENCY" and origin == "RETIRED":
+        yield ("V5", "B06", "restore_retired_target")
+    yield from restore_evidence_transport_errors(snapshot, target, payload, digest, mode)
 
 
-def restore_evidence_transport_errors(snapshot, target, payload, digest):
-    """Match the transfer branch to its frozen PREPARING record and target binding."""
-    if (snapshot["backupType"] == "TRANSFER") != (payload["mode"] == "TRANSFER"):
+def restore_evidence_transport_errors(snapshot, target, payload, digest, mode):
+    """Check distinct authorization and provenance inside a shared import cut."""
+    expected_types = {"STANDARD": {"LOCAL", "EXTERNAL"}, "TRANSFER": {"TRANSFER"}, "EMERGENCY": {"EXTERNAL"}}
+    if snapshot["backupType"] not in expected_types[mode]:
         yield ("V3", "DBI-12", "B06", "restore_evidence_transport_mode")
         return
-    if payload["mode"] != "TRANSFER":
+    after = target["metadata"][0]
+    binding = after["recoveryAuthorityBinding"]
+    if mode == "STANDARD":
+        if binding != {"reason": "RESTORE", "restoreId": payload["restoreId"], "backupId": snapshot["backupId"],
+                       "checksum": digest, "newGenerationId": after["dataGenerationId"]} or after["transferId"] is not None:
+            yield ("V3", "DBI-12", "B06", "restore_standard_evidence_context")
+        return
+    if mode == "EMERGENCY":
+        transfer_id = payload["transferId"]
+        imported = next((row for row in target["deviceTransfers"] if row["id"] == transfer_id), None)
+        before = snapshot["data"]["metadata"][0]
+        if (after["transferId"] != transfer_id or binding != {
+                "reason": "EMERGENCY", "transferId": transfer_id, "backupId": snapshot["backupId"], "checksum": digest,
+                "newGenerationId": after["dataGenerationId"],
+            } or payload["sourceUnavailableConfirmed"] is not True or payload["noOtherActiveTargetConfirmed"] is not True
+            or payload["targetEpoch"] != after["authorityEpoch"] or imported is None
+            or imported["status"] != "RECOVERY_PENDING" or imported["transferType"] != "EMERGENCY"
+            or imported["databaseId"] != before["databaseId"] or imported["targetInstallationId"] != after["installationId"]
+            or imported["targetEpoch"] != after["authorityEpoch"] or imported["sourceInstallationId"] != before["installationId"]
+            or imported["sourceDataGenerationId"] != before["dataGenerationId"] or imported["sourceEpoch"] != before["authorityEpoch"]
+            or imported["sourceBusinessRevision"] != snapshot["businessRevision"]
+            or imported["sourceRecoveryRevision"] != snapshot["recoveryRevision"]
+            or imported["backupId"] != snapshot["backupId"] or imported["checksum"] != digest
+            or imported["sourceRetiredAt"] is not None):
+            yield ("V3", "DBI-12", "B06", "restore_emergency_evidence_context")
         return
     source = snapshot["data"]
     before, after = source["metadata"][0], target["metadata"][0]

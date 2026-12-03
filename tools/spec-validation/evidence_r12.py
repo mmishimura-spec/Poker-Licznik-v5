@@ -4,10 +4,7 @@ from collections import Counter
 
 from evidence_r13 import PREFIX as R13, financial_evidence
 from evidence_r14 import PREFIX as R14, history_evidence
-from evidence_r14a import blocker_evidence
-from evidence_r14b import PREFIX as R14B, guard_evidence
-from evidence_r14c import durable_evidence
-from evidence_r14d import r14d_evidence
+R14B = "test_r14b_guards.BlockerGuardTests.test_"
 
 R12 = "test_r12_integrity.IntegrityTests.test_"
 DOMAIN = "test_domain.DomainTests.test_"
@@ -57,8 +54,8 @@ DBI = {
     11: ("V6", "domain.check_database", ACTIVE, "Jeden aktywny intent", "Dwa aktywne intenty", None, "DEC-150 DEC-157", ""),
     12: ("V3", "domain.reference_errors; record_links.nested_link_errors; finance.posting_errors; effect_proofs.terminal_effect_errors",
          R11_KEYS + "all_declared_nested_reference_paths_check_the_corresponding_table", "Istniejąca referencja w poprawnej tabeli",
-         "Brak właściwego celu mimo ID w innej tabeli", None, "DEC-144 DEC-501 DEC-553 DEC-554",
-         "R1.4B odrzuca nierozstrzygnięte fakty i podziały. Pozostały kompletne dowody pozafinansowych FK i innych legalnych wzorców partii mieszanych."),
+         "Brak właściwego celu mimo ID w innej tabeli", None, "DEC-144 DEC-501 DEC-554 DEC-562",
+         "DEC-562 odrzuca nowe finansowanie bez intentu, a B04 nadal odrzuca nierozstrzygnięte podziały. Pozostały kompletne dowody pozafinansowych FK i innych legalnych wzorców partii mieszanych."),
     13: ("V6", "domain.check_database", DOMAIN + "double_reversal_detected_even_with_distinct_sparse_keys",
          "Pojedyncze dokładne odwrócenie przechodzi w próbie finansowej", "Dwa odwrócenia pod różnymi kluczami",
          None, "DEC-149 DEC-159", ""),
@@ -128,17 +125,16 @@ NC = {
 
 CLOSURE = "test_continuation.ClosureTests.test_"
 CLOSURE_ATOMIC = "test_continuation.ClosureAtomicityTests.test_"
-FUNDING = "test_funding.FundingTests.test_"
 REFUND = CLOSURE + "physical_refund_matches_terminal_intent_without_double_counting"
 FICTIONAL = CLOSURE + "fictional_refund_or_missing_effect_reference_is_rejected"
 NO_SOURCE = CLOSURE + "unordered_or_unknown_source_and_wrong_receipt_fail_closed"
-KEEP = CLOSURE + "multiple_keep_include_original_and_reconstructed_without_intent"
+KEEP = CLOSURE + "multiple_keep_include_originals_without_closing_intent"
 CLOSURE_RULES = {
-    1: ([FUNDING + "funding_closure_applies_to_original_and_reconstructed_exactly_once"], "Skuteczne zamknięcie raz, ponowienie odrzucone."),
+    1: ([KEEP], "Skuteczne zamknięcie raz, ponowienie odrzucone."),
     2: ([KEEP, NO_SOURCE], "Wcześniejszy trwały dowód wymagany."),
     3: ([CLOSURE + "no_intent_cancellation_uses_audited_roster_after_game_removal"], "Trwały skład zachowany po usunięciu gry."),
     4: ([KEEP, FICTIONAL], "KEEP wymaga dokładnego zera."),
-    5: ([REFUND, FICTIONAL, R14 + "refund_reconstructed_remainder_and_keep_original_in_one_commit"], "REFUND wymaga przepływu i właściwego źródła brutto."),
+    5: ([REFUND, FICTIONAL, R14 + "refund_original_remainder_and_keep_other_in_one_commit"], "REFUND wymaga przepływu i właściwego źródła brutto."),
     6: ([REFUND, FICTIONAL, R14 + "closure_cannot_duplicate_effect_reference_inside_audit"], "Skutek i dowód istnieją w rzeczywistym commicie modelu."),
     7: ([REFUND], "Projekcja zgodna z terminalnym intentem."),
     8: ([REFUND, KEEP], "Audyt fizyczny nie zużywa fundingId po raz drugi."),
@@ -168,9 +164,6 @@ ADDITIONAL = {
     "DBI-12": [R12 + "audit_revision_cannot_substitute_other_existing_revision", COUNTS, INITIALIZATION,
                R13 + "terminal_cash_and_chip_proofs_cover_exactly_selected_effects",
                R13 + "snapshot_rejects_an_existing_effect_from_another_session_or_revision",
-               R14 + "recorded_reconstruction_cross_checks_proof_audit_and_roster",
-               R14 + "cross_generation_recovery_requires_authorization_and_revalidation",
-               R14B + "b03_refuses_reconstructed_duplicate_across_retained_generations",
                R14B + "b04_denial_keeps_ledger_and_revisions_in_existing_image"],
     "DBI-13": [MONEY],
     "DBI-22": [CARDS, RETAINED + "restored_branch_session_identity_never_reused"],
@@ -214,7 +207,7 @@ def r12_evidence(executed):
     observed = {row["test"]: row["status"] for row in executed}
 
     def witnesses(names):
-        return [{"test": name, "status": observed[name]} for name in names]
+        return [{"test": name, "status": observed.get(name, "NOT_EVALUATED")} for name in names]
 
     def evaluated(proofs):
         return "PASS" if proofs and all(row["status"] == "PASS" for row in proofs) else "NOT_EVALUATED"
@@ -260,10 +253,8 @@ def r12_evidence(executed):
         "acceptance": "OPEN", "invariants": invariants, "levels": levels, "extensions": extensions,
         "financialContinuation": financial_evidence(observed),
         "historicalContinuation": history_evidence(observed),
-        "blockerAssessment": blocker_evidence(observed),
-        "blockerEnforcement": guard_evidence(observed),
-        "durableEvidence": durable_evidence(observed),
-        "durableContracts": r14d_evidence(observed),
+        "archSimplify03": "docs/traceability/arch-simplify-03-results.json",
+        "archivedR14EvidenceCommit": "d24057c178ef18773df720963e0d74482896e2ee",
         "summary": {
             "invariants": dict(Counter(row["acceptance"] for row in invariants.values())),
             "levels": dict(Counter(row["acceptance"] for row in levels.values())),

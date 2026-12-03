@@ -1,21 +1,19 @@
 """Measured boundary cases, differential serialization and fail-closed reserve."""
 
-import base64
 from dataclasses import replace
-import hashlib
 import json
+import hashlib
 import random
 import subprocess
 import unittest
 
 from cryptography.exceptions import InvalidTag
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from backup import read_snapshot
 from capacity import (
-    COUNT_LIMIT, DEPTH_LIMIT, FAMILIES, FILE_LIMIT, LIMITS, NONE_OVERHEAD, PASSWORD_NONE_MAX, PASSWORD_OVERHEAD,
-    RECORD_LIMIT, Version, bytes_of, compact, limit_errors, measure, none_envelope, parse_strict, password_envelope,
-    password_size, preflight,
+    COUNT_LIMIT, DEPTH_LIMIT, FAMILIES, FILE_LIMIT, LIMITS, NONE_OVERHEAD,
+    RECORD_LIMIT, Version, bytes_of, compact, limit_errors, measure, none_envelope, parse_strict,
+    preflight,
 )
 from schemas import validator
 
@@ -38,15 +36,10 @@ class CapacityTests(unittest.TestCase):
                 self.assertEqual(limit_errors(LIMITS._replace(**{field: top + 1})), [field])
         self.assertEqual(COUNT_LIMIT, 5_000_000)
 
-    def test_exact_password_boundaries_and_original_none_import(self):
-        self.assertEqual((NONE_OVERHEAD, PASSWORD_OVERHEAD), (167, 216))
-        self.assertEqual(PASSWORD_NONE_MAX, 201_326_414)
-        self.assertEqual(password_size(PASSWORD_NONE_MAX - 1), FILE_LIMIT)
-        self.assertEqual(password_size(PASSWORD_NONE_MAX), FILE_LIMIT)
-        self.assertEqual(password_size(PASSWORD_NONE_MAX + 1), FILE_LIMIT + 4)
-        legacy = LIMITS._replace(password_bytes=FILE_LIMIT + 4)
-        self.assertEqual(limit_errors(legacy, require_password=False), [])
-        self.assertEqual(limit_errors(legacy), ["password_bytes"])
+    def test_none_backup_uses_full_file_limit(self):
+        self.assertEqual(NONE_OVERHEAD, 167)
+        self.assertEqual(limit_errors(LIMITS), [])
+        self.assertEqual(limit_errors(LIMITS._replace(none_bytes=FILE_LIMIT + 1)), ["none_bytes"])
 
     def test_deep_input_and_duplicate_keys_reject_at_both_levels(self):
         accepted = b"[" * DEPTH_LIMIT + b"{}" + b"]" * DEPTH_LIMIT
@@ -86,25 +79,6 @@ class CapacityTests(unittest.TestCase):
         sizes = measure(payload)
         self.assertEqual((sizes.payload_bytes, sizes.none_bytes), (raw, NONE_OVERHEAD + escaped))
 
-    def test_actual_aes_gcm_tag_envelope_size_and_authentication(self):
-        none = compact(none_envelope('{"data":{"players":[{"name":"Żółć \\"♠\\""}]}}')).encode("utf-8")
-        password = "wyłącznie-testowe hasło".encode("utf-8")
-        salt, iv = bytes(range(16)), bytes(range(12))
-        aad = b"POKER_LICZNIK_HOME_BACKUP:1:PASSWORD"
-        key = hashlib.pbkdf2_hmac("sha256", password, salt, 600_000, dklen=32)
-        cipher = AESGCM(key)
-        ciphertext = cipher.encrypt(iv, none, aad)
-        envelope = password_envelope(*(base64.b64encode(value).decode() for value in (salt, iv, ciphertext)))
-        self.assertTrue(validator("HomeBackupV1").is_valid(envelope))
-        self.assertEqual(len(ciphertext), len(none) + 16)
-        self.assertEqual(bytes_of(compact(envelope)), password_size(len(none)))
-        self.assertEqual(cipher.decrypt(iv, ciphertext, aad), none)
-        with self.assertRaises(InvalidTag):
-            cipher.decrypt(iv, ciphertext[:-1] + bytes([ciphertext[-1] ^ 1]), aad)
-        raw = compact(envelope).encode()
-        self.assertEqual(read_snapshot(raw, password=password.decode()), parse_strict(parse_strict(none)["payload"].encode()))
-        with self.assertRaisesRegex(ValueError, "BACKUP_AUTHENTICATION_FAILED"):
-            read_snapshot(raw, password="błędne testowe hasło")
 
     def test_backup_rejects_bad_checksum_before_duplicate_payload_keys(self):
         payload = '{"id":0,"id":1}'

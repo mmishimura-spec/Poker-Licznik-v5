@@ -1,5 +1,7 @@
 # FINAL-05-R1.4A — analiza B03–B05
 
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
+
 Baza `96c64f4c24bf0547b49d8fc728346db2df75e4d2` na gałęzi PR #1. **641 testów PASS, 0 FAIL, 0 pominiętych**. Zachowano wszystkie 635 wcześniejszych przypadków. Dla każdego problemu wykonano osobno kontrprzykład i próbę ze świadectwem wystarczającym do rozstrzygnięcia. Próby sprawdzają projekcje określonych kontraktów, więc ich wynik PASS nie oznacza zatwierdzenia niejednoznacznego wejścia ani kompletnej walidacji V2–V4. **GAP-001 OPEN, FINAL-05 OPEN, G1 BLOCKED.** Schematy oraz zasady biznesowe pozostają bez zmian. [Testy](../tests/spec/test_r14a_blockers.py) · [Macierz z wynikami](traceability/final-05-r1-invariant-coverage.json).
 
 | Problem | Rozstrzygalny w obecnym modelu, gdy | Decyzja właściciela potrzebna, gdy |

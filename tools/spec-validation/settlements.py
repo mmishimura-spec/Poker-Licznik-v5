@@ -83,7 +83,7 @@ def correction_predecessor_errors(previous, snapshot, batch_id, event_id):
             continue
         provenance = row["provenance"]
         if provenance["kind"] != "CORRECTED":
-            # Newly enrolled proof from an earlier approved reconstruction is checked by funding.py.
+            yield ("V4", "correction_new_funding_without_predecessor", event_id)
             continue
         predecessor_id = provenance["previousFundingId"]
         if provenance["previousRevisionId"] != previous["revisionId"] or provenance["correctionBatchId"] != batch_id:

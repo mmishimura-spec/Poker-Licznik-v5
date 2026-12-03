@@ -7,6 +7,7 @@ import unicodedata
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from audit import receipt_errors
+from backup_policy import stability_errors
 from audit_relations import audit_relation_errors, retained_count_errors
 from authority import (local_bootstrap_errors, local_errors, root_errors, transition_pair_errors,
                        transition_receipt_errors)
@@ -15,8 +16,8 @@ from coins import stock_errors
 from controls import cash_control_errors, chip_control_errors
 from funding import stored_funding_errors
 from retained_funding import funding_history_errors
-from blocker_guards import exchange_boundary_errors, reconstruction_identity_errors
-from durable_proofs import exchange_admission_errors, funding_source_errors, retained_exchange_boundaries
+from blocker_guards import exchange_boundary_errors
+from durable_proofs import exchange_admission_errors, retained_exchange_boundaries
 from funding_partition import funding_partition_errors
 from recovery_history import recovery_history_errors, settlement_recovery_errors
 from effect_proofs import cash_control_booking_errors, terminal_effect_errors
@@ -159,11 +160,6 @@ def check_per_record(table, row, ps):
         pay = row["payload"]
         if pay["action"] == "CASH_RECONCILIATION_COMPLETED" and pay["finalExpectedCashCents"] != pay["finalActualCashCents"]:
             yield "audit_cash_match"
-        if pay["action"] == "INTENT_RECOVERY_AUTHORIZED" and (
-            pay["previousGenerationId"] == pay["newGenerationId"] or pay["newGenerationId"] != row["dataGenerationId"]
-            or pay["intentId"] != row["operationIntentId"]
-        ):
-            yield "audit_recovery_authority"
     elif table == "operationIntents":
         yield from intent_errors(row)
     elif table == "cashReconciliations":
@@ -485,10 +481,8 @@ def _check_database(data, *, snapshot=False, local=None, verified=None):
     yield from recovery_history_errors(data, idx)
     yield from settlement_recovery_errors(data, idx)
     if verified is None:
-        yield from funding_source_errors(data, idx)
         boundaries = yield from retained_exchange_boundaries(data)
     else:
-        yield from reconstruction_identity_errors(data, idx, verified.reconstruction)
         boundaries = verified.exchanges
     yield from exchange_boundary_errors(data, idx, boundaries)
     for error in stored_funding_errors(data, idx):
@@ -616,9 +610,12 @@ def check_snapshot(snapshot, supported_schema_versions, environment):
             yield ("V2", "snapshot_root", field)
     if snapshot["sourceInstallationId"] != root["installationId"]:
         yield ("V2", "snapshot_root", "installationId")
-    for error in limit_errors(measure(snapshot), require_password=False):
+    for error in limit_errors(measure(snapshot)):
         yield ("V0", error)
-    yield from check_database(snapshot["data"], snapshot=True)
+    errors = list(check_database(snapshot["data"], snapshot=True))
+    yield from errors
+    if not errors:
+        yield from stability_errors(snapshot)
 
 
 def review_candidate(current, candidate, *, local):

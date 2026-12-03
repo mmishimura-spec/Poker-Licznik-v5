@@ -1,4 +1,6 @@
 # 66 — DEC-553 / FINAL-04 uzupełnienie
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza f0d01d246e384e8213d1f6ad045c54b4ddc9b5e1. APPROVED przez właściciela. G1 BLOCKED. Wyłącznie dokumentacja.
 
 ## Decyzja

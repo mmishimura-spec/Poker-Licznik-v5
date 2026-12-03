@@ -47,23 +47,21 @@ def removal(technical, closures, *, intent=None):
     }, intent=intent, receipt_phase=None if intent else "NON_PHYSICAL")
 
 
-def history(provenances=("ORIGINAL", "RECONSTRUCTED")):
+def history(provenances=("ORIGINAL", "ORIGINAL")):
     created = event("SESSION_CREATED", 1, {"session": SESSION_REF})
     added = event("SESSION_PLAYER_ADDED", 2, {"session": SESSION_REF, "playerId": PLAYER, "participantId": PARTICIPANT})
     history = [created, added]
-    sources, revisions = {}, {}
+    sources = {}
     for number, (key, kind) in enumerate(zip((FIRST, SECOND), provenances), 3):
-        original = ident(number) if kind == "ORIGINAL" else None
+        original = ident(number)
         sources[key] = ({"fundingId": key, "playerId": PLAYER, "operationIntentId": original,
                          "provenance": {"kind": kind}, "cashReceivedCents": 1000, "cashReturnedCents": 200}, SESSION)
         history.append(event("REBUY_COMMITTED", number, {
             "session": SESSION_REF, "playerId": PLAYER, "fundingId": key,
         }, intent=original))
-        if not original:
-            revisions[key] = number
     data = {"auditEvents": history, "operationIntents": [], "ledgerEntries": []}
     index = defaultdict(dict)
-    return data, index, sources, revisions
+    return data, index, sources
 
 
 class ClosureTests(unittest.TestCase):
@@ -78,7 +76,7 @@ class ClosureTests(unittest.TestCase):
             self.assertTrue(engine.is_valid({**payload, "fundingClosures": [close(FIRST)]}))
             self.assertFalse(engine.is_valid({**payload, "fundingClosures": [{**close(FIRST), "unknown": 1}]}))
 
-    def test_multiple_keep_include_original_and_reconstructed_without_intent(self):
+    def test_multiple_keep_include_originals_without_closing_intent(self):
         args = history()
         args[0]["auditEvents"].append(removal(5, [close(FIRST), close(SECOND)]))
         self.assertEqual(list(closure_errors(*args)), [])
@@ -112,7 +110,7 @@ class ClosureTests(unittest.TestCase):
         self.assertIn("FC-03", {rule for rule, _ in closure_errors(*args)})
 
     def test_physical_refund_matches_terminal_intent_without_double_counting(self):
-        data, index, sources, revisions = history(("ORIGINAL",))
+        data, index, sources = history(("ORIGINAL",))
         evidence = [close(FIRST, "REFUND", 800, [TX])]
         row = removal(5, evidence, intent=INTENT)
         data["auditEvents"].extend([
@@ -130,14 +128,14 @@ class ClosureTests(unittest.TestCase):
         cash_entry = {"id": ident(621), "accountId": CASH, "transactionId": TX, "signedAmountCents": -800}
         data["ledgerEntries"].append(cash_entry)
         index["ledgerEntries"][ident(621)] = cash_entry
-        self.assertEqual(list(closure_errors(data, index, sources, revisions)), [])
+        self.assertEqual(list(closure_errors(data, index, sources)), [])
         intent["resolutionEvidence"]["cashSourceAllocations"][0]["fundingId"] = SECOND
-        self.assertIn("FC-05", {rule for rule, _ in closure_errors(data, index, sources, revisions)})
+        self.assertIn("FC-05", {rule for rule, _ in closure_errors(data, index, sources)})
         intent["resolutionEvidence"]["cashSourceAllocations"][0]["fundingId"] = FIRST
         row["payload"]["fundingClosures"][0]["refundedCashCents"] = 801
-        self.assertTrue({"FC-05", "FC-07"} <= {rule for rule, _ in closure_errors(data, index, sources, revisions)})
+        self.assertTrue({"FC-05", "FC-07"} <= {rule for rule, _ in closure_errors(data, index, sources)})
         data["auditEvents"][-1]["dataGenerationId"] = ident(900)
-        self.assertIn("FC-13", {rule for rule, _ in closure_errors(data, index, sources, revisions)})
+        self.assertIn("FC-13", {rule for rule, _ in closure_errors(data, index, sources)})
 
     def test_fictional_refund_or_missing_effect_reference_is_rejected(self):
         args = history(("ORIGINAL",))

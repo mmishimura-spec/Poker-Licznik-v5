@@ -147,7 +147,7 @@ class R11StructureTests(unittest.TestCase):
         self.assertFalse(validator("FundingEvent").is_valid({**event, "confirmedAt": None}))
         recorded = {**event, "confirmedAt": None, "operationIntentId": None,
                     "provenance": {"kind": "RECONSTRUCTED", "controlId": UUID, "batchId": UUID}}
-        self.assertTrue(validator("FundingEvent").is_valid(recorded))
+        self.assertFalse(validator("FundingEvent").is_valid(recorded))
         self.assertFalse(validator("FundingEvent").is_valid({**recorded, "operationIntentId": UUID}))
 
     def test_active_slot_is_required_for_pending_intent_and_absent_when_terminal(self):

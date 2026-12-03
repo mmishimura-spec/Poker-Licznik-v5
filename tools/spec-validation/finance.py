@@ -175,10 +175,6 @@ def funding_groups(data):
     for intent in data["operationIntents"]:
         if intent["terminalFundingEvents"]:
             groups.append((intent["sessionId"], intent["terminalFundingEvents"]))
-    for control in data["cashReconciliations"]:
-        for batch in control["resolutionEvidence"]:
-            if batch["fundingEvents"]:
-                groups.append((batch["fundingSessionId"], batch["fundingEvents"]))
     for revision in data["gameRevisions"]:
         image = revision["snapshot"]
         if image["fundingEvents"]:

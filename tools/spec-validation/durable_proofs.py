@@ -2,7 +2,6 @@
 
 from collections import Counter, defaultdict
 
-from funding import reference_exists
 from recovery_history import observation_scopes
 
 EXCHANGE_EDGES = {("AVAILABLE", "IN_GAME"), ("IN_GAME", "AVAILABLE")}
@@ -11,41 +10,6 @@ OBSERVATION_ACTIONS = {
     "RECOVERY_OBSERVATION_RECORDED", "RECOVERY_STEP_CONFIRMED",
 }
 TERMINAL_ACTIONS = {"INTENT_COMMITTED", "INTENT_RESOLVED_PARTIAL", "INTENT_CANCELLED"}
-
-
-def funding_source_errors(data, index):
-    consumed = set()
-    for control in data["cashReconciliations"]:
-        for batch in control["resolutionEvidence"]:
-            batch_id = batch["batchId"]
-            if not (batch["fundingEvents"] or batch["fundingProofs"] or batch["fundingBindings"] or batch["fundingSessionId"] is not None):
-                if "fundingFactSources" in batch:
-                    yield ("V2", "DBI-12", "B03", "funding_sources_outside_reconstruction", batch_id)
-                continue
-            bindings = {row["proofIndex"]: row["fundingId"] for row in batch["fundingBindings"]}
-            required = Counter(
-                (fact, bindings.get(i))
-                for i, proof in enumerate(batch["fundingProofs"])
-                for fact in proof["receivedFactIds"] + proof["returnedFactIds"]
-            )
-            sources = batch.get("fundingFactSources", ())
-            actual = Counter((row["factId"], row["fundingId"]) for row in sources)
-            if actual != required or any(count != 1 for count in required.values()):
-                yield ("V3", "DBI-12", "B03", "durable_funding_source_coverage", batch_id)
-            fact_ids = {row["factId"] for row in batch["facts"]}
-            if not sources and not required:
-                yield ("V6", "DBI-12", "B03", "durable_funding_source_required", batch_id)
-            for link in sources:
-                source = link["source"]
-                key = (tuple(sorted((name, value.lower()) for name, value in source.items())), link["sourceFactId"].lower())
-                if key in consumed:
-                    yield ("V3", "DBI-12", "B03", "durable_funding_source_reused", batch_id)
-                consumed.add(key)
-                if link["factId"] not in fact_ids or not reference_exists(source, index):
-                    yield ("V3", "DBI-12", "B03", "durable_funding_source_reference", batch_id)
-                # No approved source kind or verification rule distinguishes
-                # a physical event from a record that merely refers to it.
-                yield ("V6", "DBI-12", "B03", "durable_funding_source_trust_unapproved", batch_id)
 
 
 def observation_receipts(events):

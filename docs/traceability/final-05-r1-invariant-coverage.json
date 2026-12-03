@@ -1,387 +1,8 @@
 {
   "acceptance": "OPEN",
+  "archSimplify03": "docs/traceability/arch-simplify-03-results.json",
+  "archivedR14EvidenceCommit": "d24057c178ef18773df720963e0d74482896e2ee",
   "baselineCommit": "1f5eb960adef930ef0904307b44b8e3bc0ad4608",
-  "blockerAssessment": {
-    "baselineCases": 635,
-    "baselineCommit": "96c64f4c24bf0547b49d8fc728346db2df75e4d2",
-    "blockers": {
-      "B03": {
-        "assessment": "CONDITIONAL",
-        "counterexampleReproduced": true,
-        "decisionRefs": [
-          "DEC-542",
-          "DEC-551",
-          "DEC-553",
-          "DEC-554"
-        ],
-        "ownerDecisionRequiredForFailClosed": false,
-        "ownerDecisionRequiredToAdmitUnresolvedCase": true,
-        "sufficientCaseVerified": true,
-        "tests": {
-          "counterexample": {
-            "status": "PASS",
-            "test": "test_r14a_blockers.BlockerTests.test_b03_same_records_can_describe_repeat_or_distinct_physical_facts"
-          },
-          "sufficientEvidence": {
-            "status": "PASS",
-            "test": "test_r14a_blockers.BlockerTests.test_b03_explicit_prior_intent_evidence_disambiguates"
-          }
-        }
-      },
-      "B04": {
-        "assessment": "CONDITIONAL",
-        "counterexampleReproduced": true,
-        "decisionRefs": [
-          "DEC-049",
-          "DEC-050",
-          "DEC-149",
-          "DEC-539",
-          "DEC-540",
-          "DEC-543"
-        ],
-        "ownerDecisionRequiredForFailClosed": false,
-        "ownerDecisionRequiredToAdmitUnresolvedCase": true,
-        "sufficientCaseVerified": true,
-        "tests": {
-          "counterexample": {
-            "status": "PASS",
-            "test": "test_r14a_blockers.BlockerTests.test_b04_same_durable_cash_links_leave_six_exact_carry_splits"
-          },
-          "sufficientEvidence": {
-            "status": "PASS",
-            "test": "test_r14a_blockers.BlockerTests.test_b04_existing_exclusive_transactions_make_the_split_unique"
-          }
-        }
-      },
-      "B05": {
-        "assessment": "CONDITIONAL",
-        "counterexampleReproduced": true,
-        "decisionRefs": [
-          "DEC-111",
-          "DEC-113",
-          "DEC-532",
-          "DEC-533",
-          "DEC-534",
-          "DEC-535",
-          "DEC-550"
-        ],
-        "ownerDecisionRequiredForFailClosed": false,
-        "ownerDecisionRequiredToAdmitUnresolvedCase": true,
-        "sufficientCaseVerified": true,
-        "tests": {
-          "counterexample": {
-            "status": "PASS",
-            "test": "test_r14a_blockers.BlockerTests.test_b05_identical_movements_allow_valid_and_invalid_exchange_histories"
-          },
-          "sufficientEvidence": {
-            "status": "PASS",
-            "test": "test_r14a_blockers.BlockerTests.test_b05_an_independently_identified_exchange_must_balance_on_its_own"
-          }
-        }
-      }
-    },
-    "report": "docs/72-final-05-r14a-blockers.md",
-    "scope": "FINAL-05-R1.4A"
-  },
-  "blockerEnforcement": {
-    "baselineCases": 641,
-    "baselineCommit": "0b9399945625c1b0cc0ea9ac8aed06d5b34ff31f",
-    "coverage": {
-      "DBI-12": "PARTIAL",
-      "DBI-24": "PARTIAL",
-      "V2": "PARTIAL",
-      "V3": "PARTIAL",
-      "V4": "PARTIAL"
-    },
-    "report": "docs/73-final-05-r14b-guards.md",
-    "rules": {
-      "B03": {
-        "execution": "PASS",
-        "invariants": [
-          "DBI-12"
-        ],
-        "limit": "Twierdzenie o tożsamości musi pochodzić od niezależnego weryfikatora. Kopia utrwalonych kwot i ID nie dostarcza tej informacji.",
-        "tests": [
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b03_requires_independently_keyed_facts_even_with_valid_postings"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b03_refuses_reconstructed_duplicate_across_retained_generations"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b03_denial_leaves_control_lock_projections_and_receipts_untouched"
-          }
-        ],
-        "validator": "blocker_guards.reconstruction_identity_errors"
-      },
-      "B04": {
-        "execution": "PASS",
-        "invariants": [
-          "DBI-12"
-        ],
-        "limit": "Rozpoznana reszta to udokumentowane carry. Niewyznaczona część lub brak ścisłego podziału CASH powoduje odmowę.",
-        "tests": [
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b04_refuses_ambiguous_mixed_partition_after_exact_cash_split"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b04_each_explicit_funding_can_remain_in_its_own_transaction"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b04_accepts_a_shared_transaction_with_a_unique_residual"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b04_integral_flow_agrees_with_exhaustive_small_partitions"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b04_denial_keeps_ledger_and_revisions_in_existing_image"
-          }
-        ],
-        "validator": "funding_partition.funding_partition_errors"
-      },
-      "B05": {
-        "execution": "PASS",
-        "invariants": [
-          "DBI-12",
-          "DBI-24"
-        ],
-        "limit": "Granice grup podaje niezależny dowód. Model pozostawia recovery, gdy nie można wskazać grupy rzeczywistych faktów.",
-        "tests": [
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b05_refuses_unwitnessed_exchange_and_proves_documented_boundaries"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b05_candidate_audit_cannot_certify_its_own_exchange_boundary"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b05_unbound_in_game_adjustment_cannot_be_used_as_accounting_only"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14b_guards.BlockerGuardTests.test_b05_refusal_keeps_active_recovery_without_financial_side_effects"
-          }
-        ],
-        "validator": "blocker_guards.exchange_boundary_errors"
-      }
-    },
-    "scope": "FINAL-05-R1.4B"
-  },
-  "durableContracts": {
-    "baselineCases": 659,
-    "baselineCommit": "ba93136bc9460ed696a2814077060d2fee99b803",
-    "coverage": {
-      "DBI-12": "PARTIAL",
-      "DBI-24": "PARTIAL",
-      "V2": "PARTIAL",
-      "V3": "PARTIAL",
-      "V4": "PARTIAL",
-      "V5": "PARTIAL",
-      "V6": "PARTIAL"
-    },
-    "execution": "PASS",
-    "findings": {
-      "B03": "TRUST_POLICY_REQUIRES_OWNER_APPROVAL",
-      "B04": "EXISTING_UNIQUE_ALLOCATIONS_ONLY",
-      "B05": "RETAINED_POSTED_GROUPS_VALIDATED_IN_MODEL",
-      "B06": "OPEN"
-    },
-    "gaps": {
-      "GAP-001": "OPEN",
-      "GAP-002": "OPEN",
-      "GAP-003": "OPEN",
-      "GAP-011": "OPEN"
-    },
-    "mainApproval": "f450589e38cded0d6207e018f398998b6d8537fc",
-    "report": "docs/75-final-05-r14d-durable-contracts.md",
-    "scope": "FINAL-05-R1.4D",
-    "tests": {
-      "DEC-556": [
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_revalidation_rejects_evidence_removed_from_checksummed_backup"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_transfer_checks_frozen_source_and_installs_only_pending_authority"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_restore_preserves_a_valid_but_differently_renamed_boundary"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_transfer_and_standard_restore_are_disjoint"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_observation_and_terminal_effects_are_atomic_in_fault_probe"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec556_preflight_counts_boundary_fields_in_snapshot_and_envelopes"
-        }
-      ],
-      "DEC-557": [
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec557_strict_reference_and_locator_shape"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec557_valid_shape_and_existing_reference_cannot_authorize_funding"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec557_requires_full_scope_real_reference_and_unique_source_across_generations"
-        }
-      ],
-      "DEC-558": [
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_observation_and_resolution_contracts_are_strict"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_retained_boundaries_admit_two_exchanges_through_cold_restore"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_rejects_retroactive_groups_even_if_postings_balance"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_refuses_missing_duplicate_unowned_and_crossed_membership"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_reverification_must_preserve_physical_groups_as_well_as_totals"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14d_durable_contracts.DurableContractTests.test_dec558_cancelled_exchange_still_requires_a_group_for_compensated_facts"
-        }
-      ]
-    },
-    "writeContractDeltas": {
-      "CASH_CONTROL_RESOLVE/RECORD_COMMITTED": {
-        "atomic": [
-          "cashReconciliations.resolutionEvidence",
-          "ledgerTransactions",
-          "ledgerEntries",
-          "chipMovements",
-          "metadata",
-          "auditEvents/receipt"
-        ],
-        "condition": "BLOCKED_FOR_RECONSTRUCTION_UNTIL_TRUST_APPROVED",
-        "read": [
-          "ROOT",
-          "cashReconciliations",
-          "operationIntents",
-          "fundingSources",
-          "ledger",
-          "chipMovements"
-        ]
-      },
-      "INTENT_COMMIT/INTENT_CANCEL/RECOVERY_RESOLVE": {
-        "atomic": [
-          "operationIntents.resolutionEvidence",
-          "applicable ledgerTransactions/ledgerEntries",
-          "applicable chipMovements",
-          "metadata",
-          "auditEvents/receipt"
-        ],
-        "read": [
-          "ROOT",
-          "operationIntents/retained selected observations",
-          "ledger",
-          "chipMovements"
-        ]
-      },
-      "INTENT_CONFIRM/RECOVERY_OBSERVE/RECOVERY_STEP_CONFIRM": {
-        "atomic": [
-          "operationIntents.observations_or_recoveryStep.observations",
-          "metadata",
-          "auditEvents/receipt"
-        ],
-        "read": [
-          "ROOT",
-          "operationIntents",
-          "applicablePhysicalPlan"
-        ]
-      },
-      "RESTORE/STANDARD_OR_TRANSFER": {
-        "atomic": [
-          "all 19 snapshot tables at MAIN_COMMITTED",
-          "ROOT/RESTORE_COMPLETED receipt"
-        ],
-        "followup": "Separate LOCAL and FINAL stages, mandatory cash and chip checks before activation",
-        "read": [
-          "checked full HomeSnapshotV1",
-          "protected target",
-          "ROOT/LOCAL binding"
-        ]
-      }
-    }
-  },
-  "durableEvidence": {
-    "B06": "OPEN",
-    "baselineCases": 653,
-    "baselineCommit": "51be5c8979437d9e8671b7701cd9f9906328dbd1",
-    "coverage": {
-      "DBI-12": "PARTIAL",
-      "DBI-24": "PARTIAL",
-      "V2": "PARTIAL",
-      "V3": "PARTIAL",
-      "V4": "PARTIAL"
-    },
-    "execution": "PASS",
-    "findings": {
-      "B03": "INSUFFICIENT_PHYSICAL_FACT_IDENTITY",
-      "B04Separate": "SUFFICIENT_IN_FULL_CYCLE_FOR_TESTED_DISTINCT_POSTINGS",
-      "B04Shared": "UNIQUE_AND_AMBIGUOUS_CARRY_PARTITIONS_DISTINGUISHED_AFTER_RELOAD",
-      "B05Planned": "SUFFICIENT_IN_FULL_CYCLE_FOR_TESTED_RETAINED_PLAN",
-      "B05Unplanned": "INSUFFICIENT_PHYSICAL_EXCHANGE_BOUNDARY"
-    },
-    "report": "docs/74-final-05-r14c-durable-evidence.md",
-    "scope": "FINAL-05-R1.4C",
-    "tests": {
-      "B03": {
-        "status": "PASS",
-        "test": "test_r14c_lifecycle.LifecycleTests.test_b03_oracle_accepts_but_restart_and_restore_have_no_physical_identity"
-      },
-      "B04Separate": {
-        "status": "PASS",
-        "test": "test_r14c_lifecycle.LifecycleTests.test_b04_separate_durable_links_pass_full_cold_lifecycle"
-      },
-      "B04Shared": {
-        "status": "PASS",
-        "test": "test_r14c_lifecycle.LifecycleTests.test_b04_shared_partition_verdict_survives_byte_roundtrip"
-      },
-      "B05Planned": {
-        "status": "PASS",
-        "test": "test_r14c_lifecycle.LifecycleTests.test_b05_documented_planned_exchange_can_survive_cold_restore"
-      },
-      "B05Unplanned": {
-        "status": "PASS",
-        "test": "test_r14c_lifecycle.LifecycleTests.test_b05_oracle_accepts_but_cold_paths_have_no_exchange_boundary"
-      },
-      "oracleSeparation": {
-        "status": "PASS",
-        "test": "test_r14c_lifecycle.LifecycleTests.test_retained_interfaces_have_no_oracle_argument"
-      }
-    }
-  },
   "extensions": {
     "FC-01": {
       "acceptance": "PASS",
@@ -394,7 +15,7 @@
       "tests": [
         {
           "status": "PASS",
-          "test": "test_funding.FundingTests.test_funding_closure_applies_to_original_and_reconstructed_exactly_once"
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_originals_without_closing_intent"
         }
       ],
       "validator": "closures.closure_errors"
@@ -410,7 +31,7 @@
       "tests": [
         {
           "status": "PASS",
-          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_originals_without_closing_intent"
         },
         {
           "status": "PASS",
@@ -446,7 +67,7 @@
       "tests": [
         {
           "status": "PASS",
-          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_originals_without_closing_intent"
         },
         {
           "status": "PASS",
@@ -474,7 +95,7 @@
         },
         {
           "status": "PASS",
-          "test": "test_r14_history.HistoryTests.test_refund_reconstructed_remainder_and_keep_original_in_one_commit"
+          "test": "test_r14_history.HistoryTests.test_refund_original_remainder_and_keep_other_in_one_commit"
         }
       ],
       "validator": "closures.closure_errors"
@@ -534,7 +155,7 @@
         },
         {
           "status": "PASS",
-          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_originals_without_closing_intent"
         }
       ],
       "validator": "closures.closure_errors"
@@ -574,7 +195,7 @@
       "tests": [
         {
           "status": "PASS",
-          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_originals_without_closing_intent"
         },
         {
           "status": "PASS",
@@ -598,7 +219,7 @@
       "tests": [
         {
           "status": "PASS",
-          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_originals_without_closing_intent"
         },
         {
           "status": "PASS",
@@ -622,7 +243,7 @@
         },
         {
           "status": "PASS",
-          "test": "test_continuation.ClosureTests.test_multiple_keep_include_original_and_reconstructed_without_intent"
+          "test": "test_continuation.ClosureTests.test_multiple_keep_include_originals_without_closing_intent"
         }
       ],
       "validator": "closures.closure_errors"
@@ -775,7 +396,7 @@
           "DEC-101",
           "DEC-102",
           "DEC-540",
-          "DEC-553",
+          "DEC-562",
           "DEC-554"
         ],
         "execution": "PASS",
@@ -892,7 +513,7 @@
         "decisionRefs": [
           "DEC-108",
           "DEC-551",
-          "DEC-553"
+          "DEC-562"
         ],
         "execution": "PASS",
         "remaining": "Brak dowodu złożenia wszystkich wariantów CR oraz granic faktycznego częściowego zwrotu obcej gotówki.",
@@ -936,7 +557,7 @@
           },
           {
             "status": "PASS",
-            "test": "test_r14_history.HistoryTests.test_refund_reconstructed_remainder_and_keep_original_in_one_commit"
+            "test": "test_r14_history.HistoryTests.test_refund_original_remainder_and_keep_other_in_one_commit"
           }
         ],
         "validator": "closures.closure_errors; retained_funding.funding_projection_errors"
@@ -1008,7 +629,7 @@
         "acceptance": "PASS",
         "decisionRefs": [
           "DEC-546",
-          "DEC-553"
+          "DEC-562"
         ],
         "execution": "PASS",
         "remaining": null,
@@ -1022,37 +643,6 @@
         ],
         "validator": "retained_funding.funding_history_errors"
       },
-      "R14-RECONSTRUCTED": {
-        "acceptance": "PARTIAL",
-        "decisionRefs": [
-          "DEC-542",
-          "DEC-551",
-          "DEC-553"
-        ],
-        "execution": "PASS",
-        "remaining": "Trwały kształt nie nadaje niezależnej tożsamości dwóm ręcznym oświadczeniom o tym samym fizycznym zdarzeniu. Potrzebny rzeczywisty dowód zewnętrzny lub zachowany wiążący fakt.",
-        "scope": "Dowód właściciela, rozłączność gross, przypisanie do pozycji, audit i odmowa podwójnego użycia faktu intentu.",
-        "source": "docs/66-final-04-approved-funding-reconstruction.md",
-        "tests": [
-          {
-            "status": "PASS",
-            "test": "test_r14_history.HistoryTests.test_recorded_reconstruction_cross_checks_proof_audit_and_roster"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14_history.HistoryTests.test_recorded_reconstruction_rejects_relabelled_fact_with_same_net_cash"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14_history.HistoryTests.test_reconstruction_rejects_plausible_but_unrelated_cash_entry"
-          },
-          {
-            "status": "PASS",
-            "test": "test_r14_history.HistoryTests.test_existing_intent_fact_cannot_be_reconstructed_as_new_funding"
-          }
-        ],
-        "validator": "retained_funding.retained_proof_errors; retained_funding.funding_history_errors; funding.reconstruction_errors"
-      },
       "R14-RECOVERY": {
         "acceptance": "PARTIAL",
         "decisionRefs": [
@@ -1062,14 +652,10 @@
           "DEC-539"
         ],
         "execution": "PASS",
-        "remaining": "Nie wszystkie rodzaje udokumentowanej weryfikacji z 62 §3 zapisują jawne powiązanie starych i nowych faktów. Wykonany dowód obejmuje równoważną ponowną obserwację tego samego zakresu.",
-        "scope": "Autoryzacja w nowej generacji, ponowna równoważna obserwacja i akcja terminalna.",
+        "remaining": "Pełny przekrojowy przebieg lokalnego recovery pozostaje do sprawdzenia.",
+        "scope": "Lokalna generacja zamiaru i wymagana akcja terminalna.",
         "source": "docs/62-final-03-atomic-write-and-recovery-contracts.md",
         "tests": [
-          {
-            "status": "PASS",
-            "test": "test_r14_history.HistoryTests.test_cross_generation_recovery_requires_authorization_and_revalidation"
-          },
           {
             "status": "PASS",
             "test": "test_r14_history.HistoryTests.test_removed_historical_terminal_action_is_detected"
@@ -1364,14 +950,14 @@
       "decisionRefs": [
         "DEC-144",
         "DEC-501",
-        "DEC-553",
-        "DEC-554"
+        "DEC-554",
+        "DEC-562"
       ],
       "execution": "PASS",
       "level": "V3",
       "negative": "Brak właściwego celu mimo ID w innej tabeli",
       "positive": "Istniejąca referencja w poprawnej tabeli",
-      "remaining": "R1.4B odrzuca nierozstrzygnięte fakty i podziały. Pozostały kompletne dowody pozafinansowych FK i innych legalnych wzorców partii mieszanych.",
+      "remaining": "DEC-562 odrzuca nowe finansowanie bez intentu, a B04 nadal odrzuca nierozstrzygnięte podziały. Pozostały kompletne dowody pozafinansowych FK i innych legalnych wzorców partii mieszanych.",
       "source": "docs/21-database-integrity-and-data-model.md",
       "tests": [
         {
@@ -1397,18 +983,6 @@
         {
           "status": "PASS",
           "test": "test_r13_finance.FinanceTests.test_snapshot_rejects_an_existing_effect_from_another_session_or_revision"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14_history.HistoryTests.test_recorded_reconstruction_cross_checks_proof_audit_and_roster"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14_history.HistoryTests.test_cross_generation_recovery_requires_authorization_and_revalidation"
-        },
-        {
-          "status": "PASS",
-          "test": "test_r14b_guards.BlockerGuardTests.test_b03_refuses_reconstructed_duplicate_across_retained_generations"
         },
         {
           "status": "PASS",
@@ -2269,14 +1843,14 @@
       "validator": "backup.model_backup_errors"
     },
     "NC-I19": {
-      "acceptance": "PASS",
+      "acceptance": "NOT_EVALUATED",
       "boundary": null,
       "decisionRefs": [
         "DEC-146",
         "DEC-147",
         "DEC-496"
       ],
-      "execution": "PASS",
+      "execution": "NOT_EVALUATED",
       "level": "V5",
       "negative": "Stara generacja odrzucona mimo receipt",
       "positive": "Nowy kontekst dopuszcza zwykłe żądanie",
@@ -2288,7 +1862,7 @@
           "test": "test_r12_integrity.IntegrityTests.test_generation_environment_retirement_and_receipt_before_cas"
         },
         {
-          "status": "PASS",
+          "status": "NOT_EVALUATED",
           "test": "test_atomicity.AtomicityTests.test_restore_generation_requires_new_authority_for_existing_intent"
         },
         {
@@ -2465,8 +2039,8 @@
       ]
     },
     "V3": {
-      "acceptance": "PARTIAL",
-      "execution": "PASS",
+      "acceptance": "NOT_EVALUATED",
+      "execution": "NOT_EVALUATED",
       "scope": "Sprawdzono historyczne referencje finansowania. Nadal potrzebne są kompletne pozafinansowe konteksty i tożsamość ręcznych faktów.",
       "source": "docs/34-home-contracts-and-safety.md#2-walidacja",
       "tests": [
@@ -2483,7 +2057,7 @@
           "test": "test_r12_integrity.IntegrityTests.test_count_audits_bound_to_actual_observation_and_historical_ledger"
         },
         {
-          "status": "PASS",
+          "status": "NOT_EVALUATED",
           "test": "test_r14_history.HistoryTests.test_existing_intent_fact_cannot_be_reconstructed_as_new_funding"
         }
       ]
@@ -2596,17 +2170,19 @@
       "PASS": 13
     },
     "invariants": {
+      "NOT_EVALUATED": 1,
       "OUTSIDE_DATA_MODEL": 3,
       "PARTIAL": 4,
-      "PASS": 46,
+      "PASS": 45,
       "SUPERSEDED": 1
     },
     "levels": {
-      "PARTIAL": 5,
+      "NOT_EVALUATED": 1,
+      "PARTIAL": 4,
       "PASS": 2
     },
     "suite": {
-      "PASS": 676
+      "PASS": 652
     }
   }
 }

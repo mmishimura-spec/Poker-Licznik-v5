@@ -1,4 +1,6 @@
 # 46 — P1: zatwierdzone kontrakty RESTORE, wyniku i obserwacji gotówki
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02. Baza e7eeeef08ba43ae40fc5b8050c2b1f1cd28e0e2a. Dokumentacja, nie implementacja. Właściciel zatwierdził A/B/C; nadano identyfikatory DEC-537–539 w kolejności zatwierdzenia. Rozstrzygnięcia zastępują odpowiednie propozycje 44/45, nie zmieniają pozostałych reguł. G1 BLOCKED.
 
 ## 1. RESTORE — DEC-537

@@ -1,4 +1,4 @@
-"""The 56 request discriminators and source-derived baseline write matrix."""
+"""The 55 request discriminators and source-derived baseline write matrix."""
 
 from audit import AUDIT_ROWS, REVISIONS, SETTINGS, table
 from schemas import DEFS, choice, obj, ref, tagged, union
@@ -53,7 +53,7 @@ for command, fields, _, _ in COMMAND_ROWS:
 DEFS["CommandPayload"] = union(*(ref(f"Command_{row[0]}") for row in COMMAND_ROWS))
 DEFS["OrdinaryCommandPayload"] = union(*(ref(f"Command_{row[0]}") for row in COMMAND_ROWS
                                         if row[0] not in {"OPENING_BALANCE", "HISTORICAL_GAME_RECORD"}))
-DEFS["BootstrapCommandPayload"] = union(ref("Command_OPENING_BALANCE"), ref("Command_RESTORE"))
+DEFS["BootstrapCommandPayload"] = union(ref("Command_OPENING_BALANCE"), ref("Command_RESTORE"), ref("Command_EMERGENCY_TAKEOVER"))
 ENVELOPE = "contractVersion:=1 commandId:U idempotencyKey:K issuedAt:UTC commandHash:H"
 DEFS["CommandEnvelopeV1"] = union(
     obj(f"{ENVELOPE} authority:ActiveCommandAuthority revisions:CommandRevisions payload:OrdinaryCommandPayload"),
@@ -75,7 +75,7 @@ DEFS["FinalTransitionResult"] = obj("transitionId:U stage:=FINAL", requiresConti
 
 def check_inventory():
     names = [row[0] for row in COMMAND_ROWS]
-    if len(set(names)) != len(names) or set(names) != WRITE_MATRIX.keys() or len(names) != 56:
+    if len(set(names)) != len(names) or set(names) != WRITE_MATRIX.keys() or len(names) != 55:
         raise ValueError("Command catalog and write matrix disagree")
     actions = {row[1] for row in AUDIT_ROWS}
     for cmd, write in WRITE_MATRIX.items():

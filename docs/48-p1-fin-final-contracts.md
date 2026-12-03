@@ -1,4 +1,6 @@
 # 48 — P1-FIN: DEC-540 i końcowy przegląd finansowy
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza b9f4c68a6ea507bdb9232665a2d249a8c8dd5f5d. Wyłącznie specyfikacja. DEC-540 wariant C zatwierdzony przez właściciela. Kontrakty poniżej doprecyzowują 47; nie zmieniają reguł biznesowych. G1 BLOCKED.
 
 ## 1. Finansowanie w aktualnej rewizji — DEC-540

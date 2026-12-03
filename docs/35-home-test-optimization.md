@@ -1,4 +1,6 @@
 # 35 – Home Edition: optymalizacja testów (28F)
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 Status: katalog zatwierdzony DEC506–511; mapowanie semantyczne nadal niekompletne. Nie wykonano testów ani implementacji.
 ## Wynik
 {"KEEP":555,"MERGED":28,"REWRITTEN":29,"RETIRED":9}; 12 nowe pakiety luk Home; 596 aktywnych ID w zatwierdzonym katalogu. Złączone ID pozostają wariantami, nie usuniętymi asercjami. Nie utożsamiać liczby ID z liczbą wykonań.

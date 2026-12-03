@@ -229,10 +229,6 @@
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_PREPARED"
     },
-    "Audit_INTENT_RECOVERY_AUTHORIZED": {
-      "result": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_RECOVERY_AUTHORIZED"
-    },
     "Audit_INTENT_RECOVERY_REQUIRED": {
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_Audit_INTENT_RECOVERY_REQUIRED"
@@ -517,10 +513,6 @@
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_Chips"
     },
-    "Ciphertext": {
-      "result": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_Ciphertext"
-    },
     "ColorDefinition": {
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_ColorDefinition"
@@ -633,10 +625,6 @@
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_FinancialComparisonSummary"
     },
-    "FundingBinding": {
-      "result": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_FundingBinding"
-    },
     "FundingClosure": {
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_FundingClosure"
@@ -648,14 +636,6 @@
     "FundingEvent": {
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_FundingEvent"
-    },
-    "FundingFactSource": {
-      "result": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_FundingFactSource"
-    },
-    "FundingProof": {
-      "result": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_FundingProof"
     },
     "FundingProposal": {
       "result": "PASS",
@@ -700,10 +680,6 @@
     "HomeSnapshotV1": {
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_HomeSnapshotV1"
-    },
-    "IV": {
-      "result": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_IV"
     },
     "InstallationAuthorityRecordV1": {
       "result": "PASS",
@@ -977,10 +953,6 @@
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_SafetyLock"
     },
-    "Salt": {
-      "result": "PASS",
-      "test": "test_r11_structure.R11StructureTests.test_contract_Salt"
-    },
     "Scope": {
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_Scope"
@@ -1205,7 +1177,7 @@
   "g1": "BLOCKED",
   "gap001": "OPEN",
   "inactiveMigrationCatalog": "No adapter is approved for the candidate base under DEC-555",
-  "nestedAndEnvelopeDefinitionCount": 281,
+  "nestedAndEnvelopeDefinitionCount": 274,
   "recordCount": 19,
   "records": {
     "accounts": {
@@ -2643,14 +2615,6 @@
         "test": "test_r11_structure.R11StructureTests.test_contract_settings"
       },
       "variantFields": [
-        [
-          "key",
-          "lastWrite",
-          "revision",
-          "updatedAt",
-          "value",
-          "valueSchemaVersion"
-        ],
         [
           "key",
           "lastWrite",

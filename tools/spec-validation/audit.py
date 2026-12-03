@@ -55,7 +55,6 @@ SETTINGS = {
     **BUSINESS_SETTINGS,
     "ui.theme": "LIGHT|DARK",
     "ui.language": "=pl-PL",
-    "backup.reminders": "True",
     "statistics.rankingMetric": "RankingMetric",
     "statistics.minimumEfficiencyGames": "P",
     "statistics.movingAverageWindow": "P",
@@ -67,8 +66,7 @@ SETTINGS = {
 def payload_schema(action, fields):
     base = f"action:={action}"
     if action == "BUY_IN_COMMITTED":
-        return tagged("provenance", {"ORIGINAL": "allocationId:U", "RECONSTRUCTED": "controlId:U batchId:U"},
-                      f"{base} session:Session playerId:U fundingId:U ledger:Ledger chips:Chips")
+        return obj(f"{base} provenance:=ORIGINAL allocationId:U session:Session playerId:U fundingId:U ledger:Ledger chips:Chips")
     if action == "CASH_MISMATCH_RESOLVED":
         return tagged("stage", {"RECORD_COMMITTED": "batchId:U", "FINAL_RECONCILED": ""},
                       f"{base} controlId:U observationId:U reason:T")
@@ -198,8 +196,6 @@ def receipt_errors(event, main_events):
     if rcpt["kind"] == "STANDARD":
         if action in STAGES:
             yield "transition_action_with_standard_receipt"
-        if action == "BUY_IN_COMMITTED" and pay.get("provenance") == "RECONSTRUCTED":
-            yield "reconstructed_opening_receipt_belongs_to_cash_control"
         if action == "CASH_MISMATCH_RESOLVED" and pay.get("stage") == "RECORD_COMMITTED" and (
             rcpt["phase"] != "NON_PHYSICAL" or rcpt["intentId"] is not None or rcpt["outcome"]["kind"] != "COMMITTED"
         ):

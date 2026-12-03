@@ -1,4 +1,6 @@
 # 67 — FINAL-05-SEMANTIC-CLOSE
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza 94e9917bfeeb3a4e2988d252d801c32bffa5a393. DEC-553 APPROVED. Wyłącznie specyfikacja. G1 BLOCKED.
 
 ## 1. Ścisłe wejście DEC-553

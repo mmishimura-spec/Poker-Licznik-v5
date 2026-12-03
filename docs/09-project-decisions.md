@@ -802,3 +802,25 @@ DEC-525 i DEC-528 pozostają APPROVED; zakres wyjątku ograniczony do istniejąc
 
 ## DEC-558 — Trwałe granice wymian fizycznych — zatwierdzone 2026-12-03
 - DEC-558: Wariant B. Każda nieplanowana wymiana żetonów dopuszczona podczas recovery musi posiadać trwałe powiązanie wszystkich obserwowanych faktów należących do tej konkretnej wymiany. Zachować zgodność wartości każdej wymiany, właściciela, wersji zestawu żetonów, sesji i obserwacji fizycznych. Grupowanie nie może być generowane retrospektywnie na podstawie matematycznego dopasowania kwot. Przy niewystarczającym dowodzie zachować recovery i wymagane blokady. Zachować DEC-111, DEC-113, DEC-534, DEC-550 i DEC-556.
+
+## ARCH-SIMPLIFY-03 — zatwierdzenie podane w zleceniu właściciela
+
+Poniższe wpisy są konsolidacyjną redakcją zatwierdzonych wariantów B przekazanych w zleceniu ARCH-SIMPLIFY-03, z ostateczną tabelą DEC-560 w [77](77-arch-simplify-03.md). Wcześniejsze brzmienia pozostają w historii.
+
+### DEC-559 — Jedna kopia operacyjna
+- DEC-559: Wariant B. Jedynym formatem odtwarzalnym jest ścisły JSON NONE z SHA-256 dokładnych bajtów UTF-8 payloadu HomeSnapshotV1. Bez aktywnego PASSWORD, AES-GCM, PBKDF2 i kompresji. Zachować ścisły walidator, limity, osobny TEST/PROD i DEC-555.
+
+### DEC-560 — Stabilny backup zdarzeniowy
+- DEC-560: Wariant B. Kopia operacyjna jest dopuszczalna wyłącznie w stabilnym stanie. Obowiązuje ostateczna tabela dwunastu zdarzeń w dokumencie 77, z retencją 5+5, readback przed rotacją, bez harmonogramów, przypomnień i dodatkowej interakcji podczas gry. Niepowodzenie kopii nie cofa zatwierdzonej operacji finansowej.
+
+### DEC-561 — Wspólny koordynator importu
+- DEC-561: Wariant B. STANDARD, TRANSFER i EMERGENCY współdzielą staging i koordynator importu. Zachować odrębne warunki autoryzacji, RETIRED, ROOT/LOCAL, generację, authorityEpoch, CAS, Web Locks, receipt, ochronę poprzedniej gałęzi i obowiązkowe kontrole fizyczne.
+
+### DEC-562 — Finansowanie wyłącznie z wcześniejszym intentem
+- DEC-562: Wariant B. Zastąpić DEC-553. Wyeliminować nowe rekonstruowane finansowanie bez wcześniejszego trwałego OperationIntent. Uzgodnić DEC-551 i DEC-557 z zakazem, zachowując legalne korekty istniejącego finansowania oraz DEC-554, DEC-556 i DEC-558. Nierozliczone operacje odzyskiwać z lokalnej bazy. Nie tworzyć fikcyjnych danych ani migracji niewdrożonych kształtów.
+
+### DEC-563 — Katastroficzna utrata danych
+- DEC-563: Wariant B. Zachować trwałą blokadę finansów po utracie danych do pełnego uzgodnienia rzeczywistych zobowiązań. Brak nowego rozliczania spornych roszczeń, fikcyjnych operacji i automatycznego zerowania sald.
+
+### DEC-564 — Oddzielny eksport diagnostyczny
+- DEC-564: Wariant B. Eksport diagnostyczny jest osobnym artefaktem. Nie stanowi kopii operacyjnej i nie jest dopuszczalnym wejściem restore.

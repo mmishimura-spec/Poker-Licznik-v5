@@ -260,6 +260,8 @@ def cancelled_net_errors(intent, cash, chips):
 def cash_control_booking_errors(data, index):
     """Distinguish reconstructed cash in the ledger from a real foreign cash return."""
     entries = entries_by_transaction(data["ledgerEntries"])
+    corrections = {event["payload"]["correctionBatchId"] for event in data["auditEvents"]
+                   if event["payload"]["action"] == "CORRECTION_COMMITTED"}
     audits = {
         event["payload"]["batchId"]: event for event in data["auditEvents"]
         if event["payload"]["action"] == "CASH_MISMATCH_RESOLVED" and event["payload"]["stage"] == "RECORD_COMMITTED"
@@ -282,6 +284,9 @@ def cash_control_booking_errors(data, index):
                 actual_return = sum(row["amountCents"] for row in proof["cashAssignments"] if row["kind"] == "NON_LEDGER"
                                     and row["controlId"] == control["id"])
             else:
+                if any(index["ledgerTransactions"].get(key, {}).get("type") in {"BUY_IN", "REBUY", "CARRY_IN"}
+                       for key in batch["transactionIds"]):
+                    yield ("V4", "B03", "new_funding_requires_prior_intent", identity)
                 marker = audits.get(identity)
                 if (batch["operationIntentId"] is not None or not marker or marker["payload"]["controlId"] != control["id"]
                     or (marker["dataGenerationId"], marker["technicalRevision"]) != (
@@ -313,6 +318,11 @@ def cash_control_booking_errors(data, index):
                     or (entry["signedAmountCents"] > 0) != (fact["kind"] == "OMITTED_RECEIPT")
                     or transaction["playerId"] not in (fact["playerId"], None)):
                     yield ("V4", "cash_control_booked_owner_or_direction", identity)
+                if fact["kind"] == "OMITTED_RECEIPT" and (
+                    transaction["type"] != "CORRECTION" or transaction.get("correctionBatchId") not in corrections
+                    or transaction.get("revisionId") not in index["gameRevisions"]
+                ):
+                    yield ("V4", "B03", "cash_receipt_requires_existing_funding_correction", identity)
                 if fact["kind"] == "OMITTED_WITHDRAWAL" and transaction["type"] == "CASH_WITHDRAWAL" and any(
                     index["accounts"].get(other["accountId"], {}).get("type") == "PLAYER_RESERVE"
                     and index["accounts"][other["accountId"]]["ownerId"] != fact["playerId"]
