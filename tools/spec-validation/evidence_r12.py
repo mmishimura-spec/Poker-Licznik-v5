@@ -7,6 +7,7 @@ from evidence_r14 import PREFIX as R14, history_evidence
 from evidence_r14a import blocker_evidence
 from evidence_r14b import PREFIX as R14B, guard_evidence
 from evidence_r14c import durable_evidence
+from evidence_r14d import r14d_evidence
 
 R12 = "test_r12_integrity.IntegrityTests.test_"
 DOMAIN = "test_domain.DomainTests.test_"
@@ -262,6 +263,7 @@ def r12_evidence(executed):
         "blockerAssessment": blocker_evidence(observed),
         "blockerEnforcement": guard_evidence(observed),
         "durableEvidence": durable_evidence(observed),
+        "durableContracts": r14d_evidence(observed),
         "summary": {
             "invariants": dict(Counter(row["acceptance"] for row in invariants.values())),
             "levels": dict(Counter(row["acceptance"] for row in levels.values())),

@@ -649,6 +649,10 @@
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_FundingEvent"
     },
+    "FundingFactSource": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_FundingFactSource"
+    },
     "FundingProof": {
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_FundingProof"
@@ -824,6 +828,10 @@
     "ObservedChipMovement": {
       "result": "PASS",
       "test": "test_r11_structure.R11StructureTests.test_contract_ObservedChipMovement"
+    },
+    "ObservedExchangeBoundary": {
+      "result": "PASS",
+      "test": "test_r11_structure.R11StructureTests.test_contract_ObservedExchangeBoundary"
     },
     "OperationPayload": {
       "result": "PASS",
@@ -1197,7 +1205,7 @@
   "g1": "BLOCKED",
   "gap001": "OPEN",
   "inactiveMigrationCatalog": "No adapter is approved for the candidate base under DEC-555",
-  "nestedAndEnvelopeDefinitionCount": 279,
+  "nestedAndEnvelopeDefinitionCount": 281,
   "recordCount": 19,
   "records": {
     "accounts": {

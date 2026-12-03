@@ -86,13 +86,24 @@ def exchange_boundary_errors(data, index, boundaries_by_intent):
                 and (row["source"] == "IN_GAME" or row["destination"] == "IN_GAME")):
                 exchange_facts[fact].add(row["id"])
                 quantity[fact] += link["quantity"]
-        if not any(facts[key][1]["kind"] == "UNPLANNED" or exchange_facts[key] & uncovered for key in exchange_facts):
-            continue
-
         key = intent["id"]
-        # An audit projection created by the candidate can repeat the same
-        # aggregate. Accept only independently verified fact-level boundaries.
+        # A terminal audit can repeat the aggregate but cannot supply membership.
         documented = boundaries_by_intent.get(key, ())
+        documented_facts = {fact for group in documented for fact in group}
+        for pair in proof.get("chipCompensations", ()):
+            for name in ("firstFact", "oppositeFact"):
+                fact = fact_key(pair[name])
+                if fact not in facts:
+                    continue
+                row = facts[fact][1]
+                known_exchange = intent.get("operationType") == "CHIP_EXCHANGE" and row["kind"] == "UNPLANNED"
+                if (known_exchange or fact in documented_facts) and (row["source"], row["destination"]) in {INTO_GAME, OUT_OF_GAME}:
+                    exchange_facts.setdefault(fact, set())
+                    quantity[fact] += pair["quantity"]
+        required = {fact for fact, moves in exchange_facts.items() if facts[fact][1]["kind"] == "UNPLANNED"
+                    or moves & uncovered}
+        if not required and not documented:
+            continue
         remaining = set(exchange_facts)
         for group in documented:
             group_keys = set(group)
@@ -118,7 +129,7 @@ def exchange_boundary_errors(data, index, boundaries_by_intent):
                 yield ("V4", "DBI-24", "B05", "exchange_boundary_unbalanced", key)
             if group_valid:
                 uncovered.difference_update(movement for fact in group_keys for movement in exchange_facts[fact])
-        if remaining:
+        if required & remaining:
             yield ("V4", "DBI-24", "B05", "exchange_boundary_unproven", key)
     for movement in sorted(uncovered):
         yield ("V4", "DBI-24", "B05", "adjustment_without_verified_exchange", movement)

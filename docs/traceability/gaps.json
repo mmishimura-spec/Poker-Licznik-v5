@@ -45,10 +45,11 @@
         "docs/69-final-05-validation-report.md",
         "docs/traceability/final-05-results.json"
       ],
-      "continuationAssessment": "B01/B02 rozstrzygnięte. R1.4C potwierdza B06 dla B03 i nieplanowanej wymiany B05. Otwarta pozostaje pełna walidacja partii mieszanych i kontekstów pozafinansowych.",
+      "continuationAssessment": "B01/B02 rozstrzygnięte. R1.4D formalizuje trwałe powiązania DEC-556–558. Wiarygodność źródła B03, pozostałe ścieżki B05 oraz pełna walidacja integralności pozostają otwarte.",
       "r11Evidence": ["docs/70-final-05-r1-validation-report.md", "docs/traceability/final-05-r1-results.json"],
       "r12Evidence": ["docs/71-final-05-r12-validation-report.md", "docs/traceability/final-05-r1-invariant-coverage.json"],
-      "r14cEvidence": ["docs/74-final-05-r14c-durable-evidence.md", "docs/traceability/final-05-r1-invariant-coverage.json"]
+      "r14cEvidence": ["docs/74-final-05-r14c-durable-evidence.md", "docs/traceability/final-05-r1-invariant-coverage.json"],
+      "r14dEvidence": ["docs/75-final-05-r14d-durable-contracts.md", "docs/traceability/final-05-r1-invariant-coverage.json"]
     },
     {
       "id": "GAP-002",

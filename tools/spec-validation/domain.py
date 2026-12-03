@@ -15,7 +15,8 @@ from coins import stock_errors
 from controls import cash_control_errors, chip_control_errors
 from funding import stored_funding_errors
 from retained_funding import funding_history_errors
-from blocker_guards import VerifiedEvidence, exchange_boundary_errors, reconstruction_identity_errors
+from blocker_guards import exchange_boundary_errors, reconstruction_identity_errors
+from durable_proofs import exchange_admission_errors, funding_source_errors, retained_exchange_boundaries
 from funding_partition import funding_partition_errors
 from recovery_history import recovery_history_errors, settlement_recovery_errors
 from effect_proofs import cash_control_booking_errors, terminal_effect_errors
@@ -483,9 +484,13 @@ def _check_database(data, *, snapshot=False, local=None, verified=None):
     yield from funding_history_errors(data, idx)
     yield from recovery_history_errors(data, idx)
     yield from settlement_recovery_errors(data, idx)
-    verified = verified if verified is not None else VerifiedEvidence()
-    yield from reconstruction_identity_errors(data, idx, verified.reconstruction)
-    yield from exchange_boundary_errors(data, idx, verified.exchanges)
+    if verified is None:
+        yield from funding_source_errors(data, idx)
+        boundaries = yield from retained_exchange_boundaries(data)
+    else:
+        yield from reconstruction_identity_errors(data, idx, verified.reconstruction)
+        boundaries = verified.exchanges
+    yield from exchange_boundary_errors(data, idx, boundaries)
     for error in stored_funding_errors(data, idx):
         yield ("V6", *error)
     if any(data.values()) and len(data["metadata"]) != 1:
@@ -629,7 +634,7 @@ def review_oracle_candidate(current, candidate, *, local, verified):
 def _candidate_outcome(current, candidate, checks):
     findings = tuple(checks)
     if not findings:
-        findings = tuple(history_errors(current, candidate))
+        findings = (*history_errors(current, candidate), *exchange_admission_errors(current, candidate))
     if findings:
         status = "RECOVERY_REQUIRED" if any("B05" in row for row in findings) else "REJECTED"
         return status, current, findings

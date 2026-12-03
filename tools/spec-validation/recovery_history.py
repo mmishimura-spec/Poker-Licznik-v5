@@ -14,11 +14,21 @@ def observation_scopes(intent):
     return {None: intent["observations"], **{step["stepId"]: step["observations"] for step in intent["recoverySteps"]}}
 
 
-def scoped_facts(image, field, keys, amount):
+def scoped_facts(rows, keys, amount):
     values = Counter()
-    for row in image[field]:
+    for row in rows:
         values[tuple(row[key] for key in keys)] += row[amount]
     return values
+
+
+def verified_exchange_effect(observation, keys):
+    rows = {row["observationMovementId"]: row for row in observation["chipMovements"]}
+    return {
+        group["exchangeId"].lower(): scoped_facts(
+            (rows[key] for key in group["movementIds"] if key in rows), keys, "quantity",
+        )
+        for group in observation.get("exchangeBoundaries", ())
+    }
 
 
 def same_verified_effect(original, current):
@@ -29,8 +39,11 @@ def same_verified_effect(original, current):
         return False
     cash = ("direction", "playerId", "fundingId")
     chips = ("colorId", "chipSetVersionId", "denominationCents", "source", "destination", "playerId")
-    return (scoped_facts(original, "cashMovements", cash, "amountCents") == scoped_facts(current, "cashMovements", cash, "amountCents")
-            and scoped_facts(original, "chipMovements", chips, "quantity") == scoped_facts(current, "chipMovements", chips, "quantity"))
+    return (
+        scoped_facts(original["cashMovements"], cash, "amountCents") == scoped_facts(current["cashMovements"], cash, "amountCents")
+        and scoped_facts(original["chipMovements"], chips, "quantity") == scoped_facts(current["chipMovements"], chips, "quantity")
+        and verified_exchange_effect(original, chips) == verified_exchange_effect(current, chips)
+    )
 
 
 def recovery_history_errors(data, index):
@@ -184,3 +197,47 @@ def restore_funding_witness_errors(snapshot, target, transition_id, *, digest):
         or additions[0]["payload"]["checksum"] != digest
         or additions[0]["dataGenerationId"] != after["dataGenerationId"]):
         yield ("V3", "DBI-12", "restore_funding_audit")
+        return
+    yield from restore_evidence_transport_errors(snapshot, target, additions[0]["payload"], digest)
+
+
+def restore_evidence_transport_errors(snapshot, target, payload, digest):
+    """Match the transfer branch to its frozen PREPARING record and target binding."""
+    if (snapshot["backupType"] == "TRANSFER") != (payload["mode"] == "TRANSFER"):
+        yield ("V3", "DBI-12", "B06", "restore_evidence_transport_mode")
+        return
+    if payload["mode"] != "TRANSFER":
+        return
+    source = snapshot["data"]
+    before, after = source["metadata"][0], target["metadata"][0]
+    transfer_id = payload["transferId"]
+    frozen = next((row for row in source["deviceTransfers"] if row["id"] == transfer_id), None)
+    imported = next((row for row in target["deviceTransfers"] if row["id"] == transfer_id), None)
+    if (
+        before["authorityStatus"] != "TRANSFER_PENDING" or before["transferId"] != transfer_id
+        or payload["sourceInstallationId"] != before["installationId"]
+        or payload["sourceRetiredConfirmed"] is not True
+        or frozen is None or frozen["status"] != "PREPARING" or frozen["transferType"] != "PLANNED"
+        or frozen["sourceInstallationId"] != before["installationId"] or frozen["databaseId"] != before["databaseId"]
+        or frozen["sourceEpoch"] != before["authorityEpoch"] or frozen["sourceDataGenerationId"] != before["dataGenerationId"]
+        or frozen["sourceBusinessRevision"] != snapshot["businessRevision"]
+        or frozen["sourceRecoveryRevision"] != snapshot["recoveryRevision"]
+        or frozen["backupId"] is not None or frozen["checksum"] is not None
+        or frozen["targetInstallationId"] is not None
+    ):
+        yield ("V3", "DBI-12", "B06", "transfer_frozen_evidence_context")
+    if (
+        after["transferId"] != transfer_id or after["installationId"] == before["installationId"]
+        or after["recoveryAuthorityBinding"] != {
+            "reason": "PLANNED_TRANSFER", "transferId": transfer_id, "backupId": snapshot["backupId"],
+            "checksum": digest, "newGenerationId": after["dataGenerationId"],
+        }
+        or imported is None or imported["status"] != "RECOVERY_PENDING" or imported["transferType"] != "PLANNED"
+        or imported["targetInstallationId"] != after["installationId"] or imported["targetEpoch"] != after["authorityEpoch"]
+        or imported["backupId"] != snapshot["backupId"] or imported["checksum"] != digest
+        or frozen is not None and any(imported[field] != frozen[field] for field in (
+            "databaseId", "sourceInstallationId", "sourceEpoch", "sourceDataGenerationId",
+            "sourceBusinessRevision", "sourceRecoveryRevision",
+        ))
+    ):
+        yield ("V3", "DBI-12", "B06", "transfer_imported_evidence_context")

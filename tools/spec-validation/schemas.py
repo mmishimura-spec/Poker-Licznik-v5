@@ -160,6 +160,12 @@ DEFS["CashControlEvidenceBatch"] = obj(
     "operationIntentId:U? reason:T confirmedAt:UTC technicalRevision:N dataGenerationId:U"
 )
 
+# DEC-557: a typed locator makes a claim traceable, but never establishes trust.
+DEFS["FundingFactSource"] = obj("factId:U fundingId:U source:EvidenceReferenceV1 sourceFactId:U")
+DEFS["CashControlEvidenceBatch"]["properties"]["fundingFactSources"] = array(
+    ref("FundingFactSource"), minItems=1, uniqueItems=True,
+)
+
 RECORDS = {
     "players": tagged("status", {"ACTIVE": "", "ARCHIVED": "archivedAt:UTC"},
                       "id:U displayName:Name normalizedName:Name createdAt:UTC updatedAt:UTC revision:N"),

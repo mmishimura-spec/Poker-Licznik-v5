@@ -78,3 +78,5 @@ DEC-551–552 APPROVED. Dowody pominiętych operacji kasowych i terminalne niepo
 
 
 **DEC-553 APPROVED (2026-12-02):** [66](66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.
+
+DEC-556–558 B zatwierdzono w `f450589e`. [R1.4D](75-final-05-r14d-durable-contracts.md) określa trwałe granice wymian i wykazuje brak zatwierdzonej reguły wiarygodności fizycznych źródeł B03. B06, GAP-001/002/003/011 i FINAL-05 pozostają OPEN. G1 BLOCKED.

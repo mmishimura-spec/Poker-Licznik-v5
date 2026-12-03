@@ -132,6 +132,18 @@ DEFS.update({
     ),
     "RecoveryResolution": choice("COMMIT_FULL COMMIT_PARTIAL CANCEL_NO_NET_EFFECT"),
 })
+
+# DEC-558: capture fact membership with the observation. A resolver may
+# select those boundaries, but cannot supply new membership.
+DEFS["ObservedExchangeBoundary"] = obj(
+    "exchangeId:U", movementIds=array(ref("U"), minItems=1, uniqueItems=True),
+)
+for name in ("PhysicalObservationInput", "PhysicalObservation"):
+    DEFS[name]["properties"]["exchangeBoundaries"] = array(
+        ref("ObservedExchangeBoundary"), minItems=1, uniqueItems=True,
+    )
+DEFS["ResolutionEvidence"]["properties"]["exchangeIds"] = array(ref("U"), minItems=1, uniqueItems=True)
+
 OPERATION_ROWS = table("60-final-02-operation-and-control-contracts.md", 2)
 OPERATION_VARIANTS = {}
 for action, fields in OPERATION_ROWS:

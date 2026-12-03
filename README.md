@@ -24,4 +24,4 @@ FINAL-05: [67](docs/67-final-05-semantic-close.md) — ścisły projekt wejścia
 [Raport walidacji FINAL-05 i instrukcja odtworzenia](docs/69-final-05-validation-report.md). Wyniki modeli i schematów utrwalono w [raporcie maszynowym](docs/traceability/final-05-results.json).
 DEC-554 A i DEC-555 B APPROVED (2026-12-02). [Kontynuacja PR #1](tasks/FINAL-05-CONTINUATION.md). GAP-001/002/011 OPEN, FINAL-05 OPEN, G1 BLOCKED.
 
-DEC-556/557/558 B APPROVED (2026-12-03). Formalizacja R1.4D i walidacja R1.4E oczekują. B06 OPEN, GAP-001/002/011 OPEN, FINAL-05 OPEN, G1 BLOCKED. Zachować 19 tabel, 56 poleceń, 86 akcji audytowych; bez implementacji aplikacji.
+DEC-556/557/558 B APPROVED (2026-12-03). [Formalizacja R1.4D](docs/75-final-05-r14d-durable-contracts.md) i jej wykonane testy są dostępne. Pełna walidacja R1.4E pozostaje otwarta. B06 OPEN, GAP-001/002/011 OPEN, FINAL-05 OPEN, G1 BLOCKED. Zachować 19 tabel, 56 poleceń, 86 akcji audytowych; bez implementacji aplikacji.
