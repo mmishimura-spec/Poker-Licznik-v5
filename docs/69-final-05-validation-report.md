@@ -1,8 +1,12 @@
 # FINAL-05 — raport walidacji specyfikacji
 
-**Najnowszy zakres ARCH-SIMPLIFY-04B:** [raport](79-arch-simplify-04b.md) i [macierz](traceability/arch-simplify-04b-results.json). Wyniki R1.4D i wcześniejsze opisane niżej są historyczne w zakresie wycofanych formatów, autoryzacji i rekonstrukcji. R1.4E PAUSED. B06 OPEN.
+**Najnowszy zakres ARCH-SIMPLIFY-04C.1:** [raport](80a-arch-simplify-04c1.md) i [macierz](traceability/arch-simplify-04c1-results.json). Wyniki R1.4D i wcześniejsze opisane niżej są historyczne w zakresie wycofanych formatów, autoryzacji i rekonstrukcji. R1.4E PAUSED. B06 OPEN.
 
 Baza `90842ae763d052ce08a8460b63e2f5b37ac60f9a` (`main`). Wersja końcowa to head istniejącego [PR #1](https://github.com/mmishimura-spec/Poker-Licznik-v5/pull/1). Wcześniejszy zweryfikowany przebieg z 215 testami pozostaje w historii w `63f39261fb8c6053fec840ea30d6569da2b0e716`. **FINAL-05 OPEN**, **GAP-001/002/011 OPEN**, **G1 BLOCKED**. Zakres zmian obejmuje narzędzia walidacji, modele testowe, testy, artefakty i dokumentację.
+
+## ARCH-SIMPLIFY-04C.1 — wspólny import
+
+**718 PASS, 0 FAIL, 0 SKIP** z 705 zachowanymi przypadkami. Model sprawdził wspólne wejście, pięć etapów ROOT/LOCAL, dwa niezmienne receipt i ochronę wcześniejszych danych. Pokrycie kompletnymi przykładami wzrosło z 13/59 do 17/59. V0–V6 i pojemność pozostają PARTIAL w pełnym zakresie, GAP-011 OPEN. [Raport](80a-arch-simplify-04c1.md) · [Macierz](traceability/arch-simplify-04c1-results.json).
 
 ## ARCH-SIMPLIFY-04B — integralność kopii
 

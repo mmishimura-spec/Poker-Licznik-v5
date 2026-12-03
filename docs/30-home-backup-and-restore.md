@@ -51,6 +51,8 @@ Pięć poprawnych lokalnych kopii i pięć poprawnych zewnętrznych. Operator ut
 
 STANDARD, TRANSFER i EMERGENCY używają tego samego odczytu, staging V0–V6 i koordynatora ROOT/LOCAL. Oddzielne warunki wejścia w [77 § Import](77-arch-simplify-03.md#import). Przy istniejącej poprawnej bazie przed jej zastąpieniem zachować rzeczywiste zabezpieczenie gałęzi oraz dowód ochrony, z ponownym sprawdzeniem aktualności pod CAS. Przed MAIN stara baza pozostaje w całości. MAIN atomowo instaluje wszystkie 19 tabel i nową generację pod lokalną tożsamością. Po MAIN nowa baza jest zablokowana do LOCAL, FINAL i właściwych kontroli fizycznych. Dokładne receipt i fencing zachowane. Nie przenosić lokalnych uprawnień, nie wznawiać importowanego nieterminalnego zamiaru ani nie aktywować automatycznie. Przy zniszczeniu źródła stosować EMERGENCY. Brak wystarczających dowodów zawsze pozostawia finanse zablokowane.
 
+Wykonane próby wspólnej ścieżki wejścia, ROOT/LOCAL, receipt i preflight są w [04C.1](80a-arch-simplify-04c1.md). Status RECOVERY_PENDING i wymagane kontrole pozostają po FINAL.
+
 ## 6. Diagnostyka
 
 `DiagnosticExportV1` ma odrębną sygnaturę, minimalne agregaty obszaru i kodu błędu z dodatnią liczebnością każdej pary, środowisko oraz czas. Bez tabel, payloadu operacyjnego, nieprzetworzonej treści, sekretów i danych uczestników. Nie wpisywać do `backupHistory`, nie rotować jako kopii, nie oznaczać VERIFIED. Wszystkie trzy wejścia importu odrzucają diagnostykę na granicy obudowy. Gdy potrzebne jest zachowanie jedynych rzeczywistych dowodów, zabezpiecza się je osobno z zachowaniem autoryzacji i prywatności. Nie nadpisywać jedynej dostępnej gałęzi przy braku możliwości jej bezpiecznego zabezpieczenia.

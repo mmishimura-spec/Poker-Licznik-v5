@@ -164,3 +164,14 @@ Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe 
 | DEC-561/563/564 | Rozdzielenie diagnostyki od importu | Projekcja prywatności i odrzucenie przed MAIN we wszystkich trzech trybach. Pełny import w 04C. |
 
 [Raport 04B](79-arch-simplify-04b.md) · [Macierz wykonań i 59 etykiet](traceability/arch-simplify-04b-results.json).
+
+
+### ARCH-SIMPLIFY-04C.1
+
+| Decyzje | Wymaganie | Wykonany dowód |
+|---|---|---|
+| DEC-536/537/538/561 | Wspólny import i trwałe etapy ROOT/LOCAL | Pięć pełnych cięć i dwa receipt, przejścia kolejnych magazynów i bezskuteczny retry. |
+| DEC-529/548/561/563 | Wyłączność, CAS, poprzednia gałąź i bariery fizyczne | Zła generacja, epoch, fencing, rewizje, brak locka, konkurencyjny writer, zachowany plik ochronny i odmowy ACTIVATE. |
+| DEC-530/547 | Pojemność etapowa | Pięć pełnych przykładów transition, 17/59 we wspólnej macierzy. Nieznana lub niedostateczna przestrzeń blokuje. GAP-011 OPEN. |
+
+[Raport](80a-arch-simplify-04c1.md) · [Macierz przejść i pomiary](traceability/arch-simplify-04c1-results.json).

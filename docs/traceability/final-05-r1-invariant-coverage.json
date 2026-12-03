@@ -79,6 +79,34 @@
     "sourceCommit": "bb34ff88fe963666202aab03bed12aa7663cffbe"
   },
   "baselineCommit": "1f5eb960adef930ef0904307b44b8e3bc0ad4608",
+  "commonImportValidation": {
+    "artifact": "docs/traceability/arch-simplify-04c1-results.json",
+    "blockers": [
+      {
+        "id": "A04C1-V0-V6",
+        "reason": "Shared strict entry and concrete cross-store probes; full invariant acceptance spans FINAL-05 and mode-specific stages.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-QUOTA",
+        "reason": "Five complete example cuts; other legal branches, bootstrap bounds and real device quota are unproven. GAP-011 OPEN.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-DEVICE-LOCKS",
+        "reason": "A model gate and SQLite CAS prove model behavior; browser Web Locks, storage durability and two-device claims require independent execution.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-MODES-FAULTS",
+        "reason": "Detailed STANDARD, TRANSFER, EMERGENCY and complete fault coverage are 04C.2–04C.5. No cryptographic proof of actual retirement or source loss was assumed.",
+        "status": "PARTIAL"
+      }
+    ],
+    "completeExampleLabels": 17,
+    "measuredTransitionLabels": 5,
+    "sourceCommit": "58aa589cba732f482ecdf21b56fa500822c3cb2e"
+  },
   "extensions": {
     "FC-01": {
       "acceptance": "PASS",
@@ -2258,7 +2286,7 @@
       "PASS": 2
     },
     "suite": {
-      "PASS": 705
+      "PASS": 718
     }
   }
 }

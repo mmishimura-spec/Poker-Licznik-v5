@@ -5,6 +5,8 @@
 
 [ARCH-SIMPLIFY-04B](79-arch-simplify-04b.md) dodaje wykonane granice NONE i warunkowy preflight z kosztami staging, rezerwy i 5+1. Macierz rozróżnia kompletne dostarczone próbki od każdego brakującego obrazu. GAP-011 nadal OPEN.
 
+[04C.1](80a-arch-simplify-04c1.md) dodaje pełne przykłady wszystkich pięciu etapów transition oraz zmierzone koszty ROOT/LOCAL, staging, poprzedniego i nowego obrazu, ochrony i rezerwy. Macierz zachowuje 59 etykiet oraz stan sprzed pomiaru. Dowód pojemności pozostaje PARTIAL.
+
 ## 1. Dokładne granice
 L=268435456 B (256 MiB), R=2097152 B (2 MiB), count<=5000000, depth<=32 dla każdego parsowanego JSON. Głębokość: obiekt/tablica na korzeniu=1, każde zagnieżdżenie obiektu/tablicy +1; prymityw nie tworzy poziomu. Sprawdzać oddzielnie payload i każdą obudowę, a nie dodawać głębokości tekstu payloadu do zewnętrznej koperty. Na wejściu liczyć rzeczywiste UTF8 pliku i payloadu, odrzucić duplikaty kluczy/niepoprawne Unicode; każdy rekord w tabeli sprawdzić w jego rzeczywistej reprezentacji JSON oraz w kompaktowej reprezentacji używanej do zapisu. Na wyjściu generować ścisły kompaktowy JSON UTF8, bez BOM; checksum dokładnych UTF8 payloadu 30, nie wprowadzać drugiego hasha. Import dopuszcza dozwolone whitespace w granicach limitu, wyjście preflight korzysta z dokładnego formatu generowanego pliku.
 Programowo policzone stałe z dokładnych pól obudowy 30:

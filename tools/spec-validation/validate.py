@@ -13,6 +13,7 @@ from evidence import evidence
 from evidence_arch03 import arch03_evidence
 from evidence_arch04a import ARTIFACT as ARCH04A_ARTIFACT, PREFIX as ARCH04A_PREFIX, arch04a_evidence
 from evidence_arch04b import ARTIFACT as ARCH04B_ARTIFACT, PREFIX as ARCH04B_PREFIX, arch04b_evidence
+from evidence_arch04c1 import ARTIFACT as ARCH04C1_ARTIFACT, PREFIX as ARCH04C1_PREFIX, arch04c1_evidence
 from evidence_r12 import r12_evidence
 from schemas import ROOT, schema
 from structure_r11 import structural_evidence
@@ -22,10 +23,13 @@ class Capture(unittest.TextTestResult):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.executed = {}
+        self.measurements = {}
 
     def addSuccess(self, test):
         super().addSuccess(test)
         self.executed[test.id()] = "PASS"
+        if hasattr(test, "import_measurements"):
+            self.measurements[test.id()] = test.import_measurements
 
     def addFailure(self, test, err):
         super().addFailure(test, err)
@@ -67,9 +71,11 @@ def main():
     rows = [{"test": name, "status": status} for name, status in sorted(result.executed.items())]
     if len(rows) != result.testsRun:
         raise RuntimeError("The test result count does not match the test runner")
-    pre_04b = [row for row in rows if not row["test"].startswith(ARCH04B_PREFIX)]
+    pre_04c1 = [row for row in rows if not row["test"].startswith(ARCH04C1_PREFIX)]
+    pre_04b = [row for row in pre_04c1 if not row["test"].startswith(ARCH04B_PREFIX)]
     policy_report = arch04a_evidence(pre_04b)
-    storage_report = arch04b_evidence(rows)
+    storage_report = arch04b_evidence(pre_04c1)
+    import_report = arch04c1_evidence(rows, result.measurements, storage_report)
     report = evidence(rows)
     report["archSimplify04a"] = {
         "sourceCommit": policy_report["baseCommit"], "artifact": ARCH04A_ARTIFACT,
@@ -87,12 +93,20 @@ def main():
          "historicalStatus": blocker["status"], "supersedingEvidence": ARCH04B_ARTIFACT}
         for blocker in policy_report["blockers"]
     ]
+    report["archSimplify04c1"] = {
+        "sourceCommit": import_report["baseCommit"], "artifact": ARCH04C1_ARTIFACT,
+        "measuredTransitionLabels": import_report["capacity"]["measuredTransitionLabels"],
+        "completeExampleLabels": import_report["capacity"]["labelsWithMeasuredSampleAfter"],
+        "blockers": import_report["blockers"],
+    }
     report_json = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     structural_report = structural_evidence(rows)
     invariant_report = r12_evidence(rows)
     invariant_report["backupPolicyValidation"] = report["archSimplify04a"]
     invariant_report["backupStorageValidation"] = report["archSimplify04b"]
+    invariant_report["commonImportValidation"] = report["archSimplify04c1"]
     artifacts = {
+        ROOT / ARCH04C1_ARTIFACT: json.dumps(import_report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         ROOT / ARCH04B_ARTIFACT: json.dumps(storage_report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         ROOT / ARCH04A_ARTIFACT: json.dumps(policy_report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         ROOT / "docs/traceability/arch-simplify-03-results.json": json.dumps(
@@ -122,7 +136,10 @@ def main():
     print(f"FINAL-05 {report['final05']}; G1 {report['g1']}; {report['testSummary']}", file=sys.stderr)
     if (not result.wasSuccessful() or result.skipped or not policy_report["regression"]["allBaselineIdsPreserved"]
         or not storage_report["regression"]["allBaselineIdsPreserved"]
-        or not storage_report["regression"]["allNewTestsMapped"]):
+        or not storage_report["regression"]["allNewTestsMapped"]
+        or not import_report["regression"]["allBaselineIdsPreserved"]
+        or not import_report["regression"]["allNewTestsMapped"]
+        or import_report["capacity"]["measuredTransitionLabels"] != 5):
         return 1
     if args.verify_artifacts:
         return 0

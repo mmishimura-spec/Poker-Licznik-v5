@@ -1,0 +1,2064 @@
+{
+  "baseCommit": "58aa589cba732f482ecdf21b56fa500822c3cb2e",
+  "blockers": [
+    {
+      "id": "A04C1-V0-V6",
+      "reason": "Shared strict entry and concrete cross-store probes; full invariant acceptance spans FINAL-05 and mode-specific stages.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "A04C1-QUOTA",
+      "reason": "Five complete example cuts; other legal branches, bootstrap bounds and real device quota are unproven. GAP-011 OPEN.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "A04C1-DEVICE-LOCKS",
+      "reason": "A model gate and SQLite CAS prove model behavior; browser Web Locks, storage durability and two-device claims require independent execution.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "A04C1-MODES-FAULTS",
+      "reason": "Detailed STANDARD, TRANSFER, EMERGENCY and complete fault coverage are 04C.2–04C.5. No cryptographic proof of actual retirement or source loss was assumed.",
+      "status": "PARTIAL"
+    }
+  ],
+  "capacity": {
+    "acceptance": "PARTIAL",
+    "cases": {
+      "backup/A1": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/A2": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/A3": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/A4": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/A5": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/AF": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/after_bookkeeping": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/I0": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/I1": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/I2": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/I3": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/I4": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/pre_main_abandon": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "cancellation/controls": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "cancellation/keep_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "cancellation/prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "cancellation/refund_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "controls/counted": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "controls/final_reconciled": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "controls/record_committed": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "correction/backup": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "correction/metadata_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "correction/physical_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "correction/prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "correction/record_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "funding/full": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "funding/observed": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "funding/partial": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "funding/prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "funding/zero_net": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "migration/M1": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "migration/M2": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "migration/M3": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "migration/MF": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "ordinary/terminal_reserve": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "ordinary/write": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "recovery/full": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "recovery/partial": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "recovery/step_observed": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "recovery/step_prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "recovery/zero_net": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "removal/physical_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "removal/prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "removal/record_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "settlement/backup": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "settlement/confirmed": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "settlement/controls": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "settlement/final": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "settlement/prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "transition/final": {
+        "completeImageSample": [],
+        "completeImageSample04C1": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04c1.ImportTests.test_five_plus_one_quota_is_counted_only_when_present"
+          }
+        ],
+        "limit": "Complete measured examples; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "transition/local_committed": {
+        "completeImageSample": [],
+        "completeImageSample04C1": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04c1.ImportTests.test_five_plus_one_quota_is_counted_only_when_present"
+          }
+        ],
+        "limit": "Complete measured examples; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "transition/local_prepared": {
+        "completeImageSample": [],
+        "completeImageSample04C1": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04c1.ImportTests.test_five_plus_one_quota_is_counted_only_when_present"
+          }
+        ],
+        "limit": "Complete measured examples; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "transition/main_committed": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "completeImageSample04C1": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04c1.ImportTests.test_five_plus_one_quota_is_counted_only_when_present"
+          }
+        ],
+        "limit": "Complete measured examples; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "transition/root_prepared": {
+        "completeImageSample": [],
+        "completeImageSample04C1": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04c1.ImportTests.test_five_plus_one_quota_is_counted_only_when_present"
+          }
+        ],
+        "limit": "Complete measured examples; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "update_rollback/U0": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "update_rollback/U1": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "update_rollback/U2": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "update_rollback/U3": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "update_rollback/UF": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      }
+    },
+    "families": 13,
+    "labels": 59,
+    "labelsWithMeasuredSampleAfter": 17,
+    "labelsWithMeasuredSampleBefore": 13,
+    "measuredTransitionLabels": 5,
+    "previousUnknownRefusals": 59,
+    "samples": {
+      "conditionalFivePlusOne": {
+        "final": {
+          "candidateFileBytes": 3889,
+          "depth": 6,
+          "localBytes": 745,
+          "mainBytes": 6923,
+          "maxRecordBytes": 1854,
+          "noneBytes": 8136,
+          "payloadBytes": 7283,
+          "peakCutBytes": 50807,
+          "previousBeforeImportBytes": 4901,
+          "previousCoexistingBytes": 0,
+          "protectedFileBytes": 3889,
+          "recordBytesByTable": {
+            "accounts": {
+              "max": 268,
+              "total": 456
+            },
+            "auditEvents": {
+              "max": 1854,
+              "total": 3621
+            },
+            "backupHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "cashReconciliations": {
+              "max": 0,
+              "total": 0
+            },
+            "chipInventories": {
+              "max": 0,
+              "total": 0
+            },
+            "chipMovements": {
+              "max": 0,
+              "total": 0
+            },
+            "chipSets": {
+              "max": 0,
+              "total": 0
+            },
+            "deviceTransfers": {
+              "max": 0,
+              "total": 0
+            },
+            "gameDrafts": {
+              "max": 0,
+              "total": 0
+            },
+            "gameParticipants": {
+              "max": 0,
+              "total": 0
+            },
+            "gameRevisions": {
+              "max": 0,
+              "total": 0
+            },
+            "games": {
+              "max": 0,
+              "total": 0
+            },
+            "ledgerEntries": {
+              "max": 192,
+              "total": 383
+            },
+            "ledgerTransactions": {
+              "max": 457,
+              "total": 457
+            },
+            "metadata": {
+              "max": 1381,
+              "total": 1381
+            },
+            "migrationHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "operationIntents": {
+              "max": 0,
+              "total": 0
+            },
+            "players": {
+              "max": 239,
+              "total": 239
+            },
+            "settings": {
+              "max": 0,
+              "total": 0
+            }
+          },
+          "records": 9,
+          "recoveryReserveBytes": 12000,
+          "retainedLocalFilesBytes": [
+            3889,
+            3889,
+            3889,
+            3889,
+            3889
+          ],
+          "rootBytes": 1417,
+          "stagingBytes": 3916
+        },
+        "local_committed": {
+          "candidateFileBytes": 3889,
+          "depth": 8,
+          "localBytes": 745,
+          "mainBytes": 6869,
+          "maxRecordBytes": 3095,
+          "noneBytes": 8080,
+          "payloadBytes": 7229,
+          "peakCutBytes": 50753,
+          "previousBeforeImportBytes": 4901,
+          "previousCoexistingBytes": 0,
+          "protectedFileBytes": 3889,
+          "recordBytesByTable": {
+            "accounts": {
+              "max": 268,
+              "total": 456
+            },
+            "auditEvents": {
+              "max": 1854,
+              "total": 1854
+            },
+            "backupHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "cashReconciliations": {
+              "max": 0,
+              "total": 0
+            },
+            "chipInventories": {
+              "max": 0,
+              "total": 0
+            },
+            "chipMovements": {
+              "max": 0,
+              "total": 0
+            },
+            "chipSets": {
+              "max": 0,
+              "total": 0
+            },
+            "deviceTransfers": {
+              "max": 0,
+              "total": 0
+            },
+            "gameDrafts": {
+              "max": 0,
+              "total": 0
+            },
+            "gameParticipants": {
+              "max": 0,
+              "total": 0
+            },
+            "gameRevisions": {
+              "max": 0,
+              "total": 0
+            },
+            "games": {
+              "max": 0,
+              "total": 0
+            },
+            "ledgerEntries": {
+              "max": 192,
+              "total": 383
+            },
+            "ledgerTransactions": {
+              "max": 457,
+              "total": 457
+            },
+            "metadata": {
+              "max": 3095,
+              "total": 3095
+            },
+            "migrationHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "operationIntents": {
+              "max": 0,
+              "total": 0
+            },
+            "players": {
+              "max": 239,
+              "total": 239
+            },
+            "settings": {
+              "max": 0,
+              "total": 0
+            }
+          },
+          "records": 8,
+          "recoveryReserveBytes": 12000,
+          "retainedLocalFilesBytes": [
+            3889,
+            3889,
+            3889,
+            3889,
+            3889
+          ],
+          "rootBytes": 3131,
+          "stagingBytes": 3916
+        },
+        "local_prepared": {
+          "candidateFileBytes": 3889,
+          "depth": 8,
+          "localBytes": 2126,
+          "mainBytes": 7406,
+          "maxRecordBytes": 2817,
+          "noneBytes": 8679,
+          "payloadBytes": 7766,
+          "peakCutBytes": 52671,
+          "previousBeforeImportBytes": 4901,
+          "previousCoexistingBytes": 0,
+          "protectedFileBytes": 3889,
+          "recordBytesByTable": {
+            "accounts": {
+              "max": 268,
+              "total": 456
+            },
+            "auditEvents": {
+              "max": 1265,
+              "total": 2061
+            },
+            "backupHistory": {
+              "max": 623,
+              "total": 623
+            },
+            "cashReconciliations": {
+              "max": 0,
+              "total": 0
+            },
+            "chipInventories": {
+              "max": 0,
+              "total": 0
+            },
+            "chipMovements": {
+              "max": 0,
+              "total": 0
+            },
+            "chipSets": {
+              "max": 0,
+              "total": 0
+            },
+            "deviceTransfers": {
+              "max": 0,
+              "total": 0
+            },
+            "gameDrafts": {
+              "max": 0,
+              "total": 0
+            },
+            "gameParticipants": {
+              "max": 0,
+              "total": 0
+            },
+            "gameRevisions": {
+              "max": 0,
+              "total": 0
+            },
+            "games": {
+              "max": 0,
+              "total": 0
+            },
+            "ledgerEntries": {
+              "max": 192,
+              "total": 383
+            },
+            "ledgerTransactions": {
+              "max": 457,
+              "total": 457
+            },
+            "metadata": {
+              "max": 2817,
+              "total": 2817
+            },
+            "migrationHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "operationIntents": {
+              "max": 0,
+              "total": 0
+            },
+            "players": {
+              "max": 223,
+              "total": 223
+            },
+            "settings": {
+              "max": 0,
+              "total": 0
+            }
+          },
+          "records": 10,
+          "recoveryReserveBytes": 12000,
+          "retainedLocalFilesBytes": [
+            3889,
+            3889,
+            3889,
+            3889,
+            3889
+          ],
+          "rootBytes": 2853,
+          "stagingBytes": 3916
+        },
+        "main_committed": {
+          "candidateFileBytes": 3889,
+          "depth": 8,
+          "localBytes": 2126,
+          "mainBytes": 6869,
+          "maxRecordBytes": 3095,
+          "noneBytes": 8080,
+          "payloadBytes": 7229,
+          "peakCutBytes": 59540,
+          "previousBeforeImportBytes": 4901,
+          "previousCoexistingBytes": 7406,
+          "protectedFileBytes": 3889,
+          "recordBytesByTable": {
+            "accounts": {
+              "max": 268,
+              "total": 456
+            },
+            "auditEvents": {
+              "max": 1854,
+              "total": 1854
+            },
+            "backupHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "cashReconciliations": {
+              "max": 0,
+              "total": 0
+            },
+            "chipInventories": {
+              "max": 0,
+              "total": 0
+            },
+            "chipMovements": {
+              "max": 0,
+              "total": 0
+            },
+            "chipSets": {
+              "max": 0,
+              "total": 0
+            },
+            "deviceTransfers": {
+              "max": 0,
+              "total": 0
+            },
+            "gameDrafts": {
+              "max": 0,
+              "total": 0
+            },
+            "gameParticipants": {
+              "max": 0,
+              "total": 0
+            },
+            "gameRevisions": {
+              "max": 0,
+              "total": 0
+            },
+            "games": {
+              "max": 0,
+              "total": 0
+            },
+            "ledgerEntries": {
+              "max": 192,
+              "total": 383
+            },
+            "ledgerTransactions": {
+              "max": 457,
+              "total": 457
+            },
+            "metadata": {
+              "max": 3095,
+              "total": 3095
+            },
+            "migrationHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "operationIntents": {
+              "max": 0,
+              "total": 0
+            },
+            "players": {
+              "max": 239,
+              "total": 239
+            },
+            "settings": {
+              "max": 0,
+              "total": 0
+            }
+          },
+          "records": 8,
+          "recoveryReserveBytes": 12000,
+          "retainedLocalFilesBytes": [
+            3889,
+            3889,
+            3889,
+            3889,
+            3889
+          ],
+          "rootBytes": 3131,
+          "stagingBytes": 3916
+        },
+        "root_prepared": {
+          "candidateFileBytes": 3889,
+          "depth": 8,
+          "localBytes": 449,
+          "mainBytes": 7406,
+          "maxRecordBytes": 2817,
+          "noneBytes": 8679,
+          "payloadBytes": 7766,
+          "peakCutBytes": 50994,
+          "previousBeforeImportBytes": 4901,
+          "previousCoexistingBytes": 0,
+          "protectedFileBytes": 3889,
+          "recordBytesByTable": {
+            "accounts": {
+              "max": 268,
+              "total": 456
+            },
+            "auditEvents": {
+              "max": 1265,
+              "total": 2061
+            },
+            "backupHistory": {
+              "max": 623,
+              "total": 623
+            },
+            "cashReconciliations": {
+              "max": 0,
+              "total": 0
+            },
+            "chipInventories": {
+              "max": 0,
+              "total": 0
+            },
+            "chipMovements": {
+              "max": 0,
+              "total": 0
+            },
+            "chipSets": {
+              "max": 0,
+              "total": 0
+            },
+            "deviceTransfers": {
+              "max": 0,
+              "total": 0
+            },
+            "gameDrafts": {
+              "max": 0,
+              "total": 0
+            },
+            "gameParticipants": {
+              "max": 0,
+              "total": 0
+            },
+            "gameRevisions": {
+              "max": 0,
+              "total": 0
+            },
+            "games": {
+              "max": 0,
+              "total": 0
+            },
+            "ledgerEntries": {
+              "max": 192,
+              "total": 383
+            },
+            "ledgerTransactions": {
+              "max": 457,
+              "total": 457
+            },
+            "metadata": {
+              "max": 2817,
+              "total": 2817
+            },
+            "migrationHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "operationIntents": {
+              "max": 0,
+              "total": 0
+            },
+            "players": {
+              "max": 223,
+              "total": 223
+            },
+            "settings": {
+              "max": 0,
+              "total": 0
+            }
+          },
+          "records": 10,
+          "recoveryReserveBytes": 12000,
+          "retainedLocalFilesBytes": [
+            3889,
+            3889,
+            3889,
+            3889,
+            3889
+          ],
+          "rootBytes": 2853,
+          "stagingBytes": 3916
+        }
+      },
+      "standardProtected": {
+        "final": {
+          "candidateFileBytes": 0,
+          "depth": 6,
+          "localBytes": 745,
+          "mainBytes": 6923,
+          "maxRecordBytes": 1854,
+          "noneBytes": 8136,
+          "payloadBytes": 7283,
+          "peakCutBytes": 27473,
+          "previousBeforeImportBytes": 4901,
+          "previousCoexistingBytes": 0,
+          "protectedFileBytes": 3889,
+          "recordBytesByTable": {
+            "accounts": {
+              "max": 268,
+              "total": 456
+            },
+            "auditEvents": {
+              "max": 1854,
+              "total": 3621
+            },
+            "backupHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "cashReconciliations": {
+              "max": 0,
+              "total": 0
+            },
+            "chipInventories": {
+              "max": 0,
+              "total": 0
+            },
+            "chipMovements": {
+              "max": 0,
+              "total": 0
+            },
+            "chipSets": {
+              "max": 0,
+              "total": 0
+            },
+            "deviceTransfers": {
+              "max": 0,
+              "total": 0
+            },
+            "gameDrafts": {
+              "max": 0,
+              "total": 0
+            },
+            "gameParticipants": {
+              "max": 0,
+              "total": 0
+            },
+            "gameRevisions": {
+              "max": 0,
+              "total": 0
+            },
+            "games": {
+              "max": 0,
+              "total": 0
+            },
+            "ledgerEntries": {
+              "max": 192,
+              "total": 383
+            },
+            "ledgerTransactions": {
+              "max": 457,
+              "total": 457
+            },
+            "metadata": {
+              "max": 1381,
+              "total": 1381
+            },
+            "migrationHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "operationIntents": {
+              "max": 0,
+              "total": 0
+            },
+            "players": {
+              "max": 239,
+              "total": 239
+            },
+            "settings": {
+              "max": 0,
+              "total": 0
+            }
+          },
+          "records": 9,
+          "recoveryReserveBytes": 12000,
+          "retainedLocalFilesBytes": [],
+          "rootBytes": 1417,
+          "stagingBytes": 3916
+        },
+        "local_committed": {
+          "candidateFileBytes": 0,
+          "depth": 8,
+          "localBytes": 745,
+          "mainBytes": 6869,
+          "maxRecordBytes": 3095,
+          "noneBytes": 8080,
+          "payloadBytes": 7229,
+          "peakCutBytes": 27419,
+          "previousBeforeImportBytes": 4901,
+          "previousCoexistingBytes": 0,
+          "protectedFileBytes": 3889,
+          "recordBytesByTable": {
+            "accounts": {
+              "max": 268,
+              "total": 456
+            },
+            "auditEvents": {
+              "max": 1854,
+              "total": 1854
+            },
+            "backupHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "cashReconciliations": {
+              "max": 0,
+              "total": 0
+            },
+            "chipInventories": {
+              "max": 0,
+              "total": 0
+            },
+            "chipMovements": {
+              "max": 0,
+              "total": 0
+            },
+            "chipSets": {
+              "max": 0,
+              "total": 0
+            },
+            "deviceTransfers": {
+              "max": 0,
+              "total": 0
+            },
+            "gameDrafts": {
+              "max": 0,
+              "total": 0
+            },
+            "gameParticipants": {
+              "max": 0,
+              "total": 0
+            },
+            "gameRevisions": {
+              "max": 0,
+              "total": 0
+            },
+            "games": {
+              "max": 0,
+              "total": 0
+            },
+            "ledgerEntries": {
+              "max": 192,
+              "total": 383
+            },
+            "ledgerTransactions": {
+              "max": 457,
+              "total": 457
+            },
+            "metadata": {
+              "max": 3095,
+              "total": 3095
+            },
+            "migrationHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "operationIntents": {
+              "max": 0,
+              "total": 0
+            },
+            "players": {
+              "max": 239,
+              "total": 239
+            },
+            "settings": {
+              "max": 0,
+              "total": 0
+            }
+          },
+          "records": 8,
+          "recoveryReserveBytes": 12000,
+          "retainedLocalFilesBytes": [],
+          "rootBytes": 3131,
+          "stagingBytes": 3916
+        },
+        "local_prepared": {
+          "candidateFileBytes": 0,
+          "depth": 8,
+          "localBytes": 2126,
+          "mainBytes": 7406,
+          "maxRecordBytes": 2817,
+          "noneBytes": 8679,
+          "payloadBytes": 7766,
+          "peakCutBytes": 29337,
+          "previousBeforeImportBytes": 4901,
+          "previousCoexistingBytes": 0,
+          "protectedFileBytes": 3889,
+          "recordBytesByTable": {
+            "accounts": {
+              "max": 268,
+              "total": 456
+            },
+            "auditEvents": {
+              "max": 1265,
+              "total": 2061
+            },
+            "backupHistory": {
+              "max": 623,
+              "total": 623
+            },
+            "cashReconciliations": {
+              "max": 0,
+              "total": 0
+            },
+            "chipInventories": {
+              "max": 0,
+              "total": 0
+            },
+            "chipMovements": {
+              "max": 0,
+              "total": 0
+            },
+            "chipSets": {
+              "max": 0,
+              "total": 0
+            },
+            "deviceTransfers": {
+              "max": 0,
+              "total": 0
+            },
+            "gameDrafts": {
+              "max": 0,
+              "total": 0
+            },
+            "gameParticipants": {
+              "max": 0,
+              "total": 0
+            },
+            "gameRevisions": {
+              "max": 0,
+              "total": 0
+            },
+            "games": {
+              "max": 0,
+              "total": 0
+            },
+            "ledgerEntries": {
+              "max": 192,
+              "total": 383
+            },
+            "ledgerTransactions": {
+              "max": 457,
+              "total": 457
+            },
+            "metadata": {
+              "max": 2817,
+              "total": 2817
+            },
+            "migrationHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "operationIntents": {
+              "max": 0,
+              "total": 0
+            },
+            "players": {
+              "max": 223,
+              "total": 223
+            },
+            "settings": {
+              "max": 0,
+              "total": 0
+            }
+          },
+          "records": 10,
+          "recoveryReserveBytes": 12000,
+          "retainedLocalFilesBytes": [],
+          "rootBytes": 2853,
+          "stagingBytes": 3916
+        },
+        "main_committed": {
+          "candidateFileBytes": 0,
+          "depth": 8,
+          "localBytes": 2126,
+          "mainBytes": 6869,
+          "maxRecordBytes": 3095,
+          "noneBytes": 8080,
+          "payloadBytes": 7229,
+          "peakCutBytes": 36206,
+          "previousBeforeImportBytes": 4901,
+          "previousCoexistingBytes": 7406,
+          "protectedFileBytes": 3889,
+          "recordBytesByTable": {
+            "accounts": {
+              "max": 268,
+              "total": 456
+            },
+            "auditEvents": {
+              "max": 1854,
+              "total": 1854
+            },
+            "backupHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "cashReconciliations": {
+              "max": 0,
+              "total": 0
+            },
+            "chipInventories": {
+              "max": 0,
+              "total": 0
+            },
+            "chipMovements": {
+              "max": 0,
+              "total": 0
+            },
+            "chipSets": {
+              "max": 0,
+              "total": 0
+            },
+            "deviceTransfers": {
+              "max": 0,
+              "total": 0
+            },
+            "gameDrafts": {
+              "max": 0,
+              "total": 0
+            },
+            "gameParticipants": {
+              "max": 0,
+              "total": 0
+            },
+            "gameRevisions": {
+              "max": 0,
+              "total": 0
+            },
+            "games": {
+              "max": 0,
+              "total": 0
+            },
+            "ledgerEntries": {
+              "max": 192,
+              "total": 383
+            },
+            "ledgerTransactions": {
+              "max": 457,
+              "total": 457
+            },
+            "metadata": {
+              "max": 3095,
+              "total": 3095
+            },
+            "migrationHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "operationIntents": {
+              "max": 0,
+              "total": 0
+            },
+            "players": {
+              "max": 239,
+              "total": 239
+            },
+            "settings": {
+              "max": 0,
+              "total": 0
+            }
+          },
+          "records": 8,
+          "recoveryReserveBytes": 12000,
+          "retainedLocalFilesBytes": [],
+          "rootBytes": 3131,
+          "stagingBytes": 3916
+        },
+        "root_prepared": {
+          "candidateFileBytes": 0,
+          "depth": 8,
+          "localBytes": 449,
+          "mainBytes": 7406,
+          "maxRecordBytes": 2817,
+          "noneBytes": 8679,
+          "payloadBytes": 7766,
+          "peakCutBytes": 27660,
+          "previousBeforeImportBytes": 4901,
+          "previousCoexistingBytes": 0,
+          "protectedFileBytes": 3889,
+          "recordBytesByTable": {
+            "accounts": {
+              "max": 268,
+              "total": 456
+            },
+            "auditEvents": {
+              "max": 1265,
+              "total": 2061
+            },
+            "backupHistory": {
+              "max": 623,
+              "total": 623
+            },
+            "cashReconciliations": {
+              "max": 0,
+              "total": 0
+            },
+            "chipInventories": {
+              "max": 0,
+              "total": 0
+            },
+            "chipMovements": {
+              "max": 0,
+              "total": 0
+            },
+            "chipSets": {
+              "max": 0,
+              "total": 0
+            },
+            "deviceTransfers": {
+              "max": 0,
+              "total": 0
+            },
+            "gameDrafts": {
+              "max": 0,
+              "total": 0
+            },
+            "gameParticipants": {
+              "max": 0,
+              "total": 0
+            },
+            "gameRevisions": {
+              "max": 0,
+              "total": 0
+            },
+            "games": {
+              "max": 0,
+              "total": 0
+            },
+            "ledgerEntries": {
+              "max": 192,
+              "total": 383
+            },
+            "ledgerTransactions": {
+              "max": 457,
+              "total": 457
+            },
+            "metadata": {
+              "max": 2817,
+              "total": 2817
+            },
+            "migrationHistory": {
+              "max": 0,
+              "total": 0
+            },
+            "operationIntents": {
+              "max": 0,
+              "total": 0
+            },
+            "players": {
+              "max": 223,
+              "total": 223
+            },
+            "settings": {
+              "max": 0,
+              "total": 0
+            }
+          },
+          "records": 10,
+          "recoveryReserveBytes": 12000,
+          "retainedLocalFilesBytes": [],
+          "rootBytes": 2853,
+          "stagingBytes": 3916
+        }
+      }
+    }
+  },
+  "formatVersion": 1,
+  "mainAtStart": "f450589e38cded0d6207e018f398998b6d8537fc",
+  "regression": {
+    "allBaselineIdsPreserved": true,
+    "allNewTestsMapped": true,
+    "baselineCount": 705,
+    "baselineOrderedIdsSHA256": "80b8b983b21a63b18caafa7dd2725d1d5c4ddf3fd83e6531f0be72f2ee11dd9b",
+    "currentCount": 718,
+    "new": {
+      "FAIL": 0,
+      "PASS": 13,
+      "SKIP": 0
+    },
+    "newCount": 13,
+    "priorTestsInCurrentSuite": 705,
+    "retainedOrderedIdsSHA256": "80b8b983b21a63b18caafa7dd2725d1d5c4ddf3fd83e6531f0be72f2ee11dd9b",
+    "suite": {
+      "FAIL": 0,
+      "PASS": 718,
+      "SKIP": 0
+    }
+  },
+  "report": "docs/80a-arch-simplify-04c1.md",
+  "requirements": {
+    "capacity_cuts": {
+      "contracts": [
+        "docs/39-p1-revisions-locks-capacity.md",
+        "docs/65-final-04-capacity-proof.md"
+      ],
+      "decisions": [
+        "DEC-530",
+        "DEC-547",
+        "DEC-561"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_preflight_actual_images_quota_and_stale_bound"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_five_plus_one_quota_is_counted_only_when_present"
+        }
+      ]
+    },
+    "post_import_authority_and_activation_barriers": {
+      "contracts": [
+        "docs/39-p1-revisions-locks-capacity.md",
+        "docs/61-final-02-root-history-and-backup-contracts.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decisions": [
+        "DEC-548",
+        "DEC-561",
+        "DEC-563"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_resume_after_main_without_input_file_and_no_early_activation"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_restore_never_resurrects_retired_or_conflicting_local"
+        }
+      ]
+    },
+    "previous_branch_and_complete_main": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/61-final-02-root-history-and-backup-contracts.md"
+      ],
+      "decisions": [
+        "DEC-537",
+        "DEC-561"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_existing_branch_five_durable_cuts_and_two_receipts"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_missing_protection_and_broken_staging_leave_valid_branch"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_full_main_image_rejects_mangled_records_and_old_authority"
+        }
+      ]
+    },
+    "scope_cas_web_lock_and_conflicts": {
+      "contracts": [
+        "docs/39-p1-revisions-locks-capacity.md",
+        "docs/44-p1-staged-receipts-and-validation.md"
+      ],
+      "decisions": [
+        "DEC-525",
+        "DEC-529",
+        "DEC-536",
+        "DEC-561"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_web_lock_conflict_and_no_fallback"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_stale_cas_epoch_generation_revisions_fence_and_local_revision"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_old_ordinary_writer_wins_only_before_root_prepared"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_invalid_cut_order_and_receipt_replay_with_changed_hash"
+        }
+      ]
+    },
+    "shared_entry_and_mode_authorizations": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decisions": [
+        "DEC-537",
+        "DEC-561",
+        "DEC-563",
+        "DEC-564"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_mode_entry_authorization_and_shared_commit"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_none_diagnostic_modes_and_invalid_images_do_not_touch_either_store"
+        }
+      ]
+    },
+    "state_machine_and_receipts": {
+      "contracts": [
+        "docs/39-p1-revisions-locks-capacity.md",
+        "docs/44-p1-staged-receipts-and-validation.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decisions": [
+        "DEC-536",
+        "DEC-538",
+        "DEC-561"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_existing_branch_five_durable_cuts_and_two_receipts"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_invalid_cut_order_and_receipt_replay_with_changed_hash"
+        }
+      ]
+    }
+  },
+  "scope": "ARCH-SIMPLIFY-04C.1",
+  "status": {
+    "A04A-NEXT-GAME": "CLOSED",
+    "B06": "OPEN",
+    "FINAL-05": "OPEN",
+    "G1": "BLOCKED",
+    "GAP-011": "OPEN",
+    "R1.4E": "PAUSED"
+  },
+  "transitions": {
+    "final": {
+      "authorization": "Held common lock, full context and current CAS; no fallback",
+      "blocking": "RECOVERY_PENDING and physical controls",
+      "modelResult": "PASS",
+      "preconditions": "LOCAL to, matching lastCompletedTransitionId and MAIN receipt",
+      "receipt": "FINAL points to unchanged MAIN_COMMITTED",
+      "refusal": "Invalid stage, conflicting binding/receipt, stale CAS or invalid input",
+      "retry": "read FINAL without writing",
+      "revisionRule": "B unchanged, R/T +1; LOCAL unchanged",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_existing_branch_five_durable_cuts_and_two_receipts"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_invalid_cut_order_and_receipt_replay_with_changed_hash"
+        }
+      ],
+      "writeSet": "MAIN ROOT clears only transition; append FINAL"
+    },
+    "local_committed": {
+      "authorization": "Held common lock, full context and current CAS; no fallback",
+      "blocking": "ROOT transition and physical controls",
+      "modelResult": "PASS",
+      "preconditions": "Actual MAIN receipt and matching LOCAL pending",
+      "receipt": "MAIN_COMMITTED retained",
+      "refusal": "Invalid stage, conflicting binding/receipt, stale CAS or invalid input",
+      "retry": "read MAIN or finalize ROOT",
+      "revisionRule": "MAIN unchanged; LOCAL +1",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_existing_branch_five_durable_cuts_and_two_receipts"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_invalid_cut_order_and_receipt_replay_with_changed_hash"
+        }
+      ],
+      "writeSet": "LOCAL to and lastCompletedTransitionId"
+    },
+    "local_prepared": {
+      "authorization": "Held common lock, full context and current CAS; no fallback",
+      "blocking": "ROOT transition or no ROOT",
+      "modelResult": "PASS",
+      "preconditions": "Matching ROOT PREPARED or actually empty MAIN and UNASSIGNED",
+      "receipt": "none",
+      "refusal": "Invalid stage, conflicting binding/receipt, stale CAS or invalid input",
+      "retry": "same binding to MAIN",
+      "revisionRule": "No MAIN revision change; LOCAL +1",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_existing_branch_five_durable_cuts_and_two_receipts"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_invalid_cut_order_and_receipt_replay_with_changed_hash"
+        }
+      ],
+      "writeSet": "LOCAL pending binding"
+    },
+    "main_committed": {
+      "authorization": "Held common lock, full context and current CAS; no fallback",
+      "blocking": "ROOT transition and physical controls",
+      "modelResult": "PASS",
+      "preconditions": "Identical pending binding, verified staged bytes, previous branch protected if present",
+      "receipt": "MAIN_COMMITTED",
+      "refusal": "Invalid stage, conflicting binding/receipt, stale CAS or invalid input",
+      "retry": "read MAIN receipt or advance LOCAL under current CAS",
+      "revisionRule": "Source B, source R/T +1; new fence=0; LOCAL unchanged",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_existing_branch_five_durable_cuts_and_two_receipts"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_invalid_cut_order_and_receipt_replay_with_changed_hash"
+        }
+      ],
+      "writeSet": "MAIN all 19, new generation, local identity, RECOVERY_PENDING and first receipt"
+    },
+    "root_prepared": {
+      "authorization": "Held common lock, full context and current CAS; no fallback",
+      "blocking": "ROOT transition",
+      "modelResult": "PASS",
+      "preconditions": "Existing coherent branch, readable protected copy, fresh MAIN and LOCAL",
+      "receipt": "none",
+      "refusal": "Invalid stage, conflicting binding/receipt, stale CAS or invalid input",
+      "retry": "same binding to LOCAL",
+      "revisionRule": "Old B unchanged, R/T +1, old fence +1; LOCAL unchanged",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_existing_branch_five_durable_cuts_and_two_receipts"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04c1.ImportTests.test_invalid_cut_order_and_receipt_replay_with_changed_hash"
+        }
+      ],
+      "writeSet": "MAIN ROOT and RESTORE_STARTED if RESTORE"
+    }
+  }
+}

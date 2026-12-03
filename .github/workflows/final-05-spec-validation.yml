@@ -31,6 +31,7 @@ jobs:
             docs/traceability/arch-simplify-03-results.json
             docs/traceability/arch-simplify-04a-results.json
             docs/traceability/arch-simplify-04b-results.json
+            docs/traceability/arch-simplify-04c1-results.json
             docs/traceability/final-05-results.json
             docs/traceability/final-05-r1-results.json
             docs/traceability/final-05-r1-invariant-coverage.json

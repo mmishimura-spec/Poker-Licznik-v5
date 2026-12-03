@@ -20,7 +20,11 @@ class TransitionCut:
 
 
 def next_transition_step(cut):
-    """Classify a read-back snapshot under a common lock. Contradictions block."""
+    """Abstract fixture oracle kept for historical tests.
+
+    Its synthetic initial path is not a persisted ROOT/LOCAL sequence.
+    ARCH-SIMPLIFY-04C.1 uses import_coordinator.project for that contract.
+    """
     if cut.kind not in TRANSITION_KINDS:
         return "BLOCKED"
     binding = cut.root_binding

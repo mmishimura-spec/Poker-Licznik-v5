@@ -96,6 +96,34 @@
     },
     "sourceCommit": "bb34ff88fe963666202aab03bed12aa7663cffbe"
   },
+  "archSimplify04c1": {
+    "artifact": "docs/traceability/arch-simplify-04c1-results.json",
+    "blockers": [
+      {
+        "id": "A04C1-V0-V6",
+        "reason": "Shared strict entry and concrete cross-store probes; full invariant acceptance spans FINAL-05 and mode-specific stages.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-QUOTA",
+        "reason": "Five complete example cuts; other legal branches, bootstrap bounds and real device quota are unproven. GAP-011 OPEN.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-DEVICE-LOCKS",
+        "reason": "A model gate and SQLite CAS prove model behavior; browser Web Locks, storage durability and two-device claims require independent execution.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "A04C1-MODES-FAULTS",
+        "reason": "Detailed STANDARD, TRANSFER, EMERGENCY and complete fault coverage are 04C.2–04C.5. No cryptographic proof of actual retirement or source loss was assumed.",
+        "status": "PARTIAL"
+      }
+    ],
+    "completeExampleLabels": 17,
+    "measuredTransitionLabels": 5,
+    "sourceCommit": "58aa589cba732f482ecdf21b56fa500822c3cb2e"
+  },
   "auditActions": [
     {
       "baselineCandidateOwners": [
@@ -12896,6 +12924,58 @@
     },
     {
       "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_existing_branch_five_durable_cuts_and_two_receipts"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_five_plus_one_quota_is_counted_only_when_present"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_full_main_image_rejects_mangled_records_and_old_authority"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_invalid_cut_order_and_receipt_replay_with_changed_hash"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_missing_protection_and_broken_staging_leave_valid_branch"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_mode_entry_authorization_and_shared_commit"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_none_diagnostic_modes_and_invalid_images_do_not_touch_either_store"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_old_ordinary_writer_wins_only_before_root_prepared"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_preflight_actual_images_quota_and_stale_bound"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_restore_never_resurrects_retired_or_conflicting_local"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_resume_after_main_without_input_file_and_no_early_activation"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_stale_cas_epoch_generation_revisions_fence_and_local_revision"
+    },
+    {
+      "status": "PASS",
+      "test": "test_arch_simplify_04c1.ImportTests.test_web_lock_conflict_and_no_fallback"
+    },
+    {
+      "status": "PASS",
       "test": "test_atomicity.AtomicityTests.test_after_confirmation_faults_aborts_all_ledger_chip_audit_receipt_rows"
     },
     {
@@ -15474,7 +15554,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 705
+    "PASS": 718
   },
   "versionGates": {
     "AuditEventV1": {
