@@ -96,14 +96,32 @@ def ordinary_request(command, data, local):
     intent = next((row for row in data["operationIntents"] if row["id"] == payload.get("intentId")), None)
     player = next((row for row in data["players"] if row["id"] == payload.get("playerId")), None)
     setting = next((row for row in data["settings"] if row["key"] == payload.get("key")), None)
-    for event in data["auditEvents"]:
+    from audit import receipt_errors
+
+    audit = {event["id"]: event for event in data["auditEvents"]}
+    scope = f"G:{root['installationId']}:{root['dataGenerationId']}"
+    candidates = [
+        event for event in data["auditEvents"] if event.get("requestScope") == scope
+        and event.get("requestKey") == command["idempotencyKey"]
+    ]
+    if candidates:
+        if len(candidates) != 1:
+            return "REJECTED", ("receipt_integrity",)
+        event = candidates[0]
+        if (event["databaseId"] != root["databaseId"] or event["authorityEpoch"] != root["authorityEpoch"]
+            or not validator("auditEvents").is_valid(event) or tuple(receipt_errors(event, audit))):
+            return "REJECTED", ("receipt_integrity",)
         receipt = event["receipt"]
-        if (receipt and receipt["kind"] == "STANDARD" and receipt["dataGenerationId"] == root["dataGenerationId"]
-            and event["installationId"] == root["installationId"] and event["authorityEpoch"] == root["authorityEpoch"]
-            and receipt["commandKey"] == command["idempotencyKey"]):
-            if (receipt["commandHash"], receipt["commandId"]) != (command["commandHash"], command["commandId"]):
-                return "REJECTED", ("idempotency_conflict",)
-            return "ALREADY_COMMITTED", event["id"]
+        if receipt["kind"] != "STANDARD":
+            return "REJECTED", ("receipt_integrity",)
+        if (receipt["commandHash"], receipt["commandId"]) != (command["commandHash"], command["commandId"]):
+            return "REJECTED", ("idempotency_conflict",)
+        outcome = receipt["outcome"]
+        if outcome["kind"] == "RECOVERY_REQUIRED":
+            return "RECOVERY_REQUIRED", outcome["error"]
+        if outcome["kind"] == "PROCESS_FAILED":
+            return "REJECTED", outcome["error"]
+        return "ALREADY_COMMITTED", event["id"]
 
     last = None
     if kind in DRAFT_SAVES | {"ALLOCATION_ACCEPT"} and draft is not None:
@@ -215,6 +233,16 @@ def snapshot_projection_errors(snapshot):
     }
     participants = snapshot["participants"]
     operational = snapshot["origin"] == "OPERATIONAL"
+    verification = snapshot["verification"]
+    expected_source = "OPERATIONAL_LEDGER" if operational else "HISTORICAL_MANUAL"
+    if verification["source"] != expected_source:
+        yield "snapshot_verification_source"
+    if verification["status"] == "VERIFIED" and verification["verifiedAt"] is None:
+        yield "snapshot_verification_time"
+    if operational and verification["status"] != "VERIFIED":
+        yield "operational_snapshot_not_verified"
+    if not operational:
+        yield from historical_statement_errors(snapshot)
     chip_set = snapshot["chipSet"]
     denominations = {color["colorId"]: color["denominationCents"] for color in chip_set["colors"]
                      if color["status"] == "ACTIVE"} if chip_set else {}
@@ -249,6 +277,42 @@ def snapshot_projection_errors(snapshot):
             yield "snapshot_totals"
     if operational and totals["netResultCents"] != 0:
         yield "DBI-24"
+
+
+def historical_statement_errors(snapshot):
+    """Check DEC-542 manual financial claims against raw retained participant data."""
+    people = {row["playerId"]: row for row in snapshot["participants"]}
+    verification = snapshot["verification"]
+    for evidence in verification["evidenceItems"]:
+        if evidence["kind"] != "MANUAL":
+            continue
+        statement = evidence["statement"]
+        person = people.get(statement.get("playerId"))
+        if statement["scope"] != "HISTORICAL_RESULT" or statement["gameId"] != snapshot["gameId"] or person is None:
+            yield "historical_statement_scope"
+            continue
+
+        opening = statement["openingBalanceCents"]
+        closing = statement["closingBalanceCents"]
+        net = statement["confirmedNetCents"]
+        amounts = person["historicalBalances"]
+        if (opening, closing, net) != (amounts["openingBalanceCents"], amounts["closingBalanceCents"], closing - opening):
+            yield "historical_statement_balances"
+        if person["netResultCents"] != net:
+            yield "historical_statement_net"
+        if statement["openingMeaning"] == "TOTAL_GAME_CONTRIBUTION" and person["totalContributionCents"] != opening:
+            yield "historical_statement_total_contribution"
+        if statement["closingMeaning"] == "FINAL_CHIP_VALUE" and person["finalValueCents"] != closing:
+            yield "historical_statement_final_value"
+        for field in ("openingContributionCents", "rebuyContributionCents", "totalContributionCents", "finalValueCents", "rebuyCount"):
+            asserted = statement["known" + field[0].upper() + field[1:]]
+            if asserted is not None and asserted != person[field]:
+                yield "historical_statement_known_amount"
+    if verification["status"] == "VERIFIED":
+        if not people or any(row["netResultCents"] is None for row in people.values()) or not verification["evidenceItems"]:
+            yield "historical_verification_without_evidence"
+        if sum(row["netResultCents"] or 0 for row in people.values()) != 0 and not verification["reason"]:
+            yield "historical_verification_without_discrepancy_explanation"
 
 
 def settlement_image_errors(counts, movements, entries, pool_id, session_id, denominations):

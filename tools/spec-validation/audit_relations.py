@@ -100,3 +100,62 @@ def audit_relation_errors(events, indexes):
                     or not latest_batch < observation["technicalRevision"] <= event["technicalRevision"]
                     or len(completions) != 1):
                     yield ("audit_cash_missing_terminal_receipt_or_count", event["id"])
+
+
+def retained_count_errors(data, indexes):
+    """Match normal count commits to their observed record and journal expectation."""
+    family = {
+        "CASH_COUNT_RECORDED": ("cashReconciliations", "controlId"),
+        "CHIP_INVENTORY_COUNT_RECORDED": ("chipInventories", "inventoryId"),
+    }
+    events = defaultdict(list)
+    for event in data["auditEvents"]:
+        payload = event["payload"]
+        contract = family.get(payload["action"])
+        if contract is None:
+            continue
+        table, field = contract
+        events[table, payload[field], payload["observationId"]].append(event)
+
+    # Every committed cash entry contributes exactly once to the balance at B.
+    cash_observations = sorted(
+        ((row["businessRevision"], control["id"], row) for control in data["cashReconciliations"]
+         for row in control["observations"]), key=lambda item: item[0]
+    )
+    changes = defaultdict(int)
+    if cash_observations:
+        cash = {row["id"] for row in data["accounts"] if row["type"] == "CASH"}
+        for entry in data["ledgerEntries"]:
+            if entry["accountId"] in cash:
+                transaction = indexes["ledgerTransactions"].get(entry["transactionId"])
+                if transaction is not None:
+                    changes[transaction["businessRevision"]] += entry["signedAmountCents"]
+    postings = iter(sorted(changes.items()))
+    revision, delta = next(postings, (float("inf"), 0))
+    balance = 0
+    for business, control_id, observation in cash_observations:
+        while revision <= business:
+            balance += delta
+            revision, delta = next(postings, (float("inf"), 0))
+        if observation["expectedCashCents"] != balance:
+            yield ("cash_observation_historical_balance", control_id, observation["observationId"])
+
+    for table in ("cashReconciliations", "chipInventories"):
+        for control in data[table]:
+            for observation in control["observations"]:
+                key = (table, control["id"], observation["observationId"])
+                candidates = events.pop(key, [])
+                # The opening commit has its own action/receipt (58 §3).
+                if not candidates and control["trigger"] == "INITIALIZATION" and len(control["observations"]) == 1:
+                    continue
+                context = ("dataGenerationId", "businessRevision", "technicalRevision")
+                if len(candidates) != 1 or any(candidates[0][field] != observation[field] for field in context):
+                    yield ("DBI-29", "count_commit_not_proven", *key)
+                elif table == "cashReconciliations":
+                    payload = candidates[0]["payload"]
+                    if (payload["actualCashCents"], payload["differenceCents"]) != (
+                        observation["count"]["totalCents"], observation["differenceCents"]
+                    ):
+                        yield ("count_audit_projection", *key)
+    for key in events:
+        yield ("DBI-12", "count_audit_observation", *key)

@@ -538,6 +538,14 @@
         {
           "status": "PASS",
           "test": "test_r12_integrity.IntegrityTests.test_audit_revision_cannot_substitute_other_existing_revision"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_count_audits_bound_to_actual_observation_and_historical_ledger"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_initialization_history_cannot_be_a_live_schema_migration"
         }
       ],
       "validator": "domain.reference_errors; record_links.nested_link_errors; audit_relations.audit_relation_errors"
@@ -927,6 +935,14 @@
         {
           "status": "PASS",
           "test": "test_r12_integrity.IntegrityTests.test_audit_no_gap_inside_commit_and_legal_gap_between_commits"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_count_audits_bound_to_actual_observation_and_historical_ledger"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_local_and_main_agree_at_each_durable_transition_cut"
         }
       ],
       "validator": "integrity.audit_continuity_errors; domain.check_database"
@@ -1168,6 +1184,14 @@
         {
           "status": "PASS",
           "test": "test_r12_integrity.IntegrityTests.test_revision_lineage_historical_exclusion_and_frozen_snapshot"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_historical_verification_preserves_raw_balances"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_historical_statement_does_not_invent_amounts_or_context"
         }
       ],
       "validator": "domain.history_errors"
@@ -1379,6 +1403,14 @@
         {
           "status": "PASS",
           "test": "test_atomicity.AtomicityTests.test_restore_generation_requires_new_authority_for_existing_intent"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_receipt_replays_recovery_required_as_historical_error"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_local_and_main_agree_at_each_durable_transition_cut"
         }
       ],
       "validator": "integrity.same_branch_write_errors; atomicity.Experiment.request"
@@ -1446,6 +1478,10 @@
         {
           "status": "PASS",
           "test": "test_continuation.VersionTests.test_distinct_catalogs_and_types_for_all_24_version_gates"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_initialization_history_cannot_be_a_live_schema_migration"
         }
       ],
       "validator": "versions.gate_error; domain.check_snapshot"
@@ -1526,6 +1562,14 @@
         {
           "status": "PASS",
           "test": "test_r12_integrity.IntegrityTests.test_operation_plan_digest_ignores_lifecycle_and_binds_financial_content"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_historical_verification_preserves_raw_balances"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_historical_statement_does_not_invent_amounts_or_context"
         }
       ]
     },
@@ -1542,6 +1586,10 @@
         {
           "status": "PASS",
           "test": "test_r11_structure.R11NestedIndexTests.test_all_declared_nested_unique_keys_ignore_non_key_data"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_count_audits_bound_to_actual_observation_and_historical_ledger"
         }
       ]
     },
@@ -1581,6 +1629,14 @@
         },
         {
           "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_receipt_replays_recovery_required_as_historical_error"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_local_and_main_agree_at_each_durable_transition_cut"
+        },
+        {
+          "status": "PASS",
           "test": "test_atomicity.AtomicityTests.test_after_confirmation_faults_aborts_all_ledger_chip_audit_receipt_rows"
         }
       ]
@@ -1602,6 +1658,18 @@
         {
           "status": "PASS",
           "test": "test_r12_integrity.IntegrityTests.test_full_backup_rejects_missing_table_and_private_keys"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_count_audits_bound_to_actual_observation_and_historical_ledger"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_initialization_history_cannot_be_a_live_schema_migration"
+        },
+        {
+          "status": "PASS",
+          "test": "test_r12_integrity.IntegrityTests.test_local_and_main_agree_at_each_durable_transition_cut"
         },
         {
           "status": "PASS",
@@ -1627,7 +1695,7 @@
       "PASS": 2
     },
     "suite": {
-      "PASS": 590
+      "PASS": 596
     }
   }
 }

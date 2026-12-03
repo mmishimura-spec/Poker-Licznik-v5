@@ -26,6 +26,12 @@ CANCEL = R12 + "closed_pool_zero_and_terminal_pool_status"
 BACKUP = R12 + "full_backup_rejects_missing_table_and_private_keys"
 HASH = R12 + "canonical_utf16_order_and_domain_separation"
 PLAN = R12 + "operation_plan_digest_ignores_lifecycle_and_binds_financial_content"
+COUNTS = R12 + "count_audits_bound_to_actual_observation_and_historical_ledger"
+RECEIPT = R12 + "receipt_replays_recovery_required_as_historical_error"
+TRANSITION = R12 + "local_and_main_agree_at_each_durable_transition_cut"
+INITIALIZATION = R12 + "initialization_history_cannot_be_a_live_schema_migration"
+STATEMENT = R12 + "historical_statement_does_not_invent_amounts_or_context"
+HISTORY_BALANCE = R12 + "historical_verification_preserves_raw_balances"
 VERSION_TEST = VERSION + "distinct_catalogs_and_types_for_all_24_version_gates"
 
 # Each case names an actually executed test that contains both acceptance and rejection assertions,
@@ -143,31 +149,34 @@ CLOSURE_RULES = {
 
 ADDITIONAL = {
     "DBI-01": [R12 + "v6_empty_database_with_unassigned_local_is_distinct_from_missing_root"],
-    "DBI-12": [R12 + "audit_revision_cannot_substitute_other_existing_revision"],
+    "DBI-12": [R12 + "audit_revision_cannot_substitute_other_existing_revision", COUNTS, INITIALIZATION],
     "DBI-13": [MONEY],
     "DBI-22": [CARDS, RETAINED + "restored_branch_session_identity_never_reused"],
     "DBI-26": [AUTHORITY, DOMAIN + "snapshot_identity_no_local_fields_no_cross_environment_and_unknown_schema"],
     "DBI-27": [DOMAIN + "settlement_different_colors_equal_total_and_unknown_zero_are_rejected"],
     "DBI-28": [ACTIVE],
+    "DBI-29": [COUNTS, TRANSITION],
     "DBI-30": [DOMAIN + "immutable_entry_history_and_missing_proof_cannot_be_silently_removed",
                "test_continuation.ClosureTests.test_audit_and_terminal_intent_history_remain_immutable"],
+    "NC-I10": [HISTORY_BALANCE, STATEMENT],
     "NC-I11": [RETAINED + "funding_history_and_recovery_cannot_rewrite_plans_or_observations"],
     "NC-I13": [R12 + "autosave_same_draft_cas_replay_and_stale_request"],
     "NC-I15": [CAPACITY + "json_stringify_differential_against_node"],
     "NC-I17": [DOMAIN + "snapshot_identity_no_local_fields_no_cross_environment_and_unknown_schema"],
-    "NC-I19": [ATOMIC + "restore_generation_requires_new_authority_for_existing_intent"],
+    "NC-I19": [ATOMIC + "restore_generation_requires_new_authority_for_existing_intent", RECEIPT, TRANSITION],
+    "NC-I23": [INITIALIZATION],
 }
 
 LEVELS = {
     "V0": ("PASS", [V0, CAPACITY + "all_numeric_limits_use_inclusive_bounds",
                     CAPACITY + "deep_input_and_duplicate_keys_reject_at_both_levels"], "Parser i limity wejścia modelu."),
     "V1": ("PASS", [SHAPE, VERSION_TEST], "Ścisła struktura. Pełny odrębny dowód 19 schematów w artefakcie R1.1."),
-    "V2": ("PARTIAL", [CHIPS, REVISIONS, PLAN], "Zależności pól z przykładowymi pełnymi testami. Pozostały kompletne projekcje kontrolne i historyczne."),
-    "V3": ("PARTIAL", [DBI[12][2], NC[8][2]], "Klucze i typowane referencje. Brakuje pełnych zależności historycznego kontekstu."),
+    "V2": ("PARTIAL", [CHIPS, REVISIONS, PLAN, HISTORY_BALANCE, STATEMENT], "Zależności pól z przykładowymi pełnymi testami. Pozostały kompletne projekcje kontrolne i historyczne."),
+    "V3": ("PARTIAL", [DBI[12][2], NC[8][2], COUNTS], "Klucze i typowane referencje. Brakuje pełnych zależności historycznego kontekstu."),
     "V4": ("PARTIAL", [MONEY, SETTLEMENT, STOCK], "Księga i żetony na zatwierdzonych obrazach. Pozostały ścieżki korekty i komplet dowodów recovery."),
-    "V5": ("PARTIAL", [AUTHORITY, NC[13][2], ATOMIC + "after_confirmation_faults_aborts_all_ledger_chip_audit_receipt_rows"],
+    "V5": ("PARTIAL", [AUTHORITY, NC[13][2], RECEIPT, TRANSITION, ATOMIC + "after_confirmation_faults_aborts_all_ledger_chip_audit_receipt_rows"],
            "Wykonywalna weryfikacja zwykłego stanu ACTIVE i model transakcji fizycznej. Pozostały pełne zależności CAS, przejść i dozwolonych blokad."),
-    "V6": ("PARTIAL", [CARDS, AUDIT, BACKUP, PROTOCOL + "full_migration_comparison_detects_mismatched_individual_values"],
+    "V6": ("PARTIAL", [CARDS, AUDIT, BACKUP, COUNTS, INITIALIZATION, TRANSITION, PROTOCOL + "full_migration_comparison_detects_mismatched_individual_values"],
            "Zintegrowany startup i import. Pełna historia i ścieżki migracji wymagają uzupełnienia. Bazowy rejestr DEC-555 nie zawiera adaptera."),
 }
 

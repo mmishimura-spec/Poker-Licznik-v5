@@ -234,7 +234,9 @@ class IntegrityTests(unittest.TestCase):
         player["revision"] += 1
         self.assertEqual(ordinary_request(cmd, data, local), ("REJECTED", ("revision_conflict",)))
         row = event("PLAYER_RENAMED", 1, {}, receipt_phase="NON_PHYSICAL")
-        row.update(installationId=root["installationId"], authorityEpoch=root["authorityEpoch"])
+        row.update(databaseId=root["databaseId"], installationId=root["installationId"], authorityEpoch=root["authorityEpoch"],
+                   dataGenerationId=root["dataGenerationId"], requestKey=cmd["idempotencyKey"],
+                   requestScope=f"G:{root['installationId']}:{root['dataGenerationId']}")
         row["receipt"].update(dataGenerationId=root["dataGenerationId"], commandKey=cmd["idempotencyKey"],
                               commandId=cmd["commandId"], commandHash=cmd["commandHash"])
         data["auditEvents"] = [row]
@@ -342,11 +344,12 @@ class IntegrityTests(unittest.TestCase):
         snapshot = {**synthesize(historical), "gameId": game["id"], "sessionId": game["sessionId"],
                     "chipSet": None, "fundingEvents": None, "ledgerTransactionIds": [], "chipMovementIds": [],
                     "participants": [], "totals": {field: None for field in DEFS["Totals"]["properties"]}}
+        snapshot["verification"].update(status="UNVERIFIED", source="HISTORICAL_MANUAL", verifiedAt=None)
         snapshot["totals"]["participantCount"] = 0
         # The empty known participant set has zero additive totals.
         snapshot["totals"].update({field: 0 for field in snapshot["totals"]})
-        revision = {"id": ident(400), "gameId": game["id"], "revisionNumber": 1, "previousRevisionId": None,
-                    "snapshot": snapshot, "snapshotHash": domain_hash("GAME_SNAPSHOT", snapshot)}
+        revision = {"id": ident(400), "gameId": game["id"], "revisionType": "HISTORICAL", "revisionNumber": 1,
+                    "previousRevisionId": None, "snapshot": snapshot, "snapshotHash": domain_hash("GAME_SNAPSHOT", snapshot)}
         game.update(currentRevisionId=revision["id"], revisionNumber=1, completedAt=TS)
         idx = {"games": {game["id"]: game}, "gameRevisions": {revision["id"]: revision}}
         self.assertEqual(list(check_per_record("games", game, idx)), [])
@@ -449,3 +452,172 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(ordinary_request(different, data, local), ("REJECTED", ("revision_conflict",)))
         data["gameDrafts"] = []
         self.assertEqual(ordinary_request(cmd, data, local), ("REJECTED", ("revision_conflict",)))
+
+    def test_receipt_replays_recovery_required_as_historical_error(self):
+        data, local = minimal_database()
+        root = data["metadata"][0]
+        intent_id = ident(815)
+        cmd = request(data, {"type": "INTENT_CONFIRM", "intentId": intent_id,
+                             "observation": synthesize(DEFS["PhysicalObservationInput"])})
+        row = event("INTENT_RECOVERY_REQUIRED", 1, {"intentId": intent_id}, intent=intent_id, receipt_phase="PREPARED")
+        row.update(databaseId=root["databaseId"], installationId=root["installationId"], authorityEpoch=root["authorityEpoch"],
+                   dataGenerationId=root["dataGenerationId"], requestKey=cmd["idempotencyKey"],
+                   requestScope=f"G:{root['installationId']}:{root['dataGenerationId']}")
+        error = {"code": "RECOVERY_REQUIRED", "errorSchemaVersion": 1, "severity": "ERROR",
+                 "messageKey": "error.RECOVERY_REQUIRED", "correlationId": row["correlationId"], "retryable": False,
+                 "recoveryRequired": True, "details": {"intentId": intent_id}}
+        row["receipt"].update(dataGenerationId=root["dataGenerationId"], commandKey=cmd["idempotencyKey"],
+                              commandId=cmd["commandId"], commandHash=cmd["commandHash"],
+                              outcome={"kind": "RECOVERY_REQUIRED", "error": error})
+        original = deepcopy(row)
+        data["auditEvents"] = [row]
+        self.assertEqual(ordinary_request(cmd, data, local), ("RECOVERY_REQUIRED", error))
+        self.assertEqual(row, original)
+        data["auditEvents"].append(deepcopy(row))
+        self.assertEqual(ordinary_request(cmd, data, local), ("REJECTED", ("receipt_integrity",)))
+        data["auditEvents"].pop()
+        error["retryable"] = True
+        self.assertEqual(ordinary_request(cmd, data, local), ("REJECTED", ("receipt_integrity",)))
+
+    def test_count_audits_bound_to_actual_observation_and_historical_ledger(self):
+        from audit_relations import retained_count_errors
+
+        data, _ = minimal_database()
+        cash_control_id, chip_control_id, cash_obs_id, chip_obs_id = map(ident, range(815, 819))
+        observations = {"businessRevision": 1, "technicalRevision": 2, "dataGenerationId": ident(901)}
+        cash_observation = {**observations, "observationId": cash_obs_id, "expectedCashCents": 1000,
+                            "count": {"totalCents": 999}, "differenceCents": -1}
+        chip_observation = {**observations, "observationId": chip_obs_id}
+        data["cashReconciliations"] = [{"id": cash_control_id, "trigger": "MANUAL", "observations": [cash_observation]}]
+        data["chipInventories"] = [{"id": chip_control_id, "trigger": "MANUAL", "observations": [chip_observation]}]
+        cash_count = event("CASH_COUNT_RECORDED", 2, {"controlId": cash_control_id, "observationId": cash_obs_id,
+                          "actualCashCents": 999, "differenceCents": -1})
+        chip_count = event("CHIP_INVENTORY_COUNT_RECORDED", 2, {"inventoryId": chip_control_id,
+                           "observationId": chip_obs_id}, sequence=1)
+        cash_count.update(observations)
+        chip_count.update(observations)
+        data["auditEvents"] = [cash_count, chip_count]
+        indexes = {"ledgerTransactions": {row["id"]: row for row in data["ledgerTransactions"]}}
+        self.assertEqual(list(retained_count_errors(data, indexes)), [])
+        cash_observation["expectedCashCents"] = 999
+        self.assertRule(list(retained_count_errors(data, indexes)), "cash_observation_historical_balance")
+        cash_count["payload"]["actualCashCents"] = 1000
+        self.assertRule(list(retained_count_errors(data, indexes)), "count_audit_projection")
+        data["auditEvents"].remove(chip_count)
+        self.assertRule(list(retained_count_errors(data, indexes)), "DBI-29")
+        data["auditEvents"].append(chip_count)
+        chip_count["payload"]["observationId"] = cash_obs_id
+        self.assertRule(list(retained_count_errors(data, indexes)), "DBI-12")
+
+    def test_initialization_history_cannot_be_a_live_schema_migration(self):
+        data, local = minimal_database()
+        game = session(data, 500)
+        history = {**synthesize(RECORDS["migrationHistory"]), "historicalGameId": game["id"], "id": ident(602)}
+        data["migrationHistory"] = [history]
+        self.assertEqual(list(check_per_record("migrationHistory", history, {
+            "games": {game["id"]: {"origin": "HISTORICAL"}},
+        })), [])
+        self.assertRule(list(check_database(data, local=local)), "historical_initialization_game")
+        data["metadata"][0]["pendingMigrationId"] = history["id"]
+        self.assertRule(list(check_database(data, local=local)), "invalid_pending_migration")
+        history.update(historicalGameId=ident(603), toSchemaVersion=2)
+        errors = list(check_database(data, local=local))
+        self.assertRule(errors, "historical_initialization_version")
+        self.assertRule(errors, "DBI-12")
+
+
+    def test_historical_verification_preserves_raw_balances(self):
+        data, _ = minimal_database()
+        game = session(data, 500, status="COMPLETED", origin="HISTORICAL")
+        historical = DEFS["GameSnapshotV1"]["oneOf"][1]
+        person = synthesize(DEFS["HistoricalParticipant"])
+        fields = ("openingContributionCents", "rebuyContributionCents", "totalContributionCents",
+                  "openingCashReceivedCents", "openingCarryCents", "rebuyCount", "finalChips",
+                  "finalValueCents", "netResultCents")
+        person.update(dict.fromkeys(fields))
+        person["historicalBalances"] = {"openingBalanceCents": -SAFE, "closingBalanceCents": SAFE}
+        snapshot = {**synthesize(historical), "gameId": game["id"], "sessionId": game["sessionId"],
+                    "chipSet": None, "fundingEvents": None, "ledgerTransactionIds": [], "chipMovementIds": [],
+                    "participants": [person], "totals": {field: None for field in DEFS["Totals"]["properties"]}}
+        snapshot["verification"].update(status="UNVERIFIED", source="HISTORICAL_MANUAL", verifiedAt=None)
+        snapshot["totals"]["participantCount"] = 1
+        previous = {"id": ident(400), "gameId": game["id"], "revisionType": "HISTORICAL", "revisionNumber": 1,
+                    "previousRevisionId": None, "snapshot": snapshot, "snapshotHash": domain_hash("GAME_SNAPSHOT", snapshot)}
+        current = deepcopy(previous)
+        current.update(id=ident(401), revisionNumber=2, previousRevisionId=previous["id"])
+        current["snapshot"]["verification"]["reason"] = "Dodatkowe ustalenie bez zmiany surowych danych"
+        current["snapshotHash"] = domain_hash("GAME_SNAPSHOT", current["snapshot"])
+        indexes = {"games": {game["id"]: game}, "gameRevisions": {previous["id"]: previous}}
+        self.assertEqual(list(check_per_record("gameRevisions", current, indexes)), [])
+        current["snapshot"]["participants"][0]["historicalBalances"]["closingBalanceCents"] -= 1
+        current["snapshotHash"] = domain_hash("GAME_SNAPSHOT", current["snapshot"])
+        self.assertRule(list(check_per_record("gameRevisions", current, indexes)), "historical_balances_changed")
+
+    def test_local_and_main_agree_at_each_durable_transition_cut(self):
+        data, local = minimal_database()
+        root = data["metadata"][0]
+        source = deepcopy(local["context"])
+        target = {**source, "authorityStatus": "TRANSFER_PENDING", "authorityEpoch": source["authorityEpoch"] + 1,
+                  "transferId": ident(933)}
+        binding = {**synthesize(DEFS["TransitionBinding"]), "kind": "TRANSFER_LOCK", "from": source, "to": target,
+                   "sourceBackupId": None, "frozenChecksum": None, "acceptedLocalRevision": None, "protectedBranch": None}
+        root["transition"] = {"phase": "PREPARED", "binding": binding}
+        self.assertEqual(list(check_database(data, local=local)), [])
+        local["transition"] = binding
+        self.assertEqual(list(check_database(data, local=local)), [])
+        local["context"] = target
+        self.assertRule(list(check_database(data, local=local)), "transition_prepared_context")
+        local["context"] = source
+        root.update(target)
+        root["transition"]["phase"] = "MAIN_COMMITTED"
+        self.assertRule(list(check_database(data, local=local)), "transition_main_receipt_required")
+        row = event("TRANSFER_LOCKED", 1, {
+            "transferId": target["transferId"], "sourceEpoch": source["authorityEpoch"],
+            "targetEpoch": target["authorityEpoch"], "transitionId": binding["transitionId"], "transitionStage": "MAIN_COMMITTED",
+        }, player=None)
+        receipt = synthesize(DEFS["MainTransitionReceipt"])
+        receipt.update(commandId=binding["commandId"], commandKey=binding["commandKey"], commandHash=binding["commandHash"],
+                       transitionId=binding["transitionId"], requestInstallationId=source["installationId"],
+                       requestGenerationId=source["dataGenerationId"], committedGenerationId=target["dataGenerationId"],
+                       businessRevision=1, technicalRevision=1, recoveryRevision=1)
+        row.update(transitionIndexId=binding["transitionId"], transitionIndexStage="MAIN_COMMITTED", receipt=receipt,
+                   databaseId=root["databaseId"], installationId=root["installationId"], dataGenerationId=root["dataGenerationId"],
+                   authorityEpoch=target["authorityEpoch"], requestKey=binding["commandKey"],
+                   requestScope=f"G:{source['installationId']}:{source['dataGenerationId']}", sessionId=None)
+        data["auditEvents"] = [row]
+        self.assertEqual(list(check_database(data, local=local)), [])
+        receipt["commandHash"] = "2" * 64
+        self.assertRule(list(check_database(data, local=local)), "transition_main_receipt_binding")
+        receipt["commandHash"] = binding["commandHash"]
+        local["transition"] = None
+        local["context"] = target
+        self.assertRule(list(check_database(data, local=local)), "transition_local_not_final")
+        local["lastCompletedTransitionId"] = binding["transitionId"]
+        self.assertEqual(list(check_database(data, local=local)), [])
+        root["transition"] = None
+        self.assertEqual(list(check_database(data, local=local)), [])
+
+
+    def test_historical_statement_does_not_invent_amounts_or_context(self):
+        from integrity import historical_statement_errors
+
+        game_id, player = ident(937), ident(938)
+        raw = {"openingBalanceCents": 10, "closingBalanceCents": 15}
+        person = {**synthesize(DEFS["HistoricalParticipant"]), "playerId": player, "historicalBalances": raw,
+                  "netResultCents": 5, "totalContributionCents": 10, "finalValueCents": 15}
+        candidate = next(item for item in DEFS["ManualEvidenceV1"]["oneOf"]
+                         if item["properties"]["scope"]["const"] == "HISTORICAL_RESULT")
+        statement = {**synthesize(candidate), **raw, "gameId": game_id, "playerId": player, "confirmedNetCents": 5,
+                     "knownOpeningContributionCents": None, "knownRebuyContributionCents": None,
+                     "knownTotalContributionCents": 10, "knownFinalValueCents": 15, "knownRebuyCount": None}
+        snapshot = {"gameId": game_id, "participants": [person], "verification": {
+            "status": "VERIFIED", "reason": "Udokumentowane wyjaśnienie rozbieżności",
+            "evidenceItems": [{"kind": "MANUAL", "statement": statement}],
+        }}
+        self.assertEqual(list(historical_statement_errors(snapshot)), [])
+        snapshot["verification"]["reason"] = None
+        self.assertRule(list(historical_statement_errors(snapshot)), "historical_verification_without_discrepancy_explanation")
+        statement["knownFinalValueCents"] = 16
+        self.assertRule(list(historical_statement_errors(snapshot)), "historical_statement_known_amount")
+        statement["gameId"] = ident(939)
+        self.assertRule(list(historical_statement_errors(snapshot)), "historical_statement_scope")

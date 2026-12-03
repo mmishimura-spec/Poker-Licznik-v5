@@ -4,7 +4,7 @@ Baza `90842ae763d052ce08a8460b63e2f5b37ac60f9a` (`main`). Wersja końcowa to hea
 
 ## Kontynuacja FINAL-05-R1.2
 
-Sprawdzono wykonywalne ścieżki V0–V6 oraz utworzono indywidualną macierz DBI, NC-I i FC. 590 testów PASS. Pełna akceptacja V2–V6 pozostaje otwarta. Raport wskazuje granice rekonstrukcji audytu, CAS i zatwierdzonych skutków korekty oraz recovery. [Raport R1.2](71-final-05-r12-validation-report.md) · [Macierz R1.2](traceability/final-05-r1-invariant-coverage.json).
+Sprawdzono wykonywalne ścieżki V0–V6 oraz utworzono indywidualną macierz DBI, NC-I i FC. 596 testów PASS. Pełna akceptacja V2–V6 pozostaje otwarta. Raport wskazuje granice rekonstrukcji audytu, CAS i zatwierdzonych skutków korekty oraz recovery. [Raport R1.2](71-final-05-r12-validation-report.md) · [Macierz R1.2](traceability/final-05-r1-invariant-coverage.json).
 
 ## Kontynuacja FINAL-05-R1.1
 

@@ -120,7 +120,7 @@ class DomainTests(unittest.TestCase):
         control = synthesize(RECORDS["cashReconciliations"])
         count = {"kind": "TOTAL", "totalCents": 500}
         control.update(
-            sessionId=None, causeCode="CR01", reason="Błąd liczenia", resolutionType="RECOUNT", status="RESOLVED",
+            sessionId=None, trigger="MANUAL", causeCode="CR01", reason="Błąd liczenia", resolutionType="RECOUNT", status="RESOLVED",
             resolvedAt=TS, finalExpectedCashCents=1000, finalActualCashCents=1000, expectedCashCents=1000, actualCashCents=500,
             differenceCents=-500, count=count, observations=[{
                 "observationId": ident(301), "countedAt": TS, "count": count, "expectedCashCents": 1000,
@@ -133,6 +133,23 @@ class DomainTests(unittest.TestCase):
         control["observations"].append({"observationId": ident(302), "countedAt": TS,
             "count": {"kind": "TOTAL", "totalCents": 1000}, "expectedCashCents": 1000, "differenceCents": 0, "reason": None,
             "businessRevision": 1, "technicalRevision": 2, "dataGenerationId": control["dataGenerationId"]})
+        from test_continuation import event
+
+        root = data["metadata"][0]
+        root.update(technicalRevision=2, recoveryRevision=2)
+        for obs in control["observations"]:
+            row = event("CASH_COUNT_RECORDED", obs["technicalRevision"], {
+                "controlId": control["id"], "observationId": obs["observationId"],
+                "actualCashCents": obs["count"]["totalCents"], "differenceCents": obs["differenceCents"],
+            }, player=None)
+            row.update(businessRevision=obs["businessRevision"], dataGenerationId=obs["dataGenerationId"],
+                       databaseId=root["databaseId"], installationId=root["installationId"], sessionId=None,
+                       eventKey=f'cash-count-{obs["technicalRevision"]}')
+            data["auditEvents"].append(row)
         self.assertEqual(list(check_database(data, local=local)), [])
+        event_to_restore = data["auditEvents"].pop()
+        self.assertIn(("V6", "DBI-29", "count_commit_not_proven", "cashReconciliations", control["id"], ident(302)),
+                      list(check_database(data, local=local)))
+        data["auditEvents"].append(event_to_restore)
         control["causeCode"] = "CR10"
         self.assertIn(("V2", "cash_invalid_resolution", "cashReconciliations", 0), list(check_database(data, local=local)))

@@ -1,6 +1,6 @@
 """ROOT/LOCAL and backup projection contracts from documents 61, 58, 63 and 64."""
 
-from audit import REVISIONS
+from audit import REVISIONS, TRANSITIONS
 from schemas import DEFS, RECORDS, choice, obj, tagged
 
 CONTEXT = "installationId:U authorityEpoch:N environment:TEST|PROD"
@@ -90,3 +90,68 @@ def root_errors(root):
         # During M2 the known transitional source/target pair is checked elsewhere.
         if root["pendingMigrationId"] is None:
             yield "root_build_schema"
+
+
+def context_matches(record, context):
+    return all(record.get(key) == value for key, value in context.items())
+
+
+def transition_pair_errors(root, local):
+    """Check durable identities at main/local cut points (39)."""
+    context = local["context"]
+    main = root["transition"]
+    staged = local["transition"]
+    if main is None:
+        if staged is not None:
+            yield "transition_binding_conflict"
+        elif not context_matches(root, context):
+            yield "root_local_conflict"
+        return
+    binding = main["binding"]
+    if staged is not None and staged != binding:
+        yield "transition_binding_conflict"
+        return
+    if main["phase"] == "PREPARED":
+        if not context_matches(root, binding["from"]) or context != binding["from"]:
+            yield "transition_prepared_context"
+        return
+    if not context_matches(root, binding["to"]):
+        yield "transition_main_context"
+    if staged is not None and context != binding["from"]:
+        yield "transition_local_prepared_context"
+    if staged is None and (context != binding["to"] or local["lastCompletedTransitionId"] != binding["transitionId"]):
+        yield "transition_local_not_final"
+
+
+def local_bootstrap_errors(local):
+    binding = local["transition"]
+    context = local["context"]
+    if context["authorityStatus"] != "UNASSIGNED":
+        yield "assigned_local_without_root"
+    if binding is not None and (binding["kind"] not in {"INITIALIZE", "RESTORE"} or context != binding["from"]
+                                or binding["acceptedLocalRevision"] is None):
+        yield "bootstrap_transition_binding"
+
+
+def transition_receipt_errors(root, events):
+    transaction = root["transition"]
+    if transaction is None:
+        return
+    binding = transaction["binding"]
+    actions = {kind: main for kind, _, main, _ in TRANSITIONS}
+    candidates = [event for event in events if event.get("transitionIndexId") == binding["transitionId"]]
+    if transaction["phase"] == "PREPARED":
+        if candidates:
+            yield "transition_receipt_before_main"
+        return
+    if len(candidates) != 1 or candidates[0]["transitionIndexStage"] != "MAIN_COMMITTED":
+        yield "transition_main_receipt_required"
+        return
+    event = candidates[0]
+    receipt = event["receipt"]
+    if (event["payload"]["action"] != actions[binding["kind"]]
+        or any(receipt[key] != binding[key] for key in ("commandId", "commandKey", "commandHash"))
+        or receipt["requestInstallationId"] != binding["from"]["installationId"]
+        or receipt["requestGenerationId"] != binding["from"]["dataGenerationId"]
+        or receipt["committedGenerationId"] != binding["to"]["dataGenerationId"]):
+        yield "transition_main_receipt_binding"

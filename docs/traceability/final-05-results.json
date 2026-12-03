@@ -14120,6 +14120,10 @@
     },
     {
       "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_count_audits_bound_to_actual_observation_and_historical_ledger"
+    },
+    {
+      "status": "PASS",
       "test": "test_r12_integrity.IntegrityTests.test_draft_autosave_does_not_add_or_edit_bookings"
     },
     {
@@ -14136,11 +14140,31 @@
     },
     {
       "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_historical_statement_does_not_invent_amounts_or_context"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_historical_verification_preserves_raw_balances"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_initialization_history_cannot_be_a_live_schema_migration"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_local_and_main_agree_at_each_durable_transition_cut"
+    },
+    {
+      "status": "PASS",
       "test": "test_r12_integrity.IntegrityTests.test_no_second_chip_reversal_and_no_overissue"
     },
     {
       "status": "PASS",
       "test": "test_r12_integrity.IntegrityTests.test_operation_plan_digest_ignores_lifecycle_and_binds_financial_content"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r12_integrity.IntegrityTests.test_receipt_replays_recovery_required_as_historical_error"
     },
     {
       "status": "PASS",
@@ -14894,7 +14918,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 590
+    "PASS": 596
   },
   "versionGates": {
     "AuditEventV1": {

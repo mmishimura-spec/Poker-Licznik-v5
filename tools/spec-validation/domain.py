@@ -7,8 +7,9 @@ import unicodedata
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from audit import receipt_errors
-from audit_relations import audit_relation_errors
-from authority import local_errors, root_errors
+from audit_relations import audit_relation_errors, retained_count_errors
+from authority import (local_bootstrap_errors, local_errors, root_errors, transition_pair_errors,
+                       transition_receipt_errors)
 from capacity import limit_errors, measure
 from coins import stock_errors
 from controls import cash_control_errors, chip_control_errors
@@ -76,6 +77,22 @@ def check_per_record(table, row, ps):
             yield "DBI-21"
         if not previous and row["previousRevisionId"] is None and row["revisionNumber"] != 1:
             yield "DBI-21"
+        if data["origin"] == "HISTORICAL" and row["revisionType"] != "HISTORICAL":
+            yield "historical_revision_type"
+        if data["origin"] == "OPERATIONAL" and row["revisionType"] != ("INITIAL" if row["revisionNumber"] == 1 else "CORRECTION"):
+            yield "operational_revision_type"
+        if previous and previous["snapshot"]["origin"] == data["origin"]:
+            original = previous["snapshot"]
+            if data["origin"] == "HISTORICAL":
+                prior_balances = {item["playerId"]: item["historicalBalances"] for item in original["participants"]}
+                current_balances = {item["playerId"]: item["historicalBalances"] for item in data["participants"]}
+                if prior_balances != current_balances:
+                    yield "historical_balances_changed"
+            else:
+                if {item["playerId"] for item in data["participants"]} != {item["playerId"] for item in original["participants"]}:
+                    yield "correction_participants_changed"
+                if data["chipSet"] != original["chipSet"]:
+                    yield "correction_chip_set_changed"
         yield from snapshot_projection_errors(data)
         projection = {**data, **{key: sorted(data[key]) for key in ("ledgerTransactionIds", "chipMovementIds")}}
         if row["snapshotHash"] != domain_hash("GAME_SNAPSHOT", projection):
@@ -122,6 +139,13 @@ def check_per_record(table, row, ps):
             yield "setting_last_write"
     elif table == "metadata":
         yield from root_errors(row)
+    elif table == "migrationHistory":
+        if row["migrationType"] == "INITIALIZATION":
+            if gate_error("RootRecord", {"schemaVersion": row["toSchemaVersion"]}):
+                yield "historical_initialization_version"
+            game = ps["games"].get(row["historicalGameId"])
+            if game and game["origin"] != "HISTORICAL":
+                yield "historical_initialization_game"
     elif table == "auditEvents":
         yield from receipt_errors(row, ps["auditEvents"])
         pay = row["payload"]
@@ -274,6 +298,7 @@ REFERENCES = {
     "chipMovements": {"playerId": "players", "transactionId": "ledgerTransactions", "reversalOf": "chipMovements", "operationIntentId": "operationIntents", "chipSetVersionId": "chipSets"},
     "chipSets": {"previousVersionId": "chipSets"},
     "metadata": {"activeGameId": "games", "activeOperationIntentId": "operationIntents", "pendingMigrationId": "migrationHistory"},
+    "migrationHistory": {"historicalGameId": "games"},
     "operationIntents": {"playerId": "players", "committedTransactionIds": "ledgerTransactions", "committedMovementIds": "chipMovements"},
     "cashReconciliations": {"operationIntentIds": "operationIntents", "resolutionTransactionIds": "ledgerTransactions"},
     "chipInventories": {"chipSetVersionId": "chipSets", "operationIntentIds": "operationIntents", "movementIds": "chipMovements"},
@@ -431,6 +456,8 @@ def check_database(data, *, snapshot=False, local=None):
         yield ("V4", error)
     for error in stock_errors(data["chipMovements"], idx["chipMovements"]):
         yield ("V4", *error)
+    for error in retained_count_errors(data, idx):
+        yield ("V6", *error)
     for error in retained_settlement_errors(data, idx):
         yield ("V6", *error)
     for error in stored_funding_errors(data, idx):
@@ -441,15 +468,20 @@ def check_database(data, *, snapshot=False, local=None):
         if not snapshot and local is not None:
             if not validator("InstallationAuthorityRecordV1").is_valid(local):
                 yield ("V1", "local_structure")
-            elif local["transition"] is None and local["context"]["authorityStatus"] != "UNASSIGNED":
-                yield ("V6", "DBI-01", "assigned_local_without_root")
             else:
                 for error in local_errors(local):
                     yield ("V5", error)
+                for error in local_bootstrap_errors(local):
+                    yield ("V6", "DBI-01", error)
         return
     root = data["metadata"][0]
     if gate_error("RootRecord", root):
         yield ("V1", "unknown_schema")
+    pending = idx["migrationHistory"].get(root["pendingMigrationId"])
+    if pending and (pending["migrationType"] != "SCHEMA" or pending["status"] not in {"STARTED", "COMMITTED"}):
+        yield ("V6", "invalid_pending_migration")
+    for error in transition_receipt_errors(root, data["auditEvents"]):
+        yield ("V6", error)
     for error in audit_continuity_errors(data["auditEvents"], root):
         yield ("V6", *error)
     accounts = data["accounts"]
@@ -536,15 +568,8 @@ def check_database(data, *, snapshot=False, local=None):
         else:
             for error in local_errors(local):
                 yield ("V5", error)
-            context = local["context"]
-            if root["transition"] is None and local["transition"] is None:
-                if any(root.get(field) != context[field] for field in context):
-                    yield ("V5", "root_local_conflict")
-            else:
-                pending = root["transition"]
-                if pending is None or (local["transition"] is not None and local["transition"] != pending["binding"]):
-                    yield ("V5", "transition_binding_conflict")
-
+            for error in transition_pair_errors(root, local):
+                yield ("V5", error)
 
 def check_snapshot(snapshot, supported_schema_versions, environment):
     if not validator("HomeSnapshotV1").is_valid(snapshot):
