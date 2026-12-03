@@ -1,5 +1,7 @@
 # ARCH-SIMPLIFY-03 — konsolidacja architektury
 
+**Aktualizacja DEC-566–572.** Tabela kopii i liczności poniżej dokumentują wynik ARCH-SIMPLIFY-03. Bieżące 3+1+2, warunki eksportu i zachowany DEC-565 opisuje [kontrakt 30](30-home-backup-and-restore.md). [05B](81b-arch-simplify-05b-validation-simplification.md) określa aktywne bramy, scenariusze i pojemność.
+
 Baza `d24057c178ef18773df720963e0d74482896e2ee` na PR #1. Decyzje DEC-559–564 B skonsolidowano z zakresu podanego przez właściciela w zleceniu ARCH-SIMPLIFY-03. Tekst ostatecznej DEC-560 pochodzi z tabeli tego zlecenia. Publiczny `main`, gałąź i dyskusja PR przed pracą nie zawierały osobnego zapisu tych sześciu decyzji. Rejestr opisuje zatwierdzony zakres, zachowując tekst wszystkich wcześniejszych decyzji. **R1.4E PAUSED · B06 OPEN · FINAL-05 OPEN · G1 BLOCKED.** [Rejestr](09-project-decisions.md) · [Macierz maszynowa](traceability/arch-simplify-03-results.json).
 
 ## Backup operacyjny

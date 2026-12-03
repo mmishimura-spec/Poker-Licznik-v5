@@ -1,6 +1,6 @@
 # 30 — Home Edition: kopia operacyjna i import
 
-Obowiązują DEC-559–565 B w zakresie opisanym w [ARCH-SIMPLIFY-03](77-arch-simplify-03.md). Poprzedni tekst z DEC-449–461 pozostaje pod `d24057c`. **FINAL-05 OPEN, G1 BLOCKED.**
+Obowiązują DEC-559–565 w zakresie utrzymanym przez DEC-572. Niniejsza tabela zawiera obowiązującą zmianę retencji i eksportu względem [ARCH-SIMPLIFY-03](77-arch-simplify-03.md). Poprzedni tekst z DEC-449–461 pozostaje pod `d24057c`. **FINAL-05 OPEN, G1 BLOCKED.**
 
 ## 1. Format i bezpieczeństwo
 
@@ -16,24 +16,26 @@ Serializacja i hash poza transakcją. Readback sprawdza zamrożony plik. Przy u�
 
 ## 3. Ostateczna polityka DEC-560
 
-| Zdarzenie | Lokalny | Zewnętrzny |
-|---|---|---|
-| Przygotowanie gry | Nie | Nie |
-| Rozpoczęcie gry | Automatyczny | Zalecany |
-| Rebuy | Automatyczny | Nie |
-| Wypłata | Automatyczny | Nie |
-| Zmiana rezerwy | Automatyczny | Nie |
-| Wymiana żetonów | Automatyczny | Nie |
-| Rozliczenie gry | Automatyczny | Obowiązkowy |
-| Anulowanie | Nie | Nie |
-| Anulowanie ze zwrotem środków | Automatyczny | Nie |
-| Korekta finansowa | Automatyczny | Zalecany |
-| Przed migracją | Obowiązkowy | Obowiązkowy |
-| Przed transferem | Obowiązkowy | Obowiązkowy |
+Tabela uwzględnia DEC-572. `AUTO` oznacza wykonanie po zatwierdzonym skutku i osiągnięciu stabilności. `REQUIRED` przed migracją i transferem oznacza warunek wejścia. Obowiązek zewnętrzny przy rozliczeniu powstaje po commicie i podlega DEC-565. `RECOMMENDED` oznacza zalecenie poza przebiegiem gry, a `NONE` brak wyzwolenia z tego zdarzenia.
 
-Automat uruchamia się po rzeczywistym zatwierdzeniu odpowiedniego skutku i osiągnięciu stabilności. Zdarzenie rozpoznaje się po istniejącym zatwierdzonym skutku, nie po samym kliknięciu, receipt retry ani po nazwie typu pojedynczej pozycji. Zmiana rezerwy nie ustanawia nowego polecenia. Współwystępujące skutki tego samego commita mogą korzystać z jednego stabilnego obrazu. Zalecenie zewnętrzne jest informacją dostępną poza przebiegiem gry, bez timera, przypomnień i dodatkowego okna podczas gry. Obowiązek zewnętrzny po rozliczeniu trwa, dopóki rzeczywista kopia nie przejdzie readback. **Niepowodzenie kopii nie wycofuje zatwierdzonego skutku finansowego.** Przed migracją lub transferem brak jednej z dwóch bieżących kopii blokuje rozpoczęcie odpowiedniej operacji. Ręczna kopia stabilnego punktu i wymagania ochrony bieżącej gałęzi przed importem pozostają według [44](44-p1-staged-receipts-and-validation.md) i [61](61-final-02-root-history-and-backup-contracts.md).
+| Zdarzenie | Lokalna operacyjna | Lokalna końcowa | Zewnętrzna |
+|---|---|---|---|
+| Przygotowanie gry | NONE | NONE | NONE |
+| Rozpoczęcie gry | AUTO | NONE | NONE |
+| Rebuy | AUTO | NONE | NONE |
+| Wypłata | AUTO | NONE | NONE |
+| Zmiana rezerwy | AUTO | NONE | NONE |
+| Wymiana żetonów | AUTO | NONE | NONE |
+| Rozliczenie gry | AUTO | AUTO | REQUIRED |
+| Anulowanie | NONE | NONE | NONE |
+| Anulowanie ze zwrotem środków | AUTO | NONE | NONE |
+| Korekta finansowa | AUTO | NONE | RECOMMENDED |
+| Przed migracją | REQUIRED | NONE | REQUIRED |
+| Przed transferem | REQUIRED | NONE | REQUIRED |
 
-Klasyfikacja po commicie korzysta z rzeczywistych skutków. Zmiana rezerwy oznacza zmianę netto przypisaną do konta. Przeniesienie środków do rezerwy wyłącznie w ramach zwykłego anulowania zachowuje wiersz NONE. Anulowanie ze zwrotem oznacza rzeczywisty wypływ CASH powiązany z udokumentowanym REFUND. Zmiana metadanych bez księgowań nie jest korektą finansową. Jeden commit z kilkoma przesłankami wystarcza do jednego stabilnego obrazu lokalnego. Ponowny odczyt receipt nie jest przesłanką do nowej kopii. [Dowody 04A](78-arch-simplify-04a.md).
+Automat uruchamia się po rzeczywistym zatwierdzeniu odpowiedniego skutku i osiągnięciu stabilności. Zdarzenie rozpoznaje się po istniejącym zatwierdzonym skutku, nie po samym kliknięciu, receipt retry ani po nazwie typu pojedynczej pozycji. Zmiana rezerwy nie ustanawia nowego polecenia. Współwystępujące skutki tego samego commita mogą korzystać z jednego stabilnego obrazu. Po rozliczeniu rotowana kopia i niezależna końcowa zachowują odrębne miejsca retencji. Rutynowy eksport zewnętrzny następuje wyłącznie po rozliczeniu. Zalecenie po korekcie finansowej i aktualna kopia przed migracją lub transferem wynikają z odrębnych wierszy. Zalecenie zewnętrzne jest informacją dostępną poza przebiegiem gry, bez timera, przypomnień i dodatkowego okna podczas gry. Obowiązek zewnętrzny po rozliczeniu trwa, dopóki rzeczywista kopia nie przejdzie readback. **Niepowodzenie kopii nie wycofuje zatwierdzonego skutku finansowego.** Przed migracją lub transferem brak jednej z dwóch bieżących kopii blokuje rozpoczęcie odpowiedniej operacji. Ręczna lokalna kopia stabilnego punktu oraz odrębne wymagania ochrony bieżącej gałęzi przed importem pozostają według [44](44-p1-staged-receipts-and-validation.md) i [61](61-final-02-root-history-and-backup-contracts.md).
+
+Klasyfikacja po commicie korzysta z rzeczywistych skutków. Zmiana rezerwy oznacza zmianę netto przypisaną do konta. Przeniesienie środków do rezerwy wyłącznie w ramach zwykłego anulowania zachowuje wiersz NONE. Anulowanie ze zwrotem oznacza rzeczywisty wypływ CASH powiązany z udokumentowanym REFUND. Zmiana metadanych bez księgowań nie jest korektą finansową. Jeden commit z kilkoma przesłankami wystarcza do przygotowania jednego stabilnego obrazu bez mnożenia kopii w obrębie tego samego miejsca retencji. Ponowny odczyt receipt nie jest przesłanką do nowej kopii. [Dowody 04A](78-arch-simplify-04a.md).
 
 ### Obowiązek po rozliczeniu (DEC-565 B)
 
@@ -45,7 +47,9 @@ Kopia, która pokrywa rozliczenie, może być starsza od bieżącego obrazu. Prz
 
 ## 4. Retencja i pojemność
 
-Pięć poprawnych lokalnych kopii i pięć poprawnych zewnętrznych. Operator utrzymuje pliki zewnętrzne. Nie usuwać starszej lokalnej kopii przed trwałym zapisem i ponownym odczytem nowej. EXPORTED nie ustanawia VERIFIED. Awaria zapisu, ponownego odczytu lub rotacji zachowuje wcześniejszy poprawny punkt odzysku i jego historię. Limity to 256 MiB pliku i payloadu, 2 MiB rekordu, 5 mln rekordów i głębokość 32 dla każdego parsowanego JSON. Preflight mierzy faktyczny UTF-8 i escaping, pełne obrazy lokalnego recovery, terminalną rezerwę, staging i chwilowe pięć plus jeden plik przed rotacją. Brak miejsca lub nieznany obraz blokują nowe zobowiązanie zgodnie z DEC-547, bez obcinania dowodów. [Cykl artefaktu](63-final-03-technical-process-contracts.md).
+Zachować do trzech zweryfikowanych lokalnych kopii operacyjnych, jedną niezależną lokalną kopię ostatniej rozliczonej gry oraz do dwóch zweryfikowanych kopii zewnętrznych. Wszystkie są pełnymi obrazami JSON NONE + SHA-256. Kopia końcowa pozostaje poza rotacją operacyjną. Zastępuje ją pełna poprawna kopia następnego rozliczenia po osiągnięciu stabilności, trwałym zapisie i skutecznym ponownym odczycie. Jeżeli weryfikacja nowej kopii zawiedzie, zachować dotychczasowy poprawny punkt tej klasy. `EXPORTED` nie ustanawia `VERIFIED`. Operator utrzymuje odrębne pliki zewnętrzne. Bez harmonogramów, przypomnień i konfiguracji retencji.
+
+Limity to 256 MiB pliku i payloadu, 2 MiB rekordu, 5 mln rekordów i głębokość 32 dla każdego parsowanego JSON. Preflight mierzy faktyczny UTF-8 i escaping, przestrzeń zajętą przez jednocześnie zachowane kopie i kandydatów, staging oraz konserwatywną rezerwę na zakończenie lub recovery. Przed przyjęciem nowego fizycznego zobowiązania sprawdzić dostępność. Przy braku miejsca albo nieznanej granicy odmówić nowego zobowiązania, zachować poprzednią bazę i kopie oraz możliwość bezpiecznego zakończenia lub recovery już przyjętej operacji. DEC-568 przenosi odbiór pojemności na trzy scenariusze i CAP-01–06. [Scenariusze pojemności](81b-arch-simplify-05b-validation-simplification.md#pojemność-cap-0106) · [Cykl artefaktu](63-final-03-technical-process-contracts.md).
 
 ## 5. Wspólny koordynator importu
 

@@ -827,3 +827,28 @@ Poniższe wpisy są konsolidacyjną redakcją zatwierdzonych wariantów B przeka
 
 ## DEC-565 — Zaległy backup a rozpoczęcie następnej gry — zatwierdzone 2026-12-03
 - DEC-565: Wariant B. Brak obowiązkowej zweryfikowanej kopii zewnętrznej po rozliczeniu gry nie blokuje rozpoczęcia następnej gry. Obowiązek wykonania kopii pozostaje trwały również po restarcie i jest widoczny poza rozgrywką, bez przypomnień czasowych ani dodatkowej interakcji podczas gry. Zachować wszystkie dotychczasowe kontrole finansowe i fizyczne oraz obowiązkowe bramy aktualnych kopii przed migracją i transferem. Niepowodzenie backupu nie wycofuje zatwierdzonego rozliczenia. Zachować DEC-560. Formalne zamknięcie A04A-NEXT-GAME wymaga aktualizacji kontraktów i dowodów testowych.
+
+## ARCH-SIMPLIFY-05B — zatwierdzenie właściciela 2026-12-03
+
+DEC-566–572 są APPROVED. Źródłem zatwierdzenia jest zlecenie właściciela ARCH-SIMPLIFY-05B. [Konsolidacja i katalog](81b-arch-simplify-05b-validation-simplification.md).
+
+### DEC-566 — Walidacja proporcjonalna do ryzyka
+- DEC-566: Przyjąć 30 nadrzędnych scenariuszy odbiorowych: finanse i rozliczenia 8, integralność i recovery 6, backup 4, restore 3, transfer 2, EMERGENCY 2, pojemność 3, PWA i aktualizacje 2. Scenariusze mogą zawierać wiele asercji i wariantów. Liczba 30 nie ogranicza testów jednostkowych, integracyjnych ani koniecznych prób bezpieczeństwa.
+
+### DEC-567 — Bramy gotowości
+- DEC-567: G1 oznacza IMPLEMENTATION READY i wymaga rozstrzygnięcia krytycznych reguł biznesowych, spójnych kontraktów, poprawnej matematyki finansowej, określonych mechanizmów atomowości, idempotencji i recovery oraz planu testów. G2 oznacza PRODUCTION READY. Dowody zależne od techniki wykonać podczas implementacji i przed G2. Osobna zgoda właściciela jest wymagana na rozpoczęcie implementacji i na publikację produkcyjną.
+
+### DEC-568 — Pojemność
+- DEC-568: Zachować CAP-01–06: kontrolę dostępnej przestrzeni, konserwatywną rezerwę bezpieczeństwa, obsługę błędów zapisu, ochronę bazy i kopii, wznowienie recovery i walidację na rzeczywistym urządzeniu. Zastąpić wymóg pełnego formalnego dowodu 59 etykiet trzema scenariuszami: 480 gier z reprezentatywnymi długimi grami i wieloma rebuy, brak miejsca przy operacji finansowej oraz brak miejsca podczas backupu lub restore ze wspólnym mechanizmem transferu. Zachować limity formatu, kontrolę przed fizycznym zobowiązaniem oraz bezpieczne zakończenie lub recovery już przyjętych operacji. Bez limitu liczby gier lub rebuy.
+
+### DEC-569 — Rzeczywista technologia
+- DEC-569: Wykonać próby rzeczywistej aplikacji, IndexedDB, Dexie, Web Locks, Service Worker i magazynu plików. Priorytet ma docelowe urządzenie użytkownika. Pozostałe platformy wymagają prób przed objęciem ich oficjalnym wsparciem. Bez deklarowania wsparcia dla niezweryfikowanych platform.
+
+### DEC-570 — Zachowanie dowodów
+- DEC-570: Zachować wszystkie dotychczasowe 735 testów modelowych, ich historię i wyniki. Zakończyć systematyczną rozbudowę formalnych modeli. Można współdzielić dowody dla powiązanych decyzji i wymagań z zachowaniem identyfikowalności indywidualnych decyzji. Nie wymagać pełnego przebiegu po każdej zmianie dokumentacji. Testy sprzeczne z nowymi zatwierdzonymi kontraktami aktualizować jawnie z uzasadnieniem i zachowaniem historii.
+
+### DEC-571 — Zamrożenie zakresu i konsolidacja
+- DEC-571: Zamrozić zakres funkcjonalny. Nowe decyzje dopuszczać wyłącznie w przypadku rzeczywistej sprzeczności, krytycznego ryzyka lub blokera implementacji. Pozostałe przygotowanie ograniczyć do ARCH-SIMPLIFY-05B i ARCH-SIMPLIFY-05C. Niezbędny zakres 05D i RBV-01–03 ująć w jednym zadaniu 05C.
+
+### DEC-572 — Backup 3+1+2
+- DEC-572: Zachować trzy rotowane lokalne kopie operacyjne, jedną niezależną lokalną kopię ostatniej rozliczonej gry poza rotacją operacyjną i dwie zewnętrzne. Każda zawiera pełny obraz bazy w JSON NONE z SHA-256. Poprawną kopię zastępować dopiero po trwałym zapisie i weryfikacji nowej. Rutynowy eksport zewnętrzny wyłącznie po rozliczeniu, z zachowanym zaleceniem po korekcie finansowej i obowiązkiem aktualnych kopii przed migracją lub transferem. Bez harmonogramów, przypomnień i konfiguracji retencji. Zachować DEC-565 i wszystkie blokady finansowe. Stosować tabelę DEC-560 po zmianie DEC-572 opisaną w dokumencie 30.

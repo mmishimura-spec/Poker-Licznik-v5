@@ -1,4 +1,6 @@
 # 63 — FINAL-03-CLOSE: pliki, migracja, aktualizacja i rollback
+
+**ARCH-SIMPLIFY-05B.** Aktualna retencja i tabela backupu według DEC-572 są w 30. Starsze liczności rotacji w tym dokumencie pozostają historyczne. Kolejność trwałego zapisu, ponownego odczytu i ochrony poprzedniego artefaktu pozostaje obowiązująca. [Zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md).
 2026-12-02; baza 7f705a905f01258cbc7aa7a1a1e8d9f0a60474b7. Wyłącznie specyfikacja. DEC-525–550 zatwierdzone. 62 — macierz 56 poleceń, 60/61 — ścisłe typy z niniejszymi deltami. Żadna operacja nie zostaje rozszerzona na nowy stan gry. Nie dodawać tabel, poleceń, akcji audytu, kodów błędów ani testów. G1 BLOCKED.
 
 ## 1. Backup — tożsamość i rzeczywiste etapy

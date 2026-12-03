@@ -1,5 +1,7 @@
 # P1 — rewizje, blokady i pojemność
 
+**ARCH-SIMPLIFY-05B.** DEC-568 utrzymuje preflight, rezerwę i CAS. Pełny formalny dowód 59 etykiet zastępują CAP-01–06 i trzy scenariusze. Aktualna retencja według DEC-572 jest w 30. [Zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md).
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 Status: szczegółowa propozycja wykonawcza DEC-455,496–498,504,518; bez kodu. GAP002/011 pozostają OPEN do kontroli kompletności.
 ## Rewizje

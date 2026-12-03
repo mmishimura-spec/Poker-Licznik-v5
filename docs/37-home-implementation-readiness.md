@@ -1,13 +1,22 @@
 # 37 — Gotowość Home Edition
-DEC-512–518 zatwierdzone. G1 BLOCKED. Bez implementacji.
-## G1
-Kompletne reguły biznesowe i kontrakty, 19 tabel, macierz rewizji, protokół blokad i pojemności, pełne mapowanie aktywnych wymagań/testów (DEC511), krytyczne kryteria odbioru, audyt spójności i plan Codex. Krytyczne oczekiwania finansowe/recovery niezależnie przed odpowiednim kodem; pozostałe fixtures, wektory i PCG32 etapowo TEST. Szczegółowa kontrola semantyczna modułowa do końca TEST. Osobna zgoda właściciela na kod.
-## GAP
-A: 001,002,007,008,009,010,011. B: 003,004,005,006,013,014. C: 012; TEST hosting przed testami zdalnymi. P1:001/002/011; P2:007/008; P3:009; P4:010. Wszystkie pozostają OPEN.
-## Realizacja
-Szkielet/CI → kontrakty → IndexedDB/CAS → finanse/gracze/żetony → solver/stany/recovery → rozliczenia/korekty → backup/transfer → statystyki/UI/PWA → integracja. Testy i audyt transakcyjny od pierwszego odpowiedniego modułu. Małe pakiety, niezależna kontrola i akceptacja.
-## PROD
-596 aktywnych ID +28 wariantów, niezależne oracle, 95% linii krytycznych domen, wszystkie krytyczne gałęzie, fizyczne iPadOS/iOS/Android, zero Critical/High, niezależny audyt, G2–G5 i osobna zgoda. Bez redukcji kryteriów.
+
+Obowiązują DEC-566–572. **G1 BLOCKED.** [Katalog 30 scenariuszy i zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md) · [Końcowe zadanie 05C](../tasks/ARCH-SIMPLIFY-05C.md)
+
+## G1 — IMPLEMENTATION READY
+
+Wymaga rozstrzygniętych krytycznych reguł biznesowych, spójnych kontraktów i poprawnej matematyki finansowej. Określić atomowość, idempotencję, CAS i authority, źródła trwałych dowodów, warunki recovery i preflight, niedopuszczalne ścieżki oraz bezpieczne zakończenie przyjętego zobowiązania. Przygotować plan implementacji i 30 scenariuszy z niezależnymi oczekiwaniami krytycznymi. Przed kodem wymagana jest osobna zgoda właściciela, nawet po spełnieniu G1. Za rozstrzygnięcie nie wystarcza sam plan późniejszego testu.
+
+## G2 — PRODUCTION READY
+
+Wykonać 30 nadrzędnych scenariuszy z wariantami, asercjami i dodatkowymi testami odpowiednimi do ryzyka. Zachować niezależne oracle i audyt, regresje v4, minimum 95% linii krytycznych domen, wszystkie krytyczne gałęzie i zero Critical/High. Dowody rzeczywistej aplikacji obejmują IndexedDB, Dexie, Web Locks, Service Worker i magazyn plików. Priorytet ma docelowe urządzenie użytkownika. Pozostałe platformy można objąć deklaracją wsparcia po osobnych próbach. Przed publikacją potrzebna jest osobna zgoda właściciela.
+
+## GAP i realizacja
+
+Statusy 14 GAP pozostają w rejestrze. Macierz 05B odróżnia ich pozostałe warunki G1 od dowodów wykonywanych podczas implementacji i w G2. Katalog wcześniejszych modeli, wyniki i etykiety pozostają w historii. [Rejestr GAP](traceability/gaps.json) · [Macierz 05B](traceability/arch-simplify-05b-results.json)
+
+## Historyczne przeglądy gotowości
+
+Poniższe wpisy dokumentują wcześniejsze pakiety i bramy. Aktualny podział G1/G2 opisano wyżej.
 
 Kontrola P1 z 2026-12-02: DEC-525–530 zatwierdzone; GAP-001/002/011 pozostają OPEN z przyczyn kompletności kontraktów opisanych w [42](42-p1-write-safety.md), nie z powodu braku zgody na te decyzje.
 

@@ -1,0 +1,1218 @@
+{
+  "scope": "ARCH-SIMPLIFY-05B",
+  "formatVersion": 1,
+  "baseCommit": "7299f5f600e22e25dfdf42b711fa51ac5d09f4af",
+  "mainAtStart": "f450589e38cded0d6207e018f398998b6d8537fc",
+  "mainOnlyCommits": 0,
+  "prOnlyCommits": 23,
+  "priorRiskAssessment": "docs/traceability/arch-simplify-05a-results.json",
+  "report": "docs/81b-arch-simplify-05b-validation-simplification.md",
+  "nextTask": "tasks/ARCH-SIMPLIFY-05C.md",
+  "approvals": [
+    {
+      "id": "DEC-566",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-567",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-568",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-569",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-570",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-571",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md"
+    },
+    {
+      "id": "DEC-572",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md"
+    }
+  ],
+  "gates": {
+    "G1": {
+      "title": "IMPLEMENTATION READY",
+      "status": "BLOCKED",
+      "requiresOwnerConsentForImplementation": true
+    },
+    "G2": {
+      "title": "PRODUCTION READY",
+      "status": "NOT_EVALUATED",
+      "requiresOwnerConsentForPublication": true
+    }
+  },
+  "catalogCounts": {
+    "FINANSE": 8,
+    "INTEGRALNOŚĆ_RECOVERY": 6,
+    "BACKUP": 4,
+    "RESTORE": 3,
+    "TRANSFER": 2,
+    "EMERGENCY": 2,
+    "POJEMNOŚĆ": 3,
+    "PWA": 2
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "group": "FINANSE",
+      "title": "Rozpoczęcie gry i buy-in",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-546",
+        "DEC-560",
+        "DEC-572"
+      ],
+      "contracts": [
+        "docs/13-financial-ledger-specification.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/30-home-backup-and-restore.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/final-05-r1-invariant-coverage.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_r13_finance.FinanceTests.test_booked_funding_has_actual_pool_credit_cash_gross_and_issue",
+        "scope": "PARTIAL"
+      },
+      "expected": "Zatwierdzony skład, plan i dodatnie wpłaty; jeden skutek, zgodne CASH/rezerwa/pula/kolory, po starcie automatyczny lokalny backup bez zewnętrznego zalecenia.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S02",
+      "group": "FINANSE",
+      "title": "Wielokrotne rebuy",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-546",
+        "DEC-556",
+        "DEC-560"
+      ],
+      "contracts": [
+        "docs/13-financial-ledger-specification.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04a-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04a.PolicyTests.test_complete_rebuy_and_exchange_images_supply_committed_effects",
+        "scope": "PARTIAL"
+      },
+      "expected": "Oddzielne finansowania, brak powtórnego zapisu po retry i brak arbitralnego limitu rebuy; historia rośnie i pozostaje rozliczalna.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S03",
+      "group": "FINANSE",
+      "title": "Finansowanie z rezerwy",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-051",
+        "DEC-554",
+        "DEC-562"
+      ],
+      "contracts": [
+        "docs/13-financial-ledger-specification.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/final-05-r1-invariant-coverage.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_r13_finance.FinanceTests.test_same_cash_with_wrong_funding_or_reserve_owner_fails",
+        "scope": "PARTIAL"
+      },
+      "expected": "Prawidłowy właściciel, rozliczenie dokładnej kwoty, odmowa o 1 gr powyżej rezerwy i przy nierozstrzygniętym przypisaniu.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S04",
+      "group": "FINANSE",
+      "title": "Wypłata i zwrot",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-004",
+        "DEC-005",
+        "DEC-554"
+      ],
+      "contracts": [
+        "docs/13-financial-ledger-specification.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04a-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04a.PolicyTests.test_refund_requires_cash_out_linked_to_the_refund_closure",
+        "scope": "PARTIAL"
+      },
+      "expected": "Wypłata tylko przy dopuszczalnym stanie i rezerwie, REFUND/KEEP rozłączne, brak podwójnego fizycznego wypływu.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S05",
+      "group": "FINANSE",
+      "title": "Wymiana żetonów",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-111",
+        "DEC-534",
+        "DEC-558"
+      ],
+      "contracts": [
+        "docs/13-financial-ledger-specification.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c2-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c2.StandardTests.test_dec558_two_documented_exchange_boundaries",
+        "scope": "PARTIAL"
+      },
+      "expected": "Wartość i każdy kolor zgodne; przy recovery trwałe granice rzeczywistych wymian, odmowa dopasowania wyłącznie do sumy.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S06",
+      "group": "FINANSE",
+      "title": "Rozliczenie gry",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-111",
+        "DEC-534",
+        "DEC-565",
+        "DEC-572"
+      ],
+      "contracts": [
+        "docs/13-financial-ledger-specification.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/30-home-backup-and-restore.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/final-05-r1-invariant-coverage.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_r13_finance.FinanceTests.test_settlement_reserve_split_and_exact_colours",
+        "scope": "PARTIAL"
+      },
+      "expected": "Dokładne zobowiązania indywidualne i pula zero, zwrot właściwych kolorów, atomowy skutek, osobne lokalne miejsca kopii i obowiązek zewnętrzny.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S07",
+      "group": "FINANSE",
+      "title": "Anulowanie gry",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-143",
+        "DEC-554",
+        "DEC-560"
+      ],
+      "contracts": [
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/30-home-backup-and-restore.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c2-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c2.StandardTests.test_terminal_funding_closures_survive_without_second_cancellation",
+        "scope": "PARTIAL"
+      },
+      "expected": "Zwykłe i ze zwrotem, dokładne zamknięcia, brak drugiego zwrotu, zarejestrowany stabilny efekt uruchamia backup tylko w przewidzianej gałęzi.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S08",
+      "group": "FINANSE",
+      "title": "Korekta rozliczenia",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-540",
+        "DEC-554",
+        "DEC-562",
+        "DEC-572"
+      ],
+      "contracts": [
+        "docs/13-financial-ledger-specification.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/30-home-backup-and-restore.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/final-05-r1-invariant-coverage.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_r13_finance.FinanceTests.test_record_correction_reverses_prior_payout_and_validates_replacement",
+        "scope": "PARTIAL"
+      },
+      "expected": "Legalna korekta istniejącego zapisu, zachowane poprzednie rekordy, odwrócenie i poprawny nowy wynik. Finansowa korekta zaleca eksport.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S09",
+      "group": "INTEGRALNOŚĆ_RECOVERY",
+      "title": "Przerwanie przed zatwierdzeniem operacji",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-525",
+        "DEC-528",
+        "DEC-556"
+      ],
+      "contracts": [
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/final-05-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_atomicity.AtomicityTests.test_fault_before_prepare_cannot_create_physical_effect",
+        "scope": "PARTIAL"
+      },
+      "expected": "Brak przygotowanego i zatwierdzonego skutku nie upoważnia do fizycznego działania; częściowa transakcja nie pozostawia wpisów.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S10",
+      "group": "INTEGRALNOŚĆ_RECOVERY",
+      "title": "Przerwanie po fizycznym skutku",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-532",
+        "DEC-535",
+        "DEC-556"
+      ],
+      "contracts": [
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/final-05-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_atomicity.AtomicityTests.test_after_physical_effect_before_confirmation_no_ledger_no_replay",
+        "scope": "PARTIAL"
+      },
+      "expected": "Trwały intent, efekty FULL/PARTIAL/NONE/UNKNOWN ze śladem i bez automatycznego powtórzenia. Obowiązkowa odmowa przy niepewności.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S11",
+      "group": "INTEGRALNOŚĆ_RECOVERY",
+      "title": "Ponowienie zatwierdzonej operacji",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-525",
+        "DEC-528",
+        "DEC-536"
+      ],
+      "contracts": [
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/final-05-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_atomicity.AtomicityTests.test_commit_reply_loss_replays_without_duplicate_physical_or_financial_effects",
+        "scope": "PARTIAL"
+      },
+      "expected": "Identyczny receipt i jeden skutek; sprzeczna treść, nieaktualna generacja lub nieaktualne uprawnienia odmawiają.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S12",
+      "group": "INTEGRALNOŚĆ_RECOVERY",
+      "title": "Restart aplikacji",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-556",
+        "DEC-560",
+        "DEC-565"
+      ],
+      "contracts": [
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/30-home-backup-and-restore.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04a-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04a.PolicyTests.test_after_commit_restarts_before_backup",
+        "scope": "PARTIAL"
+      },
+      "expected": "Ponowny odczyt trwałych intencji, bram, zobowiązań i oczekującej kopii, bez resetu i podwójnego skutku.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S13",
+      "group": "INTEGRALNOŚĆ_RECOVERY",
+      "title": "Konflikt dwóch kart",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-496",
+        "DEC-529",
+        "DEC-569"
+      ],
+      "contracts": [
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/39-p1-revisions-locks-capacity.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/final-05-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_atomicity.AtomicityTests.test_second_writer_stale_cas_then_active_slot_conflict",
+        "scope": "PARTIAL"
+      },
+      "expected": "Na rzeczywistych IndexedDB, Dexie i Web Locks tylko jeden uprawniony writer wygrywa, nie ma fallbacku cross-store.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S14",
+      "group": "INTEGRALNOŚĆ_RECOVERY",
+      "title": "Odmowa przy niespójnych danych",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-495",
+        "DEC-502",
+        "DEC-562",
+        "DEC-564"
+      ],
+      "contracts": [
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/30-home-backup-and-restore.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c2-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c2.StandardTests.test_ineligible_targets_and_false_empty",
+        "scope": "PARTIAL"
+      },
+      "expected": "DATA_INVALID, rozbieżność ROOT/LOCAL, nieznany skutek lub plik diagnostyczny odmawiają bez resetu, aktywacji i zmian finansowych.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S15",
+      "group": "BACKUP",
+      "title": "Rotacja trzech kopii operacyjnych",
+      "risk": "R2",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-560",
+        "DEC-572"
+      ],
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04b-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04b.RotationTests.test_local_five_plus_one_readback_before_eviction_and_history_retained",
+        "scope": "HISTORICAL_RETENTION_REFERENCE"
+      },
+      "expected": "Trzy miejsca, przestrzeń na kandydata, zachowanie historii i odczyt VERIFIED przed usunięciem starszej kopii. Oddzielny slot końcowy nie jest ofiarą rotacji.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S16",
+      "group": "BACKUP",
+      "title": "Ochrona i zastąpienie kopii końcowej",
+      "risk": "R2",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-565",
+        "DEC-572"
+      ],
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04a-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04a.PolicyTests.test_settlement_external_obligation_survives_failure_restart_and_export",
+        "scope": "INDIRECT"
+      },
+      "expected": "Poprawny pełny lokalny snapshot ostatniej rozliczonej gry pozostaje odrębny. Nieudany zapis/odczyt zachowuje poprzednią kopię, weryfikacja nowej umożliwia zastąpienie.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S17",
+      "group": "BACKUP",
+      "title": "Eksport i rotacja dwóch kopii zewnętrznych",
+      "risk": "R2",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-560",
+        "DEC-565",
+        "DEC-572"
+      ],
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04b-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04b.RotationTests.test_external_operator_rotation_is_independent_and_lost_export_response_requires_readback",
+        "scope": "HISTORICAL_RETENTION_REFERENCE"
+      },
+      "expected": "Dwie poprawne kopie w gestii operatora. Brak rutynowego eksportu po starcie. Obowiązek po rozliczeniu trwa, a wyjątki dla korekty, migracji i transferu pozostają.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S18",
+      "group": "BACKUP",
+      "title": "Awaria zapisu lub weryfikacji kopii",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-559",
+        "DEC-560",
+        "DEC-572"
+      ],
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04a-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04a.PolicyTests.test_fault_during_readback",
+        "scope": "PARTIAL"
+      },
+      "expected": "Częściowy plik, brak miejsca lub brak readback zachowuje poprawny poprzedni punkt, zatwierdzone finanse i możliwość retry bez kolejnego księgowania.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S19",
+      "group": "RESTORE",
+      "title": "Odtworzenie poprawnej kopii",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-537",
+        "DEC-548",
+        "DEC-561"
+      ],
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c2-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c2.StandardTests.test_physical_controls_exact_fresh_and_explicit_activation",
+        "scope": "PARTIAL"
+      },
+      "expected": "19 tabel i trwała historia, ochrona obecnej bazy, nowa generacja, wspólny koordynator, osobna aktywacja po zgodności fizycznej.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S20",
+      "group": "RESTORE",
+      "title": "Odrzucenie uszkodzonej kopii",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-559",
+        "DEC-561",
+        "DEC-564"
+      ],
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c2-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c2.StandardTests.test_wrong_environment_wire_versions_nonterminal_and_unstable_sources",
+        "scope": "PARTIAL"
+      },
+      "expected": "Uszkodzony checksum, nieznana wersja, inny TEST/PROD, niestabilny obraz, nieterminalny intent lub diagnostyka nie zmieniają MAIN/LOCAL.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S21",
+      "group": "RESTORE",
+      "title": "Odtworzenie starszej kopii i kontrola zobowiązań",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-459",
+        "DEC-548",
+        "DEC-561",
+        "DEC-565"
+      ],
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c2-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c2.StandardTests.test_replace_with_older_stable_external",
+        "scope": "PARTIAL"
+      },
+      "expected": "Poprzednia poprawna gałąź zabezpieczona, nowa RECOVERY_PENDING; żadnego ukrytego łączenia ani zapisu finansów przy niepełnym uzgodnieniu.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S22",
+      "group": "TRANSFER",
+      "title": "Poprawny transfer urządzenia",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-465",
+        "DEC-466",
+        "DEC-496",
+        "DEC-561"
+      ],
+      "contracts": [
+        "docs/31-home-device-transfer.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c1-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c1.ImportTests.test_mode_entry_authorization_and_shared_commit",
+        "scope": "PARTIAL"
+      },
+      "expected": "Dwie aktualne kopie przed rozpoczęciem, RETIRED obu magazynów źródła przed udostępnieniem, niezmienne frozen bytes i osobna aktywacja docelowa.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S23",
+      "group": "TRANSFER",
+      "title": "Przerwany transfer i ochrona przed dwiema aktywnymi gałęziami",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-468",
+        "DEC-470",
+        "DEC-473",
+        "DEC-561"
+      ],
+      "contracts": [
+        "docs/31-home-device-transfer.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c1-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c1.ImportTests.test_invalid_cut_order_and_receipt_replay_with_changed_hash",
+        "scope": "PARTIAL"
+      },
+      "expected": "Przerwanie przed lub po wycofaniu pozwala wyłącznie na legalny kolejny etap, nie przywraca źródła z samego braku odpowiedzi ani timeoutu.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S24",
+      "group": "EMERGENCY",
+      "title": "Utrata urządzenia z możliwością uzgodnienia zobowiązań",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-471",
+        "DEC-548",
+        "DEC-561",
+        "DEC-563"
+      ],
+      "contracts": [
+        "docs/31-home-device-transfer.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c1-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c1.ImportTests.test_mode_entry_authorization_and_shared_commit",
+        "scope": "PARTIAL"
+      },
+      "expected": "Zweryfikowana zewnętrzna kopia i jawne potwierdzenia, indywidualne rzeczywiste zobowiązania dowiedzione, aktywacja po kontrolach.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S25",
+      "group": "EMERGENCY",
+      "title": "Utrata urządzenia bez możliwości uzgodnienia zobowiązań",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-471",
+        "DEC-562",
+        "DEC-563"
+      ],
+      "contracts": [
+        "docs/31-home-device-transfer.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c1-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c1.ImportTests.test_resume_after_main_without_input_file_and_no_early_activation",
+        "scope": "PARTIAL"
+      },
+      "expected": "Ten sam CASH/kolory mogą ukryć innych wierzycieli; UNKNOWN pozostawia finanse zablokowane bez wypłaty, fikcyjnego wpisu i zerowania.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S26",
+      "group": "POJEMNOŚĆ",
+      "title": "Baza zawierająca 480 gier",
+      "risk": "R2",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-530",
+        "DEC-547",
+        "DEC-568",
+        "DEC-569"
+      ],
+      "contracts": [
+        "docs/65-final-04-capacity-proof.md",
+        "docs/30-home-backup-and-restore.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c2-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c2.StandardTests.test_empty_external_and_model_quota",
+        "scope": "INDIRECT"
+      },
+      "expected": "Reprezentatywne długie gry i wiele rebuy, pomiar pliku, zapasu i czasu na docelowym urządzeniu. Prawidłowy odczyt historii, rozliczenie i weryfikacja kopii.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S27",
+      "group": "POJEMNOŚĆ",
+      "title": "Brak miejsca podczas operacji finansowej",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-530",
+        "DEC-547",
+        "DEC-568",
+        "DEC-569"
+      ],
+      "contracts": [
+        "docs/65-final-04-capacity-proof.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04b-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_actual_complete_alternatives_quota_staging_five_plus_one_and_recovery_under_cas",
+        "scope": "HISTORICAL_RETENTION_REFERENCE"
+      },
+      "expected": "Brak miejsca przed efektem odmawia zobowiązania, po przyjęciu przechodzi bezpieczne zakończenie lub recovery bez utraty dotychczasowych zapisów i ponownej fizycznej operacji.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S28",
+      "group": "POJEMNOŚĆ",
+      "title": "Brak miejsca podczas backupu lub restore",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-530",
+        "DEC-561",
+        "DEC-568",
+        "DEC-572"
+      ],
+      "contracts": [
+        "docs/65-final-04-capacity-proof.md",
+        "docs/30-home-backup-and-restore.md",
+        "docs/31-home-device-transfer.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/arch-simplify-04c2-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_arch_simplify_04c2.StandardTests.test_protection_readback_corruption_and_preflight_race",
+        "scope": "PARTIAL"
+      },
+      "expected": "Przerwanie zapisu, weryfikacji lub staging, także na wspólnej ścieżce transferu. Zachować poprawne kopie i dane oraz wznowić pod właściwym CAS.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S29",
+      "group": "PWA",
+      "title": "Praca offline i ponowne uruchomienie",
+      "risk": "R2",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-556",
+        "DEC-567",
+        "DEC-569"
+      ],
+      "contracts": [
+        "docs/10-deployment.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/final-05-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_protocols.ProtocolTests.test_update_or_rollback_failure_requires_exact_source_build_and_v6",
+        "scope": "INDIRECT"
+      },
+      "expected": "Docelowy build startuje offline po restarcie i kontynuuje właściwe recovery. TEST/PROD oraz dane pozostają oddzielone.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    },
+    {
+      "id": "S30",
+      "group": "PWA",
+      "title": "Aktualizacja aplikacji z zachowaniem danych",
+      "risk": "R1",
+      "decisionRefs": [
+        "DEC-566",
+        "DEC-552",
+        "DEC-555",
+        "DEC-569"
+      ],
+      "contracts": [
+        "docs/10-deployment.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "existingEvidence": {
+        "artifact": "docs/traceability/final-05-results.json",
+        "executionIndex": "docs/traceability/final-05-results.json",
+        "test": "test_protocols.ProtocolTests.test_update_or_rollback_failure_requires_exact_source_build_and_v6",
+        "scope": "PARTIAL"
+      },
+      "expected": "Spójny Service Worker i zasoby, możliwy bezpieczny rollback kodu, trwałe dane bez niewspieranej migracji albo downgrade.",
+      "productionAcceptance": "NOT_EXECUTED",
+      "executionGate": "G2"
+    }
+  ],
+  "backup": {
+    "decision": "DEC-572",
+    "retention": {
+      "localOperating": 3,
+      "localSettlement": 1,
+      "external": 2
+    },
+    "format": "JSON NONE + SHA-256",
+    "verifyBeforeReplacement": true,
+    "settlementSeparateFromOperatingRotation": true,
+    "externalRoutineEvent": "SETTLE_GAME",
+    "preservedDecision": "DEC-565",
+    "events": [
+      {
+        "event": "PREPARE_GAME",
+        "localOperating": "NONE",
+        "localSettlement": "NONE",
+        "external": "NONE"
+      },
+      {
+        "event": "START_GAME",
+        "localOperating": "AUTO",
+        "localSettlement": "NONE",
+        "external": "NONE"
+      },
+      {
+        "event": "REBUY",
+        "localOperating": "AUTO",
+        "localSettlement": "NONE",
+        "external": "NONE"
+      },
+      {
+        "event": "WITHDRAWAL",
+        "localOperating": "AUTO",
+        "localSettlement": "NONE",
+        "external": "NONE"
+      },
+      {
+        "event": "RESERVE_CHANGE",
+        "localOperating": "AUTO",
+        "localSettlement": "NONE",
+        "external": "NONE"
+      },
+      {
+        "event": "CHIP_EXCHANGE",
+        "localOperating": "AUTO",
+        "localSettlement": "NONE",
+        "external": "NONE"
+      },
+      {
+        "event": "SETTLE_GAME",
+        "localOperating": "AUTO",
+        "localSettlement": "AUTO",
+        "external": "REQUIRED"
+      },
+      {
+        "event": "CANCEL_GAME",
+        "localOperating": "NONE",
+        "localSettlement": "NONE",
+        "external": "NONE"
+      },
+      {
+        "event": "CANCEL_GAME_WITH_REFUND",
+        "localOperating": "AUTO",
+        "localSettlement": "NONE",
+        "external": "NONE"
+      },
+      {
+        "event": "FINANCIAL_CORRECTION",
+        "localOperating": "AUTO",
+        "localSettlement": "NONE",
+        "external": "RECOMMENDED"
+      },
+      {
+        "event": "BEFORE_MIGRATION",
+        "localOperating": "REQUIRED",
+        "localSettlement": "NONE",
+        "external": "REQUIRED"
+      },
+      {
+        "event": "BEFORE_TRANSFER",
+        "localOperating": "REQUIRED",
+        "localSettlement": "NONE",
+        "external": "REQUIRED"
+      }
+    ]
+  },
+  "capacity": {
+    "decision": "DEC-568",
+    "scenarioIds": [
+      "S26",
+      "S27",
+      "S28"
+    ],
+    "historicLabelCount": 59,
+    "gamesInRepresentativeDataset": 480,
+    "formatLimits": {
+      "fileBytes": 268435456,
+      "payloadBytes": 268435456,
+      "recordBytes": 2097152,
+      "records": 5000000,
+      "jsonDepth": 32
+    },
+    "controls": [
+      {
+        "id": "CAP-01",
+        "title": "Kontrola dostępnej przestrzeni",
+        "scenarioIds": [
+          "S26",
+          "S27",
+          "S28"
+        ],
+        "check": "Przed nowym zobowiązaniem sprawdzić aktualną przestrzeń i limity. Brak danych lub miejsca daje odmowę."
+      },
+      {
+        "id": "CAP-02",
+        "title": "Konserwatywna rezerwa bezpieczeństwa",
+        "scenarioIds": [
+          "S26",
+          "S27",
+          "S28"
+        ],
+        "check": "Zachować przestrzeń na następny obowiązkowy skutek i współistniejące pliki, staging oraz ROOT/LOCAL według rzeczywistego etapu."
+      },
+      {
+        "id": "CAP-03",
+        "title": "Obsługa błędów zapisu",
+        "scenarioIds": [
+          "S27",
+          "S28"
+        ],
+        "check": "Potwierdzić odmowę przed skutkiem oraz bezpieczny stan po błędzie przy już przyjętym skutku, bez duplikacji."
+      },
+      {
+        "id": "CAP-04",
+        "title": "Ochrona bazy i kopii",
+        "scenarioIds": [
+          "S26",
+          "S28"
+        ],
+        "check": "Przed zastąpieniem czytelny, trwały, zweryfikowany kandydat. Trwały zapis/odczyt i poprzedni obraz przez staging."
+      },
+      {
+        "id": "CAP-05",
+        "title": "Wznowienie recovery",
+        "scenarioIds": [
+          "S27",
+          "S28"
+        ],
+        "check": "Utrwalić intent i właściwą blokadę, wznowić z zachowanego dowodu bez powtarzania skutku."
+      },
+      {
+        "id": "CAP-06",
+        "title": "Walidacja rzeczywistego urządzenia",
+        "scenarioIds": [
+          "S26",
+          "S27",
+          "S28"
+        ],
+        "check": "Wykonać trzy próby na docelowym urządzeniu. Pomiary testowego modelu pozostają dowodami pomocniczymi."
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1: krytyczne inwarianty, legalne źródła dowodów, schematy dla aktywnych ścieżek.",
+      "duringImplementation": "Egzekwowanie V0–V6 i testy odmowy, zobowiązania per właściciel.",
+      "g2Evidence": "S01–14, S19–25.",
+      "replacedScope": "Osobne modele każdej permutacji."
+    },
+    {
+      "id": "GAP-002",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1: krytyczne granice atomowości, CAS, receipt/replay i B/R/T.",
+      "duringImplementation": "Rzeczywiste Dexie/IndexedDB, Web Locks i przerwania.",
+      "g2Evidence": "S09–14, S18–25, S27–30.",
+      "replacedScope": "Powtarzanie tego samego orakla dla technicznie identycznej granicy."
+    },
+    {
+      "id": "GAP-003",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1 tylko przy braku kontraktu aktywnego hasha.",
+      "duringImplementation": "Wspólne niezależne wektory parsera i istotnych projekcji.",
+      "g2Evidence": "S18–20, S22.",
+      "replacedScope": "Dodatnie wektory PASSWORD i nieaktywne podpisy."
+    },
+    {
+      "id": "GAP-004",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "Brak samodzielnej bramy G1.",
+      "duringImplementation": "Jeśli wykorzystywane, niezależne wektory PCG32 przed testami generatywnymi.",
+      "g2Evidence": "Powtarzalne wejścia i dowody dla przypadku generatywnego.",
+      "replacedScope": "Brak zmiany algorytmu lub kryterium generatora."
+    },
+    {
+      "id": "GAP-005",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1: niezależne oczekiwania krytycznych ścieżek i plan fixture.",
+      "duringImplementation": "Uzupełniać dane równolegle z modułami.",
+      "g2Evidence": "Pakiety fixture dla 30 scenariuszy i zachowanych regresji.",
+      "replacedScope": "Odrębne fixture dla semantycznie identycznych asercji można współdzielić."
+    },
+    {
+      "id": "GAP-006",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1: krytyczny orakl finansów/recovery niezależny od implementacji i plan GOLDEN.",
+      "duringImplementation": "Niezależna weryfikacja przy odbiorze modułów.",
+      "g2Evidence": "Niezależny audyt krytycznych GOLDEN i zachowane progi jakości.",
+      "replacedScope": "Brak automatycznej zmiany GOLDEN."
+    },
+    {
+      "id": "GAP-007",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1: zidentyfikować źródła decyzji krytycznych i spójny plan śledzenia.",
+      "duringImplementation": "Dołączać powiązania wykonania i dowody wspólne.",
+      "g2Evidence": "Sprawdzalny ślad każdej decyzji aktywnej.",
+      "replacedScope": "Wymóg osobnego dowodu wykonania dla każdej decyzji."
+    },
+    {
+      "id": "GAP-008",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1: plan 30 scenariuszy z rzeczywistymi asercjami i zachowane warianty ryzyka.",
+      "duringImplementation": "Konsolidacja aktywnego katalogu w 05C, rozszerzenie wykonania w implementacji.",
+      "g2Evidence": "30 scenariuszy, krytyczne warianty i regresje.",
+      "replacedScope": "Historyczne liczby 589/25 i 596/28 jako nadrzędna brama."
+    },
+    {
+      "id": "GAP-009",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1: spójność aktywnych kontraktów i wykaz precedencji.",
+      "duringImplementation": "Przegląd zgodności zmian technicznych z 05C.",
+      "g2Evidence": "Niezależny audyt bezpieczeństwa i krytycznego kodu.",
+      "replacedScope": "Powtórne audyty identycznego dowodu, zachować niezależność odbioru."
+    },
+    {
+      "id": "GAP-010",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1: jeden plan implementacji z zależnościami, odrębna zgoda właściciela.",
+      "duringImplementation": "Wykonywanie planu i dowody integracyjne.",
+      "g2Evidence": "Plan zrealizowany w objętym wsparciem zakresie.",
+      "replacedScope": "Dalsze pakiety przygotowawcze poza 05C."
+    },
+    {
+      "id": "GAP-011",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1: CAP-01–05 projekt i warunki odmowy/zakończenia.",
+      "duringImplementation": "Rzeczywiste pomiary, odtworzenie i próby awarii.",
+      "g2Evidence": "CAP-01–06 oraz S26–28.",
+      "replacedScope": "Pełny formalny dowód 59 etykiet. 480 to profil testu."
+    },
+    {
+      "id": "GAP-012",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "Brak G1 dla wyboru hosta. Kontrakt rozdziału TEST/PROD przed kodem.",
+      "duringImplementation": "TEST przed zdalnymi próbami. Oddzielny scope SW, baza i origin.",
+      "g2Evidence": "PROD i docelowa instalacja przed publikacją.",
+      "replacedScope": "Nie zmieniać wymagań ochrony środowisk."
+    },
+    {
+      "id": "GAP-013",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1: usunąć rozbieżności krytyczne w RTM, m.in. odmowa przy aktywnej grze.",
+      "duringImplementation": "Weryfikacja właściwych asercji razem z GAP-007/008.",
+      "g2Evidence": "Użyć wspólnego dowodu tylko przy zachowaniu wymaganych różnic.",
+      "replacedScope": "Wielokrotne identyczne kontrole w niezależnych rejestrach."
+    },
+    {
+      "id": "GAP-014",
+      "sourceStatus": "OPEN",
+      "implementationBlocker": "G1: plan i niezależne oczekiwania krytycznych regresji.",
+      "duringImplementation": "Próby modułowe, SW i urządzenia według zakresu.",
+      "g2Evidence": "Wszystkie 17 regresji v4 w aktualnym zakresie, z zachowaną historią.",
+      "replacedScope": "Brak usuwania regresji v4."
+    }
+  ],
+  "financialBlockers": [
+    {
+      "id": "B03",
+      "currentDisposition": "Zachować odmowę nowego finansowania bez intentu po DEC-562. Sprawdzić niedopuszczone aliasy w zachowanej korekcie i wypłacie bez wiarygodnego dowodu.",
+      "g1Requirement": "Legalna tożsamość faktycznego skutku albo przewidziana odmowa.",
+      "productionScenarios": "S03, S04, S08, S10, S25."
+    },
+    {
+      "id": "B04",
+      "currentDisposition": "Jednoznaczność części gotówkowej i bezgotówkowej per fundingId jest warunkiem aktywnej ścieżki.",
+      "g1Requirement": "Potwierdzić dozwolony podział lub odmowę przy dwóch możliwych interpretacjach.",
+      "productionScenarios": "S02–04, S08, S10."
+    },
+    {
+      "id": "B05",
+      "currentDisposition": "DEC-558 wymaga udokumentowanej granicy wymiany przed zatwierdzeniem. Niepewność zachowuje recovery.",
+      "g1Requirement": "Ujednolicić przypisania per scope, kolor i koszyk oraz odmowę dopasowania retrospektywnego.",
+      "productionScenarios": "S05, S06, S10, S12."
+    },
+    {
+      "id": "B06",
+      "currentDisposition": "Trwałe źródło dowodów po restarcie i imporcie dla zachowanych legalnych działań oraz odmowa przy utracie dowodu.",
+      "g1Requirement": "Uzgodnić trwałe źródła w kontraktach i odczyt bez stanu procesu. Efekt z rzeczywistej technologii przed G2.",
+      "productionScenarios": "S09–14, S19–25."
+    }
+  ],
+  "contractsToConsolidate": [
+    {
+      "area": "Źródło decyzji i precedencja",
+      "paths": [
+        "docs/09-project-decisions.md",
+        "docs/36-home-consolidation.md",
+        "AGENTS.md"
+      ],
+      "action": "Nadrzędność DEC-566–572 w zmienionym zakresie i rozdzielenie raportów historycznych."
+    },
+    {
+      "area": "Bramy, RTM i katalog",
+      "paths": [
+        "docs/37-home-implementation-readiness.md",
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/35-home-active-tests.json",
+        "docs/35-home-test-optimization.md",
+        "docs/traceability/requirements.json",
+        "docs/traceability/acceptance.json",
+        "docs/11-implementation-roadmap.md"
+      ],
+      "action": "Ujednolicić dwie bramy i 30 scenariuszy. Zachować bezpieczeństwo, audyt, regresje v4 i istotne warianty jako asercje."
+    },
+    {
+      "area": "Backup, rotacja, ochrona, aktualność",
+      "paths": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/31-home-device-transfer.md",
+        "docs/39-p1-revisions-locks-capacity.md",
+        "docs/61-final-02-root-history-and-backup-contracts.md",
+        "docs/63-final-03-technical-process-contracts.md",
+        "docs/77-arch-simplify-03.md"
+      ],
+      "action": "Stosować 3+1+2 i zmienioną tabelę. W 05C doszczegółowić powiązanie retencji z istniejącymi rekordami technicznymi, readback i atomicznym zastąpieniem. Utrzymać odrębne ochronę celu, frozen transfer i obowiązek DEC-565."
+    },
+    {
+      "area": "Pojemność i mechanika awarii",
+      "paths": [
+        "docs/34-home-contracts-and-safety.md",
+        "docs/39-p1-revisions-locks-capacity.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/65-final-04-capacity-proof.md"
+      ],
+      "action": "CAP-01–06 i S26–28. Rozmiary tylko dla współistniejących obrazów, ochrona po efekcie, zachowane limity i CAS."
+    },
+    {
+      "area": "Krytyczne finansowanie, recovery i EMERGENCY",
+      "paths": [
+        "docs/19-operational-recovery-and-reconciliation.md",
+        "docs/58-p1-final-approved-contracts.md",
+        "docs/60-final-02-operation-and-control-contracts.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/64-final-03-approved-cash-and-process-contracts.md",
+        "docs/77-arch-simplify-03.md"
+      ],
+      "action": "Legalna tożsamość źródeł i indywidualne zobowiązania albo odmowa. B03–B06, bez nowych mechanizmów."
+    },
+    {
+      "area": "Stos i zakres wsparcia",
+      "paths": [
+        "docs/03-architecture.md",
+        "docs/10-deployment.md",
+        "docs/12-regression-tests.md"
+      ],
+      "action": "Urządzenie docelowe, rzeczywiste Web Locks, Dexie/IndexedDB, Service Worker, magazyn plików i próby awarii przed G2. Inne platformy tylko po weryfikacji."
+    }
+  ],
+  "historicModels": {
+    "sourceCommit": "63613095845821b978dc29fd15e61b13c6dd53d4",
+    "execution": {
+      "FAIL": 0,
+      "NOT_EVALUATED": 0,
+      "PASS": 735
+    },
+    "artifact": "docs/traceability/final-05-results.json",
+    "appAcceptance": "NOT_EXECUTED",
+    "regressionAfterConsolidation": "ARCH-SIMPLIFY-05C"
+  },
+  "unchangedStatus": {
+    "R1.4E": "PAUSED",
+    "B06": "OPEN",
+    "FINAL-05": "OPEN",
+    "G1": "BLOCKED"
+  }
+}

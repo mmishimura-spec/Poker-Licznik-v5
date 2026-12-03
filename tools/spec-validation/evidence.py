@@ -97,6 +97,11 @@ def evidence(execution):
     old_review = {row["id"]: row for row in read("traceability/final-05a-decision-review.json")["rows"]}
     registry = read("traceability/decisions.json")["decisions"]
     index = {row["decisionId"]: row for row in read("traceability/decision-home-index.json")["decisions"]}
+    # FINAL-05 records the decision window of the preserved 735-case run.
+    # Later approvals have their own traceability artifact.
+    historic_ids = {f"DEC-{number:03d}" for number in range(1, 566)}
+    registry = [row for row in registry if row["id"] in historic_ids]
+    index = {key: row for key, row in index.items() if key in historic_ids}
     gaps = read("traceability/gaps.json")["gaps"]
     original = read("traceability/p1-final-review.json")
     audit_mapping = {row["action"]: row for row in original["auditActions"]}

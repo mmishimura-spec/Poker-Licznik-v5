@@ -3842,6 +3842,48 @@
       "text": "Wariant B. Brak obowiązkowej zweryfikowanej kopii zewnętrznej po rozliczeniu gry nie blokuje rozpoczęcia następnej gry. Obowiązek wykonania kopii pozostaje trwały również po restarcie i jest widoczny poza rozgrywką, bez przypomnień czasowych ani dodatkowej interakcji podczas gry. Zachować wszystkie dotychczasowe kontrole finansowe i fizyczne oraz obowiązkowe bramy aktualnych kopii przed migracją i transferem. Niepowodzenie backupu nie wycofuje zatwierdzonego rozliczenia. Zachować DEC-560. Formalne zamknięcie A04A-NEXT-GAME wymaga aktualizacji kontraktów i dowodów testowych.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
+    },
+    {
+      "id": "DEC-566",
+      "text": "Przyjąć 30 nadrzędnych scenariuszy odbiorowych: finanse i rozliczenia 8, integralność i recovery 6, backup 4, restore 3, transfer 2, EMERGENCY 2, pojemność 3, PWA i aktualizacje 2. Scenariusze mogą zawierać wiele asercji i wariantów. Liczba 30 nie ogranicza testów jednostkowych, integracyjnych ani koniecznych prób bezpieczeństwa.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-567",
+      "text": "G1 oznacza IMPLEMENTATION READY i wymaga rozstrzygnięcia krytycznych reguł biznesowych, spójnych kontraktów, poprawnej matematyki finansowej, określonych mechanizmów atomowości, idempotencji i recovery oraz planu testów. G2 oznacza PRODUCTION READY. Dowody zależne od techniki wykonać podczas implementacji i przed G2. Osobna zgoda właściciela jest wymagana na rozpoczęcie implementacji i na publikację produkcyjną.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-568",
+      "text": "Zachować CAP-01–06: kontrolę dostępnej przestrzeni, konserwatywną rezerwę bezpieczeństwa, obsługę błędów zapisu, ochronę bazy i kopii, wznowienie recovery i walidację na rzeczywistym urządzeniu. Zastąpić wymóg pełnego formalnego dowodu 59 etykiet trzema scenariuszami: 480 gier z reprezentatywnymi długimi grami i wieloma rebuy, brak miejsca przy operacji finansowej oraz brak miejsca podczas backupu lub restore ze wspólnym mechanizmem transferu. Zachować limity formatu, kontrolę przed fizycznym zobowiązaniem oraz bezpieczne zakończenie lub recovery już przyjętych operacji. Bez limitu liczby gier lub rebuy.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-569",
+      "text": "Wykonać próby rzeczywistej aplikacji, IndexedDB, Dexie, Web Locks, Service Worker i magazynu plików. Priorytet ma docelowe urządzenie użytkownika. Pozostałe platformy wymagają prób przed objęciem ich oficjalnym wsparciem. Bez deklarowania wsparcia dla niezweryfikowanych platform.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-570",
+      "text": "Zachować wszystkie dotychczasowe 735 testów modelowych, ich historię i wyniki. Zakończyć systematyczną rozbudowę formalnych modeli. Można współdzielić dowody dla powiązanych decyzji i wymagań z zachowaniem identyfikowalności indywidualnych decyzji. Nie wymagać pełnego przebiegu po każdej zmianie dokumentacji. Testy sprzeczne z nowymi zatwierdzonymi kontraktami aktualizować jawnie z uzasadnieniem i zachowaniem historii.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-571",
+      "text": "Zamrozić zakres funkcjonalny. Nowe decyzje dopuszczać wyłącznie w przypadku rzeczywistej sprzeczności, krytycznego ryzyka lub blokera implementacji. Pozostałe przygotowanie ograniczyć do ARCH-SIMPLIFY-05B i ARCH-SIMPLIFY-05C. Niezbędny zakres 05D i RBV-01–03 ująć w jednym zadaniu 05C.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-572",
+      "text": "Zachować trzy rotowane lokalne kopie operacyjne, jedną niezależną lokalną kopię ostatniej rozliczonej gry poza rotacją operacyjną i dwie zewnętrzne. Każda zawiera pełny obraz bazy w JSON NONE z SHA-256. Poprawną kopię zastępować dopiero po trwałym zapisie i weryfikacji nowej. Rutynowy eksport zewnętrzny wyłącznie po rozliczeniu, z zachowanym zaleceniem po korekcie finansowej i obowiązkiem aktualnych kopii przed migracją lub transferem. Bez harmonogramów, przypomnień i konfiguracji retencji. Zachować DEC-565 i wszystkie blokady finansowe. Stosować tabelę DEC-560 po zmianie DEC-572 opisaną w dokumencie 30.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }

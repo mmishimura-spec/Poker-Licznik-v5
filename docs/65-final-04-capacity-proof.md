@@ -1,5 +1,7 @@
 # 65 — FINAL-04-PROOF: granice serializacji, obrazy terminalne i warunkowy dowód rezerwy
 
+**ARCH-SIMPLIFY-05B.** DEC-568 zastępuje wymóg pełnego formalnego dowodu 59 etykiet przez CAP-01–06 i trzy scenariusze 05B. Poniższe rachunki i próbki pozostają dowodami historycznymi. Aktualne 3+1+2 i granice współistnienia plików opisano w 30. [Zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md).
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; źródło 06bc1ef668b82cf4c4486c047a2627b02cf9bd9a. Wyłącznie specyfikacja i obliczenia długości JSON w przeglądzie dokumentacyjnym. DEC-530/547/551/552 APPROVED. G1 BLOCKED. Nie implementować. Wniosek: arytmetyczny dowód limitów i warunkowy dowód zachowania rezerwy dla znanej, kompletnej rodziny obrazów. Nie jest to dowód wykonalności wszystkich przypadków biznesowych, fizycznej quota ani formalnej poprawności kodu. Pozostałe warunki jawnie §7.
 

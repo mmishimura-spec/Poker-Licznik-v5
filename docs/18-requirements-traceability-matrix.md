@@ -1,4 +1,6 @@
 # 18 — Requirements Traceability Matrix (RTM)
+
+**ARCH-SIMPLIFY-05B.** DEC-566–572 wprowadzają 30 nadrzędnych scenariuszy i dwie bramy 37. Historyczne liczności i G0–G5 poniżej dokumentują poprzednią metodę. 05C konsoliduje mapowanie z zachowaniem indywidualnych decyzji. [Zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md).
 Status: zasady zatwierdzone DEC-309–328. Szczegółowe mapowanie niekompletne. 518 decyzji historycznych, 596 aktywnych ID i 28 wariantów, 621 historycznych, 19 tabel (DEC-518). Bez implementacji.
 ## 1–2. Cel i identyfikatory
 Dwukierunkowe relacje wiele-do-wielu DEC → REQ → MOD → test → RF → AC → EVD → audyt. REQ, MOD, AC, EVD, GAP to identyfikatory dokumentacyjne, nie rekordy biznesowe. Zachować istniejące ID i DEC-137.
