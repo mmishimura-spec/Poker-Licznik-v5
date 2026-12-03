@@ -8429,7 +8429,7 @@
   "g1": "BLOCKED",
   "gaps": [
     {
-      "assessment": "R1.4 weryfikuje zachowane dowody DEC-553/554, finansowe lineage, restore i recovery. Pełne dowody partii mieszanych, tożsamości ruchów i pozafinansowe konteksty pozostają otwarte.",
+      "assessment": "R1.4C potwierdza B06 dla tożsamości faktu B03 i granicy nieplanowanej wymiany B05. Osobne księgowania B04 i udokumentowana planowana wymiana przeszły zimny cykl. Pozostałe wzorce partii mieszanych i konteksty pozafinansowe pozostają otwarte.",
       "id": "GAP-001",
       "status": "OPEN"
     },
@@ -14428,6 +14428,30 @@
     },
     {
       "status": "PASS",
+      "test": "test_r14c_lifecycle.LifecycleTests.test_b03_oracle_accepts_but_restart_and_restore_have_no_physical_identity"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14c_lifecycle.LifecycleTests.test_b04_separate_durable_links_pass_full_cold_lifecycle"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14c_lifecycle.LifecycleTests.test_b04_shared_partition_verdict_survives_byte_roundtrip"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14c_lifecycle.LifecycleTests.test_b05_documented_planned_exchange_can_survive_cold_restore"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14c_lifecycle.LifecycleTests.test_b05_oracle_accepts_but_cold_paths_have_no_exchange_boundary"
+    },
+    {
+      "status": "PASS",
+      "test": "test_r14c_lifecycle.LifecycleTests.test_retained_interfaces_have_no_oracle_argument"
+    },
+    {
+      "status": "PASS",
       "test": "test_retained.RetainedTests.test_backup_measures_received_json_whitespace_and_unicode_inside_each_record"
     },
     {
@@ -15146,7 +15170,7 @@
   "testSummary": {
     "FAIL": 0,
     "NOT_EVALUATED": 0,
-    "PASS": 653
+    "PASS": 659
   },
   "versionGates": {
     "AuditEventV1": {

@@ -177,6 +177,54 @@
     },
     "scope": "FINAL-05-R1.4B"
   },
+  "durableEvidence": {
+    "B06": "OPEN",
+    "baselineCases": 653,
+    "baselineCommit": "51be5c8979437d9e8671b7701cd9f9906328dbd1",
+    "coverage": {
+      "DBI-12": "PARTIAL",
+      "DBI-24": "PARTIAL",
+      "V2": "PARTIAL",
+      "V3": "PARTIAL",
+      "V4": "PARTIAL"
+    },
+    "execution": "PASS",
+    "findings": {
+      "B03": "INSUFFICIENT_PHYSICAL_FACT_IDENTITY",
+      "B04Separate": "SUFFICIENT_IN_FULL_CYCLE_FOR_TESTED_DISTINCT_POSTINGS",
+      "B04Shared": "UNIQUE_AND_AMBIGUOUS_CARRY_PARTITIONS_DISTINGUISHED_AFTER_RELOAD",
+      "B05Planned": "SUFFICIENT_IN_FULL_CYCLE_FOR_TESTED_RETAINED_PLAN",
+      "B05Unplanned": "INSUFFICIENT_PHYSICAL_EXCHANGE_BOUNDARY"
+    },
+    "report": "docs/74-final-05-r14c-durable-evidence.md",
+    "scope": "FINAL-05-R1.4C",
+    "tests": {
+      "B03": {
+        "status": "PASS",
+        "test": "test_r14c_lifecycle.LifecycleTests.test_b03_oracle_accepts_but_restart_and_restore_have_no_physical_identity"
+      },
+      "B04Separate": {
+        "status": "PASS",
+        "test": "test_r14c_lifecycle.LifecycleTests.test_b04_separate_durable_links_pass_full_cold_lifecycle"
+      },
+      "B04Shared": {
+        "status": "PASS",
+        "test": "test_r14c_lifecycle.LifecycleTests.test_b04_shared_partition_verdict_survives_byte_roundtrip"
+      },
+      "B05Planned": {
+        "status": "PASS",
+        "test": "test_r14c_lifecycle.LifecycleTests.test_b05_documented_planned_exchange_can_survive_cold_restore"
+      },
+      "B05Unplanned": {
+        "status": "PASS",
+        "test": "test_r14c_lifecycle.LifecycleTests.test_b05_oracle_accepts_but_cold_paths_have_no_exchange_boundary"
+      },
+      "oracleSeparation": {
+        "status": "PASS",
+        "test": "test_r14c_lifecycle.LifecycleTests.test_retained_interfaces_have_no_oracle_argument"
+      }
+    }
+  },
   "extensions": {
     "FC-01": {
       "acceptance": "PASS",
@@ -2401,7 +2449,7 @@
       "PASS": 2
     },
     "suite": {
-      "PASS": 653
+      "PASS": 659
     }
   }
 }

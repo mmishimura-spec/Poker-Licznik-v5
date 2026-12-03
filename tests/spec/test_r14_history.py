@@ -68,9 +68,15 @@ def recovery_witness():
     return data, intent, authorization, confirmed
 
 
-def restore_images():
-    data, local = minimal_database()
+def restore_images(data=None, local=None):
+    if data is None:
+        data, local = minimal_database()
+    else:
+        data, local = deepcopy((data, local))
     root = data["metadata"][0]
+    business = root["businessRevision"]
+    recovery = root["recoveryRevision"] + 1
+    technical = root["technicalRevision"] + 1
     source_root = {key: value for key, value in root.items() if key not in {"lease", "writerFencingToken"}}
     header = {key: root[key] for key in ("appVersion", "databaseId", "dataGenerationId", "schemaVersion", "environment",
                                        "businessRevision", "recoveryRevision")}
@@ -89,11 +95,11 @@ def restore_images():
                "from": start, "to": target, "sourceBackupId": source["backupId"], "frozenChecksum": digest,
                "acceptedLocalRevision": None, "protectedBranch": None}
     root.update(target)
-    root.update(transition={"phase": "MAIN_COMMITTED", "binding": binding}, recoveryRevision=2, technicalRevision=2,
+    root.update(transition={"phase": "MAIN_COMMITTED", "binding": binding}, recoveryRevision=recovery, technicalRevision=technical,
                 writerFencingToken=0, lease=None, lastRestoreId=transition)
     root["safetyGates"].update(cashCheckRequired=True, chipInventoryRequired=True)
     local["transition"] = binding
-    audit = event("RESTORE_COMPLETED", 2, {
+    audit = event("RESTORE_COMPLETED", technical, {
         "restoreId": transition, "transitionId": transition, "sourceBackupId": source["backupId"], "checksum": digest,
         "previousGenerationId": start["dataGenerationId"], "previousBranchBackupId": None, "newGenerationId": generation,
         "transitionStage": "MAIN_COMMITTED",
@@ -102,12 +108,13 @@ def restore_images():
                "commandKey": binding["commandKey"], "commandHash": binding["commandHash"],
                "transitionId": transition, "requestInstallationId": start["installationId"],
                "requestGenerationId": start["dataGenerationId"], "committedGenerationId": generation,
-               "businessRevision": 1, "technicalRevision": 2, "recoveryRevision": 2}
+               "businessRevision": business, "technicalRevision": technical, "recoveryRevision": recovery}
     audit.update(databaseId=root["databaseId"], installationId=root["installationId"], dataGenerationId=generation,
-                 authorityEpoch=target["authorityEpoch"], businessRevision=1, sessionId=None, receipt=receipt,
+                 authorityEpoch=target["authorityEpoch"], businessRevision=business, sessionId=None, receipt=receipt,
+                 eventKey=f"r14-restore-{technical}",
                  transitionIndexId=transition, transitionIndexStage="MAIN_COMMITTED",
                  requestKey=binding["commandKey"], requestScope=f"G:{start['installationId']}:{start['dataGenerationId']}")
-    data["auditEvents"] = [audit]
+    data["auditEvents"].append(audit)
     return source, envelope, data, local, transition
 
 

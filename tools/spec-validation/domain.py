@@ -429,8 +429,13 @@ def index_errors(table, rows):
             yield ("V3", "duplicate_index", table, fields)
 
 
-def check_database(data, *, snapshot=False, local=None, verified=None):
-    """Yield labelled errors; never substitute an unknown field or silently reset."""
+def check_database(data, *, snapshot=False, local=None):
+    """Validate a retained image with only its persisted inputs."""
+    yield from _check_database(data, snapshot=snapshot, local=local)
+
+
+def _check_database(data, *, snapshot=False, local=None, verified=None):
+    """Run the same contracts; only admission tests may supply oracle evidence."""
     if not isinstance(data, dict) or set(data) != RECORDS.keys():
         yield ("V1", "table_set")
         return
@@ -592,7 +597,7 @@ def check_database(data, *, snapshot=False, local=None, verified=None):
             for error in transition_pair_errors(root, local):
                 yield ("V5", error)
 
-def check_snapshot(snapshot, supported_schema_versions, environment, *, verified=None):
+def check_snapshot(snapshot, supported_schema_versions, environment):
     if not validator("HomeSnapshotV1").is_valid(snapshot):
         yield ("V1", "snapshot")
         return
@@ -608,12 +613,21 @@ def check_snapshot(snapshot, supported_schema_versions, environment, *, verified
         yield ("V2", "snapshot_root", "installationId")
     for error in limit_errors(measure(snapshot), require_password=False):
         yield ("V0", error)
-    yield from check_database(snapshot["data"], snapshot=True, verified=verified)
+    yield from check_database(snapshot["data"], snapshot=True)
 
 
-def review_candidate(current, candidate, *, local, verified=None):
-    """Model the validation boundary, returning the unchanged image on denial."""
-    findings = tuple(check_database(candidate, local=local, verified=verified))
+def review_candidate(current, candidate, *, local):
+    """Review a candidate with evidence available to durable-image validation."""
+    return _candidate_outcome(current, candidate, check_database(candidate, local=local))
+
+
+def review_oracle_candidate(current, candidate, *, local, verified):
+    """Test conditional admission with independently supplied witness data."""
+    return _candidate_outcome(current, candidate, _check_database(candidate, local=local, verified=verified))
+
+
+def _candidate_outcome(current, candidate, checks):
+    findings = tuple(checks)
     if not findings:
         findings = tuple(history_errors(current, candidate))
     if findings:

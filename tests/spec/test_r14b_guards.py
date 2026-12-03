@@ -6,7 +6,7 @@ from itertools import product
 import unittest
 
 import contracts
-from blocker_guards import VerifiedEvidence, exchange_boundary_errors, reconstruction_identity_errors
+from blocker_guards import exchange_boundary_errors, reconstruction_identity_errors
 from domain import review_candidate
 from funding_partition import assignment_status, funding_partition_errors, partition_status
 from integrity import plan_hash
@@ -258,7 +258,7 @@ class BlockerGuardTests(unittest.TestCase):
         candidate["metadata"][0]["safetyGates"].update(chipInventoryRequired=False, locks=[])
         snapshot = deepcopy(current)
         self.assertTrue(validator("operationIntents").is_valid(terminal))
-        status, retained, findings = review_candidate(current, candidate, local=local, verified=VerifiedEvidence())
+        status, retained, findings = review_candidate(current, candidate, local=local)
         self.assertEqual(status, "RECOVERY_REQUIRED")
         self.assertRule(findings, "exchange_boundary_unproven")
         self.assertIs(retained, current)

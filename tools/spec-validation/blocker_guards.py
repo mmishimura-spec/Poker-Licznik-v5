@@ -10,7 +10,7 @@ from funding import reconstruction_errors, reference_exists
 
 @dataclass(frozen=True)
 class VerifiedEvidence:
-    """Independent model inputs, supplied by a verifier outside the record/command JSON.
+    """Independent test-oracle inputs for candidate review, outside the durable format.
 
     Reconstruction contexts are keyed by batch ID. Exchange boundaries are
     keyed by intent ID, with each group a collection of verified fact keys.

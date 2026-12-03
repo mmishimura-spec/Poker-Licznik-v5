@@ -47,20 +47,20 @@ def read_snapshot(raw, *, password=None):
     return snapshot
 
 
-def model_backup_errors(raw, supported_schema_versions, environment, *, password=None, verified=None):
+def model_backup_errors(raw, supported_schema_versions, environment, *, password=None):
     snapshot = read_snapshot(raw, password=password)
-    yield from check_snapshot(snapshot, supported_schema_versions, environment, verified=verified)
+    yield from check_snapshot(snapshot, supported_schema_versions, environment)
 
 
 def model_restore_funding_errors(raw, target, local, transition_id, supported_schema_versions, environment,
-                                 *, password=None, verified=None):
+                                 *, password=None):
     """Verify the backup bytes and both images before comparing retained funding."""
     snapshot, digest = _read_checked_snapshot(raw, password=password)
-    source_errors = list(check_snapshot(snapshot, supported_schema_versions, environment, verified=verified))
+    source_errors = list(check_snapshot(snapshot, supported_schema_versions, environment))
     if source_errors:
         yield from source_errors
         return
-    target_errors = list(check_database(target, local=local, verified=verified))
+    target_errors = list(check_database(target, local=local))
     if target_errors:
         yield from target_errors
         return
