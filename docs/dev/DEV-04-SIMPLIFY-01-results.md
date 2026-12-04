@@ -6,12 +6,12 @@ Punkt wejścia PR #5 to `84fbd60ac7ab41cbfdda3bbc6b72671336e66a76`. Kontrola kat
 |---|---:|---:|
 | Decyzje | 578 | 66 |
 | Wymagania RTM | 22 | 0 |
-| Testy katalogowe | 621 | 582 |
+| Testy katalogowe | 621 | 482 |
 | Definicje schematu | 369 | 20 |
 | Zapisane wykonania formalne | 735 | 0, wszystkie oznaczone jako historyczne |
 | Przypadki aplikacyjne | 244 | 0 w dyspozycji zmiany, wykonanie docelowych odmów należy do 02 |
-| Fixtures katalogowe | 197 | 197 |
-| Pliki dokumentacji, kodu, kontraktów i prób | 262 | 180 |
+| Fixtures katalogowe | 197 | 93 |
+| Pliki dokumentacji, kodu, kontraktów i prób | 265 | 180 |
 | Nadrzędne scenariusze i regresje v4 | 30 i 17 | 0 w dyspozycji zmiany |
 
 Zachowano identyfikatory 19 tabel, 55 poleceń, 85 akcji oraz zamrożone treści i wyniki wcześniejszych przebiegów. Macierz odróżnia status przyszłej asercji od historycznego wyniku. Nie podnosi statusów GAP ani semanticVerified. Nakładka katalogu obejmuje S08/14/21/24/25 i współdzielone U01–U05.

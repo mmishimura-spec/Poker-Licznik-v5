@@ -8776,8 +8776,8 @@
     },
     {
       "id": "W2",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "stara karta odzyskiwania nie nadpisuje nowszej rewizji.",
@@ -8785,8 +8785,8 @@
     },
     {
       "id": "D1",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "brak klucza rewizji przy istniejących danych nie inicjalizuje pustej bazy.",
@@ -8794,8 +8794,8 @@
     },
     {
       "id": "P2",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "mieszane wersje SW/HTML nie zastępują działającego offline.",
@@ -8803,8 +8803,8 @@
     },
     {
       "id": "F1",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "ręczny start blokuje zmianę składu/wpisowego i nieuprawniony transfer rezerwy.",
@@ -8812,8 +8812,8 @@
     },
     {
       "id": "K1",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "kolizja znormalizowanych nazw nie scala różnych ID.",
@@ -8821,8 +8821,8 @@
     },
     {
       "id": "K2",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "stan gotowości nie gubi oddzielnej rezerwy.",
@@ -8830,8 +8830,8 @@
     },
     {
       "id": "D2",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "ponów rzeczywiście powtarza nieudaną operację.",
@@ -8839,8 +8839,8 @@
     },
     {
       "id": "D3",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "błędny typ salda powoduje jawny błąd, nie pominięcie.",
@@ -8848,8 +8848,8 @@
     },
     {
       "id": "Z1",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "zamknięcie podczas edycji: zachowanie zatwierdzonych danych i widoczny stan niezapisany.",
@@ -8857,8 +8857,8 @@
     },
     {
       "id": "K3",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "odtworzenie nie dziedziczy obcego etapu z localStorage.",
@@ -8866,8 +8866,8 @@
     },
     {
       "id": "K4",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "niespójne powiązanie wypłaty z graczem/kwotą odrzucone.",
@@ -8875,8 +8875,8 @@
     },
     {
       "id": "W1",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "eksport starej karty nie tworzy nieaktualnej kopii bez ostrzeżenia/blokady.",
@@ -8884,8 +8884,8 @@
     },
     {
       "id": "F2",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "zgodna wartość przy rozbieżności kolorów nie wystarcza; blokada do pełnego uzgodnienia (DEC-111).",
@@ -8893,8 +8893,8 @@
     },
     {
       "id": "F3",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "wykonalny trudny przypadek dystrybucji nie jest błędnie uznany za niewykonalny; UI nie blokuje się.",
@@ -8902,8 +8902,8 @@
     },
     {
       "id": "F4",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "przepełnienie sum odrzucone.",
@@ -8911,8 +8911,8 @@
     },
     {
       "id": "P1",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "timeout obejmuje ciało odpowiedzi nawigacji.",
@@ -8920,8 +8920,8 @@
     },
     {
       "id": "P3",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/12-regression-tests.md",
       "subject": "zawieszony version.json nie blokuje przyszłych kontroli.",
@@ -8929,8 +8929,8 @@
     },
     {
       "id": "SV01",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "minimum 2 START.",
@@ -8938,8 +8938,8 @@
     },
     {
       "id": "SV02",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "maksimum 12.",
@@ -8947,8 +8947,8 @@
     },
     {
       "id": "SV03",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "13 odrzucone.",
@@ -8956,8 +8956,8 @@
     },
     {
       "id": "SV04",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "1 kolor.",
@@ -8965,8 +8965,8 @@
     },
     {
       "id": "SV05",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "12 kolorów.",
@@ -8974,8 +8974,8 @@
     },
     {
       "id": "SV06",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "13 kolorów odrzucone.",
@@ -8983,8 +8983,8 @@
     },
     {
       "id": "SV07",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "5 gr.",
@@ -8992,8 +8992,8 @@
     },
     {
       "id": "SV08",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "7 gr.",
@@ -9001,8 +9001,8 @@
     },
     {
       "id": "SV09",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "10000 gr.",
@@ -9010,8 +9010,8 @@
     },
     {
       "id": "SV10",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "nominał poza zakresem.",
@@ -9028,8 +9028,8 @@
     },
     {
       "id": "SV12",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "UUID.",
@@ -9037,8 +9037,8 @@
     },
     {
       "id": "SV13",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "ujemny zapas.",
@@ -9046,8 +9046,8 @@
     },
     {
       "id": "SV14",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "limit finansowy.",
@@ -9055,8 +9055,8 @@
     },
     {
       "id": "SV15",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "dokładne 2.",
@@ -9064,8 +9064,8 @@
     },
     {
       "id": "SV16",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "dokładne 12.",
@@ -9073,8 +9073,8 @@
     },
     {
       "id": "SV17",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "greedy kontrprzykład.",
@@ -9082,8 +9082,8 @@
     },
     {
       "id": "SV18",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "równe częściowe.",
@@ -9091,8 +9091,8 @@
     },
     {
       "id": "SV19",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "różne cele.",
@@ -9100,8 +9100,8 @@
     },
     {
       "id": "SV20",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "dokładne proporcje.",
@@ -9109,8 +9109,8 @@
     },
     {
       "id": "SV21",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "P2 przed P3.",
@@ -9118,8 +9118,8 @@
     },
     {
       "id": "SV22",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "P3 przy równym P2.",
@@ -9127,8 +9127,8 @@
     },
     {
       "id": "SV23",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "brak dodatniego przydziału.",
@@ -9136,8 +9136,8 @@
     },
     {
       "id": "SV24",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "zero zapasu.",
@@ -9145,8 +9145,8 @@
     },
     {
       "id": "SV25",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "NWD wyklucza dokładny.",
@@ -9154,8 +9154,8 @@
     },
     {
       "id": "SV26",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "NWD nie gwarantuje.",
@@ -9163,8 +9163,8 @@
     },
     {
       "id": "SV27",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "ograniczony zapas.",
@@ -9172,8 +9172,8 @@
     },
     {
       "id": "SV28",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "reszta.",
@@ -9181,8 +9181,8 @@
     },
     {
       "id": "SV29",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "odległość ilościowa.",
@@ -9190,8 +9190,8 @@
     },
     {
       "id": "SV30",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "odległość wartościowa.",
@@ -9199,8 +9199,8 @@
     },
     {
       "id": "SV31",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "normalizacja.",
@@ -9208,8 +9208,8 @@
     },
     {
       "id": "SV32",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "minimum maksimum.",
@@ -9217,8 +9217,8 @@
     },
     {
       "id": "SV33",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "minimum sumy.",
@@ -9226,8 +9226,8 @@
     },
     {
       "id": "SV34",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "20/50/30.",
@@ -9235,8 +9235,8 @@
     },
     {
       "id": "SV35",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "5 kolorów.",
@@ -9244,8 +9244,8 @@
     },
     {
       "id": "SV36",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "12 kolorów.",
@@ -9253,8 +9253,8 @@
     },
     {
       "id": "SV37",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "1 kolor.",
@@ -9262,8 +9262,8 @@
     },
     {
       "id": "SV38",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "2 kolory.",
@@ -9271,8 +9271,8 @@
     },
     {
       "id": "SV39",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "zerowe udziały.",
@@ -9280,8 +9280,8 @@
     },
     {
       "id": "SV40",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "miękki próg.",
@@ -9289,8 +9289,8 @@
     },
     {
       "id": "SV41",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "wcześniejszy niedobór.",
@@ -9298,8 +9298,8 @@
     },
     {
       "id": "SV42",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "rotacja.",
@@ -9307,8 +9307,8 @@
     },
     {
       "id": "SV43",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "min sztuk REBUY.",
@@ -9316,8 +9316,8 @@
     },
     {
       "id": "SV44",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "małe nominały REBUY.",
@@ -9325,8 +9325,8 @@
     },
     {
       "id": "SV45",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "heurystyka.",
@@ -9334,8 +9334,8 @@
     },
     {
       "id": "SV46",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "bounded DP.",
@@ -9343,8 +9343,8 @@
     },
     {
       "id": "SV47",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "rozkład binarny.",
@@ -9352,8 +9352,8 @@
     },
     {
       "id": "SV48",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "dense.",
@@ -9361,8 +9361,8 @@
     },
     {
       "id": "SV49",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "sparse.",
@@ -9370,8 +9370,8 @@
     },
     {
       "id": "SV50",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "NWD redukcja.",
@@ -9379,8 +9379,8 @@
     },
     {
       "id": "SV51",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "granice B&B.",
@@ -9388,8 +9388,8 @@
     },
     {
       "id": "SV52",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "pełne przeszukanie.",
@@ -9397,8 +9397,8 @@
     },
     {
       "id": "SV53",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "odcięcia.",
@@ -9406,8 +9406,8 @@
     },
     {
       "id": "SV54",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "truncation.",
@@ -9415,8 +9415,8 @@
     },
     {
       "id": "SV55",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "EXACT_OPTIMAL.",
@@ -9424,8 +9424,8 @@
     },
     {
       "id": "SV56",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "EXACT_FEASIBLE.",
@@ -9433,8 +9433,8 @@
     },
     {
       "id": "SV57",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "PARTIAL_OPTIMAL.",
@@ -9442,8 +9442,8 @@
     },
     {
       "id": "SV58",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "PARTIAL_FEASIBLE.",
@@ -9451,8 +9451,8 @@
     },
     {
       "id": "SV59",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "INFEASIBLE_PROVEN.",
@@ -9460,8 +9460,8 @@
     },
     {
       "id": "SV60",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "TIMEOUT_UNKNOWN.",
@@ -9469,8 +9469,8 @@
     },
     {
       "id": "SV61",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "5 sekund.",
@@ -9478,8 +9478,8 @@
     },
     {
       "id": "SV62",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "anulowanie 200ms.",
@@ -9487,8 +9487,8 @@
     },
     {
       "id": "SV63",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "watchdog.",
@@ -9496,8 +9496,8 @@
     },
     {
       "id": "SV64",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "pamięć.",
@@ -9505,8 +9505,8 @@
     },
     {
       "id": "SV65",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "jednostki pracy.",
@@ -9514,8 +9514,8 @@
     },
     {
       "id": "SV66",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "checkpoint.",
@@ -9523,8 +9523,8 @@
     },
     {
       "id": "SV67",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "alternatywna strategia.",
@@ -9532,8 +9532,8 @@
     },
     {
       "id": "SV68",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "3 próby.",
@@ -9541,8 +9541,8 @@
     },
     {
       "id": "SV69",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "awaria Workera.",
@@ -9550,8 +9550,8 @@
     },
     {
       "id": "SV70",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "zamknięcie aplikacji.",
@@ -9559,8 +9559,8 @@
     },
     {
       "id": "SV71",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "stary requestId.",
@@ -9568,8 +9568,8 @@
     },
     {
       "id": "SV72",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "rewizja szkicu.",
@@ -9577,8 +9577,8 @@
     },
     {
       "id": "SV73",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "restore generacja.",
@@ -9586,8 +9586,8 @@
     },
     {
       "id": "SV74",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "utrata uprawnień.",
@@ -9595,8 +9595,8 @@
     },
     {
       "id": "SV75",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "przekroczenie zapasu.",
@@ -9604,8 +9604,8 @@
     },
     {
       "id": "SV76",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "błędny status.",
@@ -9613,8 +9613,8 @@
     },
     {
       "id": "SV77",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "błędna wartość.",
@@ -9622,8 +9622,8 @@
     },
     {
       "id": "SV78",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "błędny hash.",
@@ -9631,8 +9631,8 @@
     },
     {
       "id": "SV79",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "oracle.",
@@ -9640,8 +9640,8 @@
     },
     {
       "id": "SV80",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "property tests.",
@@ -9649,8 +9649,8 @@
     },
     {
       "id": "SV81",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "deterministyczność.",
@@ -9658,8 +9658,8 @@
     },
     {
       "id": "SV82",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "typowy benchmark.",
@@ -9667,8 +9667,8 @@
     },
     {
       "id": "SV83",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "maksymalny benchmark.",
@@ -9676,8 +9676,8 @@
     },
     {
       "id": "SV84",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/24-chip-allocation-solver-specification.md",
       "subject": "fizyczne offline.",
@@ -24179,127 +24179,127 @@
   "fixtures": [
     {
       "id": "RF-FIN-001",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-002",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-003",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-004",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-005",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-006",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-007",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-008",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-009",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-010",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-011",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-012",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-013",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-014",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-015",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-016",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-017",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-FIN-018",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
@@ -24382,162 +24382,162 @@
     },
     {
       "id": "RF-LIFE-012",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "RESTRICT",
+      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-COR-001",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "HISTORICAL",
+      "reason": "Wynik lub kształt pochodzi z wcześniejszego kontraktu. Zachować identyfikator, treść i wynik jako dowód historyczny.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CAN-001",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CAN-002",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-001",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-002",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-003",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-004",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-005",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-006",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-007",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-008",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-009",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-010",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-011",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-012",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-013",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-014",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-015",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-016",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-017",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-SOL-018",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CHIP-001",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
@@ -24550,8 +24550,8 @@
     },
     {
       "id": "RF-CASH-001",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
@@ -24662,141 +24662,141 @@
     },
     {
       "id": "RF-CON-001",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-002",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-003",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-004",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-005",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-006",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-007",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-008",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-009",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-010",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-011",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-012",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-013",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-014",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-015",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-016",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-017",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-018",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-019",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CON-020",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
@@ -24809,183 +24809,183 @@
     },
     {
       "id": "RF-PWA-001",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-PWA-002",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-PWA-003",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-PWA-004",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-PWA-005",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-PWA-006",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-PWA-007",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-PWA-008",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-PWA-009",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-PWA-010",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-PWA-011",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-PWA-012",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-COR-002",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-COR-003",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-COR-004",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "RESTRICT",
+      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-COR-005",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "RESTRICT",
+      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-COR-006",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "RESTRICT",
+      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-COR-007",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "HISTORICAL",
+      "reason": "Wynik lub kształt pochodzi z wcześniejszego kontraktu. Zachować identyfikator, treść i wynik jako dowód historyczny.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-COR-008",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "HISTORICAL",
+      "reason": "Wynik lub kształt pochodzi z wcześniejszego kontraktu. Zachować identyfikator, treść i wynik jako dowód historyczny.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CHIP-002",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CHIP-003",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CHIP-004",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CHIP-005",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CHIP-006",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CHIP-007",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CHIP-008",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
@@ -25047,8 +25047,8 @@
     },
     {
       "id": "RF-REC-010",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "RESTRICT",
+      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
@@ -25068,50 +25068,50 @@
     },
     {
       "id": "RF-CASH-002",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CASH-003",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CASH-004",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CASH-005",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CASH-006",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CASH-007",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CASH-008",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
@@ -25145,8 +25145,8 @@
     },
     {
       "id": "RF-STAT-007",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "RESTRICT",
+      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
@@ -25243,22 +25243,22 @@
     },
     {
       "id": "RF-BK-004",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "HISTORICAL",
+      "reason": "Wynik lub kształt pochodzi z wcześniejszego kontraktu. Zachować identyfikator, treść i wynik jako dowód historyczny.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-BK-005",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "HISTORICAL",
+      "reason": "Wynik lub kształt pochodzi z wcześniejszego kontraktu. Zachować identyfikator, treść i wynik jako dowód historyczny.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-BK-006",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "HISTORICAL",
+      "reason": "Wynik lub kształt pochodzi z wcześniejszego kontraktu. Zachować identyfikator, treść i wynik jako dowód historyczny.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
@@ -25362,8 +25362,8 @@
     },
     {
       "id": "RF-TR-002",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "HISTORICAL",
+      "reason": "Wynik lub kształt pochodzi z wcześniejszego kontraktu. Zachować identyfikator, treść i wynik jako dowód historyczny.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
@@ -25467,22 +25467,22 @@
     },
     {
       "id": "RF-CRYPTO-004",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "HISTORICAL",
+      "reason": "Wynik lub kształt pochodzi z wcześniejszego kontraktu. Zachować identyfikator, treść i wynik jako dowód historyczny.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CRYPTO-005",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "HISTORICAL",
+      "reason": "Wynik lub kształt pochodzi z wcześniejszego kontraktu. Zachować identyfikator, treść i wynik jako dowód historyczny.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
     {
       "id": "RF-CRYPTO-006",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "HISTORICAL",
+      "reason": "Wynik lub kształt pochodzi z wcześniejszego kontraktu. Zachować identyfikator, treść i wynik jako dowód historyczny.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/26-reference-test-fixtures.md"
     },
@@ -26027,7 +26027,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26035,7 +26035,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26043,7 +26043,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26051,7 +26051,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26059,7 +26059,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26067,7 +26067,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26075,7 +26075,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26083,7 +26083,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26091,7 +26091,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26099,7 +26099,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26107,7 +26107,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26115,7 +26115,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26123,7 +26123,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26131,7 +26131,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26139,7 +26139,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26147,7 +26147,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26155,7 +26155,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26163,7 +26163,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26171,7 +26171,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26179,7 +26179,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26187,7 +26187,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26195,7 +26195,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26203,7 +26203,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26211,7 +26211,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26219,7 +26219,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26227,7 +26227,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26235,7 +26235,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26243,7 +26243,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26251,7 +26251,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26259,7 +26259,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26267,7 +26267,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26275,7 +26275,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26283,7 +26283,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26291,7 +26291,7 @@
       "impact": "RESTRICT",
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Rozdzielić aktywną kopertę od historycznego kształtu, zachować ścisłość i testy odmowy."
     },
     {
@@ -26299,7 +26299,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26307,7 +26307,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26315,7 +26315,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26323,7 +26323,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26331,7 +26331,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26339,7 +26339,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26347,7 +26347,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26355,7 +26355,7 @@
       "impact": "RESTRICT",
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Rozdzielić aktywną kopertę od historycznego kształtu, zachować ścisłość i testy odmowy."
     },
     {
@@ -26363,7 +26363,7 @@
       "impact": "RESTRICT",
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Rozdzielić aktywną kopertę od historycznego kształtu, zachować ścisłość i testy odmowy."
     },
     {
@@ -26371,7 +26371,7 @@
       "impact": "RESTRICT",
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Rozdzielić aktywną kopertę od historycznego kształtu, zachować ścisłość i testy odmowy."
     },
     {
@@ -26379,7 +26379,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26387,7 +26387,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26395,7 +26395,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26403,7 +26403,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26411,7 +26411,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26419,7 +26419,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26427,7 +26427,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26435,7 +26435,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26443,7 +26443,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26451,7 +26451,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26459,7 +26459,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26467,7 +26467,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26475,7 +26475,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26483,7 +26483,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26491,7 +26491,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26499,7 +26499,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26507,7 +26507,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26515,7 +26515,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26523,7 +26523,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26531,7 +26531,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26539,7 +26539,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26547,7 +26547,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26555,7 +26555,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26563,7 +26563,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26571,7 +26571,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26579,7 +26579,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26587,7 +26587,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26595,7 +26595,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26603,7 +26603,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26611,7 +26611,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26619,7 +26619,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26627,7 +26627,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26635,7 +26635,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26643,7 +26643,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26651,7 +26651,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26659,7 +26659,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26667,7 +26667,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26675,7 +26675,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26683,7 +26683,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26691,7 +26691,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26699,7 +26699,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26707,7 +26707,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26715,7 +26715,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26723,7 +26723,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26731,7 +26731,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26739,7 +26739,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26747,7 +26747,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26755,7 +26755,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26763,7 +26763,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26771,7 +26771,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26779,7 +26779,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26787,7 +26787,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26795,7 +26795,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26803,7 +26803,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26811,7 +26811,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26819,7 +26819,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26827,7 +26827,7 @@
       "impact": "RESTRICT",
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Rozdzielić aktywną kopertę od historycznego kształtu, zachować ścisłość i testy odmowy."
     },
     {
@@ -26835,7 +26835,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26843,7 +26843,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26851,7 +26851,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26859,7 +26859,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26867,7 +26867,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26875,7 +26875,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26883,7 +26883,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26891,7 +26891,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26899,7 +26899,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26907,7 +26907,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26915,7 +26915,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26923,7 +26923,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26931,7 +26931,7 @@
       "impact": "RESTRICT",
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Rozdzielić aktywną kopertę od historycznego kształtu, zachować ścisłość i testy odmowy."
     },
     {
@@ -26939,7 +26939,7 @@
       "impact": "RESTRICT",
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Rozdzielić aktywną kopertę od historycznego kształtu, zachować ścisłość i testy odmowy."
     },
     {
@@ -26947,7 +26947,7 @@
       "impact": "RESTRICT",
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Rozdzielić aktywną kopertę od historycznego kształtu, zachować ścisłość i testy odmowy."
     },
     {
@@ -26955,7 +26955,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26963,7 +26963,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26971,7 +26971,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26979,7 +26979,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26987,7 +26987,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -26995,7 +26995,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27003,7 +27003,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27011,7 +27011,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27019,7 +27019,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27027,7 +27027,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27035,7 +27035,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27043,7 +27043,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27051,7 +27051,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27059,7 +27059,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27067,7 +27067,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27075,7 +27075,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27083,7 +27083,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27091,7 +27091,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27099,7 +27099,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27107,7 +27107,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27115,7 +27115,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27123,7 +27123,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27131,7 +27131,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27139,7 +27139,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27147,7 +27147,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27155,7 +27155,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27163,7 +27163,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27171,7 +27171,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27179,7 +27179,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27187,7 +27187,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27195,7 +27195,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27203,7 +27203,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27211,7 +27211,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27219,7 +27219,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27227,7 +27227,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27235,7 +27235,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27243,7 +27243,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27251,7 +27251,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27259,7 +27259,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27267,7 +27267,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27275,7 +27275,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27283,7 +27283,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27291,7 +27291,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27299,7 +27299,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27331,7 +27331,7 @@
       "impact": "KEEP",
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app",
+      "evidence": "tests/app/contracts.test.ts",
       "nextStage": "Zachować asercje silnika/walidacji."
     },
     {
@@ -27512,6 +27512,20 @@
     }
   ],
   "files": [
+    {
+      "id": "AGENTS.md",
+      "impact": "RESTRICT",
+      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
+      "norm": "docs/86-dec-578-active-contract.md",
+      "evidence": "AGENTS.md"
+    },
+    {
+      "id": "README.md",
+      "impact": "RESTRICT",
+      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
+      "norm": "docs/86-dec-578-active-contract.md",
+      "evidence": "README.md"
+    },
     {
       "id": "app/contracts/index.ts",
       "impact": "RESTRICT",
@@ -28421,6 +28435,13 @@
       "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/dev/DEV-03-results.md"
+    },
+    {
+      "id": "docs/dev/DEV-04-SIMPLIFY-01-results.md",
+      "impact": "RESTRICT",
+      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
+      "norm": "docs/86-dec-578-active-contract.md",
+      "evidence": "docs/dev/DEV-04-SIMPLIFY-01-results.md"
     },
     {
       "id": "docs/dev/DEV-04-results.md",
