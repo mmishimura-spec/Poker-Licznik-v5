@@ -114,6 +114,32 @@ async function lookup(db: Stores, root: Root, request: OrdinaryEnvelope): Promis
   return undefined;
 }
 
+function checkCasOnlyTarget(request: OrdinaryEnvelope, rule: Rule, target: MarkerAddress, root: Root) {
+  const payload = request.payload;
+  switch (payload.type) {
+    case 'SETTING_CHANGE':
+      requireState((payload.key.startsWith('ui.') || payload.key.startsWith('statistics.')) &&
+        target.table === 'settings' && target.key === payload.key && rule.effect === 'T',
+      'AUTHORITY_DENIED', 'CAS-only is restricted to technical settings');
+      return;
+    case 'DRAFT_SAVE_PREPARATION':
+    case 'DRAFT_SAVE_COUNTING':
+    case 'DRAFT_SAVE_CORRECTION':
+    case 'ALLOCATION_ACCEPT':
+      requireState(target.table === 'gameDrafts' && target.key === root.activeGameId &&
+        request.revisions.expectedDraftId !== null && rule.effect === 'R',
+      'AUTHORITY_DENIED', 'CAS-only draft has no matching active scope');
+      return;
+    case 'COUNTING_RETURN_TO_PLAY':
+    case 'COMPLETED_RETURN_READY':
+      requireState(target.table === 'metadata' && target.key === 'ROOT' && rule.effect === 'B',
+        'AUTHORITY_DENIED', 'CAS-only return requires the ROOT marker');
+      return;
+    default:
+      requireState(false, 'AUTHORITY_DENIED', 'Command does not allow CAS-only');
+  }
+}
+
 function readMarker(target: MarkerAddress, read: ReadSet) {
   if (target.table === 'settings') {
     const record = read('settings', target.key);
@@ -229,7 +255,9 @@ interface WriteInput {
 }
 
 export type WriteResult =
-  | { status: 'COMMITTED' | 'ALREADY_COMMITTED'; changed: boolean; revisions: ReturnType<typeof revisions>; auditEventId?: Uuid };
+  | { status: 'COMMITTED' | 'ALREADY_COMMITTED'; changed: boolean; revisions: ReturnType<typeof revisions>; auditEventId?: Uuid }
+  | { status: 'RECOVERY_REQUIRED' | 'REJECTED'; error: ReturnType<typeof contractSchemas.DomainErrorV1.parse>;
+      auditEventId: Uuid; intentId: Uuid | null };
 
 export function createInternalWriter(db: Stores, rules: InternalRules) {
   return async (input: WriteInput): Promise<WriteResult> => {
@@ -254,12 +282,22 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
         if (previous?.receipt?.kind === 'STANDARD') {
           requireState(rule.receipt.kind === 'STANDARD' && previous.payload.action === rule.receipt.action,
             'IDEMPOTENCY_CONFLICT', 'Receipt does not match the handler');
+          const outcome = previous.receipt.outcome;
+          if (outcome.kind !== 'COMMITTED') {
+            return {
+              status: outcome.kind === 'RECOVERY_REQUIRED' ? 'RECOVERY_REQUIRED' : 'REJECTED',
+              error: outcome.error, intentId: previous.receipt.intentId, auditEventId: previous.id,
+            };
+          }
           return { status: 'ALREADY_COMMITTED', changed: true, revisions: revisions(previous.receipt), auditEventId: previous.id };
         }
 
         const target = rule.receipt.kind === 'CAS_ONLY' ? rule.receipt.target(request) : undefined;
         const addresses = [...rule.addresses(request, root)];
-        if (target) addresses.push(target);
+        if (target) {
+          checkCasOnlyTarget(request, rule, target, root);
+          addresses.push(target);
+        }
         const read = await loadReadSet(db, root, [...names], addresses);
         if (target && rule.receipt.kind === 'CAS_ONLY') {
           const last = readMarker(target, read);
