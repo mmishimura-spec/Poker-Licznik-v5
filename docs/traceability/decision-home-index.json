@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 578,
+  "count": 579,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8006,6 +8006,43 @@
         "DEC-551",
         "DEC-562",
         "DEC-573"
+      ]
+    },
+    {
+      "decisionId": "DEC-579",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-REC",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/87-dec-579-plan-confirmation.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S19",
+        "S27"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-532",
+        "DEC-533",
+        "DEC-535",
+        "DEC-539",
+        "DEC-542",
+        "DEC-556",
+        "DEC-558"
       ]
     }
   ]
