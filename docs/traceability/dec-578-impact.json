@@ -3,7 +3,7 @@
   "baseline": "39ace5338d05826a36fadf634addc35950bbfc8b",
   "decision": "DEC-578",
   "status": "PARTIAL_EXPLICIT_BLOCKERS",
-  "classificationNote": "Każdy wiersz ma dyspozycję, powód i źródło. BLOCKED oznacza brak pełnego przeglądu lub potwierdzenia danych; sama enumeracja nie jest odbiorem semantycznym.",
+  "classificationNote": "Wspólne dyspozycje DEC-578–580 i jawne pozostałe blokery. Kryterium w macierzy jest planem dowodu, a nie wynikiem wykonania.",
   "decisions": [
     {
       "id": "DEC-001",
@@ -591,11 +591,19 @@
     },
     {
       "id": "DEC-074",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Bez rejestracji przekazań między graczami wynikających z gry."
+      "subject": "Bez rejestracji przekazań między graczami wynikających z gry.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-075",
@@ -631,11 +639,19 @@
     },
     {
       "id": "DEC-079",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Częściowe przekazanie: odzyskanie według rzeczywistych ilości lub bezpieczne dokończenie."
+      "subject": "Częściowe przekazanie: odzyskanie według rzeczywistych ilości lub bezpieczne dokończenie.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-080",
@@ -799,19 +815,35 @@
     },
     {
       "id": "DEC-100",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Rozszerzenie do sześciu statusów, w tym PHYSICAL_CONFIRMED i RESOLVED_PARTIAL."
+      "subject": "Rozszerzenie do sześciu statusów, w tym PHYSICAL_CONFIRMED i RESOLVED_PARTIAL.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-101",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Dokończenie, zatwierdzenie rzeczywistej części lub fizyczne odwrócenie."
+      "subject": "Dokończenie, zatwierdzenie rzeczywistej części lub fizyczne odwrócenie.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-102",
@@ -887,11 +919,19 @@
     },
     {
       "id": "DEC-111",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Blokada rozliczenia do pełnego uzgodnienia kolorów."
+      "subject": "Blokada rozliczenia do pełnego uzgodnienia kolorów.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-112",
@@ -1095,19 +1135,35 @@
     },
     {
       "id": "DEC-137",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "UUID v4, osobna numeracja biznesowa."
+      "subject": "UUID v4, osobna numeracja biznesowa.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-138",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Całkowite grosze, bezpieczna arytmetyka i BigInt pośrednio."
+      "subject": "Całkowite grosze, bezpieczna arytmetyka i BigInt pośrednio.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-139",
@@ -1127,11 +1183,19 @@
     },
     {
       "id": "DEC-141",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Unikalny accountKey, saldo z księgi."
+      "subject": "Unikalny accountKey, saldo z księgi.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-142",
@@ -1151,19 +1215,35 @@
     },
     {
       "id": "DEC-144",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Walidacja wszystkich referencji w domenie."
+      "subject": "Walidacja wszystkich referencji w domenie.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-145",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Osobne rewizje biznesowa, techniczna, szkicu i zamiaru."
+      "subject": "Osobne rewizje biznesowa, techniczna, szkicu i zamiaru.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-146",
@@ -1175,35 +1255,67 @@
     },
     {
       "id": "DEC-147",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "CAS w transakcji z generacją i urządzeniem."
+      "subject": "CAS w transakcji z generacją i urządzeniem.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-148",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Trwały klucz, hash planu, deterministyczne klucze podrzędne."
+      "subject": "Trwały klucz, hash planu, deterministyczne klucze podrzędne.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-149",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Niezmienne księga i ruchy, odwrócenia i nowe rekordy."
+      "subject": "Niezmienne księga i ruchy, odwrócenia i nowe rekordy.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-150",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Unikalny activeSlot i metadata."
+      "subject": "Unikalny activeSlot i metadata.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-151",
@@ -1215,19 +1327,35 @@
     },
     {
       "id": "DEC-152",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Pełna walidacja przed finansami."
+      "subject": "Pełna walidacja przed finansami.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-153",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "DATA_INVALID bez automatycznego resetu."
+      "subject": "DATA_INVALID bez automatycznego resetu.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-154",
@@ -1255,11 +1383,19 @@
     },
     {
       "id": "DEC-157",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Atomowe skutki, osobne etapy fizycznego zamiaru."
+      "subject": "Atomowe skutki, osobne etapy fizycznego zamiaru.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-158",
@@ -1271,11 +1407,19 @@
     },
     {
       "id": "DEC-159",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "19 tabel, indeksy i 30 DBI."
+      "subject": "19 tabel, indeksy i 30 DBI.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-160",
@@ -4199,51 +4343,99 @@
     },
     {
       "id": "DEC-525",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Potwierdzenie wykonania trwałej operacji w istniejącym obowiązkowym zdarzeniu audytowym, atomowo ze skutkiem; bez dodatkowej tabeli."
+      "subject": "Potwierdzenie wykonania trwałej operacji w istniejącym obowiązkowym zdarzeniu audytowym, atomowo ze skutkiem; bez dodatkowej tabeli.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-526",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Autosave i ustawienia techniczne: CAS i identyfikator ostatniego zapisu; starsze ponowienia odrzucane bez nadpisywania nowszych danych."
+      "subject": "Autosave i ustawienia techniczne: CAS i identyfikator ostatniego zapisu; starsze ponowienia odrzucane bez nadpisywania nowszych danych.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-527",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Oddzielny hash treści polecenia i hash planu operacji."
+      "subject": "Oddzielny hash treści polecenia i hash planu operacji.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-528",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wynik polecenia rozróżnia fazy PREPARED, PHYSICAL_CONFIRMED, FINAL i NON_PHYSICAL."
+      "subject": "Wynik polecenia rozróżnia fazy PREPARED, PHYSICAL_CONFIRMED, FINAL i NON_PHYSICAL.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-529",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Web Locks obowiązkowy dla operacji zmiany uprawnień między magazynami; fallback zachowany dla zwykłych zapisów."
+      "subject": "Web Locks obowiązkowy dla operacji zmiany uprawnień między magazynami; fallback zachowany dla zwykłych zapisów.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-530",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Kontrola przewidywanego rozmiaru danych przed każdym nowym zobowiązaniem, bez arbitralnego limitu dokupień."
+      "subject": "Kontrola przewidywanego rozmiaru danych przed każdym nowym zobowiązaniem, bez arbitralnego limitu dokupień.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-531",
@@ -4255,35 +4447,58 @@
     },
     {
       "id": "DEC-532",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Jawne FULL wykorzystuje trwały plan. Szczegóły rzeczywistych rozbieżności, brak obserwacji i dowody niezależne pozostają w recovery.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant B: rejestrowanie rzeczywistych nieplanowanych ruchów gotówki i żetonów w istniejących kontraktach PhysicalObservation i RecoveryStep; rozróżnienie PLANNED (powiązanie z trwałym planem) i UNPLANNED (bez fikcyjnego powiązania, z uzasadnieniem). Plan niezmienny, obserwacje trwałe; obserwacja sama nie zmienia księgi ani ewidencji żetonów. Rozliczenie rzeczywistych skutków wyłącznie po pełnej walidacji domenowej, CAS, idempotencji i obowiązkowym audycie. Niewyjaśnione skutki utrzymują blokadę zgodnie z DEC-533; każdy dodatkowy krok fizyczny wymaga wcześniejszego trwałego planu. Bez dodatkowych tabel, poleceń, typów audytu i funkcjonalności."
+      "subject": "Wariant B: rejestrowanie rzeczywistych nieplanowanych ruchów gotówki i żetonów w istniejących kontraktach PhysicalObservation i RecoveryStep; rozróżnienie PLANNED (powiązanie z trwałym planem) i UNPLANNED (bez fikcyjnego powiązania, z uzasadnieniem). Plan niezmienny, obserwacje trwałe; obserwacja sama nie zmienia księgi ani ewidencji żetonów. Rozliczenie rzeczywistych skutków wyłącznie po pełnej walidacji domenowej, CAS, idempotencji i obowiązkowym audycie. Niewyjaśnione skutki utrzymują blokadę zgodnie z DEC-533; każdy dodatkowy krok fizyczny wymaga wcześniejszego trwałego planu. Bez dodatkowych tabel, poleceń, typów audytu i funkcjonalności.",
+      "criteria": [
+        "P01",
+        "P04",
+        "P08"
+      ]
     },
     {
       "id": "DEC-533",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Jawne FULL wykorzystuje trwały plan. Szczegóły rzeczywistych rozbieżności, brak obserwacji i dowody niezależne pozostają w recovery.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Klasyfikacja skutków fizycznych w recovery w istniejących kontraktach PhysicalObservation i RecoveryStep: FULL (pełny), PARTIAL (częściowy, znany), NONE (potwierdzony brak skutku), UNKNOWN (nieznany, utrzymuje blokadę). Rozliczenie wyłącznie na podstawie ustalonych rzeczywistych skutków z zachowaniem reguł finansowych i integralności, w tym DEC-111. Null nie oznacza zera. Plan niezmienny, obserwacje trwałe, każdy dodatkowy krok fizyczny poprzedzony trwałym planem; zakaz automatycznego ponawiania. Bez nowych funkcjonalności, tabel, poleceń, typów audytu i stanów głównych."
+      "subject": "Klasyfikacja skutków fizycznych w recovery w istniejących kontraktach PhysicalObservation i RecoveryStep: FULL (pełny), PARTIAL (częściowy, znany), NONE (potwierdzony brak skutku), UNKNOWN (nieznany, utrzymuje blokadę). Rozliczenie wyłącznie na podstawie ustalonych rzeczywistych skutków z zachowaniem reguł finansowych i integralności, w tym DEC-111. Null nie oznacza zera. Plan niezmienny, obserwacje trwałe, każdy dodatkowy krok fizyczny poprzedzony trwałym planem; zakaz automatycznego ponawiania. Bez nowych funkcjonalności, tabel, poleceń, typów audytu i stanów głównych.",
+      "criteria": [
+        "P01",
+        "P04",
+        "P08"
+      ]
     },
     {
       "id": "DEC-534",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Doprecyzowanie DEC-111: rozliczenie rozgrywki wymaga jednoczesnej pełnej zgodności wartości finansowej puli oraz ilości żetonów każdego koloru ze stanem ewidencyjnym wynikającym ze wszystkich zatwierdzonych ruchów. Dopuszcza się uwzględnianie rzeczywistych, udokumentowanych i zweryfikowanych ruchów nieplanowanych zgodnie z DEC-532 i DEC-533. Uzgodnienie nie może polegać na modyfikacji pierwotnej historii, fikcyjnych ruchach, automatycznym wyrównywaniu różnic ani zmianie wyników finansowych. Niewyjaśniona rozbieżność wartości lub ilości dowolnego koloru uniemożliwia rozliczenie. Zachowuje się zerową tolerancję, obowiązek inwentaryzacji po wykryciu różnicy oraz zakaz rozliczenia niezweryfikowanego."
+      "subject": "Doprecyzowanie DEC-111: rozliczenie rozgrywki wymaga jednoczesnej pełnej zgodności wartości finansowej puli oraz ilości żetonów każdego koloru ze stanem ewidencyjnym wynikającym ze wszystkich zatwierdzonych ruchów. Dopuszcza się uwzględnianie rzeczywistych, udokumentowanych i zweryfikowanych ruchów nieplanowanych zgodnie z DEC-532 i DEC-533. Uzgodnienie nie może polegać na modyfikacji pierwotnej historii, fikcyjnych ruchach, automatycznym wyrównywaniu różnic ani zmianie wyników finansowych. Niewyjaśniona rozbieżność wartości lub ilości dowolnego koloru uniemożliwia rozliczenie. Zachowuje się zerową tolerancję, obowiązek inwentaryzacji po wykryciu różnicy oraz zakaz rozliczenia niezweryfikowanego.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-535",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Jawne FULL wykorzystuje trwały plan. Szczegóły rzeczywistych rozbieżności, brak obserwacji i dowody niezależne pozostają w recovery.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant A, doprecyzowanie DEC-533: PARTIAL obejmuje wszystkie znane, niezerowe skutki fizyczne niezgodne z planem, w tym wykonanie częściowe, przekroczenie planowanej ilości i odmienne ruchy. Jeśli choć jeden wymagany skutek pozostaje nieznany, obowiązuje UNKNOWN. NONE wymaga potwierdzenia braku skutków fizycznych brutto, nie tylko zerowego bilansu netto. FULL oznacza znany skutek w pełni zgodny z planem. Klasyfikacja nie stanowi zgody na automatyczne rozliczenie; zachować DEC-111, DEC-532–534 i trwały plan przed każdym dodatkowym krokiem fizycznym. Bez dodatkowych klasyfikacji, stanów, tabel, poleceń, zdarzeń audytowych i funkcjonalności."
+      "subject": "Wariant A, doprecyzowanie DEC-533: PARTIAL obejmuje wszystkie znane, niezerowe skutki fizyczne niezgodne z planem, w tym wykonanie częściowe, przekroczenie planowanej ilości i odmienne ruchy. Jeśli choć jeden wymagany skutek pozostaje nieznany, obowiązuje UNKNOWN. NONE wymaga potwierdzenia braku skutków fizycznych brutto, nie tylko zerowego bilansu netto. FULL oznacza znany skutek w pełni zgodny z planem. Klasyfikacja nie stanowi zgody na automatyczne rozliczenie; zachować DEC-111, DEC-532–534 i trwały plan przed każdym dodatkowym krokiem fizycznym. Bez dodatkowych klasyfikacji, stanów, tabel, poleceń, zdarzeń audytowych i funkcjonalności.",
+      "criteria": [
+        "P01",
+        "P04",
+        "P08"
+      ]
     },
     {
       "id": "DEC-536",
@@ -4311,19 +4526,32 @@
     },
     {
       "id": "DEC-539",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Jawne FULL wykorzystuje trwały plan. Szczegóły rzeczywistych rozbieżności, brak obserwacji i dowody niezależne pozostają w recovery.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Doprecyzowanie DEC-532: szczegółowa tablica ObservedCashMovement w istniejącym PhysicalObservation, z identyfikatorem, PLANNED/UNPLANNED, referencją do rzeczywistego planu lub null, kierunkiem CASH_IN/CASH_OUT, kwotą w groszach, playerId i fundingId jeśli dotyczą, uzasadnieniem ruchu nieplanowanego. Ustalenie rzeczywistych przepływów i właścicieli, nie tylko sum; brak fikcyjnego powiązania, brak księgowania przez samą obserwację. Zachować blokadę przy nieustalonych faktach, niezmienny plan, CAS, idempotencję i audyt. Bez nowych tabel, poleceń, typów audytu i funkcjonalności."
+      "subject": "Doprecyzowanie DEC-532: szczegółowa tablica ObservedCashMovement w istniejącym PhysicalObservation, z identyfikatorem, PLANNED/UNPLANNED, referencją do rzeczywistego planu lub null, kierunkiem CASH_IN/CASH_OUT, kwotą w groszach, playerId i fundingId jeśli dotyczą, uzasadnieniem ruchu nieplanowanego. Ustalenie rzeczywistych przepływów i właścicieli, nie tylko sum; brak fikcyjnego powiązania, brak księgowania przez samą obserwację. Zachować blokadę przy nieustalonych faktach, niezmienny plan, CAS, idempotencję i audyt. Bez nowych tabel, poleceń, typów audytu i funkcjonalności.",
+      "criteria": [
+        "P01",
+        "P04",
+        "P08"
+      ]
     },
     {
       "id": "DEC-540",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant C: niezmienione zdarzenia finansowania zachowują fundingId; zmienione otrzymują nowe ID i referencje do zastępowanego finansowania. Aktualna migawka obejmuje wyłącznie skuteczne finansowanie, bez podwójnego zliczania; wcześniejsze rewizje pozostają niezmienne. Odtworzenie pominiętego finansowania wyłącznie na podstawie udokumentowanych rzeczywistych faktów. Korekta ewidencyjna nie tworzy fikcyjnego zamiaru fizycznego ani czasu przekazania gotówki; korekta fizyczna wymaga istniejącego OperationIntent. Zachować reguły korekt, księgi, CAS i audytu. Bez nowych tabel, poleceń, typów audytu i funkcjonalności."
+      "subject": "Wariant C: niezmienione zdarzenia finansowania zachowują fundingId; zmienione otrzymują nowe ID i referencje do zastępowanego finansowania. Aktualna migawka obejmuje wyłącznie skuteczne finansowanie, bez podwójnego zliczania; wcześniejsze rewizje pozostają niezmienne. Odtworzenie pominiętego finansowania wyłącznie na podstawie udokumentowanych rzeczywistych faktów. Korekta ewidencyjna nie tworzy fikcyjnego zamiaru fizycznego ani czasu przekazania gotówki; korekta fizyczna wymaga istniejącego OperationIntent. Zachować reguły korekt, księgi, CAS i audytu. Bez nowych tabel, poleceń, typów audytu i funkcjonalności.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-541",
@@ -4336,10 +4564,15 @@
     {
       "id": "DEC-542",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Jawne FULL wykorzystuje trwały plan. Szczegóły rzeczywistych rozbieżności, brak obserwacji i dowody niezależne pozostają w recovery.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant B: typowane potwierdzenia operatora dla historycznych wyników i udokumentowanej rekonstrukcji finansowania w istniejących strukturach, z rzeczywistą podstawą, zakresem, kwotami i czasem potwierdzenia. Rozróżnić dowód wewnętrzny i ręczny; nie fabrykować referencji, zamiarów ani dat fizycznych. Nie zastępować kontroli finansowych ani traktować oświadczenia jako niezależnego dowodu autentyczności. Bez nowych tabel, załączników i funkcjonalności."
+      "subject": "Wariant B: typowane potwierdzenia operatora dla historycznych wyników i udokumentowanej rekonstrukcji finansowania w istniejących strukturach, z rzeczywistą podstawą, zakresem, kwotami i czasem potwierdzenia. Rozróżnić dowód wewnętrzny i ręczny; nie fabrykować referencji, zamiarów ani dat fizycznych. Nie zastępować kontroli finansowych ani traktować oświadczenia jako niezależnego dowodu autentyczności. Bez nowych tabel, załączników i funkcjonalności.",
+      "criteria": [
+        "P01",
+        "P04",
+        "P08"
+      ]
     },
     {
       "id": "DEC-543",
@@ -4400,10 +4633,18 @@
     {
       "id": "DEC-550",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Konserwatywna macierz istniejących ruchów żetonów: usunięcie tylko fizycznie dostępnych lub wyłączonych poza grą, utrata z rzeczywiście ustalonego koszyka poza grą, odnalezienie do udokumentowanego dostępnego lub wyłączonego; korekta inwentaryzacyjna tylko rzeczywisty udokumentowany dozwolony kierunek, odwrócenie dokładnie odwrotne do oryginału. Bez fikcyjnego uzgodnienia kolorów, zmiany wyniku, MISSING->EXTERNAL bez odrębnej zatwierdzonej procedury, nowych typów ruchów i funkcjonalności. DEC-111/534 zachowane."
+      "subject": "Konserwatywna macierz istniejących ruchów żetonów: usunięcie tylko fizycznie dostępnych lub wyłączonych poza grą, utrata z rzeczywiście ustalonego koszyka poza grą, odnalezienie do udokumentowanego dostępnego lub wyłączonego; korekta inwentaryzacyjna tylko rzeczywisty udokumentowany dozwolony kierunek, odwrócenie dokładnie odwrotne do oryginału. Bez fikcyjnego uzgodnienia kolorów, zmiany wyniku, MISSING->EXTERNAL bez odrębnej zatwierdzonej procedury, nowych typów ruchów i funkcjonalności. DEC-111/534 zachowane.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-551",
@@ -4431,27 +4672,44 @@
     },
     {
       "id": "DEC-554",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant A. Dopuszcza się utrwalanie zamknięć skutecznych źródeł finansowania w istniejących obowiązkowych zdarzeniach audytowych SESSION_PLAYER_REMOVED i SESSION_CANCELLED. Payloady obu akcji zawierają obowiązkową, ścisłą listę FundingClosure. Dla legalnych operacji niewymagających fizycznego OperationIntent zdarzenie audytowe stanowi normatywne trwałe źródło dowodu zamknięcia finansowania. Dla operacji fizycznych źródłem pozostaje terminalny OperationIntent, a zdarzenie audytowe zawiera jego zgodną projekcję, która nie stanowi odrębnego zamknięcia. Wszystkie źródła zamknięcia tworzą wspólną projekcję skutecznego finansowania z globalną kontrolą unikalności fundingId w zachowanej gałęzi historii. Zamknięcia, skutki księgowe, zmiany uczestników lub gry, wymagane rewizje, audyt i receipt są zapisywane atomowo, zgodnie z CAS, generacją, idempotencją i preflight pojemności. Nie dopuszcza się fikcyjnych intentów, fikcyjnych transakcji, ponownego rozliczenia, reaktywacji zamkniętego finansowania ani wnioskowania o zamknięciu wyłącznie z salda. Zachować dotychczasowe zasady REFUND i KEEP oraz wszystkie warunki kontroli fizycznych. Bez nowych tabel, poleceń, akcji audytowych i rozszerzania funkcjonalności biznesowej."
+      "subject": "Wariant A. Dopuszcza się utrwalanie zamknięć skutecznych źródeł finansowania w istniejących obowiązkowych zdarzeniach audytowych SESSION_PLAYER_REMOVED i SESSION_CANCELLED. Payloady obu akcji zawierają obowiązkową, ścisłą listę FundingClosure. Dla legalnych operacji niewymagających fizycznego OperationIntent zdarzenie audytowe stanowi normatywne trwałe źródło dowodu zamknięcia finansowania. Dla operacji fizycznych źródłem pozostaje terminalny OperationIntent, a zdarzenie audytowe zawiera jego zgodną projekcję, która nie stanowi odrębnego zamknięcia. Wszystkie źródła zamknięcia tworzą wspólną projekcję skutecznego finansowania z globalną kontrolą unikalności fundingId w zachowanej gałęzi historii. Zamknięcia, skutki księgowe, zmiany uczestników lub gry, wymagane rewizje, audyt i receipt są zapisywane atomowo, zgodnie z CAS, generacją, idempotencją i preflight pojemności. Nie dopuszcza się fikcyjnych intentów, fikcyjnych transakcji, ponownego rozliczenia, reaktywacji zamkniętego finansowania ani wnioskowania o zamknięciu wyłącznie z salda. Zachować dotychczasowe zasady REFUND i KEEP oraz wszystkie warunki kontroli fizycznych. Bez nowych tabel, poleceń, akcji audytowych i rozszerzania funkcjonalności biznesowej.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-555",
-      "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Właściciel potwierdził brak danych v5 wymagających zachowania. Odrzucać nieobsługiwane formaty bez resetu.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant B. Właściciel potwierdza, że wcześniejsze projektowane kształty trwałych rekordów Poker Licznik v5 nie były wykorzystywane do zapisu danych wymagających zachowania lub migracji. Pierwszy kompletny i zatwierdzony zestaw formalnych kontraktów v5 stanowi bazową wersję trwałego modelu danych. Wcześniejsze wersje dokumentacji są historią projektową, a nie automatycznie wspieranymi wersjami trwałych danych. Nie tworzy się adapterów, deskryptorów migracji ani fikcyjnych rekordów historii migracji dla niewdrożonych formatów. Zachować wszystkie obowiązujące bramy wersji, ścisłą walidację V0–V6, kontrolę zgodności backupów oraz mechanizmy przyszłych migracji, aktualizacji i rollbacku. Nieznane i niewspierane wersje danych podlegają odrzuceniu bez automatycznego resetu, niejawnej konwersji lub nadpisania. Zachować historię dokumentacji, decyzji, testów oraz zatwierdzone zasady historycznego bootstrapu i regresji v4. Jeżeli zostanie ujawniony rzeczywisty wcześniejszy format danych wymagający zachowania, jego obsługa wymaga odrębnego zatwierdzonego kontraktu migracyjnego. Bez rozszerzania funkcjonalności biznesowej."
+      "subject": "Wariant B. Właściciel potwierdza, że wcześniejsze projektowane kształty trwałych rekordów Poker Licznik v5 nie były wykorzystywane do zapisu danych wymagających zachowania lub migracji. Pierwszy kompletny i zatwierdzony zestaw formalnych kontraktów v5 stanowi bazową wersję trwałego modelu danych. Wcześniejsze wersje dokumentacji są historią projektową, a nie automatycznie wspieranymi wersjami trwałych danych. Nie tworzy się adapterów, deskryptorów migracji ani fikcyjnych rekordów historii migracji dla niewdrożonych formatów. Zachować wszystkie obowiązujące bramy wersji, ścisłą walidację V0–V6, kontrolę zgodności backupów oraz mechanizmy przyszłych migracji, aktualizacji i rollbacku. Nieznane i niewspierane wersje danych podlegają odrzuceniu bez automatycznego resetu, niejawnej konwersji lub nadpisania. Zachować historię dokumentacji, decyzji, testów oraz zatwierdzone zasady historycznego bootstrapu i regresji v4. Jeżeli zostanie ujawniony rzeczywisty wcześniejszy format danych wymagający zachowania, jego obsługa wymaga odrębnego zatwierdzonego kontraktu migracyjnego. Bez rozszerzania funkcjonalności biznesowej.",
+      "criteria": [
+        "P08",
+        "R06"
+      ]
     },
     {
       "id": "DEC-556",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Jawne FULL wykorzystuje trwały plan. Szczegóły rzeczywistych rozbieżności, brak obserwacji i dowody niezależne pozostają w recovery.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant B. Każdy dowód wymagany do ponownej walidacji zatwierdzonej operacji musi stanowić część trwałego modelu danych, być zapisany atomowo z operacją i zachować niezmienność zgodną z historią. Restart, backup w jednym pliku, restore i transfer urządzenia muszą umożliwiać pełną ponowną walidację bez ulotnego kontekstu poprzedniego procesu. Niezależny orakl testowy nie stanowi źródła danych produkcyjnych. Brak wymaganego dowodu oznacza odmowę i zachowanie obowiązujących blokad. Uwzględnić DEC-547 i DEC-555. Bez nowych tabel, poleceń, akcji audytowych i rozszerzania funkcjonalności biznesowej."
+      "subject": "Wariant B. Każdy dowód wymagany do ponownej walidacji zatwierdzonej operacji musi stanowić część trwałego modelu danych, być zapisany atomowo z operacją i zachować niezmienność zgodną z historią. Restart, backup w jednym pliku, restore i transfer urządzenia muszą umożliwiać pełną ponowną walidację bez ulotnego kontekstu poprzedniego procesu. Niezależny orakl testowy nie stanowi źródła danych produkcyjnych. Brak wymaganego dowodu oznacza odmowę i zachowanie obowiązujących blokad. Uwzględnić DEC-547 i DEC-555. Bez nowych tabel, poleceń, akcji audytowych i rozszerzania funkcjonalności biznesowej.",
+      "criteria": [
+        "P01",
+        "P04",
+        "P08"
+      ]
     },
     {
       "id": "DEC-557",
@@ -4463,11 +4721,16 @@
     },
     {
       "id": "DEC-558",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Jawne FULL wykorzystuje trwały plan. Szczegóły rzeczywistych rozbieżności, brak obserwacji i dowody niezależne pozostają w recovery.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant B. Każda nieplanowana wymiana żetonów dopuszczona podczas recovery musi posiadać trwałe powiązanie wszystkich obserwowanych faktów należących do tej konkretnej wymiany. Zachować zgodność wartości każdej wymiany, właściciela, wersji zestawu żetonów, sesji i obserwacji fizycznych. Grupowanie nie może być generowane retrospektywnie na podstawie matematycznego dopasowania kwot. Przy niewystarczającym dowodzie zachować recovery i wymagane blokady. Zachować DEC-111, DEC-113, DEC-534, DEC-550 i DEC-556."
+      "subject": "Wariant B. Każda nieplanowana wymiana żetonów dopuszczona podczas recovery musi posiadać trwałe powiązanie wszystkich obserwowanych faktów należących do tej konkretnej wymiany. Zachować zgodność wartości każdej wymiany, właściciela, wersji zestawu żetonów, sesji i obserwacji fizycznych. Grupowanie nie może być generowane retrospektywnie na podstawie matematycznego dopasowania kwot. Przy niewystarczającym dowodzie zachować recovery i wymagane blokady. Zachować DEC-111, DEC-113, DEC-534, DEC-550 i DEC-556.",
+      "criteria": [
+        "P01",
+        "P04",
+        "P08"
+      ]
     },
     {
       "id": "DEC-559",
@@ -4496,10 +4759,18 @@
     {
       "id": "DEC-562",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant B. Zastąpić DEC-553. Wyeliminować nowe rekonstruowane finansowanie bez wcześniejszego trwałego OperationIntent. Uzgodnić DEC-551 i DEC-557 z zakazem, zachowując legalne korekty istniejącego finansowania oraz DEC-554, DEC-556 i DEC-558. Nierozliczone operacje odzyskiwać z lokalnej bazy. Nie tworzyć fikcyjnych danych ani migracji niewdrożonych kształtów."
+      "subject": "Wariant B. Zastąpić DEC-553. Wyeliminować nowe rekonstruowane finansowanie bez wcześniejszego trwałego OperationIntent. Uzgodnić DEC-551 i DEC-557 z zakazem, zachowując legalne korekty istniejącego finansowania oraz DEC-554, DEC-556 i DEC-558. Nierozliczone operacje odzyskiwać z lokalnej bazy. Nie tworzyć fikcyjnych danych ani migracji niewdrożonych kształtów.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-563",
@@ -4527,75 +4798,147 @@
     },
     {
       "id": "DEC-566",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Przyjąć 30 nadrzędnych scenariuszy odbiorowych: finanse i rozliczenia 8, integralność i recovery 6, backup 4, restore 3, transfer 2, EMERGENCY 2, pojemność 3, PWA i aktualizacje 2. Scenariusze mogą zawierać wiele asercji i wariantów. Liczba 30 nie ogranicza testów jednostkowych, integracyjnych ani koniecznych prób bezpieczeństwa."
+      "subject": "Przyjąć 30 nadrzędnych scenariuszy odbiorowych: finanse i rozliczenia 8, integralność i recovery 6, backup 4, restore 3, transfer 2, EMERGENCY 2, pojemność 3, PWA i aktualizacje 2. Scenariusze mogą zawierać wiele asercji i wariantów. Liczba 30 nie ogranicza testów jednostkowych, integracyjnych ani koniecznych prób bezpieczeństwa.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-567",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "G1 oznacza IMPLEMENTATION READY i wymaga rozstrzygnięcia krytycznych reguł biznesowych, spójnych kontraktów, poprawnej matematyki finansowej, określonych mechanizmów atomowości, idempotencji i recovery oraz planu testów. G2 oznacza PRODUCTION READY. Dowody zależne od techniki wykonać podczas implementacji i przed G2. Osobna zgoda właściciela jest wymagana na rozpoczęcie implementacji i na publikację produkcyjną."
+      "subject": "G1 oznacza IMPLEMENTATION READY i wymaga rozstrzygnięcia krytycznych reguł biznesowych, spójnych kontraktów, poprawnej matematyki finansowej, określonych mechanizmów atomowości, idempotencji i recovery oraz planu testów. G2 oznacza PRODUCTION READY. Dowody zależne od techniki wykonać podczas implementacji i przed G2. Osobna zgoda właściciela jest wymagana na rozpoczęcie implementacji i na publikację produkcyjną.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-568",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zachować CAP-01–06: kontrolę dostępnej przestrzeni, konserwatywną rezerwę bezpieczeństwa, obsługę błędów zapisu, ochronę bazy i kopii, wznowienie recovery i walidację na rzeczywistym urządzeniu. Zastąpić wymóg pełnego formalnego dowodu 59 etykiet trzema scenariuszami: 480 gier z reprezentatywnymi długimi grami i wieloma rebuy, brak miejsca przy operacji finansowej oraz brak miejsca podczas backupu lub restore ze wspólnym mechanizmem transferu. Zachować limity formatu, kontrolę przed fizycznym zobowiązaniem oraz bezpieczne zakończenie lub recovery już przyjętych operacji. Bez limitu liczby gier lub rebuy."
+      "subject": "Zachować CAP-01–06: kontrolę dostępnej przestrzeni, konserwatywną rezerwę bezpieczeństwa, obsługę błędów zapisu, ochronę bazy i kopii, wznowienie recovery i walidację na rzeczywistym urządzeniu. Zastąpić wymóg pełnego formalnego dowodu 59 etykiet trzema scenariuszami: 480 gier z reprezentatywnymi długimi grami i wieloma rebuy, brak miejsca przy operacji finansowej oraz brak miejsca podczas backupu lub restore ze wspólnym mechanizmem transferu. Zachować limity formatu, kontrolę przed fizycznym zobowiązaniem oraz bezpieczne zakończenie lub recovery już przyjętych operacji. Bez limitu liczby gier lub rebuy.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-569",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wykonać próby rzeczywistej aplikacji, IndexedDB, Dexie, Web Locks, Service Worker i magazynu plików. Priorytet ma docelowe urządzenie użytkownika. Pozostałe platformy wymagają prób przed objęciem ich oficjalnym wsparciem. Bez deklarowania wsparcia dla niezweryfikowanych platform."
+      "subject": "Wykonać próby rzeczywistej aplikacji, IndexedDB, Dexie, Web Locks, Service Worker i magazynu plików. Priorytet ma docelowe urządzenie użytkownika. Pozostałe platformy wymagają prób przed objęciem ich oficjalnym wsparciem. Bez deklarowania wsparcia dla niezweryfikowanych platform.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-570",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zachować wszystkie dotychczasowe 735 testów modelowych, ich historię i wyniki. Zakończyć systematyczną rozbudowę formalnych modeli. Można współdzielić dowody dla powiązanych decyzji i wymagań z zachowaniem identyfikowalności indywidualnych decyzji. Nie wymagać pełnego przebiegu po każdej zmianie dokumentacji. Testy sprzeczne z nowymi zatwierdzonymi kontraktami aktualizować jawnie z uzasadnieniem i zachowaniem historii."
+      "subject": "Zachować wszystkie dotychczasowe 735 testów modelowych, ich historię i wyniki. Zakończyć systematyczną rozbudowę formalnych modeli. Można współdzielić dowody dla powiązanych decyzji i wymagań z zachowaniem identyfikowalności indywidualnych decyzji. Nie wymagać pełnego przebiegu po każdej zmianie dokumentacji. Testy sprzeczne z nowymi zatwierdzonymi kontraktami aktualizować jawnie z uzasadnieniem i zachowaniem historii.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-571",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zamrozić zakres funkcjonalny. Nowe decyzje dopuszczać wyłącznie w przypadku rzeczywistej sprzeczności, krytycznego ryzyka lub blokera implementacji. Pozostałe przygotowanie ograniczyć do ARCH-SIMPLIFY-05B i ARCH-SIMPLIFY-05C. Niezbędny zakres 05D i RBV-01–03 ująć w jednym zadaniu 05C."
+      "subject": "Zamrozić zakres funkcjonalny. Nowe decyzje dopuszczać wyłącznie w przypadku rzeczywistej sprzeczności, krytycznego ryzyka lub blokera implementacji. Pozostałe przygotowanie ograniczyć do ARCH-SIMPLIFY-05B i ARCH-SIMPLIFY-05C. Niezbędny zakres 05D i RBV-01–03 ująć w jednym zadaniu 05C.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-572",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zachować trzy rotowane lokalne kopie operacyjne, jedną niezależną lokalną kopię ostatniej rozliczonej gry poza rotacją operacyjną i dwie zewnętrzne. Każda zawiera pełny obraz bazy w JSON NONE z SHA-256. Poprawną kopię zastępować dopiero po trwałym zapisie i weryfikacji nowej. Rutynowy eksport zewnętrzny wyłącznie po rozliczeniu, z zachowanym zaleceniem po korekcie finansowej i obowiązkiem aktualnych kopii przed migracją lub transferem. Bez harmonogramów, przypomnień i konfiguracji retencji. Zachować DEC-565 i wszystkie blokady finansowe. Stosować tabelę DEC-560 po zmianie DEC-572 opisaną w dokumencie 30."
+      "subject": "Zachować trzy rotowane lokalne kopie operacyjne, jedną niezależną lokalną kopię ostatniej rozliczonej gry poza rotacją operacyjną i dwie zewnętrzne. Każda zawiera pełny obraz bazy w JSON NONE z SHA-256. Poprawną kopię zastępować dopiero po trwałym zapisie i weryfikacji nowej. Rutynowy eksport zewnętrzny wyłącznie po rozliczeniu, z zachowanym zaleceniem po korekcie finansowej i obowiązkiem aktualnych kopii przed migracją lub transferem. Bez harmonogramów, przypomnień i konfiguracji retencji. Zachować DEC-565 i wszystkie blokady finansowe. Stosować tabelę DEC-560 po zmianie DEC-572 opisaną w dokumencie 30.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-573",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant B. Zachować legalną korektę istniejącego zapisu z jednoznacznym poprzednikiem i recovery wcześniejszego trwałego intentu. CR04 dopuszczalny tylko wtedy, gdy istniejący wiarygodny dowód jednoznacznie ustala rzeczywiste zdarzenie, właściciela, kwotę i kierunek oraz wyklucza wcześniejsze rozliczenie tego samego faktu. Sama deklaracja, kwota, data, opis lub nowy identyfikator nie wystarczają. Jeżeli istniejące kontrakty nie zapewniają takiego dowodu, wycofać dodatnią ścieżkę CR04 bez intentu. Przy braku dowodu zachować dane i blokadę finansową; nie ponawiać fizycznej wypłaty. Bez dodatkowego rejestru dowodów i nowej funkcjonalności. Doprecyzowuje DEC-551, DEC-556 i DEC-562."
+      "subject": "Wariant B. Zachować legalną korektę istniejącego zapisu z jednoznacznym poprzednikiem i recovery wcześniejszego trwałego intentu. CR04 dopuszczalny tylko wtedy, gdy istniejący wiarygodny dowód jednoznacznie ustala rzeczywiste zdarzenie, właściciela, kwotę i kierunek oraz wyklucza wcześniejsze rozliczenie tego samego faktu. Sama deklaracja, kwota, data, opis lub nowy identyfikator nie wystarczają. Jeżeli istniejące kontrakty nie zapewniają takiego dowodu, wycofać dodatnią ścieżkę CR04 bez intentu. Przy braku dowodu zachować dane i blokadę finansową; nie ponawiać fizycznej wypłaty. Bez dodatkowego rejestru dowodów i nowej funkcjonalności. Doprecyzowuje DEC-551, DEC-556 i DEC-562.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-574",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant B. Po zweryfikowaniu kopii EXTERNAL i spełnieniu dotychczasowych warunków awaryjnego przejęcia aktywację dopuścić wyłącznie na podstawie wiarygodnych dowodów braku późniejszych skutków finansowych albo pełnej zgodności aktualnych zobowiązań każdej osoby z odtworzoną księgą. Wymaga aktualnej kontroli gotówki i wszystkich kolorów żetonów oraz trwałego powiązania dowodów z aktywacją, docelową generacją i właściwym stanem bazy. Agregaty, checksum, data kopii i deklaracja operatora nie wystarczają. Jeżeli istniejące kontrakty nie zapewniają rozstrzygalnego dowodu kompletności zobowiązań, zachować RECOVERY_PENDING i blokadę finansową. Bez rekonstrukcji utraconej historii, nowych rejestrów i uznawania spornych roszczeń. Doprecyzowuje DEC-548, DEC-556 i DEC-563."
+      "subject": "Wariant B. Po zweryfikowaniu kopii EXTERNAL i spełnieniu dotychczasowych warunków awaryjnego przejęcia aktywację dopuścić wyłącznie na podstawie wiarygodnych dowodów braku późniejszych skutków finansowych albo pełnej zgodności aktualnych zobowiązań każdej osoby z odtworzoną księgą. Wymaga aktualnej kontroli gotówki i wszystkich kolorów żetonów oraz trwałego powiązania dowodów z aktywacją, docelową generacją i właściwym stanem bazy. Agregaty, checksum, data kopii i deklaracja operatora nie wystarczają. Jeżeli istniejące kontrakty nie zapewniają rozstrzygalnego dowodu kompletności zobowiązań, zachować RECOVERY_PENDING i blokadę finansową. Bez rekonstrukcji utraconej historii, nowych rejestrów i uznawania spornych roszczeń. Doprecyzowuje DEC-548, DEC-556 i DEC-563.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "DEC-575",
@@ -4623,19 +4966,61 @@
     },
     {
       "id": "DEC-578",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "DEC-578 — wariant B, APPROVED 2026-12-04. Operator odpowiada za poprawność zatwierdzanych danych; aplikacja za obliczenia, integralność, trwałość i odporność na awarie. Zatwierdzone fakty finansowe i wyniki są niezmienne. Wyłączyć RECORD_CORRECTION, PHYSICAL_CORRECTION, REPLACE, REMOVE, zmianę historycznej wartości/źródła i ponowne rozliczenie zakończonej gry. Zachować METADATA_ONLY, edycję szkiców, legalne anulowania, zwroty, wypłaty, wymiany, pełne recovery istniejących intentów, rzeczywiste kompensacje, kontrole i blokady. Recovery nie zmienia zakończonych faktów. CR05/06 bez dodatniej historycznej naprawy; CR03/04 tylko legalne recovery, CR08/09 i EMERGENCY zgodnie z DEC-574/575. Nieznana różnica blokuje, bez fikcji i automatycznego wyrównania. Zachować 19 tabel, 55 poleceń, 85 akcji, Wn/Ma, zero tolerancji, CAS, receipt, Web Locks, ROOT/LOCAL, pojemność, backup 3+1+2. Zastępuje DEC-576/577 oraz wyłącznie sprzeczne zakresy wcześniejszych decyzji. Zachować historię i 735 dowodów, bez nowych modeli formalnych. FINAL-A–D zastąpić SIMPLIFY-01–03; osobny odbiór etapów, bez merge i DEV-05."
+      "subject": "DEC-578 — wariant B, APPROVED 2026-12-04. Operator odpowiada za poprawność zatwierdzanych danych; aplikacja za obliczenia, integralność, trwałość i odporność na awarie. Zatwierdzone fakty finansowe i wyniki są niezmienne. Wyłączyć RECORD_CORRECTION, PHYSICAL_CORRECTION, REPLACE, REMOVE, zmianę historycznej wartości/źródła i ponowne rozliczenie zakończonej gry. Zachować METADATA_ONLY, edycję szkiców, legalne anulowania, zwroty, wypłaty, wymiany, pełne recovery istniejących intentów, rzeczywiste kompensacje, kontrole i blokady. Recovery nie zmienia zakończonych faktów. CR05/06 bez dodatniej historycznej naprawy; CR03/04 tylko legalne recovery, CR08/09 i EMERGENCY zgodnie z DEC-574/575. Nieznana różnica blokuje, bez fikcji i automatycznego wyrównania. Zachować 19 tabel, 55 poleceń, 85 akcji, Wn/Ma, zero tolerancji, CAS, receipt, Web Locks, ROOT/LOCAL, pojemność, backup 3+1+2. Zastępuje DEC-576/577 oraz wyłącznie sprzeczne zakresy wcześniejszych decyzji. Zachować historię i 735 dowodów, bez nowych modeli formalnych. FINAL-A–D zastąpić SIMPLIFY-01–03; osobny odbiór etapów, bez merge i DEV-05.",
+      "criteria": [
+        "U03",
+        "P07",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ]
+    },
+    {
+      "id": "DEC-579",
+      "subject": "DEC-579 — wariant B2, APPROVED 2026-12-04. Bezbłędny operator wykonuje instrukcje gotówki, żetonów, właścicieli i źródeł. Jawne potwierdzenie FULL konkretnego trwałego planu, intentu i zakresu (także legalnego kroku recovery) wystarcza bez ponownego wpisywania kwot i kolorów. Silnik wyprowadza szczegółową trwałą obserwację z planu; jest to deklaracja wykonania, nie niezależny pomiar. Zachować szczegółowe obserwacje recovery, FULL/PARTIAL/NONE/UNKNOWN, legalne UNPLANNED, wszystkie statusy i rozliczenia terminalne, kompensacje, zwroty, FundingClosure, rzeczywiste liczenia i zero tolerancji. Zachować PREPARED przed instrukcją, PHYSICAL_CONFIRMED, FINAL, CAS, receipt, idempotencję, Web Locks, fencing, ROOT/LOCAL, pojemność i atomowość. Zakaz automatycznego potwierdzenia, ponowienia fizycznego po restarcie i utożsamiania null z zerem. DEC-578 pozostaje; nie przywracać korekt historycznych. Zmienić wejścia i UI, zachować trwały model obserwacji i dowodów. 19 tabel, 55 poleceń, 85 akcji, 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4; bez nowych modeli formalnych. Doprecyzowuje DEC-532, DEC-533, DEC-535, DEC-539, DEC-542, DEC-556, DEC-558 wyłącznie w zakresie FULL. Wspólny SIMPLIFY-01–03, osobny odbiór etapów, bez merge i DEV-05.",
+      "evidence": "docs/09-project-decisions.md",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
+      "criteria": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08"
+      ],
+      "reason": "Zatwierdzony zakres normatywny. Weryfikacja wykonawcza należy do późniejszego odbioru.",
+      "impact": "KEEP"
+    },
+    {
+      "id": "DEC-580",
+      "subject": "DEC-580 — wariant B1, APPROVED 2026-12-04. Dobrowolny zwrot żetonów uczestnika IN_PROGRESS do własnej rezerwy, zgoda i identyfikacja przez operatora, dodatnia wartość wyprowadzona z rzeczywistych ilości i zamrożonych nominałów. Wn GAME_POOL, Ma PLAYER_RESERVE, CASH bez zmian; IN_GAME → AVAILABLE, dokładność każdego koloru, nieujemne salda, Wn=Ma. Bez śledzenia posiadania per gracz, bez przypisania do fundingId, bez limitu liczby zwrotów, dozwolone ponowne dokupienie z rezerwy. Wynik = końcowe żetony + zwroty − wpisowe − dokupienia; suma wyników zero. Zatwierdzony fakt niezmienny DEC-578. Po pierwszym dodatnim terminalnym zwrocie (także częściowym) odmowa GAME_CANCELLATION; standardowe wcześniejsze rozliczenie dozwolone. Nierozliczony intent blokuje; udowodnione zero netto nie blokuje późniejszego anulowania. DEC-579 B2 FULL, pełne recovery PARTIAL/NONE/UNKNOWN, legalne kompensacje, PREPARED przed instrukcją, PHYSICAL_CONFIRMED, FINAL, CAS, receipt, Web Locks, fencing, ROOT/LOCAL, pojemność, atomowość. Jedno nowe polecenie CHIP_REDEMPTION, wariant OperationPayload, ruch CHIP_REDEMPTION_RETURN, akcja CHIP_REDEMPTION_COMMITTED; 19 tabel, bez nowych kont. Trwały fakt wiąże gracza, sesję, intent, ilości, wartość, transakcje i ruchy; projekcje bez podwójnego księgowania. Backup operacyjny AUTO po dodatnim terminalnym zwrocie, chroniona kopia bez zmian, 3+1+2. Zachować 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4, współdzielone R01–R06, bez nowych modeli formalnych. Ograniczony wyjątek od zamrożenia zakresu; wspólny SIMPLIFY-01-CLOSE przed implementacją, odbiór właściciela, bez merge i DEV-05.",
+      "evidence": "docs/09-project-decisions.md",
+      "norm": "docs/88-dec-580-chip-redemption.md",
+      "criteria": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "reason": "Zatwierdzony zakres normatywny. Weryfikacja wykonawcza należy do późniejszego odbioru.",
+      "impact": "KEEP"
     }
   ],
   "requirements": [
     {
       "id": "REQ-FIN-001",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
@@ -4644,13 +5029,22 @@
         "FT01",
         "DI21",
         "DI22"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
       "id": "REQ-FIN-002",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
@@ -4658,6 +5052,15 @@
       "testRefs": [
         "FT27",
         "DI25"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -4690,15 +5093,24 @@
     },
     {
       "id": "REQ-FIN-005",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
       "subject": "Rebuy z rezerwy",
       "testRefs": [
         "FT08"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -4755,22 +5167,31 @@
     },
     {
       "id": "REQ-FIN-010",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
       "subject": "Zerowanie puli",
       "testRefs": [
         "FT10"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
       "id": "REQ-FIN-011",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
@@ -4779,13 +5200,22 @@
         "FT20",
         "DI45",
         "DI46"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
       "id": "REQ-FIN-012",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
@@ -4793,13 +5223,22 @@
       "testRefs": [
         "FT21",
         "DI37"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
       "id": "REQ-FIN-013",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
@@ -4807,13 +5246,22 @@
       "testRefs": [
         "FT22",
         "DI18"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
       "id": "REQ-FIN-014",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
@@ -4821,13 +5269,22 @@
       "testRefs": [
         "FT30",
         "DI26"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
       "id": "REQ-FIN-015",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
@@ -4835,13 +5292,22 @@
       "testRefs": [
         "FT23",
         "DI41"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
       "id": "REQ-HOM-BK",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/09-project-decisions.md",
         "docs/30-home-backup-and-restore.md"
@@ -4855,6 +5321,15 @@
         "TR39",
         "TR41",
         "NC58"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -4881,8 +5356,8 @@
     {
       "id": "REQ-HOM-AUD",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/09-project-decisions.md",
         "docs/32-home-audit.md"
@@ -4893,13 +5368,22 @@
         "DI57",
         "NC50",
         "NC51"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
       "id": "REQ-HOM-DB",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/09-project-decisions.md",
         "docs/33-home-data-model.md"
@@ -4910,6 +5394,15 @@
         "HOM07",
         "DI01",
         "NC13"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -4930,8 +5423,8 @@
     {
       "id": "REQ-HOM-ERR",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": [
         "docs/09-project-decisions.md",
         "docs/34-home-contracts-and-safety.md"
@@ -4940,6 +5433,15 @@
       "testRefs": [
         "HOM12",
         "NC13"
+      ],
+      "criteria": [
+        "P06",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -10742,9 +11244,9 @@
     },
     {
       "id": "AuditPayload",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/AuditPayload",
       "directReferences": [
         "Audit_APP_ROLLBACK_ACTIVATED",
@@ -10832,6 +11334,16 @@
         "Audit_SESSION_STARTED",
         "Audit_TRANSFER_CANCELLED",
         "Audit_TRANSFER_LOCKED"
+      ],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -12181,11 +12693,21 @@
     },
     {
       "id": "ChipMovementType",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/ChipMovementType",
-      "directReferences": []
+      "directReferences": [],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "ChipSetSnapshot",
@@ -12265,8 +12787,8 @@
     {
       "id": "CommandPayload",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/CommandPayload",
       "directReferences": [
         "Command_ALLOCATION_ACCEPT",
@@ -12324,6 +12846,16 @@
         "Command_TRANSFER_BEGIN",
         "Command_TRANSFER_CANCEL",
         "Command_TRANSFER_RETIRE"
+      ],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -12663,26 +13195,46 @@
     },
     {
       "id": "Command_GAME_CANCELLATION",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_GAME_CANCELLATION",
       "directReferences": [
         "ChipCount",
         "RefundChoice",
         "T",
         "U"
+      ],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
       ]
     },
     {
       "id": "Command_GAME_SETTLEMENT",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_GAME_SETTLEMENT",
       "directReferences": [
         "FinalCount",
         "U"
+      ],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -12730,13 +13282,19 @@
     },
     {
       "id": "Command_INTENT_CONFIRM",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Dodać rozłączny wariant PLAN_CONFIRMED, pozostawiając szczegółowe wejście dla recovery.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_INTENT_CONFIRM",
       "directReferences": [
         "PhysicalObservationInput",
         "U"
+      ],
+      "criteria": [
+        "P01",
+        "P02",
+        "P03",
+        "P06"
       ]
     },
     {
@@ -12859,13 +13417,19 @@
     },
     {
       "id": "Command_RECOVERY_STEP_CONFIRM",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Dodać rozłączny wariant PLAN_CONFIRMED, pozostawiając szczegółowe wejście dla recovery.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_RECOVERY_STEP_CONFIRM",
       "directReferences": [
         "PhysicalObservationInput",
         "U"
+      ],
+      "criteria": [
+        "P01",
+        "P02",
+        "P03",
+        "P06"
       ]
     },
     {
@@ -13389,9 +13953,9 @@
     },
     {
       "id": "GameSnapshotV1",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/GameSnapshotV1",
       "directReferences": [
         "ChipSetSnapshot",
@@ -13406,6 +13970,16 @@
         "Totals",
         "U",
         "UTC"
+      ],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -13643,11 +14217,21 @@
     },
     {
       "id": "LedgerTransactionType",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/LedgerTransactionType",
-      "directReferences": []
+      "directReferences": [],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "Lock",
@@ -13897,8 +14481,8 @@
     {
       "id": "OperationPayload",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/OperationPayload",
       "directReferences": [
         "AcceptedAllocationV1",
@@ -13916,15 +14500,35 @@
         "StockMovementCount",
         "T",
         "U"
+      ],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
       ]
     },
     {
       "id": "OperationType",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/OperationType",
-      "directReferences": []
+      "directReferences": [],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ]
     },
     {
       "id": "OperationalParticipant",
@@ -13957,8 +14561,8 @@
     {
       "id": "OrdinaryCommandPayload",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/OrdinaryCommandPayload",
       "directReferences": [
         "Command_ALLOCATION_ACCEPT",
@@ -14014,6 +14618,16 @@
         "Command_TRANSFER_BEGIN",
         "Command_TRANSFER_CANCEL",
         "Command_TRANSFER_RETIRE"
+      ],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -14078,8 +14692,8 @@
     {
       "id": "PhysicalObservation",
       "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Trwała obserwacja i szczegółowy kształt pozostają. Nowa gałąź potwierdzenia nie modyfikuje zapisanych rekordów.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/PhysicalObservation",
       "directReferences": [
         "B",
@@ -14091,13 +14705,19 @@
         "T",
         "U",
         "UTC"
+      ],
+      "criteria": [
+        "P01",
+        "P04",
+        "P05",
+        "P08"
       ]
     },
     {
       "id": "PhysicalObservationInput",
       "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Trwała obserwacja i szczegółowy kształt pozostają. Nowa gałąź potwierdzenia nie modyfikuje zapisanych rekordów.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/PhysicalObservationInput",
       "directReferences": [
         "B",
@@ -14108,6 +14728,12 @@
         "T",
         "U",
         "UTC"
+      ],
+      "criteria": [
+        "P01",
+        "P04",
+        "P05",
+        "P08"
       ]
     },
     {
@@ -14257,8 +14883,8 @@
     {
       "id": "RecoveryStep",
       "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Trwała obserwacja i szczegółowy kształt pozostają. Nowa gałąź potwierdzenia nie modyfikuje zapisanych rekordów.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/RecoveryStep",
       "directReferences": [
         "P",
@@ -14268,6 +14894,12 @@
         "T",
         "U",
         "UTC"
+      ],
+      "criteria": [
+        "P01",
+        "P04",
+        "P05",
+        "P08"
       ]
     },
     {
@@ -14305,8 +14937,8 @@
     {
       "id": "ResolutionEvidence",
       "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "Trwała obserwacja i szczegółowy kształt pozostają. Nowa gałąź potwierdzenia nie modyfikuje zapisanych rekordów.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/ResolutionEvidence",
       "directReferences": [
         "CashAssignment",
@@ -14317,6 +14949,12 @@
         "M",
         "SelectedObservation",
         "U"
+      ],
+      "criteria": [
+        "P01",
+        "P04",
+        "P05",
+        "P08"
       ]
     },
     {
@@ -14803,12 +15441,17 @@
     },
     {
       "id": "auditEvents",
-      "impact": "BLOCKED",
-      "reason": "Zawężenie trwałego odczytu wymaga potwierdzenia rzeczywistych danych v5 po DEC-555. Zachować aktualny odczyt.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Bramę danych zamknięto deklaracją właściciela. Zachować odrzucanie nieznanego formatu, istniejące rekordy technicznego recovery i archiwalny graf.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/auditEvents",
       "directReferences": [
         "AuditEventV1"
+      ],
+      "criteria": [
+        "U01",
+        "U02",
+        "P08"
       ]
     },
     {
@@ -14830,9 +15473,9 @@
     },
     {
       "id": "cashReconciliations",
-      "impact": "BLOCKED",
-      "reason": "Zawężenie trwałego odczytu wymaga potwierdzenia rzeczywistych danych v5 po DEC-555. Zachować aktualny odczyt.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Bramę danych zamknięto deklaracją właściciela. Zachować odrzucanie nieznanego formatu, istniejące rekordy technicznego recovery i archiwalny graf.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/cashReconciliations",
       "directReferences": [
         "CashCause",
@@ -14848,6 +15491,11 @@
         "T",
         "U",
         "UTC"
+      ],
+      "criteria": [
+        "U01",
+        "U02",
+        "P08"
       ]
     },
     {
@@ -14871,9 +15519,9 @@
     },
     {
       "id": "chipMovements",
-      "impact": "BLOCKED",
-      "reason": "Zawężenie trwałego odczytu wymaga potwierdzenia rzeczywistych danych v5 po DEC-555. Zachować aktualny odczyt.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/chipMovements",
       "directReferences": [
         "ChipMovementType",
@@ -14885,6 +15533,16 @@
         "T",
         "U",
         "UTC"
+      ],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -14918,9 +15576,9 @@
     },
     {
       "id": "gameDrafts",
-      "impact": "BLOCKED",
-      "reason": "Zawężenie trwałego odczytu wymaga potwierdzenia rzeczywistych danych v5 po DEC-555. Zachować aktualny odczyt.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Bramę danych zamknięto deklaracją właściciela. Zachować odrzucanie nieznanego formatu, istniejące rekordy technicznego recovery i archiwalny graf.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/gameDrafts",
       "directReferences": [
         "CorrectionDraft",
@@ -14931,6 +15589,11 @@
         "PreparationDraft",
         "U",
         "UTC"
+      ],
+      "criteria": [
+        "U01",
+        "U02",
+        "P08"
       ]
     },
     {
@@ -14949,9 +15612,9 @@
     },
     {
       "id": "gameRevisions",
-      "impact": "BLOCKED",
-      "reason": "Zawężenie trwałego odczytu wymaga potwierdzenia rzeczywistych danych v5 po DEC-555. Zachować aktualny odczyt.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Bramę danych zamknięto deklaracją właściciela. Zachować odrzucanie nieznanego formatu, istniejące rekordy technicznego recovery i archiwalny graf.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/gameRevisions",
       "directReferences": [
         "GameSnapshotV1",
@@ -14960,6 +15623,11 @@
         "T",
         "U",
         "UTC"
+      ],
+      "criteria": [
+        "U01",
+        "U02",
+        "P08"
       ]
     },
     {
@@ -14992,9 +15660,9 @@
     },
     {
       "id": "ledgerTransactions",
-      "impact": "BLOCKED",
-      "reason": "Zawężenie trwałego odczytu wymaga potwierdzenia rzeczywistych danych v5 po DEC-555. Zachować aktualny odczyt.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/ledgerTransactions",
       "directReferences": [
         "H",
@@ -15004,6 +15672,16 @@
         "T",
         "U",
         "UTC"
+      ],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -15047,9 +15725,9 @@
     },
     {
       "id": "operationIntents",
-      "impact": "BLOCKED",
-      "reason": "Zawężenie trwałego odczytu wymaga potwierdzenia rzeczywistych danych v5 po DEC-555. Zachować aktualny odczyt.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
+      "norm": "docs/88-dec-580-chip-redemption.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/operationIntents",
       "directReferences": [
         "FundingClosure",
@@ -15071,6 +15749,16 @@
         "T",
         "U",
         "UTC"
+      ],
+      "criteria": [
+        "U01",
+        "P07",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
       ]
     },
     {
@@ -23803,7 +24491,11 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "P01"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S02",
@@ -23811,7 +24503,14 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "P01",
+        "P07",
+        "R01",
+        "R02"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S03",
@@ -23819,7 +24518,13 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "P07",
+        "R01",
+        "R02"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S04",
@@ -23835,7 +24540,13 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "P01",
+        "P07",
+        "R01"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S06",
@@ -23843,7 +24554,13 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "P01",
+        "P07",
+        "R02"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S07",
@@ -23851,7 +24568,11 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "R03"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S08",
@@ -23859,7 +24580,13 @@
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": "Metadane i odmowa korekty finansowej, bez zmiany historii lub skutku fizycznego."
+      "expected": "Metadane i odmowa korekty finansowej, bez zmiany historii lub skutku fizycznego.",
+      "criteria": [
+        "U01",
+        "U02",
+        "R03"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S09",
@@ -23867,7 +24594,14 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "U03",
+        "P03",
+        "P04",
+        "R04"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S10",
@@ -23875,7 +24609,14 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "U03",
+        "P03",
+        "P04",
+        "R04"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S11",
@@ -23883,7 +24624,14 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "U05",
+        "P02",
+        "P06",
+        "R05"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S12",
@@ -23891,7 +24639,15 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "U03",
+        "U05",
+        "P04",
+        "P05",
+        "R04"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S13",
@@ -23899,7 +24655,14 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "U05",
+        "P02",
+        "P06",
+        "R05"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S14",
@@ -23907,7 +24670,14 @@
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": "Odmowa niedozwolonej zmiany, zachowanie danych, blokad i rzeczywistych zobowiązań."
+      "expected": "Odmowa niedozwolonej zmiany, zachowanie danych, blokad i rzeczywistych zobowiązań.",
+      "criteria": [
+        "U02",
+        "U04",
+        "P02",
+        "R05"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S15",
@@ -23915,7 +24685,11 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "R06"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S16",
@@ -23947,7 +24721,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "P08",
+        "R06"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S20",
@@ -23955,7 +24734,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "P08",
+        "R06"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S21",
@@ -23963,7 +24747,11 @@
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": "Odtworzenie starszej kopii wymaga uzgodnienia zobowiązań; bez rekonstrukcji/korekty historii."
+      "expected": "Odtworzenie starszej kopii wymaga uzgodnienia zobowiązań; bez rekonstrukcji/korekty historii.",
+      "criteria": [
+        "P08"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S22",
@@ -23995,7 +24783,11 @@
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": "Brak dowodu indywidualnych zobowiązań utrzymuje RECOVERY_PENDING i blokadę."
+      "expected": "Brak dowodu indywidualnych zobowiązań utrzymuje RECOVERY_PENDING i blokadę.",
+      "criteria": [
+        "U04"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S26",
@@ -24003,7 +24795,11 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "R06"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S27",
@@ -24011,7 +24807,11 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "R06"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S28",
@@ -24019,7 +24819,11 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/35-home-active-tests.json",
-      "expected": null
+      "expected": null,
+      "criteria": [
+        "R06"
+      ],
+      "execution": "PLANNED"
     },
     {
       "id": "S29",
@@ -24180,128 +24984,236 @@
     {
       "id": "RF-FIN-001",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-002",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-003",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-004",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-005",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-006",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-007",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-008",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-009",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-010",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-011",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-012",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-013",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-014",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-015",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-016",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-017",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-FIN-018",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R02",
+        "R05"
+      ]
     },
     {
       "id": "RF-LIFE-001",
@@ -24397,16 +25309,22 @@
     {
       "id": "RF-CAN-001",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "R03"
+      ]
     },
     {
       "id": "RF-CAN-002",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "R03"
+      ]
     },
     {
       "id": "RF-SOL-001",
@@ -24537,23 +25455,38 @@
     {
       "id": "RF-CHIP-001",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-001",
       "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-CASH-001",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U04",
+        "P07"
+      ]
     },
     {
       "id": "RF-STAT-001",
@@ -24943,177 +25876,306 @@
     {
       "id": "RF-CHIP-002",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R04"
+      ]
     },
     {
       "id": "RF-CHIP-003",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R04"
+      ]
     },
     {
       "id": "RF-CHIP-004",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R04"
+      ]
     },
     {
       "id": "RF-CHIP-005",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R04"
+      ]
     },
     {
       "id": "RF-CHIP-006",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R04"
+      ]
     },
     {
       "id": "RF-CHIP-007",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R04"
+      ]
     },
     {
       "id": "RF-CHIP-008",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "P07",
+        "R01",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-002",
       "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-003",
       "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-004",
       "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-005",
       "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-006",
       "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-007",
       "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-008",
       "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-009",
       "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-010",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
+      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-011",
       "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-REC-012",
       "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U03",
+        "P04",
+        "P05",
+        "R04"
+      ]
     },
     {
       "id": "RF-CASH-002",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U04",
+        "P07"
+      ]
     },
     {
       "id": "RF-CASH-003",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U04",
+        "P07"
+      ]
     },
     {
       "id": "RF-CASH-004",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U04",
+        "P07"
+      ]
     },
     {
       "id": "RF-CASH-005",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U04",
+        "P07"
+      ]
     },
     {
       "id": "RF-CASH-006",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U04",
+        "P07"
+      ]
     },
     {
       "id": "RF-CASH-007",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U04",
+        "P07"
+      ]
     },
     {
       "id": "RF-CASH-008",
       "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
+      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów. Zachować bieżące asercje rodziny i współdzielić z docelowym przypadkiem; realizacja w późniejszym etapie.",
       "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "criteria": [
+        "U04",
+        "P07"
+      ]
     },
     {
       "id": "RF-STAT-003",
@@ -25628,7 +26690,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:46:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "P01",
+        "R01",
+        "R02"
+      ]
     },
     {
       "id": "game.spec.ts:70:1 › G03 reconciles a replenished shortage without journal entries and blocks CR04",
@@ -25636,7 +26703,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:70:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U02",
+        "U04",
+        "P07"
+      ]
     },
     {
       "id": "game.spec.ts:112:1 › G04 chip exchange is value neutral, and incomplete or wrong-color control refuses",
@@ -25644,7 +26716,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:112:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "P01",
+        "P04",
+        "P07"
+      ]
     },
     {
       "id": "game.spec.ts:134:1 › G05 restarts from PREPARED and distinguishes UNKNOWN from NONE",
@@ -25652,7 +26729,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:134:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "P03",
+        "P04",
+        "P05"
+      ]
     },
     {
       "id": "game.spec.ts:165:1 › G06 partial withdrawal can finish with an explicit scoped step and one ledger commit",
@@ -25660,7 +26742,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:165:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U03",
+        "P04",
+        "R04"
+      ]
     },
     {
       "id": "game.spec.ts:194:1 › G07 return to play invalidates counts and settlement rejects equal-value color substitution",
@@ -25668,7 +26755,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:194:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "P07",
+        "R02",
+        "R03"
+      ]
     },
     {
       "id": "game.spec.ts:221:1 › G08 removes and reselects an unfunded participant and cancels while retaining audit",
@@ -25676,7 +26768,11 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:221:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "P01",
+        "R03"
+      ]
     },
     {
       "id": "game.spec.ts:242:1 › G09 record-only correction redistributes reserves and preserves immutable history",
@@ -25684,7 +26780,12 @@
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:242:1",
-      "nextStage": "Zastąpić dodatnią redystrybucję odmową i zachować starą migawkę."
+      "nextStage": "Zastąpić dodatnią redystrybucję odmową i zachować starą migawkę. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U01",
+        "U02",
+        "U05"
+      ]
     },
     {
       "id": "game.spec.ts:267:1 › G10/G11 terminal quota preserves intent and ledger and a retry is exactly once",
@@ -25692,7 +26793,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:267:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U05",
+        "P06",
+        "R05"
+      ]
     },
     {
       "id": "game.spec.ts:300:1 › G12 a second game still requires fresh cash control and needs no external backup",
@@ -25708,7 +26814,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:325:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "P01",
+        "R01",
+        "R02"
+      ]
     },
     {
       "id": "game.spec.ts:354:1 › G04/G06 B05 binds a real observed exchange and refuses identical totals without a boundary",
@@ -25716,7 +26827,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:354:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "P01",
+        "P04",
+        "P07"
+      ]
     },
     {
       "id": "game.spec.ts:389:1 › G06 compensation of a physically reversed withdrawal retains both facts and no ledger effect",
@@ -25724,7 +26840,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:389:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U03",
+        "P04",
+        "R04"
+      ]
     },
     {
       "id": "game.spec.ts:422:1 › G08 physical REFUND and KEEP close two sources in distinct transactions without duplicate receipts",
@@ -25732,7 +26853,11 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:422:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "P01",
+        "R03"
+      ]
     },
     {
       "id": "game.spec.ts:450:1 › G10 two cards with the same ROOT revision can accept only one PREPARED",
@@ -25740,7 +26865,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:450:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U05",
+        "P06",
+        "R05"
+      ]
     },
     {
       "id": "game.spec.ts:465:3 › G09 commits a FULL proven refund of existing surplus and commits metadata separately",
@@ -25748,7 +26878,12 @@
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:465:3",
-      "nextStage": "Zachować METADATA_ONLY, odmówić fizycznej korekty, zachować częściowy realny zwrot poprzez legalne recovery."
+      "nextStage": "Zachować METADATA_ONLY, odmówić fizycznej korekty, zachować częściowy realny zwrot poprzez legalne recovery. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U01",
+        "U02",
+        "U05"
+      ]
     },
     {
       "id": "game.spec.ts:465:3 › G09 commits a PARTIAL proven refund of existing surplus and commits metadata separately",
@@ -25756,7 +26891,12 @@
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:465:3",
-      "nextStage": "Zachować METADATA_ONLY, odmówić fizycznej korekty, zachować częściowy realny zwrot poprzez legalne recovery."
+      "nextStage": "Zachować METADATA_ONLY, odmówić fizycznej korekty, zachować częściowy realny zwrot poprzez legalne recovery. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U01",
+        "U02",
+        "U05"
+      ]
     },
     {
       "id": "game.spec.ts:560:1 › G03 CR05 reverses an existing wrong withdrawal and stays locked until a fresh count",
@@ -25764,7 +26904,12 @@
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:560:1",
-      "nextStage": "Odmówić CR05 i zachować obraz oraz blokadę po restarcie."
+      "nextStage": "Odmówić CR05 i zachować obraz oraz blokadę po restarcie. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U02",
+        "U04",
+        "P07"
+      ]
     },
     {
       "id": "game.spec.ts:593:1 › G10 Chromium process restart replays a terminal receipt without another physical instruction",
@@ -25772,7 +26917,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:593:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U05",
+        "P06",
+        "R05"
+      ]
     },
     {
       "id": "game.spec.ts:635:1 › G01/G04 durable player revisions, business settings and immutable chip-set versions",
@@ -25780,7 +26930,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:635:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "P01",
+        "P04",
+        "P07"
+      ]
     },
     {
       "id": "game.spec.ts:663:1 › G03 CR08 refuses an alleged outside owner and preserves the cash lock",
@@ -25788,7 +26943,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:663:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U02",
+        "U04",
+        "P07"
+      ]
     },
     {
       "id": "game.spec.ts:701:1 › G06 resumes after a partial recovery step and posts only the observed withdrawal once",
@@ -25796,7 +26956,12 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:701:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U03",
+        "P04",
+        "R04"
+      ]
     },
     {
       "id": "game.spec.ts:760:1 › G08 cancels after exchange using the verified session mix and independent funding closures",
@@ -25804,7 +26969,11 @@
       "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:760:1",
-      "nextStage": "Zachować asercje aplikacyjne."
+      "nextStage": "Zachować asercje aplikacyjne. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "P01",
+        "R03"
+      ]
     },
     {
       "id": "game.spec.ts:836:1 › G09 corrects evidenced gross funding and refuses correction after a dependent withdrawal",
@@ -25812,7 +26981,12 @@
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:836:1",
-      "nextStage": "Zachować odmowy, rollback, CAS, receipt i zależności w legalnej ścieżce. Dodatnie finansowanie zachować historycznie."
+      "nextStage": "Zachować odmowy, rollback, CAS, receipt i zależności w legalnej ścieżce. Dodatnie finansowanie zachować historycznie. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U01",
+        "U02",
+        "U05"
+      ]
     },
     {
       "id": "game.spec.ts:928:1 › FINAL-A rebooks two evidenced reserve issues with no cash or stock change",
@@ -25820,7 +26994,11 @@
       "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tests/browser/game.spec.ts:928:1",
-      "nextStage": "Dodatnie rebookowanie FINAL-A jest historyczne; próby odmowy, CAS, zachowanie księgi i żetonów pozostają."
+      "nextStage": "Dodatnie rebookowanie FINAL-A jest historyczne; próby odmowy, CAS, zachowanie księgi i żetonów pozostają. Współdzielić powiązane kryteria bez zmiany dowodu historycznego.",
+      "criteria": [
+        "U02",
+        "U05"
+      ]
     },
     {
       "id": "storage.spec.ts:14:1 › T01 real Dexie stores, unique indexes and sparse audit keys",
@@ -27515,9 +28693,18 @@
     {
       "id": "AGENTS.md",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "AGENTS.md"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "AGENTS.md",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "README.md",
@@ -27549,10 +28736,19 @@
     },
     {
       "id": "app/finance/chips.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/finance/chips.ts"
+      "impact": "RESTRICT",
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/finance/chips.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/finance/exact.ts",
@@ -27563,17 +28759,35 @@
     },
     {
       "id": "app/finance/funding.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/finance/funding.ts"
+      "impact": "RESTRICT",
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/finance/funding.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/finance/ledger.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/finance/ledger.ts"
+      "impact": "RESTRICT",
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/finance/ledger.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/finance/observations.ts",
@@ -27598,24 +28812,51 @@
     },
     {
       "id": "app/game/capacity.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/capacity.ts"
+      "impact": "RESTRICT",
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/game/capacity.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/game/cash-correction.ts",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/cash-correction.ts"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/game/cash-correction.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/game/closures.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/closures.ts"
+      "impact": "RESTRICT",
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/game/closures.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/game/context.ts",
@@ -27627,30 +28868,66 @@
     {
       "id": "app/game/controls.ts",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/controls.ts"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/game/controls.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/game/index.ts",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/index.ts"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/game/index.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/game/operations.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/operations.ts"
+      "impact": "RESTRICT",
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/game/operations.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/game/physical.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/physical.ts"
+      "impact": "RESTRICT",
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/game/physical.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/game/players.ts",
@@ -27662,9 +28939,18 @@
     {
       "id": "app/game/recovery.ts",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/recovery.ts"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/game/recovery.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/game/result.ts",
@@ -27676,9 +28962,18 @@
     {
       "id": "app/game/revisions.ts",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/revisions.ts"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/game/revisions.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/game/sessions.ts",
@@ -27690,9 +28985,18 @@
     {
       "id": "app/game/terminal.ts",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/terminal.ts"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/game/terminal.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/main.tsx",
@@ -27711,9 +29015,18 @@
     {
       "id": "app/storage/internal/financial.ts",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/storage/internal/financial.ts"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/storage/internal/financial.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/storage/internal/guards.ts",
@@ -27746,9 +29059,18 @@
     {
       "id": "app/storage/internal/writer.ts",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/storage/internal/writer.ts"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "app/storage/internal/writer.ts",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "app/style.css",
@@ -28404,16 +29726,34 @@
     {
       "id": "docs/85-dec-578-simplification.md",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/85-dec-578-simplification.md"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "docs/85-dec-578-simplification.md",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "docs/86-dec-578-active-contract.md",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/86-dec-578-active-contract.md"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "docs/86-dec-578-active-contract.md",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "docs/dev/DEV-01-results.md",
@@ -28656,9 +29996,18 @@
     {
       "id": "scripts/generate-contracts.mjs",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "scripts/generate-contracts.mjs"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "scripts/generate-contracts.mjs",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "spec/schemas/final-05.schema.json",
@@ -29124,10 +30473,19 @@
     },
     {
       "id": "tools/spec-validation/contracts.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/contracts.py"
+      "impact": "RESTRICT",
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "tools/spec-validation/contracts.py",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "tools/spec-validation/controls.py",
@@ -29265,9 +30623,18 @@
     {
       "id": "tools/spec-validation/operations.py",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/operations.py"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "tools/spec-validation/operations.py",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "tools/spec-validation/processes.py",
@@ -29328,9 +30695,18 @@
     {
       "id": "tools/spec-validation/schemas.py",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/schemas.py"
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "tools/spec-validation/schemas.py",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
     },
     {
       "id": "tools/spec-validation/settlements.py",
@@ -29366,23 +30742,278 @@
       "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tools/spec-validation/versions.py"
+    },
+    {
+      "id": "docs/87-dec-579-plan-confirmation.md",
+      "impact": "RESTRICT",
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "docs/87-dec-579-plan-confirmation.md",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
+    },
+    {
+      "id": "docs/88-dec-580-chip-redemption.md",
+      "impact": "RESTRICT",
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "docs/88-dec-580-chip-redemption.md",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ]
+    },
+    {
+      "id": "tasks/DEV-04-SIMPLIFY-01-CLOSE.md",
+      "impact": "RESTRICT",
+      "reason": "Wspólna delta 578–580 ma pierwszeństwo. Zachować historię.",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "tasks/DEV-04-SIMPLIFY-01-CLOSE.md"
+    },
+    {
+      "id": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "evidence": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "criteria": [
+        "U01",
+        "P01",
+        "P04",
+        "P06",
+        "R01",
+        "R03",
+        "R06"
+      ],
+      "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
+      "impact": "RESTRICT"
     }
   ],
-  "reviewBase": "84fbd60",
+  "reviewBase": "58b490e",
   "blockers": [
-    {
-      "id": "REAL_V5_DATA",
-      "impact": "BLOCKED",
-      "reason": "Zawężenie trwałego odczytu wymaga potwierdzenia rzeczywistych danych v5 po DEC-555. Zachować aktualny odczyt.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/85-dec-578-simplification.md"
-    },
     {
       "id": "INDIVIDUAL_SEMANTIC_REVIEW",
       "impact": "BLOCKED",
       "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tasks/DEV-04-SIMPLIFY-01.md"
+    },
+    {
+      "id": "ZERO_POOL_SETTLEMENT_RECEIPT",
+      "impact": "BLOCKED",
+      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "reason": "Istniejąca ścieżka wymaga fizycznego planu i dwóch pozycji. Uzgodnić gałąź bez intentu i receipt FINAL związany z SESSION_SETTLED."
     }
-  ]
+  ],
+  "approvedDecisions": [
+    "DEC-578",
+    "DEC-579",
+    "DEC-580"
+  ],
+  "inventoryCounts": {
+    "current": {
+      "tables": 19,
+      "commands": 55,
+      "auditActions": 85
+    },
+    "target": {
+      "tables": 19,
+      "commands": 56,
+      "auditActions": 86
+    }
+  },
+  "targetInventoryDelta": {
+    "commands": [
+      "CHIP_REDEMPTION"
+    ],
+    "auditActions": [
+      "CHIP_REDEMPTION_COMMITTED"
+    ],
+    "tables": []
+  },
+  "closureRules": {
+    "U01": {
+      "scenarioRefs": [
+        "S08"
+      ],
+      "assertion": "Metadane zachowują finanse, rewizje i dowody",
+      "execution": "PLANNED"
+    },
+    "U02": {
+      "scenarioRefs": [
+        "S08",
+        "S14"
+      ],
+      "assertion": "Odmowa historycznej korekty przed mutacją",
+      "execution": "PLANNED"
+    },
+    "U03": {
+      "scenarioRefs": [
+        "S09",
+        "S10",
+        "S12"
+      ],
+      "assertion": "Techniczne recovery i kompensacja",
+      "execution": "PLANNED"
+    },
+    "U04": {
+      "scenarioRefs": [
+        "S14",
+        "S25"
+      ],
+      "assertion": "Rozbieżność utrzymuje blokadę",
+      "execution": "PLANNED"
+    },
+    "U05": {
+      "scenarioRefs": [
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "assertion": "Restart, retry, CAS",
+      "execution": "PLANNED"
+    },
+    "P01": {
+      "scenarioRefs": [
+        "S01",
+        "S02",
+        "S05",
+        "S06"
+      ],
+      "assertion": "Dokładne FULL z trwałego planu lub kroku",
+      "execution": "PLANNED"
+    },
+    "P02": {
+      "scenarioRefs": [
+        "S11",
+        "S13",
+        "S14"
+      ],
+      "assertion": "Właściciel, zakres, hash, generacja i rewizja",
+      "execution": "PLANNED"
+    },
+    "P03": {
+      "scenarioRefs": [
+        "S09",
+        "S10"
+      ],
+      "assertion": "Brak automatycznego FULL",
+      "execution": "PLANNED"
+    },
+    "P04": {
+      "scenarioRefs": [
+        "S09",
+        "S10",
+        "S12"
+      ],
+      "assertion": "PARTIAL, NONE, UNKNOWN i obserwacje brutto",
+      "execution": "PLANNED"
+    },
+    "P05": {
+      "scenarioRefs": [
+        "S12"
+      ],
+      "assertion": "Restart po potwierdzeniu bez ponowienia",
+      "execution": "PLANNED"
+    },
+    "P06": {
+      "scenarioRefs": [
+        "S11",
+        "S13"
+      ],
+      "assertion": "Receipt i atomowość przy retry, utracie odpowiedzi i wyścigu",
+      "execution": "PLANNED"
+    },
+    "P07": {
+      "scenarioRefs": [
+        "S02",
+        "S03",
+        "S05",
+        "S06"
+      ],
+      "assertion": "Wn/Ma, właściciel, pula, każdy kolor",
+      "execution": "PLANNED"
+    },
+    "P08": {
+      "scenarioRefs": [
+        "S19",
+        "S20",
+        "S21"
+      ],
+      "assertion": "Trwałość dowodów, rzeczywisty restore w DEV-05",
+      "execution": "PLANNED"
+    },
+    "R01": {
+      "scenarioRefs": [
+        "S02",
+        "S03",
+        "S05"
+      ],
+      "assertion": "Zwrot 150 i ponowne wydanie z rezerwy",
+      "execution": "PLANNED"
+    },
+    "R02": {
+      "scenarioRefs": [
+        "S02",
+        "S03",
+        "S06"
+      ],
+      "assertion": "Wielokrotne zwroty, signed wkład netto, zero sumy wyników",
+      "execution": "PLANNED"
+    },
+    "R03": {
+      "scenarioRefs": [
+        "S07",
+        "S08"
+      ],
+      "assertion": "Blokada anulowania po dodatnim zwrocie, wyjątek dla zera netto",
+      "execution": "PLANNED"
+    },
+    "R04": {
+      "scenarioRefs": [
+        "S09",
+        "S10",
+        "S12"
+      ],
+      "assertion": "PARTIAL, NONE, UNKNOWN, kompensacja i restart bez CASH",
+      "execution": "PLANNED"
+    },
+    "R05": {
+      "scenarioRefs": [
+        "S11",
+        "S13",
+        "S14"
+      ],
+      "assertion": "Odmowy przy błędzie uczestnika, koloru, ilości i CAS, awaria atomowa",
+      "execution": "PLANNED"
+    },
+    "R06": {
+      "scenarioRefs": [
+        "S15",
+        "S19",
+        "S20",
+        "S26",
+        "S27",
+        "S28"
+      ],
+      "assertion": "AUTO raz, pojemność i rewalidacja restore",
+      "execution": "PLANNED"
+    }
+  },
+  "dataCompatibility": {
+    "status": "OWNER_CONFIRMED",
+    "source": "AGENTS.md",
+    "inspection": "NOT_PERFORMED",
+    "allowReset": false
+  }
 }

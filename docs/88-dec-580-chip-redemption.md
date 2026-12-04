@@ -25,3 +25,5 @@ Wspólne fixtures i niezależny oracle, współdzielić U01–05 i P01–08. Zac
 
 ## Kolejność
 01-CLOSE wspólny kontrakt i macierz DEC-578–580; 02 po odbiorze właściciela: proponowany podział A (578), B (579), C (580), osobne odbiory; 03 wspólna regresja. Nie rozpoczynać 02/03 ani DEV-05, bez merge. G2 NOT EVALUATED.
+
+W planie CLOSE tożsamość redemptionId jest równa operationIntentId, a księgowanie korzysta z istniejącego RESERVE_TRANSFER z dodatkowym powiązaniem zakresu, rezerwy i ruchów. Wcześniejsze rozliczenie z zerową pulą jest dopuszczalne domenowo. Jednoznaczność receiptu bez intentu pozostaje otwartą kwestią kontraktową. [Ustalenia i warunki](dev/DEV-04-SIMPLIFY-01-CLOSE-results.md)
