@@ -195,3 +195,7 @@ Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe 
 ## DEV-03 — kod finansowy i próby trwałości
 
 [Raport DEV-03](dev/DEV-03-results.md) wiąże FIN-01–10 z F01–F12. Obliczenia księgi i żetonów mają niezależne oczekiwania liczbowe. Chromium potwierdza atomowy zapis korekty, odmowę przy podmienionym kolorze, wycofanie zapisu, CAS, receipt i ponowienie po restarcie. To dowody dla GAP-001/002 w granicach kodu finansowego oraz GAP-011 w zakresie aktualności preflight, rozmiaru partii i kontrolowanego błędu quota. Kryteria G2 i statusy GAP pozostają bez zmian.
+
+## DEV-04 — aplikacyjne dowody cyklu gry i recovery
+
+[Raport DEV-04](dev/DEV-04-results.md) wiąże GAME-01–10 i CAP-01–05 ze scenariuszami G01–G12. Dowody Chromium uzupełniają GAP-001/002 w zakresie działających handlerów i atomowego PREPARED/F, a GAP-011 w zakresie aktualnego preflight, odmowy i wznowienia po kontrolowanym błędzie quota. Warianty częściowe i brakujące dowody są jawnie wymienione w raporcie. Statusy GAP oraz odbiór G2 pozostają w rejestrze projektu.
