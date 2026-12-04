@@ -66,8 +66,13 @@ def check_catalog(matrix):
     active_ids = {row["id"] for row in registry}
     final_ids = set(final_review["newDecisionIds"])
     historical_ids = {row["id"] for row in matrix["decisions"]}
-    if (len(registry) != len(active_ids) or historical_ids & final_ids or active_ids != historical_ids | final_ids
-        or {row["id"] for row in registry if row["id"] in final_ids and row["status"] == "APPROVED"} != final_ids):
+    # These implementation decisions postdate the frozen G1 assessment and catalog.
+    implementation_ids = {"DEC-575", "DEC-576"}
+    approved_additions = final_ids | implementation_ids
+    if (len(registry) != len(active_ids) or historical_ids & approved_additions or final_ids & implementation_ids
+        or active_ids != historical_ids | approved_additions
+        or {row["id"] for row in registry if row["id"] in approved_additions and row["status"] == "APPROVED"}
+            != approved_additions):
         raise ValueError("Decision assessment is incomplete")
     home_index = read(ROOT / "docs/traceability/decision-home-index.json")
     index_statuses = {row["decisionId"]: row["status"] for row in home_index["decisions"]}

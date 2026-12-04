@@ -667,20 +667,35 @@ test('G03 CR08 refuses an alleged outside owner and preserves the cash lock', as
     const controlId = await dev.cashControl('MANUAL', 2110);
     const before = await dev.image();
     const reference = { kind: 'CASH_RECONCILIATION', id: controlId };
-    const refusal = await dev.execute(await dev.prepare({ type: 'CASH_CONTROL_RESOLVE', stage: 'FOREIGN_CASH_RETURN',
+    const payload = { type: 'CASH_CONTROL_RESOLVE', stage: 'FOREIGN_CASH_RETURN',
       cause: 'CR08', controlId, reason: 'Obca gotówka', evidence: { batchId: crypto.randomUUID(),
         references: [reference], facts: [{ kind: 'FOREIGN_CASH', playerId: null, factId: crypto.randomUUID(),
           amountCents: 10, occurredAt: null, observedAt: new Date().toISOString(), basis: 'Operator wskazał właściciela',
-          referenceIds: [reference] }] } }));
+          referenceIds: [reference] }] } };
+    const request = await dev.prepare(payload);
+    const refusal = await dev.execute(request);
+    const replay = await dev.execute(request);
+    const record = await dev.execute(await dev.prepare({ ...payload, stage: 'RECORD_COMMITTED' }));
     const final = await dev.execute(await dev.prepare({ type: 'CASH_CONTROL_RESOLVE', stage: 'FINAL_RECONCILED', cause: 'CR08',
       reason: 'Obca gotówka', controlId, evidence: null }));
     const withdrawal = await dev.execute(await dev.prepare({ type: 'CASH_WITHDRAWAL', playerId: dev.ids.alice, requestedCents: 10 }));
-    return { before, after: await dev.image(), refusal, final, withdrawal };
+    return { before, after: await dev.image(), refusal, replay, record, final, withdrawal, payload };
   });
   expect(result.refusal).toEqual({ error: 'AUTHORITY_DENIED' });
+  expect(result.replay).toEqual({ error: 'AUTHORITY_DENIED' });
+  expect(result.record).toEqual({ error: 'AUTHORITY_DENIED' });
   expect(result.final).toEqual({ error: 'AUTHORITY_DENIED' });
   expect(result.withdrawal).toEqual({ error: 'AUTHORITY_DENIED' });
   expect(result.after).toEqual(result.before);
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.dev04));
+  const recovered = await page.evaluate(async (payload) => {
+    const dev = window.dev04;
+    const refusal = await dev.execute(await dev.prepare(payload));
+    return { refusal, image: await dev.image() };
+  }, result.payload);
+  expect(recovered.refusal).toEqual({ error: 'AUTHORITY_DENIED' });
+  expect(recovered.image).toEqual(result.before);
 });
 
 test('G06 resumes after a partial recovery step and posts only the observed withdrawal once', async ({ page }) => {
@@ -854,6 +869,9 @@ test('G09 corrects evidenced gross funding and refuses correction after a depend
     const refusedProof = await dev.execute(invalid);
     const invalidAfter = await dev.image();
     const request = await edit(evidence);
+    const beforeFault = await dev.image();
+    const fault = await dev.execute(request, 'abort');
+    const afterFault = await dev.image();
     const commit = await dev.execute(request);
     const corrected = await dev.image();
     const replay = await dev.execute(request);
@@ -880,11 +898,13 @@ test('G09 corrects evidenced gross funding and refuses correction after a depend
     const cancelledBefore = await dev.image();
     const refusedAfterCancellation = await dev.execute(await dev.prepare({ type: 'CORRECTION_START', gameId: ids.game,
       baseRevisionId: current, mode, reason: 'Po rozpoczęciu i anulowaniu kolejnej gry' }));
-    return { before, source, invalidBefore, invalidAfter, refusedProof, commit, corrected, replay, replayImage,
+    return { before, source, invalidBefore, invalidAfter, refusedProof, beforeFault, fault, afterFault, commit, corrected, replay, replayImage,
       dependentBefore, refusedLater, afterRefusal, cancelledBefore, refusedAfterCancellation, final: await dev.image() };
   });
   expect(result.refusedProof).toEqual({ error: 'VALIDATION_FAILED' });
   expect(result.invalidAfter).toEqual(result.invalidBefore);
+  expect(result.fault).not.toMatchObject({ status: 'COMMITTED' });
+  expect(result.afterFault).toEqual(result.beforeFault);
   expect(result.commit).toMatchObject({ status: 'COMMITTED' });
   expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
   expect(result.replayImage).toEqual(result.corrected);

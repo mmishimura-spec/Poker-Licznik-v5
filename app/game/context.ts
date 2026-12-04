@@ -109,6 +109,8 @@ export class GameContext {
   activeIntent(id: Uuid) {
     const intent = this.data.operationIntents.find((row) => row.id === id);
     verify(intent?.activeSlot === 'ACTIVE' && this.root.activeOperationIntentId === id, 'Wrong active intent');
+    requireState(intent.operationType !== 'CASH_CONTROL_RESOLVE' || intent.payload.kind !== 'CASH_CONTROL_RESOLVE' ||
+      intent.payload.cause !== 'CR08', 'AUTHORITY_DENIED', 'DEC-575 prohibits physical recovery of an unproven foreign cash return');
     return intent;
   }
 
