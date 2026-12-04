@@ -1,0 +1,1006 @@
+{
+  "baseCommit": "bb34ff88fe963666202aab03bed12aa7663cffbe",
+  "blockers": [
+    {
+      "gap": "GAP-011",
+      "id": "A04B-TERMINAL-IMAGES",
+      "reason": "Complete admitted images are measured only for individually evidenced labels. No full set of legal I(S') can be asserted from the current corpus. Import, bounded recovery and financial alternatives require 04C/04D. DEC-555 has no approved migration descriptor; do not fabricate one.",
+      "status": "PARTIAL"
+    },
+    {
+      "gap": "GAP-011",
+      "id": "A04B-DEVICE-STORAGE",
+      "reason": "Filesystem faults and the quota model do not establish browser durability, independent external files, eviction, or recovery headroom on target devices.",
+      "status": "PARTIAL"
+    }
+  ],
+  "formatVersion": 1,
+  "limits": {
+    "depth": 32,
+    "fileBytes": 268435456,
+    "payloadBytes": 268435456,
+    "recordBytes": 2097152,
+    "records": 5000000
+  },
+  "mainAtStart": "f450589e38cded0d6207e018f398998b6d8537fc",
+  "regression": {
+    "allBaselineIdsPreserved": true,
+    "allNewTestsMapped": true,
+    "baselineCount": 685,
+    "baselineOrderedIdsSHA256": "1d582d3b92ddd029cc9e6566d67a5795cd1100d9ca482c284f037788ac022405",
+    "currentCount": 705,
+    "new": {
+      "FAIL": 0,
+      "PASS": 20,
+      "SKIP": 0
+    },
+    "newCount": 20,
+    "priorTestsInCurrentSuite": 685,
+    "retainedOrderedIdsSHA256": "1d582d3b92ddd029cc9e6566d67a5795cd1100d9ca482c284f037788ac022405",
+    "suite": {
+      "FAIL": 0,
+      "PASS": 705,
+      "SKIP": 0
+    }
+  },
+  "report": "docs/79-arch-simplify-04b.md",
+  "requirements": {
+    "diagnostic_isolated_from_three_import_modes": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md"
+      ],
+      "decisions": [
+        "DEC-561",
+        "DEC-563",
+        "DEC-564"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.BackupFilesTests.test_three_import_entry_points_reject_diagnostics_before_main"
+        }
+      ]
+    },
+    "limits_wire_utf8": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/65-final-04-capacity-proof.md"
+      ],
+      "decisions": [
+        "DEC-530",
+        "DEC-559"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_actual_file_and_payload_byte_boundaries"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_received_record_byte_boundaries_include_utf8_and_escaping"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_received_count_and_depth_boundaries"
+        }
+      ]
+    },
+    "next_game_and_safety": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decisions": [
+        "DEC-560",
+        "DEC-565",
+        "DEC-546"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_start_cas_has_no_backup_dependency_and_preserves_safety_controls"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_cold_process_no_outbox_and_actual_external_coverage"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_stale_copy_covers_only_retained_settlements_and_never_current_cut"
+        }
+      ]
+    },
+    "none_exact_sha256": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md"
+      ],
+      "decisions": [
+        "DEC-451",
+        "DEC-559"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.BackupFilesTests.test_strict_full_image_and_independent_sha256"
+        }
+      ]
+    },
+    "none_strict_and_semantic": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/34-home-contracts-and-safety.md"
+      ],
+      "decisions": [
+        "DEC-555",
+        "DEC-559",
+        "DEC-560"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.BackupFilesTests.test_parser_refuses_invalid_utf8_bom_surrogates_duplicates_and_nonfinite"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.BackupFilesTests.test_envelope_snapshot_and_record_reject_unknown_fields_versions_and_compression"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.BackupFilesTests.test_file_validation_checks_cross_record_finance_authority_and_stability"
+        }
+      ]
+    },
+    "quota_staging_and_reserved_recovery": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/65-final-04-capacity-proof.md"
+      ],
+      "decisions": [
+        "DEC-530",
+        "DEC-547"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_actual_complete_alternatives_quota_staging_five_plus_one_and_recovery_under_cas"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+        }
+      ]
+    },
+    "rotation_crash_cas_no_space": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decisions": [
+        "DEC-525",
+        "DEC-547",
+        "DEC-560"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.RotationTests.test_fault_before_after_a1_and_enospc_survive_restart"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.RotationTests.test_fault_during_readback_and_invalid_a4_never_delete_previous_copy"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.RotationTests.test_rotate_cas_race_generation_revisions_and_atomic_marker"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.RotationTests.test_abrupt_rotation_process_exit_reopens_exact_durable_marker"
+        }
+      ]
+    },
+    "rotation_local_readback_and_history": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decisions": [
+        "DEC-460",
+        "DEC-560"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.RotationTests.test_local_five_plus_one_readback_before_eviction_and_history_retained"
+        }
+      ]
+    },
+    "rotation_operator_and_external_readback": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decisions": [
+        "DEC-460",
+        "DEC-560"
+      ],
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.RotationTests.test_external_operator_rotation_is_independent_and_lost_export_response_requires_readback"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_cold_process_no_outbox_and_actual_external_coverage"
+        }
+      ]
+    }
+  },
+  "scope": "ARCH-SIMPLIFY-04B",
+  "scopeResults": {
+    "A04A-NEXT-GAME": {
+      "decision": "DEC-565",
+      "status": "CLOSED",
+      "tests": [
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_start_cas_has_no_backup_dependency_and_preserves_safety_controls"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_cold_process_no_outbox_and_actual_external_coverage"
+        },
+        {
+          "result": "PASS",
+          "test": "test_arch_simplify_04b.OutcomeTests.test_dec565_stale_copy_covers_only_retained_settlements_and_never_current_cut"
+        }
+      ]
+    },
+    "fileV0V6Model": "PARTIAL",
+    "fullImport": "DEFERRED_04C",
+    "physicalStorage": "PARTIAL",
+    "retentionModel": "PASS",
+    "terminalCapacity": "PARTIAL"
+  },
+  "status": {
+    "B06": "OPEN",
+    "FINAL-05": "OPEN",
+    "G1": "BLOCKED",
+    "GAP-011": "OPEN",
+    "R1.4E": "PAUSED"
+  },
+  "terminalImages": {
+    "cases": {
+      "backup/A1": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/A2": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/A3": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/A4": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/A5": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/AF": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "backup/after_bookkeeping": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/I0": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/I1": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/I2": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/I3": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/I4": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "bootstrap/pre_main_abandon": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "cancellation/controls": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "cancellation/keep_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "cancellation/prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "cancellation/refund_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "controls/counted": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "controls/final_reconciled": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "controls/record_committed": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "correction/backup": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "correction/metadata_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "correction/physical_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "correction/prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "correction/record_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "funding/full": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "funding/observed": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "funding/partial": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "funding/prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "funding/zero_net": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "migration/M1": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "migration/M2": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "migration/M3": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "migration/MF": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "ordinary/terminal_reserve": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "ordinary/write": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "recovery/full": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "recovery/partial": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "recovery/step_observed": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "recovery/step_prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "recovery/zero_net": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "removal/physical_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "removal/prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "removal/record_final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "settlement/backup": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "settlement/confirmed": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "settlement/controls": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "settlement/final": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "settlement/prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "transition/final": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "transition/local_committed": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "transition/local_prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "transition/main_committed": {
+        "completeImageSample": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.TerminalImageTests.test_complete_supplied_terminal_images_are_measured_without_dropping_history"
+          }
+        ],
+        "limit": "One complete model image; full legal range unproven",
+        "result": "PARTIAL",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "transition/root_prepared": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "update_rollback/U0": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "update_rollback/U1": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "update_rollback/U2": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "update_rollback/U3": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      },
+      "update_rollback/UF": {
+        "completeImageSample": [],
+        "limit": "No complete stage image attested in 04B",
+        "result": "BLOCKED",
+        "unknownImageIsRestricted": [
+          {
+            "result": "PASS",
+            "test": "test_arch_simplify_04b.CapacityEvidenceTests.test_all_59_required_labels_restrict_when_images_missing"
+          }
+        ]
+      }
+    },
+    "families": 13,
+    "labels": 59,
+    "labelsWithMeasuredSample": 13
+  }
+}

@@ -42,13 +42,12 @@ B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klas
 | CHIP_CONTROL_START | inventoryId:U,sessionId:U?,versionId:U,trigger:ControlTrigger | R | chipInventories |
 | CHIP_COUNT_RECORD | inventoryId:U,observationId:U,counts:InventoryColorCount[],reason:T? | R | chipInventories |
 | CHIP_CONTROL_RESOLVE | inventoryId:U,reason:T | R* | chipInventories |
-| INTENT_CONFIRM | intentId:U,observation:PhysicalObservation | R | operationIntents |
+| INTENT_CONFIRM | intentId:U,observation:PhysicalObservationInput | R | operationIntents |
 | INTENT_COMMIT | intentId:U | B* | operationIntents + plan tables |
 | INTENT_CANCEL | intentId:U,reason:T | R | operationIntents |
-| RECOVERY_AUTHORIZE | intentId:U,reason:T | R | operationIntents |
-| RECOVERY_OBSERVE | intentId:U,scope:ObservationScope,observation:PhysicalObservation | R | operationIntents |
+| RECOVERY_OBSERVE | intentId:U,scope:Scope,observation:PhysicalObservationInput | R | operationIntents |
 | RECOVERY_STEP_PREPARE | intentId:U,stepId:U,action:RecoveryAction,reason:T | R | operationIntents |
-| RECOVERY_STEP_CONFIRM | intentId:U,stepId:U,observation:PhysicalObservation | R | operationIntents |
+| RECOVERY_STEP_CONFIRM | intentId:U,stepId:U,observation:PhysicalObservationInput | R | operationIntents |
 | RECOVERY_STEP_CANCEL | intentId:U,stepId:U,reason:T | R | operationIntents |
 | RECOVERY_RESOLVE | intentId:U,action:RecoveryResolution,selectedObservations:SelectedObservation[],reason:T | B* | operationIntents + plan tables |
 | SETTING_CHANGE | key:SettingKey,value:SettingValue,expectedSettingRevision:N | B/T | settings |
@@ -58,7 +57,7 @@ B=BUSINESS, R=RECOVERY, T=TECHNICAL. Gwiazdka oznacza wieloetapowość albo klas
 | TRANSFER_RETIRE | transferId:U | R | deviceTransfers |
 | TRANSFER_CANCEL | transferId:U,reason:T | R | deviceTransfers |
 | TRANSFER_ACTIVATE | ścisła unia STANDARD/TRANSFER/EMERGENCY wg DEC-548, 58 §2 | R | deviceTransfers tylko dla TRANSFER/EMERGENCY |
-| EMERGENCY_TAKEOVER | backupId:U,reason:T | R | deviceTransfers |
+| EMERGENCY_TAKEOVER | backupId:U,checksum:H,sourceUnavailableConfirmed:True,noOtherActiveTargetConfirmed:True,reason:T | R | deviceTransfers |
 | MIGRATION | migrationKey:MigrationKey | R | all affected tables |
 | APP_UPDATE_ACTIVATE | version:SemVer | R | metadata |
 | APP_ROLLBACK_ACTIVATE | version:SemVer,reason:T | R | metadata |
@@ -117,7 +116,6 @@ Poniższa macierz obejmuje wszystkie 56 istniejące dyskryminatory; nie jest now
 | INTENT_CONFIRM | INTENT_PHYSICAL_CONFIRMED / INTENT_RECOVERY_REQUIRED / RECOVERY_OBSERVATION_RECORDED wg rzeczywistego stanu (59 §2) |
 | INTENT_COMMIT | INTENT_COMMITTED |
 | INTENT_CANCEL | INTENT_CANCELLED |
-| RECOVERY_AUTHORIZE | INTENT_RECOVERY_AUTHORIZED |
 | RECOVERY_OBSERVE | RECOVERY_OBSERVATION_RECORDED |
 | RECOVERY_STEP_PREPARE | RECOVERY_STEP_PREPARED |
 | RECOVERY_STEP_CONFIRM | RECOVERY_STEP_CONFIRMED albo RECOVERY_OBSERVATION_RECORDED dla UNKNOWN (59 §2) |
@@ -138,7 +136,7 @@ Poniższa macierz obejmuje wszystkie 56 istniejące dyskryminatory; nie jest now
 Kontrola mechaniczna nazw pojedynczych akcji względem 38: bez brakujących nazw. Nie jest to dowód semantyczny obowiązkowości akcji w każdej gałęzi. Trzy ścieżki otrzymały zatwierdzony wyjątek DEC-531; szczegóły lastWrite i CAS oraz semantyczne pokrycie gałęzi pozostają do weryfikacji. Dla RESTORE/TRANSFER/MIGRATION wieloetapowe receipt wymagają osobnego sprawdzenia zakresu generacji i terminalności; nie utożsamiać MAIN_COMMITTED z finalizacją obu magazynów.
 
 ## Techniczne doprecyzowanie macierzy — DEC-525–534
-Kontrola statyczna: 56 unikalnych wierszy poleceń, 56 wierszy receipt, każdy dyskryminator występuje w obu; 86 wariantów i 24 typy audytu w 38; wszystkie proste przypisania akcji istnieją. Wyjątki: trzy DRAFT_SAVE wg DEC-526, trzy polecenia DEC-531 oraz techniczna gałąź SETTING_CHANGE. Miejsce i unieważnienie lastWrite w 42 §12.2; kontrola CAS w 40. Każdy zapis main obejmuje ROOT i właściwe rekordy, a dla obowiązkowego audytu także auditEvents. Wewnętrzne etapy PREPARED/obserwacja/recovery bez skutku B mają klasę R; zapis ustawiający/usuwający trwałą blokadę B; finalizacja biznesowa B; techniczne bookkeeping T. Audyt towarzyszący dziedziczy klasę commita, nie osobny przyrost. Dla CASH_CONTROL_RESOLVE i CHIP_CONTROL_RESOLVE, gdy obie akcje rozwiązania różnicy i zakończenia są obowiązkowe w tym samym commicie, receipt umieścić w akcji zakończenia; jeśli tylko rozwiązanie różnicy, w tej akcji. Brak obowiązkowej akcji nie zezwala na wykonanie trwałego polecenia bez potwierdzenia. Dla RECOVERY_RESOLVE receipt w właściwej terminalnej akcji intent; RECOVERY_COMPLETED towarzysząca. Fizyczne polecenie inicjujące zapisuje PREPARED; osobne polecenie INTENT_CONFIRM/COMMIT zapisuje własny receipt z osobnym kluczem, nie drugi receipt pierwotnego klucza. Dla powtórzenia pierwotnego PREPARED po terminalnym zamiarze odczytać bieżący status bez ponowienia skutku. Wieloetapowe polecenia między magazynami pozostają niekompletne w zakresie terminalnego receipt, szczególnie po zmianie generacji. Nie uznawać tej macierzy za dowód kompletności wewnętrznych ścieżek zapisu ani wszystkich warunkowych gałęzi.
+Kontrola statyczna: 55 unikalnych wierszy poleceń, 55 wierszy receipt, każdy dyskryminator występuje w obu; 86 wariantów i 24 typy audytu w 38; wszystkie proste przypisania akcji istnieją. Wyjątki: trzy DRAFT_SAVE wg DEC-526, trzy polecenia DEC-531 oraz techniczna gałąź SETTING_CHANGE. Miejsce i unieważnienie lastWrite w 42 §12.2; kontrola CAS w 40. Każdy zapis main obejmuje ROOT i właściwe rekordy, a dla obowiązkowego audytu także auditEvents. Wewnętrzne etapy PREPARED/obserwacja/recovery bez skutku B mają klasę R; zapis ustawiający/usuwający trwałą blokadę B; finalizacja biznesowa B; techniczne bookkeeping T. Audyt towarzyszący dziedziczy klasę commita, nie osobny przyrost. Dla CASH_CONTROL_RESOLVE i CHIP_CONTROL_RESOLVE, gdy obie akcje rozwiązania różnicy i zakończenia są obowiązkowe w tym samym commicie, receipt umieścić w akcji zakończenia; jeśli tylko rozwiązanie różnicy, w tej akcji. Brak obowiązkowej akcji nie zezwala na wykonanie trwałego polecenia bez potwierdzenia. Dla RECOVERY_RESOLVE receipt w właściwej terminalnej akcji intent; RECOVERY_COMPLETED towarzysząca. Fizyczne polecenie inicjujące zapisuje PREPARED; osobne polecenie INTENT_CONFIRM/COMMIT zapisuje własny receipt z osobnym kluczem, nie drugi receipt pierwotnego klucza. Dla powtórzenia pierwotnego PREPARED po terminalnym zamiarze odczytać bieżący status bez ponowienia skutku. Wieloetapowe polecenia między magazynami pozostają niekompletne w zakresie terminalnego receipt, szczególnie po zmianie generacji. Nie uznawać tej macierzy za dowód kompletności wewnętrznych ścieżek zapisu ani wszystkich warunkowych gałęzi.
 
 ## Kontrola po DEC-535
 Klasyfikacja PARTIAL obejmuje również znane skutki nadmiarowe i odmienne. RECOVERY_OBSERVE/INTENT_CONFIRM/RECOVERY_STEP_CONFIRM wykorzystują zakres obserwacji opisany w 42 §14; nie sumować ponownych pomiarów. Dla operacji między magazynami pozostaje konflikt terminu obowiązkowego receipt z trwałym skutkiem main i końcem przejścia, opisany w 42 §14.3. Nie oznaczać wszystkich ścieżek jako zamkniętych na podstawie samego przypisania akcji.
@@ -150,6 +148,8 @@ DEC-536 zatwierdzone: mapowanie etapów w 43 §6. Standardowe operacje nadal jed
 DEC-536: 7 rodzajów przejść, 14 przypisań do istniejących akcji zweryfikowanych mechanicznie; [44 §2](44-p1-staged-receipts-and-validation.md). Otwarta ścieżka importu transferowego do RECOVERY_PENDING przed ACTIVATE; nie deklarować pełnego pokrycia. Klasy rewizji per commit, nie per całe przejście.
 
 Projekt unii RESTORE i bootstrap authority w [45 §1–3](45-p1-contract-completion-review.md); bez nowego dyskryminatora type. Nie traktować niezatwierdzonej propozycji jako finalnego kontraktu.
+
+RECOVERY_OBSERVE używa unii Scope z 59 §1.2. STEP wskazuje dokładny stepId, a intentId wewnątrz scope jest zgodne z kopertą. Audyt ma skrócony ORIGINAL/STEP i identyfikator obserwacji unikalny w intencie.
 
 DEC-537–539: obowiązują 46 §1–4; RECOVERY_OBSERVE/INTENT_CONFIRM/RECOVERY_STEP_CONFIRM przyjmują szczegółowe obserwacje gotówki; plan silnika obejmuje CashMovementPlan. Klasa faktycznego commita bez zmian.
 
@@ -179,7 +179,7 @@ DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approve
 
 DEC-546–550 APPROVED. Aktualne kontrakty [58](58-p1-final-approved-contracts.md) i konsolidacja techniczna [59](59-p1-final-write-contracts.md). Zastępują sprzeczne projekty; pozostające warunki FINAL-02/03/04 jawnie OPEN. GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
-OperationPayload i ścisłe kontrole wg [60](60-final-02-operation-and-control-contracts.md); publiczne polecenia nadal 56, payload intentu nie jest publiczną komendą. CASH_CONTROL_RESOLVE/CHIP_CONTROL_RESOLVE tylko w rzeczywiście dopuszczonych przypadkach 19; warunki zapisów FINAL-03.
+OperationPayload i ścisłe kontrole wg [60](60-final-02-operation-and-control-contracts.md); publiczne polecenia bazowe 55, payload intentu nie jest publiczną komendą. CASH_CONTROL_RESOLVE/CHIP_CONTROL_RESOLVE tylko w rzeczywiście dopuszczonych przypadkach 19; warunki zapisów FINAL-03.
 
 Normatywna macierz warunkowych commitów 56 poleceń: [62 §1](62-final-03-atomic-write-and-recovery-contracts.md); zastępuje niepełne mapowania receipt powyżej, zachowuje payload 41 i warunki domenowe. Procesy techniczne wg 63. Pozostały blokery wskazane w 62 §5 i 63, nie implementować.
 

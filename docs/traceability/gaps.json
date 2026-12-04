@@ -41,7 +41,30 @@
         "docs/64-final-03-approved-cash-and-process-contracts.md",
         "docs/65-final-04-capacity-proof.md",
         "docs/66-final-04-approved-funding-reconstruction.md",
-        "docs/67-final-05-semantic-close.md"
+        "docs/67-final-05-semantic-close.md",
+        "docs/69-final-05-validation-report.md",
+        "docs/traceability/final-05-results.json"
+      ],
+      "continuationAssessment": "ARCH-SIMPLIFY-03 ujednolica stabilne obrazy i zakaz nowej rekonstrukcji bez intentu. Pełny przebieg ARCH-SIMPLIFY-04 i B06 pozostaje otwarty.",
+      "r11Evidence": [
+        "docs/70-final-05-r1-validation-report.md",
+        "docs/traceability/final-05-r1-results.json"
+      ],
+      "r12Evidence": [
+        "docs/71-final-05-r12-validation-report.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "r14cEvidence": [
+        "docs/74-final-05-r14c-durable-evidence.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "r14dEvidence": [
+        "docs/75-final-05-r14d-durable-contracts.md",
+        "docs/traceability/final-05-r1-invariant-coverage.json"
+      ],
+      "archSimplify03Evidence": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-03-results.json"
       ]
     },
     {
@@ -82,16 +105,27 @@
         "docs/64-final-03-approved-cash-and-process-contracts.md",
         "docs/65-final-04-capacity-proof.md",
         "docs/66-final-04-approved-funding-reconstruction.md",
-        "docs/67-final-05-semantic-close.md"
+        "docs/67-final-05-semantic-close.md",
+        "docs/69-final-05-validation-report.md",
+        "docs/traceability/final-05-results.json"
+      ],
+      "continuationAssessment": "Zbadano źródło DEC-554, atomowy rollback, retry i generację. Brak pełnego modelu wszystkich warunkowych zapisów 56 poleceń.",
+      "archSimplify03Evidence": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-03-results.json"
       ]
     },
     {
       "id": "GAP-003",
-      "title": "Wektory zachowanych hashy, checksum i opcjonalnego szyfrowania",
+      "title": "Wektory zachowanych hashy i checksum obudowy NONE",
       "status": "OPEN",
       "phase": "TEST",
       "package": null,
-      "deadlineNote": "Przed odbiorem odpowiedniego modułu."
+      "deadlineNote": "Przed odbiorem odpowiedniego modułu.",
+      "archSimplify03Evidence": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-03-results.json"
+      ]
     },
     {
       "id": "GAP-004",
@@ -123,7 +157,11 @@
       "status": "OPEN",
       "phase": "PRE_IMPLEMENTATION",
       "package": "P2",
-      "deadlineNote": "Przed G1."
+      "deadlineNote": "Przed G1.",
+      "archSimplify03Evidence": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-03-results.json"
+      ]
     },
     {
       "id": "GAP-008",
@@ -131,7 +169,11 @@
       "status": "OPEN",
       "phase": "PRE_IMPLEMENTATION",
       "package": "P2",
-      "deadlineNote": "Przed G1."
+      "deadlineNote": "Przed G1.",
+      "archSimplify03Evidence": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-03-results.json"
+      ]
     },
     {
       "id": "GAP-009",
@@ -139,7 +181,11 @@
       "status": "OPEN",
       "phase": "PRE_IMPLEMENTATION",
       "package": "P3",
-      "deadlineNote": "Przed G1."
+      "deadlineNote": "Przed G1.",
+      "archSimplify03Evidence": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-03-results.json"
+      ]
     },
     {
       "id": "GAP-010",
@@ -186,7 +232,14 @@
         "docs/64-final-03-approved-cash-and-process-contracts.md",
         "docs/65-final-04-capacity-proof.md",
         "docs/66-final-04-approved-funding-reconstruction.md",
-        "docs/67-final-05-semantic-close.md"
+        "docs/67-final-05-semantic-close.md",
+        "docs/69-final-05-validation-report.md",
+        "docs/traceability/final-05-results.json"
+      ],
+      "continuationAssessment": "Zmierzono raportowane obudowy, pełne pola zamknięcia i odbierane bajty. Generator i dowód kompletności wszystkich legalnych obrazów nadal wymagane.",
+      "archSimplify03Evidence": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-03-results.json"
       ]
     },
     {
@@ -203,7 +256,11 @@
       "status": "OPEN",
       "phase": "TEST",
       "package": null,
-      "deadlineNote": "Pełne mapowanie i krytyczne powiązania przed G1; szczegółowa kontrola modułowa do końca TEST."
+      "deadlineNote": "Pełne mapowanie i krytyczne powiązania przed G1; szczegółowa kontrola modułowa do końca TEST.",
+      "archSimplify03Evidence": [
+        "docs/77-arch-simplify-03.md",
+        "docs/traceability/arch-simplify-03-results.json"
+      ]
     },
     {
       "id": "GAP-014",

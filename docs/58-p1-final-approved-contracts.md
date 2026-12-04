@@ -1,4 +1,6 @@
 # 58 — P1-FINAL: zatwierdzone DEC-546–550 i kontrakty wykonania
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza 1680dbfb027605b3a20ecb9a4da0077fa407e755. Wyłącznie specyfikacja. DEC-546–550 APPROVED w rejestrze 09/traceability. Poniższe kontrakty mają pierwszeństwo przed sprzecznymi propozycjami 56/57. Bez nowych tabel, poleceń, akcji audytu, typów ruchów, funkcjonalności i testów. G1 BLOCKED. U UUIDv4,N nieujemny safe integer,P dodatni,M nieujemne grosze,H SHA256 lowercase,UTC ISO,K ASCII 1..256,T uzasadnienie 1..2000,? null; wszystkie obiekty strict.
 
 ## 1. FINAL-01 / DEC-546 — częściowy START
@@ -9,6 +11,28 @@ input zachowuje zaakceptowane rzeczywiste wejście START, w tym wersje i rewizje
 Od pierwszego trwałego PREPARED plan niezmienny. Kolejny BUY_IN tylko dla niewykonanego elementu, pod aktualnym CAS i ponowną walidacją planu, różnic księgi i stock wynikających wyłącznie z udokumentowanych własnych operacji, niezmienionych parametrów pozostałych graczy, braku zależnych modyfikacji i aktywnego nierozliczonego intentu. Każdy element najwyżej jedno skuteczne wydanie; ponowna próba po udowodnionym NONE/CANCELLED tylko jawna, z nowym commandId i po sprawdzeniu niezmienności planu i braku rozliczenia fundingId. Nie wykonywać automatycznego retry fizycznego. Hash solvera historyczny, hash konkretnego planu fizycznego odrębny. Nie podawać nowego B+D z już zaksięgowanym D, nie uruchamiać re-solve nawet dla jednego pozostałego. Zmiana składu/propozycji/źródła/wersji/stock poza udowodnionym planem blokuje dalsze wykonanie; istniejące recovery albo rozliczenie/anulowanie przygotowania. Po wycofaniu wszystkich skutków i braku niepewności nowa jawna akceptacja z aktualnym kontekstem. SESSION_START tylko gdy każdy SELECTED ma dodatni skuteczny wkład zgodny z planem/rozliczonym recovery i pula = stan IN_GAME. Znany częściowy skutek wg 19/DEC-102/533/534; jeśli odbiega od planu, nie uznawać pozostałych alokacji automatycznie za aktualne. Nie zmieniać P0–P7.
 Przykład B=1000,D=1500,A=2000,F=0,E=500: R=1000 i rezerwa po=500. Retry nie pobiera ponownie 1500 i nie tworzy drugiego fundingId. Rozstrzygnięcie wariantu zamknięte; ścisłe zależności FINAL-02/03 nadal wymagają sprawdzenia.
 
+### Zamknięcia finansowania — DEC-554 A
+`FundingClosure={fundingId:U,action:REFUND|KEEP,refundedCashCents:M,transactionIds:U[],movementIds:U[]}`. Wymagana lista zamknięć w obu dotychczasowych akcjach `SESSION_PLAYER_REMOVED` i `SESSION_CANCELLED`. Lista jest pusta wyłącznie przy braku zamykanych źródeł. Per gracz lub sesja uwzględnić wszystkie dotychczas skuteczne ORIGINAL i RECONSTRUCTED, bez zliczania kopii z migawek. CORRECTED dotyczy historii rewizji, a zamknięcie dotyczy skutecznego źródła aktywnej sesji. `KEEP` nie zwraca gotówki; `REFUND` ma rzeczywiście udowodniony zwrot najwyżej D−F, także po wcześniejszym zwrocie części. Zakaz wnioskowania z sald.
+
+| Kontrola | Wymagana właściwość |
+|---|---|
+| FC-01 | Jeden skuteczny zapis zamknięcia każdego fundingId w zachowanej gałęzi. |
+| FC-02 | Źródło faktycznie wcześniejsze i skuteczne. |
+| FC-03 | Ta sama sesja i właściwy uczestnik, również po usunięciu gry. |
+| FC-04 | KEEP ma zero i brak fizycznego zwrotu. |
+| FC-05 | REFUND oparty na rzeczywistym przepływie i nie przekracza nierozliczonego brutto. |
+| FC-06 | Rzeczywiste ledger/ruchy tego samego commita i zakresu. |
+| FC-07 | Fizyczna projekcja wiernie powtarza źródłowy terminalny intent. |
+| FC-08 | Projekcja nie zużywa fundingId po raz drugi. |
+| FC-09 | Zamknięcie oraz źródłowy audyt/terminalny intent niezmienne. |
+| FC-10 | Ponowne wybranie, retry i odczyt po restore nie reaktywują źródła. |
+| FC-11 | Brak jednoznacznego dowodu blokuje zapis lub walidację gałęzi. |
+| FC-12 | Lista obejmuje wszystkie faktycznie zamykane źródła i tylko te źródła. |
+| FC-13 | Receipt jednoznaczny dla commita; standardowy CAS, generacja i fencing. |
+| FC-14 | Zamknięcie, finansowy i fizyczny skutek, stan, B/R/T i audyt mają jeden atomowy commit z rezerwą pojemności. |
+
+Źródło dla zapisu bez intentu to akcja audytu z receipt. Dla fizycznego F źródłem jest terminalny intent, audyt ma identyczną listę w ustalonej kolejności oraz nie posiada drugiego receipt. Fizyczny `INTENT_COMMIT` lub `RECOVERY_RESOLVE` jest właścicielem terminalnego receipt. Ewidencyjne rozliczenie nie tworzy sztucznego intentu. Aktualność kontroli (62) pozostaje wymagana.
+
 ## 2. FINAL-05 / DEC-548 — trzy warianty ACTIVATE
 RecoveryAuthorityBinding w ROOT i docelowym kontekście LOCAL, null poza RECOVERY_PENDING: unia {reason:RESTORE,restoreId:U,backupId:U,checksum:H,newGenerationId:U}|{reason:PLANNED_TRANSFER,transferId:U,backupId:U,checksum:H,newGenerationId:U}|{reason:EMERGENCY,transferId:U,backupId:U,checksum:H,newGenerationId:U}. Zapis atomowo przy main RESTORE/EMERGENCY, identyczny w local po finalizacji; zgodność z rzeczywistym źródłem i audytem. Nie importować authority z pliku.
 TRANSFER_ACTIVATE payload poza type:
@@ -16,6 +40,8 @@ TRANSFER_ACTIVATE payload poza type:
 - TRANSFER {mode:TRANSFER,transferId:U,backupId:U,cashReconciliationId:U,chipInventoryId:U,sourceRetiredConfirmed:true,confirmed:true}
 - EMERGENCY {mode:EMERGENCY,transferId:U,backupId:U,cashReconciliationId:U,chipInventoryId:U,sourceUnavailableConfirmed:true,noOtherActiveTargetConfirmed:true,confirmed:true}.
 Mode odpowiada binding, bez fikcyjnego transferId dla STANDARD; rzeczywiste potwierdzenia awaryjne zgodne z 31, nie dowód kryptograficzny. Wszystkie: aktualna kontrola gotówki MATCHED/RESOLVED z różnicą zero, inwentaryzacja zakończona z pełną zgodnością, aktualne względem rzeczywistych skutków w docelowej generacji, brak nierozliczonego zamiaru/różnicy i innych blokad niedopuszczających aktywacji; pełne DBI. Nie wymagać READY jeśli restore dotyczy dozwolonej aktywnej gry. Web Lock i dwuetapowy receipt. MAIN_COMMITTED docelowe ACTIVE z nadal obowiązującą blokadą transition, local etap 4, FINAL usuwa wyłącznie blokadę przejścia, nie inne blokady. Recovery binding zachować w immutable TransitionBinding.from oraz etapowym audycie; po aktywacji nie zostawiać aktywnego recovery reason. Transfer record status ACTIVATED tylko TRANSFER/EMERGENCY; STANDARD nie tworzy deviceTransfers. 
+DEC-574 B doprecyzowuje ten kontrakt. Wariant EMERGENCY zachowuje powyższą postać wejścia, ale przy obecnych źródłach danych musi zostać odrzucony przed PREPARE i pozostawić RECOVERY_PENDING. Powiązanie kopii i identyfikatory kontroli nie rozstrzygają indywidualnych zobowiązań po utracie danych. Obowiązuje [31 §5](31-home-device-transfer.md#5-awaryjne-przejęcie). Dalszy opis zapisu aktywacji ma zastosowanie do dopuszczonych STANDARD i TRANSFER.
+
 DEVICE_ACTIVATED payload: action,transitionId,transitionStage,mode,backupId,checksum,newGenerationId,cashReconciliationId,chipInventoryId oraz restoreId dla STANDARD lub transferId dla TRANSFER/EMERGENCY; właściwe potwierdzenia z payloadu. Oba etapy ten sam faktyczny kontekst. FINAL dopiero po ROOT/LOCAL. Zwykły RESTORE nie reaktywuje RETIRED. Dokładna projekcja ROOT i aktualność kontroli po samej blokadzie zależne od FINAL-02/03.
 
 ## 3. FINAL-06 / DEC-549 — historyczny bootstrap

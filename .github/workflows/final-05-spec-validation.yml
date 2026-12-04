@@ -1,0 +1,54 @@
+name: FINAL-05 specification validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/spec-validation/validate.py --check-catalog
+      - name: Identify changes to regression inputs
+        id: regression
+        env:
+          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          full=false
+          if [[ "$EVENT" == workflow_dispatch ]] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            full=true
+          else
+            changed=$(git diff --name-only "$BEFORE" HEAD -- tools/spec-validation tests/spec spec docs/21-*.md docs/38-*.md docs/40-*.md docs/41-*.md docs/44-*.md docs/60-*.md docs/61-*.md docs/62-*.md .github/workflows/final-05-spec-validation.yml)
+            if [[ -n "$changed" ]]; then
+              full=true
+            fi
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.regression.outputs.full == 'true'
+        with:
+          node-version: '24'
+      - if: steps.regression.outputs.full == 'true'
+        run: python -m pip install -r tools/spec-validation/requirements.txt
+      - if: steps.regression.outputs.full == 'true'
+        run: python tools/spec-validation/validate.py --verify-artifacts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-05-specification-evidence
+          path: |
+            docs/traceability/arch-simplify-05c-results.json
+            docs/traceability/final-05-results.json

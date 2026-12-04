@@ -1,6 +1,16 @@
 # 68 — FINAL-05A: normatywny katalog 19 schematów
 
+Bramy DEC-573/574 obowiązują przed zatwierdzeniem zapisu zgodnie z [64](64-final-03-approved-cash-and-process-contracts.md), [31](31-home-device-transfer.md) i [62](62-final-03-atomic-write-and-recovery-contracts.md). Poniższe kształty CR04 i EMERGENCY zachowują dotychczasowe dane i historyczne dowody. Sam ścisły typ nie rozstrzyga dopuszczenia operacji.
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
+
 Baza: 37f07027c216a1f228998b09175c38a052b55f7d. Wyłącznie specyfikacja. Katalog konsoliduje zatwierdzone kontrakty; nie ustanawia nowych reguł biznesowych. W razie nierozstrzygniętej sprzeczności obowiązuje decyzja właściciela, a zapis jest blokowany. GAP-001 pozostaje OPEN do pełnej walidacji semantycznej.
+
+Przebieg FINAL-05 udostępnia [generowany JSON Schema Draft 2020-12](../spec/schemas/final-05.schema.json) i [wyniki walidacji](69-final-05-validation-report.md). Reguły referencyjne, domenowe, historyczne i atomowe wymagają dodatkowych testów. Status całego kontraktu nadal OPEN.
+
+DEC-554: obowiązkowe FundingClosure[] w obu istniejących akcjach zamknięcia, źródło bez intentu w audycie, źródło fizyczne w terminalnym intencie. DEC-555: zamknięty rejestr wersji i brak adapterów dla projektowanych kształtów. Wklejone starsze propozycje zachowują kontekst historyczny. [DEC-554 i FC](58-p1-final-approved-contracts.md), [DEC-555 i wersje](61-final-02-root-history-and-backup-contracts.md).
+
+R1.1 wiąże wykaz rekordów i zagnieżdżeń z dowodami testów z [raportu 70](70-final-05-r1-validation-report.md). Reguły warunkowe normalizują sparse `activeSlot` i `reversalKey`. `PhysicalObservation` przechowuje pola commita z 64 §3, podczas gdy istniejące polecenia przyjmują `PhysicalObservationInput`. Technikę walidacji kluczy i referencji domenowych oddzielono od kształtu JSON.
 
 ## 1. Rekordy i indeksy
 
@@ -362,11 +372,11 @@ Status: projekt do przeglądu P3; rozwinięcie DEC-474–483,501,518. Nie kod. 2
 | PLAYER_CHANGED | PLAYER_REACTIVATED | playerId:U | Przywrócenie istniejącego ID. |
 | SESSION_CREATED | SESSION_CREATED | session:Session chipSetVersionId:U startingLimitCents:M | Nowa sesja i pula. |
 | SESSION_ROSTER_CHANGED | SESSION_PLAYER_ADDED | session:Session participantId:U playerId:U position:N | PREPARATION. |
-| SESSION_ROSTER_CHANGED | SESSION_PLAYER_REMOVED | session:Session participantId:U playerId:U ledger:Ledger chips:Chips | Rozliczony zwrot przed usunięciem. |
+| SESSION_ROSTER_CHANGED | SESSION_PLAYER_REMOVED | session:Session participantId:U playerId:U ledger:Ledger chips:Chips fundingClosures:FundingClosure[] | Komplet zamknięć DEC-554 przed usunięciem. |
 | SESSION_STARTED | SESSION_STARTED | session:Session participantIds:U[] poolCents:M | 2–12 dodatnio finansowanych uczestników. |
 | SESSION_COUNTING_STARTED | SESSION_COUNTING_STARTED | session:Session draftId:U | Przejście do COUNTING. |
 | SESSION_SETTLED | SESSION_SETTLED | session:Session revision:Rev ledger:Ledger chips:Chips inventoryId:U cashCheckRequired:B closedPoolBalanceCents:Zero | Pełna zgodność kolorów, pula zero, kontrola gotówki wymagana. |
-| SESSION_CANCELLED | SESSION_CANCELLED | sessionId:U formerGameId:U gameNumber:P participants:ParticipantHistory[] transactionIds:U[] movementIds:U[] closedPoolBalanceCents:Zero cashReconciliationId:U chipInventoryId:U? numberReleased:True reason:T | Atomowe anulowanie i zwolnienie numeru. |
+| SESSION_CANCELLED | SESSION_CANCELLED | sessionId:U formerGameId:U gameNumber:P participants:ParticipantHistory[] transactionIds:U[] movementIds:U[] closedPoolBalanceCents:Zero cashReconciliationId:U chipInventoryId:U? numberReleased:True reason:T fundingClosures:FundingClosure[] | Atomowe anulowanie, komplet zamknięć DEC-554 i zwolnienie numeru. |
 | HISTORICAL_GAME_CHANGED | HISTORICAL_GAME_RECORDED | gameId:U revision:Rev verificationStatus:Verification | Bez księgowania. |
 | HISTORICAL_GAME_CHANGED | HISTORICAL_GAME_VERIFIED | gameId:U revision:Rev reason:T | Dowody zweryfikowane. |
 | FINANCIAL_OPERATION_COMMITTED | BUY_IN_COMMITTED | session:Session playerId:U fundingId:U ledger:Ledger chips:Chips + strict union {provenance:ORIGINAL,allocationId:U} or {provenance:RECONSTRUCTED,controlId:U,batchId:U} | Skuteczne wpisowe; rekonstrukcja wyłącznie DEC-553. |

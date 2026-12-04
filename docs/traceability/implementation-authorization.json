@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "date": "2026-12-04",
+  "acceptedReportCommit": "c264bf38ab006fe32860e52f7a0ea21e56090ee0",
+  "g1": "READY",
+  "ownerAcceptance": "APPROVED",
+  "implementationAuthorization": "GRANTED",
+  "acceptedLimitations": [
+    "CR04_WITHOUT_INTENT_DISABLED",
+    "EMERGENCY_FINANCIAL_ACTIVATION_DISABLED"
+  ],
+  "g2": "NOT_EVALUATED",
+  "productionAuthorization": "NOT_GRANTED",
+  "nextTask": "tasks/DEV-01.md"
+}

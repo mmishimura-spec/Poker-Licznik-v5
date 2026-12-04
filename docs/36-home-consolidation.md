@@ -1,5 +1,9 @@
 # 36 — Home Edition: nadrzędny indeks konsolidacji (28G)
-Stan: DEC-001–552 (552 wpisów w rejestrze, w tym historyczne statusy); 596 aktywnych ID, 28 obowiązkowych wariantów, 9 wycofanych, 621 historycznych. G1 BLOCKED. Bez implementacji.
+
+**Aktualny stan: G1 READY, implementacja autoryzowana 2026-12-04.** [Plan](84-implementation-start.md).
+
+**Stan G1-FINAL-CLOSE:** DEC-001–574, 19 tabel, 55 poleceń, 85 akcji w 24 typach i 30 nadrzędnych scenariuszy. 589 ID i 25 wariantów to dotychczasowy katalog źródłowy. Aktywne są [backup 3+1+2](30-home-backup-and-restore.md), [G1/G2](37-home-implementation-readiness.md) i [rekomendacja G1](83-g1-final-close.md). R1.4E PAUSED.
+Historyczny stan: DEC-001–552 (552 wpisów w rejestrze, w tym historyczne statusy); 596 aktywnych ID, 28 obowiązkowych wariantów, 9 wycofanych, 621 historycznych. G1 BLOCKED. Bez implementacji.
 
 ## Hierarchia normatywna
 Zatwierdzone decyzje i zakresy supersession w traceability/decisions.json są nadrzędne. Dokumenty 30–35 obowiązują względem sprzecznych fragmentów starszych specyfikacji. Nie interpretować nowszej daty dokumentu jako samodzielnej zgody na zmianę reguł. Przy nierozstrzygniętej sprzeczności zarejestrować GAP, nie implementować. 16/22/28/29 zachowane jako historyczne źródła w zakresie zastąpionym; 16/22 nadal źródło niezmienionych reguł recovery/migracji. 21/25/27 stosować po nałożeniu zmian 30–34. 18 obowiązuje jako proces RTM. 26 zachowuje fixtures, z wyjątkiem wycofanych mechanizmów.
@@ -8,7 +12,7 @@ Zatwierdzone decyzje i zakresy supersession w traceability/decisions.json są na
 - 01/02/13/14/15/19: reguły finansowe i stany, DEC111 bez wyjątków, doprecyzowana przez DEC-534; jedna nierozliczona operacja, zero tolerancji, podwójny zapis i całkowite grosze.
 - 17/20/24: dynamiczne 1–12 kolorów, solver P0–P7, niezależna walidacja.
 - 23: 28 KPI, 12 wykresów, dokładne porównania, aktualna rewizja, archiwalni domyślnie wyłączeni.
-- 30: HomeSnapshotV1, SHA256 dokładnego payloadu, NONE domyślny, PASSWORD opcjonalny, bez GZIP, 5 lokalnych/5 zewnętrznych, recoveryRevision, atomowy restore.
+- 30: HomeSnapshotV1, SHA256 dokładnego payloadu, jeden profil operacyjny NONE z DEC-559 i zdarzeniowa polityka DEC-560, 3 lokalne rotowane + 1 lokalna końcowa + 2 zewnętrzne, recoveryRevision, atomowy restore. DEC-565 utrzymuje obowiązek po rozliczeniu poza rozgrywką i bez blokady następnego startu. [Dowody 04B](79-arch-simplify-04b.md).
 - 31: jeden plik, pięć stanów, RETIRED przed udostępnieniem, bez podpisów, brak globalnej gwarancji offline.
 - 32: 24 typy audytu, ścisłe warianty, brak łańcucha hashy, zachować historię.
 - 33: 19 tabel, osobna gameParticipants (DEC-518).
@@ -19,7 +23,7 @@ Zatwierdzone decyzje i zakresy supersession w traceability/decisions.json są na
 decision-home-index.json przypisuje 552 decyzji do roboczego obszaru odpowiedzialności i kandydatów rodzin testów; nie jest potwierdzonym mapowaniem semantycznym. requirements.json: 22 wymagania/grupy, SPECIFIED, mappingVerified=false. Nie tworzyć fikcyjnych kryteriów ani dowodów. Testy aktywne w 35-home-active-tests.json, historyczne w traceability/test-catalog.json.
 
 ## Blokery G1
-Obowiązuje [37](37-home-implementation-readiness.md). P1: GAP001/002/011, P2: GAP007/008, P3: GAP009, P4: GAP010. Pozostałe GAP wg klasyfikacji A/B/C, krytyczne oczekiwania przed odpowiednim kodem. G1 BLOCKED, osobna zgoda na implementację.
+Obowiązuje [37](37-home-implementation-readiness.md) i [aktualna rekomendacja G1-FINAL-CLOSE](83-g1-final-close.md). Historyczne pakiety: P1: GAP001/002/011, P2: GAP007/008, P3: GAP009, P4: GAP010. Pozostałe GAP wg klasyfikacji A/B/C, krytyczne oczekiwania przed odpowiednim kodem. G1 READY; osobna zgoda na implementację udzielona 2026-12-04. Poniższe pakiety są historyczne.
 
 ## Pakiet P1 (projekty do domknięcia)
 [38](38-p1-audit-variants.md), [39](39-p1-revisions-locks-capacity.md), [40](40-p1-settings-errors-commands.md). Szczegóły projektowe nie zastępują zatwierdzonych decyzji; GAP001/002/011 OPEN.
@@ -78,3 +82,5 @@ DEC-551–552 APPROVED. Dowody pominiętych operacji kasowych i terminalne niepo
 
 
 **DEC-553 APPROVED (2026-12-02):** [66](66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.
+
+DEC-556–558 B zatwierdzono w `f450589e`. [R1.4D](75-final-05-r14d-durable-contracts.md) określa trwałe granice wymian i wykazuje brak zatwierdzonej reguły wiarygodności fizycznych źródeł B03. B06, GAP-001/002/003/011 i FINAL-05 pozostają OPEN. G1 BLOCKED.

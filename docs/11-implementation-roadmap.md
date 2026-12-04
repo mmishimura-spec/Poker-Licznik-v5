@@ -1,4 +1,7 @@
 # Plan implementacji
+
+Obowiązuje kolejność i warunki wejścia z [planu 05C](81c-arch-simplify-05c-consolidation.md#kolejność-implementacji-po-zgodzie). G1 BLOCKED. Poniżej zachowano historyczne propozycje etapów i wymagania szczegółowe.
+
 Nie rozpoczynać bez osobnego polecenia. Etapy: 1 fundament i CI; 2 silnik finansowy i testy bilansowe; 3 maszyna stanów i rozgrywka; 4 żetony i kasetka; 5 kasa; 6 historia/statystyki/korekta; 7 inicjalizacja i backup; 8 UI; 9 PWA i aktualizacje; 10 integracja TEST. Każdy etap: uzgodnienie zakresu, implementacja Codex, testy, raport i przegląd, akceptacja przed kolejnym. ChatGPT projektuje i audytuje; Codex implementuje i naprawia; użytkownik zatwierdza i testuje fizyczne urządzenia. Po TEST niezależny audyt i ręczna zgoda PROD. Nie wprowadzać kodu w commicie dokumentacji.
 
 ## DEC-215–244 — solver

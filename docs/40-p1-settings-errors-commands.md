@@ -13,7 +13,6 @@ Wspólny rekord wg 21: key, value, valueSchemaVersion=1, revision:R, updatedAt:U
 | chips.rebuyProfile | literal MIN_CHIP_COUNT | BUSINESS | stały zatwierdzony cel REBUY wg 24, DEC-524 |
 | ui.theme | LIGHT/DARK | TECHNICAL | DARK (DEC-520) |
 | ui.language | literal pl-PL | TECHNICAL | DEC-521, polski w pierwszym PROD |
-| backup.reminders | literal true | TECHNICAL | przypomnienia obowiązkowe DEC-522; nie wyłączać |
 | statistics.rankingMetric | NET/ROI/WIN_RATE/MEAN_NET/GAME_COUNT/BEST_NET/PROFIT_FACTOR | TECHNICAL | NET; definicje 23 |
 | statistics.minimumEfficiencyGames | positive safe integer | TECHNICAL | 5; gier kwalifikowanych, limit techniczny do potwierdzenia |
 | statistics.movingAverageWindow | positive safe integer | TECHNICAL | 5; limit techniczny do potwierdzenia |
@@ -39,7 +38,6 @@ Koperta 27F: errorSchemaVersion=1,code enum poniżej,severity INFO/WARNING/ERROR
 | CHIP_COLOR_MISMATCH | inventoryId:U,colorIds:U[] |
 | ACTIVE_INTENT_EXISTS | intentId:U |
 | RECOVERY_REQUIRED | intentId:U? |
-| BACKUP_AUTHENTICATION_FAILED | backupId:U? |
 | BACKUP_LIMIT_EXCEEDED | limit:FILE_BYTES/PAYLOAD_BYTES/RECORD_BYTES/RECORD_COUNT/DEPTH,maximum:N |
 | BACKUP_CHECKSUM_MISMATCH | backupId:U? |
 | TRANSFER_TARGET_MISMATCH | transferId:U? |
@@ -48,7 +46,7 @@ Koperta 27F: errorSchemaVersion=1,code enum poniżej,severity INFO/WARNING/ERROR
 | SOLVER_INVALID_RESULT | requestId:U,checkId:SafeCheckId |
 | STORAGE_QUOTA_EXCEEDED | stage:PREFLIGHT/PREPARE/COMMIT/BACKUP/RESTORE/MIGRATION |
 | TRANSACTION_ABORTED | commandId:U? |
-ErrorRef w audycie: dokładnie code,correlationId, bez details. BACKUP_AUTHENTICATION_FAILED tylko uwierzytelnienie PASSWORD, CHECKSUM_MISMATCH osobno; malformed plik VALIDATION_FAILED. Nie zapisywać hasła, stack trace, całego payloadu ani treści pliku.
+ErrorRef w audycie: dokładnie code,correlationId, bez details. BACKUP_CHECKSUM_MISMATCH tylko dla błędnego SHA-256, niewspierana obudowa i błędny format dają VALIDATION_FAILED. Nie zapisywać hasła, stack trace, całego payloadu ani treści pliku.
 ## CommandEnvelopeV1
 Zachować 25: contractVersion=1, commandId:UUID, idempotencyKey:ASCII 1..256 (proponowany limit 25), authority:{databaseId:UUID,installationId:UUID,dataGenerationId:UUID,authorityEpoch:R,fencingToken:R,environment:TEST/PROD}, revisions:{expectedBusinessRevision:R,expectedDraftRevision:R|null,expectedIntentRevision:R|null}, issuedAt:UTC,payload:ścisła unia,commandHash:SHA256. Dla zapisu technicznego warunkowa kontrola odpowiedniej rewizji rekordu i ROOT w transakcji; nie używać starego snapshotu do zastąpienia całego rekordu. commandHash wylicza silnik zgodnie z DEC-527 i 42 z niezmiennej treści polecenia w odrębnej domenie PL5:COMMAND:1; hash OPERATION_PLAN dotyczy wyłącznie trwałego planu. Nie uwzględniać zmiennego fencing/issuedAt w kluczu zgodnego ponowienia. Idempotencja w transakcji: autoryzacja aktualnej generacji, lookup trwałego klucza, zgodny hash zwraca istniejący wynik bez zapisu, konflikt odrzucany, następnie CAS dla nowej operacji. DEC-525: receipt w istniejącym obowiązkowym zdarzeniu audytu. DEC-526: autosave i ustawienia techniczne stosują CAS i lastWrite zgodnie z 42. DEC-531 rozszerza wyjątek wyłącznie na COUNTING_RETURN_TO_PLAY, COMPLETED_RETURN_READY i ALLOCATION_ACCEPT (41, 42 §9); szczegółowe warunki CAS i semantyczna kompletność pozostałych ścieżek nadal do weryfikacji.
 ## Publiczne polecenia finansowe — granice

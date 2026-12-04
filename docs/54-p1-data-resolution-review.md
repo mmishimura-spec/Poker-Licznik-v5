@@ -1,4 +1,6 @@
 # 54 — P1-DATA: DATA-01–04, projekty decyzji i kontrakty techniczne
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza fa843fb8a4b88e7cb235ddcd907a3a5651f34b76. Wyłącznie specyfikacja. DEC-541 pozostaje ostatnią zatwierdzoną decyzją. Poniższe DEC-542–545 są proponowanymi identyfikatorami, nie wpisami APPROVED. Nie zmieniać funkcjonalności, tabel, poleceń, typów audytu, testów. U,N,P,M,S,H,UTC,Date,T wg 53; wszystkie struktury strict, null jawny. Warunkowe kontrakty obowiązują dopiero po akceptacji odpowiedniej decyzji.
 
 ## DATA-01 — dowody historyczne i rekonstrukcja

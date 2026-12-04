@@ -1,4 +1,6 @@
 # 32 – Home Edition: audyt (28C)
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 Status: DEC-474–483 zatwierdzone; nadrzędna specyfikacja audytu Home. Szczegółowe payloady i indeksy do 28E. Bez implementacji. Źródło pełnego katalogu: 28, commit 7074c40ad567e821e62a3ded502e9d14c5062f19.
 ## Zasada
 24 typy zamiast 92. Konsolidacja nazw nie oznacza utraty trwałych obserwacji ani pomijania przejść. Księga, ruchy, zamiary, kontrole i rewizje pozostają źródłem prawdy. Każdy wariant akcji ścisły, bez dowolnego JSON. Zdarzenie odwołuje się do trwałych ID zamiast powtarzać wszystkie salda i ilości. Jeżeli rekord może zostać usunięty lub nadpisany, audyt musi zachować niezbędną treść samodzielnie (np. sesja anulowana, poprzednia nazwa, anulowany szkic). Nie usuwać historii księgi ani obserwacji recovery.

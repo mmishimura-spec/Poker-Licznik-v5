@@ -802,3 +802,63 @@ DEC-525 i DEC-528 pozostają APPROVED; zakres wyjątku ograniczony do istniejąc
 
 ## DEC-558 — Trwałe granice wymian fizycznych — zatwierdzone 2026-12-03
 - DEC-558: Wariant B. Każda nieplanowana wymiana żetonów dopuszczona podczas recovery musi posiadać trwałe powiązanie wszystkich obserwowanych faktów należących do tej konkretnej wymiany. Zachować zgodność wartości każdej wymiany, właściciela, wersji zestawu żetonów, sesji i obserwacji fizycznych. Grupowanie nie może być generowane retrospektywnie na podstawie matematycznego dopasowania kwot. Przy niewystarczającym dowodzie zachować recovery i wymagane blokady. Zachować DEC-111, DEC-113, DEC-534, DEC-550 i DEC-556.
+
+## ARCH-SIMPLIFY-03 — zatwierdzenie podane w zleceniu właściciela
+
+Poniższe wpisy są konsolidacyjną redakcją zatwierdzonych wariantów B przekazanych w zleceniu ARCH-SIMPLIFY-03, z ostateczną tabelą DEC-560 w [77](77-arch-simplify-03.md). Wcześniejsze brzmienia pozostają w historii.
+
+### DEC-559 — Jedna kopia operacyjna
+- DEC-559: Wariant B. Jedynym formatem odtwarzalnym jest ścisły JSON NONE z SHA-256 dokładnych bajtów UTF-8 payloadu HomeSnapshotV1. Bez aktywnego PASSWORD, AES-GCM, PBKDF2 i kompresji. Zachować ścisły walidator, limity, osobny TEST/PROD i DEC-555.
+
+### DEC-560 — Stabilny backup zdarzeniowy
+- DEC-560: Wariant B. Kopia operacyjna jest dopuszczalna wyłącznie w stabilnym stanie. Obowiązuje ostateczna tabela dwunastu zdarzeń w dokumencie 77, z retencją 5+5, readback przed rotacją, bez harmonogramów, przypomnień i dodatkowej interakcji podczas gry. Niepowodzenie kopii nie cofa zatwierdzonej operacji finansowej.
+
+### DEC-561 — Wspólny koordynator importu
+- DEC-561: Wariant B. STANDARD, TRANSFER i EMERGENCY współdzielą staging i koordynator importu. Zachować odrębne warunki autoryzacji, RETIRED, ROOT/LOCAL, generację, authorityEpoch, CAS, Web Locks, receipt, ochronę poprzedniej gałęzi i obowiązkowe kontrole fizyczne.
+
+### DEC-562 — Finansowanie wyłącznie z wcześniejszym intentem
+- DEC-562: Wariant B. Zastąpić DEC-553. Wyeliminować nowe rekonstruowane finansowanie bez wcześniejszego trwałego OperationIntent. Uzgodnić DEC-551 i DEC-557 z zakazem, zachowując legalne korekty istniejącego finansowania oraz DEC-554, DEC-556 i DEC-558. Nierozliczone operacje odzyskiwać z lokalnej bazy. Nie tworzyć fikcyjnych danych ani migracji niewdrożonych kształtów.
+
+### DEC-563 — Katastroficzna utrata danych
+- DEC-563: Wariant B. Zachować trwałą blokadę finansów po utracie danych do pełnego uzgodnienia rzeczywistych zobowiązań. Brak nowego rozliczania spornych roszczeń, fikcyjnych operacji i automatycznego zerowania sald.
+
+### DEC-564 — Oddzielny eksport diagnostyczny
+- DEC-564: Wariant B. Eksport diagnostyczny jest osobnym artefaktem. Nie stanowi kopii operacyjnej i nie jest dopuszczalnym wejściem restore.
+
+## DEC-565 — Zaległy backup a rozpoczęcie następnej gry — zatwierdzone 2026-12-03
+- DEC-565: Wariant B. Brak obowiązkowej zweryfikowanej kopii zewnętrznej po rozliczeniu gry nie blokuje rozpoczęcia następnej gry. Obowiązek wykonania kopii pozostaje trwały również po restarcie i jest widoczny poza rozgrywką, bez przypomnień czasowych ani dodatkowej interakcji podczas gry. Zachować wszystkie dotychczasowe kontrole finansowe i fizyczne oraz obowiązkowe bramy aktualnych kopii przed migracją i transferem. Niepowodzenie backupu nie wycofuje zatwierdzonego rozliczenia. Zachować DEC-560. Formalne zamknięcie A04A-NEXT-GAME wymaga aktualizacji kontraktów i dowodów testowych.
+
+## ARCH-SIMPLIFY-05B — zatwierdzenie właściciela 2026-12-03
+
+DEC-566–572 są APPROVED. Źródłem zatwierdzenia jest zlecenie właściciela ARCH-SIMPLIFY-05B. [Konsolidacja i katalog](81b-arch-simplify-05b-validation-simplification.md).
+
+### DEC-566 — Walidacja proporcjonalna do ryzyka
+- DEC-566: Przyjąć 30 nadrzędnych scenariuszy odbiorowych: finanse i rozliczenia 8, integralność i recovery 6, backup 4, restore 3, transfer 2, EMERGENCY 2, pojemność 3, PWA i aktualizacje 2. Scenariusze mogą zawierać wiele asercji i wariantów. Liczba 30 nie ogranicza testów jednostkowych, integracyjnych ani koniecznych prób bezpieczeństwa.
+
+### DEC-567 — Bramy gotowości
+- DEC-567: G1 oznacza IMPLEMENTATION READY i wymaga rozstrzygnięcia krytycznych reguł biznesowych, spójnych kontraktów, poprawnej matematyki finansowej, określonych mechanizmów atomowości, idempotencji i recovery oraz planu testów. G2 oznacza PRODUCTION READY. Dowody zależne od techniki wykonać podczas implementacji i przed G2. Osobna zgoda właściciela jest wymagana na rozpoczęcie implementacji i na publikację produkcyjną.
+
+### DEC-568 — Pojemność
+- DEC-568: Zachować CAP-01–06: kontrolę dostępnej przestrzeni, konserwatywną rezerwę bezpieczeństwa, obsługę błędów zapisu, ochronę bazy i kopii, wznowienie recovery i walidację na rzeczywistym urządzeniu. Zastąpić wymóg pełnego formalnego dowodu 59 etykiet trzema scenariuszami: 480 gier z reprezentatywnymi długimi grami i wieloma rebuy, brak miejsca przy operacji finansowej oraz brak miejsca podczas backupu lub restore ze wspólnym mechanizmem transferu. Zachować limity formatu, kontrolę przed fizycznym zobowiązaniem oraz bezpieczne zakończenie lub recovery już przyjętych operacji. Bez limitu liczby gier lub rebuy.
+
+### DEC-569 — Rzeczywista technologia
+- DEC-569: Wykonać próby rzeczywistej aplikacji, IndexedDB, Dexie, Web Locks, Service Worker i magazynu plików. Priorytet ma docelowe urządzenie użytkownika. Pozostałe platformy wymagają prób przed objęciem ich oficjalnym wsparciem. Bez deklarowania wsparcia dla niezweryfikowanych platform.
+
+### DEC-570 — Zachowanie dowodów
+- DEC-570: Zachować wszystkie dotychczasowe 735 testów modelowych, ich historię i wyniki. Zakończyć systematyczną rozbudowę formalnych modeli. Można współdzielić dowody dla powiązanych decyzji i wymagań z zachowaniem identyfikowalności indywidualnych decyzji. Nie wymagać pełnego przebiegu po każdej zmianie dokumentacji. Testy sprzeczne z nowymi zatwierdzonymi kontraktami aktualizować jawnie z uzasadnieniem i zachowaniem historii.
+
+### DEC-571 — Zamrożenie zakresu i konsolidacja
+- DEC-571: Zamrozić zakres funkcjonalny. Nowe decyzje dopuszczać wyłącznie w przypadku rzeczywistej sprzeczności, krytycznego ryzyka lub blokera implementacji. Pozostałe przygotowanie ograniczyć do ARCH-SIMPLIFY-05B i ARCH-SIMPLIFY-05C. Niezbędny zakres 05D i RBV-01–03 ująć w jednym zadaniu 05C.
+
+### DEC-572 — Backup 3+1+2
+- DEC-572: Zachować trzy rotowane lokalne kopie operacyjne, jedną niezależną lokalną kopię ostatniej rozliczonej gry poza rotacją operacyjną i dwie zewnętrzne. Każda zawiera pełny obraz bazy w JSON NONE z SHA-256. Poprawną kopię zastępować dopiero po trwałym zapisie i weryfikacji nowej. Rutynowy eksport zewnętrzny wyłącznie po rozliczeniu, z zachowanym zaleceniem po korekcie finansowej i obowiązkiem aktualnych kopii przed migracją lub transferem. Bez harmonogramów, przypomnień i konfiguracji retencji. Zachować DEC-565 i wszystkie blokady finansowe. Stosować tabelę DEC-560 po zmianie DEC-572 opisaną w dokumencie 30.
+
+## G1-FINAL-CLOSE — zatwierdzenie właściciela 2026-12-03
+
+DEC-573 i DEC-574 są APPROVED. Źródłem zatwierdzenia jest zlecenie właściciela G1-FINAL-CLOSE. [Wynik przeglądu kontraktów](83-g1-final-close.md).
+
+### DEC-573 — Pominięta operacja kasowa
+- DEC-573: Wariant B. Zachować legalną korektę istniejącego zapisu z jednoznacznym poprzednikiem i recovery wcześniejszego trwałego intentu. CR04 dopuszczalny tylko wtedy, gdy istniejący wiarygodny dowód jednoznacznie ustala rzeczywiste zdarzenie, właściciela, kwotę i kierunek oraz wyklucza wcześniejsze rozliczenie tego samego faktu. Sama deklaracja, kwota, data, opis lub nowy identyfikator nie wystarczają. Jeżeli istniejące kontrakty nie zapewniają takiego dowodu, wycofać dodatnią ścieżkę CR04 bez intentu. Przy braku dowodu zachować dane i blokadę finansową; nie ponawiać fizycznej wypłaty. Bez dodatkowego rejestru dowodów i nowej funkcjonalności. Doprecyzowuje DEC-551, DEC-556 i DEC-562.
+
+### DEC-574 — Aktywacja po EMERGENCY
+- DEC-574: Wariant B. Po zweryfikowaniu kopii EXTERNAL i spełnieniu dotychczasowych warunków awaryjnego przejęcia aktywację dopuścić wyłącznie na podstawie wiarygodnych dowodów braku późniejszych skutków finansowych albo pełnej zgodności aktualnych zobowiązań każdej osoby z odtworzoną księgą. Wymaga aktualnej kontroli gotówki i wszystkich kolorów żetonów oraz trwałego powiązania dowodów z aktywacją, docelową generacją i właściwym stanem bazy. Agregaty, checksum, data kopii i deklaracja operatora nie wystarczają. Jeżeli istniejące kontrakty nie zapewniają rozstrzygalnego dowodu kompletności zobowiązań, zachować RECOVERY_PENDING i blokadę finansową. Bez rekonstrukcji utraconej historii, nowych rejestrów i uznawania spornych roszczeń. Doprecyzowuje DEC-548, DEC-556 i DEC-563.

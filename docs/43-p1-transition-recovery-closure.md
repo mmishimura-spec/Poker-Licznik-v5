@@ -1,4 +1,6 @@
 # 43 — P1: cztery obszary domknięcia
+
+**ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 Stan 2026-12-02, baza przeglądu 37c622b489ced94a98454439de0e1d1d6ccea131. Dokumentacja, nie implementacja. DEC-525–535 APPROVED; bez nowych decyzji biznesowych, tabel, poleceń, akcji audytu i test ID. Poniższe kontrakty są technicznym projektem do kontroli, nie dowodem wykonania ani zgodą na zmianę reguł. W razie konfliktu decyzja nadrzędna; nie zamykać GAP bez pełnego kontraktu.
 
 ## 1. Przejścia dwóch magazynów i receipt

@@ -29,7 +29,7 @@
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
-      "evidenceRefs": [],
+      "evidenceRefs": ["docs/traceability/final-05-r1-invariant-coverage.json"],
       "mappingVerified": false
     },
     {
@@ -57,7 +57,7 @@
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
-      "evidenceRefs": [],
+      "evidenceRefs": ["docs/traceability/final-05-r1-invariant-coverage.json"],
       "mappingVerified": false
     },
     {
@@ -177,13 +177,15 @@
     {
       "requirementId": "REQ-FIN-007",
       "title": "Wypłata w groszach",
-      "description": null,
+      "description": "Wypłata w całkowitych groszach. Zachować legalną korektę istniejącego zapisu i recovery z wcześniejszego trwałego intentu. Przy obecnych dowodach odmówić CR04 bez intentu, zachować blokadę i nie powtarzać wypłaty.",
       "decisionRefs": [
         "DEC-004",
-        "DEC-138"
+        "DEC-138",
+        "DEC-573"
       ],
       "sourceRefs": [
-        "docs/18-requirements-traceability-matrix.md"
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/64-final-03-approved-cash-and-process-contracts.md"
       ],
       "primaryModule": "MOD-FIN",
       "relatedModules": [],
@@ -194,7 +196,10 @@
         "RF-FIN-006",
         "RF-FIN-016"
       ],
-      "acceptanceRefs": [],
+      "acceptanceRefs": [
+        "S08",
+        "S10"
+      ],
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
@@ -430,7 +435,7 @@
     {
       "requirementId": "REQ-HOM-BK",
       "title": "Kopia Home i aktualność",
-      "description": "Pełna wersjonowana kopia JSON wszystkich tabel aktualnego schematu. Pojedynczy SHA-256 dokładnych bajtów UTF-8 payloadu, bez kanonizacji backupu. NONE domyślny, PASSWORD opcjonalny AES-256-GCM. Kopie lokalne bez szyfrowania i dodatkowego klucza. Rezygnacja z GZIP. Atomowe zwiększanie recoveryRevision przy każdej zmianie istotnej dla odzyskiwania. Aktualność według tożsamości bazy, generacji, schematu i rewizji. Pięć kopii lokalnych i pięć zewnętrznych, ponowny odczyt obowiązkowych kopii. Walidacja tymczasowa i atomowe zastąpienie bazy. Nowa generacja, obowiązkowe kontrole fizyczne, brak automatycznego ponawiania operacji. Kontrola rozmiaru, pojemności i poprawności bez obcinania historii. Atomowa aktualizacja recoveryRevision i zamknięta lista wyjątków technicznych.",
+      "description": "Pełny stabilny HomeSnapshotV1, ścisły JSON NONE z SHA-256 dokładnych bajtów UTF-8 payloadu, B/R i aktualność. Retencja 3+1+2, readback przed zastąpieniem, wspólne staging i atomowy restore, DEC-565 oraz tabela po DEC-572.",
       "decisionRefs": [
         "DEC-450",
         "DEC-451",
@@ -443,7 +448,12 @@
         "DEC-458",
         "DEC-459",
         "DEC-460",
-        "DEC-498"
+        "DEC-498",
+        "DEC-559",
+        "DEC-560",
+        "DEC-561",
+        "DEC-565",
+        "DEC-572"
       ],
       "sourceRefs": [
         "docs/09-project-decisions.md",
@@ -467,13 +477,13 @@
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
-      "evidenceRefs": [],
+      "evidenceRefs": ["docs/traceability/final-05-r1-invariant-coverage.json"],
       "mappingVerified": false
     },
     {
       "requirementId": "REQ-HOM-TR",
       "title": "Transfer offline i blokady",
-      "description": "Jeden plik HomeSnapshotV1 w formacie .pokerbackup. Rezygnacja z ECDSA, JWK, podpisów i dodatkowych pakietów. Pięć statusów; zastąpienie ACTIVATION_PENDING przez RECOVERY_PENDING. Trwały RETIRED przed pierwszym udostępnieniem pliku transferowego. Trwała zamrożona kopia, ponowny eksport i obowiązkowa weryfikacja. Ręczne potwierdzenie wycofania źródła bez dowodu kryptograficznego. Minimalny rekord uprawnień poza importowaną bazą; blokada przy niespójności. Anulowanie wyłącznie przed rozpoczęciem trwałego wycofania. Idempotentne etapy bez automatycznej reaktywacji. Nowa generacja, kontrola fizyczna i wyjaśnienie operacji po backupie. Minimalna historia transferu bez synchronizacji i potwierdzeń zwrotnych. Akceptacja braku globalnej gwarancji jednego aktywnego urządzenia. Jedna ścieżka transakcyjna, CAS, idempotencja, authorityEpoch i fencing. Trwałe przejścia między magazynami z blokadą przy niezgodności.",
+      "description": "Jeden plik HomeSnapshotV1 w formacie .pokerbackup. Rezygnacja z ECDSA, JWK, podpisów i dodatkowych pakietów. Pięć statusów; zastąpienie ACTIVATION_PENDING przez RECOVERY_PENDING. Trwały RETIRED przed pierwszym udostępnieniem pliku transferowego. Trwała zamrożona kopia, ponowny eksport i obowiązkowa weryfikacja. Ręczne potwierdzenie wycofania źródła bez dowodu kryptograficznego. Minimalny rekord uprawnień poza importowaną bazą; blokada przy niespójności. Anulowanie wyłącznie przed rozpoczęciem trwałego wycofania. Idempotentne etapy bez automatycznej reaktywacji. Nowa generacja, kontrola fizyczna i wyjaśnienie operacji po backupie. Minimalna historia transferu bez synchronizacji i potwierdzeń zwrotnych. Akceptacja braku globalnej gwarancji jednego aktywnego urządzenia. Jedna ścieżka transakcyjna, CAS, idempotencja, authorityEpoch i fencing. Trwałe przejścia między magazynami z blokadą przy niezgodności. Przy obecnych źródłach DEC-574 wymaga RECOVERY_PENDING po EMERGENCY; zgodność fizyczna bez rozstrzygalnej kompletności indywidualnych zobowiązań nie dopuszcza aktywacji.",
       "decisionRefs": [
         "DEC-462",
         "DEC-463",
@@ -488,11 +498,13 @@
         "DEC-472",
         "DEC-473",
         "DEC-496",
-        "DEC-497"
+        "DEC-497",
+        "DEC-574"
       ],
       "sourceRefs": [
         "docs/09-project-decisions.md",
-        "docs/31-home-device-transfer.md"
+        "docs/31-home-device-transfer.md",
+        "docs/58-p1-final-approved-contracts.md"
       ],
       "primaryModule": "MOD-TR",
       "relatedModules": [],
@@ -508,7 +520,10 @@
         "DI54"
       ],
       "fixtureRefs": [],
-      "acceptanceRefs": [],
+      "acceptanceRefs": [
+        "S24",
+        "S25"
+      ],
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
@@ -550,13 +565,13 @@
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
-      "evidenceRefs": [],
+      "evidenceRefs": ["docs/traceability/final-05-r1-invariant-coverage.json"],
       "mappingVerified": false
     },
     {
       "requirementId": "REQ-HOM-DB",
       "title": "Schemat, uczestnicy i pojemność",
-      "description": "18 tabel logicznych przez konsolidację gameParticipants z games, pod warunkiem bezpiecznej pojemności. Zagnieżdżony GameParticipantEmbedded z zachowaniem UUID, statusu i pozycji. Unikalność uczestników, zachowanie pozycji i atomowość zmian składu. Zachowanie trwałych danych uczestników niezbędnych do odtworzenia historii anulowanych sesji. Osobne tabele księgi, ruchów żetonów i rewizji rozgrywek. Odrębne szkice, zamiary, kontrole gotówki i inwentaryzacje. Osobne tabele backupu, migracji i transferu. Usunięcie wyłącznie pól związanych z wycofanymi mechanizmami. Zachowanie limitów bezpieczeństwa i obowiązkowych testów przed ostatecznym zatwierdzeniem fizycznego schematu. CapacityPreflight i techniczna rezerwa miejsca, bez deklarowania nieosiągalnych gwarancji.",
+      "description": "19 tabel, w tym odrębna gameParticipants (DEC-518), spójne indeksy i historia. CAP-01–06 i S26–S28 według DEC-568.",
       "decisionRefs": [
         "DEC-484",
         "DEC-485",
@@ -567,7 +582,9 @@
         "DEC-490",
         "DEC-491",
         "DEC-493",
-        "DEC-504"
+        "DEC-504",
+        "DEC-518",
+        "DEC-568"
       ],
       "sourceRefs": [
         "docs/09-project-decisions.md",
@@ -588,7 +605,7 @@
       "verificationMethod": null,
       "status": "SPECIFIED",
       "supersededBy": null,
-      "evidenceRefs": [],
+      "evidenceRefs": ["docs/traceability/final-05-r1-invariant-coverage.json"],
       "mappingVerified": false
     },
     {
@@ -675,6 +692,42 @@
       "supersededBy": null,
       "evidenceRefs": [],
       "mappingVerified": false
+    }
+  ],
+  "final05ModelEvidence": [
+    {
+      "decisions": [
+        "DEC-554"
+      ],
+      "requirements": [
+        "REQ-FIN-011",
+        "REQ-FIN-012",
+        "REQ-HOM-AUD",
+        "REQ-HOM-DB"
+      ],
+      "tests": [
+        "test_continuation.ClosureTests",
+        "test_continuation.ClosureAtomicityTests",
+        "test_retained.RetainedTests"
+      ],
+      "verifiedScope": "Tylko reguły zamknięć, deklaracje kształtów, atomowość i pojemność badanych obrazów.",
+      "status": "PARTIAL"
+    },
+    {
+      "decisions": [
+        "DEC-555"
+      ],
+      "requirements": [
+        "REQ-HOM-DB",
+        "REQ-HOM-MIG",
+        "REQ-HOM-BK",
+        "REQ-HOM-ERR"
+      ],
+      "tests": [
+        "test_continuation.VersionTests"
+      ],
+      "verifiedScope": "Bramy wersji, pusty katalog adapterów i odrzucanie nieobsługiwanej kopii.",
+      "status": "PARTIAL"
     }
   ]
 }

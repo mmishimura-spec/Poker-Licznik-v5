@@ -1,4 +1,6 @@
 # 18 — Requirements Traceability Matrix (RTM)
+
+**ARCH-SIMPLIFY-05B.** DEC-566–572 wprowadzają 30 nadrzędnych scenariuszy i dwie bramy 37. Historyczne liczności i G0–G5 poniżej dokumentują poprzednią metodę. 05C konsoliduje mapowanie z zachowaniem indywidualnych decyzji. [Zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md).
 Status: zasady zatwierdzone DEC-309–328. Szczegółowe mapowanie niekompletne. 518 decyzji historycznych, 596 aktywnych ID i 28 wariantów, 621 historycznych, 19 tabel (DEC-518). Bez implementacji.
 ## 1–2. Cel i identyfikatory
 Dwukierunkowe relacje wiele-do-wielu DEC → REQ → MOD → test → RF → AC → EVD → audyt. REQ, MOD, AC, EVD, GAP to identyfikatory dokumentacyjne, nie rekordy biznesowe. Zachować istniejące ID i DEC-137.
@@ -129,3 +131,54 @@ Obowiązuje [36](36-home-consolidation.md), katalog 35-home-active-tests.json; r
 
 ## Aktualizacja gotowości
 [37](37-home-implementation-readiness.md) obowiązuje. DEC511 pozostaje w mocy.
+
+## Kontynuacja FINAL-05 — dowody modeli
+
+| Decyzja | Reguła i zakres | Dowód wykonywalny |
+|---|---|---|
+| DEC-554 / FC-01–14 | Komplet zamknięć per uczestnik/sesja, źródło audytowe lub terminalny intent, jedna tożsamość w gałęzi | `test_continuation` sprawdza dowody, kontrolę powtórzeń i awarie transakcji. `test_retained` sprawdza rozmiar dwóch obrazów i aktualność kontroli. |
+| DEC-555 / NC-I01, NC-I23 | Pierwsza baza bez fikcyjnej migracji, odrębne katalogi wersji i odrzucanie nieznanych trwałych kształtów | `test_continuation.VersionTests` sprawdza wszystkie 24 pola wersji i walidację pełnej kopii. Potwierdzenie właściciela zapisano w commicie `90842ae`. |
+| DEC-550 / DBI-15, DBI-19 | Zatwierdzone krawędzie, dokładne odwrócenie i brak ujemnych ilości na końcu commita | `test_retained.RetainedTests.test_dec550_exact_movement_edges_and_reversal`. |
+| DEC-551 | Rekonstrukcja i końcowe rozliczenie mają różne dowody i receipt | `test_retained.RetainedTests.test_dec551_audit_stages_require_batch_or_new_observation_and_terminal_receipt`. |
+
+Źródło wyników sprawdzanych w CI i statusów 555 decyzji to [raport maszynowy](traceability/final-05-results.json). Zakres modeli i aktywnego katalogu są śledzone osobno. Szczegółowe mapowanie RTM pozostaje OPEN.
+
+FINAL-05-R1.1 wiąże wykaz strukturalny GAP-001 z testem dla każdego z 19 rekordów, każdego osiągalnego typu i każdego indeksu unikalnego. Wybrane zagnieżdżone FK i klucze zbiorów mają osobne próby dodatnie i ujemne. Zakres i wyniki są w [raporcie R1.1](70-final-05-r1-validation-report.md) oraz [macierzy wykonania](traceability/final-05-r1-results.json).
+
+## Dowody modelowe FINAL-05-R1.2
+
+Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe warunki dla V0–V6, DBI, NC-I i FC. GAP-001 i pełne mapowanie katalogu pozostają OPEN. [Raport R1.2](71-final-05-r12-validation-report.md) · [Wyniki maszynowe](traceability/final-05-r1-invariant-coverage.json).
+
+## ARCH-SIMPLIFY-03 — aktywny zakres i dowody
+
+[Macierz po zatwierdzeniu](traceability/arch-simplify-03-results.json) wiąże decyzje i oba katalogi testów z zakresem KEEP/MODIFY/SUPERSEDE i KEEP/REWRITE/RETIRE. ARCH-SIMPLIFY-04 zawiera poziomy oraz oczekiwane dowody wykonawcze. Nie przenosić PASS dowodu historycznej obudowy, importu oczekującego intentu i rekonstrukcji bez intentu na aktywny wariant. [Obowiązujące kontrakty](77-arch-simplify-03.md). GAP-001–014 zachowują statusy.
+
+[ARCH-SIMPLIFY-04A](78-arch-simplify-04a.md) wiąże DEC-560 z 12 ścieżkami zdarzeń, próbami trwałości i testami awarii. [Wykonywalne powiązania](traceability/arch-simplify-04a-results.json). Rozstrzygnięcie A04A-NEXT-GAME według DEC-565 B zweryfikowano w 04B. Statusy istniejących GAP bez zmian.
+
+
+### ARCH-SIMPLIFY-04B
+
+| Decyzje | Wymaganie | Dowód |
+|---|---|---|
+| DEC-560/565 | Obowiązek po rozliczeniu i odrębne dopuszczenie kolejnej gry | Nowy proces odtwarza projekcję z audytu, `backupHistory` i rzeczywistych bajtów. Przyjęty start z zachowanymi kontrolami i bramy dwóch bieżących kopii. |
+| DEC-451/459/460/559 | Integralność NONE i rotacja 5+5 | Ścisły pełny plik, niezależne SHA-256, 5+1 i trwały dowód rotacji. Środowiska urządzeń nadal wymagają prób. |
+| DEC-530/547 | Limity i rezerwa | Granice rzeczywistych bajtów, odmowa z brakującym obrazem, pomiary wybranych pełnych obrazów i osobny model zajętości. GAP-011 OPEN. |
+| DEC-561/563/564 | Rozdzielenie diagnostyki od importu | Projekcja prywatności i odrzucenie przed MAIN we wszystkich trzech trybach. Pełny import w 04C. |
+
+[Raport 04B](79-arch-simplify-04b.md) · [Macierz wykonań i 59 etykiet](traceability/arch-simplify-04b-results.json).
+
+
+### ARCH-SIMPLIFY-04C.1
+
+| Decyzje | Wymaganie | Wykonany dowód |
+|---|---|---|
+| DEC-536/537/538/561 | Wspólny import i trwałe etapy ROOT/LOCAL | Pięć pełnych cięć i dwa receipt, przejścia kolejnych magazynów i bezskuteczny retry. |
+| DEC-529/548/561/563 | Wyłączność, CAS, poprzednia gałąź i bariery fizyczne | Zła generacja, epoch, fencing, rewizje, brak locka, konkurencyjny writer, zachowany plik ochronny i odmowy ACTIVATE. |
+| DEC-530/547 | Pojemność etapowa | Pięć pełnych przykładów transition, 17/59 we wspólnej macierzy. Nieznana lub niedostateczna przestrzeń blokuje. GAP-011 OPEN. |
+
+[Raport](80a-arch-simplify-04c1.md) · [Macierz przejść i pomiary](traceability/arch-simplify-04c1-results.json).
+
+
+## Aktywna macierz po DEC-566–572
+
+[Macierz 05C](traceability/arch-simplify-05c-results.json) wiąże indywidualne decyzje, klasy dowodów, scenariusze i braki. [Aktywny katalog](35-home-active-tests.json) ma 30 nadrzędnych scenariuszy i przypięte 17 regresji v4. Dawne listy testów pozostają źródłowymi przypadkami i wariantami, a dawne G0–G5 opisem historycznym. Mapowania kandydackie wymagają kontroli semantycznej. Istniejące wykonania modelu nie zaliczają G2. W obowiązującym zakresie REQ-HOM-DB dotyczy 19 tabel, a REQ-HOM-BK wyłącznie NONE i 3+1+2. Przy krytycznym REQ-FIN-009 trzeba zbadać odmowę w aktywnej grze w S04. Sama próba w PREPARATION jej nie pokrywa.

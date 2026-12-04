@@ -1,0 +1,152 @@
+"""Verify the active model regression and the frozen FINAL-05 evidence."""
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.dont_write_bytecode = True
+
+ROOT = Path(__file__).resolve().parents[2]
+MATRIX = ROOT / "docs/traceability/arch-simplify-05c-results.json"
+ARCHIVE = ROOT / "docs/traceability/final-05-results.json"
+
+
+class Capture(unittest.TextTestResult):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.executed = {}
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        self.executed[test.id()] = "PASS"
+
+    def addFailure(self, test, err):
+        super().addFailure(test, err)
+        self.executed[test.id()] = "FAIL"
+
+    def addError(self, test, err):
+        super().addError(test, err)
+        self.executed[test.id()] = "FAIL"
+
+    def addSkip(self, test, reason):
+        super().addSkip(test, reason)
+        self.executed[test.id()] = "SKIP"
+
+    def addSubTest(self, test, subtest, err):
+        super().addSubTest(test, subtest, err)
+        if err is not None:
+            self.executed[test.id()] = "FAIL"
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def check_catalog(matrix):
+    for name, digest in matrix["history"].items():
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Historical bytes changed: {name}")
+    catalog = read(ROOT / matrix["activeCatalog"])
+    ids = {row["id"] for row in catalog["acceptanceScenarios"]}
+    if ids != {f"S{n:02}" for n in range(1, 31)} or catalog["acceptanceScenarioCount"] != len(ids):
+        raise ValueError("Invalid acceptance scenario catalog")
+    previous = read(ROOT / "docs/traceability/arch-simplify-05b-results.json")
+    if catalog["acceptanceScenarios"] != previous["scenarios"]:
+        raise ValueError("The approved scenario catalog changed")
+    if len(catalog["v4Regressions"]) != 17 or len({row["id"] for row in catalog["v4Regressions"]}) != 17:
+        raise ValueError("Missing or repeated v4 regression")
+    if not all(row["scenario"] in ids for row in catalog["v4Regressions"]):
+        raise ValueError("Unknown v4 acceptance scenario")
+    final_review = read(ROOT / "docs/traceability/g1-final-results.json")
+    registry = read(ROOT / "docs/traceability/decisions.json")["decisions"]
+    active_ids = {row["id"] for row in registry}
+    final_ids = set(final_review["newDecisionIds"])
+    historical_ids = {row["id"] for row in matrix["decisions"]}
+    if (len(registry) != len(active_ids) or historical_ids & final_ids or active_ids != historical_ids | final_ids
+        or {row["id"] for row in registry if row["id"] in final_ids and row["status"] == "APPROVED"} != final_ids):
+        raise ValueError("Decision assessment is incomplete")
+    home_index = read(ROOT / "docs/traceability/decision-home-index.json")
+    index_statuses = {row["decisionId"]: row["status"] for row in home_index["decisions"]}
+    if (len(active_ids) != len(home_index["decisions"]) or home_index["count"] != len(active_ids)
+        or index_statuses != {row["id"]: row["status"] for row in registry}):
+        raise ValueError("Decision index differs from the registry")
+    refinements = catalog["activeAcceptanceRefinements"]["scenarios"]
+    if (set(refinements) != set(final_review["catalog"]["affectedScenarioIds"])
+        or not set(refinements) <= ids
+        or {decision for row in refinements.values() for decision in row["decisionRefs"]} != final_ids
+        or any(not row["expected"] or row["productionAcceptance"] != "NOT_EXECUTED" for row in refinements.values())):
+        raise ValueError("Invalid acceptance refinements")
+    gaps = read(ROOT / "docs/traceability/gaps.json")["gaps"]
+    gap_statuses = {row["id"]: row["status"] for row in gaps}
+    if (gap_statuses != {row["id"]: row["assessment"] for row in matrix["gaps"]}
+        or gap_statuses != {row["id"]: row["status"] for row in final_review["gaps"]}):
+        raise ValueError("Gap assessment differs from the registry")
+
+
+def regression():
+    import contracts  # Populate the existing contract registry before discovery.
+
+    from backup_policy import EXTERNAL_LIMIT, LOCAL_OPERATING_LIMIT, LOCAL_SETTLEMENT_LIMIT, POLICY, local_settlement_policy
+    from schemas import schema
+
+    previous = read(ROOT / "docs/traceability/arch-simplify-05b-results.json")["backup"]
+    if [LOCAL_OPERATING_LIMIT, LOCAL_SETTLEMENT_LIMIT, EXTERNAL_LIMIT] != [
+        previous["retention"][key] for key in ("localOperating", "localSettlement", "external")
+    ] or any(
+        (row["localOperating"], row["external"]) != POLICY[row["event"]]
+        or row["localSettlement"] != local_settlement_policy(row["event"]) for row in previous["events"]
+    ):
+        raise ValueError("Model backup policy differs from DEC-572")
+    if schema() != read(ROOT / "spec/schemas/final-05.schema.json"):
+        raise ValueError("The formal schema differs from the checked-in graph")
+    suite = unittest.defaultTestLoader.discover(str(ROOT / "tests/spec"))
+    runner = unittest.TextTestRunner(resultclass=Capture, verbosity=1)
+    result = runner.run(suite)
+    expected = {row["test"] for row in read(ARCHIVE)["testExecution"]}
+    actual = set(result.executed)
+    counts = Counter(result.executed.values())
+    observed = {
+        "command": "python tools/spec-validation/validate.py --verify-artifacts",
+        "summary": {status: counts[status] for status in ("PASS", "FAIL", "SKIP")},
+        "baselineCaseCount": len(expected), "matchedCaseCount": len(actual & expected),
+        "missingIds": sorted(expected - actual), "newIds": sorted(actual - expected),
+        "caseIdsSHA256": hashlib.sha256("\n".join(sorted(actual)).encode()).hexdigest(),
+        "failuresOrSkips": {key: status for key, status in sorted(result.executed.items()) if status != "PASS"},
+    }
+    return result.wasSuccessful() and not result.skipped and expected == actual and len(actual) == result.testsRun, observed
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check-catalog", action="store_true", help="Check references and archive integrity without running models")
+    mode.add_argument("--verify-artifacts", action="store_true", help="Run the active model regression and compare its evidence")
+    mode.add_argument("--write-artifacts", action="store_true", help="Record a successful active regression in the 05C matrix")
+    parser.add_argument("--output", type=Path, help="Write the active execution summary separately")
+    args = parser.parse_args()
+    matrix = read(MATRIX)
+    check_catalog(matrix)
+    if args.check_catalog:
+        print("Catalog and historical evidence verified")
+        return 0
+    passed, observed = regression()
+    print(f"FINAL-05 {matrix['status']['FINAL-05']}, G1 {matrix['status']['G1']}, {observed['summary']}", file=sys.stderr)
+    if args.output:
+        args.output.write_text(json.dumps(observed, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if not passed:
+        return 1
+    if args.write_artifacts:
+        matrix["regression"] = observed
+        MATRIX.write_text(json.dumps(matrix, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if args.verify_artifacts and matrix["regression"] != observed:
+        print("The 05C regression differs from the recorded summary", file=sys.stderr)
+        return 1
+    return 0 if args.verify_artifacts else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

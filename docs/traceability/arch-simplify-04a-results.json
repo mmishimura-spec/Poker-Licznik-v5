@@ -1,0 +1,546 @@
+{
+  "baseCommit": "13f95e58e76360a6988b232e4e4a0bed56066f41",
+  "blockers": [
+    {
+      "decision": "DEC-560",
+      "effect": "No new start gate in the model. Existing cash and chip safety controls are retained.",
+      "id": "A04A-NEXT-GAME",
+      "missingDecision": "Contract keeps the overdue settlement export obligation but does not state whether it gates the next game.",
+      "modelResult": "PASS",
+      "source": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/19-operational-recovery-and-reconciliation.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "status": "BLOCKED",
+      "test": "test_arch_simplify_04a.PolicyTests.test_unsettled_recovery_or_missing_copy_remains_distinct_from_start_policy"
+    }
+  ],
+  "events": {
+    "BEFORE_MIGRATION": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "REQUIRED",
+      "local": "REQUIRED",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_before_migration",
+          "result": "PASS"
+        }
+      ]
+    },
+    "BEFORE_TRANSFER": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "REQUIRED",
+      "local": "REQUIRED",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_before_transfer",
+          "result": "PASS"
+        }
+      ]
+    },
+    "CANCEL_GAME": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "NONE",
+      "local": "NONE",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_cancel",
+          "result": "PASS"
+        }
+      ]
+    },
+    "CANCEL_GAME_WITH_REFUND": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "NONE",
+      "local": "AUTO",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_refund",
+          "result": "PASS"
+        }
+      ]
+    },
+    "CHIP_EXCHANGE": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "NONE",
+      "local": "AUTO",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_exchange",
+          "result": "PASS"
+        }
+      ]
+    },
+    "FINANCIAL_CORRECTION": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "RECOMMENDED",
+      "local": "AUTO",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_correction",
+          "result": "PASS"
+        }
+      ]
+    },
+    "PREPARE_GAME": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "NONE",
+      "local": "NONE",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_prepare",
+          "result": "PASS"
+        }
+      ]
+    },
+    "REBUY": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "NONE",
+      "local": "AUTO",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_rebuy",
+          "result": "PASS"
+        }
+      ]
+    },
+    "RESERVE_CHANGE": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "NONE",
+      "local": "AUTO",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_reserve",
+          "result": "PASS"
+        }
+      ]
+    },
+    "SETTLE_GAME": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "REQUIRED",
+      "local": "AUTO",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_settlement",
+          "result": "PASS"
+        }
+      ]
+    },
+    "START_GAME": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "RECOMMENDED",
+      "local": "AUTO",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_start",
+          "result": "PASS"
+        }
+      ]
+    },
+    "WITHDRAWAL": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "external": "NONE",
+      "local": "AUTO",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_withdrawal",
+          "result": "PASS"
+        }
+      ]
+    }
+  },
+  "eventsPassedInModel": 12,
+  "faultStagesPassedInModel": 7,
+  "faults": {
+    "after_financial_commit": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_after_commit_restarts_before_backup",
+          "result": "PASS"
+        }
+      ]
+    },
+    "after_process_restart": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_new_process_after_commit_and_failed_readback",
+          "result": "PASS"
+        }
+      ]
+    },
+    "after_write_before_result": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_fault_after_write_before_record",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_process_exit_after_write_preserves_previous_copy_and_has_no_result",
+          "result": "PASS"
+        }
+      ]
+    },
+    "before_financial_commit": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_rolls_back_financial_transaction_before_commit",
+          "result": "PASS"
+        }
+      ]
+    },
+    "generating": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_fault_during_generation",
+          "result": "PASS"
+        }
+      ]
+    },
+    "readback": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_fault_during_readback",
+          "result": "PASS"
+        }
+      ]
+    },
+    "writing": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_fault_during_partial_write",
+          "result": "PASS"
+        }
+      ]
+    }
+  },
+  "formatVersion": 1,
+  "mainAtStart": "f450589e38cded0d6207e018f398998b6d8537fc",
+  "regression": {
+    "allBaselineIdsPreserved": true,
+    "baselineCount": 652,
+    "baselineOrderedIdsSHA256": "8c43e16cfa195095b81aab30992c74c8a869a263289dcef1ddd1c64b434a4182",
+    "currentCount": 685,
+    "new": {
+      "FAIL": 0,
+      "NOT_EVALUATED": 0,
+      "PASS": 33
+    },
+    "newCount": 33,
+    "priorTestsInCurrentSuite": 652,
+    "retainedOrderedIdsSHA256": "8c43e16cfa195095b81aab30992c74c8a869a263289dcef1ddd1c64b434a4182",
+    "suite": {
+      "FAIL": 0,
+      "NOT_EVALUATED": 0,
+      "PASS": 685
+    }
+  },
+  "report": "docs/78-arch-simplify-04a.md",
+  "requirements": {
+    "metadata_only_correction": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_metadata_correction_does_not_schedule_financial_backup",
+          "result": "PASS"
+        }
+      ]
+    },
+    "no_time_prompt_or_manual_local_confirmation": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/40-p1-settings-errors-commands.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_no_backup_by_time_or_extra_setting_and_no_local_confirmation",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_prepare",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_cancel",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_rebuy",
+          "result": "PASS"
+        }
+      ]
+    },
+    "recommended_is_not_required": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_start_and_financial_correction_recommend_without_mandating_export",
+          "result": "PASS"
+        }
+      ]
+    },
+    "refusal_discrepancy_incomplete_process": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_refuses_open_discrepancy_and_incomplete_technical_process",
+          "result": "PASS"
+        }
+      ]
+    },
+    "refusal_pending_unknown": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_refuses_pending_intent_and_unknown",
+          "result": "PASS"
+        }
+      ]
+    },
+    "required_obligation_after_settlement": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_settlement_external_obligation_survives_failure_restart_and_export",
+          "result": "PASS"
+        }
+      ]
+    },
+    "reserve_and_refund_discrimination": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/15-financial-scenarios.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_cancel",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_refund",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_reserve",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_refund_requires_cash_out_linked_to_the_refund_closure",
+          "result": "PASS"
+        }
+      ]
+    },
+    "single_copy_for_one_commit_and_no_receipt_replay": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_one_local_artifact_for_multiple_effects_in_one_commit",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_after_commit_restarts_before_backup",
+          "result": "PASS"
+        }
+      ]
+    },
+    "stable_active_game_and_deferred_backup": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/62-final-03-atomic-write-and-recovery-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_stable_active_game_defers_until_controls_are_complete",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_complete_rebuy_and_exchange_images_supply_committed_effects",
+          "result": "PASS"
+        }
+      ]
+    },
+    "stale_exported_absent_or_wrong_scope_copy": {
+      "contracts": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/63-final-03-technical-process-contracts.md"
+      ],
+      "decision": "DEC-560",
+      "modelResult": "PASS",
+      "tests": [
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_before_migration",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_before_transfer",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_missing_file_cannot_satisfy_gate_even_with_verified_record",
+          "result": "PASS"
+        },
+        {
+          "id": "test_arch_simplify_04a.PolicyTests.test_readback_race_rejects_stale_candidate_for_current_cut",
+          "result": "PASS"
+        }
+      ]
+    }
+  },
+  "scope": "ARCH-SIMPLIFY-04A",
+  "scopeLimits": {
+    "completeFileCapacityIntegrityRotationAndDiagnostics": "DEFERRED_04B",
+    "fullRestoreAndTransfer": "DEFERRED_04C",
+    "productionSchedulerAndUI": "PARTIAL",
+    "settlementObligationAsNextGameGate": "BLOCKED"
+  },
+  "status": {
+    "B06": "OPEN",
+    "FINAL-05": "OPEN",
+    "G1": "BLOCKED",
+    "R1.4E": "PAUSED"
+  }
+}

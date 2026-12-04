@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 553,
+  "count": 574,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -1157,7 +1157,7 @@
     },
     {
       "decisionId": "DEC-086",
-      "status": "APPROVED",
+      "status": "SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-BK",
       "candidateTestFamilies": [
@@ -1166,7 +1166,9 @@
         "HOM"
       ],
       "requirementRefs": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-560"
+      ],
       "semanticVerified": false
     },
     {
@@ -2342,7 +2344,7 @@
     },
     {
       "decisionId": "DEC-171",
-      "status": "PARTIALLY_SUPERSEDED",
+      "status": "SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-BK",
       "candidateTestFamilies": [
@@ -2352,13 +2354,14 @@
       ],
       "requirementRefs": [],
       "supersededBy": [
-        "DEC-452"
+        "DEC-452",
+        "DEC-559"
       ],
       "semanticVerified": false
     },
     {
       "decisionId": "DEC-172",
-      "status": "PARTIALLY_SUPERSEDED",
+      "status": "SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-BK",
       "candidateTestFamilies": [
@@ -2368,7 +2371,8 @@
       ],
       "requirementRefs": [],
       "supersededBy": [
-        "DEC-452"
+        "DEC-452",
+        "DEC-559"
       ],
       "semanticVerified": false
     },
@@ -2501,7 +2505,7 @@
     },
     {
       "decisionId": "DEC-181",
-      "status": "APPROVED",
+      "status": "SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-BK",
       "candidateTestFamilies": [
@@ -2510,7 +2514,9 @@
         "HOM"
       ],
       "requirementRefs": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-560"
+      ],
       "semanticVerified": false
     },
     {
@@ -5066,7 +5072,7 @@
     },
     {
       "decisionId": "DEC-380",
-      "status": "PARTIALLY_SUPERSEDED",
+      "status": "SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-BK",
       "candidateTestFamilies": [
@@ -5076,7 +5082,8 @@
       ],
       "requirementRefs": [],
       "supersededBy": [
-        "DEC-452"
+        "DEC-452",
+        "DEC-559"
       ],
       "semanticVerified": false
     },
@@ -6111,7 +6118,7 @@
     },
     {
       "decisionId": "DEC-452",
-      "status": "APPROVED",
+      "status": "SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-BK",
       "candidateTestFamilies": [
@@ -6122,7 +6129,9 @@
       "requirementRefs": [
         "REQ-HOM-BK"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-559"
+      ],
       "semanticVerified": false
     },
     {
@@ -6997,12 +7006,14 @@
     },
     {
       "decisionId": "DEC-508",
-      "status": "APPROVED",
+      "status": "PARTIALLY_SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-QA",
       "candidateTestFamilies": [],
       "requirementRefs": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-559"
+      ],
       "semanticVerified": false
     },
     {
@@ -7150,7 +7161,7 @@
     },
     {
       "decisionId": "DEC-522",
-      "status": "APPROVED",
+      "status": "SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": "MOD-SET",
       "candidateTestFamilies": [
@@ -7158,7 +7169,9 @@
         "HOM"
       ],
       "requirementRefs": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-560"
+      ],
       "semanticVerified": false
     },
     {
@@ -7449,12 +7462,14 @@
     },
     {
       "decisionId": "DEC-551",
-      "status": "APPROVED",
+      "status": "PARTIALLY_SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": null,
       "candidateTestFamilies": [],
       "requirementRefs": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-562"
+      ],
       "semanticVerified": false
     },
     {
@@ -7469,12 +7484,14 @@
     },
     {
       "decisionId": "DEC-553",
-      "status": "APPROVED",
+      "status": "SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": null,
       "candidateTestFamilies": [],
       "requirementRefs": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-562"
+      ],
       "semanticVerified": false
     },
     {
@@ -7509,12 +7526,14 @@
     },
     {
       "decisionId": "DEC-557",
-      "status": "APPROVED",
+      "status": "SUPERSEDED",
       "source": "docs/09-project-decisions.md",
       "candidateModule": null,
       "candidateTestFamilies": [],
       "requirementRefs": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "DEC-562"
+      ],
       "semanticVerified": false
     },
     {
@@ -7526,6 +7545,360 @@
       "requirementRefs": [],
       "supersededBy": [],
       "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-559",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-560",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-561",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-562",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-563",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-564",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-565",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false
+    },
+    {
+      "decisionId": "DEC-566",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "supersedesInScope": [
+        "Liczności historycznych katalogów i wariantów jako nadrzędna brama odbioru."
+      ],
+      "consolidationRef": "docs/81b-arch-simplify-05b-validation-simplification.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30"
+      ]
+    },
+    {
+      "decisionId": "DEC-567",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "supersedesInScope": [
+        "Wcześniejszy podział G0–G5 jako obowiązujący model bram."
+      ],
+      "consolidationRef": "docs/81b-arch-simplify-05b-validation-simplification.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30"
+      ]
+    },
+    {
+      "decisionId": "DEC-568",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-DB",
+      "candidateTestFamilies": [],
+      "requirementRefs": [
+        "REQ-HOM-DB",
+        "REQ-HOM-BK"
+      ],
+      "supersededBy": [],
+      "supersedesInScope": [
+        "Pełny formalny dowód 59 etykiet jako kryterium przygotowania."
+      ],
+      "consolidationRef": "docs/81b-arch-simplify-05b-validation-simplification.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S26",
+        "S27",
+        "S28"
+      ]
+    },
+    {
+      "decisionId": "DEC-569",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [
+        "REQ-HOM-TR",
+        "REQ-HOM-DB",
+        "REQ-HOM-MIG"
+      ],
+      "supersededBy": [],
+      "supersedesInScope": [
+        "Obowiązkowy zestaw nazwanych platform jako warunek pierwszego wydania niezależnie od deklarowanego wsparcia."
+      ],
+      "consolidationRef": "docs/81b-arch-simplify-05b-validation-simplification.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30"
+      ]
+    },
+    {
+      "decisionId": "DEC-570",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "supersedesInScope": [
+        "Systematyczna rozbudowa modeli i wymóg oddzielnego przebiegu po każdej zmianie dokumentacji."
+      ],
+      "consolidationRef": "docs/81b-arch-simplify-05b-validation-simplification.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [],
+      "processEvidenceRef": "tasks/ARCH-SIMPLIFY-05C.md"
+    },
+    {
+      "decisionId": "DEC-571",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": null,
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "supersedesInScope": [
+        "Osobne dodatkowe etapy przygotowawcze, w tym 05D i RBV-01–03."
+      ],
+      "consolidationRef": "docs/81b-arch-simplify-05b-validation-simplification.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [],
+      "processEvidenceRef": "tasks/ARCH-SIMPLIFY-05C.md"
+    },
+    {
+      "decisionId": "DEC-572",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [
+        "REQ-HOM-BK",
+        "REQ-HOM-TR",
+        "REQ-HOM-MIG"
+      ],
+      "supersededBy": [],
+      "supersedesInScope": [
+        "DEC-560 w zakresie retencji 5+5 i zalecenia eksportu przy rozpoczęciu gry."
+      ],
+      "consolidationRef": "docs/81b-arch-simplify-05b-validation-simplification.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S01",
+        "S06",
+        "S08",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-457",
+        "DEC-560"
+      ]
+    },
+    {
+      "decisionId": "DEC-573",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-REC",
+      "candidateTestFamilies": [],
+      "requirementRefs": [
+        "REQ-FIN-007",
+        "REQ-FIN-011",
+        "REQ-FIN-014"
+      ],
+      "supersededBy": [],
+      "supersedesInScope": [
+        "Dodatnia ścieżka CR04 bez intentu przy braku kontraktowego źródła tożsamości i nierozliczenia faktu."
+      ],
+      "consolidationRef": "docs/83-g1-final-close.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S08",
+        "S10",
+        "S11",
+        "S14"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-551",
+        "DEC-556",
+        "DEC-562"
+      ]
+    },
+    {
+      "decisionId": "DEC-574",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-TR",
+      "candidateTestFamilies": [],
+      "requirementRefs": [
+        "REQ-HOM-TR"
+      ],
+      "supersededBy": [],
+      "supersedesInScope": [
+        "Dopuszczenie aktywacji EMERGENCY na podstawie samego przejęcia, kontroli fizycznych i potwierdzeń operatora."
+      ],
+      "consolidationRef": "docs/83-g1-final-close.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S11",
+        "S14",
+        "S24",
+        "S25"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-548",
+        "DEC-556",
+        "DEC-563"
+      ]
     }
   ]
 }
