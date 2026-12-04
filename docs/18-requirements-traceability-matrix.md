@@ -187,3 +187,7 @@ Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe 
 ## DEV-01 — dowód strukturalny aplikacji
 
 [Raport DEV-01](dev/DEV-01-results.md) wiąże aktywne źródła z wykonywalnymi kontraktami Zod dla 19 tabel, 55 poleceń i 85 akcji w 24 typach. Przypadki syntetyczne sprawdzają kształty danych (GAP-001), nazwy i warianty katalogu (GAP-007/008/013) oraz profile TEST/PROD (GAP-012). Semantyka, atomowość, rzeczywiste magazyny i izolacja wdrożeniowa pozostają do odpowiednich prób. Statusy GAP i kryteria G2 pozostają w rejestrze projektu.
+
+## DEV-02 — dowód przeglądarkowy transakcji i uprawnień
+
+[Raport DEV-02](dev/DEV-02-results.md) wiąże DB-01–10 z T01–T12 oraz rzeczywistymi próbami Dexie, IndexedDB i Web Locks w Chromium. Dowody uzupełniają GAP-001/002 w zakresie struktury, CAS, receipt, uprawnień, rollbacku i technicznych przejść ROOT/LOCAL. Granica preflight i kontrolowana awaria quota wspierają GAP-011, a odmowa pod złym originem GAP-012. Zakresy G2 i statusy GAP pozostają bez zmian.
