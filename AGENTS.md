@@ -20,3 +20,9 @@ DEV-04-FINAL: DEC-575 B i DEC-576 C APPROVED. Obowiązuje tasks/DEV-04-FINAL.md 
 
 
 DEC-577 B APPROVED. DEV-04-FINAL podzielony na A–D; uruchamiać wyłącznie etap wskazany przez właściciela. Zmiana aktywnego schematu REMOVE wyłącznie FINAL-C. PR #5 bez merge, DEV-05 wstrzymany.
+
+
+## DEC-578 B — obowiązujące ograniczenie
+
+DEC-578 — wariant B, APPROVED 2026-12-04. Operator odpowiada za poprawność zatwierdzanych danych; aplikacja za obliczenia, integralność, trwałość i odporność na awarie. Zatwierdzone fakty finansowe i wyniki są niezmienne. Wyłączyć RECORD_CORRECTION, PHYSICAL_CORRECTION, REPLACE, REMOVE, zmianę historycznej wartości/źródła i ponowne rozliczenie zakończonej gry. Zachować METADATA_ONLY, edycję szkiców, legalne anulowania, zwroty, wypłaty, wymiany, pełne recovery istniejących intentów, rzeczywiste kompensacje, kontrole i blokady. Recovery nie zmienia zakończonych faktów. CR05/06 bez dodatniej historycznej naprawy; CR03/04 tylko legalne recovery, CR08/09 i EMERGENCY zgodnie z DEC-574/575. Nieznana różnica blokuje, bez fikcji i automatycznego wyrównania. Zachować 19 tabel, 55 poleceń, 85 akcji, Wn/Ma, zero tolerancji, CAS, receipt, Web Locks, ROOT/LOCAL, pojemność, backup 3+1+2. Zastępuje DEC-576/577 oraz wyłącznie sprzeczne zakresy wcześniejszych decyzji. Zachować historię i 735 dowodów, bez nowych modeli formalnych. FINAL-A–D zastąpić SIMPLIFY-01–03; osobny odbiór etapów, bez merge i DEV-05.
+Uruchamiać wyłącznie wskazany etap SIMPLIFY. Dotychczasowe FINAL-A–D zastąpione; nie wykonywać. Nie deklarować odbioru DEV-04 przed SIMPLIFY-03.

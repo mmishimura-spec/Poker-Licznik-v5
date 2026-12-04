@@ -1,3 +1,7 @@
+# SUPERSEDED — DEC-578 B
+
+Nie wykonywać. Zastąpione przez tasks/DEV-04-SIMPLIFY-01–03.md. Poniżej zachowana treść historyczna.
+
 # DEV-04-FINAL — domknięcie PR #5
 
 Baza 8e6b13157d523dfb1aac24fc12a2a54966aa5e85. DEC-575 B i DEC-576 C zatwierdzone 2026-12-04. Pracuj na istniejącej gałęzi codex/dev-04. Przeczytaj AGENTS, tasks/DEV-04.md, raport DEV-04-CLOSE, 13/15/19/48/49/55/60/62/64/77 i aktywny graf. Nowe decyzje mają pierwszeństwo w swoim zakresie. G1 READY, G2 NOT EVALUATED. Nie merge, nie DEV-05.

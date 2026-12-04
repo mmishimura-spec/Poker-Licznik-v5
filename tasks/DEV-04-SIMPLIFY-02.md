@@ -1,0 +1,5 @@
+# SIMPLIFY-02 — implementacja
+
+Pracuj wyłącznie w PR #5 codex/dev-04. DEC-578 B obowiązuje. Przeczytaj AGENTS, decyzję, macierz docs/traceability/dec-578-impact.json i plan docs/85-dec-578-simplification.md. Bez merge, DEV-05, nowych funkcji/tabel/poleceń/akcji/modeli formalnych. Zachowaj historię 735 dowodów, 30 scenariuszy i 17 regresji v4. Raportuj SHA, wyniki, ograniczenia i blokery; zatrzymaj się do odbioru właściciela.
+
+Wymaga odbioru 01. Zawęź schemat i generator Zod zgodnie z zatwierdzoną macierzą, bez niejawnej migracji. Wyłącz RECORD/PHYSICAL, REPLACE/REMOVE i ponowne rozliczenie we wszystkich wejściach, także dispatcher, intent i recovery. Odmowa przed PREPARED i zapisem finansowym. METADATA_ONLY zachowuje CAS/hash/receipt, niezmienny obraz finansowy i audyt. Zachowaj legalne anulowanie, FundingClosure, recovery częściowe, kompensacje, kontrole, pojemność i ROOT/LOCAL. Nie cofaj całego FINAL-A. Dostosuj istniejące testy U01–05, niezależne oczekiwania, rzeczywisty IndexedDB/Chromium, porównanie trwałego obrazu. Typecheck/lint/test/build TEST/PROD i katalog. Raportuj dokładne zmiany i wyniki, brak nowych modeli. Nie rozpoczynaj 03.

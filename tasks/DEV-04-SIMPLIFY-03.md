@@ -1,0 +1,5 @@
+# SIMPLIFY-03 — odbiór
+
+Pracuj wyłącznie w PR #5 codex/dev-04. DEC-578 B obowiązuje. Przeczytaj AGENTS, decyzję, macierz docs/traceability/dec-578-impact.json i plan docs/85-dec-578-simplification.md. Bez merge, DEV-05, nowych funkcji/tabel/poleceń/akcji/modeli formalnych. Zachowaj historię 735 dowodów, 30 scenariuszy i 17 regresji v4. Raportuj SHA, wyniki, ograniczenia i blokery; zatrzymaj się do odbioru właściciela.
+
+Wymaga odbioru 02. Pełna regresja aplikacji i CI, historyczne modele zachowane; po zmianie schematu uruchom istniejący przebieg formalny zgodnie z metodologią, rozbieżności jawnie klasyfikuj, nie przepisuj historycznych wyników. G01–12, G09 metadane/odmowy, U01–05, fault injection, restart, retry, dwie karty, stale CAS, blokady, 1gr/kolor, brak fikcji. Sprawdź niezmienność finansową metadanych, odmowy wszystkich nieaktywnych ścieżek, legalne recovery i anulowanie. Raport DEV-04: SHA, testy, pokrycie krytyczne, ograniczenia środowiska, DEV-05 wejścia, GAP bez nieudowodnionego zamknięcia. Zero Critical/High, wszystkie wymagane CI SUCCESS, G2 NOT EVALUATED. Odbiór właściciela przed merge.

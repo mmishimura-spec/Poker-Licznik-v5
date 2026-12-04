@@ -1,0 +1,7088 @@
+{
+  "formatVersion": 1,
+  "baseline": "39ace5338d05826a36fadf634addc35950bbfc8b",
+  "decision": "DEC-578",
+  "status": "INVENTORY_PENDING_SEMANTIC_REVIEW",
+  "classificationNote": "Pełna enumeracja rejestrów i definicji, klasyfikacja wstępna. REVIEW oznacza konieczność analizy semantycznej; KEEP_CANDIDATE nie jest dowodem braku wpływu. Nie usuwać testów ani nie zmieniać statusów dowodów na podstawie dopasowania tekstu.",
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-002",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-003",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-004",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-005",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-006",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-007",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-008",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-009",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-010",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-011",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-012",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-013",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-014",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-015",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-016",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-017",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-018",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-019",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-020",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-021",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-022",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-023",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-024",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-025",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-026",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-027",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-028",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-029",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-030",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-031",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-032",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-033",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-034",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-035",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-036",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-037",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-038",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-039",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-040",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-041",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-042",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-043",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-044",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-045",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-046",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-047",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-048",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-049",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-050",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-051",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-052",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-053",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-054",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-055",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-056",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-057",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-058",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-059",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-060",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-061",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-062",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-063",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-064",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-065",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-066",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-067",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-068",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-069",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-070",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-071",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-072",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-073",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-074",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-075",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-076",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-077",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-078",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-079",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-080",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-081",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-082",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-083",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-084",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-085",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-086",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-087",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-088",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-089",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-090",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-091",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-092",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-093",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-094",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-095",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-096",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-097",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-098",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-099",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-100",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-101",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-102",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-103",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-104",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-105",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-106",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-107",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-108",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-109",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-110",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-111",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-112",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-113",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-114",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-115",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-116",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-117",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-118",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-119",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-120",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-121",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-122",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-123",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-124",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-125",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-126",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-127",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-128",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-129",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-130",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-131",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-132",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-133",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-134",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-135",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-136",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-137",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-138",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-139",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-140",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-141",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-142",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-143",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-144",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-145",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-146",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-147",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-148",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-149",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-150",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-151",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-152",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-153",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-154",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-155",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-156",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-157",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-158",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-159",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-160",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-161",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-162",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-163",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-164",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-165",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-166",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-167",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-168",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-169",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-170",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-171",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-172",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-173",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-174",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-175",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-176",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-177",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-178",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-179",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-180",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-181",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-182",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-183",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-184",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-185",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-186",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-187",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-188",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-189",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-190",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-191",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-192",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-193",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-194",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-195",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-196",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-197",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-198",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-199",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-200",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-201",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-202",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-203",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-204",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-205",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-206",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-207",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-208",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-209",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-210",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-211",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-212",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-213",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-214",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-215",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-216",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-217",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-218",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-219",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-220",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-221",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-222",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-223",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-224",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-225",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-226",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-227",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-228",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-229",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-230",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-231",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-232",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-233",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-234",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-235",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-236",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-237",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-238",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-239",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-240",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-241",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-242",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-243",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-244",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-245",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-246",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-247",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-248",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-249",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-250",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-251",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-252",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-253",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-254",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-255",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-256",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-257",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-258",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-259",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-260",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-261",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-262",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-263",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-264",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-265",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-266",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-267",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-268",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-269",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-270",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-271",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-272",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-273",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-274",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-275",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-276",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-277",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-278",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-279",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-280",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-281",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-282",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-283",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-284",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-285",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-286",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-287",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-288",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-289",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-290",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-291",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-292",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-293",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-294",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-295",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-296",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-297",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-298",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-299",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-300",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-301",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-302",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-303",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-304",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-305",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-306",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-307",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-308",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-309",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-310",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-311",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-312",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-313",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-314",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-315",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-316",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-317",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-318",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-319",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-320",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-321",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-322",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-323",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-324",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-325",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-326",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-327",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-328",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-329",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-330",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-331",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-332",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-333",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-334",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-335",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-336",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-337",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-338",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-339",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-340",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-341",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-342",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-343",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-344",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-345",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-346",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-347",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-348",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-349",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-350",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-351",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-352",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-353",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-354",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-355",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-356",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-357",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-358",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-359",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-360",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-361",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-362",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-363",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-364",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-365",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-366",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-367",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-368",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-369",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-370",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-371",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-372",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-373",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-374",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-375",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-376",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-377",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-378",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-379",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-380",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-381",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-382",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-383",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-384",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-385",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-386",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-387",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-388",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-389",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-390",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-391",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-392",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-393",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-394",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-395",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-396",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-397",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-398",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-399",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-400",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-401",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-402",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-403",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-404",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-405",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-406",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-407",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-408",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-409",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-410",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-411",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-412",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-413",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-414",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-415",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-416",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-417",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-418",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-419",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-420",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-421",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-422",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-423",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-424",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-425",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-426",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-427",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-428",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-429",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-430",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-431",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-432",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-433",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-434",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-435",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-436",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-437",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-438",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-439",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-440",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-441",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-442",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-443",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-444",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-445",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-446",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-447",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-448",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-449",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-450",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-451",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-452",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-453",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-454",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-455",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-456",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-457",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-458",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-459",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-460",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-461",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-462",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-463",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-464",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-465",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-466",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-467",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-468",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-469",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-470",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-471",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-472",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-473",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-474",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-475",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-476",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-477",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-478",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-479",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-480",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-481",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-482",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-483",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-484",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-485",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-486",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-487",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-488",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-489",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-490",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-491",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-492",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-493",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-494",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-495",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-496",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-497",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-498",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-499",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-500",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-501",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-502",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-503",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-504",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-505",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-506",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-507",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-508",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-509",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-510",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-511",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-512",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-513",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-514",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-515",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-516",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-517",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-518",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-519",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-520",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-521",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-522",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-523",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-524",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-525",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-526",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-527",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-528",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-529",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-530",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-531",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-532",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-533",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-534",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-535",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-536",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-537",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-538",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-539",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-540",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-541",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-542",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-543",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-544",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-545",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-546",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-547",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-548",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-549",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-550",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-551",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-552",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-553",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-554",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-555",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-556",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-557",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-558",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-559",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-560",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-561",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-562",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-563",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-564",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-565",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-566",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-567",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-568",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-569",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-570",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-571",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-572",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-573",
+      "impact": "PARTIAL_SUPERSESSION"
+    },
+    {
+      "id": "DEC-574",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "DEC-575",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DEC-576",
+      "impact": "SUPERSEDED"
+    },
+    {
+      "id": "DEC-577",
+      "impact": "SUPERSEDED"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-FIN-001",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT01",
+        "DI21",
+        "DI22"
+      ]
+    },
+    {
+      "id": "REQ-FIN-002",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT27",
+        "DI25"
+      ]
+    },
+    {
+      "id": "REQ-FIN-003",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT04",
+        "FT05"
+      ]
+    },
+    {
+      "id": "REQ-FIN-004",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT03",
+        "FT07"
+      ]
+    },
+    {
+      "id": "REQ-FIN-005",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT08"
+      ]
+    },
+    {
+      "id": "REQ-FIN-006",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT31"
+      ]
+    },
+    {
+      "id": "REQ-FIN-007",
+      "impact": "REVIEW",
+      "testRefs": []
+    },
+    {
+      "id": "REQ-FIN-008",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT12"
+      ]
+    },
+    {
+      "id": "REQ-FIN-009",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT13",
+        "SM03"
+      ]
+    },
+    {
+      "id": "REQ-FIN-010",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT10"
+      ]
+    },
+    {
+      "id": "REQ-FIN-011",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT20",
+        "DI45",
+        "DI46"
+      ]
+    },
+    {
+      "id": "REQ-FIN-012",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT21",
+        "DI37"
+      ]
+    },
+    {
+      "id": "REQ-FIN-013",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT22",
+        "DI18"
+      ]
+    },
+    {
+      "id": "REQ-FIN-014",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT30",
+        "DI26"
+      ]
+    },
+    {
+      "id": "REQ-FIN-015",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "FT23",
+        "DI41"
+      ]
+    },
+    {
+      "id": "REQ-HOM-BK",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "HOM01",
+        "HOM02",
+        "HOM03",
+        "HOM04",
+        "TR39",
+        "TR41",
+        "NC58"
+      ]
+    },
+    {
+      "id": "REQ-HOM-TR",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "HOM05",
+        "HOM10",
+        "TR09",
+        "TR21",
+        "TR26",
+        "TR27",
+        "DI54"
+      ]
+    },
+    {
+      "id": "REQ-HOM-AUD",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "HOM08",
+        "DI57",
+        "NC50",
+        "NC51"
+      ]
+    },
+    {
+      "id": "REQ-HOM-DB",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "HOM06",
+        "HOM07",
+        "DI01",
+        "NC13"
+      ]
+    },
+    {
+      "id": "REQ-HOM-MIG",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "HOM11",
+        "DR40"
+      ]
+    },
+    {
+      "id": "REQ-HOM-ERR",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "HOM12",
+        "NC13"
+      ]
+    },
+    {
+      "id": "REQ-HOM-DATE",
+      "impact": "KEEP_CANDIDATE",
+      "testRefs": [
+        "HOM09"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "FT01",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT02",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT03",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT04",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT05",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT06",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT07",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT08",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT09",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT10",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT11",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT12",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT13",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT14",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT15",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT16",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "FT17",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT18",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT19",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT20",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT21",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT22",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT23",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT24",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT25",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT26",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "FT27",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT28",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT29",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "FT30",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT31",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FT32",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM01",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM02",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM03",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM04",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM05",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM06",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM07",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM08",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "SM09",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM10",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM11",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "SM12",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM13",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM14",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM15",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM16",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM17",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM18",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM19",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM20",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM21",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SM22",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE01",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE02",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE03",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE04",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE05",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE06",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE07",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE08",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE09",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE10",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE11",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE12",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE13",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE14",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE15",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE16",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE17",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE18",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE19",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE20",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "CE21",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE22",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE23",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "CE24",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE25",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE26",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE27",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE28",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE29",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE30",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE31",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE32",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE33",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE34",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE35",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CE36",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR01",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR02",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR03",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR04",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DR05",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR06",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR07",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR08",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR09",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR10",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR11",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR12",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR13",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR14",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR15",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR16",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR17",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR18",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR19",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR20",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR21",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DR22",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR23",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR24",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR25",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR26",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR27",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR28",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR29",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DR30",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR31",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR32",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR33",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR34",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR35",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR36",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR37",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR38",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR39",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR40",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR41",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DR42",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR01",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR02",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR03",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR04",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR05",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR06",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "AR07",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR08",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR09",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR10",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR11",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR12",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "AR13",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR14",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR15",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR16",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR17",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR18",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR19",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR20",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "AR21",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "AR22",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "AR23",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR24",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR25",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR26",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR27",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR28",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR29",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR30",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR31",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR32",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR33",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR34",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR35",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR36",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR37",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR38",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR39",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AR40",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX01",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX02",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX03",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX04",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX05",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX06",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "CX07",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "CX08",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX09",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX10",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX11",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX12",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX13",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX14",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX15",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX16",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX17",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "CX18",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX19",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX20",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX21",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX22",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX23",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX24",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX25",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX26",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX27",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX28",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX29",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX30",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX31",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX32",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX33",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX34",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX35",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX36",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX37",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX38",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX39",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX40",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX41",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX42",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX43",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX44",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX45",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX46",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX47",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CX48",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI01",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI02",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI03",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI04",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DI05",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DI06",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DI07",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DI08",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DI09",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DI10",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DI11",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI12",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI13",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI14",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI15",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI16",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI17",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI18",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI19",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI20",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI21",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI22",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI23",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI24",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI25",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI26",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI27",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DI28",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "DI29",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI30",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI31",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI32",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI33",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI34",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI35",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI36",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI37",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI38",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI39",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI40",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI41",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI42",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI43",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI44",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI45",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI46",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI47",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI48",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI49",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI50",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI51",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI52",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI53",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI54",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI55",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI56",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI57",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI58",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI59",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DI60",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR01",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR02",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR03",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR04",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR05",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR06",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR07",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR08",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR09",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR10",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR11",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR12",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR13",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR14",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR15",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR16",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR17",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR18",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR19",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR20",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR21",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR22",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR23",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR24",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR25",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR26",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR27",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR28",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR29",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR30",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR31",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR32",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR33",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR34",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR35",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR36",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR37",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR38",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR39",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR40",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR41",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR42",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "TR43",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR44",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR45",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR46",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR47",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR48",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR49",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR50",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR51",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR52",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "TR53",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR54",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR55",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR56",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR57",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR58",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR59",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR60",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR61",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR62",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR63",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR64",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR65",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR66",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR67",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR68",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR69",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR70",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR71",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TR72",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST01",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST02",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST03",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST04",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST05",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST06",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST07",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST08",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST09",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST10",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST11",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST12",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST13",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST14",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST15",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST16",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST17",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST18",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST19",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST20",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST21",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST22",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST23",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST24",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST25",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST26",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST27",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST28",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST29",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST30",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST31",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST32",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST33",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST34",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST35",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST36",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST37",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST38",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST39",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST40",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST41",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST42",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST43",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST44",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST45",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "ST46",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST47",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "ST48",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "ST49",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "ST50",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST51",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST52",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST53",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST54",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST55",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST56",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST57",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST58",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST59",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST60",
+      "source": "docs/07-test-plan.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "ST61",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST62",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST63",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST64",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST65",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST66",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST67",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST68",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST69",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST70",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST71",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ST72",
+      "source": "docs/07-test-plan.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "W2",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "D1",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "P2",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "F1",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "K1",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "K2",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "D2",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "D3",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Z1",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "K3",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "K4",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "W1",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "F2",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "F3",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "F4",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "P1",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "P3",
+      "source": "docs/12-regression-tests.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV01",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV02",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV03",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV04",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV05",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV06",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV07",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV08",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV09",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV10",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV11",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "SV12",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV13",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV14",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV15",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV16",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV17",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV18",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV19",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV20",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV21",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV22",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV23",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV24",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV25",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV26",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV27",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV28",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV29",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV30",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV31",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV32",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV33",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV34",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV35",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV36",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV37",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV38",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV39",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV40",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV41",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV42",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV43",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV44",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV45",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV46",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV47",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV48",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV49",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV50",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV51",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV52",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV53",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV54",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV55",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV56",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV57",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV58",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV59",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV60",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV61",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV62",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV63",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV64",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV65",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV66",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV67",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV68",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV69",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV70",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV71",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV72",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV73",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV74",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV75",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV76",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV77",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV78",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV79",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV80",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV81",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV82",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV83",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SV84",
+      "source": "docs/24-chip-allocation-solver-specification.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC01",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC02",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC03",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC04",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC05",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC06",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC07",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC08",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC09",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC10",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC11",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC12",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC13",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC14",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC15",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC16",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC17",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC18",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC19",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC20",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC21",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC22",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "NC23",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC24",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC25",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC26",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC27",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC28",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC29",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC30",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC31",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC32",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC33",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC34",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC35",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC36",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC37",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC38",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC39",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "NC40",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "NC41",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC42",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC43",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC44",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC45",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC46",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC47",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC48",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC49",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC50",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC51",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC52",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC53",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC54",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC55",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC56",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC57",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC58",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC59",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC60",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC61",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC62",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC63",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC64",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC65",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC66",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC67",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC68",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC69",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC70",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC71",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC72",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC73",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC74",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC75",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC76",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC77",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC78",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC79",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC80",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC81",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC82",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC83",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC84",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC85",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC86",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC87",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC88",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC89",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC90",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC91",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC92",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "REVIEW_ASSERTIONS"
+    },
+    {
+      "id": "NC93",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC94",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC95",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "NC96",
+      "source": "docs/25-nested-data-contracts-and-validation.md",
+      "impact": "KEEP_CANDIDATE"
+    }
+  ],
+  "definitions": [
+    {
+      "id": "AVCheckId",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AcceptedAllocationV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AcceptedSolverStatus",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ActiveCommandAuthority",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AllocationChip",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AllocationRow",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AppProcessBinding",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AuditEventV1",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "AuditPayload",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "AuditType",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Audit_APP_ROLLBACK_ACTIVATED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_APP_UPDATE_ACTIVATED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_BACKUP_EXPORTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_BACKUP_FAILED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_BACKUP_GENERATED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_BACKUP_VERIFIED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_BUSINESS_SETTING_CHANGED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_BUY_IN_COMMITTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CARRY_IN_COMMITTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CASH_COUNT_RECORDED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CASH_MISMATCH_DETECTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CASH_MISMATCH_RESOLVED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CASH_RECONCILIATION_COMPLETED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CASH_RECONCILIATION_STARTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CASH_SHORTAGE_REPLENISHED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CASH_WITHDRAWAL_COMMITTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_COLOR_ADDED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_COLOR_ARCHIVED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_EXCHANGE_COMMITTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_INVENTORY_ADJUSTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_INVENTORY_COMPLETED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_INVENTORY_COUNT_RECORDED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_INVENTORY_STARTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_MISMATCH_DETECTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_MISMATCH_RESOLVED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_SET_CREATED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_SET_VERSION_CREATED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_STOCK_ADDED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_STOCK_DISABLED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_STOCK_ENABLED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_STOCK_FOUND",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_STOCK_MISSING",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_CHIP_STOCK_REMOVED",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Audit_CORRECTION_CANCELLED",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Audit_CORRECTION_COMMITTED",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Audit_CORRECTION_STARTED",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Audit_DATABASE_INITIALIZED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_DATA_INTEGRITY_FAILED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_DATA_INTEGRITY_RESTORED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_DEVICE_ACTIVATED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_DEVICE_RETIRED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_EMERGENCY_TAKEOVER",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_HISTORICAL_GAME_RECORDED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_HISTORICAL_GAME_VERIFIED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_INTENT_CANCELLED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_INTENT_COMMITTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_INTENT_PHYSICAL_CONFIRMED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_INTENT_PREPARED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_INTENT_RECOVERY_REQUIRED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_INTENT_RESOLVED_PARTIAL",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_LEDGER_REVERSAL_COMMITTED",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Audit_LOCAL_BACKUP_ROTATED",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Audit_MIGRATION_COMPLETED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_MIGRATION_FAILED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_MIGRATION_STARTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_OPENING_BALANCE_COMMITTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_PLAYER_ARCHIVED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_PLAYER_CREATED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_PLAYER_REACTIVATED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_PLAYER_RENAMED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_REBUY_COMMITTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RECOVERY_BLOCKED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RECOVERY_COMPLETED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RECOVERY_OBSERVATION_RECORDED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RECOVERY_STARTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RECOVERY_STEP_CANCELLED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RECOVERY_STEP_CONFIRMED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RECOVERY_STEP_PREPARED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_REFUND_COMMITTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RESERVE_TRANSFER_COMMITTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RESTORE_CANCELLED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RESTORE_COMPLETED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RESTORE_FAILED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_RESTORE_STARTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_SAFETY_LOCK_ACTIVATED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_SAFETY_LOCK_RESOLVED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_SESSION_CANCELLED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_SESSION_COUNTING_STARTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_SESSION_CREATED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_SESSION_PLAYER_ADDED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_SESSION_PLAYER_REMOVED",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Audit_SESSION_SETTLED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_SESSION_STARTED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_TRANSFER_CANCELLED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Audit_TRANSFER_LOCKED",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AuthorityContext",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AuthorityReason",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "AuthorityStatus",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "B",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "BackupAction",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "BalanceChange",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "BootstrapCommandAuthority",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "BootstrapCommandPayload",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "BootstrapRevisions",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Bucket",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "BudgetMemory",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "BudgetTime",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "BudgetWork",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "BuildIdentity",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashAssignment",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashCause",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "CashCompensation",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashControlAssignment",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashControlEvidenceBatch",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "CashControlEvidenceInput",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashControlFact",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashCount",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashCountLine",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashCountLines",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashDenomination",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashMovementPlan",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashObservation",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashResolution",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "CashSourceAllocation",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CashTrigger",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "ChipAssignment",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ChipCompensation",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ChipControlCause",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "ChipCount",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ChipMovementType",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "ChipSetSnapshot",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ChipTrigger",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Chips",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ColorDefinition",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ColorName",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CommandEnvelopeV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CommandPayload",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "CommandResultV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CommandRevisions",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CommandSuccess",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_ALLOCATION_ACCEPT",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_APP_ROLLBACK_ACTIVATE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_APP_UPDATE_ACTIVATE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_BACKUP_RECORD",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_BUY_IN",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_CASH_CONTROL_RESOLVE",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Command_CASH_CONTROL_START",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_CASH_COUNT_RECORD",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_CASH_SHORTAGE_REPLENISH",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_CASH_WITHDRAWAL",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_CHIP_CONTROL_RESOLVE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_CHIP_CONTROL_START",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_CHIP_COUNT_RECORD",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_CHIP_EXCHANGE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_CHIP_SET_VERSION_CREATE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_CHIP_STOCK_CHANGE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_COMPLETED_RETURN_READY",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_CORRECTION",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Command_CORRECTION_CANCEL",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Command_CORRECTION_START",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Command_COUNTING_RETURN_TO_PLAY",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_COUNTING_START",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_DRAFT_SAVE_CORRECTION",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Command_DRAFT_SAVE_COUNTING",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_DRAFT_SAVE_PREPARATION",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_EMERGENCY_TAKEOVER",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_GAME_CANCELLATION",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_GAME_SETTLEMENT",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_HISTORICAL_GAME_RECORD",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_HISTORICAL_GAME_VERIFY",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_INTENT_CANCEL",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_INTENT_COMMIT",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_INTENT_CONFIRM",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_MIGRATION",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_OPENING_BALANCE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_PLAYER_ARCHIVE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_PLAYER_CREATE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_PLAYER_REACTIVATE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_PLAYER_RENAME",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_REBUY",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_RECOVERY_OBSERVE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_RECOVERY_RESOLVE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_RECOVERY_STEP_CANCEL",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_RECOVERY_STEP_CONFIRM",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_RECOVERY_STEP_PREPARE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_RESTORE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_SESSION_CREATE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_SESSION_PLAYER_ADD",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_SESSION_PLAYER_REMOVE",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Command_SESSION_START",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_SETTING_CHANGE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_TRANSFER_ACTIVATE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_TRANSFER_BEGIN",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_TRANSFER_CANCEL",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Command_TRANSFER_RETIRE",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CommonPlan",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ComparisonCoverage",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ContractName",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "CorrectionDraft",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "CorrectionMode",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "CorrectionParticipantProposal",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "CorrectionProposalV1",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Counterpart",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "CountingDraft",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DBICheckId",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DataCompleteness",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Date",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Denomination",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DiagnosticExportV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DiagnosticIssue",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DomainErrorCode",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DomainErrorV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DraftChipCount",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "DraftCount",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ErrorRef",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "EvidenceItemV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "EvidenceReferenceV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FactRef",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FileName",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FileSize",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FinalCount",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FinalTransitionReceipt",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FinalTransitionResult",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FinancialComparisonSummary",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FundingClosure",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FundingCorrectionProposal",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "FundingEvent",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FundingProposal",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FundingProposalValues",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "FundingProvenance",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "FundingSource",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "GameSnapshotV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "GameVerification",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "H",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "HistoricalBalances",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "HistoricalBootstrapRequest",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "HistoricalParticipant",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "HistoricalRecordPayload",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "HomeBackupV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "HomeSnapshotV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "InitialChipSet",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "InstallationAuthorityRecordV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "IntentStatus",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "InventoryColorCount",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "InventoryDifference",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "InventoryObservation",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "IssuedChipCount",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "IssuedQuantity",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "K",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "LastWrite",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Ledger",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "LedgerTransactionType",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "Lock",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "M",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "MainTransitionReceipt",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ManualEvidenceV1",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "MigrationCheck",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "MigrationCheckId",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "MigrationDescriptorV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "MigrationKey",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "MigrationMismatch",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "MigrationProcessBinding",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "MigrationValidationResultV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "MovementEndpoint",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "MovementPlan",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "N",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Name",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Nonzero",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Null",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ObservationScope",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ObservedCashMovement",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ObservedChipMovement",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ObservedExchangeBoundary",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "OpeningPlayer",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "OperationPayload",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "OperationType",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "OperationalParticipant",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "OperationalTotals",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "OrdinaryCommandPayload",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "P",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ParticipantHistory",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "PayloadText",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "PendingTransitionResult",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Percent",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "PhysicalEffectPlan",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "PhysicalObservation",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "PhysicalObservationInput",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "PlannedLine",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "PlannedMovement",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "PlannedTransaction",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "PlayerTarget",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "PreparationDraft",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ProtectedBranch",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "QuantityChange",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "QuickMoney",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "RGB",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "RankingMetric",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "RecoveryAction",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "RecoveryAuthorityBinding",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "RecoveryResolution",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "RecoveryStep",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ReferencedBalance",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ReferencedStock",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "RefundChoice",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ResolutionEvidence",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Rev",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "RootBackupProjection",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "RootTransition",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "S",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SafeFieldPath",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SafeRecordKey",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SafetyGates",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SafetyLock",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Scope",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SelectedObservation",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Session",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SettingKey",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SolverBudget",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SolverColor",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "SolverInputV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "StandardReceipt",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "StartExecutionPlanV1",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "StartPlanPlayer",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "StartPlanRef",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "StartProfile",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "StartRevisions",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "StartingMoney",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Status",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "StockAction",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "StockMovementCount",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "StockQuantity",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "StockThreshold",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "StoredOutcome",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "T",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TableName",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Text",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Totals",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TransitionBinding",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TransitionReceipt",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TransitionStage",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "TransitionStageBeforeFinal",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "True",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "U",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "UTC",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "V",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ValidationIssue",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ValidationRule",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Verification",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "WriterLease",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "Zero",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "accounts",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "auditEvents",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "backupHistory",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "cashReconciliations",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "chipInventories",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "chipMovements",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "chipSets",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "deviceTransfers",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "gameDrafts",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "gameParticipants",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "gameRevisions",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "games",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ledgerEntries",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "ledgerTransactions",
+      "impact": "REVIEW"
+    },
+    {
+      "id": "metadata",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "migrationHistory",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "operationIntents",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "players",
+      "impact": "KEEP_CANDIDATE"
+    },
+    {
+      "id": "settings",
+      "impact": "KEEP_CANDIDATE"
+    }
+  ]
+}

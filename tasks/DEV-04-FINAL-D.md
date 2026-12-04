@@ -1,3 +1,7 @@
+# SUPERSEDED — DEC-578 B
+
+Nie wykonywać. Zastąpione przez tasks/DEV-04-SIMPLIFY-01–03.md. Poniżej zachowana treść historyczna.
+
 # DEV-04-FINAL-D — DF-06/07 i odbiór G09
 
 Pracuj wyłącznie w istniejącym PR #5, codex/dev-04. Baza planu e8b1528e6f86e883afa0b66eca48a9e0dcb4291b; przed pracą sprawdź aktualny HEAD. Przeczytaj AGENTS, tasks/DEV-04.md, tasks/DEV-04-FINAL.md, raport DEV-04, aktywny schemat i kontrakty 13/19/48/49/55/60/62/64/77. DEC-575 B, DEC-576 C, DEC-577 B obowiązują. Nie merge, nie DEV-05, nie nowe funkcje. Zachowaj 19 tabel, 55 poleceń, 85 akcji, 735 historycznych dowodów, regresję 186 Node +57 Chromium. Zero nowych modeli formalnych. Testy rzeczywistego kodu według ryzyka, wspólne dowody, niezależne oczekiwania, jawnie oznacz symulacje fizyczne. Typecheck/lint/test zmienionego kodu, lekka kontrola katalogu, pełna regresja według CI; nie wyłączaj CI. Dostosuj liczniki decyzji 576->577 minimalnie, bez usuwania historii. Raportuj SHA, polecenia, wyniki, ograniczenia i DF/G status w docs/dev/DEV-04-results.md. Nie zamykaj GAP ani semanticVerified bez dowodu. Osobny commit, zatrzymaj się do odbioru właściciela.
