@@ -1,0 +1,319 @@
+import canonicalize from 'canonicalize';
+import { auditTypeByAction, contractSchemas } from '../../contracts';
+import type { AuditEvent, CommandEnvelope, CommandName, TableName, TableRecord, Uuid } from '../../contracts';
+import { advance, locked, requirePreflight, requireRootCas, revisions, rootToken, writeTransaction } from './guards';
+import type { Effect, Preflight, RootToken } from './guards';
+import { parseRecord, requireState, rowKey } from './schema';
+import type { Installation, Root, Stores } from './schema';
+import { assertUnusedCommandId, authorityOf, checkReceipt, checkRootReferences, nextRevision, readLocal, readRoot, same, scopeFor } from './state';
+
+type OrdinaryEnvelope = Extract<CommandEnvelope, { authority: { fencingToken: number } }>;
+type Address = { table: TableName; key: string };
+type Mutation = {
+  [N in Exclude<TableName, 'metadata' | 'auditEvents'>]: {
+    table: N;
+    mode: 'add' | 'replace';
+    record: TableRecord<N>;
+  }
+}[Exclude<TableName, 'metadata' | 'auditEvents'>];
+type ReadSet = <N extends TableName>(table: N, key: string) => TableRecord<N> | undefined;
+type MarkerAddress = { table: 'settings' | 'gameDrafts' | 'metadata'; key: string };
+type AuditTemplate = { id: Uuid; payload: AuditEvent['payload']; sessionId: Uuid | null; playerId: Uuid | null };
+
+interface PlannedEffect {
+  mutations: readonly Mutation[];
+  audit?: AuditTemplate;
+  additionalEffects?: readonly Effect[];
+  rootPatch?: Pick<Root, 'activeGameId' | 'activeDraftId'>;
+}
+
+interface Rule {
+  readonly tables: readonly TableName[];
+  readonly effect: Effect;
+  readonly receipt: { kind: 'STANDARD'; action: AuditEvent['payload']['action'] } |
+    { kind: 'CAS_ONLY'; target: (request: OrdinaryEnvelope) => MarkerAddress;
+      matches: (request: OrdinaryEnvelope, persisted: ReadSet) => boolean };
+  readonly requiresPreflight?: boolean;
+  addresses: (request: OrdinaryEnvelope, root: Root) => readonly Address[];
+  plan: (request: OrdinaryEnvelope, persisted: ReadSet, root: Root) => PlannedEffect | undefined;
+}
+
+export type InternalRules = Readonly<Partial<Record<CommandName, Rule>>>;
+const replaceable = new Set<TableName>(['players', 'accounts', 'games', 'gameDrafts', 'settings', 'operationIntents',
+  'cashReconciliations', 'chipInventories', 'migrationHistory', 'backupHistory', 'deviceTransfers']);
+
+export async function commandHash(request: CommandEnvelope): Promise<string> {
+  const { type, ...payload } = request.payload;
+  const bootstrap = 'expectedLocalRevision' in request;
+  const document = bootstrap
+    ? { contractVersion: request.contractVersion, type, payload, authority: request.authority,
+        expectedLocalRevision: request.expectedLocalRevision }
+    : { contractVersion: request.contractVersion, type, payload };
+  const encoded = canonicalize(document);
+  requireState(encoded, 'VALIDATION_FAILED', 'Unserializable command');
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`PL5:COMMAND:1\n${encoded}`));
+  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function activeContext(root: Root | undefined, local: Installation | undefined): asserts root is Root {
+  requireState(root && local && !root.transition && !local.transition && !root.pendingMigrationId && !root.appProcess &&
+    root.authorityStatus === 'ACTIVE' && same(authorityOf(root), local.context),
+  'AUTHORITY_DENIED', 'ROOT/LOCAL not authorized for ordinary writes');
+}
+
+export function takeLease(db: Stores, expected: RootToken, owner: Uuid, durationMs: number) {
+  requireState(contractSchemas.U.safeParse(owner).success && Number.isSafeInteger(durationMs) && durationMs > 0,
+    'VALIDATION_FAILED', 'Invalid lease request');
+  return locked(db, false, () => writeTransaction(async () => {
+    const local = await readLocal(db);
+    return db.main.transaction('rw', db.main.getStore('metadata'), async () => {
+      const root = await readRoot(db);
+      activeContext(root, local);
+      requireRootCas(root, expected);
+      const now = Date.now();
+      requireState(!root.lease || root.lease.ownerId === owner || Date.parse(root.lease.expiresAt) <= now,
+        'AUTHORITY_DENIED', 'Writer lease is held');
+      const liveOwner = root.lease?.ownerId === owner && Date.parse(root.lease.expiresAt) > now;
+      const fencingToken = liveOwner ? root.writerFencingToken : nextRevision(root.writerFencingToken);
+      const next = parseRecord('metadata', {
+        ...advance(root, 'T', now), writerFencingToken: fencingToken,
+        lease: { ownerId: owner, fencingToken, expiresAt: new Date(now + durationMs).toISOString() },
+      });
+      await db.main.getStore('metadata').put(next);
+      return rootToken(next);
+    });
+  }));
+}
+
+function authorize(root: Root, request: OrdinaryEnvelope, owner: Uuid, now: number) {
+  const a = request.authority;
+  requireState(root.dataGenerationId === a.dataGenerationId, 'GENERATION_MISMATCH', 'Old generation');
+  requireState(root.writerFencingToken === a.fencingToken, 'FENCING_TOKEN_MISMATCH', 'Old fence');
+  requireState(root.lease?.ownerId === owner && Date.parse(root.lease.expiresAt) > now &&
+    root.authorityEpoch === a.authorityEpoch && root.environment === a.environment &&
+    root.installationId === a.installationId && root.databaseId === a.databaseId, 'AUTHORITY_DENIED', 'Wrong writer authority');
+  requireState(!root.safetyGates.cashCheckRequired && !root.safetyGates.chipInventoryRequired &&
+    root.safetyGates.locks.length === 0 && !root.activeOperationIntentId, 'AUTHORITY_DENIED', 'Safety gates prevent ordinary writes');
+}
+
+async function lookup(db: Stores, root: Root, request: OrdinaryEnvelope): Promise<AuditEvent | undefined> {
+  const audit = db.main.getStore('auditEvents');
+  const scope = scopeFor(root.installationId, root.dataGenerationId);
+  const event = await audit.where('[requestScope+requestKey]').equals([scope, request.idempotencyKey]).first();
+  if (event) {
+    const verified = parseRecord('auditEvents', event);
+    checkReceipt(verified);
+    requireState(verified.receipt?.kind === 'STANDARD' && verified.receipt.commandId === request.commandId &&
+      verified.receipt.commandHash === request.commandHash && verified.databaseId === root.databaseId &&
+      verified.installationId === root.installationId && verified.dataGenerationId === root.dataGenerationId &&
+      verified.technicalRevision <= root.technicalRevision, 'IDEMPOTENCY_CONFLICT', 'Request already recorded with different identity');
+    return verified;
+  }
+  // The approved schema has no separate commandId index.
+  await assertUnusedCommandId(db, scope, request.commandId);
+  return undefined;
+}
+
+function readMarker(target: MarkerAddress, read: ReadSet) {
+  if (target.table === 'settings') {
+    const record = read('settings', target.key);
+    return record && { marker: record.lastWrite, revision: record.revision };
+  }
+  if (target.table === 'gameDrafts') {
+    const record = read('gameDrafts', target.key);
+    return record && { marker: record.lastWrite, revision: record.draftRevision };
+  }
+  const record = read('metadata', target.key);
+  return record && { marker: record.lastWrite, revision: record.businessRevision };
+}
+
+function checkEnvelopeRevisions(request: OrdinaryEnvelope, root: Root, draft?: TableRecord<'gameDrafts'>) {
+  const expected = request.revisions;
+  requireState(expected.expectedBusinessRevision === root.businessRevision &&
+    (expected.expectedDraftId === null || (draft && expected.expectedDraftId === draft.draftId &&
+      expected.expectedDraftRevision === draft.draftRevision && root.activeDraftId === draft.draftId)) &&
+    expected.expectedIntentRevision === null, 'REVISION_CONFLICT', 'Command record revisions differ');
+}
+
+async function loadReadSet(db: Stores, root: Root, tables: readonly TableName[], addresses: readonly Address[]): Promise<ReadSet> {
+  const records = new Map<TableName, Map<string, unknown>>([['metadata', new Map([['ROOT', root]])]]);
+  for (const { table, key } of addresses) {
+    requireState(tables.includes(table), 'VALIDATION_FAILED', 'Undeclared transaction table');
+    const values = records.get(table) ?? new Map<string, unknown>();
+    records.set(table, values);
+    if (!values.has(key)) {
+      const row = await db.main.getStore(table).get(key);
+      values.set(key, row === undefined ? undefined : parseRecord(table, row));
+    }
+  }
+  return <N extends TableName>(table: N, key: string): TableRecord<N> | undefined => {
+    requireState(records.get(table)?.has(key), 'VALIDATION_FAILED', 'Undeclared validation read');
+    return records.get(table)?.get(key) as TableRecord<N> | undefined;
+  };
+}
+
+function withMarker(mutation: Mutation, request: OrdinaryEnvelope, target: MarkerAddress | undefined): Mutation {
+  const marker = (revision: number) => ({
+    commandId: request.commandId, commandHash: request.commandHash, committedRevision: revision,
+  });
+  const marked = target?.table === mutation.table && target.key === rowKey(mutation.table, mutation.record);
+  if (mutation.table === 'settings') {
+    return { ...mutation, record: { ...mutation.record, lastWrite: marked ? marker(mutation.record.revision) : null } };
+  }
+  if (mutation.table === 'gameDrafts') {
+    return { ...mutation, record: { ...mutation.record, lastWrite: marked ? marker(mutation.record.draftRevision) : null } };
+  }
+  return mutation;
+}
+
+async function apply(db: Stores, rule: Rule, mutation: Mutation, read: ReadSet) {
+  const name = mutation.table;
+  requireState(rule.tables.includes(name) && name !== ('metadata' as TableName) && name !== ('auditEvents' as TableName),
+    'VALIDATION_FAILED', 'Undeclared write table');
+  const record = parseRecord(name, mutation.record);
+  if (mutation.mode === 'add') {
+    await db.main.getStore(name).add(record);
+    return;
+  }
+  requireState(mutation.mode === 'replace' && replaceable.has(name), 'AUTHORITY_DENIED', 'Immutable history');
+  const current = read(name, rowKey(name, record));
+  requireState(current, 'REVISION_CONFLICT', 'Cannot replace missing row');
+  if (mutation.table === 'players') {
+    requireState(mutation.record.revision === nextRevision((current as TableRecord<'players'>).revision),
+      'REVISION_CONFLICT', 'Player revision mismatch');
+  } else if (mutation.table === 'settings') {
+    const next = mutation.record;
+    const prev = current as TableRecord<'settings'>;
+    requireState(next.revision === nextRevision(prev.revision), 'REVISION_CONFLICT', 'Setting revision mismatch');
+  } else if (mutation.table === 'gameDrafts') {
+    const next = mutation.record;
+    const prev = current as TableRecord<'gameDrafts'>;
+    requireState(next.draftId === prev.draftId && next.draftRevision === nextRevision(prev.draftRevision),
+      'REVISION_CONFLICT', 'Draft identity or revision mismatch');
+  } else if (mutation.table === 'operationIntents') {
+    const next = mutation.record;
+    const prev = current as TableRecord<'operationIntents'>;
+    requireState('activeSlot' in prev && next.intentRevision === nextRevision(prev.intentRevision) &&
+      next.planHash === prev.planHash && same(next.plan, prev.plan) && same(next.payload, prev.payload) &&
+      next.dataGenerationId === prev.dataGenerationId && next.createdAt === prev.createdAt &&
+      same(next.observations.slice(0, prev.observations.length), prev.observations),
+    'REVISION_CONFLICT', 'Intent terminal, replaced plan or stale revision');
+  }
+  await db.main.getStore(name).put(record);
+}
+
+function standardAudit(template: AuditTemplate, root: Root, request: OrdinaryEnvelope, now: number): AuditEvent {
+  return parseRecord('auditEvents', {
+    ...template, id: template.id, eventSchemaVersion: 1, eventKey: template.id,
+    eventType: auditTypeByAction[template.payload.action],
+    databaseId: root.databaseId, installationId: root.installationId, dataGenerationId: root.dataGenerationId,
+    authorityEpoch: root.authorityEpoch, businessRevision: root.businessRevision,
+    technicalRevision: root.technicalRevision, sequenceInCommit: 0, correlationId: request.commandId,
+    occurredAt: new Date(now).toISOString(), operationIntentId: null,
+    requestScope: scopeFor(root.installationId, root.dataGenerationId), requestKey: request.idempotencyKey,
+    receipt: {
+      kind: 'STANDARD', commandId: request.commandId, commandKey: request.idempotencyKey,
+      commandHash: request.commandHash, phase: 'NON_PHYSICAL', intentId: null,
+      ...revisions(root), dataGenerationId: root.dataGenerationId,
+      resultReferenceIds: [template.id], outcome: { kind: 'COMMITTED', error: null },
+    },
+  });
+}
+
+
+interface WriteInput {
+  command: unknown;
+  owner: Uuid;
+  expected: RootToken;
+  preflight?: Preflight;
+}
+
+export type WriteResult =
+  | { status: 'COMMITTED' | 'ALREADY_COMMITTED'; changed: boolean; revisions: ReturnType<typeof revisions>; auditEventId?: Uuid };
+
+export function createInternalWriter(db: Stores, rules: InternalRules) {
+  return async (input: WriteInput): Promise<WriteResult> => {
+    const parsed = contractSchemas.CommandEnvelopeV1.safeParse(input.command);
+    requireState(parsed.success && !('expectedLocalRevision' in parsed.data), 'VALIDATION_FAILED', 'Bad ordinary command');
+    const request = parsed.data;
+    const rule = rules[request.payload.type];
+    requireState(rule, 'AUTHORITY_DENIED', 'No internal command handler registered');
+    requireState(await commandHash(request) === request.commandHash, 'VALIDATION_FAILED', 'Command hash mismatch');
+    return locked(db, false, () => writeTransaction(async () => {
+      const local = await readLocal(db);
+      const names = new Set<TableName>(['metadata', 'auditEvents', 'games', 'gameDrafts', 'operationIntents',
+        'migrationHistory', 'deviceTransfers', ...rule.tables]);
+      if (request.revisions.expectedDraftId) names.add('gameDrafts');
+      return db.main.transaction('rw', [...names].map((name) => db.main.getStore(name)), async () => {
+        const root = await readRoot(db);
+        activeContext(root, local);
+        const now = Date.now();
+        authorize(root, request, input.owner, now);
+        await checkRootReferences(db, root);
+        const previous = await lookup(db, root, request);
+        if (previous?.receipt?.kind === 'STANDARD') {
+          requireState(rule.receipt.kind === 'STANDARD' && previous.payload.action === rule.receipt.action,
+            'IDEMPOTENCY_CONFLICT', 'Receipt does not match the handler');
+          return { status: 'ALREADY_COMMITTED', changed: true, revisions: revisions(previous.receipt), auditEventId: previous.id };
+        }
+
+        const target = rule.receipt.kind === 'CAS_ONLY' ? rule.receipt.target(request) : undefined;
+        const addresses = [...rule.addresses(request, root)];
+        if (target) addresses.push(target);
+        const read = await loadReadSet(db, root, [...names], addresses);
+        if (target && rule.receipt.kind === 'CAS_ONLY') {
+          const last = readMarker(target, read);
+          if (last?.marker?.commandId === request.commandId) {
+            requireState(last.marker.commandHash === request.commandHash, 'IDEMPOTENCY_CONFLICT', 'CAS-only command hash differs');
+            requireState(last.marker.committedRevision === last.revision && rule.receipt.matches(request, read),
+              'REVISION_CONFLICT', 'CAS-only marker no longer matches record');
+            return { status: 'ALREADY_COMMITTED', changed: true, revisions: revisions(root) };
+          }
+        }
+        requireRootCas(root, input.expected);
+        const draft = request.revisions.expectedDraftId ? await db.main.getStore('gameDrafts')
+          .where('draftId').equals(request.revisions.expectedDraftId).first() : undefined;
+        checkEnvelopeRevisions(request, root, draft && parseRecord('gameDrafts', draft));
+        if (rule.requiresPreflight) requirePreflight(root, request.commandHash, input.preflight);
+
+        if (request.payload.type === 'SETTING_CHANGE') {
+          const setting = read('settings', request.payload.key);
+          requireState((setting?.revision ?? 0) === request.payload.expectedSettingRevision,
+            'REVISION_CONFLICT', 'Setting compare-and-swap');
+        }
+        const plan = rule.plan(request, read, root);
+        if (!plan) return { status: 'COMMITTED', changed: false, revisions: revisions(root) };
+        const effects = [rule.effect, ...(plan.additionalEffects ?? [])];
+        const effect = effects.includes('B') ? 'B' : effects.includes('R') ? 'R' : 'T';
+        let next = advance(root, effect, now);
+        if (plan.rootPatch) next = { ...next,
+          activeGameId: plan.rootPatch.activeGameId, activeDraftId: plan.rootPatch.activeDraftId };
+        requireState(plan.mutations.length || plan.rootPatch || plan.audit, 'VALIDATION_FAILED', 'Empty write plan');
+
+        let event: AuditEvent | undefined;
+        if (rule.receipt.kind === 'STANDARD') {
+          requireState(plan.audit?.payload.action === rule.receipt.action, 'VALIDATION_FAILED', 'Required audit event missing');
+          event = standardAudit(plan.audit, next, request, now);
+          checkReceipt(event);
+        } else {
+          requireState(!plan.audit && target, 'VALIDATION_FAILED', 'CAS-only must not manufacture audit');
+          if (target.table === 'metadata') {
+            requireState(effect === 'B' && plan.rootPatch, 'VALIDATION_FAILED', 'Missing CAS-only ROOT effect');
+            next = { ...next, lastWrite: {
+              commandId: request.commandId, commandHash: request.commandHash, committedRevision: next.businessRevision,
+            } };
+          } else {
+            requireState(plan.mutations.some((mutation) => mutation.table === target.table &&
+              mutation.mode === 'replace' && rowKey(mutation.table, mutation.record) === target.key),
+            'VALIDATION_FAILED', 'Missing CAS-only record effect');
+          }
+        }
+        for (const mutation of plan.mutations) await apply(db, rule, withMarker(mutation, request, target), read);
+        if (event) await db.main.getStore('auditEvents').add(event);
+        await checkRootReferences(db, next);
+        await db.main.getStore('metadata').put(parseRecord('metadata', next));
+        return { status: 'COMMITTED', changed: true, revisions: revisions(next), ...(event && { auditEventId: event.id }) };
+      });
+    }));
+  };
+}

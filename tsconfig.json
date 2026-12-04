@@ -15,5 +15,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["app", "tests/app", "vite.config.ts"]
+  "include": ["app", "tests/app", "tests/browser", "vite.config.ts", "playwright.config.ts"]
 }

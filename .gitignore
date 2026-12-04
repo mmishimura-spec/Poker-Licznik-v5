@@ -6,3 +6,5 @@ node_modules/
 /dist/
 /app/contracts/generated.ts
 /tests/app/.synthetic-contract-fixtures.json
+/test-results/
+/playwright-report/
