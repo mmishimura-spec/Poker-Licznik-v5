@@ -191,3 +191,7 @@ Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe 
 ## DEV-02 — dowód przeglądarkowy transakcji i uprawnień
 
 [Raport DEV-02](dev/DEV-02-results.md) wiąże DB-01–10 z T01–T12 oraz rzeczywistymi próbami Dexie, IndexedDB i Web Locks w Chromium. Dowody uzupełniają GAP-001/002 w zakresie struktury, CAS, receipt, uprawnień, rollbacku i technicznych przejść ROOT/LOCAL. Granica preflight i kontrolowana awaria quota wspierają GAP-011, a odmowa pod złym originem GAP-012. Zakresy G2 i statusy GAP pozostają bez zmian.
+
+## DEV-03 — kod finansowy i próby trwałości
+
+[Raport DEV-03](dev/DEV-03-results.md) wiąże FIN-01–10 z F01–F12. Obliczenia księgi i żetonów mają niezależne oczekiwania liczbowe. Chromium potwierdza atomowy zapis korekty, odmowę przy podmienionym kolorze, wycofanie zapisu, CAS, receipt i ponowienie po restarcie. To dowody dla GAP-001/002 w granicach kodu finansowego oraz GAP-011 w zakresie aktualności preflight, rozmiaru partii i kontrolowanego błędu quota. Kryteria G2 i statusy GAP pozostają bez zmian.

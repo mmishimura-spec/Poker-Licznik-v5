@@ -10,6 +10,7 @@ import { advanceTransition, cancelBootstrap, inspect, reserveInstallation } from
 import type { TransitionAdapter } from '../../app/storage/internal/transition';
 import { commandHash, createInternalWriter, takeLease } from '../../app/storage/internal/writer';
 import type { InternalRules } from '../../app/storage/internal/writer';
+import { financialCommands, seedFinancial } from './financial-harness';
 import fixtureText from '../app/.synthetic-contract-fixtures.json?raw';
 
 const source: { records: Record<string, Record<string, unknown>>; commands: Record<string, unknown> } = JSON.parse(fixtureText);
@@ -312,6 +313,11 @@ async function transition(prepared: PreparedTransition, options?: { root?: RootT
 }
 
 export const scenario = {
+  financial: financialCommands(opened, current, signed, actor, source.commands.CASH_CONTROL_RESOLVE),
+  seedFinancial: async () => {
+    await seed('active');
+    await seedFinancial(await opened(), source.records.operationIntents!, await current());
+  },
   seed, prepare, execute, signed, preparation, transition,
   hash: commandHash,
   lease: async (owner: 'first' | 'second' = 'first') => {
