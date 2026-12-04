@@ -18,7 +18,7 @@ Potwierdzenia operatora i kontrolowane awarie w testach są syntetyczne. Księgo
 |---|---|---|
 | G01 | PASS w DEV-04 | TEST przeszedł I0–I4 i retry. Odrzucono brak kontroli, stary hash alokacji, start bez sfinansowanego składu, zduplikowaną nazwę i stary CAS gracza. Przeglądarkowa próba jednorazowej inicjalizacji z historią na docelowym originie PROD pozostaje dowodem środowiskowym G2. |
 | G02 | PASS | Dwa realne terminalne BUY_IN, kolejne REBUY z gotówki i rezerwy, nadwyżka do rezerwy oraz udokumentowany zwrot z osobnymi zapisami brutto D/F. |
-| G03 | BLOCKED dla CR08 | Wypłata, CR05, CR07 i odmowa CR04 zweryfikowane. Dla CR08 poprawne strukturalnie żądanie z rzeczywistą referencją do liczenia i zgodną kwotą dostało odmowę. Powtórne zamknięcie kontroli i wypłata także odmówiły. Obraz 19 tabel pozostał identyczny. Dodatnia ścieżka wymaga rozstrzygnięcia opisanego niżej. |
+| G03 | PASS w zakresie DEC-575 | Wypłata, CR05, CR07 i odmowa CR04 zweryfikowane. Dla CR08 poprawne strukturalnie żądanie z rzeczywistą referencją do liczenia i zgodną kwotą dostało odmowę. Powtórne zamknięcie kontroli i wypłata także odmówiły. Obraz 19 tabel pozostał identyczny. DEC-575 zatwierdza odmowę dodatniej ścieżki. Dowód DEV-04-FINAL obejmuje także ponowienie i restart. |
 | G04 | PASS | Atomowa wymiana bez księgi, odrzucenie nierównej wartości, nowa niezmienna wersja zestawu. Pozytywny B05 wymaga identyfikatora grupy i przypisania obu zaobserwowanych stron. Równa suma bez granicy odmawia. |
 | G05 | PASS | Po przeładowaniu trwały PREPARED ma jedno potwierdzenie. UNKNOWN podtrzymuje blokadę, NONE pozwala na jawne anulowanie. Brak księgowania i instrukcji fizycznej w replay. |
 | G06 | PASS | Wypłata 80 gr, etap pierwotny 40 gr, kroki 20 i 10 gr, jeden zapis rzeczywiście wypłaconych 70 gr. Restart pomiędzy krokami, odmowa przy UNKNOWN i przy wyborze nieaktualnego pomiaru, replay zwrócił ten sam receipt. Odwrócenie 40 gr w dwóch krokach udokumentowało oba przepływy brutto i nie zmieniło księgi. Uzupełnienie niedoboru wymaga ponownego liczenia, a niepełny zwrot anulowanej gry nie kończy gry. |
@@ -104,9 +104,9 @@ Dla istniejącej instalacji Chromium można użyć `CHROMIUM=/ścieżka/do/chrom
 
 ## Pozostałe granice odbioru
 
-### G03 / CR08 — rozstrzygnięcie właściciela
+### G03 / CR08 — przyczyna odmowy i DEC-575
 
-[19](../19-operational-recovery-and-reconciliation.md), [60 §5](../60-final-02-operation-and-control-contracts.md) i [64 §1](../64-final-03-approved-cash-and-process-contracts.md) wymagają rzeczywistej tożsamości właściciela, podstawy i uprzedniego intentu przed fizycznym zwrotem. W `CashControlFact.FOREIGN_CASH` `playerId` jest `null`. Dozwolone referencje obejmują istniejące rekordy aplikacji. Prosty kontrprzykład to dwie osoby spoza gry, z których każda deklaruje własność tej samej nadwyżki 10 gr. Liczenie i referencja do kontroli mają tę samą treść dla obu deklaracji. `factId`, opis i zgodność kwoty nie pozwalają wybrać właściciela. Potrzebne jest wskazanie zatwierdzonego źródła, które trwale wiąże gotówkę z właścicielem i wyklucza drugi zwrot, albo zatwierdzenie utrzymania odmowy. Obecna implementacja utrzymuje MISMATCH i blokadę, bez PREPARED, ruchu gotówki, zmiany księgi ani finalnego receipt.
+[19](../19-operational-recovery-and-reconciliation.md), [60 §5](../60-final-02-operation-and-control-contracts.md) i [64 §1](../64-final-03-approved-cash-and-process-contracts.md) wymagają rzeczywistej tożsamości właściciela, podstawy i uprzedniego intentu przed fizycznym zwrotem. W `CashControlFact.FOREIGN_CASH` `playerId` jest `null`. Dozwolone referencje obejmują istniejące rekordy aplikacji. Prosty kontrprzykład to dwie osoby spoza gry, z których każda deklaruje własność tej samej nadwyżki 10 gr. Liczenie i referencja do kontroli mają tę samą treść dla obu deklaracji. `factId`, opis i zgodność kwoty nie pozwalają wybrać właściciela. DEC-575 zatwierdza utrzymanie odmowy przy obecnym kontrakcie. Obecna implementacja utrzymuje MISMATCH i blokadę, bez PREPARED, ruchu gotówki, zmiany księgi ani finalnego receipt.
 
 ### G06 i G08 — zakres dowodu
 
@@ -123,3 +123,21 @@ Korekta ewidencyjna wymaga istniejącego poprzednika, zachowanych ruchów oraz z
 G01 na originie PROD i G11 na docelowym urządzeniu nie są otwartymi błędami w przetestowanych ścieżkach DEV-04. Pełny koszt plików i procesów importu jest częścią DEV-05. Próba jednorazowego otwarcia z historią na docelowym originie, zachowanie rzeczywistej quota oraz testy na urządzeniu należą do G2. [84](../84-implementation-start.md)
 
 DEV-05 po odbiorze może korzystać z rzeczywistych terminalnych zdarzeń i rewizji ROOT. Założenie wejściowe stanowi stabilny obraz bez aktywnego intentu. Backup 3+1+2, import, ochrona poprzedniej gałęzi, retencja, pliki NONE, CAP-06 i rzeczywista quota pozostają w planie dalszego odbioru. W kodzie DEV-04 nie dodano outboxa, operacyjnych timerów ani nowych tabel. [30](../30-home-backup-and-restore.md) · [84](../84-implementation-start.md)
+
+## DEV-04-FINAL — DEC-575 i DEC-576
+
+Punkt wejścia `57d81bf`. Testowany commit kodu to `1cca4c952efdd3925d53ccb3fbaff2181c83cadd`. Zmiana rejestru z 574 do 576 decyzji ujawniła, że kontrola `evidence` porównywała aktywny rejestr wyłącznie z historyczną macierzą i przyrostem G1-FINAL-CLOSE. Checker uwzględnia teraz odrębnie DEC-575 i DEC-576 oraz nadal sprawdza zamknięty zbiór identyfikatorów, brak duplikatów, APPROVED, indeks i skróty historycznych artefaktów. OCENA G1, 735 historycznych dowodów, GOLDEN i katalog 30 scenariuszy zachowują swoje dane. [Zadanie](../../tasks/DEV-04-FINAL.md)
+
+| Pozycja | Zakres wykonania |
+|---|---|
+| DF-01 | DEC-575 utrzymuje odmowę we wszystkich trzech publicznych etapach CR08. Zapisany nieterminalny intent CR08 nie upoważnia do wznowienia. Schemat historyczny nadal obowiązuje. Próba ponowienia i restartu porównuje obraz 19 tabel. Rewalidacja w gotowym imporcie należy do DEV-05. |
+| DF-02 | Otwarte. Dotychczasowa korekta kwot brutto zachowuje wartość wkładu oraz ilości wydanych i odebranych żetonów. W przykładzie 10+30+20 → 10+20+20 trzeba udowodnić również rzeczywisty nowy rozkład rozliczenia i każdy kolor oraz zachować powiązanie ze starymi ruchami i rewizją. Samo oświadczenie o nowej kwocie i niezmienione zwroty nie wystarczają. |
+| DF-03 | Otwarte. Zmiana CASH↔RESERVE wymaga dowodu rzeczywistego źródła i rezerwy w czasie operacji oraz uzgodnienia zmiany gotówki z kontrolą. Istniejąca ścieżka zatwierdzania korekty korzysta z zaakceptowanego trwałego planu, a nie z dowodu alternatywnego źródła. |
+| DF-04 | Otwarte. Dwa podobne lub identyczne wpisy mogą oznaczać dwa rzeczywiste dokupienia. Potrzebny jest dowód, że dany poprzednik księgował już ten sam fakt, z jednoznacznym wskazaniem błędnych skutków. Typ REMOVE wskazuje tylko poprzednika. Raport nie przypisuje mu dowodów od sąsiedniej operacji. |
+| DF-05 | Otwarte. Obecny dispatcher blokuje zwykłą korektę przy MISMATCH, a kasowy CR05 w RECORD_COMMITTED obsługuje korektę trwałej wypłaty. Brakuje powiązania korekty finansowania z kontrolą przed zmianą i z późniejszym pełnym przeliczeniem przed FINAL_RECONCILED. Blokada pozostaje w mocy. |
+| DF-06 | Częściowe. W istniejącej korekcie brutto sprawdzono atomowość po błędzie zapisu audytu, ponowienie, wadliwy dowód właściciela, stary hash oraz późniejsze zależności. Odbiór odmów i restartu dla nowych dodatnich ścieżek zależy od DF-02–05. |
+| DF-07 | 186/186 Node, 57/57 Chromium, typecheck, lint, build TEST/PROD i lekka kontrola katalogu przeszły. Pełną kontrolę artefaktów uruchamia CI. |
+
+G01/G11 zachowują podział DEV-04 i odbioru środowiskowego DEV-05/G2. G09 pozostaje PARTIAL do czasu dodatnich dowodów DF-02–05. Kontrakt `FundingCorrectionProposal.REMOVE` zawiera wyłącznie `previousFundingId`. Ewentualna droga powiązania dodatkowych dowodów do REMOVE wymaga uzgodnienia z aktywnym kontraktem. Brak implementacji DF-02, DF-03 i DF-05 stanowi odrębny brak wykonania, poza ograniczeniem REMOVE.
+
+Odtworzenie korzysta z poleceń powyżej po podstawieniu SHA `1cca4c952efdd3925d53ccb3fbaff2181c83cadd`. Pełny tryb kontroli CI uruchamia `python tools/spec-validation/validate.py --verify-artifacts`. Źródła prób fizycznych w Chromium to syntetyczne obserwacje operatora. Zapisy, odmowy, rollback, restart i obrazy IndexedDB wykonuje rzeczywisty kod aplikacji.
