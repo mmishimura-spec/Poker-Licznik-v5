@@ -182,3 +182,8 @@ Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe 
 ## Aktywna macierz po DEC-566–572
 
 [Macierz 05C](traceability/arch-simplify-05c-results.json) wiąże indywidualne decyzje, klasy dowodów, scenariusze i braki. [Aktywny katalog](35-home-active-tests.json) ma 30 nadrzędnych scenariuszy i przypięte 17 regresji v4. Dawne listy testów pozostają źródłowymi przypadkami i wariantami, a dawne G0–G5 opisem historycznym. Mapowania kandydackie wymagają kontroli semantycznej. Istniejące wykonania modelu nie zaliczają G2. W obowiązującym zakresie REQ-HOM-DB dotyczy 19 tabel, a REQ-HOM-BK wyłącznie NONE i 3+1+2. Przy krytycznym REQ-FIN-009 trzeba zbadać odmowę w aktywnej grze w S04. Sama próba w PREPARATION jej nie pokrywa.
+
+
+## DEV-01 — dowód strukturalny aplikacji
+
+[Raport DEV-01](dev/DEV-01-results.md) wiąże aktywne źródła z wykonywalnymi kontraktami Zod dla 19 tabel, 55 poleceń i 85 akcji w 24 typach. Przypadki syntetyczne sprawdzają kształty danych (GAP-001), nazwy i warianty katalogu (GAP-007/008/013) oraz profile TEST/PROD (GAP-012). Semantyka, atomowość, rzeczywiste magazyny i izolacja wdrożeniowa pozostają do odpowiednich prób. Statusy GAP i kryteria G2 pozostają w rejestrze projektu.
