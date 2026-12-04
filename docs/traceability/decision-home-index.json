@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 579,
+  "count": 580,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8043,6 +8043,53 @@
         "DEC-542",
         "DEC-556",
         "DEC-558"
+      ]
+    },
+    {
+      "decisionId": "DEC-580",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-GAME",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/88-dec-580-chip-redemption.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S02",
+        "S03",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S19",
+        "S20",
+        "S26",
+        "S27",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-074",
+        "DEC-079",
+        "DEC-111",
+        "DEC-534",
+        "DEC-540",
+        "DEC-554",
+        "DEC-555",
+        "DEC-556",
+        "DEC-562",
+        "DEC-571",
+        "DEC-572",
+        "DEC-574",
+        "DEC-578",
+        "DEC-579"
       ]
     }
   ]
