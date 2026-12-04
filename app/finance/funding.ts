@@ -131,6 +131,29 @@ export function validateFunding(ledger: ReturnType<typeof validateLedger>, trans
   const closedAt = new Map<Uuid, number>();
   const closedTx = new Set<Uuid>(), closedMoves = new Set<Uuid>();
   const close = (items: readonly Closure[], session: Uuid | null, intentId: Uuid | null) => {
+    const intent = intentId && intentIndex.get(intentId);
+    const commonReturns = intent && intent.operationType === 'GAME_CANCELLATION' && intent.payload.kind === 'GAME_CANCELLATION' &&
+      items.every(({ movementIds }) => !movementIds.length) ? intent.committedMovementIds : [];
+    let commonValue = 0n, closedValue = 0n;
+    let commonRevision: number | undefined;
+    const returnedColors = new Map<Uuid, bigint>();
+    for (const id of commonReturns) {
+      const row = chips.get(id);
+      financialCheck(row?.type === 'CANCELLATION_RETURN' && row.sessionId === session && row.playerId === null &&
+        row.transactionId === null && row.operationIntentId === intentId && row.source === 'IN_GAME' && row.destination === 'AVAILABLE' &&
+        !closedMoves.has(id) && (commonRevision === undefined || commonRevision === row.businessRevision),
+      'Invalid or reused session cancellation movement');
+      closedMoves.add(id);
+      const quantity = exact(row.quantity, 1);
+      add(returnedColors, row.chipColorId, quantity);
+      commonValue += quantity * exact(row.denominationCents, 5);
+      commonRevision = row.businessRevision;
+    }
+    if (commonReturns.length && intent && intent.payload.kind === 'GAME_CANCELLATION') {
+      const expected = unique(intent.payload.returnedChips.filter(({ quantity }) => quantity > 0), ({ colorId }) => colorId);
+      financialCheck(expected.size === returnedColors.size && [...expected.values()].every(({ colorId, quantity }) =>
+        returnedColors.get(colorId) === exact(quantity)), 'Session return quantities differ from the intent');
+    }
     for (const item of items) {
       const key = item.fundingId.toLowerCase() as Uuid;
       const saved = sources.get(key);
@@ -169,11 +192,15 @@ export function validateFunding(ledger: ReturnType<typeof validateLedger>, trans
         returnedValue += exact(row.quantity, 1) * exact(row.denominationCents, 5);
         closedMoves.add(id);
       }
-      financialCheck((intentId === null && item.movementIds.length === 0) || returnedValue === exact(event.allocatedCents),
+      if (commonReturns.length) financialCheck(commonRevision === commit,
+        'Session return must commit with its funding closures');
+      closedValue += exact(event.allocatedCents);
+      financialCheck(commonReturns.length || (intentId === null && item.movementIds.length === 0) || returnedValue === exact(event.allocatedCents),
         'Closure lacks corresponding chip return');
       closed.set(key, item);
       closedAt.set(key, commit!);
     }
+    financialCheck(!commonReturns.length || commonValue === closedValue, 'Session return differs from the total closed funding');
   };
   for (const intent of intents) {
     if (intent.fundingClosures.length) {
@@ -189,7 +216,9 @@ export function validateFunding(ledger: ReturnType<typeof validateLedger>, trans
     if (!('fundingClosures' in payload)) continue;
     if (event.operationIntentId) {
       const intent = intentIndex.get(event.operationIntentId);
-      financialCheck(intent?.sessionId === event.sessionId && !event.receipt && same(payload.fundingClosures, intent.fundingClosures),
+      financialCheck(intent?.sessionId === event.sessionId && !event.receipt && same(payload.fundingClosures, intent.fundingClosures) &&
+        (payload.action !== 'SESSION_CANCELLED' || (same(payload.movementIds, intent.committedMovementIds) &&
+          same(payload.transactionIds, intent.committedTransactionIds))),
         'Closure audit differs from intent');
     } else if (payload.fundingClosures.length) {
       financialCheck(event.receipt?.kind === 'STANDARD' && event.receipt.outcome.kind === 'COMMITTED' &&

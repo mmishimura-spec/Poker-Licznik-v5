@@ -1,7 +1,7 @@
 import { contractSchemas } from '../contracts';
 import type { TableRecord, Uuid } from '../contracts';
 import type { Posting, Transaction } from '../finance/ledger';
-import { exact, persisted, unique } from '../finance/exact';
+import { add, exact, persisted, unique } from '../finance/exact';
 import { advance } from '../storage/internal/guards';
 import type { Mutation, PlannedEffect } from '../storage/internal/writer';
 import { gameRecoveryReserve } from './capacity';
@@ -181,14 +181,19 @@ export function actualObservation(context: GameContext, intent: Intent,
       'NONE requires no effects');
     if (input.effect === 'FULL') verify(matchesFull(input, plan), 'FULL facts differ from the committed plan');
     verify(input.effect !== 'PARTIAL' || input.cashMovements.length + input.chipMovements.length > 0, 'Empty partial observation');
+    const cashTotals = new Map<Uuid, bigint>(), chipTotals = new Map<Uuid, bigint>();
     for (const entry of input.cashMovements) if (entry.kind === 'PLANNED') {
-      verify(plan.cashMovements.some((row) => row.movementPlanId === entry.movementPlanId &&
-        row.direction === entry.direction && row.playerId === entry.playerId && row.fundingId === entry.fundingId &&
-        entry.amountCents <= row.amountCents), 'Cash fact refers to another plan');
+      const row = plan.cashMovements.find((row) => row.movementPlanId === entry.movementPlanId &&
+        row.direction === entry.direction && row.playerId === entry.playerId && row.fundingId === entry.fundingId);
+      verify(row, 'Cash fact refers to another plan');
+      add(cashTotals, row.movementPlanId, exact(entry.amountCents));
+      verify(cashTotals.get(row.movementPlanId)! <= exact(row.amountCents), 'Cash facts exceed this scope’s plan');
     }
     for (const entry of input.chipMovements) if (entry.kind === 'PLANNED') {
-      verify(plan.chipMovements.some((row) => sameChip(row, entry) && entry.quantity <= row.quantity),
-        'Chip fact refers to another plan');
+      const row = plan.chipMovements.find((row) => sameChip(row, entry));
+      verify(row, 'Chip fact refers to another plan');
+      add(chipTotals, row.movementPlanId, exact(entry.quantity));
+      verify(chipTotals.get(row.movementPlanId)! <= exact(row.quantity), 'Chip facts exceed this scope’s plan');
     }
     verifyBoundaries(input);
   }

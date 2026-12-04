@@ -29,14 +29,23 @@ function observe(context: GameContext, intent: Intent, scope: Scope, input: Para
   verify(scope.intentId === intent.id, 'Observation scope refers to another intent');
   const step = scope.kind === 'STEP' ? intent.recoverySteps.find((row) => row.stepId === scope.stepId) : undefined;
   verify(scope.kind === 'ORIGINAL' || (step && step.status !== 'CANCELLED'), 'Wrong recovery step');
-  if (kind === 'CONFIRM') verify(intent.status === 'PREPARED' && scope.kind === 'ORIGINAL', 'Use explicit recovery for a previous observation');
-  if (kind === 'STEP_CONFIRM') verify(step?.status === 'PREPARED' || step?.status === 'RECOVERY_REQUIRED', 'Step already confirmed');
+  if (kind === 'CONFIRM') verify(scope.kind === 'ORIGINAL' &&
+    (intent.status === 'PREPARED' || (intent.status === 'RECOVERY_REQUIRED' && !intent.recoverySteps.length)),
+  'Use explicit recovery for earlier scopes with dependent steps');
+  if (kind === 'STEP_CONFIRM') verify(step && step === intent.recoverySteps.at(-1) && step.status !== 'CANCELLED' &&
+    !intent.selectedObservations.some(({ scope }) => scope.kind === 'STEP' && scope.stepId === step.stepId &&
+      step.status === 'PHYSICAL_CONFIRMED'), 'Step already confirmed or has a dependent step');
+  if (step) verify(Date.parse(input.observedAt) >= Date.parse(step.createdAt), 'Observation predates the prepared step');
   const observation = actualObservation(context, intent, input, step?.plannedEffect ?? intent.plan);
-  const knownFull = kind === 'CONFIRM' && observation.effect === 'FULL';
+  const knownFull = kind === 'CONFIRM' && intent.status === 'PREPARED' && observation.effect === 'FULL';
   const keepBlocked = !knownFull && (kind === 'CONFIRM' || observation.effect !== 'FULL' ||
     intent.status === 'RECOVERY_REQUIRED' || intent.status === 'PHYSICAL_CONFIRMED');
   const nextStatus: Intent['status'] = knownFull ? 'PHYSICAL_CONFIRMED' : keepBlocked ? 'RECOVERY_REQUIRED' : intent.status;
-  const selectedObservations = knownFull ? [{ scope, observationId: observation.observationId }] : [];
+  const selectedObservations = intent.selectedObservations.filter(({ scope: previous }) =>
+    scope.kind !== previous.kind || (scope.kind === 'STEP' && previous.kind === 'STEP' && scope.stepId !== previous.stepId));
+  if (kind !== 'OBSERVE' && observation.effect !== 'UNKNOWN' && observation.confirmedByOperator) {
+    selectedObservations.push({ scope, observationId: observation.observationId });
+  }
   const record: Intent = { ...intent, intentRevision: nextRevision(intent.intentRevision), status: nextStatus, selectedObservations,
     confirmedAt: knownFull ? observation.observedAt : intent.confirmedAt,
     observations: step ? intent.observations : [...intent.observations, observation],
@@ -95,12 +104,18 @@ function totals(refs: readonly Selected[]) {
   return { cash, chips };
 }
 
+function withinPlan(plan: PhysicalPlan, used: ReturnType<typeof totals>) {
+  return [...used.cash].every(([id, amount]) => plan.cashMovements.some((row) =>
+    row.movementPlanId === id && amount <= exact(row.amountCents))) &&
+    [...used.chips].every(([id, quantity]) => plan.chipMovements.some((row) =>
+      row.movementPlanId === id && quantity <= exact(row.quantity)));
+}
+
 function full(intent: Intent, refs: readonly Selected[]) {
   if (refs.some(({ observation }) => observation.cashMovements?.some(({ kind }) => kind !== 'PLANNED') ||
     observation.chipMovements?.some(({ kind }) => kind !== 'PLANNED'))) return false;
   const used = totals(refs);
-  return [...used.cash.keys()].every((id) => intent.plan.cashMovements.some((row) => row.movementPlanId === id)) &&
-    [...used.chips.keys()].every((id) => intent.plan.chipMovements.some((row) => row.movementPlanId === id)) &&
+  return withinPlan(intent.plan, used) &&
     intent.plan.cashMovements.every((row) => used.cash.get(row.movementPlanId) === exact(row.amountCents)) &&
     intent.plan.chipMovements.every((row) => used.chips.get(row.movementPlanId) === exact(row.quantity));
 }
@@ -118,41 +133,53 @@ function cancellationEvidence(intent: Intent, refs: readonly Selected[]) {
     selectedObservations: refs.map((item) => item.selected),
   };
   if (refs.every(({ observation }) => observation.effect === 'NONE')) return basis;
-  const originals = refs.filter((row) => row.selected.scope.kind === 'ORIGINAL');
-  const step = intent.recoverySteps.find((row) => row.action === 'REVERSE_PHYSICAL' && row.status === 'PHYSICAL_CONFIRMED');
-  const reversed = step && refs.find(({ selected }) => selected.scope.kind === 'STEP' && selected.scope.stepId === step.stepId);
-  verify(originals.length === 1 && reversed?.observation.effect === 'FULL' &&
-    refs.every((row) => row === originals[0] || row === reversed || row.observation.effect === 'NONE') &&
-    canCompensate(intent, originals[0]!.observation),
-  'Cancellation requires an empty observation or an exactly compensated allowed effect');
-  const original = originals[0]!.observation;
-  const opposite = reversed.observation;
+  const positive: Selected[] = [], negative: Selected[] = [];
+  for (const ref of refs) {
+    const { scope } = ref.selected;
+    const step = scope.kind === 'STEP' ? intent.recoverySteps.find(({ stepId }) => stepId === scope.stepId) : undefined;
+    (step?.action === 'REVERSE_PHYSICAL' ? negative : positive).push(ref);
+    verify(canCompensate(intent, ref.observation), 'Cancellation cannot compensate this effect');
+  }
   const fact = (observation: Observation, id: Uuid) => ({ observationId: observation.observationId, observationMovementId: id });
-  for (const row of original.cashMovements ?? []) {
-    const matches = opposite.cashMovements?.filter((item) => item.movementPlanId === row.movementPlanId &&
-      item.direction !== row.direction && item.amountCents === row.amountCents && item.fundingId === row.fundingId &&
-      item.playerId === row.playerId) ?? [];
-    verify(row.kind === 'PLANNED' && matches.length === 1, 'No unique opposite cash fact');
-    const first = fact(original, row.observationMovementId), other = fact(opposite, matches[0]!.observationMovementId);
-    basis.cashCompensations.push({ amountCents: row.amountCents, inFact: row.direction === 'CASH_IN' ? first : other,
-      outFact: row.direction === 'CASH_OUT' ? first : other });
-    basis.cashInCents = persisted(exact(basis.cashInCents) + exact(row.amountCents));
-    basis.cashOutCents = basis.cashInCents;
+  function match<T extends { movementPlanId: Uuid | null; kind: string; observationMovementId: Uuid }>(
+    rows: (observation: Observation) => readonly T[] | null, quantity: (row: T) => number,
+    opposite: (first: T, second: T) => boolean,
+    record: (first: T, second: T, from: Observation, to: Observation, count: number) => void,
+  ) {
+    const refunds = negative.flatMap(({ observation }) => (rows(observation) ?? []).map((row) =>
+      ({ observation, row, remaining: exact(quantity(row)) })));
+    for (const { observation } of positive) {
+      for (const row of rows(observation) ?? []) {
+        let remaining = exact(quantity(row));
+        for (const refund of refunds) {
+          if (!remaining) break;
+          if (!refund.remaining || row.kind !== 'PLANNED' || refund.row.kind !== 'PLANNED' ||
+            row.movementPlanId !== refund.row.movementPlanId || !opposite(row, refund.row)) continue;
+          const part = remaining < refund.remaining ? remaining : refund.remaining;
+          record(row, refund.row, observation, refund.observation, persisted(part));
+          remaining -= part;
+          refund.remaining -= part;
+        }
+        verify(remaining === 0n, 'No matching opposite physical fact');
+      }
+    }
+    verify(refunds.every(({ remaining }) => remaining === 0n), 'Unmatched facts after physical reversal');
   }
-  for (const row of original.chipMovements ?? []) {
-    const matches = opposite.chipMovements?.filter((item) => item.movementPlanId === row.movementPlanId &&
-      item.source === row.destination && item.destination === row.source && item.quantity === row.quantity &&
-      item.chipSetVersionId === row.chipSetVersionId && item.colorId === row.colorId && item.playerId === row.playerId &&
-      item.denominationCents === row.denominationCents) ?? [];
-    verify(row.kind === 'PLANNED' && matches.length === 1, 'No unique opposite chip fact');
-    basis.chipCompensations.push({ quantity: row.quantity, firstFact: fact(original, row.observationMovementId),
-      oppositeFact: fact(opposite, matches[0]!.observationMovementId) });
-  }
-  verify(basis.cashCompensations.length === opposite.cashMovements?.length &&
-    basis.chipCompensations.length === opposite.chipMovements?.length, 'Unmatched facts after physical reversal');
-  unique(basis.cashCompensations, (row) => row.inFact.observationMovementId);
-  unique(basis.cashCompensations, (row) => row.outFact.observationMovementId);
-  unique(basis.chipCompensations, (row) => row.oppositeFact.observationMovementId);
+  match((observation) => observation.cashMovements, (row) => row.amountCents,
+    (row, other) => other.direction !== row.direction && other.fundingId === row.fundingId && other.playerId === row.playerId,
+    (row, other, from, to, amountCents) => {
+      const first = fact(from, row.observationMovementId), second = fact(to, other.observationMovementId);
+      basis.cashCompensations.push({ amountCents, inFact: row.direction === 'CASH_IN' ? first : second,
+        outFact: row.direction === 'CASH_OUT' ? first : second });
+      basis.cashInCents = persisted(exact(basis.cashInCents) + exact(amountCents));
+      basis.cashOutCents = basis.cashInCents;
+    });
+  match((observation) => observation.chipMovements, (row) => row.quantity,
+    (row, other) => other.source === row.destination && other.destination === row.source &&
+      other.chipSetVersionId === row.chipSetVersionId && other.colorId === row.colorId && other.playerId === row.playerId &&
+      other.denominationCents === row.denominationCents,
+    (row, other, from, to, quantity) => basis.chipCompensations.push({ quantity,
+      firstFact: fact(from, row.observationMovementId), oppositeFact: fact(to, other.observationMovementId) }));
   return basis;
 }
 
@@ -212,9 +239,7 @@ function partial(context: GameContext, intent: Intent, refs: readonly Selected[]
   const observed = totals(refs.map((row) => ({ ...row, observation: { ...row.observation,
     cashMovements: row.observation.cashMovements?.filter((fact) => fact.kind === 'PLANNED') ?? null } })));
   const cash = [...observed.cash.entries()];
-  verify(cash.every(([id, amount]) => intent.plan.cashMovements.some((row) => row.movementPlanId === id && amount <= exact(row.amountCents))) &&
-    [...observed.chips.entries()].every(([id, quantity]) => intent.plan.chipMovements.some((row) =>
-      row.movementPlanId === id && quantity <= exact(row.quantity))), 'Partial facts exceed prepared plan');
+  verify(withinPlan(intent.plan, observed), 'Partial facts exceed prepared plan');
   const amount = persisted(cash.reduce((sum, [, cents]) => sum + cents, 0n));
   if (payload.kind === 'CHIP_STOCK_CHANGE' || payload.kind === 'CHIP_EXCHANGE') {
     verify(amount === 0 && returned === 0 && observed.chips.size > 0, 'Invalid chip-only partial effect');
@@ -233,7 +258,19 @@ function partial(context: GameContext, intent: Intent, refs: readonly Selected[]
       withdraw(context.account('CASH', null), context.account('PLAYER_RESERVE', payload.playerId), amount),
       { sessionId: null, playerId: payload.playerId, cashEffectType: 'CASH_OUT' })], movements: [] };
   }
-  verify(payload.kind === 'BUY_IN' || payload.kind === 'REBUY', 'Unimplemented partial effect type');
+  if (payload.kind === 'CORRECTION') {
+    verify(!observed.chips.size && amount > 0 && amount < intent.plan.cashOutCents && !returned && intent.playerId,
+      'Partial surplus refund requires the observed amount of its prepared payout');
+    const original = payload.planData.transactions.find((row) => row.type === 'REFUND');
+    verify(original && original.playerId === intent.playerId && original.cashEffectType === 'CASH_OUT', 'Missing refund plan');
+    const postings = withdraw(context.account('CASH', null), context.account('PLAYER_RESERVE', intent.playerId), amount);
+    verify(postings.length === original.entries.length && original.entries.every((entry, index) =>
+      entry.accountId === postings[index]!.accountId), 'Partial refund must preserve the prepared accounts');
+    const transactions = payload.planData.transactions.map((row) => row === original ? { ...row,
+      entries: row.entries.map((entry, index) => ({ ...entry, signedAmountCents: postings[index]!.signedAmountCents })) } : row);
+    return { transactions, movements: [] };
+  }
+  verify(payload.kind === 'BUY_IN' || payload.kind === 'REBUY', 'Only a complete verified effect can close this operation');
   const moves = payload.planData.movements.flatMap((row) => {
     const quantity = persisted(observed.chips.get(row.movementPlanId!) ?? 0n);
     if (!quantity) return [];
@@ -288,24 +325,29 @@ export const recoveryRules: InternalRules = {
     const command = commandSchemas.RECOVERY_STEP_PREPARE.parse(context.request.payload);
     const intent = context.activeIntent(command.intentId);
     await verifyHash(intent);
-    verify(intent.status === 'RECOVERY_REQUIRED' &&
-      !intent.recoverySteps.some((row) => row.status !== 'CANCELLED' || row.stepId === command.stepId),
-    'Another active recovery step exists');
-    const original = intent.observations.at(-1);
-    verify(original && original.effect !== 'UNKNOWN' && original.effect !== 'FULL', 'No proven incomplete effect');
+    verify(intent.status === 'RECOVERY_REQUIRED' && !intent.recoverySteps.some((row) => row.stepId === command.stepId),
+      'No active recovery or reused step identifier');
+    const acceptedScopes = choose(intent, intent.selectedObservations);
     const reverse = command.action === 'REVERSE_PHYSICAL';
-    verify(!reverse || (canCompensate(intent, original) && original.effect === 'PARTIAL'), 'No legal compensation for this effect');
-    const selected = { scope: { kind: 'ORIGINAL' as const, intentId: intent.id }, observationId: original.observationId };
-    const accepted = totals([{ selected, observation: original }]);
+    const directionOf = ({ selected: { scope } }: Selected) => scope.kind === 'STEP' &&
+      intent.recoverySteps.some((row) => row.stepId === scope.stepId && row.action === 'REVERSE_PHYSICAL');
+    const priorReversals = acceptedScopes.filter(directionOf);
+    verify(reverse || priorReversals.every(({ observation }) => observation.effect === 'NONE'),
+      'Cannot resume the original operation after physical compensation');
+    if (reverse) verify(acceptedScopes.every(({ observation }) => canCompensate(intent, observation)),
+      'No legal compensation for this effect');
+    const accepted = totals(acceptedScopes.filter((row) => !directionOf(row)));
+    const reversed = totals(priorReversals);
+    verify(withinPlan(intent.plan, accepted) && withinPlan(intent.plan, reversed), 'Confirmed effects exceed the original plan');
     const cashMovements = intent.plan.cashMovements.flatMap((row) => {
       const quantity = accepted.cash.get(row.movementPlanId) ?? 0n;
-      const amountCents = persisted(reverse ? quantity : exact(row.amountCents) - quantity);
+      const amountCents = persisted(reverse ? quantity - (reversed.cash.get(row.movementPlanId) ?? 0n) : exact(row.amountCents) - quantity);
       const direction = reverse ? row.direction === 'CASH_IN' ? 'CASH_OUT' : 'CASH_IN' : row.direction;
       return amountCents ? [{ ...row, amountCents, direction }] : [];
     });
     const chipMovements = intent.plan.chipMovements.flatMap((row) => {
       const amount = accepted.chips.get(row.movementPlanId) ?? 0n;
-      const quantity = persisted(reverse ? amount : exact(row.quantity) - amount);
+      const quantity = persisted(reverse ? amount - (reversed.chips.get(row.movementPlanId) ?? 0n) : exact(row.quantity) - amount);
       return quantity ? [{ ...row, quantity, source: reverse ? row.destination : row.source,
         destination: reverse ? row.source : row.destination }] : [];
     });
@@ -331,8 +373,12 @@ export const recoveryRules: InternalRules = {
   RECOVERY_STEP_CANCEL: gameRule('R', standard('RECOVERY_STEP_CANCELLED'), (context) => {
     const command = commandSchemas.RECOVERY_STEP_CANCEL.parse(context.request.payload);
     const intent = context.activeIntent(command.intentId), step = intent.recoverySteps.find((row) => row.stepId === command.stepId);
-    verify(step && step.status !== 'CANCELLED' && step.observations.at(-1)?.effect === 'NONE', 'Step cancellation requires proven NONE');
+    const observation = step?.observations.at(-1);
+    verify(step && step.status !== 'CANCELLED' && observation?.effect === 'NONE' && observation.confirmedByOperator,
+      'Step cancellation requires proven NONE');
     return { mutations: [{ table: 'operationIntents', mode: 'replace', record: { ...intent, intentRevision: nextRevision(intent.intentRevision),
+      selectedObservations: [...intent.selectedObservations.filter(({ scope }) => scope.kind !== 'STEP' || scope.stepId !== step.stepId),
+        { scope: { kind: 'STEP', intentId: intent.id, stepId: step.stepId }, observationId: observation.observationId }],
       recoverySteps: intent.recoverySteps.map((row) => row === step ? { ...row, status: 'CANCELLED' } : row) } }],
     audit: context.audit({ action: 'RECOVERY_STEP_CANCELLED', intentId: intent.id, stepId: step.stepId, reason: command.reason },
       { intent: intent.id, session: intent.sessionId }) };

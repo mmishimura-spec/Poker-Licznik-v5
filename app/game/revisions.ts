@@ -2,7 +2,8 @@ import { commandSchemas, recordSchemas } from '../contracts';
 import type { TableRecord } from '../contracts';
 import { projectChips, validateChipSets } from '../finance/chips';
 import { add, exact, persisted, unique } from '../finance/exact';
-import { reverse, settle, validateLedger, withdraw } from '../finance/ledger';
+import { validateFunding } from '../finance/funding';
+import { fund, reverse, settle, validateLedger, withdraw } from '../finance/ledger';
 import { nextRevision, same } from '../storage/internal/state';
 import type { InternalRules, Mutation } from '../storage/internal/writer';
 import { snapshotHash } from './bootstrap';
@@ -28,6 +29,8 @@ function eligible(context: GameContext, gameId: Revision['gameId'], revisionId: 
     return (event.action === 'SESSION_SETTLED' && event.revision.revisionId === base.id ||
       event.action === 'CORRECTION_COMMITTED' && event.newRevision.revisionId === base.id) ? Math.max(max, row.businessRevision) : max;
   }, -1);
+  verify(!context.data.auditEvents.some(({ payload, businessRevision }) => payload.action === 'SESSION_STARTED' &&
+    businessRevision > latest && payload.session.sessionId !== game.sessionId), 'A later started game prevents correction');
   const members = new Set(base.snapshot.participants.map((row) => row.playerId));
   const ledger = context.ledger();
   verify(latest >= 0 && !context.data.ledgerTransactions.some((row) => row.businessRevision > latest &&
@@ -40,21 +43,31 @@ function eligible(context: GameContext, gameId: Revision['gameId'], revisionId: 
 
 function refundableExcess(snapshot: Extract<Revision['snapshot'], { origin: 'OPERATIONAL' }>,
   proposal: ReturnType<typeof commandSchemas.CORRECTION.parse>['proposal']) {
-  verify(proposal.participants.length === 0 && proposal.funding.length === 1 && proposal.gameDate === null,
-    'Physical surplus refund must preserve all other fields');
-  const change = proposal.funding[0]!;
+  const changed = proposal.funding.filter(({ action }) => action !== 'KEEP');
+  const choices = unique(proposal.funding, ({ previousFundingId }) => previousFundingId);
+  verify(proposal.participants.length === 0 && changed.length === 1 && proposal.gameDate === null &&
+    [...choices.keys()].every((id) => snapshot.fundingEvents.some(({ fundingId }) => fundingId === id)),
+  'Physical surplus refund must preserve all other fields');
+  const change = changed[0]!;
   verify(change.action === 'REPLACE', 'Physical correction needs an existing funding predecessor');
   const original = snapshot.fundingEvents.find((row) => row.fundingId === change.previousFundingId);
   const values = change.values;
-  verify(original && original.provenance.kind === 'ORIGINAL' && original.operationIntentId &&
-    original.cashReturnedCents === 0 && original.transactionIds.length === 1 && values.playerId === original.playerId &&
+  verify(original?.operationIntentId && values.playerId === original.playerId &&
     values.type === original.type && values.allocatedCents === original.allocatedCents &&
     values.cashReceivedCents === original.cashReceivedCents && values.reserveUsedCents === original.reserveUsedCents &&
-    values.cashReturnedCents !== null && values.cashReturnedCents > 0 && values.cashAddedToReserveCents !== null &&
-    exact(values.cashReturnedCents) + exact(values.cashAddedToReserveCents) === exact(original.cashAddedToReserveCents) &&
-    same(values.issuedChips, original.issuedChips) && values.evidence.length === 0,
-    'Physical refund lacks an exact predecessor and retained surplus');
-  return { original, refund: values.cashReturnedCents, excess: values.cashAddedToReserveCents };
+    values.cashReturnedCents !== null && values.cashReturnedCents > original.cashReturnedCents &&
+    values.cashAddedToReserveCents !== null &&
+    exact(values.cashReturnedCents) - exact(original.cashReturnedCents) + exact(values.cashAddedToReserveCents) ===
+      exact(original.cashAddedToReserveCents) && same(values.issuedChips, original.issuedChips) && values.evidence.length === 0,
+  'Physical refund lacks an exact predecessor and retained surplus');
+  return { original, refund: persisted(exact(values.cashReturnedCents) - exact(original.cashReturnedCents)) };
+}
+
+function originalFundingPlan(context: GameContext, original: Intent['terminalFundingEvents'][number]) {
+  const operation = context.data.operationIntents.find(({ id }) => id === original.operationIntentId);
+  const source = operation?.payload;
+  verify(source?.kind === 'BUY_IN' || source?.kind === 'REBUY', 'Missing original funding plan');
+  return source;
 }
 
 export async function finishPhysicalCorrection(context: GameContext, intent: Intent, terminal: Intent,
@@ -66,12 +79,18 @@ export async function finishPhysicalCorrection(context: GameContext, intent: Int
   verify(draft?.state === 'CORRECTION' && draft.baseGameRevisionId === base.id && draft.payload.correctionMode === payload.mode &&
     draft.payload.baseSnapshotHash === base.snapshotHash && payload.baseSnapshotHash === base.snapshotHash,
     'Physical correction draft or base was changed');
-  const { original, refund, excess } = refundableExcess(snapshot, payload.proposal);
+  const { original, refund: plannedRefund } = refundableExcess(snapshot, payload.proposal);
+  const refund = terminal.resolutionEvidence?.cashOutCents;
+  verify(refund && refund <= plannedRefund && terminal.resolutionEvidence?.cashInCents === 0 &&
+    (terminal.status === 'RESOLVED_PARTIAL' ? refund < plannedRefund : refund === plannedRefund),
+  'No attributed actual refund to correct');
+  const excess = persisted(exact(original.cashAddedToReserveCents) - exact(refund));
   const fundingId = payload.planData.fundingIds[0];
   const replace = payload.planData.transactions.filter((row) => row.type !== 'REVERSAL');
-  verify(fundingId && replace.length === 2 && terminal.resolutionEvidence?.cashOutCents === refund, 'Physical refund is not fully proven');
+  verify(fundingId && replace.length === (original.cashReturnedCents ? 3 : 2) && replace.every(({ transactionId }) => terminal.committedTransactionIds.includes(transactionId)), 'Physical refund is not fully proven');
   const updated: Intent['terminalFundingEvents'][number] = {
-    ...original, fundingId, cashReturnedCents: refund, cashAddedToReserveCents: excess,
+    ...original, fundingId, cashReturnedCents: persisted(exact(original.cashReturnedCents) + exact(refund)),
+    cashAddedToReserveCents: excess,
     transactionIds: replace.map((row) => row.transactionId), provenance: { kind: 'CORRECTED', previousRevisionId: base.id,
       previousFundingId: original.fundingId, correctionBatchId: payload.correctionBatchId, physicalIntentId: terminal.id, evidence: [] },
   };
@@ -151,28 +170,38 @@ export const revisionRules: InternalRules = {
     if (command.mode === 'PHYSICAL_CORRECTION') {
       freshCash(context, game.sessionId);
       const { original, refund } = refundableExcess(snapshot, command.proposal);
-      const earlier = context.data.ledgerTransactions.find((row) => row.id === original.transactionIds[0]);
-      verify(earlier && !ledger.reversed.has(earlier.id) && earlier.playerId === original.playerId && earlier.sessionId === game.sessionId,
-        'Original funding ledger is missing or already reversed');
-      const postings = ledger.groups.get(earlier.id)!;
-      const reserve = context.account('PLAYER_RESERVE', original.playerId);
-      verify(ledger.balances.get(reserve)! >= refund, 'Insufficient reserve for correction refund');
+      context.funding();
+      const reserve = context.account('PLAYER_RESERVE', original.playerId), cash = context.account('CASH', null);
+      const pool = context.data.accounts.find((row) => row.type === 'GAME_POOL' && row.ownerId === game.sessionId);
+      verify(pool && ledger.balances.get(reserve)! >= refund, 'Missing pool or insufficient reserve for correction refund');
       const id = uuid(), revisionId = uuid(), correctionBatchId = uuid(), fundingId = uuid();
       const metadata = { sessionId: game.sessionId, playerId: original.playerId, revisionId, correctionBatchId, reason: command.reason };
-      const reversal = transaction(context, 'REVERSAL', reverse(postings), {
-        ...metadata, reversalOf: earlier.id, cashEffectType: 'RECORD_CORRECTION' });
-      const replacement = transaction(context, 'CORRECTION', postings, { ...metadata, cashEffectType: 'RECORD_CORRECTION' });
-      const repayment = transaction(context, 'REFUND', withdraw(context.account('CASH', null), reserve, refund),
-        { ...metadata, cashEffectType: 'CASH_OUT' });
+      const reversals = original.transactionIds.map((previousId) => {
+        const previous = context.data.ledgerTransactions.find((row) => row.id === previousId);
+        const postings = ledger.groups.get(previousId);
+        verify(previous?.playerId === original.playerId && previous.sessionId === game.sessionId && postings && !ledger.reversed.has(previousId),
+          'Original funding ledger is missing or already reversed');
+        return transaction(context, 'REVERSAL', reverse(postings), { ...metadata, reversalOf: previousId, cashEffectType: 'RECORD_CORRECTION' });
+      });
+      const source = originalFundingPlan(context, original);
+      const input = { availableReserve: source.reserveBeforeCents, issued: original.allocatedCents,
+        received: original.cashReceivedCents, returned: original.cashReturnedCents };
+      const previous = fund(cash, reserve, pool.id, source.kind === 'BUY_IN' ? { ...input, type: 'OPENING', limit: source.targetCents } :
+        { ...input, type: 'REBUY', source: source.source });
+      verify(previous.result.reserve === original.reserveUsedCents && previous.result.excess === original.cashAddedToReserveCents,
+        'Predecessor does not match the retained funding plan');
+      const replacement = [transaction(context, 'CORRECTION', previous.issue, { ...metadata, cashEffectType: 'RECORD_CORRECTION' })];
+      if (previous.refund.length) replacement.push(transaction(context, 'CORRECTION', previous.refund,
+        { ...metadata, cashEffectType: 'RECORD_CORRECTION' }));
+      const repayment = transaction(context, 'REFUND', withdraw(cash, reserve, refund), { ...metadata, cashEffectType: 'CASH_OUT' });
       return prepare(context, { kind: 'CORRECTION', mode: command.mode, baseRevisionId: base.id, baseSnapshotHash: base.snapshotHash,
         gameId: game.id, sessionId: game.sessionId, revisionId, correctionBatchId, reason: command.reason, proposal: command.proposal },
-      { id, sessionId: game.sessionId, playerId: original.playerId, amountCents: refund, transactions: [reversal, replacement, repayment],
+      { id, sessionId: game.sessionId, playerId: original.playerId, amountCents: refund, transactions: [...reversals, ...replacement, repayment],
         fundingIds: [fundingId], cash: [cashMove(refund, 'CASH_OUT', original.playerId, fundingId)] });
     }
-    verify(command.proposal.funding.every((row) =>
-      row.action === 'KEEP' && snapshot.fundingEvents.some(({ fundingId }) => fundingId === row.previousFundingId)),
-    'Correction with new physical or funding effects requires a supported retained proof');
-    unique(command.proposal.funding, (row) => row.previousFundingId);
+    const fundingChanges = unique(command.proposal.funding, (row) => row.previousFundingId);
+    verify([...fundingChanges.values()].every((row) => snapshot.fundingEvents.some(({ fundingId }) =>
+      fundingId === row.previousFundingId)), 'Correction refers to unknown effective funding');
     const proposal = unique(command.proposal.participants, (row) => row.playerId);
     const before = new Map<string, bigint>(), after = new Map<string, bigint>();
     const participants = snapshot.participants.map((row) => {
@@ -199,36 +228,90 @@ export const revisionRules: InternalRules = {
     verify(gameDate <= context.stamp.slice(0, 10), 'Future game date');
     const batch = uuid(), revisionId = uuid();
     const txs: TableRecord<'ledgerTransactions'>[] = [], entries: TableRecord<'ledgerEntries'>[] = [];
-    if (participants.some((row, i) => row.finalValueCents !== snapshot.participants[i]!.finalValueCents)) {
-      const pool = context.data.accounts.find((row) => row.type === 'GAME_POOL' && row.ownerId === game.sessionId);
-      verify(pool, 'Missing settled pool');
+    const post = (type: 'REVERSAL' | 'CORRECTION', postings: ReturnType<typeof settle>,
+      playerId: Revision['snapshot']['participants'][number]['playerId'] | null, reversalOf: Revision['id'] | null,
+      cashEffectType: 'NONE' | 'RECORD_CORRECTION') => {
+      const id = uuid();
+      txs.push({ id, type, idempotencyKey: id, sessionId: game.sessionId, playerId, revisionId,
+        operationIntentId: null, payloadHash: context.request.commandHash, businessRevision: nextRevision(context.root.businessRevision),
+        sequenceInCommit: txs.length, createdAt: context.stamp, effectiveAt: context.stamp, reason: command.reason,
+        correctionBatchId: batch, reversalOf, ...(reversalOf && { reversalKey: reversalOf }), cashEffectType });
+      postings.forEach((row, lineNumber) => entries.push({ ...row, lineNumber, id: uuid(), transactionId: id }));
+      return id;
+    };
+    const pool = context.data.accounts.find((row) => row.type === 'GAME_POOL' && row.ownerId === game.sessionId);
+    verify(pool, 'Missing settled pool');
+    const replacements = [...fundingChanges.values()].filter((row) => row.action !== 'KEEP');
+    if (replacements.length) verify(command.mode === 'RECORD_CORRECTION' && fundingChanges.size === snapshot.fundingEvents.length,
+      'Account for every base funding source in a record correction');
+    const resettle = replacements.length || participants.some((row, i) => row.finalValueCents !== snapshot.participants[i]!.finalValueCents);
+    if (resettle) {
       const previous = context.data.ledgerTransactions.filter((tx) => tx.sessionId === game.sessionId &&
         snapshot.ledgerTransactionIds.includes(tx.id) && !ledger.reversed.has(tx.id) &&
         ['GAME_SETTLEMENT', 'CORRECTION'].includes(tx.type) && ledger.groups.get(tx.id)?.some((row) =>
           row.accountId === pool.id && row.signedAmountCents > 0));
       verify(previous.length === 1, 'No unique predecessor settlement');
       const original = previous[0]!;
-      const post = (type: 'REVERSAL' | 'CORRECTION', postings: ReturnType<typeof settle>) => {
-        const id = uuid();
-        txs.push({ id, type, idempotencyKey: id, sessionId: game.sessionId, playerId: null, revisionId,
-          operationIntentId: null, payloadHash: context.request.commandHash, businessRevision: nextRevision(context.root.businessRevision),
-          sequenceInCommit: txs.length, createdAt: context.stamp, effectiveAt: context.stamp, reason: command.reason,
-          correctionBatchId: batch, reversalOf: type === 'REVERSAL' ? original.id : null,
-          ...(type === 'REVERSAL' && { reversalKey: original.id }), cashEffectType: 'NONE' });
-        postings.forEach((row, lineNumber) => entries.push({ ...row, lineNumber, id: uuid(), transactionId: id }));
-      };
-      post('REVERSAL', reverse(ledger.groups.get(original.id)!));
+      post('REVERSAL', reverse(ledger.groups.get(original.id)!), null, original.id, 'NONE');
+    }
+    const fundingEvents = snapshot.fundingEvents.map((original): typeof original => {
+      const change = fundingChanges.get(original.fundingId);
+      if (!change || change.action === 'KEEP') return original;
+      verify(change.action === 'REPLACE', 'Removing a funded event requires separate proof of its reversal');
+      const values = change.values;
+      const { cashReceivedCents, cashReturnedCents, cashAddedToReserveCents } = values;
+      verify(cashReceivedCents !== null && cashReturnedCents !== null && cashAddedToReserveCents !== null &&
+        values.allocatedCents === original.allocatedCents && values.reserveUsedCents === original.reserveUsedCents &&
+        cashAddedToReserveCents === original.cashAddedToReserveCents && values.playerId === original.playerId &&
+        values.type === original.type && same(values.issuedChips, original.issuedChips) &&
+        cashReceivedCents !== original.cashReceivedCents &&
+        exact(cashReceivedCents) - exact(cashReturnedCents) === exact(original.cashReceivedCents) - exact(original.cashReturnedCents),
+      'Record correction must preserve the evidenced chip, reserve and net cash effects');
+      const statement = values.evidence[0];
+      verify(values.evidence.length === 1 && statement?.kind === 'MANUAL' && statement.statement.scope === 'FUNDING_CORRECTION',
+        'A typed attestation of the documented funding correction is required');
+      const proof = statement.statement;
+      verify(proof.gameId === game.id && proof.playerId === original.playerId && proof.baseRevisionId === base.id &&
+        proof.previousFundingId === original.fundingId && proof.fundingType === original.type &&
+        proof.cashReceivedCents === cashReceivedCents && proof.cashReturnedCents === cashReturnedCents &&
+        proof.cashAddedToReserveCents === cashAddedToReserveCents && proof.allocatedCents === original.allocatedCents &&
+        proof.reserveUsedCents === original.reserveUsedCents && same(proof.issuedChips, original.issuedChips) &&
+        (proof.actualConfirmedAt === null || proof.actualConfirmedAt === original.confirmedAt) &&
+        proof.basis.trim().length && proof.confirmedAt <= context.stamp &&
+        (original.confirmedAt === null || proof.confirmedAt >= original.confirmedAt),
+      'Attestation does not document this exact funding change');
+      const source = originalFundingPlan(context, original);
+      const input = { availableReserve: source.reserveBeforeCents, issued: original.allocatedCents,
+        received: cashReceivedCents, returned: cashReturnedCents };
+      const { result, issue, refund } = fund(context.account('CASH', null), context.account('PLAYER_RESERVE', original.playerId),
+        pool.id, source.kind === 'BUY_IN' ? { ...input, type: 'OPENING', limit: source.targetCents } :
+          { ...input, type: 'REBUY', source: source.source });
+      verify(result.reserve === original.reserveUsedCents && result.excess === cashAddedToReserveCents, 'Corrected funding math differs');
+      for (const id of original.transactionIds) {
+        const previous = ledger.groups.get(id);
+        verify(previous && !ledger.reversed.has(id), 'Funding ledger is missing or already reversed');
+        post('REVERSAL', reverse(previous), original.playerId, id, 'RECORD_CORRECTION');
+      }
+      const transactionIds = [post('CORRECTION', issue, original.playerId, null, 'RECORD_CORRECTION')];
+      if (refund.length) transactionIds.push(post('CORRECTION', refund, original.playerId, null, 'RECORD_CORRECTION'));
+      return { ...original, fundingId: uuid(), cashReceivedCents, cashReturnedCents, transactionIds,
+        provenance: { kind: 'CORRECTED', previousRevisionId: base.id, previousFundingId: original.fundingId,
+          correctionBatchId: batch, physicalIntentId: null, evidence: values.evidence } };
+    });
+    if (resettle) {
       post('CORRECTION', settle(pool.id, snapshot.totals.finalValueCents, participants.map((row) => ({
-        accountId: context.account('PLAYER_RESERVE', row.playerId), cents: row.finalValueCents }))));
+        accountId: context.account('PLAYER_RESERVE', row.playerId), cents: row.finalValueCents }))), null, null, 'NONE');
     }
     const projected = validateLedger({ accounts: context.data.accounts, playerIds: new Set(context.data.players.map((row) => row.id)),
       liveSessions: new Set(), transactions: [...context.data.ledgerTransactions, ...txs], entries: [...context.data.ledgerEntries, ...entries] });
     verify(projected.cash === ledger.cash, 'Record correction cannot simulate new cash');
     const transactionIds = txs.map((row) => row.id);
-    const next = { ...snapshot, gameDate, participants, ledgerTransactionIds: [...snapshot.ledgerTransactionIds, ...transactionIds] };
+    const next = { ...snapshot, gameDate, participants, fundingEvents, ledgerTransactionIds: [...snapshot.ledgerTransactionIds, ...transactionIds] };
     const revision: Revision = { ...base, id: revisionId, revisionNumber: nextRevision(base.revisionNumber), previousRevisionId: base.id,
       revisionType: 'CORRECTION', correctionBatchId: batch, reason: command.reason, snapshot: next,
       snapshotHash: await snapshotHash(next), createdAt: context.stamp };
+    if (replacements.length) validateFunding(projected, [...context.data.ledgerTransactions, ...txs], context.data.chipMovements,
+      context.data.operationIntents, [...context.data.gameRevisions, revision], context.data.auditEvents);
     const mutations: Mutation[] = [{ table: 'gameRevisions', mode: 'add', record: revision },
       { table: 'games', mode: 'replace', record: { ...game, gameDate, currentRevisionId: revision.id, revisionNumber: revision.revisionNumber } },
       { table: 'gameDrafts', mode: 'delete', key: game.id },

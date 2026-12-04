@@ -226,7 +226,6 @@ export async function finish(context: GameContext, intent: Intent, refs: readonl
     companions.push(context.audit({ action: 'CASH_SHORTAGE_REPLENISHED', amountCents: resolution.cashInCents,
       controlId: row.id, intentId: intent.id }, info));
   } else if (payload.kind === 'CORRECTION') {
-    verify(mode === 'COMMIT_FULL', 'Physical correction needs full confirmed refund');
     const changed = await finishPhysicalCorrection(context, intent, terminal, ledger);
     mutations.push(...changed.mutations);
     companions.push(changed.audit);

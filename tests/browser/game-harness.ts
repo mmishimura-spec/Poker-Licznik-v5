@@ -119,12 +119,12 @@ async function allocation(mode: 'START' | 'REBUY', player: Uuid, target: number,
     partialAcceptanceReason: mode === 'REBUY' && target !== awarded ? 'Wydanie częściowe' : null, acceptedAt: new Date().toISOString() };
 }
 
-async function preparation() {
-  await cashControl('BEFORE_GAME', 2100);
-  await doCommand({ type: 'SESSION_CREATE', gameId: ids.game, sessionId: ids.session, gameDate: '2026-12-04' });
-  for (const playerId of [ids.alice, ids.bob]) await doCommand({ type: 'SESSION_PLAYER_ADD', playerId, sessionId: ids.session });
-  const draft = (await (await opened()).main.getStore('gameDrafts').get(ids.game))!;
-  await doCommand({ type: 'DRAFT_SAVE_PREPARATION', sessionId: ids.session, draft: { ...draft.payload,
+async function preparation(gameId = ids.game, sessionId = ids.session, cash = 2100) {
+  await cashControl('BEFORE_GAME', cash);
+  await doCommand({ type: 'SESSION_CREATE', gameId, sessionId, gameDate: '2026-12-04' });
+  for (const playerId of [ids.alice, ids.bob]) await doCommand({ type: 'SESSION_PLAYER_ADD', playerId, sessionId });
+  const draft = (await (await opened()).main.getStore('gameDrafts').get(gameId))!;
+  await doCommand({ type: 'DRAFT_SAVE_PREPARATION', sessionId, draft: { ...draft.payload,
     fundingProposals: [{ playerId: ids.alice, proposedCashCents: 200, proposedTargetCents: 1000 },
       { playerId: ids.bob, proposedCashCents: 0, proposedTargetCents: 1000 }] } });
   return allocation('START', ids.alice, 1000, 1000);
@@ -149,16 +149,16 @@ async function commitFull() {
   await doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: observation(intent.plan) });
   return doCommand({ type: 'INTENT_COMMIT', intentId: intent.id });
 }
-async function start() {
-  const matrix = await preparation();
-  await doCommand({ type: 'ALLOCATION_ACCEPT', sessionId: ids.session, allocation: matrix });
-  const roster = await (await opened()).main.getStore('gameParticipants').toArray();
+async function start(gameId = ids.game, sessionId = ids.session, cash = 2100) {
+  const matrix = await preparation(gameId, sessionId, cash);
+  await doCommand({ type: 'ALLOCATION_ACCEPT', sessionId, allocation: matrix });
+  const roster = await (await opened()).main.getStore('gameParticipants').where('gameId').equals(gameId).toArray();
   for (const { id: participantId, playerId } of roster.sort((a, b) => a.position - b.position)) {
-    await doCommand({ type: 'BUY_IN', participantId, sessionId: ids.session, allocation: matrix,
+    await doCommand({ type: 'BUY_IN', participantId, sessionId, allocation: matrix,
       cashOfferedCents: playerId === ids.alice ? 200 : 0, targetCents: 1000 });
     await commitFull();
   }
-  await doCommand({ type: 'SESSION_START', sessionId: ids.session });
+  await doCommand({ type: 'SESSION_START', sessionId });
   return roster;
 }
 async function settled() {
@@ -191,6 +191,7 @@ async function misbookWithdrawal(intentId: Uuid, incorrectCents: number) {
 declare global {
   interface Window { dev04: typeof api }
 }
-const api = { ids, setup, prepare, execute, doCommand, image, current, cashControl, inventory, allocation, active, preparation,
+const randomId = () => contractSchemas.U.parse(crypto.randomUUID());
+const api = { ids, randomId, setup, prepare, execute, doCommand, image, current, cashControl, inventory, allocation, active, preparation,
   observation, commitFull, start, settled, misbookWithdrawal, executePublic };
 window.dev04 = api;

@@ -76,9 +76,19 @@ test('G03 reconciles a replenished shortage without journal entries and blocks C
     const cr04 = await dev.execute(await dev.prepare({ type: 'CASH_CONTROL_RESOLVE', stage: 'FINAL_RECONCILED', cause: 'CR04',
       reason: 'Brak dowodu', evidence: null, controlId }));
     await dev.doCommand({ type: 'CASH_SHORTAGE_REPLENISH', controlId, amountCents: 10, reason: 'Policzono niedobór' });
-    await dev.commitFull();
+    const intent = await dev.active();
+    const supplied = dev.observation(intent.plan, 'PARTIAL');
+    await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: supplied });
+    await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'COMMIT_PARTIAL',
+      selectedObservations: [{ scope: { kind: 'ORIGINAL', intentId: intent.id }, observationId: supplied.observationId }],
+      reason: 'Uzupełniono 5 z 10' });
+    const stillShort = await dev.image();
     const tooEarly = await dev.execute(await dev.prepare({ type: 'CASH_CONTROL_RESOLVE', stage: 'FINAL_RECONCILED', cause: 'CR07',
       reason: 'Uzupełniono', evidence: null, controlId }));
+    await dev.doCommand({ type: 'CASH_COUNT_RECORD', controlId, count: { kind: 'TOTAL', totalCents: 2095 },
+      observationId: crypto.randomUUID(), reason: 'Pozostało 5 niedoboru' });
+    await dev.doCommand({ type: 'CASH_SHORTAGE_REPLENISH', controlId, amountCents: 5, reason: 'Uzupełniono resztę' });
+    await dev.commitFull();
     await dev.doCommand({ type: 'CASH_COUNT_RECORD', controlId, count: { kind: 'TOTAL', totalCents: 2100 },
       observationId: crypto.randomUUID(), reason: 'Ponowne liczenie' });
     await dev.doCommand({ type: 'CASH_CONTROL_RESOLVE', stage: 'FINAL_RECONCILED', cause: 'CR07',
@@ -86,10 +96,12 @@ test('G03 reconciles a replenished shortage without journal entries and blocks C
     const matched = await dev.image();
     await dev.doCommand({ type: 'CASH_WITHDRAWAL', playerId: ids.alice, requestedCents: 45 });
     await dev.commitFull();
-    return { before, cr04, tooEarly, matched, after: await dev.image() };
+    return { before, cr04, tooEarly, stillShort, matched, after: await dev.image() };
   });
   expect(result.cr04).toEqual({ error: 'AUTHORITY_DENIED' });
   expect(result.tooEarly).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.stillShort.ledgerEntries).toEqual(result.before.ledgerEntries);
+  expect(result.stillShort.cashReconciliations).toContainEqual(expect.objectContaining({ status: 'MISMATCH' }));
   expect(result.matched.ledgerEntries).toEqual(result.before.ledgerEntries);
   expect(result.after.ledgerTransactions).toHaveLength(3);
   expect(result.after.ledgerEntries).toEqual(expect.arrayContaining([
@@ -387,16 +399,24 @@ test('G06 compensation of a physically reversed withdrawal retains both facts an
     const stepId = crypto.randomUUID();
     await dev.doCommand({ type: 'RECOVERY_STEP_PREPARE', intentId: intent.id, action: 'REVERSE_PHYSICAL', stepId, reason: 'Zwrócono wypłatę' });
     const step = (await dev.active()).recoverySteps[0]!;
-    const reverse = dev.observation(step.plannedEffect);
+    const reverse = dev.observation(step.plannedEffect, 'PARTIAL');
     await dev.doCommand({ type: 'RECOVERY_STEP_CONFIRM', intentId: intent.id, stepId, observation: reverse });
+    const halfReversed = await dev.active();
+    const refusal = await dev.execute(await dev.prepare({ type: 'RECOVERY_RESOLVE', intentId: intent.id,
+      action: 'CANCEL_NO_NET_EFFECT', reason: 'Pozostał skutek', selectedObservations: halfReversed.selectedObservations }));
+    const lastId = crypto.randomUUID();
+    await dev.doCommand({ type: 'RECOVERY_STEP_PREPARE', intentId: intent.id, action: 'REVERSE_PHYSICAL', stepId: lastId, reason: 'Reszta zwrotu' });
+    const last = (await dev.active()).recoverySteps[1]!;
+    await dev.doCommand({ type: 'RECOVERY_STEP_CONFIRM', intentId: intent.id, stepId: lastId, observation: dev.observation(last.plannedEffect) });
     await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'CANCEL_NO_NET_EFFECT', reason: 'Brak skutku netto',
-      selectedObservations: [{ scope: { kind: 'ORIGINAL', intentId: intent.id }, observationId: part.observationId },
-        { scope: { kind: 'STEP', intentId: intent.id, stepId }, observationId: reverse.observationId }] });
-    return { before, after: await dev.image() };
+      selectedObservations: (await dev.active()).selectedObservations });
+    return { before, last, refusal, after: await dev.image() };
   });
+  expect(result.refusal).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.last.plannedEffect.cashInCents).toBe(20);
   expect(result.after.ledgerEntries).toEqual(result.before.ledgerEntries);
   expect(result.after.operationIntents).toMatchObject([{ status: 'CANCELLED', resolutionEvidence: {
-    cashInCents: 40, cashOutCents: 40, cashCompensations: [{ amountCents: 40 }] } }]);
+    cashInCents: 40, cashOutCents: 40, cashCompensations: [{ amountCents: 20 }, { amountCents: 20 }] } }]);
 });
 
 test('G08 physical REFUND and KEEP close two sources in distinct transactions without duplicate receipts', async ({ page }) => {
@@ -441,62 +461,101 @@ test('G10 two cards with the same ROOT revision can accept only one PREPARED', a
   expect((await page.evaluate(() => window.dev04.image())).operationIntents).toHaveLength(1);
 });
 
-test('G09 commits a proven refund of existing surplus via intent and commits metadata separately', async ({ page }) => {
-  const result = await page.evaluate(async () => {
-    const dev = window.dev04, { ids } = dev;
-    await dev.setup();
-    const roster = await dev.start();
-    const allocation = await dev.allocation('REBUY', ids.alice, 103, 100);
-    await dev.doCommand({ type: 'REBUY', sessionId: ids.session, participantId: roster.find((row) => row.playerId === ids.alice)!.id,
-      requestedCents: 103, source: 'CASH', allocation });
-    await dev.commitFull();
-    await dev.doCommand({ type: 'COUNTING_START', sessionId: ids.session });
-    await dev.inventory(ids.session, 220, 100);
-    await dev.doCommand({ type: 'GAME_SETTLEMENT', sessionId: ids.session,
-      counts: roster.map(({ id: participantId, playerId }) => ({ participantId, counts: [
-        { colorId: ids.red, quantity: playerId === ids.alice ? 120 : 100 }, { colorId: ids.blue, quantity: 50 }] })) });
-    await dev.commitFull();
-    await dev.cashControl('AFTER_GAME', 2403, ids.session);
-    const before = await dev.image();
-    const original = before.gameRevisions![0] as { id: string; snapshot: { fundingEvents: {
-      fundingId: string; type: string; cashReceivedCents: number; reserveUsedCents: number; allocatedCents: number;
-      issuedChips: { colorId: string; quantity: number }[] }[] } };
-    const gameId = ids.game;
-    const funding = original.snapshot.fundingEvents.find((row) => row.type === 'REBUY')!;
-    const proposal = { gameDate: null, participants: [], funding: [{ action: 'REPLACE', previousFundingId: funding.fundingId,
-      values: { playerId: ids.alice, type: 'REBUY', cashReceivedCents: 103, cashReturnedCents: 3, reserveUsedCents: 0,
-        cashAddedToReserveCents: 0, allocatedCents: 100, issuedChips: funding.issuedChips, evidence: [] } }] };
-    await dev.doCommand({ type: 'CORRECTION_START', gameId, baseRevisionId: original.id,
-      mode: 'PHYSICAL_CORRECTION', reason: 'Zwrot nadwyżki' });
-    const draft = ((await dev.image()).gameDrafts![0] as { payload: object }).payload;
-    const wrongHash = await dev.execute(await dev.prepare({ type: 'DRAFT_SAVE_CORRECTION', gameId,
-      draft: { ...draft, baseSnapshotHash: '0'.repeat(64), proposal } }));
-    await dev.doCommand({ type: 'DRAFT_SAVE_CORRECTION', gameId, draft: { ...draft, proposal } });
-    const open = await dev.doCommand({ type: 'CORRECTION', gameId, baseRevisionId: original.id, mode: 'PHYSICAL_CORRECTION',
-      reason: 'Zwrot nadwyżki', proposal });
-    const pending = await dev.image();
-    await dev.commitFull();
-    const corrected = await dev.image();
-    await dev.cashControl('CORRECTION', 2400, ids.session);
-    const current = (corrected.games![0] as { currentRevisionId: string }).currentRevisionId;
-    await dev.doCommand({ type: 'CORRECTION_START', gameId, baseRevisionId: current, mode: 'METADATA_ONLY', reason: 'Błąd daty' });
-    const last = ((await dev.image()).gameDrafts![0] as { payload: object }).payload;
-    const dateOnly = { gameDate: '2026-12-03', participants: [], funding: [] };
-    await dev.doCommand({ type: 'DRAFT_SAVE_CORRECTION', gameId, draft: { ...last, proposal: dateOnly } });
-    await dev.doCommand({ type: 'CORRECTION', gameId, baseRevisionId: current, mode: 'METADATA_ONLY',
-      reason: 'Błąd daty', proposal: dateOnly });
-    return { before, open, pending, corrected, wrongHash, after: await dev.image() };
+for (const effect of ['FULL', 'PARTIAL'] as const) {
+  test(`G09 commits a ${effect} proven refund of existing surplus and commits metadata separately`, async ({ page }) => {
+    const result = await page.evaluate(async (effect) => {
+      const dev = window.dev04, { ids } = dev;
+      await dev.setup();
+      const roster = await dev.start();
+      const allocation = await dev.allocation('REBUY', ids.alice, 103, 100);
+      await dev.doCommand({ type: 'REBUY', sessionId: ids.session, participantId: roster.find((row) => row.playerId === ids.alice)!.id,
+        requestedCents: 103, source: 'CASH', allocation });
+      await dev.commitFull();
+      await dev.doCommand({ type: 'COUNTING_START', sessionId: ids.session });
+      await dev.inventory(ids.session, 220, 100);
+      await dev.doCommand({ type: 'GAME_SETTLEMENT', sessionId: ids.session,
+        counts: roster.map(({ id: participantId, playerId }) => ({ participantId, counts: [
+          { colorId: ids.red, quantity: playerId === ids.alice ? 120 : 100 }, { colorId: ids.blue, quantity: 50 }] })) });
+      await dev.commitFull();
+      await dev.cashControl('AFTER_GAME', 2403, ids.session);
+      const before = await dev.image();
+      const original = before.gameRevisions![0] as { id: string; snapshot: { fundingEvents: {
+        fundingId: string; type: string; cashReceivedCents: number; reserveUsedCents: number; allocatedCents: number;
+        issuedChips: { colorId: string; quantity: number }[] }[] } };
+      const gameId = ids.game;
+      const funding = original.snapshot.fundingEvents.find((row) => row.type === 'REBUY')!;
+      const proposal = { gameDate: null, participants: [], funding: [{ action: 'REPLACE', previousFundingId: funding.fundingId,
+        values: { playerId: ids.alice, type: 'REBUY', cashReceivedCents: 103, cashReturnedCents: 3, reserveUsedCents: 0,
+          cashAddedToReserveCents: 0, allocatedCents: 100, issuedChips: funding.issuedChips, evidence: [] } }] };
+      await dev.doCommand({ type: 'CORRECTION_START', gameId, baseRevisionId: original.id,
+        mode: 'PHYSICAL_CORRECTION', reason: 'Zwrot nadwyżki' });
+      const draft = ((await dev.image()).gameDrafts![0] as { payload: object }).payload;
+      const wrongHash = await dev.execute(await dev.prepare({ type: 'DRAFT_SAVE_CORRECTION', gameId,
+        draft: { ...draft, baseSnapshotHash: '0'.repeat(64), proposal } }));
+      await dev.doCommand({ type: 'DRAFT_SAVE_CORRECTION', gameId, draft: { ...draft, proposal } });
+      const open = await dev.doCommand({ type: 'CORRECTION', gameId, baseRevisionId: original.id, mode: 'PHYSICAL_CORRECTION',
+        reason: 'Zwrot nadwyżki', proposal });
+      const pending = await dev.image();
+      const intent = await dev.active();
+      const observation = dev.observation(intent.plan, effect);
+      await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation });
+      if (effect === 'FULL') await dev.doCommand({ type: 'INTENT_COMMIT', intentId: intent.id });
+      else await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'COMMIT_PARTIAL',
+        selectedObservations: [{ scope: { kind: 'ORIGINAL', intentId: intent.id }, observationId: observation.observationId }],
+        reason: 'Zwrócono tylko część nadwyżki' });
+      const corrected = await dev.image();
+      await dev.cashControl('CORRECTION', 2403 - observation.cashOutCents!, ids.session);
+      const current = (corrected.games![0] as { currentRevisionId: string }).currentRevisionId;
+      await dev.doCommand({ type: 'CORRECTION_START', gameId, baseRevisionId: current, mode: 'METADATA_ONLY', reason: 'Błąd daty' });
+      const last = ((await dev.image()).gameDrafts![0] as { payload: object }).payload;
+      const dateOnly = { gameDate: '2026-12-03', participants: [], funding: [] };
+      await dev.doCommand({ type: 'DRAFT_SAVE_CORRECTION', gameId, draft: { ...last, proposal: dateOnly } });
+      await dev.doCommand({ type: 'CORRECTION', gameId, baseRevisionId: current, mode: 'METADATA_ONLY',
+        reason: 'Błąd daty', proposal: dateOnly });
+      const after = await dev.image();
+      if (effect === 'FULL') return { before, open, pending, corrected, wrongHash, intentId: intent.id, after, continuation: null };
+      const revision = (after.games![0] as { currentRevisionId: string }).currentRevisionId;
+      const snapshot = (after.gameRevisions!.find((row: unknown) => (row as { id: string }).id === revision) as typeof original).snapshot;
+      const previous = snapshot.fundingEvents.find(({ type }) => type === 'REBUY')!;
+      const residual = { ...proposal, funding: [{ ...proposal.funding[0]!, previousFundingId: previous.fundingId }] };
+      await dev.doCommand({ type: 'CORRECTION_START', gameId, baseRevisionId: revision,
+        mode: 'PHYSICAL_CORRECTION', reason: 'Pozostałe 2 grosze nadwyżki' });
+      const residualDraft = ((await dev.image()).gameDrafts![0] as { payload: object }).payload;
+      await dev.doCommand({ type: 'DRAFT_SAVE_CORRECTION', gameId, draft: { ...residualDraft, proposal: residual } });
+      await dev.doCommand({ type: 'CORRECTION', gameId, baseRevisionId: revision, mode: 'PHYSICAL_CORRECTION',
+        reason: 'Pozostałe 2 grosze nadwyżki', proposal: residual });
+      const continuation = await dev.active();
+      await dev.commitFull();
+      return { before, open, pending, corrected, wrongHash, intentId: intent.id, after, continuation,
+        previousId: previous.fundingId, final: await dev.image() };
+    }, effect);
+    expect(result.wrongHash).toEqual({ error: 'VALIDATION_FAILED' });
+    expect(result.open).toMatchObject({ status: 'COMMITTED', instruction: { plan: { cashOutCents: 3 } } });
+    expect(result.pending.ledgerEntries).toEqual(result.before.ledgerEntries);
+    expect(result.corrected.ledgerTransactions).toHaveLength(result.before.ledgerTransactions!.length + 3);
+    expect(result.corrected.operationIntents).toContainEqual(expect.objectContaining({ id: result.intentId,
+      status: effect === 'FULL' ? 'COMMITTED' : 'RESOLVED_PARTIAL',
+      resolutionEvidence: expect.objectContaining({ cashOutCents: effect === 'FULL' ? 3 : 1 }) }));
+    expect(result.corrected.gameRevisions).toContainEqual(expect.objectContaining({ revisionNumber: 2,
+      snapshot: expect.objectContaining({ fundingEvents: expect.arrayContaining([expect.objectContaining({
+        type: 'REBUY', cashReturnedCents: effect === 'FULL' ? 3 : 1, cashAddedToReserveCents: effect === 'FULL' ? 0 : 2,
+      })]) }) }));
+    expect(result.corrected.gameRevisions).toHaveLength(2);
+    expect(result.corrected.gameRevisions).toEqual(expect.arrayContaining(result.before.gameRevisions!));
+    expect(result.after.gameRevisions).toHaveLength(3);
+    expect(result.after.ledgerEntries).toEqual(result.corrected.ledgerEntries);
+    expect(result.after.games).toMatchObject([{ gameDate: '2026-12-03', revisionNumber: 3 }]);
+    if (effect === 'PARTIAL') {
+      expect(result.continuation?.plan.cashOutCents).toBe(2);
+      expect(result.final?.gameRevisions).toContainEqual(expect.objectContaining({ revisionNumber: 4,
+        snapshot: expect.objectContaining({ fundingEvents: expect.arrayContaining([expect.objectContaining({
+          type: 'REBUY', cashReturnedCents: 3, cashAddedToReserveCents: 0,
+          provenance: expect.objectContaining({ previousFundingId: result.previousId }),
+        })]) }) }));
+      expect(result.final?.ledgerTransactions).toHaveLength(result.after.ledgerTransactions!.length + 5);
+    }
   });
-  expect(result.wrongHash).toEqual({ error: 'VALIDATION_FAILED' });
-  expect(result.open).toMatchObject({ status: 'COMMITTED', instruction: { plan: { cashOutCents: 3 } } });
-  expect(result.pending.ledgerEntries).toEqual(result.before.ledgerEntries);
-  expect(result.corrected.ledgerTransactions).toHaveLength(result.before.ledgerTransactions!.length + 3);
-  expect(result.corrected.gameRevisions).toHaveLength(2);
-  expect(result.corrected.gameRevisions).toEqual(expect.arrayContaining(result.before.gameRevisions!));
-  expect(result.after.gameRevisions).toHaveLength(3);
-  expect(result.after.ledgerEntries).toEqual(result.corrected.ledgerEntries);
-  expect(result.after.games).toMatchObject([{ gameDate: '2026-12-03', revisionNumber: 3 }]);
-});
+}
 
 test('G03 CR05 reverses an existing wrong withdrawal and stays locked until a fresh count', async ({ page }) => {
   const result = await page.evaluate(async () => {
@@ -599,4 +658,249 @@ test('G01/G04 durable player revisions, business settings and immutable chip-set
     result.original, expect.objectContaining({ previousVersionId: result.original.id, version: 2 }),
   ]));
   expect(result.versions.metadata).toMatchObject([{ safetyGates: { chipInventoryRequired: true } }]);
+});
+
+test('G03 CR08 refuses an alleged outside owner and preserves the cash lock', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04;
+    await dev.setup();
+    const controlId = await dev.cashControl('MANUAL', 2110);
+    const before = await dev.image();
+    const reference = { kind: 'CASH_RECONCILIATION', id: controlId };
+    const refusal = await dev.execute(await dev.prepare({ type: 'CASH_CONTROL_RESOLVE', stage: 'FOREIGN_CASH_RETURN',
+      cause: 'CR08', controlId, reason: 'Obca gotówka', evidence: { batchId: crypto.randomUUID(),
+        references: [reference], facts: [{ kind: 'FOREIGN_CASH', playerId: null, factId: crypto.randomUUID(),
+          amountCents: 10, occurredAt: null, observedAt: new Date().toISOString(), basis: 'Operator wskazał właściciela',
+          referenceIds: [reference] }] } }));
+    const final = await dev.execute(await dev.prepare({ type: 'CASH_CONTROL_RESOLVE', stage: 'FINAL_RECONCILED', cause: 'CR08',
+      reason: 'Obca gotówka', controlId, evidence: null }));
+    const withdrawal = await dev.execute(await dev.prepare({ type: 'CASH_WITHDRAWAL', playerId: dev.ids.alice, requestedCents: 10 }));
+    return { before, after: await dev.image(), refusal, final, withdrawal };
+  });
+  expect(result.refusal).toEqual({ error: 'AUTHORITY_DENIED' });
+  expect(result.final).toEqual({ error: 'AUTHORITY_DENIED' });
+  expect(result.withdrawal).toEqual({ error: 'AUTHORITY_DENIED' });
+  expect(result.after).toEqual(result.before);
+});
+
+test('G06 resumes after a partial recovery step and posts only the observed withdrawal once', async ({ page }) => {
+  const pending = await page.evaluate(async () => {
+    const dev = window.dev04;
+    await dev.setup();
+    await dev.cashControl('MANUAL', 2100);
+    await dev.doCommand({ type: 'CASH_WITHDRAWAL', playerId: dev.ids.alice, requestedCents: 80 });
+    const intent = await dev.active();
+    const original = dev.observation(intent.plan, 'PARTIAL');
+    await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: original });
+    const stepId = crypto.randomUUID();
+    await dev.doCommand({ type: 'RECOVERY_STEP_PREPARE', intentId: intent.id, stepId, action: 'FINISH', reason: 'Pozostała wypłata' });
+    const step = (await dev.active()).recoverySteps[0]!;
+    await dev.doCommand({ type: 'RECOVERY_STEP_CONFIRM', intentId: intent.id, stepId,
+      observation: dev.observation(step.plannedEffect, 'UNKNOWN') });
+    const before = await dev.image();
+    const refusal = await dev.execute(await dev.prepare({ type: 'RECOVERY_STEP_PREPARE', intentId: intent.id,
+      stepId: crypto.randomUUID(), action: 'FINISH', reason: 'Nieustalony skutek' }));
+    const unchanged = await dev.image();
+    const observation = dev.observation(step.plannedEffect, 'PARTIAL');
+    await dev.doCommand({ type: 'RECOVERY_STEP_CONFIRM', intentId: intent.id, stepId, observation });
+    return { before, unchanged, refusal, durable: await dev.image() };
+  });
+  expect(pending.refusal).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(pending.unchanged).toEqual(pending.before);
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.dev04));
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04;
+    const before = await dev.image(), intent = await dev.active();
+    const stepId = crypto.randomUUID();
+    await dev.doCommand({ type: 'RECOVERY_STEP_PREPARE', intentId: intent.id, stepId, action: 'FINISH', reason: 'Pozostało 20' });
+    const step = (await dev.active()).recoverySteps[1]!;
+    const obs = dev.observation(step.plannedEffect, 'PARTIAL');
+    await dev.doCommand({ type: 'RECOVERY_STEP_CONFIRM', intentId: intent.id, stepId, observation: obs });
+    const latest = await dev.active();
+    const payload = { type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'COMMIT_PARTIAL',
+      selectedObservations: latest.selectedObservations, reason: 'Wypłacono łącznie 70' };
+    const stale = latest.selectedObservations.map((selection) => selection.scope.kind === 'STEP' &&
+      selection.scope.stepId !== stepId ? { ...selection, observationId: intent.recoverySteps[0]!.observations[0]!.observationId } : selection);
+    const refusal = await dev.execute(await dev.prepare({ ...payload, selectedObservations: stale }));
+    const input = await dev.prepare(payload);
+    const receipt = await dev.execute(input);
+    const booked = await dev.image();
+    const replay = await dev.execute(input);
+    return { before, step, refusal, receipt, replay, booked, after: await dev.image() };
+  });
+  expect(result.before).toEqual(pending.durable);
+  expect(result.step.plannedEffect.cashOutCents).toBe(20);
+  expect(result.refusal).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.receipt).toMatchObject({ status: 'COMMITTED' });
+  expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
+  expect(result.after).toEqual(result.booked);
+  expect(result.after.operationIntents).toMatchObject([{ status: 'RESOLVED_PARTIAL',
+    resolutionEvidence: { cashOutCents: 70, cashAssignments: [{ amountCents: 40 }, { amountCents: 20 }, { amountCents: 10 }] } }]);
+  expect(result.after.ledgerTransactions).toHaveLength(3);
+  expect(result.after.ledgerEntries!.slice().filter((row: unknown) =>
+    Math.abs((row as { signedAmountCents: number }).signedAmountCents) === 70)).toHaveLength(2);
+});
+
+test('G08 cancels after exchange using the verified session mix and independent funding closures', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    await dev.setup();
+    await dev.start();
+    const earlierInventory = await dev.inventory(ids.session, 200, 100);
+    await dev.doCommand({ type: 'CHIP_EXCHANGE', sessionId: ids.session, playerId: ids.alice,
+      returned: [{ colorId: ids.red, quantity: 2 }], issued: [{ colorId: ids.blue, quantity: 1 }] });
+    await dev.commitFull();
+    const cashReconciliationId = await dev.cashControl('MANUAL', 2300, ids.session);
+    const chipInventoryId = await dev.inventory(ids.session, 198, 101);
+    const before = await dev.image();
+    const sources = (before.operationIntents as { terminalFundingEvents: { playerId: string; fundingId: string }[] }[])
+      .flatMap((intent) => intent.terminalFundingEvents);
+    const payload = { type: 'GAME_CANCELLATION', sessionId: ids.session, reason: 'Anulowanie po wymianie',
+      returnedChips: [{ colorId: ids.red, quantity: 198 }, { colorId: ids.blue, quantity: 101 }],
+      refundChoices: sources.map((row) => ({ fundingId: row.fundingId, action: row.playerId === ids.alice ? 'REFUND' : 'KEEP' })) };
+    const wrongMix = await dev.execute(await dev.prepare({ ...payload,
+      returnedChips: [{ colorId: ids.red, quantity: 200 }, { colorId: ids.blue, quantity: 100 }] }));
+    const unchanged = await dev.image();
+    await dev.doCommand(payload);
+    const intent = await dev.active();
+    const part = dev.observation(intent.plan, 'PARTIAL');
+    for (const move of part.chipMovements!) move.quantity = Math.floor(move.quantity / 2);
+    await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: part });
+    const incomplete = await dev.execute(await dev.prepare({ type: 'RECOVERY_RESOLVE', intentId: intent.id,
+      action: 'COMMIT_PARTIAL', reason: 'Brakuje części zwrotu', selectedObservations: (await dev.active()).selectedObservations }));
+    const stepId = crypto.randomUUID();
+    await dev.doCommand({ type: 'RECOVERY_STEP_PREPARE', intentId: intent.id, stepId, action: 'FINISH', reason: 'Pozostały żetony i gotówka' });
+    const step = (await dev.active()).recoverySteps[0]!;
+    await dev.doCommand({ type: 'RECOVERY_STEP_CONFIRM', intentId: intent.id, stepId, observation: dev.observation(step.plannedEffect) });
+    const finish = await dev.prepare({ type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'COMMIT_FULL',
+      reason: 'Potwierdzono cały zwrot', selectedObservations: (await dev.active()).selectedObservations });
+    await dev.execute(finish);
+    const closed = await dev.image();
+    const replay = await dev.execute(finish);
+    return { ids, earlierInventory, chipInventoryId, cashReconciliationId, before, wrongMix, unchanged, intent, closed, replay, incomplete, step, after: await dev.image() };
+  });
+  expect(result.wrongMix).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.unchanged).toEqual(result.before);
+  expect(result.incomplete).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.step.plannedEffect).toMatchObject({ cashOutCents: 100,
+    chipMovements: expect.arrayContaining([expect.objectContaining({ colorId: result.ids.red, quantity: 99 }),
+      expect.objectContaining({ colorId: result.ids.blue, quantity: 51 })]) });
+  expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
+  expect(result.after).toEqual(result.closed);
+  expect(result.after.games).toEqual([]);
+  expect(result.after.chipMovements).toEqual(expect.arrayContaining([
+    expect.objectContaining({ type: 'CANCELLATION_RETURN', chipColorId: result.ids.red, quantity: 198, playerId: null, transactionId: null }),
+    expect.objectContaining({ type: 'CANCELLATION_RETURN', chipColorId: result.ids.blue, quantity: 101, playerId: null, transactionId: null }),
+  ]));
+  const terminal = (result.after.operationIntents as typeof result.intent[]).find(({ id }) => id === result.intent.id)!;
+  expect(terminal.fundingClosures).toEqual(expect.arrayContaining([
+    expect.objectContaining({ action: 'REFUND', refundedCashCents: 200, movementIds: [] }),
+    expect.objectContaining({ action: 'KEEP', refundedCashCents: 0, movementIds: [] }),
+  ]));
+  expect(new Set(terminal.fundingClosures.flatMap(({ transactionIds }) => transactionIds)).size).toBe(2);
+  expect(result.chipInventoryId).not.toBe(result.earlierInventory);
+  expect(result.after.auditEvents).toContainEqual(expect.objectContaining({ receipt: null,
+    payload: expect.objectContaining({ action: 'SESSION_CANCELLED', fundingClosures: terminal.fundingClosures,
+      chipInventoryId: result.chipInventoryId, cashReconciliationId: result.cashReconciliationId,
+      movementIds: terminal.committedMovementIds }) }));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.dev04));
+  const later = await page.evaluate(async (gameDate) => {
+    const dev = window.dev04;
+    const sessionId = crypto.randomUUID(), gameId = crypto.randomUUID();
+    await dev.cashControl('BEFORE_GAME', 2100);
+    await dev.doCommand({ type: 'SESSION_CREATE', gameDate, gameId, sessionId });
+    await dev.doCommand({ type: 'SESSION_PLAYER_ADD', sessionId, playerId: dev.ids.alice });
+    const participant = (await dev.image()).gameParticipants![0] as { id: string };
+    return dev.doCommand({ type: 'SESSION_PLAYER_REMOVE', sessionId, participantId: participant.id, refundChoices: [] });
+  }, date);
+  expect(later).toMatchObject({ status: 'COMMITTED' });
+});
+
+test('G09 corrects evidenced gross funding and refuses correction after a dependent withdrawal', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    await dev.setup();
+    await dev.settled();
+    await dev.cashControl('AFTER_GAME', 2300, ids.session);
+    const before = await dev.image();
+    const base = before.gameRevisions![0] as { id: string; snapshot: { fundingEvents: {
+      fundingId: string; playerId: string; type: string; confirmedAt: string; cashReceivedCents: number; reserveUsedCents: number;
+      cashReturnedCents: number; cashAddedToReserveCents: number; allocatedCents: number; issuedChips: { colorId: string; quantity: number }[];
+      transactionIds: string[]; movementIds: string[];
+    }[] } };
+    const source = base.snapshot.fundingEvents.find(({ playerId }) => playerId === ids.alice)!;
+    const values = { playerId: source.playerId, type: source.type, cashReceivedCents: 205, cashReturnedCents: 5,
+      reserveUsedCents: source.reserveUsedCents, cashAddedToReserveCents: source.cashAddedToReserveCents,
+      allocatedCents: source.allocatedCents, issuedChips: source.issuedChips };
+    const { type: fundingType, ...assertedFields } = values;
+    const evidence = [{ kind: 'MANUAL', statement: { ...assertedFields, gameId: ids.game, baseRevisionId: base.id,
+      previousFundingId: source.fundingId, scope: 'FUNDING_CORRECTION', fundingType, confirmedByOperator: true,
+      basis: 'Pokwitowanie przyjęcia 205 i zwrotu 5 do tej operacji', confirmedAt: new Date().toISOString(),
+      actualConfirmedAt: source.confirmedAt } }];
+    const mode = 'RECORD_CORRECTION';
+    await dev.doCommand({ type: 'CORRECTION_START', gameId: ids.game, baseRevisionId: base.id, mode, reason: 'Skorygowane kwoty brutto' });
+    const draft = ((await dev.image()).gameDrafts![0] as { payload: object }).payload;
+    const edit = async (proof: typeof evidence) => {
+      const proposal = { gameDate: null, participants: [], funding: base.snapshot.fundingEvents.map(({ fundingId }) =>
+        fundingId === source.fundingId ? { action: 'REPLACE', previousFundingId: fundingId, values: { ...values, evidence: proof } } :
+          { action: 'KEEP', previousFundingId: fundingId }) };
+      await dev.doCommand({ type: 'DRAFT_SAVE_CORRECTION', gameId: ids.game, draft: { ...draft, proposal } });
+      return dev.prepare({ type: 'CORRECTION', gameId: ids.game, baseRevisionId: base.id, mode, reason: 'Skorygowane kwoty brutto', proposal });
+    };
+    const invalid = await edit([{ ...evidence[0]!, statement: { ...evidence[0]!.statement, playerId: ids.bob } }]);
+    const invalidBefore = await dev.image();
+    const refusedProof = await dev.execute(invalid);
+    const invalidAfter = await dev.image();
+    const request = await edit(evidence);
+    const commit = await dev.execute(request);
+    const corrected = await dev.image();
+    const replay = await dev.execute(request);
+    const replayImage = await dev.image();
+    const current = (corrected.games![0] as { currentRevisionId: string }).currentRevisionId;
+    await dev.cashControl('CORRECTION', 2300, ids.session);
+    await dev.doCommand({ type: 'CASH_WITHDRAWAL', playerId: ids.alice, requestedCents: 10 });
+    await dev.commitFull();
+    const dependentBefore = await dev.image();
+    const refusedLater = await dev.execute(await dev.prepare({ type: 'CORRECTION_START', gameId: ids.game, baseRevisionId: current,
+      mode, reason: 'Późniejsza wypłata z rezerwy uczestnika' }));
+    const afterRefusal = await dev.image();
+    const laterGame = dev.randomId(), laterSession = dev.randomId();
+    await dev.start(laterGame, laterSession, 2290);
+    await dev.cashControl('MANUAL', 2490, laterSession);
+    await dev.inventory(laterSession, 200, 100);
+    const laterFunding = ((await dev.image()).operationIntents as { sessionId: string; terminalFundingEvents: { fundingId: string }[] }[])
+      .filter(({ sessionId }) => sessionId === laterSession).flatMap(({ terminalFundingEvents }) => terminalFundingEvents);
+    await dev.doCommand({ type: 'GAME_CANCELLATION', sessionId: laterSession, reason: 'Anulowano kolejną rozpoczętą grę',
+      returnedChips: [{ colorId: ids.red, quantity: 200 }, { colorId: ids.blue, quantity: 100 }],
+      refundChoices: laterFunding.map(({ fundingId }) => ({ fundingId, action: 'KEEP' })) });
+    await dev.commitFull();
+    await dev.cashControl('MANUAL', 2490);
+    const cancelledBefore = await dev.image();
+    const refusedAfterCancellation = await dev.execute(await dev.prepare({ type: 'CORRECTION_START', gameId: ids.game,
+      baseRevisionId: current, mode, reason: 'Po rozpoczęciu i anulowaniu kolejnej gry' }));
+    return { before, source, invalidBefore, invalidAfter, refusedProof, commit, corrected, replay, replayImage,
+      dependentBefore, refusedLater, afterRefusal, cancelledBefore, refusedAfterCancellation, final: await dev.image() };
+  });
+  expect(result.refusedProof).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.invalidAfter).toEqual(result.invalidBefore);
+  expect(result.commit).toMatchObject({ status: 'COMMITTED' });
+  expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
+  expect(result.replayImage).toEqual(result.corrected);
+  expect(result.corrected.operationIntents).toEqual(result.before.operationIntents);
+  expect(result.corrected.chipMovements).toEqual(result.before.chipMovements);
+  expect(result.corrected.gameRevisions).toContainEqual(result.before.gameRevisions![0]);
+  const revision = (result.corrected.gameRevisions as { revisionNumber: number; snapshot: { fundingEvents: { fundingId: string }[] } }[])
+    .find(({ revisionNumber }) => revisionNumber === 2)!;
+  expect(revision.snapshot.fundingEvents).not.toContainEqual(expect.objectContaining({ fundingId: result.source.fundingId }));
+  expect(revision.snapshot.fundingEvents).toContainEqual(expect.objectContaining({ cashReceivedCents: 205, cashReturnedCents: 5,
+    movementIds: result.source.movementIds,
+    provenance: expect.objectContaining({ kind: 'CORRECTED', previousFundingId: result.source.fundingId, physicalIntentId: null }) }));
+  expect(result.corrected.ledgerTransactions).toHaveLength(result.before.ledgerTransactions!.length + 5);
+  expect(result.refusedLater).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.afterRefusal).toEqual(result.dependentBefore);
+  expect(result.cancelledBefore.games).toHaveLength(1);
+  expect(result.refusedAfterCancellation).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.final).toEqual(result.cancelledBefore);
 });

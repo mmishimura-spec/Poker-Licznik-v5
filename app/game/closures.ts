@@ -85,16 +85,19 @@ export function applyClosure(context: GameContext, options: { reason: string; me
       ...(intent && { id: uuid(), intent: intent.id }) }) };
   }
   const roster = context.roster(game);
-  const control = intent ? controlAtPrepare(context, intent) : freshCash(context, game.sessionId);
-  verify(control, 'Cancellation requires retained cash control');
+  const prepared = intent && context.data.auditEvents.find((row) =>
+    row.payload.action === 'INTENT_PREPARED' && row.operationIntentId === intent.id && row.dataGenerationId === intent.dataGenerationId);
+  verify(!intent || prepared, 'Cancellation requires retained PREPARED');
+  const control = freshCash(context, game.sessionId, undefined, prepared?.technicalRevision);
+  const inventory = prepared ? freshInventory(context, context.gameSet(), game.sessionId, prepared.technicalRevision) :
+    context.data.chipInventories.find((row) => row.sessionId === game.sessionId &&
+      (row.status === 'MATCHED' || row.status === 'RESOLVED'));
   const pool = context.data.accounts.find((row) => row.id === context.account('GAME_POOL', game.sessionId));
   verify(pool, 'Cancellation requires pool account');
   const mutations: Mutation[] = [{ table: 'games', mode: 'delete', key: game.id },
     ...roster.map((row) => ({ table: 'gameParticipants' as const, mode: 'delete' as const, key: row.id })),
     { table: 'accounts', mode: 'replace', record: { ...pool, status: 'CLOSED', closedAt: context.stamp } }];
   if (context.draft) mutations.push({ table: 'gameDrafts', mode: 'delete', key: game.id });
-  const inventory = context.data.chipInventories.find((row) => row.sessionId === game.sessionId &&
-    (row.status === 'MATCHED' || row.status === 'RESOLVED'));
   return { mutations, rootPatch: { activeGameId: null, activeDraftId: null, nextGameNumber: game.gameNumber,
     ...(intent && { safetyGates: { ...context.root.safetyGates, cashCheckRequired: true } }) },
   phase: 'FINAL', audit: context.audit({ action: 'SESSION_CANCELLED', formerGameId: game.id, sessionId: game.sessionId,
@@ -103,14 +106,6 @@ export function applyClosure(context: GameContext, options: { reason: string; me
     fundingClosures: closures, movementIds: chips.movementIds, transactionIds: ledger.transactionIds,
     participants: roster.map(({ id, playerId, playerNameSnapshot, position, status }) => ({ id, playerId, playerNameSnapshot, position, status })) },
   intent ? { id: uuid(), intent: intent.id } : {}) };
-}
-
-function controlAtPrepare(context: GameContext, intent: Intent) {
-  const prepared = context.data.auditEvents.find((row) => row.payload.action === 'INTENT_PREPARED' && row.operationIntentId === intent.id);
-  return context.data.cashReconciliations.find((row) => row.sessionId === intent.sessionId &&
-    row.dataGenerationId === intent.dataGenerationId && row.finalActualCashCents === intent.payload.planData.cashBeforeCents &&
-    row.finalExpectedCashCents === intent.payload.planData.cashBeforeCents &&
-    row.observations.at(-1) && prepared && row.observations.at(-1)!.technicalRevision < prepared.technicalRevision);
 }
 
 export const closureRules: InternalRules = {
@@ -138,9 +133,18 @@ export const closureRules: InternalRules = {
     const expected = new Map<Uuid, bigint>();
     for (const row of planned.movements) add(expected, row.chipColorId, exact(row.quantity));
     const presented = unique(command.returnedChips, ({ colorId }) => colorId);
-    verify([...presented].every(([colorId, row]) => set.colors.some((color) => color.colorId === colorId) &&
-      exact(row.quantity) === (expected.get(colorId) ?? 0n)) && [...expected].every(([colorId, quantity]) =>
-      exact(presented.get(colorId)?.quantity ?? 0) === quantity), 'No unique corresponding chip return for cancellation');
+    const sessionStock = context.chips();
+    verify([...presented.keys()].every((colorId) => set.colors.some((row) => row.colorId === colorId)) &&
+      set.colors.every(({ colorId }) => (presented.get(colorId)?.quantity ?? 0) === sessionStock.sessionCount(game.sessionId, colorId)),
+    'Cancellation must return the actual in-game stock by color');
+    const exchanged = context.data.chipMovements.some((row) => row.sessionId === game.sessionId &&
+      (row.type === 'EXCHANGE_IN' || row.type === 'EXCHANGE_OUT' || row.type === 'INVENTORY_ADJUSTMENT'));
+    const changed = set.colors.some(({ colorId }) => (expected.get(colorId) ?? 0n) !== exact(presented.get(colorId)?.quantity ?? 0));
+    if (exchanged || changed) {
+      // The session ledger proves the mix after exchanges. It does not identify a funding source for each chip.
+      planned.movements = [...presented.values()].filter(({ quantity }) => quantity > 0).map(({ colorId, quantity }) =>
+        chipMovement(set, id, game.sessionId, null, 'CANCELLATION_RETURN', 'IN_GAME', 'AVAILABLE', colorId, quantity));
+    }
     if (!planned.closures.length) return applyClosure(context, { reason: command.reason, closures: [],
       ledger: { transactionIds: [], balanceChanges: [] }, chips: { movementIds: [], quantityChanges: [] } });
     freshInventory(context, set, game.sessionId);

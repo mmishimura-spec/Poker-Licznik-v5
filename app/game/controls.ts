@@ -36,12 +36,12 @@ export function stockCounts(context: GameContext, set: TableRecord<'chipSets'>) 
   });
 }
 
-function stillCash(context: GameContext, row: Cash) {
+function stillCash(context: GameContext, row: Cash, beforeTechnicalRevision: number) {
   const last = row.observations.at(-1);
-  if (!last || !row.resolvedAt || row.dataGenerationId !== context.root.dataGenerationId ||
+  if (!last || last.technicalRevision >= beforeTechnicalRevision || !row.resolvedAt || row.dataGenerationId !== context.root.dataGenerationId ||
     last.dataGenerationId !== context.root.dataGenerationId) return false;
   const matchingAudit = context.data.auditEvents.some(({ payload, dataGenerationId, technicalRevision }) =>
-    dataGenerationId === last.dataGenerationId && technicalRevision >= last.technicalRevision &&
+    dataGenerationId === last.dataGenerationId && technicalRevision >= last.technicalRevision && technicalRevision < beforeTechnicalRevision &&
       ((payload.action === 'CASH_RECONCILIATION_COMPLETED' && payload.controlId === row.id) ||
         (payload.action === 'DATABASE_INITIALIZED' && payload.cashReconciliationId === row.id && row.trigger === 'INITIALIZATION')));
   if (!matchingAudit) return false;
@@ -50,7 +50,7 @@ function stillCash(context: GameContext, row: Cash) {
     context.data.ledgerTransactions.some((tx) => tx.businessRevision > last.businessRevision &&
       ledger.groups.get(tx.id)?.some((entry) => ledger.accounts.get(entry.accountId)?.type === 'CASH'))) return false;
   return !context.data.auditEvents.some((event) => {
-    if (event.technicalRevision <= last.technicalRevision || event.dataGenerationId !== context.root.dataGenerationId) return false;
+    if (event.technicalRevision <= last.technicalRevision || event.technicalRevision >= beforeTechnicalRevision || event.dataGenerationId !== context.root.dataGenerationId) return false;
     const payload = event.payload;
     return payload.action === 'CASH_SHORTAGE_REPLENISHED' || payload.action === 'CASH_MISMATCH_DETECTED' ||
       (payload.action === 'SESSION_CREATED' && row.trigger === 'BEFORE_GAME') ||
@@ -59,24 +59,26 @@ function stillCash(context: GameContext, row: Cash) {
   });
 }
 
-export function freshCash(context: GameContext, session: Uuid | null, trigger?: Cash['trigger']) {
+export function freshCash(context: GameContext, session: Uuid | null, trigger?: Cash['trigger'],
+  beforeTechnicalRevision = Infinity) {
   const result = context.data.cashReconciliations.find((row) => row.sessionId === session &&
-    (!trigger || row.trigger === trigger) && (row.status === 'MATCHED' || row.status === 'RESOLVED') && stillCash(context, row));
+    (!trigger || row.trigger === trigger) && (row.status === 'MATCHED' || row.status === 'RESOLVED') && stillCash(context, row, beforeTechnicalRevision));
   requireState(result, 'CASH_MISMATCH', 'Current physical cash control required');
   return result;
 }
 
-export function freshInventory(context: GameContext, set: TableRecord<'chipSets'>, sessionId: Uuid) {
+export function freshInventory(context: GameContext, set: TableRecord<'chipSets'>, sessionId: Uuid,
+  beforeTechnicalRevision = Infinity) {
   const counts = stockCounts(context, set);
   const result = context.data.chipInventories.find((row) => {
     const last = row.observations.at(-1);
-    return row.sessionId === sessionId && row.chipSetVersionId === set.id && last &&
+    return row.sessionId === sessionId && row.chipSetVersionId === set.id && last && last.technicalRevision < beforeTechnicalRevision &&
       row.dataGenerationId === context.root.dataGenerationId && last.dataGenerationId === context.root.dataGenerationId &&
       (row.status === 'MATCHED' || row.status === 'RESOLVED') && same(row.finalCounts, counts) &&
       context.data.auditEvents.some(({ payload, dataGenerationId, technicalRevision }) =>
         payload.action === 'CHIP_INVENTORY_COMPLETED' && payload.inventoryId === row.id &&
         payload.observationId === last.observationId && dataGenerationId === last.dataGenerationId &&
-        technicalRevision >= last.technicalRevision) &&
+        technicalRevision >= last.technicalRevision && technicalRevision < beforeTechnicalRevision) &&
       !context.data.chipMovements.some((move) => move.businessRevision > last.businessRevision);
   });
   requireState(result, 'CHIP_COLOR_MISMATCH', 'Current physical inventory required');
@@ -153,13 +155,14 @@ export const controlRules: InternalRules = {
   CASH_CONTROL_RESOLVE: gameRule('R', standard('CASH_RECONCILIATION_COMPLETED'), (context) => {
     const command = commandSchemas.CASH_CONTROL_RESOLVE.parse(context.request.payload);
     const row = cashRecord(context, command.controlId);
+    requireState(command.cause !== 'CR08', 'AUTHORITY_DENIED', 'No supported evidence binds the surplus to its actual outside owner');
     if (command.stage === 'RECORD_COMMITTED') return correctWithdrawal(context, row, command);
     requireState(command.stage === 'FINAL_RECONCILED' &&
       (command.cause === 'CR01' || command.cause === 'CR07' || command.cause === 'CR05' || command.cause === 'CR06'),
       'AUTHORITY_DENIED', 'This cause has no implemented positive cash-evidence path');
     const last = row.observations.at(-1), expected = context.ledger().cash;
     const replenished = context.data.operationIntents.filter((intent) => intent.payload.kind === 'CASH_SHORTAGE_REPLENISH' &&
-      intent.payload.controlId === row.id && intent.status === 'COMMITTED');
+      intent.payload.controlId === row.id && (intent.status === 'COMMITTED' || intent.status === 'RESOLVED_PARTIAL'));
     const latestEffect = context.data.auditEvents.filter(({ payload }) => payload.action === 'CASH_SHORTAGE_REPLENISHED' &&
       payload.controlId === row.id).reduce((max, event) => Math.max(max, event.technicalRevision), 0);
     verify(row.status === 'MISMATCH' && row.observations.length > 1 && last && last.differenceCents === 0 &&
