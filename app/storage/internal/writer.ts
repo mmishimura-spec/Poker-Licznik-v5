@@ -1,4 +1,5 @@
 import canonicalize from 'canonicalize';
+import { financialReads, financialWrites, validateFinancialCommit } from './financial';
 import { auditTypeByAction, contractSchemas } from '../../contracts';
 import type { AuditEvent, CommandEnvelope, CommandName, TableName, TableRecord, Uuid } from '../../contracts';
 import { advance, locked, requirePreflight, requireRootCas, revisions, rootToken, writeTransaction } from './guards';
@@ -9,7 +10,7 @@ import { assertUnusedCommandId, authorityOf, checkReceipt, checkRootReferences, 
 
 type OrdinaryEnvelope = Extract<CommandEnvelope, { authority: { fencingToken: number } }>;
 type Address = { table: TableName; key: string };
-type Mutation = {
+export type Mutation = {
   [N in Exclude<TableName, 'metadata' | 'auditEvents'>]: {
     table: N;
     mode: 'add' | 'replace';
@@ -239,7 +240,8 @@ function standardAudit(template: AuditTemplate, root: Root, request: OrdinaryEnv
     requestScope: scopeFor(root.installationId, root.dataGenerationId), requestKey: request.idempotencyKey,
     receipt: {
       kind: 'STANDARD', commandId: request.commandId, commandKey: request.idempotencyKey,
-      commandHash: request.commandHash, phase: 'NON_PHYSICAL', intentId: null,
+      commandHash: request.commandHash,
+      phase: template.payload.action === 'CORRECTION_COMMITTED' ? 'FINAL' : 'NON_PHYSICAL', intentId: null,
       ...revisions(root), dataGenerationId: root.dataGenerationId,
       resultReferenceIds: [template.id], outcome: { kind: 'COMMITTED', error: null },
     },
@@ -264,6 +266,8 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
     const parsed = contractSchemas.CommandEnvelopeV1.safeParse(input.command);
     requireState(parsed.success && !('expectedLocalRevision' in parsed.data), 'VALIDATION_FAILED', 'Bad ordinary command');
     const request = parsed.data;
+    requireState(!(request.payload.type === 'CASH_CONTROL_RESOLVE' && 'cause' in request.payload &&
+      request.payload.cause === 'CR04'), 'AUTHORITY_DENIED', 'CR04 without a prior intent is not available');
     const rule = rules[request.payload.type];
     requireState(rule, 'AUTHORITY_DENIED', 'No internal command handler registered');
     requireState(await commandHash(request) === request.commandHash, 'VALIDATION_FAILED', 'Command hash mismatch');
@@ -271,6 +275,8 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
       const local = await readLocal(db);
       const names = new Set<TableName>(['metadata', 'auditEvents', 'games', 'gameDrafts', 'operationIntents',
         'migrationHistory', 'deviceTransfers', ...rule.tables]);
+      const financial = rule.tables.some((name) => financialWrites.has(name));
+      if (financial) for (const name of financialReads) names.add(name);
       if (request.revisions.expectedDraftId) names.add('gameDrafts');
       return db.main.transaction('rw', [...names].map((name) => db.main.getStore(name)), async () => {
         const root = await readRoot(db);
@@ -280,7 +286,9 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
         await checkRootReferences(db, root);
         const previous = await lookup(db, root, request);
         if (previous?.receipt?.kind === 'STANDARD') {
-          requireState(rule.receipt.kind === 'STANDARD' && previous.payload.action === rule.receipt.action,
+          requireState(rule.receipt.kind === 'STANDARD' && previous.payload.action === rule.receipt.action &&
+            (previous.payload.action !== 'CORRECTION_COMMITTED' ||
+              (previous.receipt.phase === 'FINAL' && previous.receipt.intentId === null)),
             'IDEMPOTENCY_CONFLICT', 'Receipt does not match the handler');
           const outcome = previous.receipt.outcome;
           if (outcome.kind !== 'COMMITTED') {
@@ -345,6 +353,15 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
               mutation.mode === 'replace' && rowKey(mutation.table, mutation.record) === target.key),
             'VALIDATION_FAILED', 'Missing CAS-only record effect');
           }
+        }
+        if (plan.mutations.some((mutation) => financialWrites.has(mutation.table))) {
+          requireState(financial && effect === 'B' && event && request.payload.type === 'CORRECTION' &&
+            request.payload.mode === 'RECORD_CORRECTION' && event.payload.action === 'CORRECTION_COMMITTED' &&
+            event.payload.mode === request.payload.mode && event.payload.gameId === request.payload.gameId &&
+            event.payload.previousRevision.revisionId === request.payload.baseRevisionId,
+          'VALIDATION_FAILED', 'Ordinary financial write requires a matching nonphysical correction and audit receipt');
+          requirePreflight(root, request.commandHash, input.preflight);
+          await validateFinancialCommit(db, plan.mutations, next, event, input.preflight);
         }
         for (const mutation of plan.mutations) await apply(db, rule, withMarker(mutation, request, target), read);
         if (event) await db.main.getStore('auditEvents').add(event);

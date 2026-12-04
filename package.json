@@ -16,6 +16,7 @@
     "typecheck": "npm run contracts:generate && tsc --noEmit",
     "lint": "eslint .",
     "test": "npm run contracts:generate && python tests/app/export-synthetic-contract-fixtures.py > tests/app/.synthetic-contract-fixtures.json && node --import tsx --test-isolation=none --test tests/app/*.test.ts",
+    "test:finance:coverage": "node --import tsx --test-isolation=none --test --experimental-test-coverage --test-coverage-include=app/finance/*.ts tests/app/finance.test.ts",
     "test:storage": "npm run contracts:generate && python tests/app/export-synthetic-contract-fixtures.py > tests/app/.synthetic-contract-fixtures.json && playwright test"
   },
   "dependencies": {
