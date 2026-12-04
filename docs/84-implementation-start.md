@@ -1,0 +1,20 @@
+# 84 — Akceptacja G1 i plan implementacji
+
+2026-12-04: właściciel zatwierdził raport G1-FINAL-CLOSE, ograniczenia CR04 i EMERGENCY, G1 READY oraz odrębnie zezwolił na implementację. G2 NOT EVALUATED; publikacja PROD nieautoryzowana. GAP-001–014, B06 i FINAL-05 pozostają OPEN, R1.4E PAUSED. Historyczne statusy BLOCKED nie są bieżącą bramą.
+
+Źródło: raport 83 i macierz g1-final-results.json w c264bf38ab006fe32860e52f7a0ea21e56090ee0. Zachować je jako historyczny zapis odbioru, nie przepisywać wyników. Rejestr zawiera 574 wpisy (w tym historyczne statusy), 19 tabel, 55 poleceń, 85 akcji audytowych w 24 typach. CR04 bez intentu odmawia; EMERGENCY import do RECOVERY_PENDING bez aktywacji finansowej. STANDARD i planowany TRANSFER bez zmian.
+
+## Pakiety
+
+| Pakiet | Zakres | Warunek odbioru |
+|---|---|---|
+| DEV-01 | Fundament React/TypeScript, ścisłe kontrakty Zod, CI, konfiguracja TEST/PROD | Build, typecheck, lint, testy kontraktów, izolacja konfiguracji, jawne mapowanie aktywnych źródeł |
+| DEV-02 | Dexie/IndexedDB, 19 tabel, CAS, authority, Web Locks, receipt | Rzeczywiste transakcje, rollback, konflikt kart, replay i restart |
+| DEV-03 | Księga i żetony | Niezależne rachunki, całkowite grosze, podwójny zapis, per właściciel i kolor |
+| DEV-04 | Cykl gry, rozliczenie, korekty i recovery | Trwały intent, FULL/PARTIAL/NONE/UNKNOWN, przerwania i odmowy DEC-573 |
+| DEV-05 | Backup 3+1+2, restore, transfer, EMERGENCY | Readback, ochrona gałęzi, awarie, DEC-574, CAP-01–06 |
+| DEV-06 | Solver, statystyki i raportowanie | Niezależne F3, zgodność z księgą, zatwierdzone KPI i wykresy |
+| DEV-07 | UI, PWA i integracja | Offline, restart, aktualizacje, izolacja TEST/PROD, urządzenie docelowe |
+| G2 | Odbiór rzeczywistej aplikacji | S01–S30, 17 regresji v4, niezależny audyt, 95% linii krytycznych domen, wszystkie krytyczne gałęzie, zero Critical/High |
+
+Każdy pakiet ma raport wykonania, dowody testów, zmiany RTM/GAP i PR do przeglądu. Testy podczas budowy, nie odkładać wszystkich do G2. Nie rozbudowywać modeli formalnych. Nie publikować PROD bez odrębnej zgody. Pierwszy pakiet: [DEV-01](../tasks/DEV-01.md). Po przeglądzie i merge specyfikacji PR #1 rozpocząć osobną gałąź codex/dev-01 od zaakceptowanego main; bez automatycznego merge.

@@ -1,8 +1,8 @@
 # 37 — Gotowość Home Edition
 
-Obowiązują DEC-566–574. **G1 BLOCKED.** [Katalog 30 scenariuszy i zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md) · [Ocena 05C i plan implementacji](81c-arch-simplify-05c-consolidation.md)
+Obowiązują DEC-566–574. **G1 READY — implementacja autoryzowana.** [Katalog 30 scenariuszy i zakres konsolidacji](81b-arch-simplify-05b-validation-simplification.md) · [Ocena 05C i plan implementacji](81c-arch-simplify-05c-consolidation.md)
 
-[G1-FINAL-CLOSE](83-g1-final-close.md) zamyka warunki projektowe CR04 i EMERGENCY zgodnie z DEC-573/574. Rekomendacja to **READY**. Zapisany status G1 BLOCKED oczekuje akceptacji właściciela. [G1-REVIEW](82-g1-review.md) dokumentuje stan sprzed tych decyzji.
+[G1-FINAL-CLOSE](83-g1-final-close.md) zamyka warunki projektowe CR04 i EMERGENCY zgodnie z DEC-573/574. Rekomendacja to **READY**. Właściciel zaakceptował rekomendację i udzielił odrębnej zgody na implementację 2026-12-04. Zob. [84](84-implementation-start.md). [G1-REVIEW](82-g1-review.md) dokumentuje stan sprzed tych decyzji.
 
 ## G1 — IMPLEMENTATION READY
 

@@ -1,5 +1,5 @@
 # Poker Licznik 5.0 — Home Edition
-Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i podstawowe urządzenie mobilne. TEST i PROD odseparowane, dane PROD wyłącznie lokalnie. Brak implementacji. G1 BLOCKED.
+Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i podstawowe urządzenie mobilne. TEST i PROD odseparowane, dane PROD wyłącznie lokalnie. Implementacja autoryzowana. G1 READY; G2 NOT EVALUATED.
 
 ## Zacznij tutaj
 - [Bramy G1 i G2](docs/37-home-implementation-readiness.md)
@@ -17,9 +17,11 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 **Historyczna DEC-553** szczegółowo opisana w [66](docs/66-final-04-approved-funding-reconstruction.md) została zastąpiona przez DEC-562. Obowiązuje zakaz nowego finansowania bez wcześniejszego trwałego intentu.
 
 
+Poniższe wpisy są historyczne; aktualny status określa dokument 84.
+
 Historyczny projekt FINAL-05: [67](docs/67-final-05-semantic-close.md) — ścisły projekt wejścia DEC-553, macierz i rachunek parametryczny; pełna walidacja nadal OPEN. G1 BLOCKED.
 
-## Przekazanie do Codex — FINAL-05
+## Historia przygotowania — FINAL-05
 [Zadanie formalnej walidacji](tasks/FINAL-05-FORMAL-VALIDATION.md) — zatwierdzony wyjątek obejmuje wyłącznie narzędzia walidacyjne specyfikacji, testy i CI. [Konsolidacja 19 schematów](docs/68-final-05a-canonical-data-contracts.md) nie jest jeszcze zweryfikowanym SSOT. Pracować na osobnej gałęzi, PR do main bez automatycznego merge. GAP-001/002/011 OPEN; FINAL-05 OPEN; G1 BLOCKED. Implementacja aplikacji nadal zabroniona.
 
 [Raport walidacji FINAL-05 i instrukcja odtworzenia](docs/69-final-05-validation-report.md). Wyniki modeli i schematów utrwalono w [raporcie maszynowym](docs/traceability/final-05-results.json).
@@ -35,3 +37,8 @@ DEC-565 B APPROVED (2026-12-03). [Raport ARCH-SIMPLIFY-04B](docs/79-arch-simplif
 DEC-566–572 APPROVED (2026-12-03). [Raport ARCH-SIMPLIFY-05B](docs/81b-arch-simplify-05b-validation-simplification.md) przyjmuje 30 scenariuszy, CAP-01–06 oraz dwie bramy. Wyniki końcowej konsolidacji i pozostałe warunki G1 opisuje [raport ARCH-SIMPLIFY-05C](docs/81c-arch-simplify-05c-consolidation.md). G1 oznacza gotowość do implementacji po osobnej zgodzie właściciela. G2 oznacza gotowość produkcyjną po testach aplikacji i przed odrębną zgodą na publikację. **R1.4E PAUSED · B06 OPEN · FINAL-05 OPEN · G1 BLOCKED.**
 
 DEC-573 i DEC-574 B APPROVED. [G1-FINAL-CLOSE](docs/83-g1-final-close.md) rekomenduje **READY** do decyzji właściciela. Zapisany status **G1 BLOCKED** obowiązuje do jego akceptacji. Rozpoczęcie implementacji wymaga odrębnej zgody.
+
+## Aktualna realizacja — 2026-12-04
+2026-12-04: właściciel zatwierdził raport G1-FINAL-CLOSE, ograniczenia CR04 i EMERGENCY, G1 READY oraz odrębnie zezwolił na implementację. G2 NOT EVALUATED; publikacja PROD nieautoryzowana. GAP-001–014, B06 i FINAL-05 pozostają OPEN, R1.4E PAUSED. Historyczne statusy BLOCKED nie są bieżącą bramą.
+- [Plan implementacji](docs/84-implementation-start.md)
+- [Pierwszy pakiet DEV-01](tasks/DEV-01.md)

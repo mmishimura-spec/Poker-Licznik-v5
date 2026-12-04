@@ -1,5 +1,5 @@
 # AGENTS.md — obowiązujące instrukcje Codex
-Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty domeny. G1 BLOCKED: nie implementuj aplikacji bez osobnej zgody właściciela i zamknięcia wymaganych luk. Nie rozwiązuj niejasności reguł biznesowych samodzielnie. Rejestruj GAP. Nie używaj historycznych specyfikacji sprzecznych z Home (30–35). Zachowaj historię decyzji i testów.
+Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty domeny. G1 READY; implementacja autoryzowana przez właściciela 2026-12-04. Obowiązuje docs/84-implementation-start.md i tasks/DEV-01.md. Nie rozwiązuj niejasności reguł biznesowych samodzielnie. Rejestruj GAP. Nie używaj historycznych specyfikacji sprzecznych z Home (30–35). Zachowaj historię decyzji i testów.
 
 ## Niezmienne zasady
 - Całkowite grosze, bezpieczna arytmetyka, podwójny zapis, niezmienna księga i korekty przez odwrócenie. DEC111/534: pełna zgodność wartości puli i każdego koloru względem zatwierdzonej ewidencji netto sesji, w tym zweryfikowanych ruchów recovery; zero tolerancji, brak bypass.
@@ -11,9 +11,7 @@ Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty 
 - 30 nadrzędnych scenariuszy wg DEC-566, z zachowaniem historii katalogu i 735 dowodów modelowych. Zachować niezależne oracle, fixtures, fault injection, regresje v4, testy rzeczywiste na docelowym urządzeniu, minimum 95% linii krytycznych domen wg decyzji, wszystkie krytyczne gałęzie, zero Critical/High i niezależny audyt przed PROD. Nie deklaruj niewykonanych testów jako zaliczone. Nie zmieniaj GOLDEN bez zatwierdzenia.
 
 ## Kolejność
-Pozostałe przygotowanie określa tasks/ARCH-SIMPLIFY-05C.md. Przed G1 rozstrzygnąć krytyczne reguły, spójne kontrakty, matematykę, atomowość, idempotencję i recovery oraz przygotować plan. Wymagana osobna zgoda na implementację. PROD wymaga G2, rzeczywistych dowodów i osobnej zgody właściciela. Inne platformy obejmować wsparciem po ich weryfikacji.
-
-## Zatwierdzony wyjątek FINAL-05 (2026-12-02)
-Właściciel zezwolił wyłącznie na implementację narzędzi walidacyjnych specyfikacji, niezależnych modeli testowych, formalnych schematów, testów i CI. Historyczny zakres określa [zadanie FINAL-05](tasks/FINAL-05-FORMAL-VALIDATION.md). Bieżące przygotowanie wykonuj zgodnie z [ARCH-SIMPLIFY-05C](tasks/ARCH-SIMPLIFY-05C.md) i DEC-566–572. Kod walidacyjny oddziel od aplikacji; nie implementuj produkcyjnego UI, silnika, solvera ani warstwy danych. G1 BLOCKED pozostaje bez zmian. Pracuj na osobnej gałęzi i przygotuj PR bez automatycznego merge. Nie zamykaj GAP bez dowodów.
+2026-12-04: właściciel zatwierdził raport G1-FINAL-CLOSE, ograniczenia CR04 i EMERGENCY, G1 READY oraz odrębnie zezwolił na implementację. G2 NOT EVALUATED; publikacja PROD nieautoryzowana. GAP-001–014, B06 i FINAL-05 pozostają OPEN, R1.4E PAUSED. Historyczne statusy BLOCKED nie są bieżącą bramą.
+Realizuj pakiety DEV kolejno, z osobnymi odbiorami i PR bez automatycznego merge. Nie rozszerzaj zakresu. Przy krytycznej sprzeczności zatrzymaj dotknięty pakiet i zgłoś GAP. Nie zamykaj GAP bez dowodów. Historyczny wyjątek FINAL-05 dotyczył wyłącznie walidacji; nie ogranicza obecnej zgody na aplikację. Zachowaj narzędzia walidacyjne oddzielnie od aplikacji.
 
 ARCH-SIMPLIFY-03: obowiązują [30](docs/30-home-backup-and-restore.md) i [77](docs/77-arch-simplify-03.md). Nierozliczone intenty odzyskuj lokalnie. Zakaz nowego finansowania bez wcześniejszego trwałego intentu. R1.4E PAUSED.
