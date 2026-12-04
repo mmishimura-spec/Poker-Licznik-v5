@@ -23,3 +23,9 @@ Ryzyko: błąd operatora po FINAL może pozostawić blokadę bez legalnej napraw
 ## Aktywna delta
 
 Szczegóły wiążące dla zapisów, odczytów, odmów i generatora zawiera [86](86-dec-578-active-contract.md). S08, S14, S21, S24 i S25 stosują nakładkę DEC-578 w [katalogu 35](35-home-active-tests.json). Wcześniejsze kształty i wyniki pozostają dostępne jako dowody historyczne.
+
+
+## Domknięcie 01
+
+Potwierdzenie właściciela 2026-12-04 (DEC-555 / DEC-578 B): brak rzeczywistych danych użytkowych v5 wymagających zachowania; dane testowe można odtworzyć. Brama zgodności danych dla projektowania nowego schematu zostaje rozstrzygnięta na podstawie deklaracji właściciela, nie niezależnej inspekcji urządzeń. Nie wymaga się migracji starych wariantów korekt ani adapterów zgodności. Nie upoważnia to do automatycznego kasowania baz, resetowania danych, ignorowania nieznanych formatów ani zmiany kodu lub schematu w etapie 01. Zachować historyczne artefakty i odmowę nieobsługiwanych danych. Odtwarzanie fixtures wyłącznie w izolowanym TEST.
+Obowiązuje tasks/DEV-04-SIMPLIFY-01-CLOSE.md. Pozostałe 841 pozycji wymagają rozstrzygnięcia semantycznego, nie automatycznego PASS.
