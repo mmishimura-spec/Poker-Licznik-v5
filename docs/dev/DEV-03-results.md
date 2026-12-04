@@ -17,7 +17,7 @@ Bazą `codex/dev-03` jest `main` po scaleniu PR #3, `3a39c586a90e0cf263c3eb90ed8
 | Scenariusz | Wynik | Dowód |
 |---|---|---|
 | F01 | PASS | Maksymalne bezpieczne grosze i przepełnienie o 1, ułamek, NaN, nieskończoność, nielegalny znak, przekroczenie zapasu i granica 100 000 szt. na kolor. |
-| F02 | PASS | Ręczny bilans 5000 gr = 4000 gr rezerwy + 1000 gr puli. Odmowa różnicy 1 gr, ujemnej rezerwy i niezerowej puli zamkniętej. Osobny wynik kontroli fizycznej gotówki; techniczne equity zeruje się przy otwarciu. |
+| F02 | PASS | Ręczny bilans 5000 gr = 4000 gr rezerwy + 1000 gr puli. Odmowa różnicy 1 gr, ujemnej rezerwy i niezerowej puli zamkniętej. Osobny wynik kontroli fizycznej gotówki. Techniczne konto otwarcia zeruje się po inicjalizacji. |
 | F03 | PASS | Macierz startu z rezerwy, gotówki i mieszanego źródła. Dla B=700, D=500 i A=1000 rezerwa zużyta to 700, reszta to 200. Odmowa po przekroczeniu limitu lub braku środków. |
 | F04 | PASS | 980 kolejnych kalkulacji rebuy oraz odrębne źródło rezerwowe. Przykład D=2500, A=1500, F=500, E=500 z oddzielną pozycją zwrotu. Odmowa mieszania źródeł rebuy i zwrotu przekraczającego wpłatę. |
 | F05 | PASS | Wypłata, REFUND i KEEP, zamknięcie z terminalnym intentem lub audytem ewidencyjnym, dokładne dojście puli do zera. Odmowa powtórnego zamknięcia, zwrotu bez dowodu i zwrotu przekraczającego D−F. |
