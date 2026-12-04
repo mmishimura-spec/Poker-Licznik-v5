@@ -15,3 +15,5 @@ Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty 
 Realizuj pakiety DEV kolejno, z osobnymi odbiorami i PR bez automatycznego merge. Nie rozszerzaj zakresu. Przy krytycznej sprzeczności zatrzymaj dotknięty pakiet i zgłoś GAP. Nie zamykaj GAP bez dowodów. Historyczny wyjątek FINAL-05 dotyczył wyłącznie walidacji; nie ogranicza obecnej zgody na aplikację. Zachowaj narzędzia walidacyjne oddzielnie od aplikacji.
 
 ARCH-SIMPLIFY-03: obowiązują [30](docs/30-home-backup-and-restore.md) i [77](docs/77-arch-simplify-03.md). Nierozliczone intenty odzyskuj lokalnie. Zakaz nowego finansowania bez wcześniejszego trwałego intentu. R1.4E PAUSED.
+
+DEV-04-FINAL: DEC-575 B i DEC-576 C APPROVED. Obowiązuje tasks/DEV-04-FINAL.md w PR #5; CR08 dodatni zwrot wyłączony, legalne korekty istniejącego finansowania zachowane. Nie rozpoczynać DEV-05 przed odbiorem i merge przez właściciela.

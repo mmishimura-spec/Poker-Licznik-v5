@@ -47,3 +47,10 @@ DEC-542–545 APPROVED. Aktualne kontrakty P1-DATA i doprecyzowania techniczne w
 
 
 **DEC-553 APPROVED (2026-12-02):** [66](66-final-04-approved-funding-reconstruction.md) ma pierwszeństwo w zakresie rekonstrukcji aktywnego finansowania bez intentu. Konflikt decyzji rozstrzygnięty; ścisłe wejście i pełna walidacja nadal OPEN. GAP-001/002/011 OPEN, G1 BLOCKED.
+
+
+## DEV-04-FINAL — obowiązujące doprecyzowanie 2026-12-04
+
+DEC-576: Wariant C. Zachować legalne korekty istniejącego finansowania: REPLACE wartości lub źródła, REMOVE udowodnionego błędnego wpisu, ewidencyjna zmiana CASH netto bez nowego fizycznego przepływu. Wymaga rzeczywistego poprzednika, dowodów FUNDING_CORRECTION, ostatniej zakończonej gry bez późniejszych zależności, zgodności właściciela, kwot, źródła, puli i każdego koloru, nieujemnych sald oraz aktualnych kontroli wg 19/62/64. KEEP zachowuje tożsamość; REPLACE nowe fundingId i lineage; REMOVE zachowuje historię. Odwrócenie i poprawne zapisy oraz ponowne rozliczenie atomowo, CAS, audyt, receipt; fizyczny skutek wyłącznie po trwałym intencie. Nie zmieniać uczestników ani nominałów, nie dopuszczać split/merge, nowego finansowania bez poprzednika, fikcyjnych faktów ani podwójnego odwrócenia. Domknąć brakujące mechanizmy reprezentatywnymi dodatnimi i negatywnymi testami rzeczywistego kodu, bez macierzy kombinatorycznej i nowych modeli. Zachowuje DEC-540/542/543/562/573.
+
+Powyższe bramy mają pierwszeństwo przed wcześniejszymi opisami dodatnich ścieżek w tym dokumencie. Zachować historyczne kształty kontraktów; ich poprawność strukturalna nie upoważnia do wykonania. Nie zmieniać historycznych wyników testów.

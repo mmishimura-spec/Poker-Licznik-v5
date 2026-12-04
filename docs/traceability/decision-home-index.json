@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 574,
+  "count": 576,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -7898,6 +7898,50 @@
         "DEC-548",
         "DEC-556",
         "DEC-563"
+      ]
+    },
+    {
+      "decisionId": "DEC-575",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-REC",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "tasks/DEV-04-FINAL.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S10",
+        "S14"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-551",
+        "DEC-556",
+        "DEC-562",
+        "DEC-573"
+      ]
+    },
+    {
+      "decisionId": "DEC-576",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-GAME",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "tasks/DEV-04-FINAL.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S08",
+        "S11",
+        "S14"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-540",
+        "DEC-542",
+        "DEC-543",
+        "DEC-562",
+        "DEC-573"
       ]
     }
   ]

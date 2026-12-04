@@ -60,3 +60,10 @@ DEC-551–552 APPROVED: [64](64-final-03-approved-cash-and-process-contracts.md)
 
 
 FINAL-05: [67](67-final-05-semantic-close.md) — ścisły projekt wejścia DEC-553, macierz i rachunek parametryczny; pełna walidacja nadal OPEN. G1 BLOCKED.
+
+
+## DEV-04-FINAL — obowiązujące doprecyzowanie 2026-12-04
+
+DEC-575: Wariant B. Przy obecnym kontrakcie dowodowym wyłączyć dodatnią ścieżkę CR08 FOREIGN_CASH_RETURN: brak trwałego jednoznacznego dowodu rzeczywistego właściciela, podstawy i nierozliczenia faktu. Odmowa przed PREPARED i instrukcją fizyczną; zachować MISMATCH, blokadę, historię, księgę i salda. Nie tworzyć fikcyjnego gracza, finansowania, faktu ani receipt sukcesu. Ponowienie, restart i restore nie obchodzą bramy. Zachować rozpoznanie przyczyny, ponowne liczenie i inne niezależnie legalne uzgodnienia; FINAL_RECONCILED tylko po udowodnionej przyczynie i aktualnym pełnym liczeniu z różnicą zero. Nie dodawać dowodu ani struktury. Doprecyzowuje DEC-551/556/562/573.
+
+Powyższe bramy mają pierwszeństwo przed wcześniejszymi opisami dodatnich ścieżek w tym dokumencie. Zachować historyczne kształty kontraktów; ich poprawność strukturalna nie upoważnia do wykonania. Nie zmieniać historycznych wyników testów.
