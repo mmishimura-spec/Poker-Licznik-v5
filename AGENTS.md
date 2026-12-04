@@ -17,3 +17,6 @@ Realizuj pakiety DEV kolejno, z osobnymi odbiorami i PR bez automatycznego merge
 ARCH-SIMPLIFY-03: obowiązują [30](docs/30-home-backup-and-restore.md) i [77](docs/77-arch-simplify-03.md). Nierozliczone intenty odzyskuj lokalnie. Zakaz nowego finansowania bez wcześniejszego trwałego intentu. R1.4E PAUSED.
 
 DEV-04-FINAL: DEC-575 B i DEC-576 C APPROVED. Obowiązuje tasks/DEV-04-FINAL.md w PR #5; CR08 dodatni zwrot wyłączony, legalne korekty istniejącego finansowania zachowane. Nie rozpoczynać DEV-05 przed odbiorem i merge przez właściciela.
+
+
+DEC-577 B APPROVED. DEV-04-FINAL podzielony na A–D; uruchamiać wyłącznie etap wskazany przez właściciela. Zmiana aktywnego schematu REMOVE wyłącznie FINAL-C. PR #5 bez merge, DEV-05 wstrzymany.
