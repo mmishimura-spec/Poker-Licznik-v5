@@ -143,3 +143,25 @@ G01/G11 zachowują podział DEV-04 i odbioru środowiskowego DEV-05/G2. G09 pozo
 Odtworzenie korzysta z poleceń powyżej po podstawieniu SHA `1cca4c952efdd3925d53ccb3fbaff2181c83cadd`. Pełny tryb kontroli CI uruchamia `python tools/spec-validation/validate.py --verify-artifacts`. Źródła prób fizycznych w Chromium to syntetyczne obserwacje operatora. Zapisy, odmowy, rollback, restart i obrazy IndexedDB wykonuje rzeczywisty kod aplikacji.
 
 Pełne wykonanie lokalne na `1cca4c9` dało 735 PASS, 0 FAIL, 0 SKIP i zgodność identyfikatorów z zapisanym przebiegiem. Pełny przebieg GitHub ujawnił zależność testu `test_three_import_entry_points_reject_diagnostics_before_main` od kolejności odczytu katalogu. Asercja po poprawce nadal wymaga dokładnie dwóch oczekiwanych ścieżek oraz zachowuje sprawdzenie każdej odmowy i poprzedniego obrazu. Usunięto wyłącznie warunek kolejności, której system plików nie gwarantuje. [Pierwszy pełny przebieg CI](https://github.com/mmishimura-spec/Poker-Licznik-v5/actions/runs/47392782097)
+
+## DEV-04-FINAL-A — korekta wartości finansowania
+
+Punkt wejścia `8110591`, testowany kod `2ac53b70ee31df963a096ef48764851782e81018`. W checkerze katalogu obowiązuje 577 decyzji. DEC-577 dopisano do jawnie zatwierdzonych przyrostów po G1. Zachowano odrębną historię G1, dotychczasowe asercje i GOLDEN. [Zadanie FINAL-A](../../tasks/DEV-04-FINAL-A.md)
+
+A01–A08 wykorzystują istniejące uprawnienia, CAS, powiązanie stanu szkicu z bieżącą rewizją i hashem, kontrolę późniejszych zależności oraz wspólną partię korekty. Silnik wyprowadza odwrócenia z trwałych wpisów, przelicza rezerwę, kontroluje jej historyczną dostępność i zapisuje pełne ponowne rozliczenie. Typowany dowód FUNDING_CORRECTION wiąże gracza, finansowanie, rewizję, źródło sprawdzone z pierwotnego intentu oraz kwoty i kolory. Korekta zapisów żetonowych przeksięgowuje udokumentowane wydania przy zachowaniu ilości każdego koloru per gracz. Zapis zawiera odwrócenia, nową rewizję, audyt i jeden receipt. Próby na rzeczywistym IndexedDB w Chromium korzystają z syntetycznych potwierdzeń operatora.
+
+| Kryterium | Dowód i granice |
+|---|---|
+| AC-A01 | PASS w wariancie bez zmiany CASH. Przypadek dodatni zmienia wystawione kwoty dokupień 10+30+20 na 10+20+30, zachowując indywidualne sumy kolorów. Przypadek 10+20+20 przy dotychczasowym, udowodnionym rozliczeniu odmawia, ponieważ pozostawia różnicę w puli i kolorze. |
+| AC-A02 | KEEP pozostawia identyczne zdarzenia, w tym dokupienie 10 i obydwa otwarcia. |
+| AC-A03 | Oba REPLACE mają świeże fundingId i wskazują własnych poprzedników w rewizji bazowej. |
+| AC-A04 | Zachowano starą rewizję, wcześniejsze wpisy, ruchy i intenty. |
+| AC-A05 | Niezależny oracle przelicza wszystkie zapisy Wn/Ma, CASH 2300 i rezerwy 1000/1300. |
+| AC-A06 | Zakończona gra ma pulę zero. |
+| AC-A07 | Cztery nowe wpisy ewidencji żetonów odwracają i zastępują pierwotne wydania. Ilość czerwonych wypadkowo jest identyczna, inne kolory zachowują swoje ruchy. |
+| AC-A08 | Brak nowego intentu i instrukcji fizycznej. Ponowienie daje istniejący receipt oraz identyczny obraz. |
+| AC-A09 | Odrzucono brak dowodu, pojedynczą zmianę niezgodną z rozliczeniem i stary CAS. Porównano trwały obraz po każdej odmowie. |
+
+DF-02 i G09 pozostają **PARTIAL**. Jednostronna zmiana wartości wymaga spójnych trwałych dowodów korygowanego rozliczenia i kolorów. Każda korekta zmieniająca CASH netto wymaga FINAL-B. Zmiana źródła i REMOVE zachowują dotychczasowy zakres, a schemat REMOVE pozostaje zgodny z DEC-577. Statusy GAP pozostają w rejestrze projektu. Odtworzenie korzysta z komend DEV-04 powyżej po podstawieniu nowego SHA. Próbę aplikacyjną można wybrać poleceniem `npm run test:storage -- tests/browser/game.spec.ts --grep FINAL-A`.
+
+W czystym archiwum kodu przeszły `npm ci`, typecheck, lint, build TEST/PROD i 186 testów Node. GitHub Actions zaliczył 58/58 testów Chromium, 0 FAIL i 0 SKIP, w tym 57 wcześniejszych przypadków oraz jeden FINAL-A. Pomiar gry wyniósł 92,45% linii i 90,61% gałęzi. Kontrola katalogu zweryfikowała zachowanie historycznych artefaktów. Pełny przebieg formalny zachowuje dotychczasowe 735 identyfikatorów i porównanie wyniku z zapisanym przebiegiem. [Chromium w CI](https://github.com/mmishimura-spec/Poker-Licznik-v5/actions/runs/47405265573) · [Pełna kontrola evidence](https://github.com/mmishimura-spec/Poker-Licznik-v5/actions/runs/47405265418)
