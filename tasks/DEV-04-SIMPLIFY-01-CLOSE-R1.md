@@ -1,0 +1,5 @@
+# CLOSE-R1 — Decyzje i schematy
+
+Obowiązują DEC-578–581 i docs/85–89, AGENTS.md. Wyłącznie analiza i kontrakty: bez zmian kodu biznesowego, aktywnych schematów, generatora Zod, testów wykonawczych i fixtures. Zachować pełne recovery, 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4, 244 dotychczasowe testy aplikacji. Bez nowych modeli formalnych; lekka kontrola katalogu, pełne przebiegi tylko wg istniejącego CI. Aktualizować jedną macierz dec-578-impact.json, uzasadnienia per ID, nie deklarować semanticVerified/GAP bez dowodu. Raport z SHA, licznikami przed/po i blokerami. Zatrzymać się do odbioru właściciela; bez następnego etapu, 02/03, DEV-05 i merge.
+
+Punkt wyjścia 65+11 BLOCKED, przeliczyć po DEC-581. Uzupełnić rejestr i macierz 581 decyzji, checker evidence bez osłabienia. Domknąć indywidualne zależności i dokładną projekcję schematów, status uczestnika, tryb zwrotu, routing, zero puli, recovery, snapshot i receipt. Zweryfikować 369 obecnych definicji oraz docelowe zmiany 56/86. Nie zamykać rzeczywistych blokerów bez dowodu. Raport docs/dev/DEV-04-CLOSE-R1-results.md.
