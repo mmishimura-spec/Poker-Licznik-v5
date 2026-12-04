@@ -244,6 +244,19 @@ export const revisionRules: InternalRules = {
     const replacements = [...fundingChanges.values()].filter((row) => row.action !== 'KEEP');
     if (replacements.length) verify(command.mode === 'RECORD_CORRECTION' && fundingChanges.size === snapshot.fundingEvents.length,
       'Account for every base funding source in a record correction');
+    const priorStock = replacements.length ? context.chips() : undefined;
+    const chipWrites: TableRecord<'chipMovements'>[] = [];
+    const affectedColors = new Map<string, bigint>();
+    const movementIds = new Set<string>();
+    const affectedPlayers = new Set<Revision['snapshot']['participants'][number]['playerId']>();
+    const reversedTransactions = new Set(ledger.reversed);
+    const reversePosting = (id: Revision['id'], playerId: Revision['snapshot']['participants'][number]['playerId'] | null,
+      cashEffectType: 'NONE' | 'RECORD_CORRECTION') => {
+      const previous = ledger.groups.get(id);
+      verify(previous && !reversedTransactions.has(id), 'Correction predecessor is absent or already reversed');
+      reversedTransactions.add(id);
+      post('REVERSAL', reverse(previous), playerId, id, cashEffectType);
+    };
     const resettle = replacements.length || participants.some((row, i) => row.finalValueCents !== snapshot.participants[i]!.finalValueCents);
     if (resettle) {
       const previous = context.data.ledgerTransactions.filter((tx) => tx.sessionId === game.sessionId &&
@@ -252,7 +265,7 @@ export const revisionRules: InternalRules = {
           row.accountId === pool.id && row.signedAmountCents > 0));
       verify(previous.length === 1, 'No unique predecessor settlement');
       const original = previous[0]!;
-      post('REVERSAL', reverse(ledger.groups.get(original.id)!), null, original.id, 'NONE');
+      reversePosting(original.id, null, 'NONE');
     }
     const fundingEvents = snapshot.fundingEvents.map((original): typeof original => {
       const change = fundingChanges.get(original.fundingId);
@@ -260,13 +273,21 @@ export const revisionRules: InternalRules = {
       verify(change.action === 'REPLACE', 'Removing a funded event requires separate proof of its reversal');
       const values = change.values;
       const { cashReceivedCents, cashReturnedCents, cashAddedToReserveCents } = values;
+      const { allocatedCents, reserveUsedCents, issuedChips } = values;
       verify(cashReceivedCents !== null && cashReturnedCents !== null && cashAddedToReserveCents !== null &&
-        values.allocatedCents === original.allocatedCents && values.reserveUsedCents === original.reserveUsedCents &&
-        cashAddedToReserveCents === original.cashAddedToReserveCents && values.playerId === original.playerId &&
-        values.type === original.type && same(values.issuedChips, original.issuedChips) &&
-        cashReceivedCents !== original.cashReceivedCents &&
-        exact(cashReceivedCents) - exact(cashReturnedCents) === exact(original.cashReceivedCents) - exact(original.cashReturnedCents),
-      'Record correction must preserve the evidenced chip, reserve and net cash effects');
+        allocatedCents && reserveUsedCents !== null && issuedChips && values.playerId === original.playerId &&
+        values.type === original.type && exact(cashReceivedCents) - exact(cashReturnedCents) ===
+          exact(original.cashReceivedCents) - exact(original.cashReturnedCents), 'CASH net changes require reconciliation');
+      const counts = issuedChips.map(({ colorId, quantity }) => {
+        verify(quantity && snapshot.chipSet.colors.some((row) => row.colorId === colorId && row.status === 'ACTIVE'),
+          'Corrected issue requires positive counts in the historical chip set');
+        return { colorId, quantity };
+      });
+      const byColor = unique(counts, ({ colorId }) => colorId);
+      const oldColors = unique(original.issuedChips, ({ colorId }) => colorId);
+      const changedChips = byColor.size !== oldColors.size ||
+        counts.some(({ colorId, quantity }) => oldColors.get(colorId)?.quantity !== quantity);
+      verify(changedChips || cashReceivedCents !== original.cashReceivedCents, 'Unchanged funding must use KEEP');
       const statement = values.evidence[0];
       verify(values.evidence.length === 1 && statement?.kind === 'MANUAL' && statement.statement.scope === 'FUNDING_CORRECTION',
         'A typed attestation of the documented funding correction is required');
@@ -274,56 +295,144 @@ export const revisionRules: InternalRules = {
       verify(proof.gameId === game.id && proof.playerId === original.playerId && proof.baseRevisionId === base.id &&
         proof.previousFundingId === original.fundingId && proof.fundingType === original.type &&
         proof.cashReceivedCents === cashReceivedCents && proof.cashReturnedCents === cashReturnedCents &&
-        proof.cashAddedToReserveCents === cashAddedToReserveCents && proof.allocatedCents === original.allocatedCents &&
-        proof.reserveUsedCents === original.reserveUsedCents && same(proof.issuedChips, original.issuedChips) &&
+        proof.cashAddedToReserveCents === cashAddedToReserveCents && proof.allocatedCents === allocatedCents &&
+        proof.reserveUsedCents === reserveUsedCents && same(proof.issuedChips, counts) &&
         (proof.actualConfirmedAt === null || proof.actualConfirmedAt === original.confirmedAt) &&
         proof.basis.trim().length && proof.confirmedAt <= context.stamp &&
         (original.confirmedAt === null || proof.confirmedAt >= original.confirmedAt),
       'Attestation does not document this exact funding change');
       const source = originalFundingPlan(context, original);
-      const input = { availableReserve: source.reserveBeforeCents, issued: original.allocatedCents,
+      const input = { availableReserve: source.reserveBeforeCents, issued: allocatedCents,
         received: cashReceivedCents, returned: cashReturnedCents };
       const { result, issue, refund } = fund(context.account('CASH', null), context.account('PLAYER_RESERVE', original.playerId),
         pool.id, source.kind === 'BUY_IN' ? { ...input, type: 'OPENING', limit: source.targetCents } :
           { ...input, type: 'REBUY', source: source.source });
-      verify(result.reserve === original.reserveUsedCents && result.excess === cashAddedToReserveCents, 'Corrected funding math differs');
-      for (const id of original.transactionIds) {
-        const previous = ledger.groups.get(id);
-        verify(previous && !ledger.reversed.has(id), 'Funding ledger is missing or already reversed');
-        post('REVERSAL', reverse(previous), original.playerId, id, 'RECORD_CORRECTION');
-      }
+      verify(result.reserve === reserveUsedCents && result.excess === cashAddedToReserveCents, 'Corrected funding math differs');
+      if (changedChips) affectedPlayers.add(original.playerId);
+      for (const id of original.transactionIds) reversePosting(id, original.playerId, 'RECORD_CORRECTION');
       const transactionIds = [post('CORRECTION', issue, original.playerId, null, 'RECORD_CORRECTION')];
       if (refund.length) transactionIds.push(post('CORRECTION', refund, original.playerId, null, 'RECORD_CORRECTION'));
-      return { ...original, fundingId: uuid(), cashReceivedCents, cashReturnedCents, transactionIds,
+      const fundingId = uuid();
+      const resolvedMovementIds = changedChips ? [] : original.movementIds;
+      if (changedChips) {
+        const append = (fields: Omit<TableRecord<'chipMovements'>, 'id' | 'movementKey' | 'businessRevision' | 'sequenceInCommit'>) => {
+          const id = uuid();
+          chipWrites.push({ ...fields, id, movementKey: id, businessRevision: nextRevision(context.root.businessRevision),
+            sequenceInCommit: chipWrites.length });
+          return id;
+        };
+        for (const id of original.movementIds) {
+          const move = context.data.chipMovements.find((row) => row.id === id);
+          verify(move && !priorStock?.reversed.has(id) && !movementIds.has(id) &&
+            move.sessionId === game.sessionId && move.playerId === original.playerId &&
+            move.chipSetVersionId === snapshot.chipSet.chipSetVersionId &&
+            move.type === (original.type === 'OPENING' ? 'INITIAL_DEAL' : 'REBUY_ISSUE'),
+          'Correction requires an unreversed issue attributable to its predecessor');
+          movementIds.add(id);
+          add(affectedColors, original.playerId + ':' + move.chipColorId, -exact(move.quantity));
+          append({ ...move, type: 'REVERSAL', source: 'IN_GAME', destination: 'AVAILABLE', reversalOf: id, reversalKey: id,
+            transactionId: null, operationIntentId: null, operationId: batch, reason: command.reason, createdAt: context.stamp });
+        }
+        for (const { colorId, quantity } of counts) {
+          const color = snapshot.chipSet.colors.find((row) => row.colorId === colorId)!;
+          add(affectedColors, original.playerId + ':' + colorId, exact(quantity));
+          resolvedMovementIds.push(append({ type: original.type === 'OPENING' ? 'INITIAL_DEAL' : 'REBUY_ISSUE',
+            chipSetVersionId: snapshot.chipSet.chipSetVersionId, chipColorId: colorId, denominationCents: color.denominationCents,
+            playerId: original.playerId, sessionId: game.sessionId, source: 'AVAILABLE', destination: 'IN_GAME', quantity,
+            transactionId: transactionIds[0]!, operationIntentId: null, operationId: batch, reversalOf: null,
+            reason: command.reason, createdAt: context.stamp }));
+        }
+      }
+      return { ...original, fundingId, allocatedCents, reserveUsedCents, cashAddedToReserveCents, issuedChips: counts,
+        cashReceivedCents, cashReturnedCents, transactionIds, movementIds: resolvedMovementIds,
         provenance: { kind: 'CORRECTED', previousRevisionId: base.id, previousFundingId: original.fundingId,
           correctionBatchId: batch, physicalIntentId: null, evidence: values.evidence } };
     });
+    verify([...affectedColors.values()].every((quantity) => quantity === 0n),
+      'Corrected issues must preserve the evidenced total of each color per player');
+    if (affectedPlayers.size) {
+      freshCash(context, game.sessionId);
+      for (const playerId of affectedPlayers) {
+        const reserve = context.account('PLAYER_RESERVE', playerId);
+        const byCommit = new Map<number, bigint>();
+        for (const event of fundingEvents.filter((row) => row.playerId === playerId)) {
+          const intent = context.data.operationIntents.find(({ id }) => id === event.operationIntentId);
+          const retained = intent?.terminalFundingEvents.find((row) => row.type === event.type && row.playerId === playerId);
+          const first = context.data.ledgerTransactions.find((row) => row.id === retained?.transactionIds[0]);
+          verify(retained && first && exact(event.cashReceivedCents) - exact(event.cashReturnedCents) ===
+            exact(retained.cashReceivedCents) - exact(retained.cashReturnedCents),
+          'Historical reserve reconstruction needs the original issue and unchanged cash net');
+          add(byCommit, first.businessRevision, exact(event.cashAddedToReserveCents) - exact(event.reserveUsedCents) -
+            exact(retained.cashAddedToReserveCents) + exact(retained.reserveUsedCents));
+        }
+        for (const tx of context.data.ledgerTransactions) {
+          for (const line of ledger.groups.get(tx.id) ?? []) {
+            if (line.accountId === reserve) add(byCommit, tx.businessRevision, -BigInt(line.signedAmountCents));
+          }
+        }
+        let balance = 0n;
+        for (const [, delta] of [...byCommit].sort(([left], [right]) => left - right)) {
+          balance += delta;
+          verify(balance >= 0n, 'Corrected issue would overdraw the historical reserve');
+        }
+      }
+    }
+    const correctedParticipants = replacements.length ? participants.map((row) => {
+      const events = fundingEvents.filter((event) => event.playerId === row.playerId);
+      const opening = events.filter(({ type }) => type === 'OPENING');
+      const rebuys = events.filter(({ type }) => type === 'REBUY');
+      verify(opening.length === 1, 'Correction requires one existing opening per player');
+      const entry = opening[0]!;
+      const rebuyContributionCents = persisted(rebuys.reduce((sum, event) => sum + exact(event.allocatedCents), 0n));
+      const totalContributionCents = persisted(exact(entry.allocatedCents) + exact(rebuyContributionCents));
+      return { ...row, openingContributionCents: entry.allocatedCents, openingCashReceivedCents: entry.cashReceivedCents,
+        openingCarryCents: entry.reserveUsedCents, rebuyContributionCents, rebuyCount: rebuys.length, totalContributionCents,
+        netResultCents: persisted(exact(row.finalValueCents) - exact(totalContributionCents), Number.MIN_SAFE_INTEGER) };
+    }) : participants;
+    const openingContributionCents = persisted(correctedParticipants.reduce((sum, row) => sum + exact(row.openingContributionCents), 0n));
+    const rebuyContributionCents = persisted(correctedParticipants.reduce((sum, row) => sum + exact(row.rebuyContributionCents), 0n));
+    verify(exact(openingContributionCents) + exact(rebuyContributionCents) === exact(snapshot.totals.finalValueCents),
+      'Corrected funding must cover the evidenced settlement');
+    // Keep ordinary issue checks nonnegative while projecting the atomic, net-zero correction.
+    chipWrites.sort((left, right) => Number(left.type === 'REVERSAL') - Number(right.type === 'REVERSAL'));
+    chipWrites.forEach((row, sequenceInCommit) => { row.sequenceInCommit = sequenceInCommit; });
+    const allMovements = [...context.data.chipMovements, ...chipWrites];
+    if (chipWrites.length) {
+      const projectedChips = projectChips(context.data.chipSets, allMovements, context.data.operationIntents);
+      verify(snapshot.chipSet.colors.every(({ colorId }) => projectedChips.sessionCount(game.sessionId, colorId) === 0),
+        'Corrected closed game still has chips in play');
+    }
     if (resettle) {
-      post('CORRECTION', settle(pool.id, snapshot.totals.finalValueCents, participants.map((row) => ({
+      post('CORRECTION', settle(pool.id, snapshot.totals.finalValueCents, correctedParticipants.map((row) => ({
         accountId: context.account('PLAYER_RESERVE', row.playerId), cents: row.finalValueCents }))), null, null, 'NONE');
     }
     const projected = validateLedger({ accounts: context.data.accounts, playerIds: new Set(context.data.players.map((row) => row.id)),
       liveSessions: new Set(), transactions: [...context.data.ledgerTransactions, ...txs], entries: [...context.data.ledgerEntries, ...entries] });
     verify(projected.cash === ledger.cash, 'Record correction cannot simulate new cash');
     const transactionIds = txs.map((row) => row.id);
-    const next = { ...snapshot, gameDate, participants, fundingEvents, ledgerTransactionIds: [...snapshot.ledgerTransactionIds, ...transactionIds] };
+    const chipMovementIds = chipWrites.map(({ id }) => id);
+    const next = { ...snapshot, gameDate, participants: correctedParticipants, fundingEvents,
+      totals: { ...snapshot.totals, openingContributionCents, rebuyContributionCents },
+      chipMovementIds: [...snapshot.chipMovementIds, ...chipMovementIds],
+      ledgerTransactionIds: [...snapshot.ledgerTransactionIds, ...transactionIds] };
     const revision: Revision = { ...base, id: revisionId, revisionNumber: nextRevision(base.revisionNumber), previousRevisionId: base.id,
       revisionType: 'CORRECTION', correctionBatchId: batch, reason: command.reason, snapshot: next,
       snapshotHash: await snapshotHash(next), createdAt: context.stamp };
-    if (replacements.length) validateFunding(projected, [...context.data.ledgerTransactions, ...txs], context.data.chipMovements,
+    if (replacements.length) validateFunding(projected, [...context.data.ledgerTransactions, ...txs], allMovements,
       context.data.operationIntents, [...context.data.gameRevisions, revision], context.data.auditEvents);
     const mutations: Mutation[] = [{ table: 'gameRevisions', mode: 'add', record: revision },
       { table: 'games', mode: 'replace', record: { ...game, gameDate, currentRevisionId: revision.id, revisionNumber: revision.revisionNumber } },
       { table: 'gameDrafts', mode: 'delete', key: game.id },
       ...txs.map((record) => ({ table: 'ledgerTransactions' as const, mode: 'add' as const, record })),
-      ...entries.map((record) => ({ table: 'ledgerEntries' as const, mode: 'add' as const, record }))];
+      ...entries.map((record) => ({ table: 'ledgerEntries' as const, mode: 'add' as const, record })),
+      ...chipWrites.map((record) => ({ table: 'chipMovements' as const, mode: 'add' as const, record }))];
     return { mutations, rootPatch: { activeDraftId: null }, phase: 'FINAL', ...(txs.length && { capacityRecords: [] }),
       audit: context.audit({ action: 'CORRECTION_COMMITTED', gameId: game.id, previousRevision: revisionRef(base),
         newRevision: revisionRef(revision), mode: command.mode, correctionBatchId: batch, reason: command.reason,
         ledger: { transactionIds, balanceChanges: [...projected.balances].flatMap(([accountId, afterCents]) => {
           const beforeCents = ledger.balances.get(accountId)!;
           return beforeCents === afterCents ? [] : [{ accountId, beforeCents, afterCents }];
-        }) }, chips: { movementIds: [], quantityChanges: [] } }) };
+        }) }, chips: { movementIds: chipMovementIds, quantityChanges: [] } }) };
   }, { receiptActions: ['INTENT_PREPARED'] }),
   HISTORICAL_GAME_VERIFY: gameRule('B', standard('HISTORICAL_GAME_VERIFIED'), async (context) => {
     context.requireStatus('READY', 'COMPLETED');

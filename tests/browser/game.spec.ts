@@ -924,3 +924,119 @@ test('G09 corrects evidenced gross funding and refuses correction after a depend
   expect(result.refusedAfterCancellation).toEqual({ error: 'VALIDATION_FAILED' });
   expect(result.final).toEqual(result.cancelledBefore);
 });
+
+test('FINAL-A rebooks two evidenced reserve issues with no cash or stock change', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    await dev.setup();
+    const roster = await dev.start();
+    for (const requestedCents of [10, 30, 20]) {
+      const allocation = await dev.allocation('REBUY', ids.bob, requestedCents, requestedCents);
+      await dev.doCommand({ type: 'REBUY', sessionId: ids.session, source: 'RESERVE', requestedCents, allocation,
+        participantId: roster.find((row) => row.playerId === ids.bob)!.id });
+      await dev.commitFull();
+    }
+    await dev.doCommand({ type: 'COUNTING_START', sessionId: ids.session });
+    await dev.inventory(ids.session, 212, 100);
+    await dev.doCommand({ type: 'GAME_SETTLEMENT', sessionId: ids.session,
+      counts: roster.map(({ id: participantId, playerId }) => ({ participantId, counts: [
+        { colorId: ids.red, quantity: playerId === ids.bob ? 112 : 100 }, { colorId: ids.blue, quantity: 50 }] })) });
+    await dev.commitFull();
+    await dev.cashControl('AFTER_GAME', 2300, ids.session);
+    const before = await dev.image();
+    const base = before.gameRevisions![0] as { id: string; snapshot: { fundingEvents: {
+      fundingId: string; playerId: string; type: string; allocatedCents: number; movementIds: string[];
+    }[] } };
+    const mode = 'RECORD_CORRECTION';
+    const reason = 'Korekta dwóch udokumentowanych wydań z rezerwy';
+    await dev.doCommand({ type: 'CORRECTION_START', gameId: ids.game, baseRevisionId: base.id, mode, reason });
+    const draft = ((await dev.image()).gameDrafts![0] as { payload: object }).payload;
+    const funding = base.snapshot.fundingEvents.map((original) => {
+      const previousFundingId = original.fundingId;
+      if (original.type !== 'REBUY' || original.allocatedCents === 10) return { action: 'KEEP', previousFundingId };
+      const allocatedCents = original.allocatedCents === 30 ? 20 : 30;
+      const amounts = { allocatedCents, reserveUsedCents: allocatedCents, cashReceivedCents: 0, cashReturnedCents: 0,
+        cashAddedToReserveCents: 0, issuedChips: [{ colorId: ids.red, quantity: allocatedCents / 5 }] };
+      return { action: 'REPLACE', previousFundingId, values: { ...amounts, playerId: ids.bob, type: 'REBUY',
+        evidence: [{ kind: 'MANUAL', statement: { ...amounts, scope: 'FUNDING_CORRECTION', gameId: ids.game,
+          baseRevisionId: base.id, previousFundingId, playerId: ids.bob, fundingType: 'REBUY',
+          confirmedAt: new Date().toISOString(), actualConfirmedAt: null, confirmedByOperator: true,
+          basis: 'Pokwitowanie wydania przypisane do tego dokupienia' } }] } };
+    });
+    const edit = async (rows: typeof funding) => {
+      const proposal = { gameDate: null, participants: [], funding: rows };
+      await dev.doCommand({ type: 'DRAFT_SAVE_CORRECTION', gameId: ids.game, draft: { ...draft, proposal } });
+      return dev.prepare({ type: 'CORRECTION', gameId: ids.game, baseRevisionId: base.id, mode, reason, proposal });
+    };
+    const missing = await edit(funding.map((row) => row.values ? { ...row, values: { ...row.values, evidence: [] } } : row));
+    const beforeRefusal = await dev.image();
+    const refusal = await dev.execute(missing);
+    const afterRefusal = await dev.image();
+    const single = await edit(funding.map((row) => row.values?.allocatedCents === 30
+      ? { action: 'KEEP', previousFundingId: row.previousFundingId } : row));
+    const singleBefore = await dev.image();
+    const singleRefusal = await dev.execute(single);
+    const singleAfter = await dev.image();
+    const stale = await edit(funding);
+    await dev.doCommand({ type: 'DRAFT_SAVE_CORRECTION', gameId: ids.game,
+      draft: { ...draft, reason: 'Inna wersja szkicu', proposal: { gameDate: null, participants: [], funding } } });
+    const casBefore = await dev.image();
+    const cas = await dev.execute(stale);
+    const casAfter = await dev.image();
+    const request = await edit(funding);
+    const result = await dev.execute(request);
+    const committed = await dev.image();
+    const replay = await dev.execute(request);
+    return { before, base, result, refusal, beforeRefusal, afterRefusal, cas, casBefore, casAfter, committed, replay, singleBefore, singleRefusal, singleAfter,
+      after: await dev.image(), ids };
+  });
+  expect(result.refusal).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.afterRefusal).toEqual(result.beforeRefusal);
+  expect(result.singleRefusal).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.singleAfter).toEqual(result.singleBefore);
+  expect(result.cas).toEqual({ error: 'REVISION_CONFLICT' });
+  expect(result.casAfter).toEqual(result.casBefore);
+  expect(result.result).toMatchObject({ status: 'COMMITTED' });
+  expect(result.result).not.toHaveProperty('instruction');
+  expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
+  expect(result.after).toEqual(result.committed);
+  expect(result.after.operationIntents).toEqual(result.before.operationIntents);
+  const versions = result.after.gameRevisions as (typeof result.base & { revisionNumber: number })[];
+  expect(versions).toContainEqual(result.before.gameRevisions![0]);
+  const current = versions.find(({ revisionNumber }) => revisionNumber === 2)!;
+  for (const original of result.base.snapshot.fundingEvents) {
+    if (original.type !== 'REBUY' || original.allocatedCents === 10) {
+      expect(current.snapshot.fundingEvents).toContainEqual(original);
+      continue;
+    }
+    expect(current.snapshot.fundingEvents).not.toContainEqual(expect.objectContaining({ fundingId: original.fundingId }));
+    expect(current.snapshot.fundingEvents).toContainEqual(expect.objectContaining({
+      allocatedCents: original.allocatedCents === 30 ? 20 : 30,
+      provenance: expect.objectContaining({ kind: 'CORRECTED', previousFundingId: original.fundingId }),
+    }));
+  }
+  const totals = (result.after.accounts as { id: string; type: string; ownerId: string | null }[]).map((account) => ({
+    ...account, cents: (result.after.ledgerEntries as { accountId: string; signedAmountCents: number }[])
+      .filter(({ accountId }) => accountId === account.id).reduce((sum, { signedAmountCents }) => sum + signedAmountCents, 0),
+  }));
+  expect(totals).toEqual(expect.arrayContaining([
+    expect.objectContaining({ type: 'CASH', cents: 2300 }),
+    expect.objectContaining({ type: 'PLAYER_RESERVE', ownerId: result.ids.alice, cents: -1000 }),
+    expect.objectContaining({ type: 'PLAYER_RESERVE', ownerId: result.ids.bob, cents: -1300 }),
+    expect.objectContaining({ type: 'GAME_POOL', cents: 0 }),
+  ]));
+  expect(result.after.ledgerTransactions).toEqual(expect.arrayContaining(result.before.ledgerTransactions!));
+  expect(result.after.ledgerEntries).toEqual(expect.arrayContaining(result.before.ledgerEntries!));
+  expect(result.after.chipMovements).toEqual(expect.arrayContaining(result.before.chipMovements!));
+  const postings = new Map<string, number>();
+  for (const { transactionId, signedAmountCents } of result.after.ledgerEntries as { transactionId: string; signedAmountCents: number }[]) {
+    postings.set(transactionId, (postings.get(transactionId) ?? 0) + signedAmountCents);
+  }
+  expect([...postings.values()].every((amount) => amount === 0)).toBe(true);
+  const changedMoves = (result.after.chipMovements as {
+    id: string; type: string; chipColorId: string; quantity: number; source: string; destination: string;
+  }[]).filter(({ id }) => !(result.before.chipMovements as { id: string }[]).some((row) => row.id === id));
+  expect(changedMoves).toHaveLength(4);
+  expect(changedMoves.every(({ chipColorId }) => chipColorId === result.ids.red)).toBe(true);
+  expect(changedMoves.reduce((sum, { source, quantity }) => sum + (source === 'IN_GAME' ? -quantity : quantity), 0)).toBe(0);
+});
