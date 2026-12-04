@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "package": "DEV-03",
+  "status": "APPROVED",
+  "date": "2026-12-04",
+  "acceptedCommit": "e4a335828d51cdbbda99c754c7209230f59335b9",
+  "nextTask": "tasks/DEV-04.md",
+  "requiresMergePR": 4
+}
