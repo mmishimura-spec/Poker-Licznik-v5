@@ -1,0 +1,196 @@
+import { contractSchemas } from '../../app/contracts';
+import type { CommandEnvelope, Uuid } from '../../app/contracts';
+import { allocationInput } from '../../app/game/allocation';
+import { GameContext, hashDomain, tables } from '../../app/game/context';
+import { gameDispatcher, openGame, signGameCommand } from '../../app/game';
+import { rootToken } from '../../app/storage/internal/guards';
+import { openStores, StorageError, tableNames } from '../../app/storage/internal/schema';
+import type { Stores } from '../../app/storage/internal/schema';
+import { readRoot } from '../../app/storage/internal/state';
+import type { Intent } from '../../app/game/physical';
+
+const id = (number: number) => contractSchemas.U.parse('00000000-0000-4000-8000-' + number.toString(16).padStart(12, '0'));
+const ids = { owner: id(1), alice: id(2), bob: id(3), red: id(4), blue: id(5), game: id(6), session: id(7), family: id(8), set: id(9) };
+const build = { buildId: '4'.repeat(64), version: '5.0.0', environment: 'TEST' as const, minSchemaVersion: 1, maxSchemaVersion: 1 };
+let db: Stores | undefined;
+async function opened() { return db ??= await openStores('TEST'); }
+async function current() {
+  const root = await readRoot(await opened());
+  if (!root) throw new Error('Test requires initialized ROOT');
+  return root;
+}
+
+async function setup() {
+  const api = await openGame('TEST');
+  const stamp = new Date().toISOString();
+  const reserve = await api.reserveInstallation(id(10));
+  const color = (colorId: Uuid, denominationCents: number, displayName: string) => ({
+    colorId, denominationCents, displayName, displayOrder: denominationCents, displayColor: '#112233',
+    lowStockThreshold: { kind: 'COUNT', quantity: 0 }, status: 'ACTIVE', archivedAt: null, createdAt: stamp,
+  });
+  const command = await signGameCommand({ commandId: id(11), commandHash: '0'.repeat(64), contractVersion: 1,
+    idempotencyKey: 'bootstrap', expectedLocalRevision: reserve.revision, issuedAt: stamp, authority: {
+      installationId: reserve.context.installationId, authorityStatus: 'UNASSIGNED', authorityEpoch: 0,
+      databaseId: null, dataGenerationId: null, environment: 'TEST', transferId: null,
+    }, revisions: { expectedBusinessRevision: null, expectedDraftId: null, expectedDraftRevision: null, expectedIntentRevision: null },
+    payload: { type: 'OPENING_BALANCE', cash: { kind: 'TOTAL', totalCents: 2100 },
+      players: [{ displayName: 'Alicja', playerId: ids.alice, reserveCents: 800 }, { displayName: 'Robert', playerId: ids.bob, reserveCents: 1300 }],
+      chipSet: { chipSetId: ids.family, versionId: ids.set, colors: [color(ids.red, 5, 'Czerwony'), color(ids.blue, 10, 'Niebieski')] },
+      inventory: [ids.red, ids.blue].map((colorId) => ({ colorId, available: 300, inGame: 0, disabled: 0, missing: 0 })), historicalGame: null },
+  });
+  const stages = [];
+  try {
+    for (let i = 0; i < 5; i++) stages.push(await api.openingBalance(command, build));
+    await api.lease(ids.owner, 300_000);
+    return stages;
+  } finally { api.close(); }
+}
+
+type Prepared = { expected: ReturnType<typeof rootToken>; command: CommandEnvelope };
+async function prepare(payload: unknown, commandId = contractSchemas.U.parse(crypto.randomUUID())): Promise<Prepared> {
+  const root = await current();
+  const store = await opened();
+  const draft = root.activeDraftId ? await store.main.getStore('gameDrafts').where('draftId').equals(root.activeDraftId).first() : undefined;
+  const intent = root.activeOperationIntentId ? await store.main.getStore('operationIntents').get(root.activeOperationIntentId) : undefined;
+  const expected = rootToken(root);
+  const { installationId, databaseId, dataGenerationId, authorityEpoch, environment, fencingToken } = expected;
+  return { expected, command: await signGameCommand({ commandId, commandHash: '0'.repeat(64), contractVersion: 1,
+    idempotencyKey: commandId, issuedAt: new Date().toISOString(),
+    authority: { installationId, databaseId, dataGenerationId, authorityEpoch, environment, fencingToken },
+    revisions: { expectedBusinessRevision: root.businessRevision, expectedDraftId: draft?.draftId ?? null,
+      expectedDraftRevision: draft?.draftRevision ?? null, expectedIntentRevision: intent?.intentRevision ?? null }, payload }) };
+}
+
+async function execute(input: Prepared, fault?: 'abort' | 'quota' | 'unknown') {
+  const store = await opened();
+  const fail = () => { throw new DOMException('Injected at durable audit boundary', fault === 'quota' ? 'QuotaExceededError' : 'AbortError'); };
+  const estimate = navigator.storage.estimate;
+  if (fault === 'quota' || fault === 'abort') store.main.getStore('auditEvents').hook('creating').subscribe(fail);
+  if (fault === 'unknown') navigator.storage.estimate = async () => ({});
+  try { return await gameDispatcher(store)(input.command, ids.owner, input.expected); }
+  catch (error) { return { error: error instanceof StorageError ? error.code : String(error) }; }
+  finally {
+    if (fault === 'quota' || fault === 'abort') store.main.getStore('auditEvents').hook('creating').unsubscribe(fail);
+    navigator.storage.estimate = estimate;
+  }
+}
+
+async function doCommand(payload: unknown) {
+  const input = await prepare(payload);
+  const result = await execute(input);
+  if ('error' in result && !('status' in result)) throw new Error(JSON.stringify({ payload, result }));
+  return result;
+}
+
+async function image() {
+  const store = await opened();
+  return store.main.transaction('r', store.main.tables, async () =>
+    Object.fromEntries(await Promise.all(tableNames.map(async (table) => [table, await store.main.getStore(table).toArray()]))));
+}
+
+async function cashControl(trigger: 'MANUAL' | 'BEFORE_GAME' | 'AFTER_GAME' | 'CORRECTION', amount: number, sessionId: Uuid | null = null) {
+  const controlId = contractSchemas.U.parse(crypto.randomUUID());
+  await doCommand({ type: 'CASH_CONTROL_START', controlId, sessionId, trigger });
+  await doCommand({ type: 'CASH_COUNT_RECORD', controlId, observationId: crypto.randomUUID(), count: { kind: 'TOTAL', totalCents: amount }, reason: null });
+  return controlId;
+}
+async function inventory(sessionId: Uuid, redIn: number, blueIn: number) {
+  const inventoryId = contractSchemas.U.parse(crypto.randomUUID());
+  await doCommand({ type: 'CHIP_CONTROL_START', inventoryId, sessionId, trigger: 'AFTER_GAME', versionId: ids.set });
+  await doCommand({ type: 'CHIP_COUNT_RECORD', inventoryId, observationId: crypto.randomUUID(), reason: null,
+    counts: [[ids.red, redIn], [ids.blue, blueIn]].map(([colorId, count]) => ({ colorId, available: 300 - Number(count),
+      inGame: count, disabled: 0, missing: 0 })) });
+  return inventoryId;
+}
+
+async function allocation(mode: 'START' | 'REBUY', player: Uuid, target: number, awarded: number) {
+  const store = await opened();
+  const data = Object.fromEntries(await Promise.all(tables.map(async (table) => [table, await store.main.getStore(table).toArray()])));
+  const context = new GameContext({ commandId: id(70) } as never, await current(), data as never, Date.now());
+  const targets = mode === 'START' ? [{ playerId: ids.alice, targetCents: 1000 }, { playerId: ids.bob, targetCents: 1000 }]
+    : [{ playerId: player, targetCents: target }];
+  const input = await allocationInput(context, mode, targets, '5.0.0');
+  const matrix = targets.map((row) => ({ playerId: row.playerId, allocatedCents: mode === 'START' ? row.targetCents : awarded,
+    unallocatedCents: mode === 'START' ? 0 : target - awarded,
+    chips: [{ colorId: ids.red, count: mode === 'START' ? 100 : awarded / 5 }, { colorId: ids.blue, count: mode === 'START' ? 50 : 0 }] }));
+  return { source: 'MANUAL', solverStatus: null, solverVersion: null, allocationId: crypto.randomUUID(),
+    inputHash: input.inputHash, planHash: await hashDomain('ALLOCATION_PLAN', { inputHash: input.inputHash, allocation: matrix }),
+    allocation: matrix, partialAccepted: mode === 'REBUY' && target !== awarded,
+    partialAcceptanceReason: mode === 'REBUY' && target !== awarded ? 'Wydanie częściowe' : null, acceptedAt: new Date().toISOString() };
+}
+
+async function preparation() {
+  await cashControl('BEFORE_GAME', 2100);
+  await doCommand({ type: 'SESSION_CREATE', gameId: ids.game, sessionId: ids.session, gameDate: '2026-12-04' });
+  for (const playerId of [ids.alice, ids.bob]) await doCommand({ type: 'SESSION_PLAYER_ADD', playerId, sessionId: ids.session });
+  const draft = (await (await opened()).main.getStore('gameDrafts').get(ids.game))!;
+  await doCommand({ type: 'DRAFT_SAVE_PREPARATION', sessionId: ids.session, draft: { ...draft.payload,
+    fundingProposals: [{ playerId: ids.alice, proposedCashCents: 200, proposedTargetCents: 1000 },
+      { playerId: ids.bob, proposedCashCents: 0, proposedTargetCents: 1000 }] } });
+  return allocation('START', ids.alice, 1000, 1000);
+}
+async function active() {
+  const root = await current();
+  if (!root.activeOperationIntentId) throw new Error('No active intent');
+  return (await (await opened()).main.getStore('operationIntents').get(root.activeOperationIntentId))!;
+}
+function observation(plan: Intent['plan'], effect: 'FULL' | 'PARTIAL' | 'NONE' | 'UNKNOWN' = 'FULL') {
+  const actual = effect === 'FULL' || effect === 'PARTIAL';
+  const cashMovements = actual ? plan.cashMovements.map((row) => ({ ...row, amountCents: effect === 'PARTIAL' ? Math.floor(row.amountCents / 2) : row.amountCents,
+    kind: 'PLANNED', observationMovementId: crypto.randomUUID(), reason: null })) : [];
+  const sum = (direction: 'CASH_IN' | 'CASH_OUT') => cashMovements.reduce((a, b) => a + (b.direction === direction ? b.amountCents : 0), 0);
+  return { observationId: crypto.randomUUID(), observedAt: new Date().toISOString(), effect, confirmedByOperator: effect !== 'UNKNOWN',
+    cashInCents: effect === 'UNKNOWN' ? null : sum('CASH_IN'), cashOutCents: effect === 'UNKNOWN' ? null : sum('CASH_OUT'),
+    cashMovements: effect === 'UNKNOWN' ? null : cashMovements, chipMovements: effect === 'UNKNOWN' ? null : actual ?
+      plan.chipMovements.map((row) => ({ ...row, kind: 'PLANNED', observationMovementId: crypto.randomUUID(), reason: null })) : [], reason: null };
+}
+async function commitFull() {
+  const intent = await active();
+  await doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: observation(intent.plan) });
+  return doCommand({ type: 'INTENT_COMMIT', intentId: intent.id });
+}
+async function start() {
+  const matrix = await preparation();
+  await doCommand({ type: 'ALLOCATION_ACCEPT', sessionId: ids.session, allocation: matrix });
+  const roster = await (await opened()).main.getStore('gameParticipants').toArray();
+  for (const { id: participantId, playerId } of roster.sort((a, b) => a.position - b.position)) {
+    await doCommand({ type: 'BUY_IN', participantId, sessionId: ids.session, allocation: matrix,
+      cashOfferedCents: playerId === ids.alice ? 200 : 0, targetCents: 1000 });
+    await commitFull();
+  }
+  await doCommand({ type: 'SESSION_START', sessionId: ids.session });
+  return roster;
+}
+async function settled() {
+  const roster = await start();
+  await doCommand({ type: 'COUNTING_START', sessionId: ids.session });
+  await inventory(ids.session, 200, 100);
+  await doCommand({ type: 'GAME_SETTLEMENT', sessionId: ids.session,
+    counts: roster.map(({ id: participantId }) => ({ participantId, counts: [{ colorId: ids.red, quantity: 100 }, { colorId: ids.blue, quantity: 50 }] })) });
+  await commitFull();
+}
+
+async function executePublic(input: Prepared) {
+  const api = await openGame('TEST');
+  try { return await api.dispatch(input.command, ids.owner, input.expected); }
+  finally { api.close(); }
+}
+
+// Test-only seed of a known recording error, preserving the original operator observation.
+async function misbookWithdrawal(intentId: Uuid, incorrectCents: number) {
+  const store = await opened();
+  const intent = await store.main.getStore('operationIntents').get(intentId);
+  if (!intent || intent.committedTransactionIds.length !== 1) throw new Error('Expected one recorded withdrawal');
+  const ledger = store.main.getStore('ledgerEntries');
+  await store.main.transaction('rw', ledger, async () => {
+    const rows = await ledger.where('transactionId').equals(intent.committedTransactionIds[0]!).toArray();
+    await ledger.bulkPut(rows.map((row) => ({ ...row, signedAmountCents: Math.sign(row.signedAmountCents) * incorrectCents })));
+  });
+}
+
+declare global {
+  interface Window { dev04: typeof api }
+}
+const api = { ids, setup, prepare, execute, doCommand, image, current, cashControl, inventory, allocation, active, preparation,
+  observation, commitFull, start, settled, misbookWithdrawal, executePublic };
+window.dev04 = api;

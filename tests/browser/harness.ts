@@ -1,3 +1,4 @@
+import "./game-harness";
 // Served only by the local development server. This file is not a Vite build entry.
 import { contractSchemas } from '../../app/contracts';
 import type { AuditEvent, CommandEnvelope } from '../../app/contracts';

@@ -3,6 +3,7 @@ import type { Environment } from './internal/schema';
 import { inspect } from './internal/transition';
 
 export { StorageError } from './internal/schema';
+export { openGame, signGameCommand } from '../game';
 
 export async function inspectStorage(environment: Environment) {
   const db = await openStores(environment);

@@ -1,0 +1,85 @@
+import { contractSchemas } from '../contracts';
+import type { CommandEnvelope, Uuid } from '../contracts';
+import { rootToken } from '../storage/internal/guards';
+import type { RootToken } from '../storage/internal/guards';
+import { openStores, requireState } from '../storage/internal/schema';
+import type { Environment, Root, Stores } from '../storage/internal/schema';
+import { inspect, reserveInstallation } from '../storage/internal/transition';
+import { commandHash, createInternalWriter, takeLease } from '../storage/internal/writer';
+import { estimateSpace, openingBalance } from './bootstrap';
+import { closureRules } from './closures';
+import { controlRules } from './controls';
+import { operationRules } from './operations';
+import { playerRules } from './players';
+import { commandResult, recoveryAfterWriteFailure } from './result';
+import { recoveryRules } from './recovery';
+import { revisionRules } from './revisions';
+import { sessionRules } from './sessions';
+
+export const gameRules = Object.freeze({ ...playerRules, ...sessionRules, ...controlRules, ...operationRules, ...closureRules,
+  ...recoveryRules, ...revisionRules });
+
+export async function signGameCommand(input: unknown): Promise<CommandEnvelope> {
+  const command = contractSchemas.CommandEnvelopeV1.parse(input);
+  return { ...command, commandHash: await commandHash(command) };
+}
+
+export function gameDispatcher(db: Stores) {
+  const dispatch = createInternalWriter(db, gameRules);
+  return async (command: unknown, owner: Uuid, expected: RootToken) => {
+    const parsed = contractSchemas.CommandEnvelopeV1.parse(command);
+    const availableStorageEstimateBytes = await estimateSpace().catch(() => null);
+    // Staging and recovery have separate space budgets. The writer also checks the actual records against both.
+    const mebibyte = 1024 ** 2;
+    const result = await dispatch({ command: parsed, owner, expected, preflight: { status: 'PASS', context: expected,
+      commandHash: parsed.commandHash, availableStorageEstimateBytes, requiredBytes: 16 * mebibyte,
+      reservedStorageBytes: 16 * mebibyte, largestRecordBytes: 2 * mebibyte, estimatedBackupBytes: 256 * mebibyte } });
+    if (result.status !== 'COMMITTED' || !result.auditEventId) return result;
+    const eventId = result.auditEventId;
+    return db.main.transaction('r', [db.main.getStore('metadata'), db.main.getStore('operationIntents'), db.main.getStore('auditEvents')], async () => {
+      const root = await db.main.getStore('metadata').get('ROOT');
+      const event = await db.main.getStore('auditEvents').get(eventId);
+      if (!root || root.technicalRevision !== result.revisions.technicalRevision || root.lease?.ownerId !== owner ||
+        Date.parse(root.lease.expiresAt) <= Date.now() || !root.activeOperationIntentId ||
+        event?.receipt?.kind !== 'STANDARD' || event.receipt.phase !== 'PREPARED' || event.operationIntentId !== root.activeOperationIntentId) return result;
+      const intent = await db.main.getStore('operationIntents').get(root.activeOperationIntentId);
+      if (!intent) return result;
+      const stepId = event.payload.action === 'RECOVERY_STEP_PREPARED' && event.payload.stepId;
+      const step = stepId ? intent.recoverySteps.find((item) => item.stepId === stepId && item.status === 'PREPARED') : undefined;
+      const plan = event.payload.action === 'INTENT_PREPARED' && intent.status === 'PREPARED' ? intent.plan : step?.plannedEffect;
+      return plan ? { ...result, instruction: { intentId: intent.id, stepId: step?.stepId ?? null, planHash: intent.planHash, plan } } : result;
+    });
+  };
+}
+
+export async function openGame(environment: Environment) {
+  const db = await openStores(environment);
+  const send = gameDispatcher(db);
+  return {
+    inspect: () => inspect(db),
+    reserveInstallation: (installationId: Uuid) => reserveInstallation(db, installationId),
+    openingBalance: (command: unknown, build: Root['activeBuild']) => openingBalance(db, command, build),
+    lease: async (owner: Uuid, durationMs: number) => {
+      const { root } = await inspect(db);
+      requireState(root, 'AUTHORITY_DENIED', 'Opening must finish before taking the writer lease');
+      return takeLease(db, rootToken(root), owner, durationMs);
+    },
+    dispatch: async (input: unknown, owner: Uuid, expected: RootToken) => {
+      const command = contractSchemas.CommandEnvelopeV1.parse(input);
+      try {
+        const raw = await send(command, owner, expected);
+        const response = await commandResult(db, command, raw);
+        return { response, ...('instruction' in raw && { instruction: raw.instruction }) };
+      } catch (error) {
+        return { response: await recoveryAfterWriteFailure(db, command, error) };
+      }
+    },
+    pendingRecovery: async () => {
+      const { root } = await inspect(db);
+      if (!root?.activeOperationIntentId) return null;
+      const record = await db.main.getStore('operationIntents').get(root.activeOperationIntentId);
+      return record ? { intentId: record.id, status: record.status, needsReview: true, intentRevision: record.intentRevision } : null;
+    },
+    close: () => { db.main.close(); db.local.close(); },
+  };
+}

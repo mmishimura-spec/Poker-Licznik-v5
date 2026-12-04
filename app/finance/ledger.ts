@@ -231,7 +231,7 @@ function validatePattern(tx: Transaction, group: readonly Entry[], accounts: Map
       break;
     case 'REVERSAL':
     case 'CORRECTION':
-      valid = tx.correctionBatchId !== null && tx.revisionId !== null && !!tx.reason &&
+      valid = tx.correctionBatchId !== null && (tx.revisionId !== null || tx.sessionId === null) && !!tx.reason &&
         (tx.cashEffectType === 'NONE' || tx.cashEffectType === 'RECORD_CORRECTION' || tx.operationIntentId !== null);
       break;
   }
