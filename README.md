@@ -1,6 +1,10 @@
 # Poker Licznik 5.0 — Home Edition
 Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i podstawowe urządzenie mobilne. TEST i PROD odseparowane, dane PROD wyłącznie lokalnie. Implementacja autoryzowana. G1 READY; G2 NOT EVALUATED.
 
+## Uruchomienie DEV-01
+
+Wymagane są Node z `.node-version` oraz Python 3.12. Zainstaluj zależności przez `npm ci` i uruchom `npm run dev`. Lokalna konfiguracja TEST używa `http://localhost:5173`. Polecenia kontroli, zakres kontraktów i wyniki są w [raporcie DEV-01](docs/dev/DEV-01-results.md).
+
 ## Zacznij tutaj
 - [Bramy G1 i G2](docs/37-home-implementation-readiness.md)
 - [Hierarchia specyfikacji i blokery](docs/36-home-consolidation.md)
