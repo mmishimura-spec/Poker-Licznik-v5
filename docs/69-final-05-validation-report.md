@@ -1,6 +1,8 @@
 # FINAL-05 — raport walidacji specyfikacji
 
-**Aktywna ocena ARCH-SIMPLIFY-05C.** [Raport](81c-arch-simplify-05c-consolidation.md) i [macierz](traceability/arch-simplify-05c-results.json) obejmują precedencję DEC-566–572, ocenę bram i bieżącą regresję z czystego archiwum (735 PASS, 0 FAIL, 0 SKIP). Poniższe wyniki zachowują historyczne zakresy i oczekiwania.
+Bieżącą rekomendację G1 i bramy DEC-573/574 zawiera [G1-FINAL-CLOSE](83-g1-final-close.md). Poniższe wyniki zachowują zakres historyczny i nie zaliczają prób rzeczywistej aplikacji.
+
+**ARCH-SIMPLIFY-05C.** [Raport](81c-arch-simplify-05c-consolidation.md) i [macierz](traceability/arch-simplify-05c-results.json) obejmują precedencję DEC-566–572, ocenę bram i bieżącą regresję z czystego archiwum (735 PASS, 0 FAIL, 0 SKIP). Poniższe wyniki zachowują historyczne zakresy i oczekiwania.
 
 **ARCH-SIMPLIFY-04C.2:** [raport](80b-arch-simplify-04c2.md) i [macierz](traceability/arch-simplify-04c2-results.json). Wyniki R1.4D i wcześniejsze opisane niżej są historyczne w zakresie wycofanych formatów, autoryzacji i rekonstrukcji. R1.4E PAUSED. B06 OPEN.
 

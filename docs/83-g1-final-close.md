@@ -33,14 +33,18 @@ Na poziomie projektu wszystkie 14 pozycji GAP oceniono indywidualnie. Macierz po
 ## Zmiany i walidacja
 
 - Rejestr i indeks zachowują 572 wcześniejsze decyzje oraz dopisują DEC-573/574 z odniesieniami do zakresów i scenariuszy. Dokumenty 19, 30, 31, 58, 60–62, 64 i 77 wiążą dotychczasowe ścieżki z bramami odmowy.
-- Katalog zachowuje bazowe wpisy 05B i wskazuje obowiązujące doprecyzowania sześciu scenariuszy. Schematy zachowują kształty danych historycznych. Poprawna struktura wejścia nie uprawnia do zatwierdzenia. Istniejąca próba CR04 sprawdza księgowanie podstawionego faktu, a próba EMERGENCY dowodzi przejęcia do RECOVERY_PENDING. Wyniki tych prób mają dotychczasowy zakres i nie są dowodem wykonania nowych bram na aplikacji.
+- Katalog zachowuje bazowe wpisy 05B i wskazuje obowiązujące doprecyzowania sześciu scenariuszy. Schematy zachowują dotychczasowe kształty danych, 19 tabel, 55 poleceń i 85 akcji audytowych. Poprawna struktura wejścia nie uprawnia do zatwierdzenia. Istniejąca próba CR04 sprawdza księgowanie podstawionego faktu, a próba EMERGENCY dowodzi przejęcia do RECOVERY_PENDING. Wyniki tych prób mają dotychczasowy zakres i nie są dowodem wykonania nowych bram na aplikacji.
 - `validate.py --check-catalog` sprawdza rejestr i indeks, komplet 14 GAP, bazę 05B, aktualizacje scenariuszy i nienaruszone dowody 05C. Kod modeli, przypadki testowe i ścisły graf schematów zachowano. Regresja jest wymagana przez CI ze względu na zmianę sprawdzania katalogu i dokumentów wejściowych. [Wyniki 05C](traceability/arch-simplify-05c-results.json)
 
-<!-- REGRESSION -->
+**Wynik z czystego archiwum commita `29cd20e068a53b4452a39dfd6103524299ef5653`: 735 PASS, 0 FAIL, 0 SKIP (254,546 s).** Wszystkie 735 identyfikatorów i wynik regresji zgadzają się z zapisanym przebiegiem 05C. Lekka kontrola katalogu, rejestrów i odsyłaczy oraz porównanie wygenerowanego grafu schematów zakończyły się powodzeniem. Próby aplikacji opisane przez S08–S25 pozostają do wykonania w G2.
 
-Polecenia odtworzenia z katalogu repozytorium po pobraniu gałęzi PR #1:
+Odtworzenie z czystego archiwum gałęzi PR #1, z Pythonem 3.12 i Node 24.
 
 ```bash
+git fetch origin codex/final-05-formal-validation
+repro=$(mktemp -d)
+git archive FETCH_HEAD | tar -xf - -C "$repro"
+cd "$repro"
 python tools/spec-validation/validate.py --check-catalog
 python -m pip install -r tools/spec-validation/requirements.txt
 python tools/spec-validation/validate.py --verify-artifacts

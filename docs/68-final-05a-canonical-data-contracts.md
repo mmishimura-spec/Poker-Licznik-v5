@@ -1,5 +1,7 @@
 # 68 — FINAL-05A: normatywny katalog 19 schematów
 
+Bramy DEC-573/574 obowiązują przed zatwierdzeniem zapisu zgodnie z [64](64-final-03-approved-cash-and-process-contracts.md), [31](31-home-device-transfer.md) i [62](62-final-03-atomic-write-and-recovery-contracts.md). Poniższe kształty CR04 i EMERGENCY zachowują dotychczasowe dane i historyczne dowody. Sam ścisły typ nie rozstrzyga dopuszczenia operacji.
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 
 Baza: 37f07027c216a1f228998b09175c38a052b55f7d. Wyłącznie specyfikacja. Katalog konsoliduje zatwierdzone kontrakty; nie ustanawia nowych reguł biznesowych. W razie nierozstrzygniętej sprzeczności obowiązuje decyzja właściciela, a zapis jest blokowany. GAP-001 pozostaje OPEN do pełnej walidacji semantycznej.

@@ -1,5 +1,7 @@
 # ARCH-SIMPLIFY-05B — końcowe uproszczenie walidacji
 
+Zapis bazowy 05B. Obowiązujące doprecyzowania S08, S10, S11, S14, S24 i S25 po DEC-573/574 są w [aktywnym katalogu](35-home-active-tests.json) i [G1-FINAL-CLOSE](83-g1-final-close.md).
+
 HEAD PR #1 przed zmianami to `7299f5f600e22e25dfdf42b711fa51ac5d09f4af`, a bieżący `main` to jego przodek `f450589e38cded0d6207e018f398998b6d8537fc` (0 commitów tylko na `main`, 23 tylko na gałęzi PR). Właściciel zatwierdził **DEC-566–572**. Niniejszy raport określa zakres prac na podstawie tego zatwierdzenia. Po 05B pozostaje jedno zadanie przygotowawcze **ARCH-SIMPLIFY-05C**, zawierające niezbędny zakres wcześniej nazywany 05D i RBV-01–03. [Rejestr decyzji](09-project-decisions.md) · [Ocena ryzyka](81a-arch-simplify-05a-risk-assessment.md) · [Zadanie 05C](../tasks/ARCH-SIMPLIFY-05C.md)
 
 ## Katalog 30 scenariuszy

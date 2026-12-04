@@ -183,7 +183,24 @@
   "validation": {
     "catalog": "python tools/spec-validation/validate.py --check-catalog",
     "regression": "python tools/spec-validation/validate.py --verify-artifacts",
-    "executedRegression": null
+    "executedRegression": {
+      "sourceCommit": "29cd20e068a53b4452a39dfd6103524299ef5653",
+      "method": "git archive",
+      "durationSeconds": 254.546,
+      "baselineCaseCount": 735,
+      "caseIdsSHA256": "05ce58610cd3be51899a29e908165093a4cb5d0d56699ee3e813c40668138474",
+      "command": "python tools/spec-validation/validate.py --verify-artifacts",
+      "failuresOrSkips": {},
+      "matchedCaseCount": 735,
+      "missingIds": [],
+      "newIds": [],
+      "summary": {
+        "FAIL": 0,
+        "PASS": 735,
+        "SKIP": 0
+      }
+    },
+    "catalogStatus": "PASS"
   },
   "otherStatuses": {
     "FINAL-05": "OPEN",
