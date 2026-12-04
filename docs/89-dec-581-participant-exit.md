@@ -9,3 +9,6 @@ Dokładny schemat statusu i trybu zwrotu, projekcja migawki, bramy COUNTING/RETU
 
 ## Odbiór
 Rozszerzyć R01–R06 o częściowy zwrot, wyjście przy 3+, routing przy 2 i ostatnich żetonach, gracza bez żetonów, odmowę ponownego dołączenia, częściowy skutek, restart/receipt, końcowe wyniki wszystkich i restore. Współdzielić U01–05/P01–08, bez nowych modeli. Backup operacyjny po dodatnim zwrocie, standardowy końcowy po settlement. Rzeczywisty restore DEV-05. 
+
+## Wynik CLOSE-R1
+[Projekcja oraz analiza R1](dev/DEV-04-CLOSE-R1-results.md) wiąże EXITED z terminalnym pełnym zwrotem, rozróżnia częściowy skutek od trybu żądania i uzasadnia brak stabilnej aktywnej puli zero przy poprawnym routingu. Dodatniego wyjścia uczestnika bez żetonów nadal nie dopuszcza obecna reguła. W tym przypadku zachować aktywny udział do standardowego rozliczenia albo odrębnej decyzji właściciela.

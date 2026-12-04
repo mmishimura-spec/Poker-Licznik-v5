@@ -23,11 +23,15 @@
     },
     {
       "id": "DEC-003",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zakaz dołączania w IN_PROGRESS i zakaz ponownego udziału EXITED.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "brak dołączania w grze."
+      "subject": "brak dołączania w grze.",
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-004",
@@ -127,11 +131,16 @@
     },
     {
       "id": "DEC-016",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować rozdział TEST/PROD i kryteria wspieranych urządzeń według DEC-569. Wyjście uczestnika nie rozszerza platform.",
+      "norm": "docs/84-implementation-start.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "iPadOS/iOS/Android, komputery tylko TEST."
+      "subject": "iPadOS/iOS/Android, komputery tylko TEST.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/84-implementation-start.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-017",
@@ -143,11 +152,15 @@
     },
     {
       "id": "DEC-018",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Minimum dwóch aktywnych. Pełny zwrot przy dwóch kieruje do settlement.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "minimum 2."
+      "subject": "minimum 2.",
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-019",
@@ -175,11 +188,15 @@
     },
     {
       "id": "DEC-022",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Anulowanie nadal odmawia po dodatnim terminalnym zwrocie.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "anulowanie: zwrot lub kasa."
+      "subject": "anulowanie: zwrot lub kasa.",
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-023",
@@ -279,11 +296,16 @@
     },
     {
       "id": "DEC-035",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować rozdział TEST/PROD i kryteria wspieranych urządzeń według DEC-569. Wyjście uczestnika nie rozszerza platform.",
+      "norm": "docs/84-implementation-start.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "PC/Mac tylko TEST."
+      "subject": "PC/Mac tylko TEST.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/84-implementation-start.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-036",
@@ -367,11 +389,16 @@
     },
     {
       "id": "DEC-046",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Pomiar na urządzeniu i odbiór wydajności pozostają wykonawcze. DEC-581 nie zmienia celu ani warunku G2.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "fizyczne iPadOS/iOS/Android."
+      "subject": "fizyczne iPadOS/iOS/Android.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-047",
@@ -415,11 +442,15 @@
     },
     {
       "id": "DEC-052",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "REBUY z rezerwy tylko dla SELECTED; stan EXITED pozostaje trwały.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Dokupienia z kasy dozwolone podczas gry."
+      "subject": "Dokupienia z kasy dozwolone podczas gry.",
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-053",
@@ -439,11 +470,15 @@
     },
     {
       "id": "DEC-055",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Brak zmiany składu lub nominałów przez korektę. EXITED wynika wyłącznie z legalnego zwrotu.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zakaz zmiany uczestników i nominałów podczas korekty."
+      "subject": "Zakaz zmiany uczestników i nominałów podczas korekty.",
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-056",
@@ -487,11 +522,15 @@
     },
     {
       "id": "DEC-061",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Return-to-play nie reaktywuje EXITED, zachowuje CAS i unieważnienie liczenia.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Powrót z podliczania do gry przed zatwierdzeniem rozliczenia."
+      "subject": "Powrót z podliczania do gry przed zatwierdzeniem rozliczenia.",
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-062",
@@ -592,8 +631,8 @@
     {
       "id": "DEC-074",
       "impact": "RESTRICT",
-      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Kompletność FULL to deklaracja właściciela żetonów. Nie śledzić posiadania.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Bez rejestracji przekazań między graczami wynikających z gry.",
       "criteria": [
@@ -603,6 +642,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -735,11 +778,16 @@
     },
     {
       "id": "DEC-090",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Stosować aktualne DEC-561/563/574 i odrębne tryby. Rewalidować trwałe wyjście, status, generację i uprawnienia, bez odtwarzania zobowiązań.",
+      "norm": "docs/31-home-device-transfer.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Starsza kopia po ostrzeżeniu, zabezpieczeniu bieżących danych i akceptacji."
+      "subject": "Starsza kopia po ostrzeżeniu, zabezpieczeniu bieżących danych i akceptacji.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-091",
@@ -759,11 +807,16 @@
     },
     {
       "id": "DEC-093",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Stosować aktualne DEC-561/563/574 i odrębne tryby. Rewalidować trwałe wyjście, status, generację i uprawnienia, bez odtwarzania zobowiązań.",
+      "norm": "docs/31-home-device-transfer.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Awaryjne odzyskanie z kopii i obowiązkowa kontrola gotówki oraz kasetki."
+      "subject": "Awaryjne odzyskanie z kopii i obowiązkowa kontrola gotówki oraz kasetki.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-094",
@@ -775,11 +828,16 @@
     },
     {
       "id": "DEC-095",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Wersjonowanie, kontrola wartości i zgoda właściciela zachowane. Brak danych użytkowych nie uzasadnia migracji fikcyjnego formatu lub resetu.",
+      "norm": "docs/68-final-05a-canonical-data-contracts.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wersjonowane migracje z walidacją i możliwością odzyskania."
+      "subject": "Wersjonowane migracje z walidacją i możliwością odzyskania.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/68-final-05a-canonical-data-contracts.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-096",
@@ -799,11 +857,16 @@
     },
     {
       "id": "DEC-098",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Pomiar na urządzeniu i odbiór wydajności pozostają wykonawcze. DEC-581 nie zmienia celu ani warunku G2.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Cele RPO/RTO do weryfikacji w testach."
+      "subject": "Cele RPO/RTO do weryfikacji w testach.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-099",
@@ -816,8 +879,8 @@
     {
       "id": "DEC-100",
       "impact": "RESTRICT",
-      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Wyjście atomowe tylko przy trwałym rozliczeniu FULL, przerwany PARTIAL nie kończy udziału.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Rozszerzenie do sześciu statusów, w tym PHYSICAL_CONFIRMED i RESOLVED_PARTIAL.",
       "criteria": [
@@ -827,6 +890,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -920,8 +987,8 @@
     {
       "id": "DEC-111",
       "impact": "RESTRICT",
-      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Ostatnie żetony kierują do pełnego liczenia i dokładnego settlement.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Blokada rozliczenia do pełnego uzgodnienia kolorów.",
       "criteria": [
@@ -931,6 +998,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -1359,19 +1430,29 @@
     },
     {
       "id": "DEC-154",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować limity formatu i preflight, uwzględnić PREPARED, pełny terminalny F i rezerwę recovery wg DEC-568.",
+      "norm": "docs/81b-arch-simplify-05b-validation-simplification.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Limity rozdziału 14 specyfikacji."
+      "subject": "Limity rozdziału 14 specyfikacji.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81b-arch-simplify-05b-validation-simplification.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-155",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Pomiar na urządzeniu i odbiór wydajności pozostają wykonawcze. DEC-581 nie zmienia celu ani warunku G2.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Cele pojemnościowe do testów."
+      "subject": "Cele pojemnościowe do testów.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-156",
@@ -1439,11 +1520,16 @@
     },
     {
       "id": "DEC-162",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-529 zachowuje obowiązkowe Web Locks dla operacji między magazynami, DEC-561 zachowuje autoryzację i RETIRED. Dawny pakiet nie wraca.",
+      "norm": "docs/31-home-device-transfer.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Web Locks oraz transakcyjny mechanizm zastępczy z fencing token."
+      "subject": "Web Locks oraz transakcyjny mechanizm zastępczy z fencing token.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-163",
@@ -1455,11 +1541,16 @@
     },
     {
       "id": "DEC-164",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-529 zachowuje obowiązkowe Web Locks dla operacji między magazynami, DEC-561 zachowuje autoryzację i RETIRED. Dawny pakiet nie wraca.",
+      "norm": "docs/31-home-device-transfer.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Obowiązkowe powiązanie transferu z konkretną instalacją."
+      "subject": "Obowiązkowe powiązanie transferu z konkretną instalacją.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-165",
@@ -1479,11 +1570,16 @@
     },
     {
       "id": "DEC-167",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "DEC-529 zachowuje obowiązkowe Web Locks dla operacji między magazynami, DEC-561 zachowuje autoryzację i RETIRED. Dawny pakiet nie wraca.",
+      "norm": "docs/31-home-device-transfer.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Anulowanie wyłącznie przed trwałym wycofaniem źródła i wydaniem pakietu aktywacyjnego."
+      "subject": "Anulowanie wyłącznie przed trwałym wycofaniem źródła i wydaniem pakietu aktywacyjnego.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-168",
@@ -1527,11 +1623,16 @@
     },
     {
       "id": "DEC-173",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować kanoniczne hashe w ich domenach, bez zastępowania SHA-256 dokładnych bajtów pliku. Hash kroku zachowuje zakres i tożsamość.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "RFC 8785 z regułami domenowymi i SHA-256."
+      "subject": "RFC 8785 z regułami domenowymi i SHA-256.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/87-dec-579-plan-confirmation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-174",
@@ -1543,11 +1644,16 @@
     },
     {
       "id": "DEC-175",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować limity formatu i preflight, uwzględnić PREPARED, pełny terminalny F i rezerwę recovery wg DEC-568.",
+      "norm": "docs/81b-arch-simplify-05b-validation-simplification.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Limity bezpieczeństwa z rozdziału 10, do weryfikacji na urządzeniach."
+      "subject": "Limity bezpieczeństwa z rozdziału 10, do weryfikacji na urządzeniach.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81b-arch-simplify-05b-validation-simplification.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-176",
@@ -1599,11 +1705,16 @@
     },
     {
       "id": "DEC-182",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Wersjonowanie, kontrola wartości i zgoda właściciela zachowane. Brak danych użytkowych nie uzasadnia migracji fikcyjnego formatu lub resetu.",
+      "norm": "docs/68-final-05a-canonical-data-contracts.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Sekwencyjne migracje w transakcji versionchange, obowiązkowy backup i walidacja."
+      "subject": "Sekwencyjne migracje w transakcji versionchange, obowiązkowy backup i walidacja.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/68-final-05a-canonical-data-contracts.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-183",
@@ -1623,27 +1734,42 @@
     },
     {
       "id": "DEC-185",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Pomiar na urządzeniu i odbiór wydajności pozostają wykonawcze. DEC-581 nie zmienia celu ani warunku G2.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Cele wydajnościowe z rozdziału 18, do weryfikacji w testach fizycznych."
+      "subject": "Cele wydajnościowe z rozdziału 18, do weryfikacji w testach fizycznych.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-186",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Katalogi i historyczne dowody zostają. Bieżący odbiór współdzieli 30 scenariuszy, U/P/R i kryteria bezpieczeństwa wg DEC-566/570.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wszystkie 72 TR oraz minimum 95% pokrycia linii modułów."
+      "subject": "Wszystkie 72 TR oraz minimum 95% pokrycia linii modułów.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-187",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Snapshot bieżącej rewizji obejmuje aktywnych i EXITED; indywidualne kwoty i kolory weryfikowane z trwałymi faktami.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Aktualna zatwierdzona migawka rozgrywki, weryfikowana z księgą."
+      "subject": "Aktualna zatwierdzona migawka rozgrywki, weryfikowana z księgą.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-188",
@@ -2159,11 +2285,15 @@
     },
     {
       "id": "DEC-252",
-      "impact": "KEEP",
-      "reason": "Zachowana reguła finansowa lub bezpieczeństwa obowiązuje w legalnej ścieżce i nie nadaje uprawnień do zmiany zakończonych faktów.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "REMOVED w przygotowaniu i EXITED po rozpoczęciu pozostają odrębne.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zachowanie pozycji REMOVED, nowy gracz nowa pozycja."
+      "subject": "Zachowanie pozycji REMOVED, nowy gracz nowa pozycja.",
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-253",
@@ -2255,11 +2385,16 @@
     },
     {
       "id": "DEC-264",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Pełne 19 tabel i aktualna walidacja pliku NONE. Historyczne kształty manifestów nie rozszerzają aktywnego formatu.",
+      "norm": "docs/30-home-backup-and-restore.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Typowany manifest i dokładnie 19 tabel wg 22."
+      "subject": "Typowany manifest i dokładnie 19 tabel wg 22.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/30-home-backup-and-restore.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-265",
@@ -2287,11 +2422,16 @@
     },
     {
       "id": "DEC-268",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Wersjonowanie, kontrola wartości i zgoda właściciela zachowane. Brak danych użytkowych nie uzasadnia migracji fikcyjnego formatu lub resetu.",
+      "norm": "docs/68-final-05a-canonical-data-contracts.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Typowany deskryptor migracji i szczegółowe porównanie integralności."
+      "subject": "Typowany deskryptor migracji i szczegółowe porównanie integralności.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/68-final-05a-canonical-data-contracts.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-269",
@@ -2359,11 +2499,16 @@
     },
     {
       "id": "DEC-277",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować kanoniczne hashe w ich domenach, bez zastępowania SHA-256 dokładnych bajtów pliku. Hash kroku zachowuje zakres i tożsamość.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "RFC8785, reguły domenowe i rozdzielenie domen hashy."
+      "subject": "RFC8785, reguły domenowe i rozdzielenie domen hashy.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/87-dec-579-plan-confirmation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-278",
@@ -2375,19 +2520,29 @@
     },
     {
       "id": "DEC-279",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować limity formatu i preflight, uwzględnić PREPARED, pełny terminalny F i rezerwę recovery wg DEC-568.",
+      "norm": "docs/81b-arch-simplify-05b-validation-simplification.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Proponowane limity i weryfikacja bezpiecznego zakończenia długiej gry."
+      "subject": "Proponowane limity i weryfikacja bezpiecznego zakończenia długiej gry.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81b-arch-simplify-05b-validation-simplification.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-280",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Katalogi i historyczne dowody zostają. Bieżący odbiór współdzieli 30 scenariuszy, U/P/R i kryteria bezpieczeństwa wg DEC-566/570.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "96 NC, 24 NC-I, 95% linii i krytyczne gałęzie."
+      "subject": "96 NC, 24 NC-I, 95% linii i krytyczne gałęzie.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-281",
@@ -2407,11 +2562,16 @@
     },
     {
       "id": "DEC-283",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Zachować syntetyczne fixtures, niezależne oracle i oddzielne profile. R1 nie przepisuje oczekiwań wykonawczych.",
+      "norm": "docs/26-reference-test-fixtures.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Organizacja: tests/fixtures według domen i niezależny tests/oracles."
+      "subject": "Organizacja: tests/fixtures według domen i niezależny tests/oracles.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/26-reference-test-fixtures.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-284",
@@ -2543,27 +2703,42 @@
     },
     {
       "id": "DEC-300",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Zachować syntetyczne fixtures, niezależne oracle i oddzielne profile. R1 nie przepisuje oczekiwań wykonawczych.",
+      "norm": "docs/26-reference-test-fixtures.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Fixtures pozytywne i negatywne V0–V6."
+      "subject": "Fixtures pozytywne i negatywne V0–V6.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/26-reference-test-fixtures.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-301",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować kanoniczne hashe w ich domenach, bez zastępowania SHA-256 dokładnych bajtów pliku. Hash kroku zachowuje zakres i tożsamość.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Niezależne wektory standardowe i domenowe."
+      "subject": "Niezależne wektory standardowe i domenowe.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/87-dec-579-plan-confirmation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-302",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Zachować syntetyczne fixtures, niezależne oracle i oddzielne profile. R1 nie przepisuje oczekiwań wykonawczych.",
+      "norm": "docs/26-reference-test-fixtures.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "SMALL, TYPICAL, LARGE, MAXIMUM i oddzielne profile graniczne."
+      "subject": "SMALL, TYPICAL, LARGE, MAXIMUM i oddzielne profile graniczne.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/26-reference-test-fixtures.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-303",
@@ -2575,11 +2750,16 @@
     },
     {
       "id": "DEC-304",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Zachować syntetyczne fixtures, niezależne oracle i oddzielne profile. R1 nie przepisuje oczekiwań wykonawczych.",
+      "norm": "docs/26-reference-test-fixtures.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Osiem niezależnych oracle OR-FIN–OR-CRYPTO."
+      "subject": "Osiem niezależnych oracle OR-FIN–OR-CRYPTO.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/26-reference-test-fixtures.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-305",
@@ -2599,19 +2779,29 @@
     },
     {
       "id": "DEC-307",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Katalogi i historyczne dowody zostają. Bieżący odbiór współdzieli 30 scenariuszy, U/P/R i kryteria bezpieczeństwa wg DEC-566/570.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Mapowanie do 621 scenariuszy w dokumencie 18."
+      "subject": "Mapowanie do 621 scenariuszy w dokumencie 18.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-308",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Katalogi i historyczne dowody zostają. Bieżący odbiór współdzieli 30 scenariuszy, U/P/R i kryteria bezpieczeństwa wg DEC-566/570.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "100% obowiązkowych fixtures, minimum 95% linii, zero Critical/High, kontrola zmian oczekiwań."
+      "subject": "100% obowiązkowych fixtures, minimum 95% linii, zero Critical/High, kontrola zmian oczekiwań.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-309",
@@ -2735,11 +2925,16 @@
     },
     {
       "id": "DEC-324",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować identyfikowalność, niezależny odbiór i podział G1/G2 zgodnie z DEC-567. DEC-581 nie zamyka GAP.",
+      "norm": "docs/37-home-implementation-readiness.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Dashboard postępu oparty na RTM."
+      "subject": "Dashboard postępu oparty na RTM.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/37-home-implementation-readiness.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-325",
@@ -2759,19 +2954,29 @@
     },
     {
       "id": "DEC-327",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Katalogi i historyczne dowody zostają. Bieżący odbiór współdzieli 30 scenariuszy, U/P/R i kryteria bezpieczeństwa wg DEC-566/570.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "621 scenariuszy bez sztucznego zwiększania liczby."
+      "subject": "621 scenariuszy bez sztucznego zwiększania liczby.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-328",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować identyfikowalność, niezależny odbiór i podział G1/G2 zgodnie z DEC-567. DEC-581 nie zamyka GAP.",
+      "norm": "docs/37-home-implementation-readiness.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zamknięcie wymaganych luk i audyt spójności przed implementacją."
+      "subject": "Zamknięcie wymaganych luk i audyt spójności przed implementacją.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/37-home-implementation-readiness.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-329",
@@ -3167,19 +3372,29 @@
     },
     {
       "id": "DEC-378",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Pełne 19 tabel i aktualna walidacja pliku NONE. Historyczne kształty manifestów nie rozszerzają aktywnego formatu.",
+      "norm": "docs/30-home-backup-and-restore.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Ścisły BackupManifestV1 z niezależnymi wersjami kanonizacji i hashy."
+      "subject": "Ścisły BackupManifestV1 z niezależnymi wersjami kanonizacji i hashy.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/30-home-backup-and-restore.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-379",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Pełne 19 tabel i aktualna walidacja pliku NONE. Historyczne kształty manifestów nie rozszerzają aktywnego formatu.",
+      "norm": "docs/30-home-backup-and-restore.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Minimalny nagłówek zewnętrzny bez danych biznesowych."
+      "subject": "Minimalny nagłówek zewnętrzny bez danych biznesowych.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/30-home-backup-and-restore.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-380",
@@ -3191,19 +3406,29 @@
     },
     {
       "id": "DEC-381",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować kanoniczne hashe w ich domenach, bez zastępowania SHA-256 dokładnych bajtów pliku. Hash kroku zachowuje zakres i tożsamość.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Odrębne funkcje fileChecksum, tableHash, snapshotHash i recoveryStateHash."
+      "subject": "Odrębne funkcje fileChecksum, tableHash, snapshotHash i recoveryStateHash.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/87-dec-579-plan-confirmation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-382",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować kanoniczne hashe w ich domenach, bez zastępowania SHA-256 dokładnych bajtów pliku. Hash kroku zachowuje zakres i tożsamość.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zakres recoveryStateHash według rozdziału 7 etapu 27D."
+      "subject": "Zakres recoveryStateHash według rozdziału 7 etapu 27D.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/87-dec-579-plan-confirmation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-383",
@@ -3255,11 +3480,16 @@
     },
     {
       "id": "DEC-389",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Pełne 19 tabel i aktualna walidacja pliku NONE. Historyczne kształty manifestów nie rozszerzają aktywnego formatu.",
+      "norm": "docs/30-home-backup-and-restore.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wieloetapowa walidacja zgodnie z rozdziałem 10 etapu 27D."
+      "subject": "Wieloetapowa walidacja zgodnie z rozdziałem 10 etapu 27D.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/30-home-backup-and-restore.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-390",
@@ -3271,19 +3501,29 @@
     },
     {
       "id": "DEC-391",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować limity formatu i preflight, uwzględnić PREPARED, pełny terminalny F i rezerwę recovery wg DEC-568.",
+      "norm": "docs/81b-arch-simplify-05b-validation-simplification.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zachowanie zatwierdzonych limitów bez usuwania historii."
+      "subject": "Zachowanie zatwierdzonych limitów bez usuwania historii.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81b-arch-simplify-05b-validation-simplification.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-392",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Katalogi i historyczne dowody zostają. Bieżący odbiór współdzieli 30 scenariuszy, U/P/R i kryteria bezpieczeństwa wg DEC-566/570.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Weryfikacja przez istniejące TR, NC i DR bez zwiększania liczby 621."
+      "subject": "Weryfikacja przez istniejące TR, NC i DR bez zwiększania liczby 621.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-393",
@@ -3391,19 +3631,29 @@
     },
     {
       "id": "DEC-406",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Wersjonowanie, kontrola wartości i zgoda właściciela zachowane. Brak danych użytkowych nie uzasadnia migracji fikcyjnego formatu lub resetu.",
+      "norm": "docs/68-final-05a-canonical-data-contracts.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Niezależne wersje kodu, schematu i kontraktów."
+      "subject": "Niezależne wersje kodu, schematu i kontraktów.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/68-final-05a-canonical-data-contracts.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-407",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Wersjonowanie, kontrola wartości i zgoda właściciela zachowane. Brak danych użytkowych nie uzasadnia migracji fikcyjnego formatu lub resetu.",
+      "norm": "docs/68-final-05a-canonical-data-contracts.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Ścisły MigrationDescriptorV1."
+      "subject": "Ścisły MigrationDescriptorV1.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/68-final-05a-canonical-data-contracts.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-408",
@@ -3415,11 +3665,16 @@
     },
     {
       "id": "DEC-409",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Wersjonowanie, kontrola wartości i zgoda właściciela zachowane. Brak danych użytkowych nie uzasadnia migracji fikcyjnego formatu lub resetu.",
+      "norm": "docs/68-final-05a-canonical-data-contracts.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Ścisły MigrationValidationResultV1."
+      "subject": "Ścisły MigrationValidationResultV1.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/68-final-05a-canonical-data-contracts.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-410",
@@ -3439,11 +3694,16 @@
     },
     {
       "id": "DEC-412",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Katalogi i historyczne dowody zostają. Bieżący odbiór współdzieli 30 scenariuszy, U/P/R i kryteria bezpieczeństwa wg DEC-566/570.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wykorzystanie istniejących TR, NC i MG bez zwiększania liczby 621."
+      "subject": "Wykorzystanie istniejących TR, NC i MG bez zwiększania liczby 621.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-413",
@@ -3631,11 +3891,16 @@
     },
     {
       "id": "DEC-436",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Katalogi i historyczne dowody zostają. Bieżący odbiór współdzieli 30 scenariuszy, U/P/R i kryteria bezpieczeństwa wg DEC-566/570.",
+      "norm": "docs/81c-arch-simplify-05c-consolidation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wykorzystanie istniejących SV, AV, NC i ST bez zwiększania liczby 621."
+      "subject": "Wykorzystanie istniejących SV, AV, NC i ST bez zwiększania liczby 621.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-437",
@@ -3727,19 +3992,29 @@
     },
     {
       "id": "DEC-448",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "HISTORICAL",
+      "reason": "Dawny podział pakietów jest historią. Obecny zatwierdzony zakres to CLOSE-R1, bez uruchamiania następnych etapów.",
+      "norm": "docs/84-implementation-start.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Siedem pakietów 27G bez rozszerzania funkcjonalności i katalogu testów."
+      "subject": "Siedem pakietów 27G bez rozszerzania funkcjonalności i katalogu testów.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/84-implementation-start.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-449",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Zachować model Home, bezpieczeństwo i odbiór osobnych etapów przed kolejnym pakietem.",
+      "norm": "AGENTS.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant B – Domowy bezpieczny: minimalizacja złożoności technicznej przy zachowaniu integralności finansowej, bezpieczeństwa operacyjnego, odporności na awarie i funkcjonalności użytkowych."
+      "subject": "Wariant B – Domowy bezpieczny: minimalizacja złożoności technicznej przy zachowaniu integralności finansowej, bezpieczeństwa operacyjnego, odporności na awarie i funkcjonalności użytkowych.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "AGENTS.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-450",
@@ -3855,11 +4130,16 @@
     },
     {
       "id": "DEC-464",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Stosować aktualne DEC-561/563/574 i odrębne tryby. Rewalidować trwałe wyjście, status, generację i uprawnienia, bez odtwarzania zobowiązań.",
+      "norm": "docs/31-home-device-transfer.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Pięć statusów; zastąpienie ACTIVATION_PENDING przez RECOVERY_PENDING."
+      "subject": "Pięć statusów; zastąpienie ACTIVATION_PENDING przez RECOVERY_PENDING.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-465",
@@ -3911,19 +4191,29 @@
     },
     {
       "id": "DEC-471",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Stosować aktualne DEC-561/563/574 i odrębne tryby. Rewalidować trwałe wyjście, status, generację i uprawnienia, bez odtwarzania zobowiązań.",
+      "norm": "docs/31-home-device-transfer.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Nowa generacja, kontrola fizyczna i wyjaśnienie operacji po backupie."
+      "subject": "Nowa generacja, kontrola fizyczna i wyjaśnienie operacji po backupie.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-472",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Stosować aktualne DEC-561/563/574 i odrębne tryby. Rewalidować trwałe wyjście, status, generację i uprawnienia, bez odtwarzania zobowiązań.",
+      "norm": "docs/31-home-device-transfer.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Minimalna historia transferu bez synchronizacji i potwierdzeń zwrotnych."
+      "subject": "Minimalna historia transferu bez synchronizacji i potwierdzeń zwrotnych.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-473",
@@ -4007,11 +4297,16 @@
     },
     {
       "id": "DEC-483",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować mapowanie historyczne i ścisłe warianty. Docelowo dodatkowa akcja CHIP_REDEMPTION_COMMITTED w FINANCIAL_OPERATION_COMMITTED.",
+      "norm": "docs/38-p1-audit-variants.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zachowanie mapowania wszystkich 92 zdarzeń i konsolidacja testów w 28F."
+      "subject": "Zachowanie mapowania wszystkich 92 zdarzeń i konsolidacja testów w 28F.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/38-p1-audit-variants.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-484",
@@ -4079,11 +4374,16 @@
     },
     {
       "id": "DEC-492",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Wersjonowanie, kontrola wartości i zgoda właściciela zachowane. Brak danych użytkowych nie uzasadnia migracji fikcyjnego formatu lub resetu.",
+      "norm": "docs/68-final-05a-canonical-data-contracts.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Pełna kopia aktualnego schematu, bez fikcyjnej migracji przed pierwszym PROD."
+      "subject": "Pełna kopia aktualnego schematu, bez fikcyjnej migracji przed pierwszym PROD.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/68-final-05a-canonical-data-contracts.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-493",
@@ -4095,19 +4395,29 @@
     },
     {
       "id": "DEC-494",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachować jedno źródło ścisłego grafu, generator Zod i wszystkie poziomy V0–V6; wykonalny graf jest jeszcze bazowy.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Jedno źródło ścisłych kontraktów współdzielonych przez moduły."
+      "subject": "Jedno źródło ścisłych kontraktów współdzielonych przez moduły.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/86-dec-578-active-contract.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-495",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
+      "impact": "KEEP",
+      "reason": "Zachować jedno źródło ścisłego grafu, generator Zod i wszystkie poziomy V0–V6; wykonalny graf jest jeszcze bazowy.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wspólna warstwa walidacji z zachowaniem wszystkich kontroli V0–V6."
+      "subject": "Wspólna warstwa walidacji z zachowaniem wszystkich kontroli V0–V6.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/86-dec-578-active-contract.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-496",
@@ -4135,27 +4445,42 @@
     },
     {
       "id": "DEC-499",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować kanoniczne hashe w ich domenach, bez zastępowania SHA-256 dokładnych bajtów pliku. Hash kroku zachowuje zakres i tożsamość.",
+      "norm": "docs/87-dec-579-plan-confirmation.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zachowanie wyłącznie mechanizmów hashy i wersji wykorzystywanych przez Home Edition."
+      "subject": "Zachowanie wyłącznie mechanizmów hashy i wersji wykorzystywanych przez Home Edition.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/87-dec-579-plan-confirmation.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-500",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Wersjonowanie, kontrola wartości i zgoda właściciela zachowane. Brak danych użytkowych nie uzasadnia migracji fikcyjnego formatu lub resetu.",
+      "norm": "docs/68-final-05a-canonical-data-contracts.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Szczegółowe porównanie danych biznesowych bez nadmiarowych hashy całych baz."
+      "subject": "Szczegółowe porównanie danych biznesowych bez nadmiarowych hashy całych baz.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/68-final-05a-canonical-data-contracts.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-501",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować mapowanie historyczne i ścisłe warianty. Docelowo dodatkowa akcja CHIP_REDEMPTION_COMMITTED w FINANCIAL_OPERATION_COMMITTED.",
+      "norm": "docs/38-p1-audit-variants.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Ścisłe warianty zdarzeń zgodnie z mapowaniem 92 → 24."
+      "subject": "Ścisłe warianty zdarzeń zgodnie z mapowaniem 92 → 24.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/38-p1-audit-variants.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-502",
@@ -4215,11 +4540,16 @@
     },
     {
       "id": "DEC-509",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "HISTORICAL",
+      "reason": "Dawny podział pakietów jest historią. Obecny zatwierdzony zakres to CLOSE-R1, bez uruchamiania następnych etapów.",
+      "norm": "docs/84-implementation-start.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wprowadzenie 12 pakietów HOM01–HOM12."
+      "subject": "Wprowadzenie 12 pakietów HOM01–HOM12.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/84-implementation-start.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-510",
@@ -4231,43 +4561,68 @@
     },
     {
       "id": "DEC-511",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować identyfikowalność, niezależny odbiór i podział G1/G2 zgodnie z DEC-567. DEC-581 nie zamyka GAP.",
+      "norm": "docs/37-home-implementation-readiness.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Pełne mapowanie aktywnych wymagań i testów przed zaliczeniem bramy G1."
+      "subject": "Pełne mapowanie aktywnych wymagań i testów przed zaliczeniem bramy G1.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/37-home-implementation-readiness.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-512",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować identyfikowalność, niezależny odbiór i podział G1/G2 zgodnie z DEC-567. DEC-581 nie zamyka GAP.",
+      "norm": "docs/37-home-implementation-readiness.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Podział 14 luk na siedem blokerów startu, sześć zadań TEST i jedno zadanie hostingowe przed PROD."
+      "subject": "Podział 14 luk na siedem blokerów startu, sześć zadań TEST i jedno zadanie hostingowe przed PROD.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/37-home-implementation-readiness.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-513",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować identyfikowalność, niezależny odbiór i podział G1/G2 zgodnie z DEC-567. DEC-581 nie zamyka GAP.",
+      "norm": "docs/37-home-implementation-readiness.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Zmiana kryteriów gotowości G1 zgodnie z raportem 37, bez obniżania bezpieczeństwa finansowego."
+      "subject": "Zmiana kryteriów gotowości G1 zgodnie z raportem 37, bez obniżania bezpieczeństwa finansowego.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/37-home-implementation-readiness.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-514",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "HISTORICAL",
+      "reason": "Dawny podział pakietów jest historią. Obecny zatwierdzony zakres to CLOSE-R1, bez uruchamiania następnych etapów.",
+      "norm": "docs/84-implementation-start.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Domknięcie projektu w czterech pakietach P1–P4, bez niepotrzebnego rozszerzania specyfikacji."
+      "subject": "Domknięcie projektu w czterech pakietach P1–P4, bez niepotrzebnego rozszerzania specyfikacji.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/84-implementation-start.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-515",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Zachować model Home, bezpieczeństwo i odbiór osobnych etapów przed kolejnym pakietem.",
+      "norm": "AGENTS.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Realizacja przez Codex etapami, z testami i kontrolą każdego pakietu."
+      "subject": "Realizacja przez Codex etapami, z testami i kontrolą każdego pakietu.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "AGENTS.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-516",
@@ -4474,8 +4829,8 @@
     {
       "id": "DEC-534",
       "impact": "RESTRICT",
-      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Wartość i każdy kolor przy liczeniu komplementarnym do dowodów EXITED.",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Doprecyzowanie DEC-111: rozliczenie rozgrywki wymaga jednoczesnej pełnej zgodności wartości finansowej puli oraz ilości żetonów każdego koloru ze stanem ewidencyjnym wynikającym ze wszystkich zatwierdzonych ruchów. Dopuszcza się uwzględnianie rzeczywistych, udokumentowanych i zweryfikowanych ruchów nieplanowanych zgodnie z DEC-532 i DEC-533. Uzgodnienie nie może polegać na modyfikacji pierwotnej historii, fikcyjnych ruchach, automatycznym wyrównywaniu różnic ani zmianie wyników finansowych. Niewyjaśniona rozbieżność wartości lub ilości dowolnego koloru uniemożliwia rozliczenie. Zachowuje się zerową tolerancję, obowiązek inwentaryzacji po wykryciu różnicy oraz zakaz rozliczenia niezweryfikowanego.",
       "criteria": [
@@ -4485,6 +4840,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -4510,11 +4869,16 @@
     },
     {
       "id": "DEC-537",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Stosować aktualne DEC-561/563/574 i odrębne tryby. Rewalidować trwałe wyjście, status, generację i uprawnienia, bez odtwarzania zobowiązań.",
+      "norm": "docs/31-home-device-transfer.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "RESTORE: zatwierdzone dwa rozłączne warianty techniczne STANDARD i TRANSFER istniejącego polecenia. TRANSFER wymaga zgodnego transferId, zweryfikowanego pliku i jawnego potwierdzenia wycofania źródła; oba warianty tworzą nową generację RECOVERY_PENDING, bez automatycznej aktywacji. TRANSFER_ACTIVATE pozostaje osobne po obowiązkowych kontrolach. Bez nowego polecenia ani funkcjonalności."
+      "subject": "RESTORE: zatwierdzone dwa rozłączne warianty techniczne STANDARD i TRANSFER istniejącego polecenia. TRANSFER wymaga zgodnego transferId, zweryfikowanego pliku i jawnego potwierdzenia wycofania źródła; oba warianty tworzą nową generację RECOVERY_PENDING, bez automatycznej aktywacji. TRANSFER_ACTIVATE pozostaje osobne po obowiązkowych kontrolach. Bez nowego polecenia ani funkcjonalności.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-538",
@@ -4616,11 +4980,16 @@
     },
     {
       "id": "DEC-548",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Stosować aktualne DEC-561/563/574 i odrębne tryby. Rewalidować trwałe wyjście, status, generację i uprawnienia, bez odtwarzania zobowiązań.",
+      "norm": "docs/31-home-device-transfer.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Trzy rozłączne warianty istniejącego TRANSFER_ACTIVATE/ACTIVATE: STANDARD po zwykłym RESTORE bez fikcyjnego transferId i potwierdzenia wycofania źródła, TRANSFER z dotychczasowymi wymaganiami planowanego transferu, EMERGENCY z rzeczywistymi potwierdzeniami awaryjnego przejęcia według 31. Wszystkie wymagają aktualnych kontroli gotówki i kolorów, braku niepewności, Web Lock, CAS i dwóch receipt DEC-536. Import FINAL nie oznacza aktywacji; bez nowego polecenia, nazwy akcji ani funkcjonalności."
+      "subject": "Trzy rozłączne warianty istniejącego TRANSFER_ACTIVATE/ACTIVATE: STANDARD po zwykłym RESTORE bez fikcyjnego transferId i potwierdzenia wycofania źródła, TRANSFER z dotychczasowymi wymaganiami planowanego transferu, EMERGENCY z rzeczywistymi potwierdzeniami awaryjnego przejęcia według 31. Wszystkie wymagają aktualnych kontroli gotówki i kolorów, braku niepewności, Web Lock, CAS i dwóch receipt DEC-536. Import FINAL nie oznacza aktywacji; bez nowego polecenia, nazwy akcji ani funkcjonalności.",
+      "r1Evidence": [
+        "docs/09-project-decisions.md",
+        "docs/31-home-device-transfer.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-549",
@@ -4984,7 +5353,7 @@
       "id": "DEC-579",
       "subject": "DEC-579 — wariant B2, APPROVED 2026-12-04. Bezbłędny operator wykonuje instrukcje gotówki, żetonów, właścicieli i źródeł. Jawne potwierdzenie FULL konkretnego trwałego planu, intentu i zakresu (także legalnego kroku recovery) wystarcza bez ponownego wpisywania kwot i kolorów. Silnik wyprowadza szczegółową trwałą obserwację z planu; jest to deklaracja wykonania, nie niezależny pomiar. Zachować szczegółowe obserwacje recovery, FULL/PARTIAL/NONE/UNKNOWN, legalne UNPLANNED, wszystkie statusy i rozliczenia terminalne, kompensacje, zwroty, FundingClosure, rzeczywiste liczenia i zero tolerancji. Zachować PREPARED przed instrukcją, PHYSICAL_CONFIRMED, FINAL, CAS, receipt, idempotencję, Web Locks, fencing, ROOT/LOCAL, pojemność i atomowość. Zakaz automatycznego potwierdzenia, ponowienia fizycznego po restarcie i utożsamiania null z zerem. DEC-578 pozostaje; nie przywracać korekt historycznych. Zmienić wejścia i UI, zachować trwały model obserwacji i dowodów. 19 tabel, 55 poleceń, 85 akcji, 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4; bez nowych modeli formalnych. Doprecyzowuje DEC-532, DEC-533, DEC-535, DEC-539, DEC-542, DEC-556, DEC-558 wyłącznie w zakresie FULL. Wspólny SIMPLIFY-01–03, osobny odbiór etapów, bez merge i DEV-05.",
       "evidence": "docs/09-project-decisions.md",
-      "norm": "docs/87-dec-579-plan-confirmation.md",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "criteria": [
         "P01",
         "P02",
@@ -4995,14 +5364,18 @@
         "P07",
         "P08"
       ],
-      "reason": "Zatwierdzony zakres normatywny. Weryfikacja wykonawcza należy do późniejszego odbioru.",
-      "impact": "KEEP"
+      "reason": "Zachować zakres i hash. FULL potwierdza istniejący plan, nie legalizuje nadmiaru.",
+      "impact": "RESTRICT",
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
     },
     {
       "id": "DEC-580",
       "subject": "DEC-580 — wariant B1, APPROVED 2026-12-04. Dobrowolny zwrot żetonów uczestnika IN_PROGRESS do własnej rezerwy, zgoda i identyfikacja przez operatora, dodatnia wartość wyprowadzona z rzeczywistych ilości i zamrożonych nominałów. Wn GAME_POOL, Ma PLAYER_RESERVE, CASH bez zmian; IN_GAME → AVAILABLE, dokładność każdego koloru, nieujemne salda, Wn=Ma. Bez śledzenia posiadania per gracz, bez przypisania do fundingId, bez limitu liczby zwrotów, dozwolone ponowne dokupienie z rezerwy. Wynik = końcowe żetony + zwroty − wpisowe − dokupienia; suma wyników zero. Zatwierdzony fakt niezmienny DEC-578. Po pierwszym dodatnim terminalnym zwrocie (także częściowym) odmowa GAME_CANCELLATION; standardowe wcześniejsze rozliczenie dozwolone. Nierozliczony intent blokuje; udowodnione zero netto nie blokuje późniejszego anulowania. DEC-579 B2 FULL, pełne recovery PARTIAL/NONE/UNKNOWN, legalne kompensacje, PREPARED przed instrukcją, PHYSICAL_CONFIRMED, FINAL, CAS, receipt, Web Locks, fencing, ROOT/LOCAL, pojemność, atomowość. Jedno nowe polecenie CHIP_REDEMPTION, wariant OperationPayload, ruch CHIP_REDEMPTION_RETURN, akcja CHIP_REDEMPTION_COMMITTED; 19 tabel, bez nowych kont. Trwały fakt wiąże gracza, sesję, intent, ilości, wartość, transakcje i ruchy; projekcje bez podwójnego księgowania. Backup operacyjny AUTO po dodatnim terminalnym zwrocie, chroniona kopia bez zmian, 3+1+2. Zachować 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4, współdzielone R01–R06, bez nowych modeli formalnych. Ograniczony wyjątek od zamrożenia zakresu; wspólny SIMPLIFY-01-CLOSE przed implementacją, odbiór właściciela, bez merge i DEV-05.",
       "evidence": "docs/09-project-decisions.md",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "norm": "docs/89-dec-581-participant-exit.md",
       "criteria": [
         "R01",
         "R02",
@@ -5011,8 +5384,28 @@
         "R05",
         "R06"
       ],
-      "reason": "Zatwierdzony zakres normatywny. Weryfikacja wykonawcza należy do późniejszego odbioru.",
-      "impact": "KEEP"
+      "reason": "Zachować RESERVE_TRANSFER, finansowanie i backup. DEC-581 dodaje routing oraz niezmienny status.",
+      "impact": "RESTRICT",
+      "r1Evidence": [
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ]
+    },
+    {
+      "id": "DEC-581",
+      "impact": "KEEP",
+      "subject": "DEC-581 — APPROVED 2026-12-04. Bez progu 70%. Częściowy zwrot CHIP_REDEMPTION pozostawia uczestnika aktywnego. Pełny zwrot wszystkich własnych żetonów oznacza trwałe zakończenie uczestnictwa, bez ponownego dołączenia ani dokupienia w tej sesji. Przy co najmniej trzech aktywnych uczestnikach indywidualne rozliczenie, przy dwóch aktywnych żądanie pełnego zwrotu kieruje do standardowego GAME_SETTLEMENT przed jakimkolwiek fizycznym zwrotem. Zwrot ostatnich żetonów puli również kieruje do GAME_SETTLEMENT niezależnie od liczby aktywnych. Naturalna utrata żetonów nie kończy uczestnictwa. Zachować historię i wyniki wszystkich uczestników; status zakończenia atomowo z pełnym rozliczeniem, częściowy terminalny skutek przerwanego pełnego zwrotu pozostawia gracza aktywnego. Zachować DEC-578–580, pełne recovery, 19 tabel, docelowo 56 poleceń i 86 akcji, 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4, bez nowych modeli formalnych. Poprzednie propozycje DEC-581 (próg 70% i osobna ścieżka zerowej puli) nie zostały zatwierdzone i nie obowiązują.",
+      "evidence": "docs/09-project-decisions.md",
+      "norm": "docs/89-dec-581-participant-exit.md",
+      "reason": "Zatwierdzony routing i trwałe wyjście przy pełnym zwrocie. Wykonanie późniejsze.",
+      "criteria": [
+        "P02",
+        "P04",
+        "R02",
+        "R03",
+        "R04",
+        "R06"
+      ]
     }
   ],
   "requirements": [
@@ -11140,9 +11533,9 @@
     },
     {
       "id": "AuditEventV1",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Koperta i receipt zachowane. Dodać payload CHIP_REDEMPTION_COMMITTED w FINANCIAL_OPERATION_COMMITTED, towarzyszący bez receipt.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/AuditEventV1",
       "directReferences": [
         "AuditPayload",
@@ -11240,6 +11633,11 @@
         "Text",
         "U",
         "UTC"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/AuditEventV1",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -12404,14 +12802,19 @@
     },
     {
       "id": "BootstrapCommandPayload",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Jednorazowy bootstrap nie może rozpoczynać zwrotu ani wyjścia. Skład typów bootstrap bez zmian.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/BootstrapCommandPayload",
       "directReferences": [
         "Command_EMERGENCY_TAKEOVER",
         "Command_OPENING_BALANCE",
         "Command_RESTORE"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/BootstrapCommandPayload",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -12766,9 +13169,9 @@
     },
     {
       "id": "CommandEnvelopeV1",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Pola koperty bez zmian. OrdinaryCommandPayload z nowym wariantem CHIP_REDEMPTION i istniejącym CAS.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/CommandEnvelopeV1",
       "directReferences": [
         "ActiveCommandAuthority",
@@ -12782,6 +13185,11 @@
         "OrdinaryCommandPayload",
         "U",
         "UTC"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/CommandEnvelopeV1",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -13047,13 +13455,18 @@
     },
     {
       "id": "Command_CHIP_EXCHANGE",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_CHIP_EXCHANGE",
       "directReferences": [
         "ChipCount",
         "U"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_CHIP_EXCHANGE",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -13129,22 +13542,32 @@
     },
     {
       "id": "Command_COUNTING_RETURN_TO_PLAY",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_COUNTING_RETURN_TO_PLAY",
       "directReferences": [
         "U"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_COUNTING_RETURN_TO_PLAY",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
       "id": "Command_COUNTING_START",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_COUNTING_START",
       "directReferences": [
         "U"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_COUNTING_START",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -13160,13 +13583,18 @@
     },
     {
       "id": "Command_DRAFT_SAVE_COUNTING",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_DRAFT_SAVE_COUNTING",
       "directReferences": [
         "CountingDraft",
         "U"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_DRAFT_SAVE_COUNTING",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -13196,8 +13624,8 @@
     {
       "id": "Command_GAME_CANCELLATION",
       "impact": "RESTRICT",
-      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_GAME_CANCELLATION",
       "directReferences": [
         "ChipCount",
@@ -13214,13 +13642,18 @@
         "R04",
         "R05",
         "R06"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_GAME_CANCELLATION",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
       "id": "Command_GAME_SETTLEMENT",
       "impact": "RESTRICT",
-      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_GAME_SETTLEMENT",
       "directReferences": [
         "FinalCount",
@@ -13235,28 +13668,43 @@
         "R04",
         "R05",
         "R06"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_GAME_SETTLEMENT",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
       "id": "Command_HISTORICAL_GAME_RECORD",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Historia otwarcia nie tworzy operacyjnego EXITED ani zwrotu; zachować rozłączność historycznej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_HISTORICAL_GAME_RECORD",
       "directReferences": [
         "HistoricalRecordPayload"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_HISTORICAL_GAME_RECORD",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
       "id": "Command_HISTORICAL_GAME_VERIFY",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Weryfikacja historycznego wyniku zachowuje poprzednie typy dowodów. Nie imputować zwrotu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_HISTORICAL_GAME_VERIFY",
       "directReferences": [
         "EvidenceItemV1",
         "T",
         "U"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_HISTORICAL_GAME_VERIFY",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -13309,9 +13757,9 @@
     },
     {
       "id": "Command_OPENING_BALANCE",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Bilans otwarcia nie ma uczestnika operacyjnej gry ani intentu zwrotu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_OPENING_BALANCE",
       "directReferences": [
         "CashCount",
@@ -13319,6 +13767,11 @@
         "InitialChipSet",
         "InventoryColorCount",
         "OpeningPlayer"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_OPENING_BALANCE",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -13369,14 +13822,19 @@
     },
     {
       "id": "Command_REBUY",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_REBUY",
       "directReferences": [
         "AcceptedAllocationV1",
         "P",
         "U"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_REBUY",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -13470,23 +13928,33 @@
     },
     {
       "id": "Command_SESSION_PLAYER_ADD",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_SESSION_PLAYER_ADD",
       "directReferences": [
         "U"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_SESSION_PLAYER_ADD",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
       "id": "Command_SESSION_PLAYER_REMOVE",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_SESSION_PLAYER_REMOVE",
       "directReferences": [
         "RefundChoice",
         "U"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_SESSION_PLAYER_REMOVE",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -13895,9 +14363,9 @@
     },
     {
       "id": "FundingEvent",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Zwrot to niezależny fakt intentu, bez fundingId i zmiany wartości istniejącego wkładu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/FundingEvent",
       "directReferences": [
         "FundingProvenance",
@@ -13906,6 +14374,11 @@
         "P",
         "U",
         "UTC"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/FundingEvent",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -13954,8 +14427,8 @@
     {
       "id": "GameSnapshotV1",
       "impact": "RESTRICT",
-      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/GameSnapshotV1",
       "directReferences": [
         "ChipSetSnapshot",
@@ -13980,18 +14453,28 @@
         "R04",
         "R05",
         "R06"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/GameSnapshotV1",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
       "id": "GameVerification",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Zachować dotychczasowe źródła i dowody weryfikacji. Status uczestnika i zwrot są w migawce operacyjnej.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/GameVerification",
       "directReferences": [
         "EvidenceItemV1",
         "T",
         "UTC"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/GameVerification",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -14014,14 +14497,19 @@
     },
     {
       "id": "HistoricalBootstrapRequest",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Historia odbierana w bootstrap nie zyskuje pól operacyjnego zwrotu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/HistoricalBootstrapRequest",
       "directReferences": [
         "HistoricalRecordPayload",
         "K",
         "U"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/HistoricalBootstrapRequest",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -14043,13 +14531,18 @@
     },
     {
       "id": "HistoricalRecordPayload",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "KEEP",
+      "reason": "Dawne dane nie dostają domniemanych zer zwrotu ani operacyjnych powiązań z intentem.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/HistoricalRecordPayload",
       "directReferences": [
         "GameSnapshotV1",
         "U"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/HistoricalRecordPayload",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -14065,9 +14558,9 @@
     },
     {
       "id": "HomeSnapshotV1",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Koperta i 19 tabel bez zmian. Walidacja zależnych rekordów sprawdza EXITED, terminalRedemption, właściciela i blokadę anulowania.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/HomeSnapshotV1",
       "directReferences": [
         "N",
@@ -14094,6 +14587,11 @@
         "operationIntents",
         "players",
         "settings"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/HomeSnapshotV1",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -14481,8 +14979,8 @@
     {
       "id": "OperationPayload",
       "impact": "RESTRICT",
-      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/OperationPayload",
       "directReferences": [
         "AcceptedAllocationV1",
@@ -14510,13 +15008,18 @@
         "R04",
         "R05",
         "R06"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/OperationPayload",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
       "id": "OperationType",
       "impact": "RESTRICT",
-      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/OperationType",
       "directReferences": [],
       "criteria": [
@@ -14528,13 +15031,18 @@
         "R04",
         "R05",
         "R06"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/OperationType",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
       "id": "OperationalParticipant",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/OperationalParticipant",
       "directReferences": [
         "ChipCount",
@@ -14544,18 +15052,28 @@
         "Name",
         "S",
         "U"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/OperationalParticipant",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
       "id": "OperationalTotals",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/OperationalTotals",
       "directReferences": [
         "M",
         "N",
         "S"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/OperationalTotals",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -15598,9 +16116,9 @@
     },
     {
       "id": "gameParticipants",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/gameParticipants",
       "directReferences": [
         "N",
@@ -15608,6 +16126,11 @@
         "Null",
         "U",
         "UTC"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/gameParticipants",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -15726,8 +16249,8 @@
     {
       "id": "operationIntents",
       "impact": "RESTRICT",
-      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/operationIntents",
       "directReferences": [
         "FundingClosure",
@@ -15759,6 +16282,11 @@
         "R04",
         "R05",
         "R06"
+      ],
+      "r1Evidence": [
+        "spec/schemas/final-05.schema.json#/$defs/operationIntents",
+        "docs/89-dec-581-participant-exit.md",
+        "docs/dev/DEV-04-CLOSE-R1-results.md"
       ]
     },
     {
@@ -30797,9 +31325,30 @@
       ],
       "reason": "Dokładna dyspozycja symboli i odpowiedzialności w planie CLOSE. Kod i wykonywalne kontrakty pozostają w snapshotcie bazowym.",
       "impact": "RESTRICT"
+    },
+    {
+      "id": "docs/89-dec-581-participant-exit.md",
+      "impact": "RESTRICT",
+      "norm": "docs/89-dec-581-participant-exit.md",
+      "evidence": "docs/89-dec-581-participant-exit.md",
+      "reason": "R1 opisuje docelowe wyjście i routing bez zmiany wykonywalnego grafu."
+    },
+    {
+      "id": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "impact": "RESTRICT",
+      "norm": "docs/89-dec-581-participant-exit.md",
+      "evidence": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "reason": "R1 opisuje docelowe wyjście i routing bez zmiany wykonywalnego grafu."
+    },
+    {
+      "id": "tasks/DEV-04-SIMPLIFY-01-CLOSE-R1.md",
+      "impact": "RESTRICT",
+      "norm": "docs/89-dec-581-participant-exit.md",
+      "evidence": "tasks/DEV-04-SIMPLIFY-01-CLOSE-R1.md",
+      "reason": "R1 opisuje docelowe wyjście i routing bez zmiany wykonywalnego grafu."
     }
   ],
-  "reviewBase": "58b490e",
+  "reviewBase": "513d30c",
   "blockers": [
     {
       "id": "INDIVIDUAL_SEMANTIC_REVIEW",
@@ -30809,16 +31358,17 @@
       "evidence": "tasks/DEV-04-SIMPLIFY-01.md"
     },
     {
-      "id": "ZERO_POOL_SETTLEMENT_RECEIPT",
+      "id": "EXIT_WITHOUT_CHIPS",
       "impact": "BLOCKED",
-      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
-      "reason": "Istniejąca ścieżka wymaga fizycznego planu i dwóch pozycji. Uzgodnić gałąź bez intentu i receipt FINAL związany z SESSION_SETTLED."
+      "norm": "docs/89-dec-581-participant-exit.md",
+      "reason": "Brak dodatniego zwrotu i zatwierdzonej odrębnej ścieżki deklaratywnego wyjścia. Zachować SELECTED i standardowe liczenie."
     }
   ],
   "approvedDecisions": [
     "DEC-578",
     "DEC-579",
-    "DEC-580"
+    "DEC-580",
+    "DEC-581"
   ],
   "inventoryCounts": {
     "current": {
@@ -30976,7 +31526,7 @@
         "S07",
         "S08"
       ],
-      "assertion": "Blokada anulowania po dodatnim zwrocie, wyjątek dla zera netto",
+      "assertion": "Blokada anulowania po dodatnim zwrocie, wyjątek dla zera netto; EXITED po pełnym efekcie przy 3+, routing przy 2 lub ostatnich żetonach",
       "execution": "PLANNED"
     },
     "R04": {
@@ -30985,7 +31535,7 @@
         "S10",
         "S12"
       ],
-      "assertion": "PARTIAL, NONE, UNKNOWN, kompensacja i restart bez CASH",
+      "assertion": "PARTIAL, NONE, UNKNOWN, kompensacja i restart bez CASH; terminalny podzbiór pełnego zwrotu pozostawia gracza aktywnego",
       "execution": "PLANNED"
     },
     "R05": {
@@ -31006,7 +31556,7 @@
         "S27",
         "S28"
       ],
-      "assertion": "AUTO raz, pojemność i rewalidacja restore",
+      "assertion": "AUTO raz, pojemność i rewalidacja restore; odtworzenie i rewalidacja statusu EXITED oraz referencji terminalnych",
       "execution": "PLANNED"
     }
   },
@@ -31015,5 +31565,24 @@
     "source": "AGENTS.md",
     "inspection": "NOT_PERFORMED",
     "allowReset": false
+  },
+  "r1Projection": {
+    "source": "docs/dev/DEV-04-CLOSE-R1-results.md",
+    "currentDefinitions": 369,
+    "targetDeltaUnchanged": true,
+    "participantStatus": [
+      "SELECTED",
+      "REMOVED",
+      "EXITED"
+    ],
+    "redemptionModes": [
+      "PARTIAL",
+      "FULL"
+    ],
+    "zeroPool": "UNREACHABLE_IN_LEGAL_STABLE_ACTIVE_STATE",
+    "decisionsBeforeBlocked": 65,
+    "definitionsBeforeBlocked": 11,
+    "decisionsAfterBlocked": 0,
+    "definitionsAfterBlocked": 0
   }
 }
