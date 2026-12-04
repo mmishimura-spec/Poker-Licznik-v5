@@ -46,3 +46,5 @@ DEC-573 i DEC-574 B APPROVED. [G1-FINAL-CLOSE](docs/83-g1-final-close.md) rekome
 2026-12-04: właściciel zatwierdził raport G1-FINAL-CLOSE, ograniczenia CR04 i EMERGENCY, G1 READY oraz odrębnie zezwolił na implementację. G2 NOT EVALUATED; publikacja PROD nieautoryzowana. GAP-001–014, B06 i FINAL-05 pozostają OPEN, R1.4E PAUSED. Historyczne statusy BLOCKED nie są bieżącą bramą.
 - [Plan implementacji](docs/84-implementation-start.md)
 - [Pierwszy pakiet DEV-01](tasks/DEV-01.md)
+
+DEC-578 B obowiązuje dla Home Edition. Aktywne granice METADATA_ONLY, recovery, odmów i zgodności historycznej określa [kontrakt](docs/86-dec-578-active-contract.md). Stan wykonania etapów i kompletność analizy podaje [macierz wpływu](docs/traceability/dec-578-impact.json).

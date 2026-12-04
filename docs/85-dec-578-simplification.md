@@ -19,3 +19,7 @@ Macierz JSON enumeruje wszystkie decyzje bazowe, wymagania, testy katalogowe i d
 3. SIMPLIFY-03: pełny odbiór, raport i CI. G2 nieocenione.
 
 Ryzyko: błąd operatora po FINAL może pozostawić blokadę bez legalnej naprawy. Nie obchodzić. Przed zawężeniem schematu potwierdzić DEC-555 także dla danych utworzonych od tej decyzji; nie resetować ani odrzucać po cichu istniejących danych. W razie rzeczywistych danych wymagających kompatybilności zgłosić bloker właścicielowi.
+
+## Aktywna delta
+
+Szczegóły wiążące dla zapisów, odczytów, odmów i generatora zawiera [86](86-dec-578-active-contract.md). S08, S14, S21, S24 i S25 stosują nakładkę DEC-578 w [katalogu 35](35-home-active-tests.json). Wcześniejsze kształty i wyniki pozostają dostępne jako dowody historyczne.

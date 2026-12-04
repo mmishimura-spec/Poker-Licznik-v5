@@ -67,7 +67,7 @@ def check_catalog(matrix):
     final_ids = set(final_review["newDecisionIds"])
     historical_ids = {row["id"] for row in matrix["decisions"]}
     # These implementation decisions postdate the frozen G1 assessment and catalog.
-    implementation_ids = {"DEC-575", "DEC-576", "DEC-577"}
+    implementation_ids = {"DEC-575", "DEC-576", "DEC-577", "DEC-578"}
     approved_additions = final_ids | implementation_ids
     if (len(registry) != len(active_ids) or historical_ids & approved_additions or final_ids & implementation_ids
         or active_ids != historical_ids | approved_additions
@@ -90,6 +90,37 @@ def check_catalog(matrix):
     if (gap_statuses != {row["id"]: row["assessment"] for row in matrix["gaps"]}
         or gap_statuses != {row["id"]: row["status"] for row in final_review["gaps"]}):
         raise ValueError("Gap assessment differs from the registry")
+
+
+def check_dec578_inventory():
+    impact = read(ROOT / "docs/traceability/dec-578-impact.json")
+    trace = ROOT / "docs/traceability"
+    catalog = read(ROOT / "docs/35-home-active-tests.json")
+    archived = read(ARCHIVE)
+    expected = {
+        "decisions": {row["id"] for row in read(trace / "decisions.json")["decisions"]},
+        "requirements": {row["requirementId"] for row in read(trace / "requirements.json")["requirements"]},
+        "tests": {row["id"] for row in read(trace / "test-catalog.json")["tests"]},
+        "definitions": set(read(ROOT / "spec/schemas/final-05.schema.json")["$defs"]),
+        "fixtures": {row["id"] for row in read(trace / "fixture-catalog.json")["fixtures"]},
+        "historicalExecutions": {row["test"] for row in archived["testExecution"]},
+        "scenarios": {row["id"] for row in catalog["acceptanceScenarios"]},
+        "v4Regressions": {row["id"] for row in catalog["v4Regressions"]},
+    }
+    dispositions = {"KEEP", "RESTRICT", "SUPERSEDED", "HISTORICAL", "BLOCKED"}
+    for kind, ids in expected.items():
+        rows = impact[kind]
+        if len(rows) != len(ids) or {row["id"] for row in rows} != ids or any(
+            row["impact"] not in dispositions or not row["evidence"] or not row["reason"] for row in rows
+        ):
+            raise ValueError(f"DEC-578 inventory is incomplete: {kind}")
+    if {row["id"]: row["recordedResult"] for row in impact["historicalExecutions"]} != {
+        row["test"]: row["status"] for row in archived["testExecution"]
+    }:
+        raise ValueError("DEC-578 inventory changed historical execution results")
+    overlay = catalog["dec578Acceptance"]
+    if overlay["decision"] != "DEC-578" or set(overlay["scenarios"]) != {"S08", "S14", "S21", "S24", "S25"}:
+        raise ValueError("DEC-578 acceptance overlay is incomplete")
 
 
 def regression():
@@ -135,6 +166,7 @@ def main():
     args = parser.parse_args()
     matrix = read(MATRIX)
     check_catalog(matrix)
+    check_dec578_inventory()
     if args.check_catalog:
         print("Catalog and historical evidence verified")
         return 0

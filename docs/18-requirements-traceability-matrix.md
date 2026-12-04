@@ -203,3 +203,7 @@ Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe 
 DEV-04-CLOSE rozszerza dowody G06, G08 i G09 o trwałe kroki recovery i kompensację, zwrot bieżącego koszyka sesji po wymianie, formalnie rozdzielone źródła zamknięć i korekty zachowujące wcześniejszą historię. Próby dokumentują odmowę CR08 bez powiązania z właścicielem zewnętrznym i odróżniają G01/G11 aplikacyjne od odbioru docelowego środowiska. [Wyniki i granice dowodów](dev/DEV-04-results.md)
 
 DEV-04-FINAL mapuje DEC-575 do odmów G03/DF-01 oraz DEC-576 do G09/DF-02–06. Odmowa zwrotu obcej gotówki zachowuje blokadę także przy wznowieniu. Ścieżki wymagające dalszych dowodów korekty pozostają otwarte. [Raport DEV-04](dev/DEV-04-results.md#dev-04-final--dec-575-i-dec-576)
+
+## DEC-578 — obowiązująca delta Home
+
+REQ-FIN-014 i REQ-FIN-015 obejmują odpowiednio niezmienność księgi i kontrolę rewizji, w tym zachowany METADATA_ONLY oraz odmowę ponownego rozliczenia. Stare dodatnie próby korekt finansowych mają znaczenie historyczne. Ich asercje atomowości, braku podwójnego skutku i trwałości obowiązują w legalnych ścieżkach. Powiązania i decyzję o wdrożeniu weryfikacji podają [kontrakt](86-dec-578-active-contract.md), [katalog](35-home-active-tests.json) i [macierz wpływu](traceability/dec-578-impact.json).
