@@ -7,8 +7,7 @@ INTENT_CONFIRM oraz RECOVERY_STEP_CONFIRM: ścisła rozłączna alternatywa PLAN
 
 ## Realizacja 02B
 
-[Aktywny kontrakt JSON](../spec/schemas/dec-579-confirmation-input.schema.json) dodaje wariant wejścia wyłącznie do INTENT_CONFIRM i RECOVERY_STEP_CONFIRM. Generator zasila wspólną kopertę i walidatory poleceń, zachowując bazowy graf historyczny, RECOVERY_OBSERVE i trwałe typy obserwacji. Instrukcja po udanym PREPARED zwraca hash właściwego zakresu. Dla STEP obowiązuje SHA-256 kanonicznego `{intentId, stepId, plannedEffect}` z prefiksem `PL5:RECOVERY_STEP_PLAN:1
-`.
+[Aktywny kontrakt JSON](../spec/schemas/dec-579-confirmation-input.schema.json) dodaje wariant wejścia wyłącznie do INTENT_CONFIRM i RECOVERY_STEP_CONFIRM. Generator zasila wspólną kopertę i walidatory poleceń, zachowując bazowy graf historyczny, RECOVERY_OBSERVE i trwałe typy obserwacji. Instrukcja po udanym PREPARED zwraca hash właściwego zakresu. Dla STEP obowiązuje SHA-256 kanonicznego `{intentId, stepId, plannedEffect}` z prefiksem `PL5:RECOVERY_STEP_PLAN:1\n`.
 
 Skrót jest dopuszczalny dla przygotowanego zakresu, który nie ma wcześniejszej obserwacji. Rozbieżności, częściowy i nieznany skutek wymagają szczegółowych danych. Po kontroli hasha aplikacja zapisuje dokładne ruchy planu w istniejącym typie PhysicalObservation z identyfikatorami przypisanymi raz i czasem deklaracji. Księgowanie wymaga odrębnego polecenia. Ponowienie receipt nie wystawia instrukcji fizycznej. Pełny restore pozostaje w DEV-05.
 
