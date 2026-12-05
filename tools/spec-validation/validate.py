@@ -57,6 +57,11 @@ def check_catalog(matrix):
     previous = read(ROOT / "docs/traceability/arch-simplify-05b-results.json")
     if catalog["acceptanceScenarios"] != previous["scenarios"]:
         raise ValueError("The approved scenario catalog changed")
+    restore_refinement = catalog["dec590Acceptance"]
+    if (restore_refinement["decision"] != "DEC-590"
+        or set(restore_refinement["scenarios"]) != {"S17", "S22", "S23", "S24", "S25", "S28"}
+        or not all(restore_refinement["scenarios"].values())):
+        raise ValueError("Incomplete DEC-590 scenario refinement")
     if len(catalog["v4Regressions"]) != 17 or len({row["id"] for row in catalog["v4Regressions"]}) != 17:
         raise ValueError("Missing or repeated v4 regression")
     if not all(row["scenario"] in ids for row in catalog["v4Regressions"]):

@@ -1,11 +1,14 @@
 {
   "dec590Acceptance": {
     "decision": "DEC-590",
+    "precedence": "Nadpisuje historyczne oczekiwania wskazanych scenariuszy. Próby dotyczące wyłącznie dedykowanego TRANSFER są historyczne.",
     "scenarios": {
+      "S17": "Zachowaj jedną zweryfikowaną kopię zewnętrzną. Obowiązek po rozliczeniu trwa do readback. Zachowaj istniejące zasady korekty i migracji.",
       "S22": "STANDARD Restore na innej instalacji z nową generacją. Używanie tylko jednej aktywnej instalacji jest odpowiedzialnością operatora.",
       "S23": "Przerwany STANDARD Restore na nowej instalacji. Brak podwójnego MAIN i brak finansów przed FINAL oraz kontrolami.",
       "S24": "Po utracie źródła import EMERGENCY z weryfikacją EXTERNAL i zachowaniem blokady zgodnie z DEC-574.",
-      "S25": "Nieuzgodnione zobowiązania blokują aktywację. Brak rekonstrukcji i fikcyjnych zapisów."
+      "S25": "Nieuzgodnione zobowiązania blokują aktywację. Brak rekonstrukcji i fikcyjnych zapisów.",
+      "S28": "Przerwij zapis, weryfikację lub staging bez usuwania poprawnych kopii i danych. Wznów RESTORE pod właściwym CAS."
     }
   },
   "dec585Acceptance": {

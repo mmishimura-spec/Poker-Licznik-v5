@@ -35,7 +35,7 @@ Historyczny projekt FINAL-05: [67](docs/67-final-05-semantic-close.md) — ścis
 [Raport walidacji FINAL-05 i instrukcja odtworzenia](docs/69-final-05-validation-report.md). Wyniki modeli i schematów utrwalono w [raporcie maszynowym](docs/traceability/final-05-results.json).
 DEC-554 A i DEC-555 B APPROVED (2026-12-02). [Kontynuacja PR #1](tasks/FINAL-05-CONTINUATION.md). GAP-001/002/011 OPEN, FINAL-05 OPEN, G1 BLOCKED.
 
-DEC-556/557/558 B APPROVED (2026-12-03). [Formalizacja R1.4D](docs/75-final-05-r14d-durable-contracts.md) i jej wykonane testy są dostępne. Pełna walidacja R1.4E pozostaje otwarta. B06 OPEN, GAP-001/002/011 OPEN, FINAL-05 OPEN, G1 BLOCKED. W tamtym przebiegu zakres wynosił 19 tabel, 56 poleceń i 86 akcji audytowych. Aktywny zakres po 03 ma 19 tabel, 55 poleceń i 85 akcji.
+DEC-556/557/558 B APPROVED (2026-12-03). [Formalizacja R1.4D](docs/75-final-05-r14d-durable-contracts.md) i jej wykonane testy są dostępne. Pełna walidacja R1.4E pozostaje otwarta. B06 OPEN, GAP-001/002/011 OPEN, FINAL-05 OPEN, G1 BLOCKED. W tamtym przebiegu zakres wynosił 19 tabel, 56 poleceń i 86 akcji audytowych. Historyczny zakres po ARCH-SIMPLIFY-03 wynosił 19 tabel, 55 poleceń i 85 akcji.
 
 DEC-559–564 B. [Konsolidacja ARCH-SIMPLIFY-03](docs/77-arch-simplify-03.md) i [macierz](docs/traceability/arch-simplify-03-results.json). R1.4E PAUSED, B06 OPEN, FINAL-05 OPEN, G1 BLOCKED.
 
