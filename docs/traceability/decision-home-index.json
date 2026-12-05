@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 581,
+  "count": 582,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8125,6 +8125,41 @@
         "DEC-578",
         "DEC-579",
         "DEC-580"
+      ]
+    },
+    {
+      "decisionId": "DEC-582",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-GAME",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/90-dec-582-exit-without-chips.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S02",
+        "S06",
+        "S07",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S19",
+        "S27"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-525",
+        "DEC-526",
+        "DEC-528",
+        "DEC-554",
+        "DEC-556",
+        "DEC-572",
+        "DEC-578",
+        "DEC-579",
+        "DEC-580",
+        "DEC-581"
       ]
     }
   ]
