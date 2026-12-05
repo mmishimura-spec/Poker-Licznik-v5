@@ -24,13 +24,17 @@
     {
       "id": "DEC-003",
       "impact": "RESTRICT",
-      "reason": "Zakaz dołączania w IN_PROGRESS i zakaz ponownego udziału EXITED.",
-      "norm": "docs/89-dec-581-participant-exit.md",
+      "reason": "EXITED blokuje ponowny udział po obu formach wyjścia.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "brak dołączania w grze.",
       "r1Evidence": [
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -153,13 +157,17 @@
     {
       "id": "DEC-018",
       "impact": "RESTRICT",
-      "reason": "Minimum dwóch aktywnych. Pełny zwrot przy dwóch kieruje do settlement.",
-      "norm": "docs/89-dec-581-participant-exit.md",
+      "reason": "Przy dwóch aktywnych wyjście bez żetonów przekierowuje do standardowego rozliczenia.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "minimum 2.",
       "r1Evidence": [
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -189,13 +197,17 @@
     {
       "id": "DEC-022",
       "impact": "RESTRICT",
-      "reason": "Anulowanie nadal odmawia po dodatnim terminalnym zwrocie.",
-      "norm": "docs/89-dec-581-participant-exit.md",
+      "reason": "Utrzymać dotychczasowe anulowania i dodać odmowę po udowodnionym wyjściu bez żetonów.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "anulowanie: zwrot lub kasa.",
       "r1Evidence": [
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -443,13 +455,17 @@
     {
       "id": "DEC-052",
       "impact": "RESTRICT",
-      "reason": "REBUY z rezerwy tylko dla SELECTED; stan EXITED pozostaje trwały.",
-      "norm": "docs/89-dec-581-participant-exit.md",
+      "reason": "REBUY nadal dopuszczony tylko dla aktywnego SELECTED.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Dokupienia z kasy dozwolone podczas gry.",
       "r1Evidence": [
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -523,13 +539,17 @@
     {
       "id": "DEC-061",
       "impact": "RESTRICT",
-      "reason": "Return-to-play nie reaktywuje EXITED, zachowuje CAS i unieważnienie liczenia.",
-      "norm": "docs/89-dec-581-participant-exit.md",
+      "reason": "COUNTING_RETURN_TO_PLAY nie reaktywuje EXITED.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Powrót z podliczania do gry przed zatwierdzeniem rozliczenia.",
       "r1Evidence": [
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -879,8 +899,8 @@
     {
       "id": "DEC-100",
       "impact": "RESTRICT",
-      "reason": "Wyjście atomowe tylko przy trwałym rozliczeniu FULL, przerwany PARTIAL nie kończy udziału.",
-      "norm": "docs/89-dec-581-participant-exit.md",
+      "reason": "Techniczny intent nadal konieczny dla ruchu fizycznego; wyjście z zerem ma wyłącznie dowód audytu.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Rozszerzenie do sześciu statusów, w tym PHYSICAL_CONFIRMED i RESOLVED_PARTIAL.",
       "criteria": [
@@ -894,6 +914,10 @@
       "r1Evidence": [
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -1303,8 +1327,8 @@
     {
       "id": "DEC-145",
       "impact": "RESTRICT",
-      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Zmiana statusu i dowód w jednym commicie B z aktualnym B/R/T.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Osobne rewizje biznesowa, techniczna, szkicu i zamiaru.",
       "criteria": [
@@ -1314,6 +1338,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -1359,8 +1387,8 @@
     {
       "id": "DEC-149",
       "impact": "RESTRICT",
-      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Zatwierdzone wpisy i ruchy niezmienne. Zerowe wyjście nie tworzy finansów ani ruchów.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Niezmienne księga i ruchy, odwrócenia i nowe rekordy.",
       "criteria": [
@@ -1370,6 +1398,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -1761,14 +1793,18 @@
     {
       "id": "DEC-187",
       "impact": "RESTRICT",
-      "reason": "Snapshot bieżącej rewizji obejmuje aktywnych i EXITED; indywidualne kwoty i kolory weryfikowane z trwałymi faktami.",
-      "norm": "docs/89-dec-581-participant-exit.md",
+      "reason": "Snapshot zachowuje wynik i dowód obu gałęzi EXITED.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Aktualna zatwierdzona migawka rozgrywki, weryfikowana z księgą.",
       "r1Evidence": [
         "docs/09-project-decisions.md",
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -4699,8 +4735,8 @@
     {
       "id": "DEC-525",
       "impact": "RESTRICT",
-      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Receipt główny NON_PHYSICAL tylko dla gałęzi zerowej; zachować fizyczne receipt dodatniego zwrotu.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Potwierdzenie wykonania trwałej operacji w istniejącym obowiązkowym zdarzeniu audytowym, atomowo ze skutkiem; bez dodatkowej tabeli.",
       "criteria": [
@@ -4710,6 +4746,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -4747,8 +4787,8 @@
     {
       "id": "DEC-528",
       "impact": "RESTRICT",
-      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Wyjście z zerem nie używa faz fizycznych.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Wynik polecenia rozróżnia fazy PREPARED, PHYSICAL_CONFIRMED, FINAL i NON_PHYSICAL.",
       "criteria": [
@@ -4758,6 +4798,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -5002,8 +5046,8 @@
     {
       "id": "DEC-550",
       "impact": "RESTRICT",
-      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Nie dodawać ruchu kasetki dla wyjścia bez żetonów.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Konserwatywna macierz istniejących ruchów żetonów: usunięcie tylko fizycznie dostępnych lub wyłączonych poza grą, utrata z rzeczywiście ustalonego koszyka poza grą, odnalezienie do udokumentowanego dostępnego lub wyłączonego; korekta inwentaryzacyjna tylko rzeczywisty udokumentowany dozwolony kierunek, odwrócenie dokładnie odwrotne do oryginału. Bez fikcyjnego uzgodnienia kolorów, zmiany wyniku, MISSING->EXTERNAL bez odrębnej zatwierdzonej procedury, nowych typów ruchów i funkcjonalności. DEC-111/534 zachowane.",
       "criteria": [
@@ -5013,6 +5057,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -5057,27 +5105,35 @@
     },
     {
       "id": "DEC-555",
-      "impact": "KEEP",
-      "reason": "Właściciel potwierdził brak danych v5 wymagających zachowania. Odrzucać nieobsługiwane formaty bez resetu.",
-      "norm": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+      "impact": "RESTRICT",
+      "reason": "Brak migracji fikcyjnego formatu i bezpieczna odmowa nieobsługiwanej wersji zachowane.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Wariant B. Właściciel potwierdza, że wcześniejsze projektowane kształty trwałych rekordów Poker Licznik v5 nie były wykorzystywane do zapisu danych wymagających zachowania lub migracji. Pierwszy kompletny i zatwierdzony zestaw formalnych kontraktów v5 stanowi bazową wersję trwałego modelu danych. Wcześniejsze wersje dokumentacji są historią projektową, a nie automatycznie wspieranymi wersjami trwałych danych. Nie tworzy się adapterów, deskryptorów migracji ani fikcyjnych rekordów historii migracji dla niewdrożonych formatów. Zachować wszystkie obowiązujące bramy wersji, ścisłą walidację V0–V6, kontrolę zgodności backupów oraz mechanizmy przyszłych migracji, aktualizacji i rollbacku. Nieznane i niewspierane wersje danych podlegają odrzuceniu bez automatycznego resetu, niejawnej konwersji lub nadpisania. Zachować historię dokumentacji, decyzji, testów oraz zatwierdzone zasady historycznego bootstrapu i regresji v4. Jeżeli zostanie ujawniony rzeczywisty wcześniejszy format danych wymagający zachowania, jego obsługa wymaga odrębnego zatwierdzonego kontraktu migracyjnego. Bez rozszerzania funkcjonalności biznesowej.",
       "criteria": [
         "P08",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "DEC-556",
       "impact": "RESTRICT",
-      "reason": "Jawne FULL wykorzystuje trwały plan. Szczegóły rzeczywistych rozbieżności, brak obserwacji i dowody niezależne pozostają w recovery.",
-      "norm": "docs/87-dec-579-plan-confirmation.md",
+      "reason": "Zerowe wyjście wiązać z audytem i receipt zachowanej generacji.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Wariant B. Każdy dowód wymagany do ponownej walidacji zatwierdzonej operacji musi stanowić część trwałego modelu danych, być zapisany atomowo z operacją i zachować niezmienność zgodną z historią. Restart, backup w jednym pliku, restore i transfer urządzenia muszą umożliwiać pełną ponowną walidację bez ulotnego kontekstu poprzedniego procesu. Niezależny orakl testowy nie stanowi źródła danych produkcyjnych. Brak wymaganego dowodu oznacza odmowę i zachowanie obowiązujących blokad. Uwzględnić DEC-547 i DEC-555. Bez nowych tabel, poleceń, akcji audytowych i rozszerzania funkcjonalności biznesowej.",
       "criteria": [
         "P01",
         "P04",
         "P08"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -5112,10 +5168,14 @@
     {
       "id": "DEC-560",
       "impact": "RESTRICT",
-      "reason": "Pozostaje zakres legalny według delty. Dodatnia historyczna korekta finansowa jest wyłączona, a wspólne asercje bezpieczeństwa pozostają.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "reason": "AUTO po trwałym wyjściu w stabilnym obrazie; chroniona kopia pozostaje.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
-      "subject": "Wariant B. Kopia operacyjna jest dopuszczalna wyłącznie w stabilnym stanie. Obowiązuje ostateczna tabela dwunastu zdarzeń w dokumencie 77, z retencją 5+5, readback przed rotacją, bez harmonogramów, przypomnień i dodatkowej interakcji podczas gry. Niepowodzenie kopii nie cofa zatwierdzonej operacji finansowej."
+      "subject": "Wariant B. Kopia operacyjna jest dopuszczalna wyłącznie w stabilnym stanie. Obowiązuje ostateczna tabela dwunastu zdarzeń w dokumencie 77, z retencją 5+5, readback przed rotacją, bez harmonogramów, przypomnień i dodatkowej interakcji podczas gry. Niepowodzenie kopii nie cofa zatwierdzonej operacji finansowej.",
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
+      ]
     },
     {
       "id": "DEC-561",
@@ -5264,8 +5324,8 @@
     {
       "id": "DEC-572",
       "impact": "RESTRICT",
-      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Retencja 3+1+2 bez zmian; trigger operacyjny po commicie.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "Zachować trzy rotowane lokalne kopie operacyjne, jedną niezależną lokalną kopię ostatniej rozliczonej gry poza rotacją operacyjną i dwie zewnętrzne. Każda zawiera pełny obraz bazy w JSON NONE z SHA-256. Poprawną kopię zastępować dopiero po trwałym zapisie i weryfikacji nowej. Rutynowy eksport zewnętrzny wyłącznie po rozliczeniu, z zachowanym zaleceniem po korekcie finansowej i obowiązkiem aktualnych kopii przed migracją lub transferem. Bez harmonogramów, przypomnień i konfiguracji retencji. Zachować DEC-565 i wszystkie blokady finansowe. Stosować tabelę DEC-560 po zmianie DEC-572 opisaną w dokumencie 30.",
       "criteria": [
@@ -5275,6 +5335,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -5336,8 +5400,8 @@
     {
       "id": "DEC-578",
       "impact": "RESTRICT",
-      "reason": "DEC-580 dodaje wyłącznie terminalny zwrot z puli do własnej rezerwy. Zachować niesprzeczny zakres tej decyzji, bez korekt po FINAL i bez rozszerzenia reguł uprawnień.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Niezmienność finansów i METADATA_ONLY obejmują dowód wyjścia i wynik.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "docs/09-project-decisions.md",
       "subject": "DEC-578 — wariant B, APPROVED 2026-12-04. Operator odpowiada za poprawność zatwierdzanych danych; aplikacja za obliczenia, integralność, trwałość i odporność na awarie. Zatwierdzone fakty finansowe i wyniki są niezmienne. Wyłączyć RECORD_CORRECTION, PHYSICAL_CORRECTION, REPLACE, REMOVE, zmianę historycznej wartości/źródła i ponowne rozliczenie zakończonej gry. Zachować METADATA_ONLY, edycję szkiców, legalne anulowania, zwroty, wypłaty, wymiany, pełne recovery istniejących intentów, rzeczywiste kompensacje, kontrole i blokady. Recovery nie zmienia zakończonych faktów. CR05/06 bez dodatniej historycznej naprawy; CR03/04 tylko legalne recovery, CR08/09 i EMERGENCY zgodnie z DEC-574/575. Nieznana różnica blokuje, bez fikcji i automatycznego wyrównania. Zachować 19 tabel, 55 poleceń, 85 akcji, Wn/Ma, zero tolerancji, CAS, receipt, Web Locks, ROOT/LOCAL, pojemność, backup 3+1+2. Zastępuje DEC-576/577 oraz wyłącznie sprzeczne zakresy wcześniejszych decyzji. Zachować historię i 735 dowodów, bez nowych modeli formalnych. FINAL-A–D zastąpić SIMPLIFY-01–03; osobny odbiór etapów, bez merge i DEV-05.",
       "criteria": [
@@ -5347,13 +5411,17 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "DEC-579",
       "subject": "DEC-579 — wariant B2, APPROVED 2026-12-04. Bezbłędny operator wykonuje instrukcje gotówki, żetonów, właścicieli i źródeł. Jawne potwierdzenie FULL konkretnego trwałego planu, intentu i zakresu (także legalnego kroku recovery) wystarcza bez ponownego wpisywania kwot i kolorów. Silnik wyprowadza szczegółową trwałą obserwację z planu; jest to deklaracja wykonania, nie niezależny pomiar. Zachować szczegółowe obserwacje recovery, FULL/PARTIAL/NONE/UNKNOWN, legalne UNPLANNED, wszystkie statusy i rozliczenia terminalne, kompensacje, zwroty, FundingClosure, rzeczywiste liczenia i zero tolerancji. Zachować PREPARED przed instrukcją, PHYSICAL_CONFIRMED, FINAL, CAS, receipt, idempotencję, Web Locks, fencing, ROOT/LOCAL, pojemność i atomowość. Zakaz automatycznego potwierdzenia, ponowienia fizycznego po restarcie i utożsamiania null z zerem. DEC-578 pozostaje; nie przywracać korekt historycznych. Zmienić wejścia i UI, zachować trwały model obserwacji i dowodów. 19 tabel, 55 poleceń, 85 akcji, 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4; bez nowych modeli formalnych. Doprecyzowuje DEC-532, DEC-533, DEC-535, DEC-539, DEC-542, DEC-556, DEC-558 wyłącznie w zakresie FULL. Wspólny SIMPLIFY-01–03, osobny odbiór etapów, bez merge i DEV-05.",
       "evidence": "docs/09-project-decisions.md",
-      "norm": "docs/89-dec-581-participant-exit.md",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "criteria": [
         "P01",
         "P02",
@@ -5364,18 +5432,22 @@
         "P07",
         "P08"
       ],
-      "reason": "Zachować zakres i hash. FULL potwierdza istniejący plan, nie legalizuje nadmiaru.",
+      "reason": "Potwierdzenie planu i recovery tylko dla fizycznej gałęzi.",
       "impact": "RESTRICT",
       "r1Evidence": [
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "DEC-580",
       "subject": "DEC-580 — wariant B1, APPROVED 2026-12-04. Dobrowolny zwrot żetonów uczestnika IN_PROGRESS do własnej rezerwy, zgoda i identyfikacja przez operatora, dodatnia wartość wyprowadzona z rzeczywistych ilości i zamrożonych nominałów. Wn GAME_POOL, Ma PLAYER_RESERVE, CASH bez zmian; IN_GAME → AVAILABLE, dokładność każdego koloru, nieujemne salda, Wn=Ma. Bez śledzenia posiadania per gracz, bez przypisania do fundingId, bez limitu liczby zwrotów, dozwolone ponowne dokupienie z rezerwy. Wynik = końcowe żetony + zwroty − wpisowe − dokupienia; suma wyników zero. Zatwierdzony fakt niezmienny DEC-578. Po pierwszym dodatnim terminalnym zwrocie (także częściowym) odmowa GAME_CANCELLATION; standardowe wcześniejsze rozliczenie dozwolone. Nierozliczony intent blokuje; udowodnione zero netto nie blokuje późniejszego anulowania. DEC-579 B2 FULL, pełne recovery PARTIAL/NONE/UNKNOWN, legalne kompensacje, PREPARED przed instrukcją, PHYSICAL_CONFIRMED, FINAL, CAS, receipt, Web Locks, fencing, ROOT/LOCAL, pojemność, atomowość. Jedno nowe polecenie CHIP_REDEMPTION, wariant OperationPayload, ruch CHIP_REDEMPTION_RETURN, akcja CHIP_REDEMPTION_COMMITTED; 19 tabel, bez nowych kont. Trwały fakt wiąże gracza, sesję, intent, ilości, wartość, transakcje i ruchy; projekcje bez podwójnego księgowania. Backup operacyjny AUTO po dodatnim terminalnym zwrocie, chroniona kopia bez zmian, 3+1+2. Zachować 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4, współdzielone R01–R06, bez nowych modeli formalnych. Ograniczony wyjątek od zamrożenia zakresu; wspólny SIMPLIFY-01-CLOSE przed implementacją, odbiór właściciela, bez merge i DEV-05.",
       "evidence": "docs/09-project-decisions.md",
-      "norm": "docs/89-dec-581-participant-exit.md",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
       "criteria": [
         "R01",
         "R02",
@@ -5384,26 +5456,50 @@
         "R05",
         "R06"
       ],
-      "reason": "Zachować RESERVE_TRANSFER, finansowanie i backup. DEC-581 dodaje routing oraz niezmienny status.",
+      "reason": "Dodatni RedemptionEventV1 bez zmian. Wspólne polecenie i akcja mają dwa rozłączne kształty.",
       "impact": "RESTRICT",
       "r1Evidence": [
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "DEC-581",
-      "impact": "KEEP",
+      "impact": "RESTRICT",
       "subject": "DEC-581 — APPROVED 2026-12-04. Bez progu 70%. Częściowy zwrot CHIP_REDEMPTION pozostawia uczestnika aktywnego. Pełny zwrot wszystkich własnych żetonów oznacza trwałe zakończenie uczestnictwa, bez ponownego dołączenia ani dokupienia w tej sesji. Przy co najmniej trzech aktywnych uczestnikach indywidualne rozliczenie, przy dwóch aktywnych żądanie pełnego zwrotu kieruje do standardowego GAME_SETTLEMENT przed jakimkolwiek fizycznym zwrotem. Zwrot ostatnich żetonów puli również kieruje do GAME_SETTLEMENT niezależnie od liczby aktywnych. Naturalna utrata żetonów nie kończy uczestnictwa. Zachować historię i wyniki wszystkich uczestników; status zakończenia atomowo z pełnym rozliczeniem, częściowy terminalny skutek przerwanego pełnego zwrotu pozostawia gracza aktywnego. Zachować DEC-578–580, pełne recovery, 19 tabel, docelowo 56 poleceń i 86 akcji, 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4, bez nowych modeli formalnych. Poprzednie propozycje DEC-581 (próg 70% i osobna ścieżka zerowej puli) nie zostały zatwierdzone i nie obowiązują.",
       "evidence": "docs/09-project-decisions.md",
-      "norm": "docs/89-dec-581-participant-exit.md",
-      "reason": "Zatwierdzony routing i trwałe wyjście przy pełnym zwrocie. Wykonanie późniejsze.",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
+      "reason": "Pełny zwrot z intentem i dobrowolne wyjście bez żetonów wiążą odrębne dowody. Routing przy dwóch pozostaje.",
       "criteria": [
         "P02",
         "P04",
         "R02",
         "R03",
         "R04",
+        "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
+      ]
+    },
+    {
+      "id": "DEC-582",
+      "impact": "KEEP",
+      "subject": "DEC-582 — wariant B, APPROVED 2026-12-05. Dobrowolne zakończenie uczestnictwa bez żetonów po jawnej deklaracji operatora decyzji gracza i zerowego posiadania. Naturalna utrata żetonów nie kończy udziału. Przy minimum trzech aktywnych atomowy EXITED bez księgowania, ruchów i fizycznego intentu; przy dwóch routing do standardowego COUNTING_START/GAME_SETTLEMENT przed zmianą statusu. Trwały dowód, audyt, receipt, CAS, idempotencja, autoryzacja, Web Locks, fencing, ROOT/LOCAL. Zakaz ponownego dołączenia i dokupienia, zachowanie historii i wyniku. AUTO backup operacyjny po trwałym wyjściu, bez zmiany chronionej kopii; odmowa GAME_CANCELLATION po takim wyjściu. Wykorzystać planowane CHIP_REDEMPTION bez dodatkowych tabel, poleceń i akcji względem 19/56/86; bez fikcyjnego dodatniego zwrotu. Zachować DEC-578–581, pełne recovery, 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4, bez nowych modeli formalnych. Kryteria R01–R06.",
+      "evidence": "docs/09-project-decisions.md",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
+      "reason": "Zatwierdzona odrębna gałąź bez fizycznego ruchu i ścisły dowód w tym samym commicie B.",
+      "criteria": [
+        "U01",
+        "U05",
+        "R03",
+        "R04",
+        "R05",
         "R06"
       ]
     }
@@ -5583,8 +5679,8 @@
     {
       "id": "REQ-FIN-011",
       "impact": "RESTRICT",
-      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Zastosować istniejące zabezpieczenia i zakres wymagania dodatkowo do atomowego EXIT_WITHOUT_CHIPS bez zmiany skutków finansowych.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
@@ -5602,13 +5698,17 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "REQ-FIN-012",
       "impact": "RESTRICT",
-      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Zastosować istniejące zabezpieczenia i zakres wymagania dodatkowo do atomowego EXIT_WITHOUT_CHIPS bez zmiany skutków finansowych.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
@@ -5625,6 +5725,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -5653,8 +5757,8 @@
     {
       "id": "REQ-FIN-014",
       "impact": "RESTRICT",
-      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Zastosować istniejące zabezpieczenia i zakres wymagania dodatkowo do atomowego EXIT_WITHOUT_CHIPS bez zmiany skutków finansowych.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
@@ -5671,13 +5775,17 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "REQ-FIN-015",
       "impact": "RESTRICT",
-      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Zastosować istniejące zabezpieczenia i zakres wymagania dodatkowo do atomowego EXIT_WITHOUT_CHIPS bez zmiany skutków finansowych.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": [
         "docs/18-requirements-traceability-matrix.md"
       ],
@@ -5694,13 +5802,17 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "REQ-HOM-BK",
       "impact": "RESTRICT",
-      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Zastosować istniejące zabezpieczenia i zakres wymagania dodatkowo do atomowego EXIT_WITHOUT_CHIPS bez zmiany skutków finansowych.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": [
         "docs/09-project-decisions.md",
         "docs/30-home-backup-and-restore.md"
@@ -5723,6 +5835,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -5749,8 +5865,8 @@
     {
       "id": "REQ-HOM-AUD",
       "impact": "RESTRICT",
-      "reason": "Zachować dotychczasową asercję i zastosować ją do rozrachunku zwrotu, efektu dokładnie raz i dowodów terminalnych.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Zastosować istniejące zabezpieczenia i zakres wymagania dodatkowo do atomowego EXIT_WITHOUT_CHIPS bez zmiany skutków finansowych.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": [
         "docs/09-project-decisions.md",
         "docs/32-home-audit.md"
@@ -5770,6 +5886,10 @@
         "R03",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -11534,8 +11654,8 @@
     {
       "id": "AuditEventV1",
       "impact": "RESTRICT",
-      "reason": "Koperta i receipt zachowane. Dodać payload CHIP_REDEMPTION_COMMITTED w FINANCIAL_OPERATION_COMMITTED, towarzyszący bez receipt.",
-      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "reason": "Gałąź wyjścia: operationIntentId null i jeden STANDARD NON_PHYSICAL receipt.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/AuditEventV1",
       "directReferences": [
         "AuditPayload",
@@ -11638,13 +11758,18 @@
         "spec/schemas/final-05.schema.json#/$defs/AuditEventV1",
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/AuditEventV1",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "AuditPayload",
       "impact": "RESTRICT",
-      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Jedna akcja CHIP_REDEMPTION_COMMITTED z rozłącznym payloadem REDEMPTION lub EXIT_WITHOUT_CHIPS.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/AuditPayload",
       "directReferences": [
         "Audit_APP_ROLLBACK_ACTIVATED",
@@ -11742,15 +11867,25 @@
         "R04",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/AuditPayload",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "AuditType",
-      "impact": "KEEP",
-      "reason": "Liczebność i tożsamość publicznego inwentarza pozostają. Reguła aktywnego zapisu podlega odrębnej delegacji.",
-      "norm": "docs/86-dec-578-active-contract.md",
+      "impact": "RESTRICT",
+      "reason": "Zachować rodzinę FINANCIAL_OPERATION_COMMITTED i jeden nowy identyfikator akcji.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/AuditType",
-      "directReferences": []
+      "directReferences": [],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/AuditType",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
+      ]
     },
     {
       "id": "Audit_APP_ROLLBACK_ACTIVATED",
@@ -13195,8 +13330,8 @@
     {
       "id": "CommandPayload",
       "impact": "RESTRICT",
-      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Jeden nowy dyskryminator CHIP_REDEMPTION, w nim osobny tryb EXIT_WITHOUT_CHIPS.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/CommandPayload",
       "directReferences": [
         "Command_ALLOCATION_ACCEPT",
@@ -13264,6 +13399,11 @@
         "R04",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/CommandPayload",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -13624,8 +13764,8 @@
     {
       "id": "Command_GAME_CANCELLATION",
       "impact": "RESTRICT",
-      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
-      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "reason": "Odmowa przed PREPARED po dodatnim zwrocie lub trwałym wyjściu bez żetonów.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_GAME_CANCELLATION",
       "directReferences": [
         "ChipCount",
@@ -13647,13 +13787,18 @@
         "spec/schemas/final-05.schema.json#/$defs/Command_GAME_CANCELLATION",
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_GAME_CANCELLATION",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "Command_GAME_SETTLEMENT",
       "impact": "RESTRICT",
-      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
-      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "reason": "Przy dwóch aktywnych użyć standardowego liczenia przed zmianą statusu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/Command_GAME_SETTLEMENT",
       "directReferences": [
         "FinalCount",
@@ -13673,6 +13818,11 @@
         "spec/schemas/final-05.schema.json#/$defs/Command_GAME_SETTLEMENT",
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/Command_GAME_SETTLEMENT",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -14427,8 +14577,8 @@
     {
       "id": "GameSnapshotV1",
       "impact": "RESTRICT",
-      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
-      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "reason": "Operacyjna migawka zachowuje oba dowody EXITED i zerowe końcowe żetony. Nie imputować historii.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/GameSnapshotV1",
       "directReferences": [
         "ChipSetSnapshot",
@@ -14458,6 +14608,11 @@
         "spec/schemas/final-05.schema.json#/$defs/GameSnapshotV1",
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/GameSnapshotV1",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -14559,8 +14714,8 @@
     {
       "id": "HomeSnapshotV1",
       "impact": "RESTRICT",
-      "reason": "Koperta i 19 tabel bez zmian. Walidacja zależnych rekordów sprawdza EXITED, terminalRedemption, właściciela i blokadę anulowania.",
-      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "reason": "Restore rewaliduje zero-possession proof, status, audyt, receipt i blokadę anulowania w zachowanej gałęzi.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/HomeSnapshotV1",
       "directReferences": [
         "N",
@@ -14592,6 +14747,11 @@
         "spec/schemas/final-05.schema.json#/$defs/HomeSnapshotV1",
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/HomeSnapshotV1",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -14979,8 +15139,8 @@
     {
       "id": "OperationPayload",
       "impact": "RESTRICT",
-      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
-      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "reason": "Wyłącznie dodatni CHIP_REDEMPTION w OperationPayload. Zerowe wyjście przed ścieżką intentu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/OperationPayload",
       "directReferences": [
         "AcceptedAllocationV1",
@@ -15013,6 +15173,11 @@
         "spec/schemas/final-05.schema.json#/$defs/OperationPayload",
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/OperationPayload",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -15041,8 +15206,8 @@
     {
       "id": "OperationalParticipant",
       "impact": "RESTRICT",
-      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
-      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "reason": "EXITED z tą samą unią co rekord uczestnika. Wcześniejsze dodatnie zwroty liczone niezależnie.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/OperationalParticipant",
       "directReferences": [
         "ChipCount",
@@ -15057,13 +15222,18 @@
         "spec/schemas/final-05.schema.json#/$defs/OperationalParticipant",
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/OperationalParticipant",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "OperationalTotals",
       "impact": "RESTRICT",
-      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
-      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "reason": "Wyjście bez żetonów nie zwiększa kwoty ani liczby zwrotów.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/OperationalTotals",
       "directReferences": [
         "M",
@@ -15074,13 +15244,18 @@
         "spec/schemas/final-05.schema.json#/$defs/OperationalTotals",
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/OperationalTotals",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
       "id": "OrdinaryCommandPayload",
       "impact": "RESTRICT",
-      "reason": "Rozszerzyć wyłącznie pola i warianty wskazane w planie. Powiązać terminalny fakt z intencją, księgą, ruchem i projekcją.",
-      "norm": "docs/88-dec-580-chip-redemption.md",
+      "reason": "Zachować kopertę CAS i dodać planowane polecenie z gałęzią bez fizycznego planu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/OrdinaryCommandPayload",
       "directReferences": [
         "Command_ALLOCATION_ACCEPT",
@@ -15146,6 +15321,11 @@
         "R04",
         "R05",
         "R06"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/OrdinaryCommandPayload",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -16117,8 +16297,8 @@
     {
       "id": "gameParticipants",
       "impact": "RESTRICT",
-      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
-      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "reason": "EXITED wymaga rozłącznego exitEvidence. Intent dla pełnego zwrotu albo audyt dla wyjścia bez żetonów.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/gameParticipants",
       "directReferences": [
         "N",
@@ -16131,6 +16311,11 @@
         "spec/schemas/final-05.schema.json#/$defs/gameParticipants",
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/gameParticipants",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -16249,8 +16434,8 @@
     {
       "id": "operationIntents",
       "impact": "RESTRICT",
-      "reason": "Projekcja docelowa w raporcie R1: oddzielne gałęzie aktywności, routing przed PREPARED, trwały fakt i walidacja operacyjnej migawki.",
-      "norm": "docs/dev/DEV-04-CLOSE-R1-results.md",
+      "reason": "Zerowe wyjście nie dodaje rekordu, payloadu ani terminalRedemption.",
+      "norm": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
       "evidence": "spec/schemas/final-05.schema.json#/$defs/operationIntents",
       "directReferences": [
         "FundingClosure",
@@ -16287,6 +16472,11 @@
         "spec/schemas/final-05.schema.json#/$defs/operationIntents",
         "docs/89-dec-581-participant-exit.md",
         "docs/dev/DEV-04-CLOSE-R1-results.md"
+      ],
+      "r1FinalEvidence": [
+        "spec/schemas/final-05.schema.json#/$defs/operationIntents",
+        "docs/90-dec-582-exit-without-chips.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md"
       ]
     },
     {
@@ -31346,9 +31536,30 @@
       "norm": "docs/89-dec-581-participant-exit.md",
       "evidence": "tasks/DEV-04-SIMPLIFY-01-CLOSE-R1.md",
       "reason": "R1 opisuje docelowe wyjście i routing bez zmiany wykonywalnego grafu."
+    },
+    {
+      "id": "docs/90-dec-582-exit-without-chips.md",
+      "impact": "RESTRICT",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
+      "evidence": "docs/90-dec-582-exit-without-chips.md",
+      "reason": "R1-FINAL projektuje zerowe wyjście w ramach tych samych inwentarzy."
+    },
+    {
+      "id": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
+      "impact": "RESTRICT",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
+      "evidence": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
+      "reason": "R1-FINAL projektuje zerowe wyjście w ramach tych samych inwentarzy."
+    },
+    {
+      "id": "tasks/DEV-04-SIMPLIFY-01-CLOSE-R1-FINAL.md",
+      "impact": "RESTRICT",
+      "norm": "docs/90-dec-582-exit-without-chips.md",
+      "evidence": "tasks/DEV-04-SIMPLIFY-01-CLOSE-R1-FINAL.md",
+      "reason": "R1-FINAL projektuje zerowe wyjście w ramach tych samych inwentarzy."
     }
   ],
-  "reviewBase": "513d30c",
+  "reviewBase": "d2ba888",
   "blockers": [
     {
       "id": "INDIVIDUAL_SEMANTIC_REVIEW",
@@ -31356,19 +31567,14 @@
       "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
       "norm": "docs/86-dec-578-active-contract.md",
       "evidence": "tasks/DEV-04-SIMPLIFY-01.md"
-    },
-    {
-      "id": "EXIT_WITHOUT_CHIPS",
-      "impact": "BLOCKED",
-      "norm": "docs/89-dec-581-participant-exit.md",
-      "reason": "Brak dodatniego zwrotu i zatwierdzonej odrębnej ścieżki deklaratywnego wyjścia. Zachować SELECTED i standardowe liczenie."
     }
   ],
   "approvedDecisions": [
     "DEC-578",
     "DEC-579",
     "DEC-580",
-    "DEC-581"
+    "DEC-581",
+    "DEC-582"
   ],
   "inventoryCounts": {
     "current": {
@@ -31518,7 +31724,7 @@
         "S03",
         "S06"
       ],
-      "assertion": "Wielokrotne zwroty, signed wkład netto, zero sumy wyników",
+      "assertion": "Wielokrotne zwroty, signed wkład netto, zero sumy wyników Wyjście bez żetonów zachowuje poprzednie zwroty i wynik, bez dodatkowego wpisu.",
       "execution": "PLANNED"
     },
     "R03": {
@@ -31526,7 +31732,7 @@
         "S07",
         "S08"
       ],
-      "assertion": "Blokada anulowania po dodatnim zwrocie, wyjątek dla zera netto; EXITED po pełnym efekcie przy 3+, routing przy 2 lub ostatnich żetonach",
+      "assertion": "Blokada anulowania po dodatnim zwrocie, wyjątek dla zera netto; EXITED po pełnym efekcie przy 3+, routing przy 2 lub ostatnich żetonach EXITED dla minimum trzech z jawnie potwierdzonym zerem. Przy dwóch routing. Rejoin, REBUY i anulowanie po trwałym wyjściu odmawiają.",
       "execution": "PLANNED"
     },
     "R04": {
@@ -31535,7 +31741,7 @@
         "S10",
         "S12"
       ],
-      "assertion": "PARTIAL, NONE, UNKNOWN, kompensacja i restart bez CASH; terminalny podzbiór pełnego zwrotu pozostawia gracza aktywnego",
+      "assertion": "PARTIAL, NONE, UNKNOWN, kompensacja i restart bez CASH; terminalny podzbiór pełnego zwrotu pozostawia gracza aktywnego Otwarty intent blokuje zerowe wyjście. Dodatnia gałąź zachowuje pełne recovery.",
       "execution": "PLANNED"
     },
     "R05": {
@@ -31544,7 +31750,7 @@
         "S13",
         "S14"
       ],
-      "assertion": "Odmowy przy błędzie uczestnika, koloru, ilości i CAS, awaria atomowa",
+      "assertion": "Odmowy przy błędzie uczestnika, koloru, ilości i CAS, awaria atomowa CAS, hash, pojedynczy NON_PHYSICAL receipt, retry, abort całego write set i zachowanie sald.",
       "execution": "PLANNED"
     },
     "R06": {
@@ -31556,7 +31762,7 @@
         "S27",
         "S28"
       ],
-      "assertion": "AUTO raz, pojemność i rewalidacja restore; odtworzenie i rewalidacja statusu EXITED oraz referencji terminalnych",
+      "assertion": "AUTO raz, pojemność i rewalidacja restore; odtworzenie i rewalidacja statusu EXITED oraz referencji terminalnych AUTO po stabilnym commicie EXITED dokładnie raz. Restore rewaliduje audit/receipt i blokadę anulowania.",
       "execution": "PLANNED"
     }
   },
@@ -31584,5 +31790,23 @@
     "definitionsBeforeBlocked": 11,
     "decisionsAfterBlocked": 0,
     "definitionsAfterBlocked": 0
+  },
+  "r1FinalProjection": {
+    "source": "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
+    "closedBlocker": "EXIT_WITHOUT_CHIPS",
+    "targetInventoryDeltaUnchanged": true,
+    "commandMode": "EXIT_WITHOUT_CHIPS",
+    "exitEvidenceKinds": [
+      "FULL_REDEMPTION",
+      "EXIT_WITHOUT_CHIPS"
+    ],
+    "auditAction": "CHIP_REDEMPTION_COMMITTED",
+    "receiptPhase": "NON_PHYSICAL",
+    "writes": [
+      "gameParticipants",
+      "auditEvents",
+      "metadata"
+    ],
+    "r1Unresolved": 0
   }
 }

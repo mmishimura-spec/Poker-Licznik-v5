@@ -67,7 +67,7 @@ def check_catalog(matrix):
     final_ids = set(final_review["newDecisionIds"])
     historical_ids = {row["id"] for row in matrix["decisions"]}
     # These implementation decisions postdate the frozen G1 assessment and catalog.
-    implementation_ids = {"DEC-575", "DEC-576", "DEC-577", "DEC-578", "DEC-579", "DEC-580", "DEC-581"}
+    implementation_ids = {"DEC-575", "DEC-576", "DEC-577", "DEC-578", "DEC-579", "DEC-580", "DEC-581", "DEC-582"}
     approved_additions = final_ids | implementation_ids
     if (len(registry) != len(active_ids) or historical_ids & approved_additions or final_ids & implementation_ids
         or active_ids != historical_ids | approved_additions
@@ -134,11 +134,18 @@ def check_dec578_inventory():
         raise ValueError("Unexpected DEC-580 target inventory delta")
     criteria = {f"{prefix}{number:02}" for prefix, total in (("U", 5), ("P", 8), ("R", 6))
                 for number in range(1, total + 1)}
-    if impact["approvedDecisions"] != ["DEC-578", "DEC-579", "DEC-580", "DEC-581"] or set(impact["closureRules"]) != criteria:
+    if impact["approvedDecisions"] != ["DEC-578", "DEC-579", "DEC-580", "DEC-581", "DEC-582"] or set(impact["closureRules"]) != criteria:
         raise ValueError("Missing DEC-578–580 closure criteria")
     for rule in impact["closureRules"].values():
         if not rule["scenarioRefs"] or not set(rule["scenarioRefs"]) <= expected["scenarios"] or rule["execution"] != "PLANNED":
             raise ValueError("Invalid shared coverage or an unsupported execution claim")
+    projection = impact["r1FinalProjection"]
+    if (projection["closedBlocker"] != "EXIT_WITHOUT_CHIPS" or projection["r1Unresolved"] != 0
+        or projection["targetInventoryDeltaUnchanged"] is not True
+        or projection["auditAction"] not in impact["targetInventoryDelta"]["auditActions"]
+        or projection["receiptPhase"] != "NON_PHYSICAL"
+        or any(blocker["id"] == "EXIT_WITHOUT_CHIPS" for blocker in impact["blockers"])):
+        raise ValueError("Inconsistent DEC-582 closure projection")
     overlay = catalog["dec578Acceptance"]
     if overlay["decision"] != "DEC-578" or set(overlay["scenarios"]) != {"S08", "S14", "S21", "S24", "S25"}:
         raise ValueError("DEC-578 acceptance overlay is incomplete")

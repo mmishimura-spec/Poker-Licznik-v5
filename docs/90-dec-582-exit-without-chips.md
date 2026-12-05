@@ -7,3 +7,7 @@ DEC-582 — wariant B, APPROVED 2026-12-05. Dobrowolne zakończenie uczestnictwa
 
 ## Domknięcie
 Ustalić ścisłą unię dowodu EXITED dla pełnego zwrotu (intent) i wyjścia bez żetonów (audyt/receipt), również w GameSnapshotV1, bez fikcyjnego exitOperationIntentId. Ustalić legalną rodzinę audytu i rozłączny payload w ramach planowanej CHIP_REDEMPTION_COMMITTED lub istniejącej legalnej akcji, bez udawania faktu finansowego. Jeśli 86 akcji nie wystarcza, zgłosić bloker. Dokładny write set, preflight, hash, dowód odtworzenia i trigger backupu. Zachować dodatni RedemptionEventV1 i recovery DEC-579–581. Bez PREPARED/PHYSICAL_CONFIRMED dla operacji bez fizycznego skutku, bez omijania blokad. Współdzielić U/P/R: A>=3, A=2, wcześniejsze zwroty, wynik, brak zmian finansowych, odmowa rejoin/rebuy/cancel, stale CAS, retry, abort, otwarty intent, backup/restore. Rzeczywisty restore DEV-05.
+
+## Wynik CLOSE-R1-FINAL
+
+[Projekcja docelowa](dev/DEV-04-CLOSE-R1-FINAL-results.md) zamyka EXIT_WITHOUT_CHIPS przez rozłączny dowód EXITED i jedną wspólną akcję CHIP_REDEMPTION_COMMITTED. Dodatnia gałąź wiąże intent, a gałąź wyjścia bez żetonów wiąże audyt z głównym receipt NON_PHYSICAL. Docelowy write set to jeden rekord uczestnika, audyt i ROOT. Stan zerowy wymaga jawnego potwierdzenia, a przy dwóch aktywnych obowiązuje standardowe rozliczenie. Ta delta zastępuje wymóg exitOperationIntentId dla każdego EXITED ze starszej projekcji R1 oraz rozszerza blokadę anulowania o trwałe wyjście bez żetonów. Wykonywalny graf pozostaje bez zmian na tym etapie.
