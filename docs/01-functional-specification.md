@@ -38,3 +38,8 @@ DEC-161–186: sześć statusów uprawnień; Web Locks/fencing CAS; podpisany tr
 Statystyki: 28 KPI indywidualnych, 15 grupowych, 7 rankingów, 12 wykresów, 10 raportów, CSV/JSON/druk. Archiwalni domyślnie poza rankingiem, jawne włączenie; historia zachowana.
 
 [23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).
+
+
+## Aktywna delta DEC-578–582
+
+Aktywny model Home dopuszcza po zakończeniu wyłącznie METADATA_ONLY. Podczas gry zachowuje legalny zwrot, trwałe EXITED i odrębne recovery. [Plan R2](dev/DEV-04-CLOSE-R2-results.md)

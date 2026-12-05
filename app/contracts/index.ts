@@ -2,6 +2,7 @@ import type { z } from 'zod';
 import { auditActionSchemas, commandSchemas, contractSchemas, recordSchemas } from './generated';
 
 export {
+  activeCorrectionSchemas,
   auditActionSchemas,
   auditTypeByAction,
   auditTypes,

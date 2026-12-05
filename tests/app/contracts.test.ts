@@ -56,8 +56,8 @@ test('published inventories match independently parsed specification tables', ()
   sameKeys(auditActionSchemas, samples.audit);
   sameKeys(auditTypeByAction, samples.audit);
   assert.equal(Object.keys(recordSchemas).length, 19);
-  assert.equal(Object.keys(commandSchemas).length, 55);
-  assert.equal(Object.keys(auditActionSchemas).length, 85);
+  assert.equal(Object.keys(commandSchemas).length, 56);
+  assert.equal(Object.keys(auditActionSchemas).length, 86);
   assert.equal(auditTypes.length, 24);
   assert.deepEqual([...new Set(Object.values(auditTypeByAction))].sort(), [...auditTypes].sort());
   for (const [action, type] of Object.entries(auditTypeByAction)) {
@@ -199,6 +199,24 @@ test('backup and command envelope reject crossed versions and extra fields', () 
   acceptsStrictly(contractSchemas.CommandEnvelopeV1, envelope);
   rejects(contractSchemas.CommandEnvelopeV1, { ...envelope, contractVersion: 2 });
   rejects(contractSchemas.CommandEnvelopeV1, { ...envelope, authority: { environment: 'TEST' } });
+});
+
+test('plan confirmation is explicit and disjoint from recorded observations', () => {
+  for (const type of ['INTENT_CONFIRM', 'RECOVERY_STEP_CONFIRM'] as const) {
+    const detailed = fixture(samples.commands, type);
+    const schema = commandSchemas[type];
+    const declaration = { kind: 'PLAN_CONFIRMED', observationId: detailed.intentId,
+      planHash: 'a'.repeat(64), confirmedByOperator: true };
+    acceptsStrictly(schema, { ...detailed, observation: declaration });
+    acceptsStrictly(schema, detailed);
+    for (const observation of [
+      { ...declaration, confirmedByOperator: false },
+      { ...declaration, cashOutCents: 0 },
+      { ...declaration, planHash: 'bad' },
+      { ...declaration, effect: 'PARTIAL' },
+    ]) rejects(schema, { ...detailed, observation });
+    rejects(commandSchemas.RECOVERY_OBSERVE, { ...fixture(samples.commands, 'RECOVERY_OBSERVE'), observation: declaration });
+  }
 });
 
 test('emergency and CR04 wire shapes do not represent authorization', () => {

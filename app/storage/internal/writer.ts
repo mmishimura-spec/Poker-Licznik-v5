@@ -1,6 +1,6 @@
 import canonicalize from 'canonicalize';
-import { financialReads, financialWrites, validateFinancialCommit } from './financial';
-import { auditTypeByAction, contractSchemas } from '../../contracts';
+import { financialReads, financialWrites } from './financial';
+import { activeCorrectionSchemas, auditTypeByAction, contractSchemas } from '../../contracts';
 import type { AuditEvent, CommandEnvelope, CommandName, TableName, TableRecord, Uuid } from '../../contracts';
 import { advance, locked, requirePreflight, requireRootCas, revisions, rootToken, writeTransaction } from './guards';
 import type { Effect, Preflight, RootToken } from './guards';
@@ -8,7 +8,7 @@ import { parseRecord, requireState, rowKey } from './schema';
 import type { Installation, Root, Stores } from './schema';
 import { assertUnusedCommandId, authorityOf, checkReceipt, checkRootReferences, nextRevision, readLocal, readRoot, same, scopeFor } from './state';
 
-type OrdinaryEnvelope = Extract<CommandEnvelope, { authority: { fencingToken: number } }>;
+export type OrdinaryEnvelope = Extract<CommandEnvelope, { authority: { fencingToken: number } }>;
 type Address = { table: TableName; key: string };
 export type Mutation = {
   [N in Exclude<TableName, 'metadata' | 'auditEvents'>]: {
@@ -16,23 +16,34 @@ export type Mutation = {
     mode: 'add' | 'replace';
     record: TableRecord<N>;
   }
-}[Exclude<TableName, 'metadata' | 'auditEvents'>];
-type ReadSet = <N extends TableName>(table: N, key: string) => TableRecord<N> | undefined;
+}[Exclude<TableName, 'metadata' | 'auditEvents'>] | { table: 'games' | 'gameDrafts' | 'gameParticipants'; mode: 'delete'; key: string };
+export type ReadSet = <N extends TableName>(table: N, key: string) => TableRecord<N> | undefined;
 type MarkerAddress = { table: 'settings' | 'gameDrafts' | 'metadata'; key: string };
-type AuditTemplate = { id: Uuid; payload: AuditEvent['payload']; sessionId: Uuid | null; playerId: Uuid | null };
+type Outcome = NonNullable<Extract<AuditEvent['receipt'], { kind: 'STANDARD' }>>['outcome'];
+export type AuditTemplate = { operationIntentId?: Uuid; id: Uuid; payload: AuditEvent['payload']; sessionId: Uuid | null; playerId: Uuid | null };
 
-interface PlannedEffect {
+export interface PlannedEffect {
   mutations: readonly Mutation[];
   audit?: AuditTemplate;
+  companions?: readonly AuditTemplate[];
+  phase?: 'NON_PHYSICAL' | 'PREPARED' | 'PHYSICAL_CONFIRMED' | 'FINAL';
+  outcome?: Outcome;
+  capacityRecords?: readonly unknown[];
+  futureReserveBytes?: number;
   additionalEffects?: readonly Effect[];
-  rootPatch?: Pick<Root, 'activeGameId' | 'activeDraftId'>;
+  effect?: Effect;
+  rootPatch?: Partial<Pick<Root, 'activeGameId' | 'activeDraftId' | 'activeOperationIntentId' | 'nextGameNumber' | 'safetyGates'>>;
 }
 
-interface Rule {
+export interface Rule {
+  readonly intent?: 'ACTIVE';
+  readonly control?: 'CASH' | 'CHIP';
+  readonly receiptActions?: readonly AuditEvent['payload']['action'][];
+  compile?: (request: OrdinaryEnvelope, db: Stores, root: Root, now: number) => Promise<PlannedEffect | undefined>;
   readonly tables: readonly TableName[];
   readonly effect: Effect;
   readonly receipt: { kind: 'STANDARD'; action: AuditEvent['payload']['action'] } |
-    { kind: 'CAS_ONLY'; target: (request: OrdinaryEnvelope) => MarkerAddress;
+    { kind: 'CAS_ONLY'; target: (request: OrdinaryEnvelope, root: Root) => MarkerAddress;
       matches: (request: OrdinaryEnvelope, persisted: ReadSet) => boolean };
   readonly requiresPreflight?: boolean;
   addresses: (request: OrdinaryEnvelope, root: Root) => readonly Address[];
@@ -40,7 +51,7 @@ interface Rule {
 }
 
 export type InternalRules = Readonly<Partial<Record<CommandName, Rule>>>;
-const replaceable = new Set<TableName>(['players', 'accounts', 'games', 'gameDrafts', 'settings', 'operationIntents',
+const replaceable = new Set<TableName>(['players', 'accounts', 'games', 'gameParticipants', 'gameDrafts', 'settings', 'operationIntents',
   'cashReconciliations', 'chipInventories', 'migrationHistory', 'backupHistory', 'deviceTransfers']);
 
 export async function commandHash(request: CommandEnvelope): Promise<string> {
@@ -93,8 +104,18 @@ function authorize(root: Root, request: OrdinaryEnvelope, owner: Uuid, now: numb
   requireState(root.lease?.ownerId === owner && Date.parse(root.lease.expiresAt) > now &&
     root.authorityEpoch === a.authorityEpoch && root.environment === a.environment &&
     root.installationId === a.installationId && root.databaseId === a.databaseId, 'AUTHORITY_DENIED', 'Wrong writer authority');
-  requireState(!root.safetyGates.cashCheckRequired && !root.safetyGates.chipInventoryRequired &&
-    root.safetyGates.locks.length === 0 && !root.activeOperationIntentId, 'AUTHORITY_DENIED', 'Safety gates prevent ordinary writes');
+}
+
+function authorizeEffect(root: Root, rule: Rule) {
+  const cash = rule.control === 'CASH';
+  const chip = rule.control === 'CHIP';
+  const intent = rule.intent === 'ACTIVE';
+  requireState((!root.safetyGates.cashCheckRequired || cash || intent) &&
+    (!root.safetyGates.chipInventoryRequired || chip || intent || cash) &&
+    root.safetyGates.locks.every(({ lock }) => (intent && lock === 'RECOVERY_REQUIRED') ||
+      ((cash || intent) && (lock === 'CASH_PENDING' || lock === 'CASH_MISMATCH'))),
+  'AUTHORITY_DENIED', 'Safety gates prevent this command');
+
 }
 
 async function lookup(db: Stores, root: Root, request: OrdinaryEnvelope): Promise<AuditEvent | undefined> {
@@ -154,12 +175,17 @@ function readMarker(target: MarkerAddress, read: ReadSet) {
   return record && { marker: record.lastWrite, revision: record.businessRevision };
 }
 
-function checkEnvelopeRevisions(request: OrdinaryEnvelope, root: Root, draft?: TableRecord<'gameDrafts'>) {
+function checkEnvelopeRevisions(request: OrdinaryEnvelope, root: Root, rule: Rule, draft?: TableRecord<'gameDrafts'>, intent?: TableRecord<'operationIntents'>) {
   const expected = request.revisions;
   requireState(expected.expectedBusinessRevision === root.businessRevision &&
     (expected.expectedDraftId === null || (draft && expected.expectedDraftId === draft.draftId &&
       expected.expectedDraftRevision === draft.draftRevision && root.activeDraftId === draft.draftId)) &&
-    expected.expectedIntentRevision === null, 'REVISION_CONFLICT', 'Command record revisions differ');
+    (rule.intent === 'ACTIVE' ? intent && expected.expectedIntentRevision === intent.intentRevision :
+      expected.expectedIntentRevision === null), 'REVISION_CONFLICT', 'Command record revisions differ');
+  requireState(rule.intent === 'ACTIVE' ? intent && 'intentId' in request.payload && request.payload.intentId === intent.id &&
+    intent.dataGenerationId === root.dataGenerationId && intent.authorityEpoch === root.authorityEpoch : !root.activeOperationIntentId,
+  'AUTHORITY_DENIED', 'Command does not own the active intent');
+
 }
 
 async function loadReadSet(db: Stores, root: Root, tables: readonly TableName[], addresses: readonly Address[]): Promise<ReadSet> {
@@ -180,6 +206,7 @@ async function loadReadSet(db: Stores, root: Root, tables: readonly TableName[],
 }
 
 function withMarker(mutation: Mutation, request: OrdinaryEnvelope, target: MarkerAddress | undefined): Mutation {
+  if (mutation.mode === 'delete') return mutation;
   const marker = (revision: number) => ({
     commandId: request.commandId, commandHash: request.commandHash, committedRevision: revision,
   });
@@ -197,6 +224,11 @@ async function apply(db: Stores, rule: Rule, mutation: Mutation, read: ReadSet) 
   const name = mutation.table;
   requireState(rule.tables.includes(name) && name !== ('metadata' as TableName) && name !== ('auditEvents' as TableName),
     'VALIDATION_FAILED', 'Undeclared write table');
+  if (mutation.mode === 'delete') {
+    requireState(read(name, mutation.key), 'REVISION_CONFLICT', 'Cannot delete a missing record');
+    await db.main.getStore(name).delete(mutation.key);
+    return;
+  }
   const record = parseRecord(name, mutation.record);
   if (mutation.mode === 'add') {
     await db.main.getStore(name).add(record);
@@ -229,27 +261,29 @@ async function apply(db: Stores, rule: Rule, mutation: Mutation, read: ReadSet) 
   await db.main.getStore(name).put(record);
 }
 
-function standardAudit(template: AuditTemplate, root: Root, request: OrdinaryEnvelope, now: number): AuditEvent {
+function auditRecord(template: AuditTemplate, root: Root, request: OrdinaryEnvelope, now: number, sequence: number,
+  plan?: PlannedEffect): AuditEvent {
   return parseRecord('auditEvents', {
     ...template, id: template.id, eventSchemaVersion: 1, eventKey: template.id,
     eventType: auditTypeByAction[template.payload.action],
     databaseId: root.databaseId, installationId: root.installationId, dataGenerationId: root.dataGenerationId,
     authorityEpoch: root.authorityEpoch, businessRevision: root.businessRevision,
-    technicalRevision: root.technicalRevision, sequenceInCommit: 0, correlationId: request.commandId,
-    occurredAt: new Date(now).toISOString(), operationIntentId: null,
-    requestScope: scopeFor(root.installationId, root.dataGenerationId), requestKey: request.idempotencyKey,
-    receipt: {
+    technicalRevision: root.technicalRevision, sequenceInCommit: sequence, correlationId: request.commandId,
+    occurredAt: new Date(now).toISOString(), operationIntentId: template.operationIntentId ?? null,
+    ...(plan && { requestScope: scopeFor(root.installationId, root.dataGenerationId), requestKey: request.idempotencyKey }),
+    receipt: plan ? {
       kind: 'STANDARD', commandId: request.commandId, commandKey: request.idempotencyKey,
       commandHash: request.commandHash,
-      phase: template.payload.action === 'CORRECTION_COMMITTED' ? 'FINAL' : 'NON_PHYSICAL', intentId: null,
+      phase: plan.phase ?? (template.payload.action === 'CORRECTION_COMMITTED' ? 'FINAL' : 'NON_PHYSICAL'),
+      intentId: template.operationIntentId ?? null,
       ...revisions(root), dataGenerationId: root.dataGenerationId,
-      resultReferenceIds: [template.id], outcome: { kind: 'COMMITTED', error: null },
-    },
+      resultReferenceIds: [template.id], outcome: plan.outcome ?? { kind: 'COMMITTED', error: null },
+    } : null,
   });
 }
 
 
-interface WriteInput {
+export interface WriteInput {
   command: unknown;
   owner: Uuid;
   expected: RootToken;
@@ -266,6 +300,11 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
     const parsed = contractSchemas.CommandEnvelopeV1.safeParse(input.command);
     requireState(parsed.success && !('expectedLocalRevision' in parsed.data), 'VALIDATION_FAILED', 'Bad ordinary command');
     const request = parsed.data;
+    const type = request.payload.type;
+    if (type === 'CORRECTION_START' || type === 'DRAFT_SAVE_CORRECTION' || type === 'CORRECTION') {
+      requireState(activeCorrectionSchemas[type].safeParse(request.payload).success,
+        'VALIDATION_FAILED', 'Only metadata correction is supported');
+    }
     requireState(!(request.payload.type === 'CASH_CONTROL_RESOLVE' && 'cause' in request.payload &&
       request.payload.cause === 'CR04'), 'AUTHORITY_DENIED', 'CR04 without a prior intent is not available');
     const rule = rules[request.payload.type];
@@ -278,15 +317,37 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
       const financial = rule.tables.some((name) => financialWrites.has(name));
       if (financial) for (const name of financialReads) names.add(name);
       if (request.revisions.expectedDraftId) names.add('gameDrafts');
-      return db.main.transaction('rw', [...names].map((name) => db.main.getStore(name)), async () => {
+      const stores = [...names].map((name) => db.main.getStore(name));
+      const now = Date.now();
+      const compiled = rule.compile ? await (async () => {
+        const root = await db.main.transaction('r', stores, async () => {
+          const root = await readRoot(db);
+          activeContext(root, local);
+          authorize(root, request, input.owner, now);
+          await checkRootReferences(db, root);
+          if (await lookup(db, root, request)) return;
+          if (rule.receipt.kind === 'CAS_ONLY') {
+            const target = rule.receipt.target(request, root);
+            checkCasOnlyTarget(request, rule, target, root);
+            const read = await loadReadSet(db, root, [...names], [...rule.addresses(request, root), target]);
+            if (readMarker(target, read)?.marker?.commandId === request.commandId) return;
+          }
+          authorizeEffect(root, rule);
+          requireRootCas(root, input.expected);
+          if (rule.requiresPreflight) requirePreflight(root, request.commandHash, input.preflight);
+          return root;
+        });
+        return root && rule.compile!(request, db, root, now);
+      })() : undefined;
+      return db.main.transaction('rw', stores, async () => {
         const root = await readRoot(db);
         activeContext(root, local);
-        const now = Date.now();
-        authorize(root, request, input.owner, now);
+        authorize(root, request, input.owner, Date.now());
         await checkRootReferences(db, root);
         const previous = await lookup(db, root, request);
         if (previous?.receipt?.kind === 'STANDARD') {
-          requireState(rule.receipt.kind === 'STANDARD' && previous.payload.action === rule.receipt.action &&
+          requireState(rule.receipt.kind === 'STANDARD' && (previous.payload.action === rule.receipt.action ||
+            rule.receiptActions?.includes(previous.payload.action)) &&
             (previous.payload.action !== 'CORRECTION_COMMITTED' ||
               (previous.receipt.phase === 'FINAL' && previous.receipt.intentId === null)),
             'IDEMPOTENCY_CONFLICT', 'Receipt does not match the handler');
@@ -300,8 +361,11 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
           return { status: 'ALREADY_COMMITTED', changed: true, revisions: revisions(previous.receipt), auditEventId: previous.id };
         }
 
-        const target = rule.receipt.kind === 'CAS_ONLY' ? rule.receipt.target(request) : undefined;
+        const target = rule.receipt.kind === 'CAS_ONLY' ? rule.receipt.target(request, root) : undefined;
         const addresses = [...rule.addresses(request, root)];
+        for (const mutation of compiled?.mutations ?? []) if (mutation.mode !== 'add') {
+          addresses.push({ table: mutation.table, key: mutation.mode === 'delete' ? mutation.key : rowKey(mutation.table, mutation.record) });
+        }
         if (target) {
           checkCasOnlyTarget(request, rule, target, root);
           addresses.push(target);
@@ -316,10 +380,13 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
             return { status: 'ALREADY_COMMITTED', changed: true, revisions: revisions(root) };
           }
         }
+        authorizeEffect(root, rule);
         requireRootCas(root, input.expected);
         const draft = request.revisions.expectedDraftId ? await db.main.getStore('gameDrafts')
           .where('draftId').equals(request.revisions.expectedDraftId).first() : undefined;
-        checkEnvelopeRevisions(request, root, draft && parseRecord('gameDrafts', draft));
+        const active = root.activeOperationIntentId ? await db.main.getStore('operationIntents').get(root.activeOperationIntentId) : undefined;
+        checkEnvelopeRevisions(request, root, rule, draft && parseRecord('gameDrafts', draft),
+          active && parseRecord('operationIntents', active));
         if (rule.requiresPreflight) requirePreflight(root, request.commandHash, input.preflight);
 
         if (request.payload.type === 'SETTING_CHANGE') {
@@ -327,19 +394,19 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
           requireState((setting?.revision ?? 0) === request.payload.expectedSettingRevision,
             'REVISION_CONFLICT', 'Setting compare-and-swap');
         }
-        const plan = rule.plan(request, read, root);
+        const plan = rule.compile ? compiled : rule.plan(request, read, root);
         if (!plan) return { status: 'COMMITTED', changed: false, revisions: revisions(root) };
-        const effects = [rule.effect, ...(plan.additionalEffects ?? [])];
+        const effects = [plan.effect ?? rule.effect, ...(plan.additionalEffects ?? [])];
         const effect = effects.includes('B') ? 'B' : effects.includes('R') ? 'R' : 'T';
         let next = advance(root, effect, now);
-        if (plan.rootPatch) next = { ...next,
-          activeGameId: plan.rootPatch.activeGameId, activeDraftId: plan.rootPatch.activeDraftId };
+        if (plan.rootPatch) next = { ...next, ...plan.rootPatch };
         requireState(plan.mutations.length || plan.rootPatch || plan.audit, 'VALIDATION_FAILED', 'Empty write plan');
 
         let event: AuditEvent | undefined;
         if (rule.receipt.kind === 'STANDARD') {
-          requireState(plan.audit?.payload.action === rule.receipt.action, 'VALIDATION_FAILED', 'Required audit event missing');
-          event = standardAudit(plan.audit, next, request, now);
+          requireState(plan.audit && (plan.audit.payload.action === rule.receipt.action ||
+            rule.receiptActions?.includes(plan.audit.payload.action)), 'VALIDATION_FAILED', 'Required audit event missing');
+          event = auditRecord(plan.audit, next, request, now, 0, plan);
           checkReceipt(event);
         } else {
           requireState(!plan.audit && target, 'VALIDATION_FAILED', 'CAS-only must not manufacture audit');
@@ -354,19 +421,34 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
             'VALIDATION_FAILED', 'Missing CAS-only record effect');
           }
         }
-        if (plan.mutations.some((mutation) => financialWrites.has(mutation.table))) {
-          requireState(financial && effect === 'B' && event && request.payload.type === 'CORRECTION' &&
-            request.payload.mode === 'RECORD_CORRECTION' && event.payload.action === 'CORRECTION_COMMITTED' &&
-            event.payload.mode === request.payload.mode && event.payload.gameId === request.payload.gameId &&
-            event.payload.previousRevision.revisionId === request.payload.baseRevisionId,
-          'VALIDATION_FAILED', 'Ordinary financial write requires a matching nonphysical correction and audit receipt');
-          requirePreflight(root, request.commandHash, input.preflight);
-          await validateFinancialCommit(db, plan.mutations, next, event, input.preflight);
+        const companions = (plan.companions ?? []).map((template, index) => auditRecord(template, next, request, now, index + 1));
+        if (rule.compile) {
+          const encoder = new TextEncoder();
+          const sizes = [...plan.mutations.flatMap((item) => item.mode === 'delete' ? [] : [item.record]),
+            next, event, ...companions].filter((row) => row !== undefined).map((row) => encoder.encode(JSON.stringify(row)).byteLength);
+          requireState(sizes.every((size) => size <= 2 * 1024 ** 2), 'BACKUP_LIMIT_EXCEEDED', 'Record exceeds the retained format limit');
+          if (plan.capacityRecords) {
+            requirePreflight(root, request.commandHash, input.preflight);
+            const quote = input.preflight!;
+            const pending = plan.capacityRecords.map((row) => encoder.encode(JSON.stringify(row)).byteLength);
+            const bytes = sizes.reduce((a, b) => a + b, 0);
+            const recovery = pending.reduce((a, b) => a + b, 0) + (plan.futureReserveBytes ?? 0);
+            requireState([...sizes, ...pending].every((size) => size <= quote.largestRecordBytes) && bytes <= quote.requiredBytes &&
+              recovery <= quote.reservedStorageBytes && (quote.availableStorageEstimateBytes ?? 0) - bytes >= recovery,
+            'STORAGE_QUOTA_EXCEEDED', 'Insufficient space for planned records and recovery');
+          }
         }
+        requireState((rule.compile && type !== 'CORRECTION') || !plan.mutations.some((mutation) => financialWrites.has(mutation.table)),
+          'VALIDATION_FAILED', 'Uncompiled financial writes are unavailable');
         for (const mutation of plan.mutations) await apply(db, rule, withMarker(mutation, request, target), read);
         if (event) await db.main.getStore('auditEvents').add(event);
+        for (const other of companions) await db.main.getStore('auditEvents').add(other);
         await checkRootReferences(db, next);
         await db.main.getStore('metadata').put(parseRecord('metadata', next));
+        if (event && plan.outcome && plan.outcome.kind !== 'COMMITTED') {
+          return { status: plan.outcome.kind === 'RECOVERY_REQUIRED' ? 'RECOVERY_REQUIRED' : 'REJECTED',
+            error: plan.outcome.error, intentId: event.operationIntentId, auditEventId: event.id };
+        }
         return { status: 'COMMITTED', changed: true, revisions: revisions(next), ...(event && { auditEventId: event.id }) };
       });
     }));

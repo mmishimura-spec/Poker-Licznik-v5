@@ -15,8 +15,10 @@ export const financialReads = [...financialWrites, 'games', 'gameParticipants', 
 
 export async function validateFinancialCommit(db: Stores, mutations: readonly Mutation[], root: Root, audit: AuditEvent,
   preflight: Preflight | undefined) {
+  requireState(mutations.every((mutation) => mutation.mode !== 'delete'), 'VALIDATION_FAILED', 'Correction cannot delete history');
+  const rows = mutations;
   const size = new TextEncoder();
-  const proposed = [...mutations.map(({ table, record }) => parseRecord(table, record)), parseRecord('metadata', root), audit];
+  const proposed = [...rows.map(({ table, record }) => parseRecord(table, record)), parseRecord('metadata', root), audit];
   const sizes = proposed.map((row) => size.encode(JSON.stringify(row)).byteLength);
   const bytes = sizes.reduce((sum, length) => sum + BigInt(length), 0n);
   requireState(preflight && sizes.every((length) => length <= preflight.largestRecordBytes) &&
@@ -26,7 +28,7 @@ export async function validateFinancialCommit(db: Stores, mutations: readonly Mu
   const load = async <N extends TableName>(table: N) => {
     const before = (await db.main.getStore(table).toArray()).map((row) => parseRecord(table, row));
     const after = new Map(before.map((row) => [rowKey(table, row), row]));
-    for (const mutation of mutations) {
+    for (const mutation of rows) {
       if (mutation.table !== table) continue;
       const row = parseRecord(table, mutation.record), key = rowKey(table, row);
       const current = after.get(key);
@@ -91,7 +93,7 @@ export async function validateFinancialCommit(db: Stores, mutations: readonly Mu
     }
     // Ordinary writer cannot confirm a physical effect or append to an already committed transaction.
     const newIds = new Set(appended.map((row) => row.id));
-    for (const mutation of mutations) if (mutation.table === 'ledgerEntries') {
+    for (const mutation of rows) if (mutation.table === 'ledgerEntries') {
       financialCheck(newIds.has(mutation.record.transactionId), 'Cannot append a line to committed ledger history');
     }
     financialCheck(appended.every((tx) => tx.businessRevision === root.businessRevision &&

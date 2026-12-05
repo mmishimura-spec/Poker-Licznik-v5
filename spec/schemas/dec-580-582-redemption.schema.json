@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "RedemptionChipCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "colorId": {
+          "$ref": "#/$defs/U"
+        },
+        "quantity": {
+          "$ref": "#/$defs/P"
+        }
+      },
+      "required": [
+        "colorId",
+        "quantity"
+      ]
+    },
+    "ExitEvidence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "FULL_REDEMPTION"
+            },
+            "operationIntentId": {
+              "$ref": "#/$defs/U"
+            }
+          },
+          "required": [
+            "kind",
+            "operationIntentId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "EXIT_WITHOUT_CHIPS"
+            },
+            "auditEventId": {
+              "$ref": "#/$defs/U"
+            }
+          },
+          "required": [
+            "kind",
+            "auditEventId"
+          ]
+        }
+      ]
+    },
+    "ParticipationAtSettlement": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "ACTIVE_AT_SETTLEMENT"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "EXITED"
+            },
+            "exitedAt": {
+              "$ref": "#/$defs/UTC"
+            },
+            "exitEvidence": {
+              "$ref": "#/$defs/ExitEvidence"
+            }
+          },
+          "required": [
+            "status",
+            "exitedAt",
+            "exitEvidence"
+          ]
+        }
+      ]
+    },
+    "RedemptionEventV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "$ref": "#/$defs/U"
+        },
+        "playerId": {
+          "$ref": "#/$defs/U"
+        },
+        "playerConsentConfirmed": {
+          "const": true
+        },
+        "operationIntentId": {
+          "$ref": "#/$defs/U"
+        },
+        "chipSetVersionId": {
+          "$ref": "#/$defs/U"
+        },
+        "returnMode": {
+          "enum": [
+            "PARTIAL",
+            "FULL"
+          ]
+        },
+        "participationEnded": {
+          "$ref": "#/$defs/B"
+        },
+        "amountCents": {
+          "$ref": "#/$defs/P"
+        },
+        "returnedChips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RedemptionChipCount"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "transactionIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/U"
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "movementIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/U"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "confirmedAt": {
+          "$ref": "#/$defs/UTC"
+        }
+      },
+      "required": [
+        "sessionId",
+        "playerId",
+        "playerConsentConfirmed",
+        "operationIntentId",
+        "chipSetVersionId",
+        "returnMode",
+        "participationEnded",
+        "amountCents",
+        "returnedChips",
+        "transactionIds",
+        "movementIds",
+        "confirmedAt"
+      ]
+    },
+    "RedemptionOperation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "CHIP_REDEMPTION"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/U"
+        },
+        "playerId": {
+          "$ref": "#/$defs/U"
+        },
+        "playerConsentConfirmed": {
+          "const": true
+        },
+        "participantId": {
+          "$ref": "#/$defs/U"
+        },
+        "chipSetVersionId": {
+          "$ref": "#/$defs/U"
+        },
+        "returnedChips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RedemptionChipCount"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "returnMode": {
+          "enum": [
+            "PARTIAL",
+            "FULL"
+          ]
+        },
+        "planData": {
+          "$ref": "#/$defs/CommonPlan"
+        }
+      },
+      "required": [
+        "kind",
+        "sessionId",
+        "playerId",
+        "playerConsentConfirmed",
+        "participantId",
+        "chipSetVersionId",
+        "returnedChips",
+        "returnMode",
+        "planData"
+      ]
+    },
+    "Command_CHIP_REDEMPTION": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "CHIP_REDEMPTION"
+            },
+            "sessionId": {
+              "$ref": "#/$defs/U"
+            },
+            "playerId": {
+              "$ref": "#/$defs/U"
+            },
+            "playerConsentConfirmed": {
+              "const": true
+            },
+            "returnMode": {
+              "enum": [
+                "PARTIAL",
+                "FULL"
+              ]
+            },
+            "returnedChips": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RedemptionChipCount"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "type",
+            "sessionId",
+            "playerId",
+            "playerConsentConfirmed",
+            "returnMode",
+            "returnedChips"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "CHIP_REDEMPTION"
+            },
+            "sessionId": {
+              "$ref": "#/$defs/U"
+            },
+            "playerId": {
+              "$ref": "#/$defs/U"
+            },
+            "playerConsentConfirmed": {
+              "const": true
+            },
+            "returnMode": {
+              "const": "EXIT_WITHOUT_CHIPS"
+            },
+            "zeroChipsConfirmed": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "sessionId",
+            "playerId",
+            "playerConsentConfirmed",
+            "returnMode",
+            "zeroChipsConfirmed"
+          ]
+        }
+      ]
+    },
+    "Audit_CHIP_REDEMPTION_COMMITTED": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "CHIP_REDEMPTION_COMMITTED"
+            },
+            "kind": {
+              "const": "REDEMPTION"
+            },
+            "redemption": {
+              "$ref": "#/$defs/RedemptionEventV1"
+            }
+          },
+          "required": [
+            "action",
+            "kind",
+            "redemption"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "CHIP_REDEMPTION_COMMITTED"
+            },
+            "kind": {
+              "const": "EXIT_WITHOUT_CHIPS"
+            },
+            "sessionId": {
+              "$ref": "#/$defs/U"
+            },
+            "playerId": {
+              "$ref": "#/$defs/U"
+            },
+            "playerConsentConfirmed": {
+              "const": true
+            },
+            "participantId": {
+              "$ref": "#/$defs/U"
+            },
+            "zeroChipsConfirmed": {
+              "const": true
+            }
+          },
+          "required": [
+            "action",
+            "kind",
+            "sessionId",
+            "playerId",
+            "playerConsentConfirmed",
+            "participantId",
+            "zeroChipsConfirmed"
+          ]
+        }
+      ]
+    }
+  }
+}

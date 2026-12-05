@@ -1,5 +1,7 @@
+import { extendRedemptionContracts } from './redemption-contracts.mjs';
 import { log } from 'node:console';
 import { pid } from 'node:process';
+import { isDeepStrictEqual } from 'node:util';
 import { URL } from 'node:url';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 
@@ -7,9 +9,45 @@ const file = new URL('../spec/schemas/final-05.schema.json', import.meta.url);
 const output = new URL('../app/contracts/generated.ts', import.meta.url);
 const { $schema, $defs: definitions } = JSON.parse(await readFile(file, 'utf8'));
 
+const activeFile = new URL('../spec/schemas/dec-578-active-input.schema.json', import.meta.url);
+const activeDefinitions = JSON.parse(await readFile(activeFile, 'utf8'));
+if (activeDefinitions.$schema !== $schema) throw new Error('Unsupported active contract format');
+const activeCorrections = Object.entries(activeDefinitions.$defs).map(([name, schema]) => {
+  const command = name.slice('Active_'.length);
+  if (!name.startsWith('Active_') || Object.hasOwn(definitions, name) ||
+      schema.$ref !== `final-05.schema.json#/$defs/Command_${command}`) {
+    throw new Error('Invalid active contract reference');
+  }
+  definitions[name] = { ...schema, $ref: `#/$defs/Command_${command}` };
+  return [command, name];
+});
+
+// Extend only the two runtime inputs. The archived graph and persisted observations stay unchanged.
+const confirmationFile = new URL('../spec/schemas/dec-579-confirmation-input.schema.json', import.meta.url);
+const confirmation = JSON.parse(await readFile(confirmationFile, 'utf8'));
+if (confirmation.$schema !== $schema) throw new Error('Unsupported confirmation contract format');
+const confirmationDefinitions = JSON.parse(JSON.stringify(confirmation.$defs),
+  (key, value) => key === '$ref' && typeof value === 'string' && value.startsWith('final-05.schema.json#/$defs/')
+    ? value.slice('final-05.schema.json'.length) : value);
+const { PlanConfirmationInput, Command_INTENT_CONFIRM, Command_RECOVERY_STEP_CONFIRM } = confirmationDefinitions;
+if (!PlanConfirmationInput || Object.hasOwn(definitions, 'PlanConfirmationInput') ||
+    Object.keys(confirmationDefinitions).length !== 3) throw new Error('Unexpected confirmation definitions');
+for (const [name, extended] of Object.entries({ Command_INTENT_CONFIRM, Command_RECOVERY_STEP_CONFIRM })) {
+  const base = definitions[name];
+  const observation = extended?.properties?.observation;
+  if (!isDeepStrictEqual(observation, { oneOf: [base.properties.observation, { $ref: '#/$defs/PlanConfirmationInput' }] }) ||
+      !isDeepStrictEqual({ ...extended, properties: { ...extended.properties, observation: base.properties.observation } }, base)) {
+    throw new Error('Unexpected changes to ' + name);
+  }
+  definitions[name] = extended;
+}
+definitions.PlanConfirmationInput = PlanConfirmationInput;
+
 if ($schema !== 'https://json-schema.org/draft/2020-12/schema') {
   throw new Error('Unsupported contract format');
 }
+
+await extendRedemptionContracts(definitions, $schema);
 
 const prefix = '#/$defs/';
 const keywords = new Set([
@@ -176,6 +214,7 @@ const generated = [
   catalogue('contractSchemas', Array.from(complete.keys(), (name) => [name, name])),
   catalogue('recordSchemas', records),
   catalogue('commandSchemas', commands),
+  catalogue('activeCorrectionSchemas', activeCorrections),
   catalogue('auditActionSchemas', actions),
   `export const auditTypes = Object.freeze(${quote(auditTypes)} as const);`,
   `export const auditTypeByAction = Object.freeze(${quote(auditTypeByAction)} as const);`,

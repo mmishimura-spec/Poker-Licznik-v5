@@ -263,7 +263,7 @@ class BackupFilesTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "VALIDATION_FAILED"):
                     read_import_source(incoming.read_bytes(), mode, VERSIONS, "TEST")
                 self.assertEqual(main.read_bytes(), original)
-                self.assertEqual(list(path.glob("*")), [main, incoming])
+                self.assertCountEqual(path.glob("*"), [main, incoming])
             self.assertEqual(read_snapshot(main.read_bytes())["data"]["backupHistory"], [])
         for patch in ({"payload": "{}"}, {"players": []}, {"secret": "secret"}, {"diagnosticVersion": 2},
                       {"issues": [{**report["issues"][0], "playerId": ident(9979)}]}, {"issues": [

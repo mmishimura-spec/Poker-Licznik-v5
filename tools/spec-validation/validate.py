@@ -66,8 +66,13 @@ def check_catalog(matrix):
     active_ids = {row["id"] for row in registry}
     final_ids = set(final_review["newDecisionIds"])
     historical_ids = {row["id"] for row in matrix["decisions"]}
-    if (len(registry) != len(active_ids) or historical_ids & final_ids or active_ids != historical_ids | final_ids
-        or {row["id"] for row in registry if row["id"] in final_ids and row["status"] == "APPROVED"} != final_ids):
+    # These implementation decisions postdate the frozen G1 assessment and catalog.
+    implementation_ids = {"DEC-575", "DEC-576", "DEC-577", "DEC-578", "DEC-579", "DEC-580", "DEC-581", "DEC-582", "DEC-583"}
+    approved_additions = final_ids | implementation_ids
+    if (len(registry) != len(active_ids) or historical_ids & approved_additions or final_ids & implementation_ids
+        or active_ids != historical_ids | approved_additions
+        or {row["id"] for row in registry if row["id"] in approved_additions and row["status"] == "APPROVED"}
+            != approved_additions):
         raise ValueError("Decision assessment is incomplete")
     home_index = read(ROOT / "docs/traceability/decision-home-index.json")
     index_statuses = {row["decisionId"]: row["status"] for row in home_index["decisions"]}
@@ -85,6 +90,68 @@ def check_catalog(matrix):
     if (gap_statuses != {row["id"]: row["assessment"] for row in matrix["gaps"]}
         or gap_statuses != {row["id"]: row["status"] for row in final_review["gaps"]}):
         raise ValueError("Gap assessment differs from the registry")
+
+
+def check_dec578_inventory():
+    impact = read(ROOT / "docs/traceability/dec-578-impact.json")
+    trace = ROOT / "docs/traceability"
+    catalog = read(ROOT / "docs/35-home-active-tests.json")
+    archived = read(ARCHIVE)
+    expected = {
+        "decisions": {row["id"] for row in read(trace / "decisions.json")["decisions"]},
+        "requirements": {row["requirementId"] for row in read(trace / "requirements.json")["requirements"]},
+        "tests": {row["id"] for row in read(trace / "test-catalog.json")["tests"]},
+        "definitions": set(read(ROOT / "spec/schemas/final-05.schema.json")["$defs"]),
+        "fixtures": {row["id"] for row in read(trace / "fixture-catalog.json")["fixtures"]},
+        "historicalExecutions": {row["test"] for row in archived["testExecution"]},
+        "scenarios": {row["id"] for row in catalog["acceptanceScenarios"]},
+        "v4Regressions": {row["id"] for row in catalog["v4Regressions"]},
+    }
+    dispositions = {"KEEP", "RESTRICT", "SUPERSEDED", "HISTORICAL", "BLOCKED"}
+    for kind, ids in expected.items():
+        rows = impact[kind]
+        if len(rows) != len(ids) or {row["id"] for row in rows} != ids or any(
+            row["impact"] not in dispositions or not row["evidence"] or not row["reason"] for row in rows
+        ):
+            raise ValueError(f"DEC-578 inventory is incomplete: {kind}")
+    if {row["id"]: row["recordedResult"] for row in impact["historicalExecutions"]} != {
+        row["test"]: row["status"] for row in archived["testExecution"]
+    }:
+        raise ValueError("DEC-578 inventory changed historical execution results")
+    current_counts = {"tables": 19, "commands": 55, "auditActions": 85}
+    target_counts = {"tables": 19, "commands": 56, "auditActions": 86}
+    if impact["inventoryCounts"] != {"current": current_counts, "target": target_counts}:
+        raise ValueError("Current and target inventory counts must remain separate")
+    for kind in ("records", "commands", "auditActions"):
+        baseline = archived[kind]
+        actual = [{key: value for key, value in row.items() if key not in {"impact", "norm"}}
+                  for row in impact["publicInventory"][kind]]
+        if actual != baseline:
+            raise ValueError(f"Current public inventory differs from history: {kind}")
+    if impact["targetInventoryDelta"] != {
+        "tables": [], "commands": ["CHIP_REDEMPTION"], "auditActions": ["CHIP_REDEMPTION_COMMITTED"]
+    }:
+        raise ValueError("Unexpected DEC-580 target inventory delta")
+    criteria = {f"{prefix}{number:02}" for prefix, total in (("U", 5), ("P", 8), ("R", 6))
+                for number in range(1, total + 1)}
+    split = {"R06A": ("DEV-04", "EXECUTED"), "R06B": ("DEV-05", "OPEN")}
+    if impact["approvedDecisions"] != ["DEC-578", "DEC-579", "DEC-580", "DEC-581", "DEC-582", "DEC-583"] or set(impact["closureRules"]) != criteria | split.keys():
+        raise ValueError("Missing DEC-578–583 closure criteria")
+    for key, rule in impact["closureRules"].items():
+        scope, execution = split.get(key, (None, "PLANNED"))
+        if (not rule["scenarioRefs"] or not set(rule["scenarioRefs"]) <= expected["scenarios"]
+            or (rule.get("scope"), rule["execution"]) != (scope, execution)):
+            raise ValueError("Invalid shared coverage or an unsupported execution claim")
+    projection = impact["r1FinalProjection"]
+    if (projection["closedBlocker"] != "EXIT_WITHOUT_CHIPS" or projection["r1Unresolved"] != 0
+        or projection["targetInventoryDeltaUnchanged"] is not True
+        or projection["auditAction"] not in impact["targetInventoryDelta"]["auditActions"]
+        or projection["receiptPhase"] != "NON_PHYSICAL"
+        or any(blocker["id"] == "EXIT_WITHOUT_CHIPS" for blocker in impact["blockers"])):
+        raise ValueError("Inconsistent DEC-582 closure projection")
+    overlay = catalog["dec578Acceptance"]
+    if overlay["decision"] != "DEC-578" or set(overlay["scenarios"]) != {"S08", "S14", "S21", "S24", "S25"}:
+        raise ValueError("DEC-578 acceptance overlay is incomplete")
 
 
 def regression():
@@ -130,6 +197,7 @@ def main():
     args = parser.parse_args()
     matrix = read(MATRIX)
     check_catalog(matrix)
+    check_dec578_inventory()
     if args.check_catalog:
         print("Catalog and historical evidence verified")
         return 0

@@ -34,3 +34,8 @@ DEC-281–308: niezależna weryfikacja fixtures i oracle, 100% obowiązkowych pr
 
 ## RTM — DEC-309–328
 Zatwierdzone 328 decyzji, 621 scenariuszy bazowych, 19 tabel, 25 modułów logicznych. Zasady RTM: [18](18-requirements-traceability-matrix.md). Szczegółowe mapowanie i luki pozostają otwarte; G1 niezaliczona. Nie rozpoczynać implementacji.
+
+
+## Aktywna delta DEC-578–582
+
+Docelowe 86 akcji obejmuje jedną CHIP_REDEMPTION_COMMITTED z rozłącznymi dowodami. Zerowe wyjście ma główny NON_PHYSICAL receipt, dodatni ruch zachowuje receipt terminalnego intentu. [Plan R2](dev/DEV-04-CLOSE-R2-results.md)

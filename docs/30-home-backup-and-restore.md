@@ -1,5 +1,8 @@
 # 30 — Home Edition: kopia operacyjna i import
 
+DEC-583 B rozdziela odbiór AUTO na R06A (trwałe zlecenie w DEV-04) i R06B (wykonanie plikowe oraz restore w DEV-05). [Podział odpowiedzialności](91-dec-583-redemption-backup-responsibility.md)
+
+
 Obowiązują DEC-559–565 w zakresie utrzymanym przez DEC-572. Niniejsza tabela zawiera obowiązującą zmianę retencji i eksportu względem [ARCH-SIMPLIFY-03](77-arch-simplify-03.md). Poprzedni tekst z DEC-449–461 pozostaje pod `d24057c`. **FINAL-05 OPEN, G1 BLOCKED.**
 
 ## 1. Format i bezpieczeństwo
@@ -36,6 +39,10 @@ Tabela uwzględnia DEC-572. `AUTO` oznacza wykonanie po zatwierdzonym skutku i o
 Automat uruchamia się po rzeczywistym zatwierdzeniu odpowiedniego skutku i osiągnięciu stabilności. Zdarzenie rozpoznaje się po istniejącym zatwierdzonym skutku, nie po samym kliknięciu, receipt retry ani po nazwie typu pojedynczej pozycji. Zmiana rezerwy nie ustanawia nowego polecenia. Współwystępujące skutki tego samego commita mogą korzystać z jednego stabilnego obrazu. Po rozliczeniu rotowana kopia i niezależna końcowa zachowują odrębne miejsca retencji. Rutynowy eksport zewnętrzny następuje wyłącznie po rozliczeniu. Zalecenie po korekcie finansowej i aktualna kopia przed migracją lub transferem wynikają z odrębnych wierszy. Zalecenie zewnętrzne jest informacją dostępną poza przebiegiem gry, bez timera, przypomnień i dodatkowego okna podczas gry. Obowiązek zewnętrzny po rozliczeniu trwa, dopóki rzeczywista kopia nie przejdzie readback. **Niepowodzenie kopii nie wycofuje zatwierdzonego skutku finansowego.** Przed migracją lub transferem brak jednej z dwóch bieżących kopii blokuje rozpoczęcie odpowiedniej operacji. Ręczna lokalna kopia stabilnego punktu oraz odrębne wymagania ochrony bieżącej gałęzi przed importem pozostają według [44](44-p1-staged-receipts-and-validation.md) i [61](61-final-02-root-history-and-backup-contracts.md).
 
 Klasyfikacja po commicie korzysta z rzeczywistych skutków. Zmiana rezerwy oznacza zmianę netto przypisaną do konta. Przeniesienie środków do rezerwy wyłącznie w ramach zwykłego anulowania zachowuje wiersz NONE. Anulowanie ze zwrotem oznacza rzeczywisty wypływ CASH powiązany z udokumentowanym REFUND. Zmiana metadanych bez księgowań nie jest korektą finansową. Jeden commit z kilkoma przesłankami wystarcza do przygotowania jednego stabilnego obrazu bez mnożenia kopii w obrębie tego samego miejsca retencji. Ponowny odczyt receipt nie jest przesłanką do nowej kopii. [Dowody 04A](78-arch-simplify-04a.md).
+
+### Aktywna delta DEC-578–582
+
+Dodatni terminalny CHIP_REDEMPTION w trybie pełnym lub częściowym oraz trwałe EXITED bez żetonów uruchamiają AUTO wyłącznie dla lokalnej kopii operacyjnej, po stabilizacji. Bez wymiany kopii chronionej i bez dodatkowego eksportu. Powtórzenie receipt nie uruchamia AUTO ponownie. Routing do settlement nie tworzy oddzielnego triggera zwrotu. Standardowy settlement zachowuje obowiązki kopii. Wiersz finansowej korekty powyżej zachowuje znaczenie historyczne. METADATA_ONLY nie spełnia jego warunku, a ścieżka finansowej korekty jest wyłączona. Awaria kopii nie wycofuje zatwierdzonego EXITED ani zwrotu. [Plan R2](dev/DEV-04-CLOSE-R2-results.md)
 
 ### Obowiązek po rozliczeniu (DEC-565 B)
 

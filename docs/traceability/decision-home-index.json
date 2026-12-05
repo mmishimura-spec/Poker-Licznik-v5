@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 574,
+  "count": 583,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -7898,6 +7898,291 @@
         "DEC-548",
         "DEC-556",
         "DEC-563"
+      ]
+    },
+    {
+      "decisionId": "DEC-575",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-REC",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "tasks/DEV-04-FINAL.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S10",
+        "S14"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-551",
+        "DEC-556",
+        "DEC-562",
+        "DEC-573"
+      ]
+    },
+    {
+      "decisionId": "DEC-576",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-GAME",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [
+        "DEC-578"
+      ],
+      "consolidationRef": "tasks/DEV-04-FINAL.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S08",
+        "S11",
+        "S14"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-540",
+        "DEC-542",
+        "DEC-543",
+        "DEC-562",
+        "DEC-573"
+      ]
+    },
+    {
+      "decisionId": "DEC-577",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-GAME",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [
+        "DEC-578"
+      ],
+      "consolidationRef": "tasks/DEV-04-FINAL-C.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S08",
+        "S11",
+        "S14"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-540",
+        "DEC-542",
+        "DEC-543",
+        "DEC-554",
+        "DEC-556",
+        "DEC-576"
+      ]
+    },
+    {
+      "decisionId": "DEC-578",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-GAME",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S08",
+        "S14",
+        "S21",
+        "S24",
+        "S25"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-576",
+        "DEC-577",
+        "DEC-007",
+        "DEC-054",
+        "DEC-055",
+        "DEC-123",
+        "DEC-125",
+        "DEC-257",
+        "DEC-292",
+        "DEC-347",
+        "DEC-348",
+        "DEC-540",
+        "DEC-542",
+        "DEC-543",
+        "DEC-551",
+        "DEC-562",
+        "DEC-573"
+      ]
+    },
+    {
+      "decisionId": "DEC-579",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-REC",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/87-dec-579-plan-confirmation.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S19",
+        "S27"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-532",
+        "DEC-533",
+        "DEC-535",
+        "DEC-539",
+        "DEC-542",
+        "DEC-556",
+        "DEC-558"
+      ]
+    },
+    {
+      "decisionId": "DEC-580",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-GAME",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/88-dec-580-chip-redemption.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S02",
+        "S03",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S19",
+        "S20",
+        "S26",
+        "S27",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-074",
+        "DEC-079",
+        "DEC-111",
+        "DEC-534",
+        "DEC-540",
+        "DEC-554",
+        "DEC-555",
+        "DEC-556",
+        "DEC-562",
+        "DEC-571",
+        "DEC-572",
+        "DEC-574",
+        "DEC-578",
+        "DEC-579"
+      ]
+    },
+    {
+      "decisionId": "DEC-581",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-GAME",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/89-dec-581-participant-exit.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S02",
+        "S03",
+        "S06",
+        "S07",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S19",
+        "S27"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-111",
+        "DEC-534",
+        "DEC-540",
+        "DEC-554",
+        "DEC-556",
+        "DEC-578",
+        "DEC-579",
+        "DEC-580"
+      ]
+    },
+    {
+      "decisionId": "DEC-582",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-GAME",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/90-dec-582-exit-without-chips.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S02",
+        "S06",
+        "S07",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S19",
+        "S27"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-525",
+        "DEC-526",
+        "DEC-528",
+        "DEC-554",
+        "DEC-556",
+        "DEC-572",
+        "DEC-578",
+        "DEC-579",
+        "DEC-580",
+        "DEC-581"
+      ]
+    },
+    {
+      "decisionId": "DEC-583",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/91-dec-583-redemption-backup-responsibility.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S15",
+        "S19",
+        "S20",
+        "S27",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-580",
+        "DEC-581",
+        "DEC-582"
       ]
     }
   ]

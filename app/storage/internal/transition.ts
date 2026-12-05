@@ -1,6 +1,6 @@
 import { contractSchemas } from '../../contracts';
 import { commandHash } from './writer';
-import type { AuditEvent, CommandEnvelope, Uuid } from '../../contracts';
+import type { AuditEvent, CommandEnvelope, TableName, Uuid } from '../../contracts';
 import { advance, locked, requireRootCas, writeTransaction } from './guards';
 import type { RootToken } from './guards';
 import { requireState, localKey, parseRecord, tableNames } from './schema';
@@ -181,7 +181,8 @@ function checkBinding(binding: Binding, state: Snapshot, existing: boolean) {
 
 // Stage adapters belong to the owning domain service. DEV-02 registers no application adapters.
 export interface TransitionAdapter {
-  main: (current: Root | undefined, binding: Binding) => { root: Root; event: AuditEvent };
+  main: (current: Root | undefined, binding: Binding) => { root: Root; event: AuditEvent;
+    openingRows?: readonly { table: Exclude<TableName, 'metadata'>; record: unknown }[] };
   final: (next: Root, main: AuditEvent) => AuditEvent;
 }
 
@@ -273,7 +274,7 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
       }
 
       if (current.stage === 'LOCAL_PREPARED') {
-        const { root, event } = adapter.main(current.root, binding);
+        const { root, event, openingRows } = adapter.main(current.root, binding);
         const installed = parseRecord('metadata', { ...root, lease: null, transition: { phase: 'MAIN_COMMITTED', binding } });
         const sameGeneration = current.root?.dataGenerationId === installed.dataGenerationId;
         requireState(same(authorityOf(installed), binding.to) &&
@@ -291,6 +292,10 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
         'VALIDATION_FAILED', 'Invalid MAIN committed revision or authority');
         const audit = parseRecord('auditEvents', event);
         checkStageEvent(audit, installed, binding);
+        if (openingRows) {
+          requireState(binding.kind === 'INITIALIZE' && !current.root, 'AUTHORITY_DENIED', 'Opening records require empty MAIN');
+          for (const { table, record } of openingRows) await db.main.getStore(table).add(parseRecord(table, record));
+        }
         await db.main.getStore('metadata').put(installed);
         await db.main.getStore('auditEvents').add(audit);
         await checkRootReferences(db, installed);

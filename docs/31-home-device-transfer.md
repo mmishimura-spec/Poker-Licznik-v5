@@ -37,3 +37,8 @@ DEC-537 zatwierdzone: import transferowy to RESTORE TRANSFER, odrębny od TRANSF
 DEC-546–550 APPROVED. Obowiązujące doprecyzowania w [58](58-p1-final-approved-contracts.md) — START, ACTIVATE, bootstrap, ruchy i granica pojemności. Pozostałe warunki FINAL-02/03/04, GAP-001/002/011 OPEN, G1 BLOCKED. Bez implementacji.
 
 FINAL-03-CLOSE: [62](62-final-03-atomic-write-and-recovery-contracts.md) oraz [63](63-final-03-technical-process-contracts.md) — aktualna macierz i procesy techniczne, jawne blokery semantyki dowodów i nieudanych procesów. GAP-001/002/011 OPEN, G1 BLOCKED; bez implementacji.
+
+
+## Aktywna delta DEC-578–582
+
+DEV-05 sprawdzi po restore integralność obu wariantów EXITED i dowody receipt w zachowanej generacji, bez reaktywacji uczestników i kasowania blokady anulowania. [Plan R2](dev/DEV-04-CLOSE-R2-results.md)

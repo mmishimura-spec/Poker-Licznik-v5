@@ -1,6 +1,10 @@
 # Poker Licznik 5.0 — Home Edition
 Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i podstawowe urządzenie mobilne. TEST i PROD odseparowane, dane PROD wyłącznie lokalnie. Implementacja autoryzowana. G1 READY; G2 NOT EVALUATED.
 
+## Odbiór DEV-04
+
+Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 oczekuje na scalenie przez właściciela. Realizacja [planu DEV-05A–E](tasks/DEV-05.md) wymaga odrębnej autoryzacji.
+
 ## Uruchomienie DEV-01
 
 Wymagane są Node z `.node-version` oraz Python 3.12. Zainstaluj zależności przez `npm ci` i uruchom `npm run dev`. Lokalna konfiguracja TEST używa `http://localhost:5173`. Polecenia kontroli, zakres kontraktów i wyniki są w [raporcie DEV-01](docs/dev/DEV-01-results.md).
@@ -15,7 +19,7 @@ Wymagane są Node z `.node-version` oraz Python 3.12. Zainstaluj zależności pr
 - [RTM](docs/18-requirements-traceability-matrix.md)
 - [Luki](docs/traceability/gaps.json)
 
-574 wpisy w rejestrze decyzji, 19 tabel (DEC-518), 24 typy audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 3+1+2 w pełnym JSON NONE + SHA-256. Transfer używa jednego zamrożonego pliku. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
+583 wpisy w rejestrze decyzji, 19 tabel (DEC-518), 24 typy audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 3+1+2 w pełnym JSON NONE + SHA-256. Transfer używa jednego zamrożonego pliku. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
 
 
 **Historyczna DEC-553** szczegółowo opisana w [66](docs/66-final-04-approved-funding-reconstruction.md) została zastąpiona przez DEC-562. Obowiązuje zakaz nowego finansowania bez wcześniejszego trwałego intentu.
@@ -46,3 +50,5 @@ DEC-573 i DEC-574 B APPROVED. [G1-FINAL-CLOSE](docs/83-g1-final-close.md) rekome
 2026-12-04: właściciel zatwierdził raport G1-FINAL-CLOSE, ograniczenia CR04 i EMERGENCY, G1 READY oraz odrębnie zezwolił na implementację. G2 NOT EVALUATED; publikacja PROD nieautoryzowana. GAP-001–014, B06 i FINAL-05 pozostają OPEN, R1.4E PAUSED. Historyczne statusy BLOCKED nie są bieżącą bramą.
 - [Plan implementacji](docs/84-implementation-start.md)
 - [Pierwszy pakiet DEV-01](tasks/DEV-01.md)
+
+DEC-578 B obowiązuje dla Home Edition. Aktywne granice METADATA_ONLY, recovery, odmów i zgodności historycznej określa [kontrakt](docs/86-dec-578-active-contract.md). Stan wykonania etapów i kompletność analizy podaje [macierz wpływu](docs/traceability/dec-578-impact.json).

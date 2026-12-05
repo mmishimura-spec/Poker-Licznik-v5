@@ -25,4 +25,5 @@ jobs:
       - run: npm ci
       - run: python -m pip install -r tools/spec-validation/requirements.txt
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:storage
+      - run: GAME_COVERAGE=1 npm run test:storage
+      - run: node scripts/game-coverage.mjs

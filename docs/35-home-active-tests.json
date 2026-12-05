@@ -5344,5 +5344,25 @@
         "productionAcceptance": "NOT_EXECUTED"
       }
     }
+  },
+  "dec578Acceptance": {
+    "decision": "DEC-578",
+    "source": "docs/86-dec-578-active-contract.md",
+    "historicalCatalogPreserved": true,
+    "scenarios": {
+      "S08": "Metadane i odmowa korekty finansowej, bez zmiany historii lub skutku fizycznego.",
+      "S14": "Odmowa niedozwolonej zmiany, zachowanie danych, blokad i rzeczywistych zobowiązań.",
+      "S21": "Odtworzenie starszej kopii wymaga uzgodnienia zobowiązań; bez rekonstrukcji/korekty historii.",
+      "S24": "EMERGENCY tylko w granicach DEC-574 i dowodów rzeczywistych zobowiązań.",
+      "S25": "Brak dowodu indywidualnych zobowiązań utrzymuje RECOVERY_PENDING i blokadę."
+    },
+    "sharedEvidence": {
+      "U01": "METADATA_ONLY",
+      "U02": "odmowa historycznej korekty",
+      "U03": "legalne recovery",
+      "U04": "rozbieżność i blokada",
+      "U05": "restart, retry i CAS"
+    },
+    "execution": "PENDING_SIMPLIFY_02_03"
   }
 }

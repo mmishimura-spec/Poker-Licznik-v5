@@ -195,3 +195,20 @@ Macierz zawiera indywidualne źródła, decyzje, przypadki, wyniki i pozostałe 
 ## DEV-03 — kod finansowy i próby trwałości
 
 [Raport DEV-03](dev/DEV-03-results.md) wiąże FIN-01–10 z F01–F12. Obliczenia księgi i żetonów mają niezależne oczekiwania liczbowe. Chromium potwierdza atomowy zapis korekty, odmowę przy podmienionym kolorze, wycofanie zapisu, CAS, receipt i ponowienie po restarcie. To dowody dla GAP-001/002 w granicach kodu finansowego oraz GAP-011 w zakresie aktualności preflight, rozmiaru partii i kontrolowanego błędu quota. Kryteria G2 i statusy GAP pozostają bez zmian.
+
+## DEV-04 — aplikacyjne dowody cyklu gry i recovery
+
+[Raport DEV-04](dev/DEV-04-results.md) wiąże GAME-01–10 i CAP-01–05 ze scenariuszami G01–G12. Dowody Chromium uzupełniają GAP-001/002 w zakresie działających handlerów i atomowego PREPARED/F, a GAP-011 w zakresie aktualnego preflight, odmowy i wznowienia po kontrolowanym błędzie quota. Warianty częściowe i brakujące dowody są jawnie wymienione w raporcie. Statusy GAP oraz odbiór G2 pozostają w rejestrze projektu.
+
+DEV-04-CLOSE rozszerza dowody G06, G08 i G09 o trwałe kroki recovery i kompensację, zwrot bieżącego koszyka sesji po wymianie, formalnie rozdzielone źródła zamknięć i korekty zachowujące wcześniejszą historię. Próby dokumentują odmowę CR08 bez powiązania z właścicielem zewnętrznym i odróżniają G01/G11 aplikacyjne od odbioru docelowego środowiska. [Wyniki i granice dowodów](dev/DEV-04-results.md)
+
+DEV-04-FINAL mapuje DEC-575 do odmów G03/DF-01 oraz DEC-576 do G09/DF-02–06. Odmowa zwrotu obcej gotówki zachowuje blokadę także przy wznowieniu. Ścieżki wymagające dalszych dowodów korekty pozostają otwarte. [Raport DEV-04](dev/DEV-04-results.md#dev-04-final--dec-575-i-dec-576)
+
+## DEC-578 — obowiązująca delta Home
+
+REQ-FIN-014 i REQ-FIN-015 obejmują odpowiednio niezmienność księgi i kontrolę rewizji, w tym zachowany METADATA_ONLY oraz odmowę ponownego rozliczenia. Stare dodatnie próby korekt finansowych mają znaczenie historyczne. Ich asercje atomowości, braku podwójnego skutku i trwałości obowiązują w legalnych ścieżkach. Powiązania i decyzję o wdrożeniu weryfikacji podają [kontrakt](86-dec-578-active-contract.md), [katalog](35-home-active-tests.json) i [macierz wpływu](traceability/dec-578-impact.json).
+
+
+## Aktywna delta DEC-578–582
+
+CLOSE-R2 mapuje wyłączenie korekt finansowych, deklarację FULL i rozłączne ścieżki zwrotu oraz EXITED na ścieżki implementacji. Wcześniejsze wyniki pozostają dowodami historycznymi. Przegląd asercji należy do odrębnego R3. [Plan R2](dev/DEV-04-CLOSE-R2-results.md)
