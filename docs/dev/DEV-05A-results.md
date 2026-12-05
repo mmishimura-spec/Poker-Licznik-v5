@@ -23,9 +23,11 @@ Właściciel zatwierdził plan DEV-05A–E i autoryzował DEV-05A. PR #5 scalono
 - S17 uzyskał dowód eksportu i readback, S18 ma dowody odmowy i zachowania danych dla sprawdzonych awarii, a S20 dowód odrzucenia uszkodzonej kopii przez wspólny czytnik. Pełne wyniki scenariuszy uwzględnią rotację, politykę AUTO i staging we właściwych etapach.
 - Zachowano inwentarz 19 tabel / 56 poleceń / 86 akcji, 583 decyzje, 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. P08 w części rzeczywistego restore i R06B pozostają OPEN. Statusy GAP zachowano. G1 READY. G2 NOT EVALUATED.
 
+Dodatkowo istniejący niezależny walidator `model_backup_errors` (z rejestracją kontraktów przez `import contracts`) zgłosił 0 niezgodności dla jednego syntetycznego obrazu aktywnej gry zapisanego przez implementację w Chromium. Wynik dotyczy tej próbki. [Walidator niezależny](../../tools/spec-validation/backup.py)
+
 ## Odtworzenie
 
-Środowisko lokalne Node 24.22.3, Python 3.12.14 i Chromium 156.0.8078.79 na Debian 13. Typecheck, lint, testy aplikacji (191 PASS, 0 FAIL, 0 SKIP), build TEST/PROD i lekka kontrola katalogu przeszły. Testy aplikacyjne generują syntetyczne fixtures. Chromium korzysta z tych samych wejść bez równoległego nadpisywania ich przez inny proces. Stan kontroli zdalnych pokazuje PR dla commita raportu.
+Środowisko lokalne Node 24.22.3, Python 3.12.14 i Chromium 156.0.8078.79 na Debian 13. Typecheck, lint, testy aplikacji (191 PASS, 0 FAIL, 0 SKIP), pełny Chromium/IndexedDB (59 PASS, 0 FAIL, 0 SKIP, w tym trzy próby DEV-05A), build TEST/PROD i lekka kontrola katalogu przeszły. Testy aplikacyjne generują syntetyczne fixtures. Chromium korzysta z tych samych wejść bez równoległego nadpisywania ich przez inny proces. Stan kontroli zdalnych pokazuje PR dla commita raportu.
 
 ```bash
 npm ci
