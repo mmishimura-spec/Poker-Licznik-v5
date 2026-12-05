@@ -36060,6 +36060,15 @@
     "handoff": {
       "P08Restore": "OPEN_DEV-05",
       "R06B": "OPEN_DEV-05"
-    }
+    },
+    "testBase": "39606c2b9d2b4017530c8c7b9a02438e6e07d38f",
+    "determination": "DEV04_SCOPE_READY_FOR_OWNER_REVIEW",
+    "testRuns": {
+      "application": 189,
+      "chromium": 56,
+      "fail": 0,
+      "skip": 0
+    },
+    "criticalHighUnresolvedInReviewedScope": 0
   }
 }
