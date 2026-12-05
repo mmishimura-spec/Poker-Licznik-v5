@@ -5509,6 +5509,13 @@
       "reason": "Wariant B. DEV-04 obejmuje R06A, czyli trwałe i idempotentne zlecenie AUTO po stabilnym commicie, z zachowaniem obowiązku po restarcie i awarii. DEV-05 obejmuje R06B, czyli zapis pliku, readback, potwierdzenie, awarie, rotację 3+1+2, ochronę kopii końcowej i rewalidację restore.",
       "norm": "docs/91-dec-583-redemption-backup-responsibility.md",
       "evidence": "docs/dev/DEV-04-SIMPLIFY-02C-CLOSE-results.md"
+    },
+    {
+      "id": "DEC-584",
+      "impact": "KEEP",
+      "reason": "Metodologia współdzielenia dowodów nie zmienia kontraktów DEC-578–583 ani ich kryteriów odbioru.",
+      "norm": "docs/09-project-decisions.md#dec-584-b--optymalizacja-metodologii-testowania",
+      "evidence": "tasks/DEV-05.md#grupy-dowodów-b01b10"
     }
   ],
   "requirements": [

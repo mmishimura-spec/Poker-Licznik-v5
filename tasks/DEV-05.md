@@ -6,6 +6,25 @@
 
 A dostarcza jedną ścieżkę plikową i dowód readback. B używa jej do AUTO, rotacji i potwierdzania obowiązków. C używa tego samego czytnika i walidacji wejścia oraz wdraża koordynator importu. D stosuje koordynator z C i zapis z A z odrębnymi bramami TRANSFER i EMERGENCY. E składa dowody z etapów A–D oraz wykonuje wspólną regresję i potrzebne próby end-to-end. Wyniki etapów mogą pokrywać kilka scenariuszy. Weryfikować rzeczywiste dane syntetyczne przez API aplikacji, IndexedDB/Dexie, Web Locks i rzeczywisty zapis oraz odczyt plików. Zachować istniejące dowody 04A–04C.1 jako materiał do doboru wariantów. [30](../docs/30-home-backup-and-restore.md) · [79](../docs/79-arch-simplify-04b.md) · [80a](../docs/80a-arch-simplify-04c1.md)
 
+## Grupy dowodów B01–B10
+
+[DEC-584 B](../docs/09-project-decisions.md#dec-584-b--optymalizacja-metodologii-testowania) przypisuje wspólnym mechanizmom jeden zestaw referencyjny. W raporcie etapu powiąż wymaganie, grupę, wariant i asercję z identyfikatorem testu, wynikiem i SHA. Wskazuj, czy dowód został wykonany, współdzielony czy pozostaje otwarty. Przed konsolidacją zapisz mapę stary test/asercja → test/asercja zastępcza i wskaż zachowane odmowy, granice i skutki. Samo odwołanie do grupy nie potwierdza wykonania ani kompletności.
+
+| Grupa | Etap referencyjny | Wspólny dowód i odrębne przypadki |
+|---|---|---|
+| B01 Format | A | Wspólny czytnik NONE, niezależne SHA-256, klasy poprawnego i uszkodzonego wejścia, limity, wersje, środowisko i typ. C i D współdzielą próby parsera oraz sprawdzają własne reguły dopuszczenia. |
+| B02 Autoryzacja | A, rozszerzenie w C | Wspólne asercje lease, CAS B/R/T, generacji, authorityEpoch, Web Locks, fencing, ROOT/LOCAL i braku mutacji po odmowie. Parametryzować przy wspólnym mechanizmie. D sprawdza dodatkowe wymagania źródła i celu. |
+| B03 Zapis i readback | A | Jeden zestaw prób zapisu pliku, integralności, historii, receipt i rozróżnienia EXPORTED/VERIFIED. Późniejsze etapy sprawdzają odmienne momenty i warunki potwierdzenia. |
+| B04 AUTO | B | Trwałość obowiązku, stabilność, niepowtarzalność, awarie, retry, restart i R06B w części zapisu. Różne triggery sprawdzać przez ich skutki i odmiany zobowiązania. |
+| B05 Rotacja | B | 3+1+2, ochrona poprzednich kopii i niezależnego punktu końcowego, odmowa przy braku miejsca oraz podmiana dopiero po udanym odczycie. |
+| B06 Wspólny import | C | Staging V0–V6, ochrona gałęzi, przejścia ROOT/LOCAL, receipt, abort i recovery. D korzysta z tych samych asercji i sprawdza różnice ścieżek. |
+| B07 STANDARD | C | Bramy STANDARD, starszy punkt i zobowiązania, kontrole fizyczne oraz rzeczywisty restore dowodów P08 i R06B. |
+| B08 TRANSFER | D | Aktualne kopie, RETIRED przed wydaniem pliku, identyczne bajty przy ponowieniu, dwie instalacje i osobne bramy celu. |
+| B09 EMERGENCY | D | Zweryfikowany EXTERNAL, odrębne potwierdzenia, RECOVERY_PENDING i odmowa aktywacji zgodnie z DEC-574. |
+| B10 Integracja | E | Przebiegi między etapami, S26–S28 i CAP-01–06 oraz wspólna regresja. Rozdzielić dowody przeglądarkowe, docelowego urządzenia i odbioru G2. |
+
+Grupy nie zastępują kryteriów etapów. Wspólne narzędzia awarii, restartu i pojemności stosuj z parametrami właściwymi dla każdej granicy zapisu. W DEV-06–07 oraz G2 stosuj tę samą zasadę współdzielenia z zachowaniem niezależnych oracle i wymagań rzeczywistej technologii. Zachowaj wszystkie 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Próby na ścieżkach krytycznych i minimum 95% linii krytycznych domen pozostają wymagane dla G2.
+
 ### DEV-05A — zapis, integralność, readback i historia
 
 - Jeden zapis i czytnik HomeBackupV1 w ścisłym JSON NONE UTF-8. Obliczyć SHA-256 z dokładnych bajtów payloadu i sprawdzić przed parsowaniem payloadu. Współdzielić parser, limity, sprawdzanie typu i wersji oraz walidację pełnego obrazu. Przechwycić spójny stabilny obraz 19 tabel wraz z wymaganymi terminalnymi intentami, dowodami i projekcją ROOT. Pominąć wykonawcze lease, fence i LOCAL. Zachować TEST/PROD i rozdzielenie diagnostyki od importu.
