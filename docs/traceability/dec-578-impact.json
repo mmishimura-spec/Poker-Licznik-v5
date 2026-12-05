@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "baseline": "39ace5338d05826a36fadf634addc35950bbfc8b",
   "decision": "DEC-578",
-  "status": "CONTRACT_REVIEW_COMPLETE_CI_REQUIRED",
+  "status": "CLOSE_ACCEPTED_02A_AUTHORIZED",
   "classificationNote": "Klasyfikacja DEC-578–582 po R1–R4. Dowody przeglądu kontraktowego są odrębne od planowanych prób wykonawczych, otwartych GAP i odbioru G2.",
   "decisions": [
     {
@@ -35867,7 +35867,7 @@
     "remainingContractBlockers": 0,
     "gates": {
       "ci": "REQUIRED_SUCCESS_FOR_REVIEWED_HEAD",
-      "implementation": "OWNER_ACCEPTANCE_REQUIRED",
+      "implementation": "AUTHORIZED_02A_ONLY",
       "g2": "NOT_EVALUATED"
     },
     "acceptanceCriteria": {
@@ -35896,6 +35896,17 @@
         "R05",
         "R06"
       ]
+    },
+    "ownerAcceptance": {
+      "status": "ACCEPTED",
+      "commit": "44b120f2ff6e636d3ed320eccdd2e327b5a593d9",
+      "checks": {
+        "checks": "SUCCESS",
+        "storage": "SUCCESS",
+        "evidence": "SUCCESS"
+      },
+      "authorizedStage": "SIMPLIFY-02A",
+      "decision": "DEC-578 B"
     }
   }
 }

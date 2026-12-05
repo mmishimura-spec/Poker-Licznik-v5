@@ -7,6 +7,19 @@ const file = new URL('../spec/schemas/final-05.schema.json', import.meta.url);
 const output = new URL('../app/contracts/generated.ts', import.meta.url);
 const { $schema, $defs: definitions } = JSON.parse(await readFile(file, 'utf8'));
 
+const activeFile = new URL('../spec/schemas/dec-578-active-input.schema.json', import.meta.url);
+const activeDefinitions = JSON.parse(await readFile(activeFile, 'utf8'));
+if (activeDefinitions.$schema !== $schema) throw new Error('Unsupported active contract format');
+const activeCorrections = Object.entries(activeDefinitions.$defs).map(([name, schema]) => {
+  const command = name.slice('Active_'.length);
+  if (!name.startsWith('Active_') || Object.hasOwn(definitions, name) ||
+      schema.$ref !== `final-05.schema.json#/$defs/Command_${command}`) {
+    throw new Error('Invalid active contract reference');
+  }
+  definitions[name] = { ...schema, $ref: `#/$defs/Command_${command}` };
+  return [command, name];
+});
+
 if ($schema !== 'https://json-schema.org/draft/2020-12/schema') {
   throw new Error('Unsupported contract format');
 }
@@ -176,6 +189,7 @@ const generated = [
   catalogue('contractSchemas', Array.from(complete.keys(), (name) => [name, name])),
   catalogue('recordSchemas', records),
   catalogue('commandSchemas', commands),
+  catalogue('activeCorrectionSchemas', activeCorrections),
   catalogue('auditActionSchemas', actions),
   `export const auditTypes = Object.freeze(${quote(auditTypes)} as const);`,
   `export const auditTypeByAction = Object.freeze(${quote(auditTypeByAction)} as const);`,

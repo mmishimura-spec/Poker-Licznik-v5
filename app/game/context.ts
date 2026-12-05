@@ -133,6 +133,9 @@ export function gameRule(effect: Rule['effect'], receipt: Rule['receipt'],
           table, readTables.includes(table) ? (await db.main.getStore(table).toArray()).map((record) => parseRecord(table, record)) : [],
         ]))) as Image;
       });
+      requireState(!data.operationIntents.some((intent) =>
+        intent.id === root.activeOperationIntentId && intent.payload.kind === 'CORRECTION'),
+      'AUTHORITY_DENIED', 'Unsupported historical correction intent remains locked');
       try {
         return await run(new GameContext(request, root, data, now));
       } catch (error) {

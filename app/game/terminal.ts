@@ -13,7 +13,6 @@ import { snapshotHash } from './bootstrap';
 import { materialize, verifyProposal } from './physical';
 import type { Intent, Observation, PlannedMovement, PlannedTransaction } from './physical';
 import { revisionRef, sessionRef } from './sessions';
-import { finishPhysicalCorrection } from './revisions';
 
 type Evidence = NonNullable<Intent['resolutionEvidence']>;
 export type Fact = { observationId: Uuid; observationMovementId: Uuid };
@@ -156,6 +155,7 @@ export async function finish(context: GameContext, intent: Intent, refs: readonl
   subset?: { transactions: PlannedTransaction[]; movements: PlannedMovement[];
     exchange?: { byFact: ReadonlyMap<Uuid, Uuid>; ids: Uuid[] } }): Promise<PlannedEffect> {
   const payload = intent.payload;
+  verify(payload.kind !== 'CORRECTION', 'Historical financial correction cannot be completed');
   verify(intent.expectedBusinessRevision === context.root.businessRevision, 'Business context changed after PREPARED');
   const planned = subset ?? payload.planData;
   const booked = materialize(context, intent, planned.transactions, planned.movements);
@@ -225,11 +225,6 @@ export async function finish(context: GameContext, intent: Intent, refs: readonl
       operationIntentIds: [...row.operationIntentIds, intent.id] } });
     companions.push(context.audit({ action: 'CASH_SHORTAGE_REPLENISHED', amountCents: resolution.cashInCents,
       controlId: row.id, intentId: intent.id }, info));
-  } else if (payload.kind === 'CORRECTION') {
-    const changed = await finishPhysicalCorrection(context, intent, terminal, ledger);
-    mutations.push(...changed.mutations);
-    companions.push(changed.audit);
-    patch = { activeDraftId: null, safetyGates: { ...context.root.safetyGates, cashCheckRequired: true } };
   } else if (payload.kind === 'GAME_SETTLEMENT') {
     const { game, inventory, revision } = await closingRevision(context, intent, projection);
     const pool = context.data.accounts.find((row) => row.type === 'GAME_POOL' && row.ownerId === game.sessionId);

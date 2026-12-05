@@ -1,6 +1,10 @@
 # AGENTS.md — obowiązujące instrukcje Codex
 Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty domeny. G1 READY; implementacja autoryzowana przez właściciela 2026-12-04. Obowiązuje docs/84-implementation-start.md i tasks/DEV-01.md. Nie rozwiązuj niejasności reguł biznesowych samodzielnie. Rejestruj GAP. Nie używaj historycznych specyfikacji sprzecznych z Home (30–35). Zachowaj historię decyzji i testów.
 
+## Aktywny etap DEV-04-SIMPLIFY-02A
+
+Właściciel odebrał CLOSE-R1–R4 dla `44b120f2ff6e636d3ed320eccdd2e327b5a593d9` po SUCCESS trzech kontroli CI. Wykonać wyłącznie 02A (DEC-578 B) w PR #5 na codex/dev-04. Wpisy dotyczące wcześniejszych etapów poniżej zachowują kontekst historyczny. 02B, 02C, SIMPLIFY-03 oraz DEV-05 wymagają odrębnego rozpoczęcia. G1 READY i G2 NOT EVALUATED.
+
 ## Niezmienne zasady
 - Całkowite grosze, bezpieczna arytmetyka, podwójny zapis, niezmienna księga i korekty przez odwrócenie. DEC111/534: pełna zgodność wartości puli i każdego koloru względem zatwierdzonej ewidencji netto sesji, w tym zweryfikowanych ruchów recovery; zero tolerancji, brak bypass.
 - Jeden nierozliczony zamiar, trwały plan przed fizycznym działaniem, brak automatycznego ponowienia. Atomowość, CAS, idempotencja, generacja, authorityEpoch i fencing. Fail closed przy konflikcie magazynów.

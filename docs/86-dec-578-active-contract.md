@@ -25,14 +25,9 @@ Zachować legalne anulowania i REFUND/KEEP w aktywnej sesji, wypłaty, wymiany, 
 
 W SIMPLIFY-02 rozdzielić dekodowanie istniejących rekordów od walidacji nowego zapisu. Na wejściu poleceń zawęzić CorrectionMode/CorrectionDraft/CorrectionProposalV1 jak wyżej. Publiczny dispatcher musi odmówić także poprawnemu strukturalnie starszemu wariantowi. Utrzymać rozpoznawanie terminalnego historycznego OperationPayload.CORRECTION, FundingProvenance.CORRECTED, LedgerTransactionType.CORRECTION, historycznych CashControlEvidenceBatch i akcji audytu, jeżeli istnieją odpowiednie dane. Nie dodawać FUNDING_REMOVAL. Historyczny receipt pozostaje dowodem wcześniejszego zapisu, bez ponownego skutku. Nie reinterpretować trybu starego nieterminalnego intentu korekty jako metadanych. W takim przypadku zachować obraz i blokadę do rozstrzygnięcia zgodności.
 
-Przed zawężeniem trwałych rekordów właściciel musi potwierdzić stan rzeczywistych instalacji v5 od DEC-555. Potwierdzenie sprzed implementacji nie określa bazy po DEV-04. Potrzebny jest wynik inwentaryzacji wersji, korekcyjnych szkiców, intentów, rewizji, audytu i księgi lub jednoznaczne potwierdzenie ich braku. Status **BLOCKED** dla zmiany formatu. Obecny generator Python, graf JSON i Zod nadal przyjmują dotychczasowe warianty, a istniejący kod biznesowy realizuje część ścieżek FINAL-A. To przejściowa rozbieżność realizacji z aktywnym kontraktem. Zakres zmian i testów jest w [macierzy](traceability/dec-578-impact.json).
+Właściciel potwierdził 2026-12-04 brak danych użytkowych v5 wymagających migracji. Ustalenie wynika z deklaracji właściciela. Nie przeprowadzano inspekcji urządzeń. Odbiór CLOSE-R1–R4 i zgoda właściciela obejmują 02A. Dane testowe odtwarzać w izolowanym TEST.
 
-
-## Aktualizacja bramy danych — 2026-12-04
-
-Potwierdzenie właściciela 2026-12-04 (DEC-555 / DEC-578 B): brak rzeczywistych danych użytkowych v5 wymagających zachowania; dane testowe można odtworzyć. Brama zgodności danych dla projektowania nowego schematu zostaje rozstrzygnięta na podstawie deklaracji właściciela, nie niezależnej inspekcji urządzeń. Nie wymaga się migracji starych wariantów korekt ani adapterów zgodności. Nie upoważnia to do automatycznego kasowania baz, resetowania danych, ignorowania nieznanych formatów ani zmiany kodu lub schematu w etapie 01. Zachować historyczne artefakty i odmowę nieobsługiwanych danych. Odtwarzanie fixtures wyłącznie w izolowanym TEST.
-Powyższy wcześniejszy status BLOCKED dotyczący braku potwierdzenia właściciela jest zastąpiony tym ustaleniem. Plan zawężenia nadal wymaga odbioru 01 przed implementacją 02.
-
+02A zachowuje bazowy graf JSON jako źródło ścisłej koperty i dekodowania historycznych rekordów. [Aktywna projekcja JSON](../spec/schemas/dec-578-active-input.schema.json) zawęża trzy wejścia korekty. Ten sam generator tworzy aktywne walidatory Zod, używane przez writer przed planowaniem. Dotychczasowy publiczny inwentarz 19/55/85 jest zachowany. Aktywny historyczny intent korekty pozostaje zablokowany bez próby dokończenia finansowego lub resetu. Legalne typy intentów zachowują recovery. Ścieżki 02B i 02C pozostają poza tym zakresem.
 
 ## DEC-579 B2 — wspólny zakres obowiązujący
 

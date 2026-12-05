@@ -1,6 +1,6 @@
 import canonicalize from 'canonicalize';
-import { financialReads, financialWrites, validateFinancialCommit } from './financial';
-import { auditTypeByAction, contractSchemas } from '../../contracts';
+import { financialReads, financialWrites } from './financial';
+import { activeCorrectionSchemas, auditTypeByAction, contractSchemas } from '../../contracts';
 import type { AuditEvent, CommandEnvelope, CommandName, TableName, TableRecord, Uuid } from '../../contracts';
 import { advance, locked, requirePreflight, requireRootCas, revisions, rootToken, writeTransaction } from './guards';
 import type { Effect, Preflight, RootToken } from './guards';
@@ -300,6 +300,11 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
     const parsed = contractSchemas.CommandEnvelopeV1.safeParse(input.command);
     requireState(parsed.success && !('expectedLocalRevision' in parsed.data), 'VALIDATION_FAILED', 'Bad ordinary command');
     const request = parsed.data;
+    const type = request.payload.type;
+    if (type === 'CORRECTION_START' || type === 'DRAFT_SAVE_CORRECTION' || type === 'CORRECTION') {
+      requireState(activeCorrectionSchemas[type].safeParse(request.payload).success,
+        'VALIDATION_FAILED', 'Only metadata correction is supported');
+    }
     requireState(!(request.payload.type === 'CASH_CONTROL_RESOLVE' && 'cause' in request.payload &&
       request.payload.cause === 'CR04'), 'AUTHORITY_DENIED', 'CR04 without a prior intent is not available');
     const rule = rules[request.payload.type];
@@ -433,15 +438,8 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
             'STORAGE_QUOTA_EXCEEDED', 'Insufficient space for planned records and recovery');
           }
         }
-        if (plan.mutations.some((mutation) => financialWrites.has(mutation.table)) && !rule.compile) {
-          requireState(financial && effect === 'B' && event && request.payload.type === 'CORRECTION' &&
-            request.payload.mode === 'RECORD_CORRECTION' && event.payload.action === 'CORRECTION_COMMITTED' &&
-            event.payload.mode === request.payload.mode && event.payload.gameId === request.payload.gameId &&
-            event.payload.previousRevision.revisionId === request.payload.baseRevisionId,
-          'VALIDATION_FAILED', 'Ordinary financial write requires a matching nonphysical correction and audit receipt');
-          requirePreflight(root, request.commandHash, input.preflight);
-          await validateFinancialCommit(db, plan.mutations, next, event, input.preflight);
-        }
+        requireState((rule.compile && type !== 'CORRECTION') || !plan.mutations.some((mutation) => financialWrites.has(mutation.table)),
+          'VALIDATION_FAILED', 'Uncompiled financial writes are unavailable');
         for (const mutation of plan.mutations) await apply(db, rule, withMarker(mutation, request, target), read);
         if (event) await db.main.getStore('auditEvents').add(event);
         for (const other of companions) await db.main.getStore('auditEvents').add(other);

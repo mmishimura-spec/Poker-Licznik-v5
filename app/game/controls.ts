@@ -5,7 +5,6 @@ import { compareCash } from '../finance/ledger';
 import { requireState } from '../storage/internal/schema';
 import { nextRevision, same } from '../storage/internal/state';
 import type { InternalRules } from '../storage/internal/writer';
-import { correctWithdrawal } from './cash-correction';
 import { gameRule, standard, uuid, verify } from './context';
 import type { GameContext } from './context';
 
@@ -156,9 +155,8 @@ export const controlRules: InternalRules = {
     const command = commandSchemas.CASH_CONTROL_RESOLVE.parse(context.request.payload);
     const row = cashRecord(context, command.controlId);
     requireState(command.cause !== 'CR08', 'AUTHORITY_DENIED', 'No supported evidence binds the surplus to its actual outside owner');
-    if (command.stage === 'RECORD_COMMITTED') return correctWithdrawal(context, row, command);
     requireState(command.stage === 'FINAL_RECONCILED' &&
-      (command.cause === 'CR01' || command.cause === 'CR07' || command.cause === 'CR05' || command.cause === 'CR06'),
+      (command.cause === 'CR01' || command.cause === 'CR07'),
       'AUTHORITY_DENIED', 'This cause has no implemented positive cash-evidence path');
     const last = row.observations.at(-1), expected = context.ledger().cash;
     const replenished = context.data.operationIntents.filter((intent) => intent.payload.kind === 'CASH_SHORTAGE_REPLENISH' &&
@@ -168,14 +166,12 @@ export const controlRules: InternalRules = {
     verify(row.status === 'MISMATCH' && row.observations.length > 1 && last && last.differenceCents === 0 &&
       last.businessRevision === context.root.businessRevision && last.expectedCashCents === expected &&
       (command.cause !== 'CR07' || (replenished.length > 0 && last.technicalRevision > latestEffect)) &&
-      (command.cause === 'CR01' ? !row.resolutionEvidence.length && replenished.length === 0 :
-        command.cause === 'CR07' ? !row.resolutionEvidence.length : row.causeCode === command.cause &&
-        row.resolutionEvidence.length > 0 && last.technicalRevision > row.resolutionEvidence.at(-1)!.technicalRevision),
+      !row.resolutionEvidence.length && (command.cause !== 'CR01' || replenished.length === 0),
     'Fresh zero-difference count required');
     const record = { ...row, status: 'RESOLVED' as const, causeCode: command.cause, reason: command.reason,
       resolvedAt: context.stamp, finalActualCashCents: expected, finalExpectedCashCents: expected,
       resolutionType: command.cause === 'CR01' ? 'RECOUNT' as const :
-        command.cause === 'CR07' ? 'SHORTAGE_REPLENISHED' as const : row.resolutionType };
+        'SHORTAGE_REPLENISHED' as const };
     return { mutations: [{ table: 'cashReconciliations', mode: 'replace', record }],
       rootPatch: { safetyGates: { ...gates(context, ['CASH_MISMATCH', 'CASH_PENDING']), cashCheckRequired: false } },
       audit: context.audit({ action: 'CASH_RECONCILIATION_COMPLETED', controlId: row.id, finalActualCashCents: expected,

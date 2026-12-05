@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Active_CORRECTION_START": {
+      "$ref": "final-05.schema.json#/$defs/Command_CORRECTION_START",
+      "allOf": [
+        {
+          "properties": {
+            "mode": {
+              "const": "METADATA_ONLY"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Active_DRAFT_SAVE_CORRECTION": {
+      "$ref": "final-05.schema.json#/$defs/Command_DRAFT_SAVE_CORRECTION",
+      "allOf": [
+        {
+          "properties": {
+            "draft": {
+              "properties": {
+                "correctionMode": {
+                  "const": "METADATA_ONLY"
+                },
+                "proposal": {
+                  "properties": {
+                    "participants": {
+                      "type": "array",
+                      "items": false,
+                      "maxItems": 0
+                    },
+                    "funding": {
+                      "type": "array",
+                      "items": false,
+                      "maxItems": 0
+                    }
+                  },
+                  "required": [
+                    "participants",
+                    "funding"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "correctionMode",
+                "proposal"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "draft"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Active_CORRECTION": {
+      "$ref": "final-05.schema.json#/$defs/Command_CORRECTION",
+      "allOf": [
+        {
+          "properties": {
+            "mode": {
+              "const": "METADATA_ONLY"
+            },
+            "proposal": {
+              "properties": {
+                "participants": {
+                  "type": "array",
+                  "items": false,
+                  "maxItems": 0
+                },
+                "funding": {
+                  "type": "array",
+                  "items": false,
+                  "maxItems": 0
+                }
+              },
+              "required": [
+                "participants",
+                "funding"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "mode",
+            "proposal"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  }
+}

@@ -258,18 +258,6 @@ function partial(context: GameContext, intent: Intent, refs: readonly Selected[]
       withdraw(context.account('CASH', null), context.account('PLAYER_RESERVE', payload.playerId), amount),
       { sessionId: null, playerId: payload.playerId, cashEffectType: 'CASH_OUT' })], movements: [] };
   }
-  if (payload.kind === 'CORRECTION') {
-    verify(!observed.chips.size && amount > 0 && amount < intent.plan.cashOutCents && !returned && intent.playerId,
-      'Partial surplus refund requires the observed amount of its prepared payout');
-    const original = payload.planData.transactions.find((row) => row.type === 'REFUND');
-    verify(original && original.playerId === intent.playerId && original.cashEffectType === 'CASH_OUT', 'Missing refund plan');
-    const postings = withdraw(context.account('CASH', null), context.account('PLAYER_RESERVE', intent.playerId), amount);
-    verify(postings.length === original.entries.length && original.entries.every((entry, index) =>
-      entry.accountId === postings[index]!.accountId), 'Partial refund must preserve the prepared accounts');
-    const transactions = payload.planData.transactions.map((row) => row === original ? { ...row,
-      entries: row.entries.map((entry, index) => ({ ...entry, signedAmountCents: postings[index]!.signedAmountCents })) } : row);
-    return { transactions, movements: [] };
-  }
   verify(payload.kind === 'BUY_IN' || payload.kind === 'REBUY', 'Only a complete verified effect can close this operation');
   const moves = payload.planData.movements.flatMap((row) => {
     const quantity = persisted(observed.chips.get(row.movementPlanId!) ?? 0n);
