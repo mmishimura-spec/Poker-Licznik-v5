@@ -1,3 +1,4 @@
+import { backupCoordinator } from '../backup/coordinator';
 import { contractSchemas } from '../contracts';
 import type { CommandEnvelope, Uuid } from '../contracts';
 import { rootToken } from '../storage/internal/guards';
@@ -70,6 +71,7 @@ export async function openGame(environment: Environment) {
   const send = gameDispatcher(db);
   return {
     inspect: () => inspect(db),
+    backup: backupCoordinator(db),
     reserveInstallation: (installationId: Uuid) => reserveInstallation(db, installationId),
     openingBalance: (command: unknown, build: Root['activeBuild']) => openingBalance(db, command, build),
     lease: async (owner: Uuid, durationMs: number) => {

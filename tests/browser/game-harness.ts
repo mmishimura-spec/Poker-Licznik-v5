@@ -1,4 +1,5 @@
 import { contractSchemas } from '../../app/contracts';
+import { readBackup } from '../../app/backup/format';
 import type { CommandEnvelope, Uuid } from '../../app/contracts';
 import { allocationInput } from '../../app/game/allocation';
 import { GameContext, hashDomain, tables } from '../../app/game/context';
@@ -252,3 +253,18 @@ const randomId = () => contractSchemas.U.parse(crypto.randomUUID());
 const api = { ids, randomId, setup, prepare, execute, doCommand, image, current, cashControl, inventory, allocation, active, preparation,
   observation, planConfirmation, commitFull, start, settled, misbookWithdrawal, executePublic, pendingRedemptionBackups, seedBackupOutcome, currentToken };
 window.dev04 = api;
+
+export function backupTestApi() {
+  return {
+    open: () => openGame('TEST'),
+    readBackup,
+    async request(backupId = randomId(), type: 'LOCAL' | 'EXTERNAL' = 'LOCAL') {
+      return { backupId, commandId: randomId(), type, owner: ids.owner, expected: await currentToken() };
+    },
+  };
+}
+
+declare global {
+  interface Window { dev05: ReturnType<typeof backupTestApi> }
+}
+window.dev05 = backupTestApi();

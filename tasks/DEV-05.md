@@ -1,6 +1,6 @@
 # DEV-05 — plan i kryteria odbioru
 
-**Oczekuje na odrębną autoryzację właściciela.** DEV-04 odebrano dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c`. R06A zaakceptowany w DEV-04. **R06B oraz P08 w zakresie rzeczywistego restore pozostają OPEN.** G1 READY. G2 NOT EVALUATED. [Raport odbioru](../docs/dev/DEV-04-SIMPLIFY-03-results.md) · [Plan implementacji](../docs/84-implementation-start.md)
+**Właściciel zatwierdził plan. Autoryzowany jest wyłącznie DEV-05A** na gałęzi `codex/dev-05` od scalenia PR #5 w `94ab02f83dc7e68d72e42b38d27c93a8a4ba2396`. DEV-05B–E wymagają osobnego odbioru i zgody na rozpoczęcie. DEV-04 odebrano dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c`. R06A zaakceptowany w DEV-04. **R06B oraz P08 w zakresie rzeczywistego restore pozostają OPEN.** G1 READY. G2 NOT EVALUATED. [Raport odbioru](../docs/dev/DEV-04-SIMPLIFY-03-results.md) · [Plan implementacji](../docs/84-implementation-start.md)
 
 ## Kolejność i wspólne mechanizmy
 
