@@ -54,4 +54,32 @@ samples = {
     "funding": verified("FundingEvent", synthesize(DEFS["FundingEvent"])),
     "envelope": verified("CommandEnvelopeV1", synthesize(DEFS["CommandEnvelopeV1"])),
 }
+# Active application delta. The historical generator and validators remain frozen.
+sample_id = "00000000-0000-4000-8000-000000000001"
+color_id = "00000000-0000-4000-8000-000000000002"
+redemption = {
+    "type": "CHIP_REDEMPTION", "sessionId": sample_id, "playerId": sample_id,
+    "playerConsentConfirmed": True,
+}
+partial = {**redemption, "returnMode": "PARTIAL", "returnedChips": [{"colorId": color_id, "quantity": 1}]}
+zero = {**redemption, "returnMode": "EXIT_WITHOUT_CHIPS", "zeroChipsConfirmed": True}
+samples["commands"]["CHIP_REDEMPTION"] = partial
+samples["commandVariants"]["CHIP_REDEMPTION"] = [partial, {**partial, "returnMode": "FULL"}, zero]
+old_event = samples["audit"]["PLAYER_CREATED"]
+zero_event = {
+    "action": "CHIP_REDEMPTION_COMMITTED", "kind": "EXIT_WITHOUT_CHIPS", "sessionId": sample_id,
+    "participantId": sample_id, "playerId": sample_id, "playerConsentConfirmed": True, "zeroChipsConfirmed": True,
+}
+positive_event = {
+    "action": "CHIP_REDEMPTION_COMMITTED", "kind": "REDEMPTION", "redemption": {
+        "sessionId": sample_id, "playerId": sample_id, "playerConsentConfirmed": True,
+        "operationIntentId": sample_id, "chipSetVersionId": sample_id, "returnMode": "PARTIAL",
+        "participationEnded": False, "amountCents": 5, "returnedChips": partial["returnedChips"],
+        "transactionIds": [sample_id], "movementIds": [color_id], "confirmedAt": old_event["occurredAt"],
+    },
+}
+samples["audit"]["CHIP_REDEMPTION_COMMITTED"] = {
+    **old_event, "eventType": "FINANCIAL_OPERATION_COMMITTED", "payload": zero_event,
+}
+samples["auditVariants"]["CHIP_REDEMPTION_COMMITTED"] = [zero_event, positive_event]
 print(json.dumps(samples))

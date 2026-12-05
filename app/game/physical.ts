@@ -77,7 +77,8 @@ export async function prepare(context: GameContext, operation: OperationInput,
     dataGenerationId: context.root.dataGenerationId, authorityEpoch: context.root.authorityEpoch, intentRevision: 1,
     planHash: await hashDomain('OPERATION_PLAN', scope), createdAt: context.stamp, confirmedAt: null, resolvedAt: null,
     committedMovementIds: [], committedTransactionIds: [], fundingClosures: [], terminalFundingEvents: [],
-    observations: [], recoverySteps: [], selectedObservations: [], resolutionEvidence: null, resolutionReason: null, resolutionType: null };
+    observations: [], recoverySteps: [], selectedObservations: [], resolutionEvidence: null, resolutionReason: null, resolutionType: null,
+    ...(operation.kind === 'CHIP_REDEMPTION' && { terminalRedemption: null }) };
   const projected = materialize(context, intent, transactions, movements);
   verifyProposal(context, intent, projected);
   return { mutations: [{ mode: 'add', table: 'operationIntents', record: intent }], effect: 'R', phase: 'PREPARED',

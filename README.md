@@ -3,7 +3,7 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 
 ## Aktualny etap DEV-04
 
-Właściciel odebrał CLOSE-R1–R4 i SIMPLIFY-02A dla `ac33197b50c22614819a8d2813f107fa615c3a91`. Autoryzowany zakres obejmuje wyłącznie DEC-579 B2 w SIMPLIFY-02B na PR #5. G1 READY, G2 NOT EVALUATED. [Raport 02A](docs/dev/DEV-04-SIMPLIFY-02A-results.md) · [Zadanie 02B](tasks/DEV-04-SIMPLIFY-02.md)
+Właściciel odebrał SIMPLIFY-02B dla `cbacb20dfd3ddc168c3b5bec1264fdaef3bbe3f9`. Autoryzowany zakres obejmuje wyłącznie DEC-580 B1, DEC-581 i DEC-582 B w SIMPLIFY-02C na PR #5. G1 READY, G2 NOT EVALUATED. [Raport 02B](docs/dev/DEV-04-SIMPLIFY-02B-results.md) · [Zadanie 02C](tasks/DEV-04-SIMPLIFY-02.md)
 
 ## Uruchomienie DEV-01
 

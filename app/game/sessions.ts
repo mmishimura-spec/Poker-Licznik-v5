@@ -76,7 +76,7 @@ export const sessionRules: InternalRules = {
     verify(player?.status === 'ACTIVE' && !draft.payload.startExecutionPlan, 'Player or frozen preparation does not allow additions');
     const roster = context.roster(game);
     const previous = roster.find((row) => row.playerId === player.id);
-    verify(previous?.status !== 'SELECTED' && roster.filter((row) => row.status === 'SELECTED').length < 12, 'Invalid roster change');
+    verify((!previous || previous.status === 'REMOVED') && roster.filter((row) => row.status === 'SELECTED').length < 12, 'Invalid roster change');
     const position = previous?.position ?? nextRevision(roster.reduce((max, row) => Math.max(max, row.position), 0));
     const participant = { id: previous?.id ?? uuid(), gameId: game.id, playerId: player.id, playerNameSnapshot: player.displayName,
       createdAt: previous?.createdAt ?? context.stamp, position, removedAt: null, status: 'SELECTED' as const };

@@ -1,3 +1,4 @@
+import { checkExit, terminalRedemptions } from './redemption';
 import { commandSchemas } from '../contracts';
 import type { TableRecord, Uuid } from '../contracts';
 import { add, exact, persisted, unique } from '../finance/exact';
@@ -84,7 +85,8 @@ export function applyClosure(context: GameContext, options: { reason: string; me
       playerId: member.playerId, fundingClosures: closures, ledger, chips }, { player: member.playerId,
       ...(intent && { id: uuid(), intent: intent.id }) }) };
   }
-  const roster = context.roster(game);
+  const roster = context.roster(game).filter((row) => row.status !== 'EXITED');
+  verify(roster.length === context.roster(game).length, 'Cannot cancel a session with an exited participant');
   const prepared = intent && context.data.auditEvents.find((row) =>
     row.payload.action === 'INTENT_PREPARED' && row.operationIntentId === intent.id && row.dataGenerationId === intent.dataGenerationId);
   verify(!intent || prepared, 'Cancellation requires retained PREPARED');
@@ -126,6 +128,10 @@ export const closureRules: InternalRules = {
   GAME_CANCELLATION: gameRule('B', standard('SESSION_CANCELLED'), (context) => {
     const command = commandSchemas.GAME_CANCELLATION.parse(context.request.payload);
     const game = context.session(command.sessionId, 'PREPARATION', 'IN_PROGRESS', 'COUNTING');
+    const redemptions = terminalRedemptions(context, game.sessionId);
+    const exited = context.roster(game).filter((row) => row.status === 'EXITED');
+    for (const player of exited) checkExit(context, player, game.sessionId, redemptions);
+    verify(!redemptions.length && !exited.length, 'Cancellation is unavailable after redemption or participant exit');
     const set = context.gameSet();
     freshCash(context, game.sessionId);
     const id = uuid();

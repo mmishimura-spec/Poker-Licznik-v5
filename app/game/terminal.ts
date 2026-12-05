@@ -1,3 +1,4 @@
+import { checkExit, redemptionProof, terminalRedemptions } from './redemption';
 import { contractSchemas } from '../contracts';
 import type { TableRecord, Uuid } from '../contracts';
 import { add, exact, persisted } from '../finance/exact';
@@ -116,7 +117,12 @@ async function closingRevision(context: GameContext, intent: Intent, projection:
   const sources = context.funding();
   const events = [...sources.sources.values()].filter(({ session, event }) =>
     session === game.sessionId && !sources.closed.has(event.fundingId)).map(({ event }) => event);
-  const participants = counted.byPlayer.map(({ player, chips, value }) => {
+  const redemptions = terminalRedemptions(context, game.sessionId);
+  const exited = context.roster(game).filter((player) => player.status === 'EXITED');
+  for (const player of exited) checkExit(context, player, game.sessionId, redemptions);
+  const participants = [...counted.byPlayer, ...exited.map((player) => ({ player, value: 0,
+    chips: set.colors.filter(({ status }) => status === 'ACTIVE').map(({ colorId }) => ({ colorId, quantity: 0 })),
+  }))].sort((a, b) => a.player.position - b.player.position).map(({ player, chips, value }) => {
     const all = events.filter((row) => row.playerId === player.playerId);
     const openings = all.filter((row) => row.type === 'OPENING');
     const rebuys = all.filter((row) => row.type === 'REBUY');
@@ -124,25 +130,34 @@ async function closingRevision(context: GameContext, intent: Intent, projection:
     const opening = openings[0]!;
     const rebuyContributionCents = persisted(rebuys.reduce((sum, row) => sum + exact(row.allocatedCents), 0n));
     const totalContributionCents = persisted(exact(opening.allocatedCents) + exact(rebuyContributionCents));
-    return { playerId: player.playerId, playerNameSnapshot: player.playerNameSnapshot, openingContributionCents: opening.allocatedCents,
+    const returned = redemptions.filter((row) => row.playerId === player.playerId);
+    const redemptionValueCents = persisted(returned.reduce((sum, row) => sum + exact(row.amountCents), 0n));
+    const netContributionCents = persisted(exact(totalContributionCents) - exact(redemptionValueCents), Number.MIN_SAFE_INTEGER);
+    const participation = player.status === 'EXITED' ? { status: 'EXITED' as const, exitedAt: player.exitedAt, exitEvidence: player.exitEvidence } :
+      { status: 'ACTIVE_AT_SETTLEMENT' as const };
+    return { participation, redemptionCount: returned.length, redemptionValueCents, netContributionCents,
+      playerId: player.playerId, playerNameSnapshot: player.playerNameSnapshot, openingContributionCents: opening.allocatedCents,
       openingCashReceivedCents: opening.cashReceivedCents, openingCarryCents: opening.reserveUsedCents, rebuyContributionCents,
       totalContributionCents, rebuyCount: rebuys.length, finalChips: chips, finalValueCents: value,
-      netResultCents: persisted(exact(value) - exact(totalContributionCents), Number.MIN_SAFE_INTEGER),
+      netResultCents: persisted(exact(value) - BigInt(netContributionCents), Number.MIN_SAFE_INTEGER),
       dataCompleteness: { openingKnown: true, rebuyKnown: true, totalContributionKnown: true,
         finalValueKnown: true, finalChipsKnown: true, netResultKnown: true, fundingDetailsKnown: true } };
   });
-  const sum = (field: 'openingContributionCents' | 'rebuyContributionCents' | 'totalContributionCents' | 'finalValueCents' | 'rebuyCount') =>
+  const sum = (field: 'openingContributionCents' | 'rebuyContributionCents' | 'totalContributionCents' | 'finalValueCents' | 'rebuyCount' | 'redemptionCount' | 'redemptionValueCents') =>
     persisted(participants.reduce((total, row) => total + exact(row[field]), 0n));
-  verify(sum('totalContributionCents') === counted.poolCents && sum('finalValueCents') === counted.poolCents, 'Final results differ from pool');
+  verify(exact(sum('totalContributionCents')) - exact(sum('redemptionValueCents')) === exact(counted.poolCents) &&
+    sum('finalValueCents') === counted.poolCents &&
+    participants.reduce((total, row) => total + BigInt(row.netResultCents), 0n) === 0n, 'Final results differ from pool');
   const snapshot = contractSchemas.GameSnapshotV1.parse({ origin: 'OPERATIONAL', snapshotSchemaVersion: 1, gameId: game.id,
     gameNumber: game.gameNumber, sessionId: game.sessionId, startedAt: game.startedAt, completedAt: context.stamp,
-    gameDate: game.gameDate, startingLimitCents: game.startingLimitCents, chipSet: game.chipSetSnapshot, fundingEvents: events,
+    gameDate: game.gameDate, startingLimitCents: game.startingLimitCents, chipSet: game.chipSetSnapshot, fundingEvents: events, redemptions,
     ledgerTransactionIds: [...context.data.ledgerTransactions.filter((row) => row.sessionId === game.sessionId).map((row) => row.id),
       ...projection.ledger.transactionIds], chipMovementIds: [...context.data.chipMovements.filter((row) => row.sessionId === game.sessionId)
       .map((row) => row.id), ...projection.chips.movementIds], participants,
     verification: { status: 'VERIFIED', source: 'OPERATIONAL_LEDGER', verifiedAt: context.stamp, evidenceItems: [], reason: null },
     totals: { participantCount: participants.length, openingContributionCents: sum('openingContributionCents'),
-      rebuyContributionCents: sum('rebuyContributionCents'), totalContributionCents: counted.poolCents,
+      rebuyContributionCents: sum('rebuyContributionCents'), totalContributionCents: sum('totalContributionCents'),
+      redemptionCount: sum('redemptionCount'), redemptionValueCents: sum('redemptionValueCents'), netContributionCents: counted.poolCents,
       finalValueCents: counted.poolCents, netResultCents: 0, rebuyCount: sum('rebuyCount') } });
   const revision: TableRecord<'gameRevisions'> = { id: intent.payload.revisionId, revisionNumber: 1, gameId: game.id,
     previousRevisionId: null, revisionType: 'INITIAL', snapshot, snapshotHash: await snapshotHash(snapshot),
@@ -208,6 +223,17 @@ export async function finish(context: GameContext, intent: Intent, refs: readonl
       playerId: payload.playerId, amountCents: result.returned, ledger }, { ...info, id: uuid() }));
     if (payload.kind === 'BUY_IN' && result.reserve) companions.push(context.audit({ action: 'CARRY_IN_COMMITTED', session, ledger,
       playerId: payload.playerId, amountCents: result.reserve }, { ...info, id: uuid() }));
+  } else if (payload.kind === 'CHIP_REDEMPTION') {
+    verify(context.game?.sessionId === payload.sessionId, 'Redemption session changed');
+    const active = context.roster().filter(({ status }) => status === 'SELECTED');
+    const player = active.find((row) => row.id === payload.participantId && row.playerId === payload.playerId);
+    const proof = redemptionProof(intent, terminal, booked.movements);
+    verify(player && (!proof.participationEnded || active.length >= 3), 'Redemption participant is no longer eligible');
+    terminal.terminalRedemption = proof;
+    if (proof.participationEnded) mutations.push({ table: 'gameParticipants', mode: 'replace',
+      record: { ...player, removedAt: null, status: 'EXITED', exitedAt: context.stamp,
+        exitEvidence: { kind: 'FULL_REDEMPTION', operationIntentId: intent.id } } });
+    companions.push(context.audit({ action: 'CHIP_REDEMPTION_COMMITTED', kind: 'REDEMPTION', redemption: proof }, info));
   } else if (payload.kind === 'CASH_WITHDRAWAL') {
     companions.push(context.audit({ action: 'CASH_WITHDRAWAL_COMMITTED', ledger, playerId: payload.playerId,
       amountCents: resolution.cashOutCents }, info));

@@ -2,7 +2,7 @@ import { contractSchemas } from '../../app/contracts';
 import type { CommandEnvelope, Uuid } from '../../app/contracts';
 import { allocationInput } from '../../app/game/allocation';
 import { GameContext, hashDomain, tables } from '../../app/game/context';
-import { gameDispatcher, openGame, signGameCommand } from '../../app/game';
+import { gameDispatcher, openGame, RedemptionRequiresSettlement, signGameCommand } from '../../app/game';
 import { rootToken } from '../../app/storage/internal/guards';
 import { openStores, StorageError, tableNames } from '../../app/storage/internal/schema';
 import type { Stores } from '../../app/storage/internal/schema';
@@ -10,7 +10,7 @@ import { readRoot } from '../../app/storage/internal/state';
 import type { Intent } from '../../app/game/physical';
 
 const id = (number: number) => contractSchemas.U.parse('00000000-0000-4000-8000-' + number.toString(16).padStart(12, '0'));
-const ids = { owner: id(1), alice: id(2), bob: id(3), red: id(4), blue: id(5), game: id(6), session: id(7), family: id(8), set: id(9) };
+const ids = { owner: id(1), alice: id(2), bob: id(3), red: id(4), blue: id(5), game: id(6), session: id(7), family: id(8), set: id(9), carol: id(12) };
 const build = { buildId: '4'.repeat(64), version: '5.0.0', environment: 'TEST' as const, minSchemaVersion: 1, maxSchemaVersion: 1 };
 let db: Stores | undefined;
 async function opened() { return db ??= await openStores('TEST'); }
@@ -20,7 +20,7 @@ async function current() {
   return root;
 }
 
-async function setup() {
+async function setup(threePlayers = false) {
   const api = await openGame('TEST');
   const stamp = new Date().toISOString();
   const reserve = await api.reserveInstallation(id(10));
@@ -33,8 +33,9 @@ async function setup() {
       installationId: reserve.context.installationId, authorityStatus: 'UNASSIGNED', authorityEpoch: 0,
       databaseId: null, dataGenerationId: null, environment: 'TEST', transferId: null,
     }, revisions: { expectedBusinessRevision: null, expectedDraftId: null, expectedDraftRevision: null, expectedIntentRevision: null },
-    payload: { type: 'OPENING_BALANCE', cash: { kind: 'TOTAL', totalCents: 2100 },
-      players: [{ displayName: 'Alicja', playerId: ids.alice, reserveCents: 800 }, { displayName: 'Robert', playerId: ids.bob, reserveCents: 1300 }],
+    payload: { type: 'OPENING_BALANCE', cash: { kind: 'TOTAL', totalCents: threePlayers ? 3100 : 2100 },
+      players: [{ displayName: 'Alicja', playerId: ids.alice, reserveCents: 800 }, { displayName: 'Robert', playerId: ids.bob, reserveCents: 1300 },
+        ...(threePlayers ? [{ displayName: 'Karolina', playerId: ids.carol, reserveCents: 1000 }] : [])],
       chipSet: { chipSetId: ids.family, versionId: ids.set, colors: [color(ids.red, 5, 'Czerwony'), color(ids.blue, 10, 'Niebieski')] },
       inventory: [ids.red, ids.blue].map((colorId) => ({ colorId, available: 300, inGame: 0, disabled: 0, missing: 0 })), historicalGame: null },
   });
@@ -69,7 +70,10 @@ async function execute(input: Prepared, fault?: 'abort' | 'quota' | 'unknown', o
   if (fault === 'quota' || fault === 'abort') store.main.getStore('auditEvents').hook('creating').subscribe(fail);
   if (fault === 'unknown') navigator.storage.estimate = async () => ({});
   try { return await gameDispatcher(store)(input.command, owner, input.expected); }
-  catch (error) { return { error: error instanceof StorageError ? error.code : String(error) }; }
+  catch (error) {
+    return { error: error instanceof StorageError ? error.code : String(error),
+      ...(error instanceof RedemptionRequiresSettlement && { nextCommands: error.nextCommands }) };
+  }
   finally {
     if (fault === 'quota' || fault === 'abort') store.main.getStore('auditEvents').hook('creating').unsubscribe(fail);
     navigator.storage.estimate = estimate;
@@ -108,7 +112,7 @@ async function allocation(mode: 'START' | 'REBUY', player: Uuid, target: number,
   const store = await opened();
   const data = Object.fromEntries(await Promise.all(tables.map(async (table) => [table, await store.main.getStore(table).toArray()])));
   const context = new GameContext({ commandId: id(70) } as never, await current(), data as never, Date.now());
-  const targets = mode === 'START' ? [{ playerId: ids.alice, targetCents: 1000 }, { playerId: ids.bob, targetCents: 1000 }]
+  const targets = mode === 'START' ? context.roster().filter(({ status }) => status === 'SELECTED').map(({ playerId }) => ({ playerId, targetCents: 1000 }))
     : [{ playerId: player, targetCents: target }];
   const input = await allocationInput(context, mode, targets, '5.0.0');
   const matrix = targets.map((row) => ({ playerId: row.playerId, allocatedCents: mode === 'START' ? row.targetCents : awarded,
@@ -120,14 +124,15 @@ async function allocation(mode: 'START' | 'REBUY', player: Uuid, target: number,
     partialAcceptanceReason: mode === 'REBUY' && target !== awarded ? 'Wydanie częściowe' : null, acceptedAt: new Date().toISOString() };
 }
 
-async function preparation(gameId = ids.game, sessionId = ids.session, cash = 2100) {
+async function preparation(gameId = ids.game, sessionId = ids.session, cash = 2100, threePlayers = false) {
   await cashControl('BEFORE_GAME', cash);
   await doCommand({ type: 'SESSION_CREATE', gameId, sessionId, gameDate: '2026-12-04' });
-  for (const playerId of [ids.alice, ids.bob]) await doCommand({ type: 'SESSION_PLAYER_ADD', playerId, sessionId });
+  for (const playerId of [ids.alice, ids.bob, ...(threePlayers ? [ids.carol] : [])]) await doCommand({ type: 'SESSION_PLAYER_ADD', playerId, sessionId });
   const draft = (await (await opened()).main.getStore('gameDrafts').get(gameId))!;
   await doCommand({ type: 'DRAFT_SAVE_PREPARATION', sessionId, draft: { ...draft.payload,
     fundingProposals: [{ playerId: ids.alice, proposedCashCents: 200, proposedTargetCents: 1000 },
-      { playerId: ids.bob, proposedCashCents: 0, proposedTargetCents: 1000 }] } });
+      { playerId: ids.bob, proposedCashCents: 0, proposedTargetCents: 1000 },
+      ...(threePlayers ? [{ playerId: ids.carol, proposedCashCents: 0, proposedTargetCents: 1000 }] : [])] } });
   return allocation('START', ids.alice, 1000, 1000);
 }
 async function active() {
@@ -154,8 +159,8 @@ async function commitFull() {
   await doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: planConfirmation(intent.planHash) });
   return doCommand({ type: 'INTENT_COMMIT', intentId: intent.id });
 }
-async function start(gameId = ids.game, sessionId = ids.session, cash = 2100) {
-  const matrix = await preparation(gameId, sessionId, cash);
+async function start(gameId = ids.game, sessionId = ids.session, cash = 2100, threePlayers = false) {
+  const matrix = await preparation(gameId, sessionId, cash, threePlayers);
   await doCommand({ type: 'ALLOCATION_ACCEPT', sessionId, allocation: matrix });
   const roster = await (await opened()).main.getStore('gameParticipants').where('gameId').equals(gameId).toArray();
   for (const { id: participantId, playerId } of roster.sort((a, b) => a.position - b.position)) {
@@ -181,6 +186,12 @@ async function executePublic(input: Prepared) {
   finally { api.close(); }
 }
 
+async function pendingRedemptionBackups() {
+  const api = await openGame('TEST');
+  try { return await api.pendingRedemptionBackups(); }
+  finally { api.close(); }
+}
+
 // Test-only seed of a known recording error, preserving the original operator observation.
 async function misbookWithdrawal(intentId: Uuid, incorrectCents: number) {
   const store = await opened();
@@ -198,5 +209,5 @@ declare global {
 }
 const randomId = () => contractSchemas.U.parse(crypto.randomUUID());
 const api = { ids, randomId, setup, prepare, execute, doCommand, image, current, cashControl, inventory, allocation, active, preparation,
-  observation, planConfirmation, commitFull, start, settled, misbookWithdrawal, executePublic };
+  observation, planConfirmation, commitFull, start, settled, misbookWithdrawal, executePublic, pendingRedemptionBackups };
 window.dev04 = api;

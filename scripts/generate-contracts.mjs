@@ -1,3 +1,4 @@
+import { extendRedemptionContracts } from './redemption-contracts.mjs';
 import { log } from 'node:console';
 import { pid } from 'node:process';
 import { isDeepStrictEqual } from 'node:util';
@@ -45,6 +46,8 @@ definitions.PlanConfirmationInput = PlanConfirmationInput;
 if ($schema !== 'https://json-schema.org/draft/2020-12/schema') {
   throw new Error('Unsupported contract format');
 }
+
+await extendRedemptionContracts(definitions, $schema);
 
 const prefix = '#/$defs/';
 const keywords = new Set([

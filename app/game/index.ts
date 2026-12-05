@@ -15,12 +15,16 @@ import { recoveryStepPlanHash } from './physical';
 import type { PhysicalPlan } from './physical';
 import { playerRules } from './players';
 import { commandResult, recoveryAfterWriteFailure } from './result';
+import { pendingRedemptionBackups } from './redemption-backup';
+import { redemptionRules } from './redemption';
 import { recoveryRules } from './recovery';
 import { revisionRules } from './revisions';
 import { sessionRules } from './sessions';
 
+export { RedemptionRequiresSettlement } from './redemption';
+
 export const gameRules = Object.freeze({ ...playerRules, ...sessionRules, ...controlRules, ...operationRules, ...closureRules,
-  ...recoveryRules, ...revisionRules });
+  ...recoveryRules, ...redemptionRules, ...revisionRules });
 
 export async function signGameCommand(input: unknown): Promise<CommandEnvelope> {
   const command = contractSchemas.CommandEnvelopeV1.parse(input);
@@ -83,6 +87,7 @@ export async function openGame(environment: Environment) {
         return { response: await recoveryAfterWriteFailure(db, command, error) };
       }
     },
+    pendingRedemptionBackups: () => pendingRedemptionBackups(db),
     pendingRecovery: async () => {
       const { root } = await inspect(db);
       if (!root?.activeOperationIntentId) return null;

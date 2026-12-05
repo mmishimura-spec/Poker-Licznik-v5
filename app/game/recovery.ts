@@ -1,3 +1,4 @@
+import { redemptionTransaction, redemptionValue } from './redemption';
 import { commandSchemas, contractSchemas } from '../contracts';
 import type { Uuid } from '../contracts';
 import { add, exact, persisted, unique } from '../finance/exact';
@@ -135,7 +136,7 @@ function full(intent: Intent, refs: readonly Selected[]) {
 function canCompensate(intent: Intent, observation: Observation) {
   if (intent.operationType === 'CASH_WITHDRAWAL') return true;
   return !observation.cashMovements?.length && ['BUY_IN', 'REBUY', 'GAME_SETTLEMENT', 'GAME_CANCELLATION',
-    'SESSION_PLAYER_REMOVE', 'CHIP_EXCHANGE', 'CHIP_STOCK_CHANGE'].includes(intent.operationType);
+    'SESSION_PLAYER_REMOVE', 'CHIP_EXCHANGE', 'CHIP_STOCK_CHANGE', 'CHIP_REDEMPTION'].includes(intent.operationType);
 }
 
 function cancellationEvidence(intent: Intent, refs: readonly Selected[]) {
@@ -262,6 +263,17 @@ function partial(context: GameContext, intent: Intent, refs: readonly Selected[]
       return [{ ...row, movementId, movementKey: movementId, quantity }];
     });
     return { transactions: [], movements };
+  }
+  if (payload.kind === 'CHIP_REDEMPTION') {
+    verify(amount === 0 && returned === 0 && observed.chips.size > 0, 'Invalid partial redemption facts');
+    const moves = payload.planData.movements.flatMap((row) => {
+      const quantity = persisted(observed.chips.get(row.movementPlanId!) ?? 0n);
+      if (!quantity) return [];
+      const movementId = uuid();
+      return [{ ...row, quantity, movementId, movementKey: movementId }];
+    });
+    const tx = redemptionTransaction(context, payload.sessionId, payload.playerId, redemptionValue(moves));
+    return { transactions: [tx], movements: moves.map((row) => ({ ...row, transactionId: tx.transactionId })) };
   }
   if (payload.kind === 'CASH_SHORTAGE_REPLENISH' && amount > 0) return { transactions: [], movements: [] };
   if (payload.kind === 'CASH_WITHDRAWAL') {

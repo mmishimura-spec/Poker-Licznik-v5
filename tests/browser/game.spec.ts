@@ -924,3 +924,178 @@ for (const action of ['REPLACE', 'REMOVE'] as const) {
     expect(result.after).toEqual(result.before);
   });
 }
+
+test('R01–R03 multiple redemptions, reserve rebuy and settlement preserve cent and color totals', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    await dev.setup(true);
+    const roster = await dev.start(ids.game, ids.session, 3100, true);
+    const redeem = async (playerId: typeof ids.alice, returnMode: string, colorId: typeof ids.red, quantity: number) => {
+      await dev.doCommand({ type: 'CHIP_REDEMPTION', sessionId: ids.session, playerId, playerConsentConfirmed: true,
+        returnMode, returnedChips: [{ colorId, quantity }] });
+      await dev.commitFull();
+    };
+    await redeem(ids.alice, 'PARTIAL', ids.red, 30);
+    const allocation = await dev.allocation('REBUY', ids.alice, 100, 100);
+    await dev.doCommand({ type: 'REBUY', sessionId: ids.session, participantId: roster.find((row) => row.playerId === ids.alice)!.id,
+      requestedCents: 100, source: 'RESERVE', allocation });
+    await dev.commitFull();
+    await redeem(ids.alice, 'PARTIAL', ids.red, 225);
+    await redeem(ids.carol, 'FULL', ids.blue, 10);
+    const before = await dev.image();
+    const eligible = await dev.pendingRedemptionBackups();
+    const invalid = await dev.execute(await dev.prepare({ type: 'REBUY', sessionId: ids.session,
+      participantId: roster.find((row) => row.playerId === ids.carol)!.id, requestedCents: 100, source: 'RESERVE', allocation }));
+    const cancellation = await dev.execute(await dev.prepare({ type: 'GAME_CANCELLATION', sessionId: ids.session,
+      reason: 'Próba anulowania', returnedChips: [], refundChoices: [] }));
+    const withoutWrites = await dev.image();
+    await dev.doCommand({ type: 'COUNTING_START', sessionId: ids.session });
+    await dev.inventory(ids.session, 65, 140);
+    await dev.doCommand({ type: 'GAME_SETTLEMENT', sessionId: ids.session,
+      counts: roster.filter((row) => row.playerId !== ids.carol).map(({ id: participantId, playerId }) => ({
+        participantId, counts: [{ colorId: ids.red, quantity: playerId === ids.alice ? 25 : 40 },
+          { colorId: ids.blue, quantity: playerId === ids.alice ? 50 : 90 }],
+      })) });
+    await dev.commitFull();
+    return { before, withoutWrites, invalid, cancellation, eligible, after: await dev.image(), ids };
+  });
+  expect(result.invalid).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.cancellation).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.withoutWrites).toEqual(result.before);
+  expect(result.eligible).toHaveLength(3);
+  expect(result.eligible.every((item) => item.kind === 'OPERATING')).toBe(true);
+  expect(result.after.gameRevisions).toMatchObject([{ snapshot: {
+    totals: { participantCount: 3, redemptionValueCents: 1375, redemptionCount: 3, totalContributionCents: 3100,
+      finalValueCents: 1725, netContributionCents: 1725, netResultCents: 0 },
+    participants: [
+      expect.objectContaining({ playerId: result.ids.alice, netContributionCents: -175, netResultCents: 800 }),
+      expect.objectContaining({ playerId: result.ids.bob, netResultCents: 100 }),
+      expect.objectContaining({ playerId: result.ids.carol, finalValueCents: 0, netResultCents: -900,
+        participation: expect.objectContaining({ status: 'EXITED' }) }),
+    ],
+  } }]);
+  const entries = result.after.ledgerEntries as { transactionId: string; accountId: string; signedAmountCents: number }[];
+  const transactions = result.after.ledgerTransactions as {
+    id: string; type: string; cashEffectType: string; businessRevision: number; playerId: string;
+  }[];
+  const accounts = result.after.accounts as { id: string; type: string; ownerId: string | null }[];
+  const cash = accounts.find((row) => row.type === 'CASH')!;
+  const pool = accounts.find((row) => row.type === 'GAME_POOL')!;
+  expect(entries.filter((row) => row.accountId === cash.id).reduce((sum, row) => sum + row.signedAmountCents, 0)).toBe(3300);
+  expect(transactions.filter((row) => row.type === 'RESERVE_TRANSFER').sort((a, b) => a.businessRevision - b.businessRevision)
+    .map((tx) => {
+      const postings = entries.filter((row) => row.transactionId === tx.id);
+      const reserve = accounts.find((row) => row.type === 'PLAYER_RESERVE' && row.ownerId === tx.playerId)!;
+      return { mode: tx.cashEffectType, postings: [pool.id, reserve.id].map((id) =>
+        postings.find((row) => row.accountId === id)?.signedAmountCents) };
+    })).toEqual([{ mode: 'NONE', postings: [150, -150] }, { mode: 'NONE', postings: [1125, -1125] }, { mode: 'NONE', postings: [100, -100] }]);
+});
+
+test('R03/R05/R06 zero exit, refusal routing, abort and retained AUTO identity after reload', async ({ page }) => {
+  const saved = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    await dev.setup(true);
+    await dev.start(ids.game, ids.session, 3100, true);
+    const common = { type: 'CHIP_REDEMPTION', sessionId: ids.session, playerId: ids.carol, playerConsentConfirmed: true };
+    const before = await dev.image();
+    const last = await dev.execute(await dev.prepare({ ...common, returnMode: 'PARTIAL',
+      returnedChips: [{ colorId: ids.red, quantity: 300 }, { colorId: ids.blue, quantity: 150 }] }));
+    const wrongColor = await dev.execute(await dev.prepare({ ...common, returnMode: 'PARTIAL',
+      returnedChips: [{ colorId: dev.randomId(), quantity: 1 }] }));
+    const foreign = await dev.execute(await dev.prepare({ ...common, playerId: dev.randomId(), returnMode: 'EXIT_WITHOUT_CHIPS', zeroChipsConfirmed: true }));
+    const request = await dev.prepare({ ...common, returnMode: 'EXIT_WITHOUT_CHIPS', zeroChipsConfirmed: true });
+    const quota = await dev.execute(request, 'unknown');
+    const abort = await dev.execute(request, 'abort');
+    const afterRefusals = await dev.image();
+    const replies = await Promise.all([dev.execute(request), dev.execute(request)]);
+    const after = await dev.image();
+    const two = await dev.execute(await dev.prepare({ ...common, playerId: ids.bob, returnMode: 'EXIT_WITHOUT_CHIPS', zeroChipsConfirmed: true }));
+    const cancel = await dev.execute(await dev.prepare({ type: 'GAME_CANCELLATION', sessionId: ids.session,
+      reason: 'Próba anulowania', returnedChips: [], refundChoices: [] }));
+    return { before, last, wrongColor, foreign, quota, abort, afterRefusals, request, after, replies, two, cancel,
+      afterRouting: await dev.image(), backup: await dev.pendingRedemptionBackups() };
+  });
+  for (const result of [saved.last, saved.wrongColor, saved.foreign, saved.two, saved.cancel]) expect(result).toHaveProperty('error');
+  for (const route of [saved.last, saved.two]) expect(route).toMatchObject({
+    nextCommands: ['COUNTING_START', 'GAME_SETTLEMENT'],
+  });
+  expect(saved.replies).toEqual(expect.arrayContaining([
+    expect.objectContaining({ status: 'COMMITTED' }), expect.objectContaining({ status: 'ALREADY_COMMITTED' }),
+  ]));
+  expect(saved.quota).toEqual({ error: 'STORAGE_QUOTA_EXCEEDED' });
+  expect(saved.abort).toEqual({ error: 'TRANSACTION_ABORTED' });
+  expect(saved.afterRefusals).toEqual(saved.before);
+  expect(saved.afterRouting).toEqual(saved.after);
+  for (const table of ['ledgerTransactions', 'ledgerEntries', 'chipMovements', 'operationIntents', 'accounts'] as const) {
+    expect(saved.after[table]).toEqual(saved.before[table]);
+  }
+  expect(saved.after.gameParticipants).toContainEqual(expect.objectContaining({ status: 'EXITED',
+    exitEvidence: { kind: 'EXIT_WITHOUT_CHIPS', auditEventId: saved.request.command.commandId } }));
+  expect(saved.backup).toMatchObject([{ backupId: saved.request.command.commandId, trigger: 'AUTO', kind: 'OPERATING' }]);
+  await page.reload();
+  const recovered = await page.evaluate(async (request) => ({ reply: await window.dev04.executePublic(request),
+    image: await window.dev04.image(), backup: await window.dev04.pendingRedemptionBackups() }), saved.request);
+  expect(recovered.reply).toMatchObject({ response: { status: 'ALREADY_COMMITTED', result: { phase: 'NON_PHYSICAL' } } });
+  expect(recovered.reply).not.toHaveProperty('instruction');
+  expect(recovered.image).toEqual(saved.after);
+  expect(recovered.backup).toEqual(saved.backup);
+  const final = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    const members = (await dev.image()).gameParticipants as { id: string; status: string }[];
+    await dev.doCommand({ type: 'COUNTING_START', sessionId: ids.session });
+    await dev.inventory(ids.session, 300, 150);
+    await dev.doCommand({ type: 'GAME_SETTLEMENT', sessionId: ids.session, counts: members.filter((row) => row.status === 'SELECTED')
+      .map((row) => ({ participantId: row.id, counts: [{ colorId: ids.red, quantity: 150 }, { colorId: ids.blue, quantity: 75 }] })) });
+    await dev.commitFull();
+    return { image: await dev.image(), exited: ids.carol };
+  });
+  expect(final.image.gameRevisions).toMatchObject([{ snapshot: { redemptions: [], participants: expect.arrayContaining([
+    expect.objectContaining({ playerId: final.exited, finalValueCents: 0, netResultCents: -1000, redemptionCount: 0,
+      participation: expect.objectContaining({ status: 'EXITED',
+        exitEvidence: { kind: 'EXIT_WITHOUT_CHIPS', auditEventId: saved.request.command.commandId } }) }),
+  ]) } }]);
+});
+
+test('R04 compensated redemption has no terminal fact and partial FULL keeps the participant active', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    await dev.setup(true);
+    await dev.start(ids.game, ids.session, 3100, true);
+    const command = { type: 'CHIP_REDEMPTION', sessionId: ids.session, playerId: ids.alice,
+      playerConsentConfirmed: true, returnMode: 'FULL', returnedChips: [{ colorId: ids.red, quantity: 20 }] };
+    const before = await dev.image();
+    const partial = async () => {
+      await dev.doCommand(command);
+      const intent = await dev.active();
+      const observed = dev.observation(intent.plan, 'PARTIAL');
+      observed.chipMovements![0]!.quantity = 10;
+      await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: observed });
+      return { intent, selected: [{ scope: { kind: 'ORIGINAL', intentId: intent.id }, observationId: observed.observationId }] };
+    };
+    const first = await partial();
+    const stepId = dev.randomId();
+    const prepared = await dev.doCommand({ type: 'RECOVERY_STEP_PREPARE', intentId: first.intent.id, stepId,
+      action: 'REVERSE_PHYSICAL', reason: 'Oddano rzeczywiście zwrócone żetony' });
+    if (!('instruction' in prepared) || !prepared.instruction) throw new Error('Missing compensation step');
+    const observation = dev.planConfirmation(prepared.instruction.planHash);
+    await dev.doCommand({ type: 'RECOVERY_STEP_CONFIRM', intentId: first.intent.id, stepId, observation });
+    await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: first.intent.id, action: 'CANCEL_NO_NET_EFFECT',
+      selectedObservations: [...first.selected, { scope: { kind: 'STEP', intentId: first.intent.id, stepId }, observationId: observation.observationId }],
+      reason: 'Pełna kompensacja' });
+    const compensated = await dev.image();
+    const noBackups = await dev.pendingRedemptionBackups();
+    const second = await partial();
+    const unstable = await dev.pendingRedemptionBackups();
+    await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: second.intent.id, action: 'COMMIT_PARTIAL',
+      selectedObservations: second.selected, reason: 'Rozliczono obserwowane ilości' });
+    return { before, compensated, noBackups, unstable, final: await dev.image(), backups: await dev.pendingRedemptionBackups() };
+  });
+  expect(result.compensated.ledgerEntries).toEqual(result.before.ledgerEntries);
+  expect(result.compensated.chipMovements).toEqual(result.before.chipMovements);
+  expect(result.noBackups).toEqual([]);
+  expect(result.unstable).toEqual([]);
+  expect(result.final.gameParticipants).toEqual(result.before.gameParticipants);
+  expect(result.final.operationIntents).toContainEqual(expect.objectContaining({ status: 'RESOLVED_PARTIAL',
+    terminalRedemption: expect.objectContaining({ returnMode: 'FULL', participationEnded: false, amountCents: 50 }) }));
+  expect(result.backups).toHaveLength(1);
+});

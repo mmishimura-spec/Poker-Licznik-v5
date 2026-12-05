@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "baseline": "39ace5338d05826a36fadf634addc35950bbfc8b",
   "decision": "DEC-578",
-  "status": "02A_ACCEPTED_02B_AUTHORIZED",
+  "status": "02B_ACCEPTED_02C_AUTHORIZED",
   "classificationNote": "Klasyfikacja DEC-578–582 po R1–R4. Dowody przeglądu kontraktowego są odrębne od planowanych prób wykonawczych, otwartych GAP i odbioru G2.",
   "decisions": [
     {
@@ -35867,7 +35867,7 @@
     "remainingContractBlockers": 0,
     "gates": {
       "ci": "REQUIRED_SUCCESS_FOR_REVIEWED_HEAD",
-      "implementation": "AUTHORIZED_02B_ONLY",
+      "implementation": "AUTHORIZED_02C_ONLY",
       "g2": "NOT_EVALUATED"
     },
     "acceptanceCriteria": {
@@ -35962,6 +35962,35 @@
       "P07",
       "P08"
     ],
-    "runtimeRestore": "DEV-05"
+    "runtimeRestore": "DEV-05",
+    "ownerAcceptance": {
+      "status": "ACCEPTED",
+      "commit": "cbacb20dfd3ddc168c3b5bec1264fdaef3bbe3f9"
+    }
+  },
+  "implementation02C": {
+    "reviewBase": "cbacb20dfd3ddc168c3b5bec1264fdaef3bbe3f9",
+    "authorization": [
+      "DEC-580 B1",
+      "DEC-581",
+      "DEC-582 B"
+    ],
+    "runtimeInventory": {
+      "tables": 19,
+      "commands": 56,
+      "auditActions": 86
+    },
+    "criteria": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06"
+    ],
+    "backupExecution": "OPERATIONAL_TRIGGER_IMPLEMENTED_FILE_WRITER_PENDING",
+    "runtimeRestore": "DEV-05",
+    "report": "docs/dev/DEV-04-SIMPLIFY-02C-results.md",
+    "status": "PARTIAL_FILE_BACKUP_EXECUTION_UNAVAILABLE"
   }
 }
