@@ -1,13 +1,16 @@
 import { contractSchemas } from '../contracts';
 import type { AuditPayload, TableRecord, Uuid } from '../contracts';
 import { estimateSpace } from '../game/bootstrap';
-import { locked, requireRootCas } from '../storage/internal/guards';
+import { locked, requireRootCas, rootToken } from '../storage/internal/guards';
 import type { RootToken } from '../storage/internal/guards';
 import { requireState, StorageError, tableNames } from '../storage/internal/schema';
 import type { Root, Stores } from '../storage/internal/schema';
-import { authorityOf, checkRootReferences, readLocal, readRoot, same, scopeFor } from '../storage/internal/state';
+import { authorityOf, checkReceipt, checkRootReferences, readLocal, readRoot, same, scopeFor } from '../storage/internal/state';
 import { commandHash, createInternalWriter } from '../storage/internal/writer';
 import type { OrdinaryEnvelope, PlannedEffect } from '../storage/internal/writer';
+import { listAutoJobs, stageId } from './automatic';
+import type { AutoJob } from './automatic';
+import { inspectObligations } from './obligations';
 import { encodeBackup, readBackup } from './format';
 import type { BackupType } from './format';
 
@@ -15,6 +18,7 @@ type CopyType = Exclude<BackupType, 'TRANSFER'>;
 type History = TableRecord<'backupHistory'>;
 type Stage = History['status'];
 type Request = { backupId: Uuid; commandId: Uuid; type: CopyType; owner: Uuid; expected: RootToken };
+type InternalRequest = Request & { job?: AutoJob };
 type Artifact = Omit<History, 'status' | 'exportedAt' | 'verifiedAt' | 'errorCode'>;
 
 const emptyHash = '0'.repeat(64);
@@ -68,7 +72,7 @@ function sameBytes(first: Uint8Array, second: Uint8Array) {
   return first.byteLength === second.byteLength && first.every((value, index) => value === second[index]);
 }
 
-async function describe(db: Stores, request: Request, root: Root, file: File) {
+async function describe(db: Stores, request: InternalRequest, root: Root, file: File) {
   const artifact = await readBackup(file, db.environment, request.type);
   const { snapshot, checksum, bytes } = artifact;
   requireState(snapshot.backupId === request.backupId && snapshot.databaseId === root.databaseId &&
@@ -76,6 +80,21 @@ async function describe(db: Stores, request: Request, root: Root, file: File) {
     snapshot.businessRevision <= root.businessRevision && snapshot.recoveryRevision <= root.recoveryRevision &&
     snapshot.data.metadata[0]!.technicalRevision <= root.technicalRevision,
   'DATA_INVALID', 'Backup artifact is outside the authorized branch');
+  if (request.job) {
+    const { auditEventId, receiptEventId } = request.job;
+    const source = snapshot.data.auditEvents.find((row) => row.id === auditEventId);
+    const commit = snapshot.data.auditEvents.find((row) => row.id === receiptEventId);
+    const audit = db.main.getStore('auditEvents');
+    const receipt = commit?.receipt;
+    requireState(source && commit && receipt?.kind === 'STANDARD' && receipt.outcome.kind === 'COMMITTED' &&
+      (receipt.phase === 'FINAL' || receipt.phase === 'NON_PHYSICAL') &&
+      source.dataGenerationId === root.dataGenerationId && source.installationId === root.installationId &&
+      source.technicalRevision === commit.technicalRevision && source.correlationId === commit.correlationId &&
+      source.businessRevision === receipt.businessRevision && receipt.recoveryRevision <= snapshot.recoveryRevision &&
+      same(await audit.get(auditEventId), source) && same(await audit.get(receiptEventId), commit),
+    'DATA_INVALID', 'Backup does not contain its committed AUTO source and receipt');
+    checkReceipt(commit);
+  }
   const identity: Artifact = {
     id: snapshot.backupId, backupType: snapshot.backupType, databaseId: snapshot.databaseId,
     sourceInstallationId: snapshot.sourceInstallationId, dataGenerationId: snapshot.dataGenerationId,
@@ -173,7 +192,7 @@ function fileError(error: unknown) {
 }
 
 export function backupCoordinator(db: Stores) {
-  async function perform(stage: Exclude<Stage, 'FAILED'>, request: Request, external?: FileSystemFileHandle) {
+  async function perform(stage: Exclude<Stage, 'FAILED'>, request: InternalRequest, external?: FileSystemFileHandle) {
     const scope = scopeFor(request.expected.installationId, request.expected.dataGenerationId);
     const priorReceipt = await db.main.getStore('auditEvents').where('[requestScope+requestKey]')
       .equals([scope, request.commandId]).first();
@@ -193,6 +212,12 @@ export function backupCoordinator(db: Stores) {
         const root = await context(db, request);
         authorized = true;
         const prior = await db.main.getStore('backupHistory').get(request.backupId);
+        const source = await db.main.getStore('auditEvents').get(request.backupId);
+        if (!request.job && source?.payload.action === 'CHIP_REDEMPTION_COMMITTED') {
+          // A manual copy with a reserved DEC-583 ID cannot satisfy or replace the AUTO job.
+          authorized = false;
+          requireState(false, 'AUTHORITY_DENIED', 'Backup ID is reserved by a committed AUTO source');
+        }
         const dir = await directory(db);
         const name = fileName(request.backupId);
         let handle = await existing(dir, name);
@@ -245,12 +270,45 @@ export function backupCoordinator(db: Stores) {
     }
     return record(db, request, stage, identity);
   }
-  function run(stage: Exclude<Stage, 'FAILED'>, request: Request, external?: FileSystemFileHandle) {
+  function run(stage: Exclude<Stage, 'FAILED'>, request: InternalRequest, external?: FileSystemFileHandle) {
     requestCheck(request);
     // Keep retries of a file operation serialized through its MAIN receipt.
     return locked({ ...db, lockName: `${db.lockName}:backup` }, true, () => perform(stage, request, external));
   }
+  async function flushAuto(owner: Uuid, expected?: RootToken) {
+    return locked({ ...db, lockName: `${db.lockName}:backup-auto` }, true, async () => {
+      const current = async () => {
+        const root = await readRoot(db);
+        requireState(root, 'AUTHORITY_DENIED', 'Backup requires an initialized ROOT');
+        return rootToken(root);
+      };
+      const authority = expected ?? await current();
+      const jobs = await listAutoJobs(db, owner, authority);
+      const refreshed = async () => {
+        const token = await current();
+        requireState(token.dataGenerationId === authority.dataGenerationId && token.databaseId === authority.databaseId &&
+          token.authorityEpoch === authority.authorityEpoch && token.installationId === authority.installationId &&
+          token.fencingToken === authority.fencingToken, 'AUTHORITY_DENIED', 'AUTO authority changed; requalification required');
+        return token;
+      };
+      const completed: Uuid[] = [];
+      for (const job of jobs) {
+        const request = { backupId: job.backupId, type: 'LOCAL' as const, owner, job };
+        await run('GENERATED', { ...request, expected: await refreshed(), commandId: await stageId(job.backupId, 'GENERATED') });
+        const outcome = await run('VERIFIED', { ...request, expected: await refreshed(), commandId: await stageId(job.backupId, 'VERIFIED') });
+        if (outcome.status === 'COMMITTED' || outcome.status === 'ALREADY_COMMITTED') {
+          const saved = await db.main.getStore('backupHistory').get(job.backupId);
+          requireState(saved?.status === 'VERIFIED', 'DATA_INVALID', 'AUTO receipt no longer matches backup history');
+          completed.push(job.backupId);
+        }
+      }
+      return completed;
+    });
+  }
   return {
+    flushAuto,
+    obligations: (owner: Uuid, expected: RootToken, files: readonly { type: CopyType; file: Blob }[]) =>
+      inspectObligations(db, owner, expected, files),
     generate: (request: Request) => run('GENERATED', request),
     export: (request: Request, destination: FileSystemFileHandle) => run('EXPORTED', request, destination),
     verify: (request: Request, source?: FileSystemFileHandle) => run('VERIFIED', request, source),

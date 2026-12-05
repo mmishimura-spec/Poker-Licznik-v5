@@ -3,7 +3,7 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 
 ## Odbiór DEV-04
 
-Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 scalono po odrębnej zgodzie właściciela. Commit na main to `94ab02f83dc7e68d72e42b38d27c93a8a4ba2396`. Na gałęzi `codex/dev-05` autoryzowany jest wyłącznie [DEV-05A](tasks/DEV-05.md#dev-05a--zapis-integralność-readback-i-historia).
+Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 scalono po odrębnej zgodzie właściciela. Commit na main to `94ab02f83dc7e68d72e42b38d27c93a8a4ba2396`. Właściciel odebrał DEV-05A i DEC-584 B dla `8c8455e773641c6566728f37c55841826c54db23`. W PR #6 autoryzowany jest wyłącznie [DEV-05B](tasks/DEV-05.md#dev-05b--auto-r06b-idempotencja-awarie-i-rotacja).
 
 ## Uruchomienie DEV-01
 

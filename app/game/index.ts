@@ -7,6 +7,7 @@ import { openStores, requireState } from '../storage/internal/schema';
 import type { Environment, Root, Stores } from '../storage/internal/schema';
 import { inspect, reserveInstallation } from '../storage/internal/transition';
 import { commandHash, createInternalWriter, takeLease } from '../storage/internal/writer';
+import { readRoot } from '../storage/internal/state';
 import type { WriteResult } from '../storage/internal/writer';
 import { estimateSpace, openingBalance } from './bootstrap';
 import { closureRules } from './closures';
@@ -69,22 +70,32 @@ export function gameDispatcher(db: Stores) {
 export async function openGame(environment: Environment) {
   const db = await openStores(environment);
   const send = gameDispatcher(db);
+  const backup = backupCoordinator(db);
+  const resumeAuto = (owner: Uuid) => backup.flushAuto(owner).then(
+    (completed) => ({ completed }),
+    (error: unknown) => ({ error: error instanceof Error && 'code' in error ? error.code : 'TRANSACTION_ABORTED' }),
+  );
   return {
     inspect: () => inspect(db),
-    backup: backupCoordinator(db),
+    backup,
     reserveInstallation: (installationId: Uuid) => reserveInstallation(db, installationId),
     openingBalance: (command: unknown, build: Root['activeBuild']) => openingBalance(db, command, build),
     lease: async (owner: Uuid, durationMs: number) => {
       const { root } = await inspect(db);
       requireState(root, 'AUTHORITY_DENIED', 'Opening must finish before taking the writer lease');
-      return takeLease(db, rootToken(root), owner, durationMs);
+      await takeLease(db, rootToken(root), owner, durationMs);
+      await resumeAuto(owner);
+      const current = await readRoot(db);
+      requireState(current?.lease?.ownerId === owner, 'AUTHORITY_DENIED', 'Lease changed during backup recovery');
+      return rootToken(current);
     },
     dispatch: async (input: unknown, owner: Uuid, expected: RootToken) => {
       const command = contractSchemas.CommandEnvelopeV1.parse(input);
       try {
         const raw = await send(command, owner, expected);
         const response = await commandResult(db, command, raw);
-        return { response, ...(raw.instruction && { instruction: raw.instruction }) };
+        const backupResult = raw.status === 'COMMITTED' && !raw.instruction ? await resumeAuto(owner) : undefined;
+        return { response, ...(raw.instruction && { instruction: raw.instruction }), ...(backupResult && { backup: backupResult }) };
       } catch (error) {
         return { response: await recoveryAfterWriteFailure(db, command, error) };
       }
