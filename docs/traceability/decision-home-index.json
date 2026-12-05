@@ -8166,7 +8166,7 @@
       "decisionId": "DEC-583",
       "status": "APPROVED",
       "source": "docs/09-project-decisions.md",
-      "candidateModule": "MOD-BACKUP",
+      "candidateModule": "MOD-BK",
       "candidateTestFamilies": [],
       "requirementRefs": [],
       "supersededBy": [],
