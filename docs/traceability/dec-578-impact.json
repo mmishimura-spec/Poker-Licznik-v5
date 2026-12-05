@@ -2,8 +2,8 @@
   "formatVersion": 1,
   "baseline": "39ace5338d05826a36fadf634addc35950bbfc8b",
   "decision": "DEC-578",
-  "status": "PARTIAL_EXPLICIT_BLOCKERS",
-  "classificationNote": "Wspólne dyspozycje DEC-578–580 i jawne pozostałe blokery. Kryterium w macierzy jest planem dowodu, a nie wynikiem wykonania.",
+  "status": "CONTRACT_REVIEW_COMPLETE_CI_REQUIRED",
+  "classificationNote": "Klasyfikacja DEC-578–582 po R1–R4. Dowody przeglądu kontraktowego są odrębne od planowanych prób wykonawczych, otwartych GAP i odbioru G2.",
   "decisions": [
     {
       "id": "DEC-001",
@@ -35427,15 +35427,7 @@
     }
   ],
   "reviewBase": "d2ba888",
-  "blockers": [
-    {
-      "id": "INDIVIDUAL_SEMANTIC_REVIEW",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/DEV-04-SIMPLIFY-01.md"
-    }
-  ],
+  "blockers": [],
   "approvedDecisions": [
     "DEC-578",
     "DEC-579",
@@ -35854,5 +35846,56 @@
     "coverageStatus": "CATALOG_REVIEW_ONLY",
     "supersededCatalogReference": "docs/traceability/arch-simplify-03-results.json",
     "sharedEvidenceStatus": "BASELINE_REUSE_TARGET_ASSERTIONS_PLANNED"
+  },
+  "r4Projection": {
+    "source": "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md",
+    "reviewBase": "6d1b902c6052c860cf73464566c957f41bf549a3",
+    "resolvedReview": {
+      "id": "INDIVIDUAL_SEMANTIC_REVIEW",
+      "previousImpact": "BLOCKED",
+      "status": "RESOLVED",
+      "scope": "Przegląd wpływu i jednoznaczności docelowego kontraktu, bez potwierdzenia implementacji.",
+      "evidence": [
+        "docs/dev/DEV-04-CLOSE-R1-results.md",
+        "docs/dev/DEV-04-CLOSE-R1-FINAL-results.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md",
+        "docs/dev/DEV-04-CLOSE-R3-results.md",
+        "docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md"
+      ],
+      "reason": "R1 rozstrzyga 65 decyzji i 11 definicji, R1-FINAL zamyka dowód EXITED, R2 rozstrzyga 172 pliki, R3 rozstrzyga 482 testy i 93 fixtures. R4 sprawdza klasyfikacje, liczniki, odnośniki i spójność warunków 02A–C."
+    },
+    "remainingContractBlockers": 0,
+    "gates": {
+      "ci": "REQUIRED_SUCCESS_FOR_REVIEWED_HEAD",
+      "implementation": "OWNER_ACCEPTANCE_REQUIRED",
+      "g2": "NOT_EVALUATED"
+    },
+    "acceptanceCriteria": {
+      "02A": [
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05"
+      ],
+      "02B": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08"
+      ],
+      "02C": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ]
+    }
   }
 }
