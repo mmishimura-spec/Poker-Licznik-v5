@@ -911,3 +911,13 @@ Szczegóły: docs/90-dec-582-exit-without-chips.md. DEC-582 ma pierwszeństwo dl
 ## DEC-583 B — granica obowiązków backupu
 
 DEC-583 — APPROVED 2026-12-05. Wariant B. DEV-04 obejmuje R06A, czyli trwałe i idempotentne zlecenie AUTO po stabilnym commicie, z zachowaniem obowiązku po restarcie i awarii. DEV-05 obejmuje R06B, czyli zapis pliku, readback, potwierdzenie, awarie, rotację 3+1+2, ochronę kopii końcowej i rewalidację restore. [Szczegóły](91-dec-583-redemption-backup-responsibility.md)
+
+
+## DEC-584 B — optymalizacja metodologii testowania
+
+**APPROVED, 2026-12-05, wariant B.** Zakres obejmuje DEV-05–07 i G2.
+
+- Testować wspólny mechanizm techniczny w jego zestawie referencyjnym. Stosować klasy równoważności, parametryzację, współdzielone asercje i niezależne oracle. Dla kolejnych operacji sprawdzać różnice biznesowe i wykonawcze oraz powiązanie ze wspólnym mechanizmem.
+- Współdzielić mechanizmy wstrzykiwania awarii, restartu, retry, CAS, Web Locks, fencing, ROOT/LOCAL i preflight pojemności. Powtarzać próby, gdy zmienia się istotny kontrakt, granica atomowości, sposób odzyskiwania albo środowisko wykonania.
+- Konsolidować przy okazji autoryzowanych prac i wyłącznie po zapisaniu mapowania wcześniejszych asercji na dowody zastępcze. Zachować niezależność oracle i zakres odmów, awarii i przypadków granicznych. Zachować 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Nowych modeli formalnych nie tworzyć. Pełna regresja formalna wyłącznie według obowiązującej polityki CI.
+- Zachować pełne recovery techniczne, integralność finansową, ochronę danych i dotychczasowe kryteria odbioru. Próg G2 to minimum 95% linii krytycznych domen i dowód dla wszystkich krytycznych gałęzi. Zamknięcie GAP nadal wymaga dowodu. [Grupy B01–B10](../tasks/DEV-05.md#grupy-dowodów-b01b10)

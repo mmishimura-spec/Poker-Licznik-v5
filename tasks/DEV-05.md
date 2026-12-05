@@ -1,10 +1,29 @@
 # DEV-05 — plan i kryteria odbioru
 
-**Oczekuje na odrębną autoryzację właściciela.** DEV-04 odebrano dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c`. R06A zaakceptowany w DEV-04. **R06B oraz P08 w zakresie rzeczywistego restore pozostają OPEN.** G1 READY. G2 NOT EVALUATED. [Raport odbioru](../docs/dev/DEV-04-SIMPLIFY-03-results.md) · [Plan implementacji](../docs/84-implementation-start.md)
+**Właściciel odebrał DEV-05A i DEC-584 B dla `8c8455e773641c6566728f37c55841826c54db23`. Autoryzowany jest wyłącznie DEV-05B** w PR #6 na gałęzi `codex/dev-05`. DEV-05C–E wymagają osobnego odbioru i zgody na rozpoczęcie. DEV-04 odebrano dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c`. R06A zaakceptowany w DEV-04. **R06B oraz P08 w zakresie rzeczywistego restore pozostają OPEN.** G1 READY. G2 NOT EVALUATED. [Raport odbioru](../docs/dev/DEV-04-SIMPLIFY-03-results.md) · [Plan implementacji](../docs/84-implementation-start.md)
 
 ## Kolejność i wspólne mechanizmy
 
 A dostarcza jedną ścieżkę plikową i dowód readback. B używa jej do AUTO, rotacji i potwierdzania obowiązków. C używa tego samego czytnika i walidacji wejścia oraz wdraża koordynator importu. D stosuje koordynator z C i zapis z A z odrębnymi bramami TRANSFER i EMERGENCY. E składa dowody z etapów A–D oraz wykonuje wspólną regresję i potrzebne próby end-to-end. Wyniki etapów mogą pokrywać kilka scenariuszy. Weryfikować rzeczywiste dane syntetyczne przez API aplikacji, IndexedDB/Dexie, Web Locks i rzeczywisty zapis oraz odczyt plików. Zachować istniejące dowody 04A–04C.1 jako materiał do doboru wariantów. [30](../docs/30-home-backup-and-restore.md) · [79](../docs/79-arch-simplify-04b.md) · [80a](../docs/80a-arch-simplify-04c1.md)
+
+## Grupy dowodów B01–B10
+
+[DEC-584 B](../docs/09-project-decisions.md#dec-584-b--optymalizacja-metodologii-testowania) przypisuje wspólnym mechanizmom jeden zestaw referencyjny. W raporcie etapu powiąż wymaganie, grupę, wariant i asercję z identyfikatorem testu, wynikiem i SHA. Wskazuj, czy dowód został wykonany, współdzielony czy pozostaje otwarty. Przed konsolidacją zapisz mapę stary test/asercja → test/asercja zastępcza i wskaż zachowane odmowy, granice i skutki. Samo odwołanie do grupy nie potwierdza wykonania ani kompletności.
+
+| Grupa | Etap referencyjny | Wspólny dowód i odrębne przypadki |
+|---|---|---|
+| B01 Format | A | Wspólny czytnik NONE, niezależne SHA-256, klasy poprawnego i uszkodzonego wejścia, limity, wersje, środowisko i typ. C i D współdzielą próby parsera oraz sprawdzają własne reguły dopuszczenia. |
+| B02 Autoryzacja | A, rozszerzenie w C | Wspólne asercje lease, CAS B/R/T, generacji, authorityEpoch, Web Locks, fencing, ROOT/LOCAL i braku mutacji po odmowie. Parametryzować przy wspólnym mechanizmie. D sprawdza dodatkowe wymagania źródła i celu. |
+| B03 Zapis i readback | A | Jeden zestaw prób zapisu pliku, integralności, historii, receipt i rozróżnienia EXPORTED/VERIFIED. Późniejsze etapy sprawdzają odmienne momenty i warunki potwierdzenia. |
+| B04 AUTO | B | Trwałość obowiązku, stabilność, niepowtarzalność, awarie, retry, restart i R06B w części zapisu. Różne triggery sprawdzać przez ich skutki i odmiany zobowiązania. |
+| B05 Rotacja | B | 3+1+2, ochrona poprzednich kopii i niezależnego punktu końcowego, odmowa przy braku miejsca oraz podmiana dopiero po udanym odczycie. |
+| B06 Wspólny import | C | Staging V0–V6, ochrona gałęzi, przejścia ROOT/LOCAL, receipt, abort i recovery. D korzysta z tych samych asercji i sprawdza różnice ścieżek. |
+| B07 STANDARD | C | Bramy STANDARD, starszy punkt i zobowiązania, kontrole fizyczne oraz rzeczywisty restore dowodów P08 i R06B. |
+| B08 TRANSFER | D | Aktualne kopie, RETIRED przed wydaniem pliku, identyczne bajty przy ponowieniu, dwie instalacje i osobne bramy celu. |
+| B09 EMERGENCY | D | Zweryfikowany EXTERNAL, odrębne potwierdzenia, RECOVERY_PENDING i odmowa aktywacji zgodnie z DEC-574. |
+| B10 Integracja | E | Przebiegi między etapami, S26–S28 i CAP-01–06 oraz wspólna regresja. Rozdzielić dowody przeglądarkowe, docelowego urządzenia i odbioru G2. |
+
+Grupy nie zastępują kryteriów etapów. Wspólne narzędzia awarii, restartu i pojemności stosuj z parametrami właściwymi dla każdej granicy zapisu. W DEV-06–07 oraz G2 stosuj tę samą zasadę współdzielenia z zachowaniem niezależnych oracle i wymagań rzeczywistej technologii. Zachowaj wszystkie 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Próby na ścieżkach krytycznych i minimum 95% linii krytycznych domen pozostają wymagane dla G2.
 
 ### DEV-05A — zapis, integralność, readback i historia
 
@@ -33,7 +52,7 @@ A dostarcza jedną ścieżkę plikową i dowód readback. B używa jej do AUTO, 
 
 - Połączyć dowody z A–D w jedną macierz scenariusz → kontrakt → test → wynik i SHA. Wspólne próby końcowe: zatwierdzenie → AUTO → restart → plik → restore, transfer z przerwaniem ROOT/LOCAL oraz odmowa EMERGENCY. Współdzielić przypadki błędów pliku i koordynatora. W kolejnym trybie dodać tylko różnice w autoryzacji, stanie i skutku. Udokumentować rzeczywistą konfigurację uruchomienia i odrębnie dowody z urządzenia docelowego.
 - Sprawdzić pojemność zgodnie z CAP-01–06 oraz S26–S28: reprezentatywna baza 480 gier, brak miejsca przy finansach i przy plikach/imporcie z TRANSFER. Użyć właściwego preflight dla stagingu i współistniejących danych, zachować rezerwę recovery i wykonać próbę zmiany rewizji opartej na CAS. Liczba 480 to rozmiar scenariusza, bez ograniczenia gier lub rebuy. Gdy próba na rzeczywistym urządzeniu pozostaje do G2, odnotować to wprost.
-- **Odbiór E:** pełny istniejący zestaw aplikacji i Chromium/IndexedDB, typecheck, lint, build TEST/PROD, kontrola katalogu i CI, z wynikami i bez nierozwiązanych Critical/High w zakresie odbioru. Regresja formalna według polityki CI. R06B i rzeczywisty P08 mogą uzyskać PASS dopiero po komplecie przypisanych dowodów. Zachować osobny status wymagań niezależnego audytu, pokrycia minimum 95% linii krytycznych domen i wszystkich krytycznych gałęzi, oraz walidacji docelowego urządzenia. Zachować 19 tabel, 56 poleceń, 86 akcji, 583 decyzje, 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Bramy i GAP zmieniać wyłącznie z odpowiednim dowodem i zgodą właściciela. [Katalog scenariuszy](../docs/35-home-active-tests.json) · [Bramy](../docs/37-home-implementation-readiness.md)
+- **Odbiór E:** pełny istniejący zestaw aplikacji i Chromium/IndexedDB, typecheck, lint, build TEST/PROD, kontrola katalogu i CI, z wynikami i bez nierozwiązanych Critical/High w zakresie odbioru. Regresja formalna według polityki CI. R06B i rzeczywisty P08 mogą uzyskać PASS dopiero po komplecie przypisanych dowodów. Zachować osobny status wymagań niezależnego audytu, pokrycia minimum 95% linii krytycznych domen i wszystkich krytycznych gałęzi, oraz walidacji docelowego urządzenia. Zachować 19 tabel, 56 poleceń, 86 akcji, 584 decyzje, 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Bramy i GAP zmieniać wyłącznie z odpowiednim dowodem i zgodą właściciela. [Katalog scenariuszy](../docs/35-home-active-tests.json) · [Bramy](../docs/37-home-implementation-readiness.md)
 
 ## R06B — kryteria odbioru
 

@@ -295,7 +295,7 @@ export type WriteResult =
   | { status: 'RECOVERY_REQUIRED' | 'REJECTED'; error: ReturnType<typeof contractSchemas.DomainErrorV1.parse>;
       auditEventId: Uuid; intentId: Uuid | null };
 
-export function createInternalWriter(db: Stores, rules: InternalRules) {
+export function createInternalWriter(db: Stores, rules: InternalRules, options?: { requireWebLocks: true }) {
   return async (input: WriteInput): Promise<WriteResult> => {
     const parsed = contractSchemas.CommandEnvelopeV1.safeParse(input.command);
     requireState(parsed.success && !('expectedLocalRevision' in parsed.data), 'VALIDATION_FAILED', 'Bad ordinary command');
@@ -310,7 +310,7 @@ export function createInternalWriter(db: Stores, rules: InternalRules) {
     const rule = rules[request.payload.type];
     requireState(rule, 'AUTHORITY_DENIED', 'No internal command handler registered');
     requireState(await commandHash(request) === request.commandHash, 'VALIDATION_FAILED', 'Command hash mismatch');
-    return locked(db, false, () => writeTransaction(async () => {
+    return locked(db, options?.requireWebLocks === true, () => writeTransaction(async () => {
       const local = await readLocal(db);
       const names = new Set<TableName>(['metadata', 'auditEvents', 'games', 'gameDrafts', 'operationIntents',
         'migrationHistory', 'deviceTransfers', ...rule.tables]);

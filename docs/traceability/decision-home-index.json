@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 583,
+  "count": 584,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8183,6 +8183,39 @@
         "DEC-580",
         "DEC-581",
         "DEC-582"
+      ]
+    },
+    {
+      "decisionId": "DEC-584",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "tasks/DEV-05.md#grupy-dowodów-b01b10",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-566",
+        "DEC-567",
+        "DEC-569",
+        "DEC-570"
       ]
     }
   ]

@@ -3,7 +3,7 @@ Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty 
 
 ## Odbiór DEV-04
 
-Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 oczekuje na scalenie przez właściciela. Realizacja [planu DEV-05A–E](tasks/DEV-05.md) wymaga odrębnej autoryzacji.
+Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 scalono po odrębnej zgodzie właściciela. Commit na main to `94ab02f83dc7e68d72e42b38d27c93a8a4ba2396`. Właściciel odebrał DEV-05A i DEC-584 B dla `8c8455e773641c6566728f37c55841826c54db23`. W PR #6 autoryzowany jest wyłącznie [DEV-05B](tasks/DEV-05.md#dev-05b--auto-r06b-idempotencja-awarie-i-rotacja).
 
 ## Niezmienne zasady
 - Całkowite grosze, bezpieczna arytmetyka, podwójny zapis, niezmienna księga i korekty przez odwrócenie. DEC111/534: pełna zgodność wartości puli i każdego koloru względem zatwierdzonej ewidencji netto sesji, w tym zweryfikowanych ruchów recovery; zero tolerancji, brak bypass.
@@ -13,6 +13,10 @@ Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ac
 - Transfer jednym plikiem, pięć stanów, RETIRED przed udostępnieniem; bez ECDSA/JWK/pakietów. Brak automatycznej reaktywacji. 24 typy audytu bez łańcucha hashy; ścisłe akcje i trwała historia.
 - Solver i statystyki bez redukcji funkcjonalności. Offline-first, spójne wersje PWA, TEST osobny origin/baza, PROD lokalnie i tylko zainstalowana mobilna PWA. Nie publikuj prawdziwych danych.
 - 30 nadrzędnych scenariuszy wg DEC-566, z zachowaniem historii katalogu i 735 dowodów modelowych. Zachować niezależne oracle, fixtures, fault injection, regresje v4, testy rzeczywiste na docelowym urządzeniu, minimum 95% linii krytycznych domen wg decyzji, wszystkie krytyczne gałęzie, zero Critical/High i niezależny audyt przed PROD. Nie deklaruj niewykonanych testów jako zaliczone. Nie zmieniaj GOLDEN bez zatwierdzenia.
+
+## Metodologia DEV-05–07 i G2
+
+DEC-584 B obowiązuje dla wspólnych mechanizmów technicznych. Utrzymuj jeden zestaw dowodów dla wspólnego mechanizmu. Stosuj klasy równoważności, parametryzację, współdzielone asercje i niezależne oracle. W kolejnych operacjach dokumentuj wykorzystane dowody i wykonuj próby różnic biznesowych lub wykonawczych. Współdziel fault injection, restart, retry, CAS, Web Locks, fencing, ROOT/LOCAL oraz preflight pojemności. Konsoliduj podczas pracy nad etapem dopiero po zapisaniu mapowania wszystkich istotnych asercji na dowody zastępcze. Zachowaj 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Bez nowych modeli formalnych i pełnej regresji formalnej poza polityką CI. Zachowaj pełne recovery, integralność finansową, ochronę danych i próg G2 z sekcji powyżej. [DEC-584](docs/09-project-decisions.md#dec-584-b--optymalizacja-metodologii-testowania) · [Grupy DEV-05](tasks/DEV-05.md#grupy-dowodów-b01b10)
 
 ## Kolejność
 2026-12-04: właściciel zatwierdził raport G1-FINAL-CLOSE, ograniczenia CR04 i EMERGENCY, G1 READY oraz odrębnie zezwolił na implementację. G2 NOT EVALUATED; publikacja PROD nieautoryzowana. GAP-001–014, B06 i FINAL-05 pozostają OPEN, R1.4E PAUSED. Historyczne statusy BLOCKED nie są bieżącą bramą.
