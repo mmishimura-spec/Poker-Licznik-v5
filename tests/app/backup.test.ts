@@ -43,3 +43,14 @@ test('NONE limits apply to input bytes, structural depth and exact record token 
   assert.throws(() => parseStrictJson(record(recordLimit + 1), true), { code: 'BACKUP_LIMIT_EXCEEDED' });
   assert.deepEqual(parseStrictJson('{"gracz":"Żółć 🌟"}'), { gracz: 'Żółć 🌟' });
 });
+
+test('backup space preserves the entire admitted financial reserve after file, temporary write and history', async () => {
+  const { backupRequiredBytes, recoveryReserveBytes, recordBytesLimit } = await import('../../app/storage/internal/capacity-budget');
+  assert.equal(recoveryReserveBytes, 16 * 1024 ** 2);
+  for (const size of [1, recordBytesLimit, fileLimit]) {
+    const required = backupRequiredBytes(size);
+    const spent = 2 * size + 3 * recordBytesLimit;
+    assert.equal(required - spent, recoveryReserveBytes);
+    assert.ok(required - 1 - spent < recoveryReserveBytes);
+  }
+});

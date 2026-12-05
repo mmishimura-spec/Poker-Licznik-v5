@@ -37,12 +37,12 @@ function groupBy<T, K>(rows: readonly T[], key: (row: T) => K) {
 }
 
 export async function listAutoJobs(db: Stores, owner: Uuid, expected: RootToken) {
-  const redemptions = await pendingRedemptionBackups(db, owner, expected);
+  const redemptions = await pendingRedemptionBackups(db, owner, expected, true);
   const jobs: AutoJob[] = redemptions.map(({ backupId, kind, source }) => ({ backupId, kind, ...source }));
   const main = db.main;
   const projected = await locked(db, true, async () => {
     const local = await readLocal(db);
-    const names = ['metadata', 'auditEvents', 'backupHistory', 'accounts', 'ledgerEntries', 'ledgerTransactions',
+    const names = ['metadata', 'auditEvents', 'accounts', 'ledgerEntries', 'ledgerTransactions',
       'cashReconciliations', 'chipInventories'] as const;
     return main.transaction('r', names.map((name) => main.getStore(name)), async () => {
       const root = await readRoot(db);
@@ -52,8 +52,8 @@ export async function listAutoJobs(db: Stores, owner: Uuid, expected: RootToken)
       'AUTHORITY_DENIED', 'Backup discovery requires current authority');
       if (root.transition || local.transition || root.pendingMigrationId || root.appProcess || root.activeOperationIntentId ||
         root.safetyGates.locks.length || root.safetyGates.cashCheckRequired || root.safetyGates.chipInventoryRequired) return;
-      const [audit, history, accounts, entries, transactions, cash, chips] = await Promise.all([
-        main.getStore('auditEvents').toArray(), main.getStore('backupHistory').toArray(), main.getStore('accounts').toArray(),
+      const [audit, accounts, entries, transactions, cash, chips] = await Promise.all([
+        main.getStore('auditEvents').toArray(), main.getStore('accounts').toArray(),
         main.getStore('ledgerEntries').toArray(), main.getStore('ledgerTransactions').toArray(),
         main.getStore('cashReconciliations').toArray(), main.getStore('chipInventories').toArray(),
       ]);
@@ -99,23 +99,18 @@ export async function listAutoJobs(db: Stores, owner: Uuid, expected: RootToken)
         }
         if (source) sources.push({ source, commit });
       }
-      return { sources, history, current };
+      return sources;
     });
   });
   if (!projected) return [];
-  const { sources, history, current } = projected;
-  for (const { source, commit } of sources.sort((a, b) => a.source.technicalRevision - b.source.technicalRevision)) {
-    const candidates: AutoJob[] = [{ backupId: source.id, kind: 'OPERATING', auditEventId: source.id, receiptEventId: commit.id }];
+  let settlement: AutoJob | undefined;
+  for (const { source, commit } of projected.sort((a, b) => a.source.technicalRevision - b.source.technicalRevision)) {
+    const job: AutoJob = { backupId: source.id, kind: 'OPERATING', auditEventId: source.id, receiptEventId: commit.id };
+    jobs.push(job);
     if (source.payload.action === 'SESSION_SETTLED') {
-      candidates.push({ ...candidates[0]!, backupId: await stageId(source.id, 'SETTLEMENT'), kind: 'SETTLEMENT' });
-    }
-    for (const job of candidates) {
-      const row = history.find(({ id }) => id === job.backupId);
-      if (!row || row.status !== 'VERIFIED' || row.backupType !== 'LOCAL' || row.databaseId !== expected.databaseId ||
-        row.dataGenerationId !== expected.dataGenerationId || row.sourceInstallationId !== expected.installationId ||
-        row.technicalRevision < source.technicalRevision || !current.some(({ payload }) =>
-          payload.action === 'BACKUP_VERIFIED' && payload.backupId === job.backupId && payload.checksum === row.checksum)) jobs.push(job);
+      settlement = { ...job, backupId: await stageId(source.id, 'SETTLEMENT'), kind: 'SETTLEMENT' };
     }
   }
+  if (settlement) jobs.push(settlement);
   return jobs;
 }

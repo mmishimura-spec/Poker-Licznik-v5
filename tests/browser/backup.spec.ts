@@ -136,16 +136,21 @@ test('DEV-05A keeps the frozen file after an aborted A2 and verifies on restart 
     const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('poker-backups-TEST');
     const artifact = await dir.getFileHandle(request.backupId + '.json');
     const before = await (await artifact.getFile()).text();
-    const commit = await api.backup.generate(request);
+    await api.lease(request.owner, 300_000);
+    let stale;
+    try { await api.backup.generate(request); }
+    catch (error) { stale = (error as { code?: string }).code; }
+    const commit = await api.backup.generate({ ...request, expected: await window.dev04.currentToken() });
     const sealed = await (await artifact.getFile()).text();
     const verify = await api.backup.verify(await window.dev05.request(request.backupId));
     let wrongEnvironment;
     try { await window.dev05.readBackup(await artifact.getFile(), 'PROD', 'LOCAL'); }
     catch (error) { wrongEnvironment = (error as { code?: string }).code; }
     api.close();
-    return { before, sealed, commit, verify, wrongEnvironment, after: await window.dev04.image() };
+    return { before, sealed, commit, verify, wrongEnvironment, stale, after: await window.dev04.image() };
   }, request);
   expect(result.before).toBe(result.sealed);
+  expect(result.stale).toBe('REVISION_CONFLICT');
   expect(result.commit).toMatchObject({ status: 'COMMITTED', revisions: { businessRevision: request.expected.businessRevision,
     recoveryRevision: request.expected.recoveryRevision } });
   expect(result.verify).toMatchObject({ status: 'COMMITTED' });

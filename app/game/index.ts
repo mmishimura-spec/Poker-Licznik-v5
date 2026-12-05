@@ -1,6 +1,7 @@
 import { backupCoordinator } from '../backup/coordinator';
 import { contractSchemas } from '../contracts';
 import type { CommandEnvelope, Uuid } from '../contracts';
+import { recoveryReserveBytes } from '../storage/internal/capacity-budget';
 import { rootToken } from '../storage/internal/guards';
 import type { RootToken } from '../storage/internal/guards';
 import { openStores, requireState } from '../storage/internal/schema';
@@ -43,8 +44,8 @@ export function gameDispatcher(db: Stores) {
     // Staging and recovery have separate space budgets. The writer also checks the actual records against both.
     const mebibyte = 1024 ** 2;
     const result = await dispatch({ command: parsed, owner, expected, preflight: { status: 'PASS', context: expected,
-      commandHash: parsed.commandHash, availableStorageEstimateBytes, requiredBytes: 16 * mebibyte,
-      reservedStorageBytes: 16 * mebibyte, largestRecordBytes: 2 * mebibyte, estimatedBackupBytes: 256 * mebibyte } });
+      commandHash: parsed.commandHash, availableStorageEstimateBytes, requiredBytes: recoveryReserveBytes,
+      reservedStorageBytes: recoveryReserveBytes, largestRecordBytes: 2 * mebibyte, estimatedBackupBytes: 256 * mebibyte } });
     if (result.status !== 'COMMITTED' || !result.auditEventId) return result;
     const eventId = result.auditEventId;
     const prepared = await db.main.transaction('r', [db.main.getStore('metadata'), db.main.getStore('operationIntents'), db.main.getStore('auditEvents')], async () => {

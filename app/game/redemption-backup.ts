@@ -8,7 +8,7 @@ import { authorityOf, checkReceipt, readLocal, readRoot, same } from '../storage
 
 // Stable work is derived from committed events rather than dispatch responses.
 // A future file writer must bind its readback and acknowledgement to the same job and capture context.
-export async function pendingRedemptionBackups(db: Stores, owner: Uuid, expected: RootToken) {
+export async function pendingRedemptionBackups(db: Stores, owner: Uuid, expected: RootToken, includeVerified = false) {
   return locked(db, true, async () => {
     const local = await readLocal(db);
     const main = db.main;
@@ -82,7 +82,7 @@ export async function pendingRedemptionBackups(db: Stores, owner: Uuid, expected
             marker.payload.checksum === backup.checksum &&
             marker.businessRevision >= backup.businessRevision && marker.businessRevision <= capture.businessRevision &&
             marker.technicalRevision > backup.technicalRevision && marker.technicalRevision <= capture.technicalRevision);
-        if (!completed) work.push({
+        if (includeVerified || !completed) work.push({
           backupId: event.id, kind: 'OPERATING' as const, trigger: 'AUTO' as const,
           dataGenerationId: event.dataGenerationId, businessRevision: event.businessRevision,
           source: { auditEventId: event.id, receiptEventId: commit.id, technicalRevision: receipt.technicalRevision,

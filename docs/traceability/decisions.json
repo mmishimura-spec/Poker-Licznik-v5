@@ -3956,6 +3956,24 @@
       "text": "Wariant B. DEV-05–07 i G2 współdzielą dowody wspólnych mechanizmów. Stosować klasy równoważności, parametryzację, współdzielone asercje i niezależne oracle. Zachować wszystkie istotne asercje, 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4 oraz próg G2: minimum 95% linii krytycznych domen i wszystkie krytyczne gałęzie.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
+    },
+    {
+      "id": "DEC-585",
+      "text": "Zachować OPFS oraz cykl SNAPSHOT, WRITE, VERIFY, CLEANUP. Cleanup jest powtarzalny i działa po readback nowej i sprawdzeniu zachowywanych kopii. Po awarii odczytać bieżące pliki. Brak pliku nie dowodzi udanej rotacji; nie wymagać atomowego RotationProof ani transakcyjnego magazynu artefaktów IndexedDB. Zachować historię i odróżniać historyczne VERIFIED od obecnej dostępności.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-586",
+      "text": "Retencja 2+1+1: dwie kopie lokalne operacyjne, jedna chroniona ostatniej rozliczonej gry, jedna zewnętrzna. Dopuszczać tymczasowe przekroczenie przy wymianie. Nigdy nie usuwać jedynej użytecznej kopii. Zastępuje liczebności DEC-572, zachowuje rozdzielenie klas i istniejące bramy DEC-560/565.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
+    },
+    {
+      "id": "DEC-587",
+      "text": "Jedna nowsza zweryfikowana kopia operacyjna może spełnić kilka oczekujących obowiązków AUTO wyłącznie wtedy, gdy rzeczywisty payload zawiera każde wymagane zdarzenie źródłowe i receipt, a powiązania gałęzi i rewizji są zgodne. Brak pliku lub brak dowodu pozostawia obowiązek. Współdzielenie nie zastępuje niezależnego pliku końcowego ani nie ponawia finansów.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }

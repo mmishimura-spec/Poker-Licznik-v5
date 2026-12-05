@@ -3,7 +3,7 @@
 DEC-583 B rozdziela odbiór AUTO na R06A (trwałe zlecenie w DEV-04) i R06B (wykonanie plikowe oraz restore w DEV-05). [Podział odpowiedzialności](91-dec-583-redemption-backup-responsibility.md)
 
 
-Obowiązują DEC-559–565 w zakresie utrzymanym przez DEC-572. Niniejsza tabela zawiera obowiązującą zmianę retencji i eksportu względem [ARCH-SIMPLIFY-03](77-arch-simplify-03.md). Poprzedni tekst z DEC-449–461 pozostaje pod `d24057c`. **FINAL-05 OPEN, G1 BLOCKED.**
+Obowiązują DEC-559–565 w zakresie utrzymanym przez DEC-572 i doprecyzowanym przez DEC-585–587. Niniejsza tabela zawiera obowiązującą zmianę retencji i eksportu względem [ARCH-SIMPLIFY-03](77-arch-simplify-03.md). Poprzedni tekst z DEC-449–461 pozostaje pod `d24057c`. **FINAL-05 OPEN. G1 READY. G2 NOT EVALUATED.**
 
 ## 1. Format i bezpieczeństwo
 
@@ -54,9 +54,13 @@ Kopia, która pokrywa rozliczenie, może być starsza od bieżącego obrazu. Prz
 
 ## 4. Retencja i pojemność
 
-Zachować do trzech zweryfikowanych lokalnych kopii operacyjnych, jedną niezależną lokalną kopię ostatniej rozliczonej gry oraz do dwóch zweryfikowanych kopii zewnętrznych. Wszystkie są pełnymi obrazami JSON NONE + SHA-256. Kopia końcowa pozostaje poza rotacją operacyjną. Zastępuje ją pełna poprawna kopia następnego rozliczenia po osiągnięciu stabilności, trwałym zapisie i skutecznym ponownym odczycie. Jeżeli weryfikacja nowej kopii zawiedzie, zachować dotychczasowy poprawny punkt tej klasy. `EXPORTED` nie ustanawia `VERIFIED`. Operator utrzymuje odrębne pliki zewnętrzne. Bez harmonogramów, przypomnień i konfiguracji retencji.
+Zachować do dwóch zweryfikowanych lokalnych kopii operacyjnych, jedną niezależną lokalną kopię ostatniej rozliczonej gry oraz jedną zweryfikowaną kopię zewnętrzną (DEC-586). Wszystkie są pełnymi obrazami JSON NONE + SHA-256. Kopia końcowa pozostaje poza rotacją operacyjną. Zastępuje ją pełna poprawna kopia następnego rozliczenia po osiągnięciu stabilności, trwałym zapisie i skutecznym ponownym odczycie. Jeżeli weryfikacja nowej kopii zawiedzie, zachować dotychczasowy poprawny punkt tej klasy. `EXPORTED` nie ustanawia `VERIFIED`. Operator utrzymuje odrębne pliki zewnętrzne. Bez harmonogramów, przypomnień i konfiguracji retencji.
 
 Limity to 256 MiB pliku i payloadu, 2 MiB rekordu, 5 mln rekordów i głębokość 32 dla każdego parsowanego JSON. Preflight mierzy faktyczny UTF-8 i escaping, przestrzeń zajętą przez jednocześnie zachowane kopie i kandydatów, staging oraz konserwatywną rezerwę na zakończenie lub recovery. Przed przyjęciem nowego fizycznego zobowiązania sprawdzić dostępność. Przy braku miejsca albo nieznanej granicy odmówić nowego zobowiązania, zachować poprzednią bazę i kopie oraz możliwość bezpiecznego zakończenia lub recovery już przyjętej operacji. DEC-568 przenosi odbiór pojemności na trzy scenariusze i CAP-01–06. [Scenariusze pojemności](81b-arch-simplify-05b-validation-simplification.md#pojemność-cap-0106) · [Cykl artefaktu](63-final-03-technical-process-contracts.md).
+
+Cykl DEC-585 to SNAPSHOT, WRITE, VERIFY, CLEANUP. Fakty GENERATED, EXPORTED i VERIFIED zachowują swoje znaczenie. Do czasu weryfikacji nowego pliku i ponownego odczytu zachowywanych kopii wolno chwilowo przekroczyć retencję. Cleanup ponownie ustala stan OPFS i przy usuwaniu kopii zewnętrznej korzysta z jawnie wskazanych plików operatora. Brak pliku nie dowodzi udanej rotacji. Historia pozostaje, a historyczne VERIFIED bez dostępnych, zgodnych bajtów nie zaspokaja bieżącego wymagania. DEC-585 wycofuje atomowy RotationProof oraz propozycję transakcyjnego magazynu artefaktów IndexedDB.
+
+DEC-587 dopuszcza pokrycie kilku zleceń AUTO jedną nowszą kopią wyłącznie dla źródeł i receipt faktycznie zawartych w jej zweryfikowanym payloadzie, przy zgodnych rewizjach i gałęzi. Niezależny plik końcowy zachowuje osobną rolę. Wznowienie korzysta z rzeczywistych plików i historii; nie ponawia skutków finansowych. [Rejestr DEC-585–587](09-project-decisions.md#dec-585--bezpieczny-cleanup-opfs)
 
 ## 5. Wspólny koordynator importu
 

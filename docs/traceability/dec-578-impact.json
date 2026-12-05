@@ -5516,6 +5516,27 @@
       "reason": "Metodologia współdzielenia dowodów nie zmienia kontraktów DEC-578–583 ani ich kryteriów odbioru.",
       "norm": "docs/09-project-decisions.md#dec-584-b--optymalizacja-metodologii-testowania",
       "evidence": "tasks/DEV-05.md#grupy-dowodów-b01b10"
+    },
+    {
+      "id": "DEC-585",
+      "impact": "KEEP",
+      "reason": "Zachować OPFS oraz cykl SNAPSHOT, WRITE, VERIFY, CLEANUP. Cleanup jest powtarzalny i działa po readback nowej i sprawdzeniu zachowywanych kopii. Po awarii odczytać bieżące pliki. Brak pliku nie dowodzi udanej rotacji; nie wymagać atomowego RotationProof ani transakcyjnego magazynu artefaktów IndexedDB. Zachować historię i odróżniać historyczne VERIFIED od obecnej dostępności.",
+      "norm": "docs/30-home-backup-and-restore.md",
+      "evidence": "tasks/DEV-05.md"
+    },
+    {
+      "id": "DEC-586",
+      "impact": "KEEP",
+      "reason": "Retencja 2+1+1: dwie kopie lokalne operacyjne, jedna chroniona ostatniej rozliczonej gry, jedna zewnętrzna. Dopuszczać tymczasowe przekroczenie przy wymianie. Nigdy nie usuwać jedynej użytecznej kopii. Zastępuje liczebności DEC-572, zachowuje rozdzielenie klas i istniejące bramy DEC-560/565.",
+      "norm": "docs/30-home-backup-and-restore.md",
+      "evidence": "tasks/DEV-05.md"
+    },
+    {
+      "id": "DEC-587",
+      "impact": "KEEP",
+      "reason": "Jedna nowsza zweryfikowana kopia operacyjna może spełnić kilka oczekujących obowiązków AUTO wyłącznie wtedy, gdy rzeczywisty payload zawiera każde wymagane zdarzenie źródłowe i receipt, a powiązania gałęzi i rewizji są zgodne. Brak pliku lub brak dowodu pozostawia obowiązek. Współdzielenie nie zastępuje niezależnego pliku końcowego ani nie ponawia finansów.",
+      "norm": "docs/30-home-backup-and-restore.md",
+      "evidence": "tasks/DEV-05.md"
     }
   ],
   "requirements": [

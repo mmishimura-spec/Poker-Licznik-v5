@@ -435,7 +435,7 @@
     {
       "requirementId": "REQ-HOM-BK",
       "title": "Kopia Home i aktualność",
-      "description": "Pełny stabilny HomeSnapshotV1, ścisły JSON NONE z SHA-256 dokładnych bajtów UTF-8 payloadu, B/R i aktualność. Retencja 3+1+2, readback przed zastąpieniem, wspólne staging i atomowy restore, DEC-565 oraz tabela po DEC-572.",
+      "description": "Pełny stabilny HomeSnapshotV1, ścisły JSON NONE z SHA-256 dokładnych bajtów UTF-8 payloadu, B/R i aktualność. Retencja 2+1+1, readback przed zastąpieniem, wspólne staging i atomowy restore, DEC-565 oraz tabela po DEC-572.",
       "decisionRefs": [
         "DEC-450",
         "DEC-451",

@@ -1,4 +1,5 @@
 import { contractSchemas } from '../../app/contracts';
+import { listAutoJobs } from '../../app/backup/automatic';
 import { readBackup } from '../../app/backup/format';
 import type { CommandEnvelope, Uuid } from '../../app/contracts';
 import { allocationInput } from '../../app/game/allocation';
@@ -172,11 +173,11 @@ async function start(gameId = ids.game, sessionId = ids.session, cash = 2100, th
   await doCommand({ type: 'SESSION_START', sessionId });
   return roster;
 }
-async function settled() {
-  const roster = await start();
-  await doCommand({ type: 'COUNTING_START', sessionId: ids.session });
-  await inventory(ids.session, 200, 100);
-  await doCommand({ type: 'GAME_SETTLEMENT', sessionId: ids.session,
+async function settled(gameId = ids.game, sessionId = ids.session, cash = 2100) {
+  const roster = await start(gameId, sessionId, cash);
+  await doCommand({ type: 'COUNTING_START', sessionId });
+  await inventory(sessionId, 200, 100);
+  await doCommand({ type: 'GAME_SETTLEMENT', sessionId,
     counts: roster.map(({ id: participantId }) => ({ participantId, counts: [{ colorId: ids.red, quantity: 100 }, { colorId: ids.blue, quantity: 50 }] })) });
   await commitFull();
 }
@@ -249,9 +250,15 @@ async function misbookWithdrawal(intentId: Uuid, incorrectCents: number) {
 declare global {
   interface Window { dev04: typeof api }
 }
+async function autoActions() {
+  const store = await opened();
+  const jobs = await listAutoJobs(store, ids.owner, await currentToken());
+  const events = await store.main.getStore('auditEvents').bulkGet(jobs.map((job) => job.auditEventId));
+  return events.map((row) => row?.payload.action);
+}
 const randomId = () => contractSchemas.U.parse(crypto.randomUUID());
 const api = { ids, randomId, setup, prepare, execute, doCommand, image, current, cashControl, inventory, allocation, active, preparation,
-  observation, planConfirmation, commitFull, start, settled, misbookWithdrawal, executePublic, pendingRedemptionBackups, seedBackupOutcome, currentToken };
+  observation, planConfirmation, commitFull, start, settled, misbookWithdrawal, executePublic, pendingRedemptionBackups, seedBackupOutcome, currentToken, autoActions };
 window.dev04 = api;
 
 export function backupTestApi() {

@@ -921,3 +921,18 @@ DEC-583 — APPROVED 2026-12-05. Wariant B. DEV-04 obejmuje R06A, czyli trwałe 
 - Współdzielić mechanizmy wstrzykiwania awarii, restartu, retry, CAS, Web Locks, fencing, ROOT/LOCAL i preflight pojemności. Powtarzać próby, gdy zmienia się istotny kontrakt, granica atomowości, sposób odzyskiwania albo środowisko wykonania.
 - Konsolidować przy okazji autoryzowanych prac i wyłącznie po zapisaniu mapowania wcześniejszych asercji na dowody zastępcze. Zachować niezależność oracle i zakres odmów, awarii i przypadków granicznych. Zachować 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Nowych modeli formalnych nie tworzyć. Pełna regresja formalna wyłącznie według obowiązującej polityki CI.
 - Zachować pełne recovery techniczne, integralność finansową, ochronę danych i dotychczasowe kryteria odbioru. Próg G2 to minimum 95% linii krytycznych domen i dowód dla wszystkich krytycznych gałęzi. Zamknięcie GAP nadal wymaga dowodu. [Grupy B01–B10](../tasks/DEV-05.md#grupy-dowodów-b01b10)
+
+
+## DEC-585 — Bezpieczny cleanup OPFS
+
+**APPROVED, 2026-12-05.** Zachować OPFS oraz cykl SNAPSHOT, WRITE, VERIFY, CLEANUP. Cleanup jest powtarzalny i działa po readback nowej i sprawdzeniu zachowywanych kopii. Po awarii odczytać bieżące pliki. Brak pliku nie dowodzi udanej rotacji; nie wymagać atomowego RotationProof ani transakcyjnego magazynu artefaktów IndexedDB. Zachować historię i odróżniać historyczne VERIFIED od obecnej dostępności. [Aktywny kontrakt](30-home-backup-and-restore.md)
+
+
+## DEC-586 — Retencja 2+1+1
+
+**APPROVED, 2026-12-05.** Retencja 2+1+1: dwie kopie lokalne operacyjne, jedna chroniona ostatniej rozliczonej gry, jedna zewnętrzna. Dopuszczać tymczasowe przekroczenie przy wymianie. Nigdy nie usuwać jedynej użytecznej kopii. Zastępuje liczebności DEC-572, zachowuje rozdzielenie klas i istniejące bramy DEC-560/565. [Aktywny kontrakt](30-home-backup-and-restore.md)
+
+
+## DEC-587 — Wspólne pokrycie AUTO
+
+**APPROVED, 2026-12-05.** Jedna nowsza zweryfikowana kopia operacyjna może spełnić kilka oczekujących obowiązków AUTO wyłącznie wtedy, gdy rzeczywisty payload zawiera każde wymagane zdarzenie źródłowe i receipt, a powiązania gałęzi i rewizji są zgodne. Brak pliku lub brak dowodu pozostawia obowiązek. Współdzielenie nie zastępuje niezależnego pliku końcowego ani nie ponawia finansów. [Aktywny kontrakt](30-home-backup-and-restore.md)

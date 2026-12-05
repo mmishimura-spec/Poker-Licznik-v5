@@ -12,7 +12,7 @@
 | DEV-02 | Dexie/IndexedDB, 19 tabel, CAS, authority, Web Locks, receipt | Rzeczywiste transakcje, rollback, konflikt kart, replay i restart |
 | DEV-03 | Księga i żetony | Niezależne rachunki, całkowite grosze, podwójny zapis, per właściciel i kolor |
 | DEV-04 | Cykl gry, rozliczenie, korekty i recovery | Trwały intent, FULL/PARTIAL/NONE/UNKNOWN, przerwania i odmowy DEC-573 |
-| [DEV-05](../tasks/DEV-05.md) | A: plik i historia, B: AUTO i rotacja 3+1+2, C: STANDARD, D: TRANSFER i EMERGENCY, E: integracja i odbiór | P08 restore i R06B OPEN, ochrona gałęzi, DEC-574, DEC-583 B, CAP-01–06. Wymaga odrębnej autoryzacji |
+| [DEV-05](../tasks/DEV-05.md) | A: plik i historia, B: AUTO i rotacja 2+1+1, C: STANDARD, D: TRANSFER i EMERGENCY, E: integracja i odbiór | P08 restore i R06B OPEN, ochrona gałęzi, DEC-574, DEC-583 B, CAP-01–06. Wymaga odrębnej autoryzacji |
 | DEV-06 | Solver, statystyki i raportowanie | Niezależne F3, zgodność z księgą, zatwierdzone KPI i wykresy |
 | DEV-07 | UI, PWA i integracja | Offline, restart, aktualizacje, izolacja TEST/PROD, urządzenie docelowe |
 | G2 | Odbiór rzeczywistej aplikacji | S01–S30, 17 regresji v4, niezależny audyt, 95% linii krytycznych domen, wszystkie krytyczne gałęzie, zero Critical/High |

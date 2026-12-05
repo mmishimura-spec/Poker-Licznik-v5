@@ -26,7 +26,7 @@ test('B04 commits a redemption and a zero exit once across failed backup attempt
     const nativeWrite = stream.write;
     const nativeRead = file.getFile;
     const nativeAdd = IDBObjectStore.prototype.add;
-    const name = jobs[0]!.backupId + '.json';
+    const name = [...jobs].sort((a, b) => b.source.technicalRevision - a.source.technicalRevision)[0]!.backupId + '.json';
     const abort = () => { throw new DOMException('Injected backup failure', 'AbortError'); };
     for (const boundary of ['before-write', 'write', 'readback', 'history']) {
       if (boundary === 'before-write') file.createWritable = function (options) {
@@ -68,37 +68,37 @@ test('B04 commits a redemption and a zero exit once across failed backup attempt
 
   await page.reload();
   await page.waitForFunction(() => Boolean(window.dev05));
-  const completed = await page.evaluate(async (jobs) => {
+  const completed = await page.evaluate(async () => {
     const dev = window.dev04;
     const api = await window.dev05.open(), rival = await window.dev05.open();
     const workers = await Promise.all([api.backup.flushAuto(dev.ids.owner), rival.backup.flushAuto(dev.ids.owner)]);
     const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('poker-backups-TEST');
-    const files = await Promise.all(jobs.map(async ({ backupId }) =>
-      (await (await dir.getFileHandle(backupId + '.json')).getFile()).text()));
+    const [backupId] = workers.flat();
+    const file = await (await dir.getFileHandle(backupId + '.json')).getFile();
     const retry = await api.backup.flushAuto(dev.ids.owner);
     api.close();
     rival.close();
-    return { workers, retry, files, state: await dev.image(), pending: await dev.pendingRedemptionBackups() };
-  }, setup.jobs);
-  expect(completed.workers.flat().sort()).toEqual(setup.jobs.map(({ backupId }) => backupId).sort());
+    return { workers, retry, file: await file.text(), state: await dev.image() };
+  });
+  const newest = [...setup.jobs].sort((a, b) => b.source.technicalRevision - a.source.technicalRevision)[0]!;
+  expect(completed.workers.flat()).toEqual([newest.backupId]);
   expect(completed.retry).toEqual([]);
-  expect(completed.pending).toEqual([]);
   for (const table of ['ledgerEntries', 'ledgerTransactions', 'chipMovements', 'operationIntents']) {
     expect(setup.afterFailures[table]).toEqual(setup.before[table]);
     expect(completed.state[table]).toEqual(setup.before[table]);
   }
-  for (const [i, job] of setup.jobs.entries()) {
-    const envelope = JSON.parse(completed.files[i]!);
-    const snapshot = JSON.parse(envelope.payload);
-    expect(envelope.checksum).toBe(createHash('sha256').update(envelope.payload, 'utf8').digest('hex'));
-    expect(snapshot.backupId).toBe(job.backupId);
+  const envelope = JSON.parse(completed.file);
+  const snapshot = JSON.parse(envelope.payload);
+  expect(envelope.checksum).toBe(createHash('sha256').update(envelope.payload, 'utf8').digest('hex'));
+  expect(snapshot.backupId).toBe(newest.backupId);
+  for (const job of setup.jobs) {
     expect(snapshot.data.auditEvents).toEqual(expect.arrayContaining([
       expect.objectContaining({ id: job.source.auditEventId }),
       expect.objectContaining({ id: job.source.receiptEventId, receipt: expect.objectContaining({ kind: 'STANDARD' }) }),
     ]));
-    expect((completed.state.auditEvents as { payload: { action: string; backupId?: string } }[]).filter(({ payload }) =>
-      payload.action === 'BACKUP_VERIFIED' && payload.backupId === job.backupId)).toHaveLength(1);
   }
+  expect((completed.state.auditEvents as { payload: { action: string; backupId?: string } }[]).filter(({ payload }) =>
+    payload.action === 'BACKUP_VERIFIED' && payload.backupId === newest.backupId)).toHaveLength(1);
 });
 
 test('B04 settlement backup waits for controls and keeps the external obligation until actual readback', async ({ page }) => {
@@ -138,9 +138,12 @@ test('B04 settlement backup waits for controls and keeps the external obligation
     await reopened.backup.verify(await window.dev05.request(next.backupId, 'EXTERNAL'), exported);
     const verified = await query([{ type: 'EXTERNAL', file: await exported.getFile() }]);
     const missing = await query([]);
+    await reopened.backup.cleanupExternal(ids.owner, await dev.currentToken(), storage, ['older.json', 'settled.json']);
+    const retainedExternal = await Promise.all(['older.json', 'settled.json'].map((name) =>
+      storage.getFileHandle(name).then(() => name, () => null)));
     const image = await dev.image();
     reopened.close();
-    return { deferred, pending, completed, onlyExported, afterRestart, verified, missing, image };
+    return { deferred, pending, completed, onlyExported, afterRestart, verified, missing, retainedExternal, image };
   });
   expect(result.deferred).toEqual([]);
   expect(result.completed.length).toBeGreaterThanOrEqual(2);
@@ -148,5 +151,83 @@ test('B04 settlement backup waits for controls and keeps the external obligation
   expect(result.onlyExported.pendingSettlementIds).toEqual(result.pending.pendingSettlementIds);
   expect(result.afterRestart.pendingSettlementIds).toEqual(result.pending.pendingSettlementIds);
   expect(result.verified).toEqual({ pendingSettlementIds: [], missingCurrent: ['LOCAL'] });
+  expect(result.retainedExternal).toEqual([null, 'settled.json']);
   expect(result.missing.pendingSettlementIds).toEqual(result.pending.pendingSettlementIds);
+});
+
+test('B05 retries real cleanup and preserves historical VERIFIED, the protected file and the two newest operating copies', async ({ page }) => {
+  await page.goto('/tests/browser/harness.html');
+  await page.waitForFunction(() => Boolean(window.dev05));
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    await dev.setup();
+    await dev.settled();
+    await dev.cashControl('AFTER_GAME', 2300, ids.session);
+    const api = await window.dev05.open();
+    const initial = await api.backup.flushAuto(ids.owner);
+    const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('poker-backups-TEST');
+    const idsKept = [...initial];
+    const orphan = await window.dev05.request();
+    const add = IDBObjectStore.prototype.add;
+    IDBObjectStore.prototype.add = function (value, key) {
+      if (this.name === 'auditEvents' && value.payload?.action === 'BACKUP_GENERATED') throw new DOMException('A2 abort', 'AbortError');
+      return add.call(this, value, key);
+    };
+    try {
+      await api.backup.generate(orphan);
+      throw new Error('Expected the history transaction to abort');
+    } catch (error) {
+      if ((error as { code?: string }).code !== 'TRANSACTION_ABORTED') throw error;
+    } finally { IDBObjectStore.prototype.add = add; }
+    idsKept.push(orphan.backupId);
+    for (let i = 0; i < 2; i++) {
+      const request = await window.dev05.request();
+      await api.backup.generate(request);
+      await api.backup.verify(await window.dev05.request(request.backupId));
+      idsKept.push(request.backupId);
+    }
+    const before = await dev.image();
+    const remove = FileSystemDirectoryHandle.prototype.removeEntry;
+    let interrupted = false;
+    FileSystemDirectoryHandle.prototype.removeEntry = async function () {
+      throw new DOMException('Injected cleanup interruption', 'AbortError');
+    };
+    try { await api.backup.cleanup(ids.owner, await dev.currentToken()); }
+    catch (error) { interrupted = error instanceof DOMException && error.name === 'AbortError'; }
+    finally { FileSystemDirectoryHandle.prototype.removeEntry = remove; }
+    const available = async () => Promise.all(idsKept.map((id) =>
+      dir.getFileHandle(id + '.json').then(() => id, () => null)));
+    const afterFailure = await available();
+    api.close();
+    const reopened = await window.dev05.open();
+    const removed = await reopened.backup.cleanup(ids.owner, await dev.currentToken());
+    const replay = await reopened.backup.cleanup(ids.owner, await dev.currentToken());
+    const after = await available();
+    const state = await dev.image();
+    const newSession = dev.randomId();
+    await dev.settled(dev.randomId(), newSession, 2300);
+    const deferred = await reopened.backup.flushAuto(ids.owner);
+    const protectedBeforeReplacement = (await available())[1];
+    const financial = await dev.image();
+    const cashAccount = (financial.accounts as { id: string; type: string }[]).find(({ type }) => type === 'CASH')!;
+    const cash = (financial.ledgerEntries as { accountId: string; signedAmountCents: number }[]).filter(({ accountId }) =>
+      accountId === cashAccount.id).reduce((total, entry) => total + entry.signedAmountCents, 0);
+    await dev.cashControl('AFTER_GAME', cash, newSession);
+    const replacement = await reopened.backup.flushAuto(ids.owner);
+    const protectedAfterReplacement = (await available())[1];
+    reopened.close();
+    return { idsKept, before, interrupted, afterFailure, removed, replay, after, state, deferred,
+      protectedBeforeReplacement, replacement, protectedAfterReplacement };
+  });
+  expect(result.idsKept).toHaveLength(5);
+  expect(result.interrupted).toBe(true);
+  expect(result.afterFailure).toEqual(result.idsKept);
+  expect(result.removed.sort()).toEqual([result.idsKept[0], result.idsKept[2]].sort());
+  expect(result.after).toEqual([null, result.idsKept[1], null, ...result.idsKept.slice(3)]);
+  expect(result.replay).toEqual([]);
+  expect(result.state).toEqual(result.before);
+  expect(result.deferred).toEqual([]);
+  expect(result.protectedBeforeReplacement).toBe(result.idsKept[1]);
+  expect(result.replacement).toHaveLength(2);
+  expect(result.protectedAfterReplacement).toBeNull();
 });

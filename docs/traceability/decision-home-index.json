@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 584,
+  "count": 587,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8216,6 +8216,81 @@
         "DEC-567",
         "DEC-569",
         "DEC-570"
+      ]
+    },
+    {
+      "decisionId": "DEC-585",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/30-home-backup-and-restore.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-560",
+        "DEC-565",
+        "DEC-572",
+        "DEC-583",
+        "DEC-584"
+      ]
+    },
+    {
+      "decisionId": "DEC-586",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/30-home-backup-and-restore.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-560",
+        "DEC-565",
+        "DEC-572",
+        "DEC-583",
+        "DEC-584"
+      ]
+    },
+    {
+      "decisionId": "DEC-587",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/30-home-backup-and-restore.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-560",
+        "DEC-565",
+        "DEC-572",
+        "DEC-583",
+        "DEC-584"
       ]
     }
   ]
