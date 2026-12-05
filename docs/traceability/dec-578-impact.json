@@ -36059,7 +36059,9 @@
     "report": "docs/dev/DEV-04-SIMPLIFY-03-results.md",
     "handoff": {
       "P08Restore": "OPEN_DEV-05",
-      "R06B": "OPEN_DEV-05"
+      "R06B": "OPEN_DEV-05",
+      "implementationPlan": "tasks/DEV-05.md",
+      "authorization": "SEPARATE_OWNER_APPROVAL_REQUIRED"
     },
     "testBase": "39606c2b9d2b4017530c8c7b9a02438e6e07d38f",
     "determination": "DEV04_SCOPE_READY_FOR_OWNER_REVIEW",
@@ -36069,6 +36071,29 @@
       "fail": 0,
       "skip": 0
     },
-    "criticalHighUnresolvedInReviewedScope": 0
+    "criticalHighUnresolvedInReviewedScope": 0,
+    "ownerAcceptance": {
+      "status": "ACCEPTED",
+      "commit": "007f8d54cfc8becc2e329b8db67ace993bbb7a5c",
+      "scope": "DEV-04",
+      "criteria": [
+        "G01–G12",
+        "U01–U05",
+        "P01–P08 (DEV-04)",
+        "R01–R05",
+        "R06A"
+      ],
+      "outOfScopeOpen": [
+        "P08 runtime restore",
+        "R06B"
+      ]
+    },
+    "coverageBaselineG2": {
+      "report": "docs/dev/DEV-04-SIMPLIFY-03-results.md#regresja-i-pokrycie",
+      "measurementCommit": "39606c2b9d2b4017530c8c7b9a02438e6e07d38f",
+      "minimumCriticalDomainLinePercent": 95,
+      "allCriticalBranchesRequired": true,
+      "status": "NOT_EVALUATED"
+    }
   }
 }

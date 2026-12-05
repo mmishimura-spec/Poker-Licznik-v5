@@ -1,6 +1,6 @@
 # DEV-04 — Cykl rozgrywki, operacje fizyczne i recovery
 
-Aktualny odbiór DEV-04 według DEC-578–583 obejmuje G01–G12, U01–U05, P01–P08 oraz R01–R05 i R06A. Poniżej zachowano historyczne przebiegi przed SIMPLIFY-03. Aktualny aktywny inwentarz to 19 tabel, 56 poleceń i 86 akcji. R06B oraz rzeczywisty restore z P08 pozostają otwarte w DEV-05. [Końcowy raport SIMPLIFY-03](DEV-04-SIMPLIFY-03-results.md)
+Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. Aktywny inwentarz to 19 tabel, 56 poleceń, 86 akcji i 583 decyzje. Zachowano 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Poniżej znajduje się historia DEV-04. [Końcowy raport i pomiar G2](DEV-04-SIMPLIFY-03-results.md) · [Plan DEV-05A–E](../../tasks/DEV-05.md)
 
 Gałąź `codex/dev-04` bazuje na `main` `d4f7f71c047fd09b0e787a83344cc0f82db5999a` po zaakceptowaniu DEV-03. Kodem zweryfikowanym w DEV-04-CLOSE jest `2ca554e3259b1749dc00edeeccc9191cbc0dfd49`. Pierwszy pomiar DEV-04 dotyczył kodu `da7087f117f24aa278439392117953c17378b0cd`. G1 READY. G2 NOT EVALUATED. [Zadanie](../../tasks/DEV-04.md) · [Plan pakietów](../84-implementation-start.md)
 

@@ -1,9 +1,9 @@
 # Poker Licznik 5.0 — Home Edition
 Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i podstawowe urządzenie mobilne. TEST i PROD odseparowane, dane PROD wyłącznie lokalnie. Implementacja autoryzowana. G1 READY; G2 NOT EVALUATED.
 
-## Aktualny etap DEV-04
+## Odbiór DEV-04
 
-Właściciel odebrał DEV-04-SIMPLIFY-02C-CLOSE dla `ba0777d10f862f9b4cd4790f74c6828decc524f6`. R01–R05 i R06A są zaakceptowane w zakresie DEV-04. Aktualny zakres PR #5 obejmuje wyłącznie SIMPLIFY-03 według DEC-578–583. P08 w zakresie rzeczywistego restore i R06B pozostają OPEN w DEV-05. Rozpoczęcie DEV-05 wymaga osobnej autoryzacji. G1 READY i G2 NOT EVALUATED.
+Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 oczekuje na scalenie przez właściciela. Realizacja [planu DEV-05A–E](tasks/DEV-05.md) wymaga odrębnej autoryzacji.
 
 ## Uruchomienie DEV-01
 

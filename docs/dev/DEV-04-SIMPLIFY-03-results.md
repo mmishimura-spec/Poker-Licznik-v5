@@ -1,5 +1,7 @@
 # DEV-04-SIMPLIFY-03 — końcowy odbiór DEV-04
 
+Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED.
+
 Właściciel odebrał 02C-CLOSE dla `ba0777d10f862f9b4cd4790f74c6828decc524f6`. Testowany commit integracji to `39606c2b9d2b4017530c8c7b9a02438e6e07d38f`. Zakres wykonawczy obejmuje DEC-578–583 i istniejące handlery DEV-04. [PR #5](https://github.com/mmishimura-spec/Poker-Licznik-v5/pull/5) · [Macierz](../traceability/dec-578-impact.json)
 
 ## Odbiór G01–G12
@@ -66,9 +68,9 @@ Zachowano 583 decyzje, 735 historycznych dowodów, 30 scenariuszy i 17 regresji 
 
 Pomiar Chromium agreguje 30 raportów głównych stron. Oddzielne profile użyte do restartów i dodatkowe karty dostarczają asercji zachowania poza zagregowaną telemetrią. Dotyczy to m.in. syntetycznego uznania poprawnej pary VERIFIED i BACKUP_VERIFIED w R06A. Wyniki gałęzi odzwierciedlają także warunki odrzucenia niespójnych rekordów, których wszystkie kombinacje pozostają niepokryte. Cel G2 obejmuje 95% linii krytycznych domen, wszystkie krytyczne gałęzie i niezależny audyt. Bez deklaracji spełnienia G2.
 
-## Rekomendacja odbioru
+## Wynik odbioru i punkt odniesienia G2
 
-W sprawdzonym zakresie DEV-04 pozostało **0 zidentyfikowanych nierozwiązanych Critical/High**. Rekomendowany odbiór integracji DEV-04 i gotowość przekazania do DEV-05 po decyzji właściciela. G1 READY, G2 NOT EVALUATED. SIMPLIFY-03 kończy się na etapie odbioru PR. [Kryteria DEV-05](../../tasks/DEV-05.md)
+W sprawdzonym zakresie DEV-04 pozostało **0 zidentyfikowanych nierozwiązanych Critical/High**. Właściciel potwierdził odbiór dla SHA podanego na początku raportu. Tabela pomiarów jest zamrożonym punktem odniesienia dla G2. Podczas odbioru G2 obowiązuje minimum 95% linii krytycznych domen oraz dowód zachowania dla wszystkich krytycznych gałęzi. Zachowano rozróżnienie między pomiarem Node i Chromium. G1 READY. G2 NOT EVALUATED. [Kryteria DEV-05](../../tasks/DEV-05.md)
 
 Środowisko lokalne to Node 24.22.3, Python 3.12.14 i Chromium 156.0.8078.79 na Debian 13. Dokładne wyniki CI i SHA commita odbiorowego są w [kontrolach PR #5](https://github.com/mmishimura-spec/Poker-Licznik-v5/pull/5/checks). Formalny przebieg wykonuje obowiązująca reguła CI.
 
