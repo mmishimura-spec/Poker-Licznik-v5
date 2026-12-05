@@ -28,3 +28,8 @@ Statystyki: Przegląd, Rankingi, Gracze, Trendy, Raporty; archiwalni domyślnie 
 
 ## DEC-215–244 — solver
 Szczegółowy zatwierdzony kontrakt: [24](24-chip-allocation-solver-specification.md). P0–P7, TypeScript Worker, niezależny walidator, 5 s/próba, 64 MiB, maks. 3 próby, 84 SV, 18 RF, 10 BM, 20 AV i 20 SOL-I; 95% linii i krytyczne gałęzie. 19 tabel, bez trwałych checkpointów. Testy niewykonane. Bez implementacji.
+
+
+## Aktywna delta DEC-578–582
+
+Przyszły UI łączy FULL z odczytanym trwałym planem. Wymaga jawnego potwierdzenia, pozwala udokumentować skutki rzeczywiste i nie ponawia wykonania fizycznego po restarcie. Routing i wyjście bez żetonów podlegają DEC-581/582. Dla kopii obowiązuje Home NONE i 3+1+2. [Plan R2](dev/DEV-04-CLOSE-R2-results.md)

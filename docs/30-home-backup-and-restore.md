@@ -37,6 +37,10 @@ Automat uruchamia się po rzeczywistym zatwierdzeniu odpowiedniego skutku i osi�
 
 Klasyfikacja po commicie korzysta z rzeczywistych skutków. Zmiana rezerwy oznacza zmianę netto przypisaną do konta. Przeniesienie środków do rezerwy wyłącznie w ramach zwykłego anulowania zachowuje wiersz NONE. Anulowanie ze zwrotem oznacza rzeczywisty wypływ CASH powiązany z udokumentowanym REFUND. Zmiana metadanych bez księgowań nie jest korektą finansową. Jeden commit z kilkoma przesłankami wystarcza do przygotowania jednego stabilnego obrazu bez mnożenia kopii w obrębie tego samego miejsca retencji. Ponowny odczyt receipt nie jest przesłanką do nowej kopii. [Dowody 04A](78-arch-simplify-04a.md).
 
+### Aktywna delta DEC-578–582
+
+Dodatni terminalny CHIP_REDEMPTION w trybie pełnym lub częściowym oraz trwałe EXITED bez żetonów uruchamiają AUTO wyłącznie dla lokalnej kopii operacyjnej, po stabilizacji. Bez wymiany kopii chronionej i bez dodatkowego eksportu. Powtórzenie receipt nie uruchamia AUTO ponownie. Routing do settlement nie tworzy oddzielnego triggera zwrotu. Standardowy settlement zachowuje obowiązki kopii. Wiersz finansowej korekty powyżej zachowuje znaczenie historyczne. METADATA_ONLY nie spełnia jego warunku, a ścieżka finansowej korekty jest wyłączona. Awaria kopii nie wycofuje zatwierdzonego EXITED ani zwrotu. [Plan R2](dev/DEV-04-CLOSE-R2-results.md)
+
 ### Obowiązek po rozliczeniu (DEC-565 B)
 
 Brak zweryfikowanej kopii zewnętrznej po rozliczeniu nie blokuje `SESSION_CREATE` ani `SESSION_START` po spełnieniu ich dotychczasowych oddzielnych warunków. Kontrole finansowe i fizyczne, DEC-546, authority i CAS nadal obowiązują. Obowiązek jest widoczny poza rozgrywką. Restart, rozpoczęcie następnej gry i zmiana rewizji nie usuwają nierozliczonego obowiązku. Bez przypomnień i nowych stanów operacji.

@@ -29447,10 +29447,14 @@
     },
     {
       "id": "app/environment.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/environment.ts"
+      "impact": "KEEP",
+      "reason": "resolveEnvironment i izolacja TEST/PROD nie zależą od rozliczenia uczestnika.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/environment.ts",
+      "r2Evidence": [
+        "app/environment.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/finance/chips.ts",
@@ -29470,10 +29474,14 @@
     },
     {
       "id": "app/finance/exact.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/finance/exact.ts"
+      "impact": "KEEP",
+      "reason": "exact, persisted, add i unique stosować nadal dla wartości, podpisanego netto i kontroli kolorów.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/finance/exact.ts",
+      "r2Evidence": [
+        "app/finance/exact.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/finance/funding.ts",
@@ -29509,24 +29517,36 @@
     },
     {
       "id": "app/finance/observations.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/finance/observations.ts"
+      "impact": "KEEP",
+      "reason": "selectedObservation pozostaje odczytem zatwierdzonego zakresu; PLAN_CONFIRMED jest normalizowane przed trwałym zapisem.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/finance/observations.ts",
+      "r2Evidence": [
+        "app/finance/observations.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/game/allocation.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/allocation.ts"
+      "impact": "KEEP",
+      "reason": "allocationInput i validateAllocation zachowują solver i CAS; filtr aktywności jest obowiązkiem wywołującego.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/game/allocation.ts",
+      "r2Evidence": [
+        "app/game/allocation.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/game/bootstrap.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/bootstrap.ts"
+      "impact": "KEEP",
+      "reason": "openingBalance i snapshotHash zachowują otwarcie i kanonizację; pełny nowy snapshot trafia do istniejącej funkcji hashującej.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/game/bootstrap.ts",
+      "r2Evidence": [
+        "app/game/bootstrap.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/game/capacity.ts",
@@ -29649,10 +29669,14 @@
     },
     {
       "id": "app/game/players.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/players.ts"
+      "impact": "KEEP",
+      "reason": "playerRules zarządza globalnym rejestrem graczy; EXITED dotyczy jednej sesji i nie archiwizuje osoby.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/game/players.ts",
+      "r2Evidence": [
+        "app/game/players.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/game/recovery.ts",
@@ -29672,10 +29696,14 @@
     },
     {
       "id": "app/game/result.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/result.ts"
+      "impact": "RESTRICT",
+      "reason": "commandResult zwraca pusty efekt i NON_PHYSICAL dla wyjścia; recoveryAfterWriteFailure zachowuje blokadę fizycznych intentów.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/game/result.ts",
+      "r2Evidence": [
+        "app/game/result.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/game/revisions.ts",
@@ -29695,10 +29723,14 @@
     },
     {
       "id": "app/game/sessions.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/game/sessions.ts"
+      "impact": "RESTRICT",
+      "reason": "SESSION_PLAYER_ADD, COUNTING_START, DRAFT_SAVE_COUNTING, COUNTING_RETURN_TO_PLAY wykluczają reaktywację EXITED i odróżniają skład liczenia od pełnej historii.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/game/sessions.ts",
+      "r2Evidence": [
+        "app/game/sessions.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/game/terminal.ts",
@@ -29718,17 +29750,25 @@
     },
     {
       "id": "app/main.tsx",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/main.tsx"
+      "impact": "RESTRICT",
+      "reason": "Punkt integracji DEV-07: wyświetlić odczytany trwały plan, routing i wyraźne deklaracje; bez automatycznego FULL.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/main.tsx",
+      "r2Evidence": [
+        "app/main.tsx",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/storage/index.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/storage/index.ts"
+      "impact": "KEEP",
+      "reason": "Publiczna fasada i izolacja magazynów pozostają; nowe polecenie przechodzi przez istniejący dispatcher.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/storage/index.ts",
+      "r2Evidence": [
+        "app/storage/index.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/storage/internal/financial.ts",
@@ -29748,31 +29788,47 @@
     },
     {
       "id": "app/storage/internal/guards.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/storage/internal/guards.ts"
+      "impact": "KEEP",
+      "reason": "advance, locked, requireRootCas i requirePreflight zachowują istniejące bramy B/R/T, Web Locks i rezerwę.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/storage/internal/guards.ts",
+      "r2Evidence": [
+        "app/storage/internal/guards.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/storage/internal/schema.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/storage/internal/schema.ts"
+      "impact": "RESTRICT",
+      "reason": "parseRecord i fizyczne indeksy zachowują 19 tabel; dekoder docelowego statusu i dowodu przyjdzie z tym samym ścisłym grafem.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/storage/internal/schema.ts",
+      "r2Evidence": [
+        "app/storage/internal/schema.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/storage/internal/state.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/storage/internal/state.ts"
+      "impact": "RESTRICT",
+      "reason": "checkReceipt oraz checkStoredRecords sprawdzą rozłączny payload, powiązanie EXITED i poprawny odczyt po restarcie.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/storage/internal/state.ts",
+      "r2Evidence": [
+        "app/storage/internal/state.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/storage/internal/transition.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/storage/internal/transition.ts"
+      "impact": "KEEP",
+      "reason": "advanceTransition zachowuje ROOT/LOCAL i RETIRED; rewalidacja projekcji ma nastąpić przed aktywacją w DEV-05.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/storage/internal/transition.ts",
+      "r2Evidence": [
+        "app/storage/internal/transition.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "app/storage/internal/writer.ts",
@@ -29792,66 +29848,102 @@
     },
     {
       "id": "app/style.css",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "app/style.css"
+      "impact": "KEEP",
+      "reason": "Zachować obecną prezentację; przyszłe etykiety interakcji nie zmieniają systemu stylów.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "app/style.css",
+      "r2Evidence": [
+        "app/style.css",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/01-functional-specification.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/01-functional-specification.md"
+      "impact": "RESTRICT",
+      "reason": "Ograniczyć opis edycji zakończonych gier do metadanych i odsyłać do aktualnego kontraktu aktywności.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/01-functional-specification.md",
+      "r2Evidence": [
+        "docs/01-functional-specification.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/02-business-rules.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/02-business-rules.md"
+      "impact": "RESTRICT",
+      "reason": "Historyczne prawo ponownego rozliczenia traci zastosowanie; obowiązują REFUND/KEEP, zwroty podczas gry i nowe granice anulowania.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/02-business-rules.md",
+      "r2Evidence": [
+        "docs/02-business-rules.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/03-architecture.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/03-architecture.md"
+      "impact": "KEEP",
+      "reason": "Rozdział UI, księgi i magazynu zachowany; normalizacja deklaracji następuje w domenie.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/03-architecture.md",
+      "r2Evidence": [
+        "docs/03-architecture.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/04-data-model.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/04-data-model.md"
+      "impact": "HISTORICAL",
+      "reason": "Wczesny model historyczny; docelowy kształt rekordów pochodzi z bieżącego grafu oraz projekcji 89–90.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/04-data-model.md",
+      "r2Evidence": [
+        "docs/04-data-model.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/05-ui-design.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/05-ui-design.md"
+      "impact": "RESTRICT",
+      "reason": "DEV-07 ma pokazać plan, zgody, szczegółowe recovery i routing, bez ponownego wykonywania po restarcie.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/05-ui-design.md",
+      "r2Evidence": [
+        "docs/05-ui-design.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/06-migration-plan.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/06-migration-plan.md"
+      "impact": "RESTRICT",
+      "reason": "Nie migrować niewdrożonych wariantów. Izolować TEST i zachować odmowę nieznanej wersji zgodnie z DEC-555.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/06-migration-plan.md",
+      "r2Evidence": [
+        "docs/06-migration-plan.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/07-test-plan.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/07-test-plan.md"
+      "impact": "HISTORICAL",
+      "reason": "Bazowe rodziny prób zachować; aktywne oczekiwania U/P/R są nakładką katalogu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/07-test-plan.md",
+      "r2Evidence": [
+        "docs/07-test-plan.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/08-audit-requirements.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/08-audit-requirements.md"
+      "impact": "RESTRICT",
+      "reason": "Jedna nowa akcja docelowa z fizyczną i bezfizyczną gałęzią; zachować prawdziwe wpisy i receipt.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/08-audit-requirements.md",
+      "r2Evidence": [
+        "docs/08-audit-requirements.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/09-project-decisions.md",
@@ -29862,24 +29954,36 @@
     },
     {
       "id": "docs/10-deployment.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/10-deployment.md"
+      "impact": "KEEP",
+      "reason": "Oddzielny TEST/PROD, zgoda na publikację i odbiór urządzenia pozostają.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/10-deployment.md",
+      "r2Evidence": [
+        "docs/10-deployment.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/11-implementation-roadmap.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/11-implementation-roadmap.md"
+      "impact": "HISTORICAL",
+      "reason": "Dawny harmonogram zachować jako ślad projektu; pracami steruje AGENTS i odbierane etapy.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/11-implementation-roadmap.md",
+      "r2Evidence": [
+        "docs/11-implementation-roadmap.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/12-regression-tests.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/12-regression-tests.md"
+      "impact": "HISTORICAL",
+      "reason": "17 opisów regresji v4 pozostaje niezmienionym historycznym katalogiem.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/12-regression-tests.md",
+      "r2Evidence": [
+        "docs/12-regression-tests.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/13-financial-ledger-specification.md",
@@ -29890,10 +29994,14 @@
     },
     {
       "id": "docs/14-state-machine-specification.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/14-state-machine-specification.md"
+      "impact": "RESTRICT",
+      "reason": "Doprecyzować dostępność metadanych, dwie ścieżki EXITED, kwalifikację do COUNTING i trwałą odmowę anulowania.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/14-state-machine-specification.md",
+      "r2Evidence": [
+        "docs/14-state-machine-specification.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/15-financial-scenarios.md",
@@ -29904,24 +30012,36 @@
     },
     {
       "id": "docs/16-backup-and-recovery.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/16-backup-and-recovery.md"
+      "impact": "HISTORICAL",
+      "reason": "Starszy opis kopii jest podporządkowany Home i DEC-572; zachować historię protokołu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/16-backup-and-recovery.md",
+      "r2Evidence": [
+        "docs/16-backup-and-recovery.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/17-chip-engine-specification.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/17-chip-engine-specification.md"
+      "impact": "RESTRICT",
+      "reason": "Dodać do planu CHIP_REDEMPTION_RETURN per kolor; zero wyjścia nie zmienia kasetki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/17-chip-engine-specification.md",
+      "r2Evidence": [
+        "docs/17-chip-engine-specification.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/18-requirements-traceability-matrix.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/18-requirements-traceability-matrix.md"
+      "impact": "RESTRICT",
+      "reason": "Powiązać bieżące normy i ścieżki 02A–C, bez semantycznego zaliczania historycznych wyników.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/18-requirements-traceability-matrix.md",
+      "r2Evidence": [
+        "docs/18-requirements-traceability-matrix.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/19-operational-recovery-and-reconciliation.md",
@@ -29932,38 +30052,58 @@
     },
     {
       "id": "docs/20-chip-extensibility-and-optimization.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/20-chip-extensibility-and-optimization.md"
+      "impact": "KEEP",
+      "reason": "P0–P7, niestandardowe kolory i niezależny oracle solvera pozostają.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/20-chip-extensibility-and-optimization.md",
+      "r2Evidence": [
+        "docs/20-chip-extensibility-and-optimization.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/21-database-integrity-and-data-model.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/21-database-integrity-and-data-model.md"
+      "impact": "RESTRICT",
+      "reason": "Docelowy EXITED, unia dowodów i referencje terminalne przy zachowaniu 19 tabel oraz kluczy.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/21-database-integrity-and-data-model.md",
+      "r2Evidence": [
+        "docs/21-database-integrity-and-data-model.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/22-device-transfer-migration-and-restore-protocol.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/22-device-transfer-migration-and-restore-protocol.md"
+      "impact": "HISTORICAL",
+      "reason": "Starszy protokół transferu zachować; dla Home obowiązują docs/31 i DEC-561.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/22-device-transfer-migration-and-restore-protocol.md",
+      "r2Evidence": [
+        "docs/22-device-transfer-migration-and-restore-protocol.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/23-statistics-rankings-and-reporting.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/23-statistics-rankings-and-reporting.md"
+      "impact": "RESTRICT",
+      "reason": "Wynik EXITED i pozostałych bazuje na trwałych zwrotach i końcowym liczeniu; METADATA_ONLY nie zmienia finansów.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/23-statistics-rankings-and-reporting.md",
+      "r2Evidence": [
+        "docs/23-statistics-rankings-and-reporting.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/24-chip-allocation-solver-specification.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/24-chip-allocation-solver-specification.md"
+      "impact": "KEEP",
+      "reason": "Specyfikacja przydziału i dowodu optymalności pozostaje; domena wybiera uprawnionych graczy.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/24-chip-allocation-solver-specification.md",
+      "r2Evidence": [
+        "docs/24-chip-allocation-solver-specification.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/25-nested-data-contracts-and-validation.md",
@@ -29974,10 +30114,14 @@
     },
     {
       "id": "docs/26-reference-test-fixtures.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/26-reference-test-fixtures.md"
+      "impact": "HISTORICAL",
+      "reason": "Zachować historyczne wartości, GOLDEN i źródłowe przypadki; plan nowych asercji należy do R3.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/26-reference-test-fixtures.md",
+      "r2Evidence": [
+        "docs/26-reference-test-fixtures.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/27-detailed-data-contracts.md",
@@ -29995,59 +30139,91 @@
     },
     {
       "id": "docs/29-backup-hash-projections.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/29-backup-hash-projections.md"
+      "impact": "HISTORICAL",
+      "reason": "Zachować starsze projekcje jako źródło decyzji; operacyjny format Home nadrzędny.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/29-backup-hash-projections.md",
+      "r2Evidence": [
+        "docs/29-backup-hash-projections.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/30-home-backup-and-restore.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/30-home-backup-and-restore.md"
+      "impact": "RESTRICT",
+      "reason": "Dodatni terminalny zwrot i EXITED bez żetonów uruchamiają jeden AUTO; usunąć aktywną rekomendację eksportu po wyłączonej korekcie.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/30-home-backup-and-restore.md",
+      "r2Evidence": [
+        "docs/30-home-backup-and-restore.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/30-home-backup-test-impact.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/30-home-backup-test-impact.json"
+      "impact": "HISTORICAL",
+      "reason": "Wcześniejszy przekrój wpływu retencji i testów zachowuje wynik.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/30-home-backup-test-impact.json",
+      "r2Evidence": [
+        "docs/30-home-backup-test-impact.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/31-home-device-transfer.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/31-home-device-transfer.md"
+      "impact": "RESTRICT",
+      "reason": "DEV-05 sprawdzi po restore integralność EXITED, receipt, rozliczeń, blokady anulowania i istniejące warunki aktywacji.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/31-home-device-transfer.md",
+      "r2Evidence": [
+        "docs/31-home-device-transfer.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/32-home-audit-event-mapping.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/32-home-audit-event-mapping.json"
+      "impact": "HISTORICAL",
+      "reason": "Zachować historyczne mapowanie akcji Home; 86 jest projekcją docelową.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/32-home-audit-event-mapping.json",
+      "r2Evidence": [
+        "docs/32-home-audit-event-mapping.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/32-home-audit.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/32-home-audit.md"
+      "impact": "RESTRICT",
+      "reason": "Rozróżnić typ zdarzenia od akcji; NON_PHYSICAL nie deklaruje skutku ledger.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/32-home-audit.md",
+      "r2Evidence": [
+        "docs/32-home-audit.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/33-home-data-model.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/33-home-data-model.md"
+      "impact": "RESTRICT",
+      "reason": "Zachować układ 19 tabel; ograniczenie operacyjnej projekcji statusu i snapshotu wynika z 89–90.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/33-home-data-model.md",
+      "r2Evidence": [
+        "docs/33-home-data-model.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/33-home-table-review.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/33-home-table-review.json"
+      "impact": "HISTORICAL",
+      "reason": "Źródłowy przegląd konsolidacji tabel, bez zmiany dowodu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/33-home-table-review.json",
+      "r2Evidence": [
+        "docs/33-home-table-review.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/34-home-contracts-and-safety.md",
@@ -30079,24 +30255,36 @@
     },
     {
       "id": "docs/36-home-consolidation.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/36-home-consolidation.md"
+      "impact": "RESTRICT",
+      "reason": "Wskazać pierwszeństwo 85–90 nad wcześniejszymi dodatnimi korektami i zachować resztę norm Home.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/36-home-consolidation.md",
+      "r2Evidence": [
+        "docs/36-home-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/37-home-implementation-readiness.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/37-home-implementation-readiness.md"
+      "impact": "KEEP",
+      "reason": "Rozdział G1 i G2, rzeczywiste urządzenia i niezależny audyt pozostają.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/37-home-implementation-readiness.md",
+      "r2Evidence": [
+        "docs/37-home-implementation-readiness.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/38-p1-audit-variants.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/38-p1-audit-variants.md"
+      "impact": "RESTRICT",
+      "reason": "Źródło tabeli wykonywalnej; przyszła pojedyncza akcja w FINANCIAL_OPERATION_COMMITTED i dwa ścisłe payloady.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/38-p1-audit-variants.md",
+      "r2Evidence": [
+        "docs/38-p1-audit-variants.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/39-p1-revisions-locks-capacity.md",
@@ -30107,10 +30295,14 @@
     },
     {
       "id": "docs/40-p1-settings-errors-commands.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/40-p1-settings-errors-commands.md"
+      "impact": "RESTRICT",
+      "reason": "Docelowo dodać CHIP_REDEMPTION i rozłączny PLAN_CONFIRMED; zachować istotne błędy i odmowy.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/40-p1-settings-errors-commands.md",
+      "r2Evidence": [
+        "docs/40-p1-settings-errors-commands.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/41-p1-command-revision-matrix.md",
@@ -30121,31 +30313,47 @@
     },
     {
       "id": "docs/42-p1-write-safety.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/42-p1-write-safety.md"
+      "impact": "RESTRICT",
+      "reason": "Zachować dwufazowość fizyczną, jeden slot, brak auto retry, preflight i bezgotówkowy commit B przy zerowym wyjściu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/42-p1-write-safety.md",
+      "r2Evidence": [
+        "docs/42-p1-write-safety.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/43-p1-transition-recovery-closure.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/43-p1-transition-recovery-closure.md"
+      "impact": "KEEP",
+      "reason": "Koordynator przejść między magazynami pozostaje; nowe powiązania sprawdza validator obrazu, nie mechanizm aktywacji.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/43-p1-transition-recovery-closure.md",
+      "r2Evidence": [
+        "docs/43-p1-transition-recovery-closure.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/44-p1-staged-receipts-and-validation.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/44-p1-staged-receipts-and-validation.md"
+      "impact": "RESTRICT",
+      "reason": "Zachować macierz przejść, doprecyzować jeden receipt NON_PHYSICAL oraz atomowy audyt dla DONE fizycznego.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/44-p1-staged-receipts-and-validation.md",
+      "r2Evidence": [
+        "docs/44-p1-staged-receipts-and-validation.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/45-p1-contract-completion-review.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/45-p1-contract-completion-review.md"
+      "impact": "HISTORICAL",
+      "reason": "Historyczne otwarte kwestie przeglądu P1, bez nadpisywania ich wyniku.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/45-p1-contract-completion-review.md",
+      "r2Evidence": [
+        "docs/45-p1-contract-completion-review.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/46-p1-approved-restore-and-cash-contracts.md",
@@ -30177,24 +30385,36 @@
     },
     {
       "id": "docs/50-p1-init-bootstrap-contract.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/50-p1-init-bootstrap-contract.md"
+      "impact": "KEEP",
+      "reason": "Brak samodzielnego finansowania i historia otwarcia pozostają poza operacyjnym EXITED.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/50-p1-init-bootstrap-contract.md",
+      "r2Evidence": [
+        "docs/50-p1-init-bootstrap-contract.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/51-p1-solver-contracts.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/51-p1-solver-contracts.md"
+      "impact": "KEEP",
+      "reason": "Typy wejścia i proof solvera pozostają; wyjście odcina wywołanie REBUY w domenie.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/51-p1-solver-contracts.md",
+      "r2Evidence": [
+        "docs/51-p1-solver-contracts.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/52-p1-solver-work-proof-validation.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/52-p1-solver-work-proof-validation.md"
+      "impact": "KEEP",
+      "reason": "Dowód limitu i jakości pracy solvera zachowany.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/52-p1-solver-work-proof-validation.md",
+      "r2Evidence": [
+        "docs/52-p1-solver-work-proof-validation.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/53-p1-data-contracts.md",
@@ -30205,10 +30425,14 @@
     },
     {
       "id": "docs/54-p1-data-resolution-review.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/54-p1-data-resolution-review.md"
+      "impact": "HISTORICAL",
+      "reason": "Historyczne propozycje kształtów i decyzji zachować; aktualna projekcja jest w 86–90.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/54-p1-data-resolution-review.md",
+      "r2Evidence": [
+        "docs/54-p1-data-resolution-review.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/55-p1-data-approved-consolidation.md",
@@ -30219,17 +30443,25 @@
     },
     {
       "id": "docs/56-p1-final-audit.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/56-p1-final-audit.md"
+      "impact": "HISTORICAL",
+      "reason": "Wyniki ówczesnego mapowania audytu, bez aktualizacji historycznych dowodów.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/56-p1-final-audit.md",
+      "r2Evidence": [
+        "docs/56-p1-final-audit.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/57-p1-final-reconciliation.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/57-p1-final-reconciliation.md"
+      "impact": "HISTORICAL",
+      "reason": "Wcześniejsze ustalenia kontroli i nierozwiązane na tamtą datę przypadki pozostają historią.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/57-p1-final-reconciliation.md",
+      "r2Evidence": [
+        "docs/57-p1-final-reconciliation.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/58-p1-final-approved-contracts.md",
@@ -30268,10 +30500,14 @@
     },
     {
       "id": "docs/63-final-03-technical-process-contracts.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/63-final-03-technical-process-contracts.md"
+      "impact": "KEEP",
+      "reason": "Awaria techniczna i retry procesu zachowują granice; wyjście nie tworzy technicznego intentu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/63-final-03-technical-process-contracts.md",
+      "r2Evidence": [
+        "docs/63-final-03-technical-process-contracts.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/64-final-03-approved-cash-and-process-contracts.md",
@@ -30282,24 +30518,36 @@
     },
     {
       "id": "docs/65-final-04-capacity-proof.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/65-final-04-capacity-proof.md"
+      "impact": "RESTRICT",
+      "reason": "Zachować historyczne pomiary; w późniejszym odbiorze uwzględnić rozmiar terminalnego zwrotu i commit EXITED wg CAP.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/65-final-04-capacity-proof.md",
+      "r2Evidence": [
+        "docs/65-final-04-capacity-proof.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/66-final-04-approved-funding-reconstruction.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/66-final-04-approved-funding-reconstruction.md"
+      "impact": "HISTORICAL",
+      "reason": "Dawne dodatnie rekonstrukcje ogranicza DEC-562 i DEC-578; zachować dowody w ich czasie.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/66-final-04-approved-funding-reconstruction.md",
+      "r2Evidence": [
+        "docs/66-final-04-approved-funding-reconstruction.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/67-final-05-semantic-close.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/67-final-05-semantic-close.md"
+      "impact": "HISTORICAL",
+      "reason": "Pierwotne ustalenia FINAL-05 nie stanowią odbioru DEC-578–582.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/67-final-05-semantic-close.md",
+      "r2Evidence": [
+        "docs/67-final-05-semantic-close.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/68-final-05a-canonical-data-contracts.md",
@@ -30310,45 +30558,69 @@
     },
     {
       "id": "docs/69-final-05-validation-report.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/69-final-05-validation-report.md"
+      "impact": "HISTORICAL",
+      "reason": "Raport bazowy, zachować wynik modeli bez zaliczenia nowych operacji.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/69-final-05-validation-report.md",
+      "r2Evidence": [
+        "docs/69-final-05-validation-report.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/70-final-05-r1-validation-report.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/70-final-05-r1-validation-report.md"
+      "impact": "HISTORICAL",
+      "reason": "Dowody ścisłości dawnego schematu pozostają historyczne.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/70-final-05-r1-validation-report.md",
+      "r2Evidence": [
+        "docs/70-final-05-r1-validation-report.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/71-final-05-r12-validation-report.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/71-final-05-r12-validation-report.md"
+      "impact": "HISTORICAL",
+      "reason": "Istniejąca macierz V0–V6 nie dowodzi nowych przejść EXITED.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/71-final-05-r12-validation-report.md",
+      "r2Evidence": [
+        "docs/71-final-05-r12-validation-report.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/72-final-05-r14a-blockers.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/72-final-05-r14a-blockers.md"
+      "impact": "HISTORICAL",
+      "reason": "Zachować pierwotne kontrprzykłady B03–B05.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/72-final-05-r14a-blockers.md",
+      "r2Evidence": [
+        "docs/72-final-05-r14a-blockers.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/73-final-05-r14b-guards.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/73-final-05-r14b-guards.md"
+      "impact": "HISTORICAL",
+      "reason": "Zachować odmowy przy braku dowodu i bazowe wyniki.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/73-final-05-r14b-guards.md",
+      "r2Evidence": [
+        "docs/73-final-05-r14b-guards.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/74-final-05-r14c-durable-evidence.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/74-final-05-r14c-durable-evidence.md"
+      "impact": "HISTORICAL",
+      "reason": "Zachować rozróżnienie orakla od trwałego dowodu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/74-final-05-r14c-durable-evidence.md",
+      "r2Evidence": [
+        "docs/74-final-05-r14c-durable-evidence.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/75-final-05-r14d-durable-contracts.md",
@@ -30359,10 +30631,14 @@
     },
     {
       "id": "docs/76-arch-simplify-01.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/76-arch-simplify-01.md"
+      "impact": "HISTORICAL",
+      "reason": "Historyczne warianty przeglądu nie zmieniają aktualnej retencji i uprawnień.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/76-arch-simplify-01.md",
+      "r2Evidence": [
+        "docs/76-arch-simplify-01.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/77-arch-simplify-03.md",
@@ -30373,66 +30649,102 @@
     },
     {
       "id": "docs/78-arch-simplify-04a.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/78-arch-simplify-04a.md"
+      "impact": "HISTORICAL",
+      "reason": "Historyczne próby DEC-560 nie zawierają nowego triggera EXITED.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/78-arch-simplify-04a.md",
+      "r2Evidence": [
+        "docs/78-arch-simplify-04a.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/79-arch-simplify-04b.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/79-arch-simplify-04b.md"
+      "impact": "HISTORICAL",
+      "reason": "Historyczne próby NONE, kopii i pojemności zachowane.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/79-arch-simplify-04b.md",
+      "r2Evidence": [
+        "docs/79-arch-simplify-04b.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/80a-arch-simplify-04c1.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/80a-arch-simplify-04c1.md"
+      "impact": "HISTORICAL",
+      "reason": "Historyczne próbki wspólnego koordynatora nie zastępują prób restore.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/80a-arch-simplify-04c1.md",
+      "r2Evidence": [
+        "docs/80a-arch-simplify-04c1.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/80b-arch-simplify-04c2.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/80b-arch-simplify-04c2.md"
+      "impact": "HISTORICAL",
+      "reason": "Dowody STANDARD zachowują swój zakres i datę.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/80b-arch-simplify-04c2.md",
+      "r2Evidence": [
+        "docs/80b-arch-simplify-04c2.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/81a-arch-simplify-05a-risk-assessment.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/81a-arch-simplify-05a-risk-assessment.md"
+      "impact": "HISTORICAL",
+      "reason": "Zachować historyczną klasyfikację proporcjonalności i ówczesne blokery.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/81a-arch-simplify-05a-risk-assessment.md",
+      "r2Evidence": [
+        "docs/81a-arch-simplify-05a-risk-assessment.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/81b-arch-simplify-05b-validation-simplification.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/81b-arch-simplify-05b-validation-simplification.md"
+      "impact": "HISTORICAL",
+      "reason": "Zachować zatwierdzone proporcjonalne bramy, 30 scenariuszy i historię polityk.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/81b-arch-simplify-05b-validation-simplification.md",
+      "r2Evidence": [
+        "docs/81b-arch-simplify-05b-validation-simplification.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/81c-arch-simplify-05c-consolidation.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/81c-arch-simplify-05c-consolidation.md"
+      "impact": "HISTORICAL",
+      "reason": "Zachować 735 dowodów i pierwotny zakres regresji.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/81c-arch-simplify-05c-consolidation.md",
+      "r2Evidence": [
+        "docs/81c-arch-simplify-05c-consolidation.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/82-g1-review.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/82-g1-review.md"
+      "impact": "HISTORICAL",
+      "reason": "Historyczne pytania do właściciela nie zastępują nowych decyzji.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/82-g1-review.md",
+      "r2Evidence": [
+        "docs/82-g1-review.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/83-g1-final-close.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/83-g1-final-close.md"
+      "impact": "HISTORICAL",
+      "reason": "Źródło DEC-573/574 i historyczny odbiór G1; 578 ogranicza korektę.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/83-g1-final-close.md",
+      "r2Evidence": [
+        "docs/83-g1-final-close.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/84-implementation-start.md",
@@ -30475,24 +30787,36 @@
     },
     {
       "id": "docs/dev/DEV-01-results.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/dev/DEV-01-results.md"
+      "impact": "HISTORICAL",
+      "reason": "Dowody izolacji i aplikacji bazowej pozostają.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/dev/DEV-01-results.md",
+      "r2Evidence": [
+        "docs/dev/DEV-01-results.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/dev/DEV-02-results.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/dev/DEV-02-results.md"
+      "impact": "HISTORICAL",
+      "reason": "Dowody Dexie i projektu writera pozostają.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/dev/DEV-02-results.md",
+      "r2Evidence": [
+        "docs/dev/DEV-02-results.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/dev/DEV-03-results.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/dev/DEV-03-results.md"
+      "impact": "HISTORICAL",
+      "reason": "Dowody silnika oraz dawne testy korekt nie stanowią dowodu nowego zapisu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/dev/DEV-03-results.md",
+      "r2Evidence": [
+        "docs/dev/DEV-03-results.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/dev/DEV-04-SIMPLIFY-01-results.md",
@@ -30503,24 +30827,36 @@
     },
     {
       "id": "docs/dev/DEV-04-results.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/dev/DEV-04-results.md"
+      "impact": "HISTORICAL",
+      "reason": "Raporty FINAL i FINAL-A pozostają wynikami ze swoich commitów.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/dev/DEV-04-results.md",
+      "r2Evidence": [
+        "docs/dev/DEV-04-results.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/acceptance.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/acceptance.json"
+      "impact": "KEEP",
+      "reason": "Zachować istniejące kryteria i brak fikcyjnego odbioru.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/acceptance.json",
+      "r2Evidence": [
+        "docs/traceability/acceptance.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/arch-simplify-01-impact.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/arch-simplify-01-impact.json"
+      "impact": "HISTORICAL",
+      "reason": "Wstępny historyczny przegląd architektury pozostaje dostępny.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/arch-simplify-01-impact.json",
+      "r2Evidence": [
+        "docs/traceability/arch-simplify-01-impact.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/arch-simplify-03-results.json",
@@ -30573,52 +30909,80 @@
     },
     {
       "id": "docs/traceability/arch-simplify-05c-results.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/arch-simplify-05c-results.json"
+      "impact": "HISTORICAL",
+      "reason": "Zachować historyczny manifest i fingerprint 735 wykonań.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/arch-simplify-05c-results.json",
+      "r2Evidence": [
+        "docs/traceability/arch-simplify-05c-results.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/dec-578-impact.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/dec-578-impact.json"
+      "impact": "RESTRICT",
+      "reason": "Jedyna bieżąca macierz wpływu. R2 rozstrzyga pliki niezależnie od R3.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/dec-578-impact.json",
+      "r2Evidence": [
+        "docs/traceability/dec-578-impact.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/decision-home-index.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/decision-home-index.json"
+      "impact": "KEEP",
+      "reason": "Zachować indeks 582 decyzji oraz niepodniesione semanticVerified.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/decision-home-index.json",
+      "r2Evidence": [
+        "docs/traceability/decision-home-index.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/decisions.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/decisions.json"
+      "impact": "KEEP",
+      "reason": "Nie zmieniać statusów i treści zatwierdzonych decyzji.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/decisions.json",
+      "r2Evidence": [
+        "docs/traceability/decisions.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/dev-01-acceptance.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/dev-01-acceptance.json"
+      "impact": "HISTORICAL",
+      "reason": "Zachować wcześniejsze kryteria i wynik fundamentu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/dev-01-acceptance.json",
+      "r2Evidence": [
+        "docs/traceability/dev-01-acceptance.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/dev-02-acceptance.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/dev-02-acceptance.json"
+      "impact": "HISTORICAL",
+      "reason": "Zachować wcześniejsze dowody warstwy magazynu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/dev-02-acceptance.json",
+      "r2Evidence": [
+        "docs/traceability/dev-02-acceptance.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/dev-03-acceptance.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/dev-03-acceptance.json"
+      "impact": "HISTORICAL",
+      "reason": "Zachować wcześniejsze dowody arytmetyczne i atomowości.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/dev-03-acceptance.json",
+      "r2Evidence": [
+        "docs/traceability/dev-03-acceptance.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/final-05-r1-invariant-coverage.json",
@@ -30643,73 +31007,113 @@
     },
     {
       "id": "docs/traceability/final-05a-decision-review.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/final-05a-decision-review.json"
+      "impact": "HISTORICAL",
+      "reason": "Ocena dawnego zbioru pozostaje historyczna.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/final-05a-decision-review.json",
+      "r2Evidence": [
+        "docs/traceability/final-05a-decision-review.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/fixture-catalog.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/fixture-catalog.json"
+      "impact": "HISTORICAL",
+      "reason": "Zachować identyfikatory i dowody fixtures; klasyfikacja asercji należy do R3.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/fixture-catalog.json",
+      "r2Evidence": [
+        "docs/traceability/fixture-catalog.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/g1-final-results.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/g1-final-results.json"
+      "impact": "HISTORICAL",
+      "reason": "Zamrożona ocena G1 bez wpisywania nowych decyzji w historyczny zbiór.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/g1-final-results.json",
+      "r2Evidence": [
+        "docs/traceability/g1-final-results.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/gaps.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/gaps.json"
+      "impact": "KEEP",
+      "reason": "R2 nie zmienia statusów GAP.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/gaps.json",
+      "r2Evidence": [
+        "docs/traceability/gaps.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/implementation-authorization.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/implementation-authorization.json"
+      "impact": "HISTORICAL",
+      "reason": "Zachować zakres autoryzacji przed obecną konsolidacją.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/implementation-authorization.json",
+      "r2Evidence": [
+        "docs/traceability/implementation-authorization.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/p1-final-review.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/p1-final-review.json"
+      "impact": "HISTORICAL",
+      "reason": "Wcześniejszy stan bramek i pokrycia P1 pozostaje.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/p1-final-review.json",
+      "r2Evidence": [
+        "docs/traceability/p1-final-review.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/repair-report.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/repair-report.md"
+      "impact": "HISTORICAL",
+      "reason": "Zachować naprawy RTM jako ślad.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/repair-report.md",
+      "r2Evidence": [
+        "docs/traceability/repair-report.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/requirements.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/requirements.json"
+      "impact": "KEEP",
+      "reason": "Tożsamość 22 wymagań pozostaje, aktualna dyspozycja w macierzy.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/requirements.json",
+      "r2Evidence": [
+        "docs/traceability/requirements.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/traceability/test-catalog.json",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "docs/traceability/test-catalog.json"
+      "impact": "HISTORICAL",
+      "reason": "Identyfikatory prób nie są zastępowane nowymi przed R3.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/traceability/test-catalog.json",
+      "r2Evidence": [
+        "docs/traceability/test-catalog.json",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "scripts/game-coverage.mjs",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "scripts/game-coverage.mjs"
+      "impact": "KEEP",
+      "reason": "Zachować pomiar faktycznych linii i gałęzi bez zmiany progów.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "scripts/game-coverage.mjs",
+      "r2Evidence": [
+        "scripts/game-coverage.mjs",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "scripts/generate-contracts.mjs",
@@ -30736,38 +31140,58 @@
     },
     {
       "id": "tasks/ARCH-SIMPLIFY-04B.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/ARCH-SIMPLIFY-04B.md"
+      "impact": "HISTORICAL",
+      "reason": "Wcześniejsze zadanie retencji pozostaje wykonanym punktem odniesienia.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tasks/ARCH-SIMPLIFY-04B.md",
+      "r2Evidence": [
+        "tasks/ARCH-SIMPLIFY-04B.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tasks/ARCH-SIMPLIFY-05C.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/ARCH-SIMPLIFY-05C.md"
+      "impact": "HISTORICAL",
+      "reason": "Wcześniejsze zadanie konsolidacji pozostaje historyczne.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tasks/ARCH-SIMPLIFY-05C.md",
+      "r2Evidence": [
+        "tasks/ARCH-SIMPLIFY-05C.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tasks/DEV-01.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/DEV-01.md"
+      "impact": "HISTORICAL",
+      "reason": "Przyjęte zadanie otwarcia implementacji.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tasks/DEV-01.md",
+      "r2Evidence": [
+        "tasks/DEV-01.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tasks/DEV-02.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/DEV-02.md"
+      "impact": "HISTORICAL",
+      "reason": "Przyjęty zakres magazynu, bez ponownego uruchomienia.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tasks/DEV-02.md",
+      "r2Evidence": [
+        "tasks/DEV-02.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tasks/DEV-03.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/DEV-03.md"
+      "impact": "HISTORICAL",
+      "reason": "Przyjęty zakres arytmetyki, bez cofania historii.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tasks/DEV-03.md",
+      "r2Evidence": [
+        "tasks/DEV-03.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tasks/DEV-04-FINAL-A.md",
@@ -30806,129 +31230,201 @@
     },
     {
       "id": "tasks/DEV-04-SIMPLIFY-01.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/DEV-04-SIMPLIFY-01.md"
+      "impact": "HISTORICAL",
+      "reason": "Pierwotne zadanie przed podziałem CLOSE, zachować historię.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tasks/DEV-04-SIMPLIFY-01.md",
+      "r2Evidence": [
+        "tasks/DEV-04-SIMPLIFY-01.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tasks/DEV-04-SIMPLIFY-02.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/DEV-04-SIMPLIFY-02.md"
+      "impact": "RESTRICT",
+      "reason": "Przyszłe 02A–C wdrażają kolejno odmowy, deklarację planu i nowe operacje, po odbiorze.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tasks/DEV-04-SIMPLIFY-02.md",
+      "r2Evidence": [
+        "tasks/DEV-04-SIMPLIFY-02.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tasks/DEV-04-SIMPLIFY-03.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/DEV-04-SIMPLIFY-03.md"
+      "impact": "RESTRICT",
+      "reason": "Przyszły odbiór obejmuje wszystkie U/P/R i regresję istniejących ścieżek, po R3/R4 i 02.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tasks/DEV-04-SIMPLIFY-03.md",
+      "r2Evidence": [
+        "tasks/DEV-04-SIMPLIFY-03.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tasks/DEV-04.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/DEV-04.md"
+      "impact": "HISTORICAL",
+      "reason": "Bazowy zakres DEV-04 i G01–G12 pozostaje historią; aktywny odbiór podlega 578–582.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tasks/DEV-04.md",
+      "r2Evidence": [
+        "tasks/DEV-04.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tasks/FINAL-05-CONTINUATION.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/FINAL-05-CONTINUATION.md"
+      "impact": "HISTORICAL",
+      "reason": "Wcześniejszy etap formalny, bez otwierania na nowo.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tasks/FINAL-05-CONTINUATION.md",
+      "r2Evidence": [
+        "tasks/FINAL-05-CONTINUATION.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tasks/FINAL-05-FORMAL-VALIDATION.md",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tasks/FINAL-05-FORMAL-VALIDATION.md"
+      "impact": "HISTORICAL",
+      "reason": "Pierwotne zadanie historyczne; obowiązuje metodologia ograniczona.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tasks/FINAL-05-FORMAL-VALIDATION.md",
+      "r2Evidence": [
+        "tasks/FINAL-05-FORMAL-VALIDATION.md",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/app/contracts.test.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app/contracts.test.ts"
+      "impact": "RESTRICT",
+      "reason": "Po wygenerowaniu grafu zachować próby ścisłości; pokryć obie unie i rzeczywisty licznik.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/app/contracts.test.ts",
+      "r2Evidence": [
+        "tests/app/contracts.test.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/app/environment.test.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app/environment.test.ts"
+      "impact": "KEEP",
+      "reason": "Izolacja konfiguracji pozostaje niezależna.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/app/environment.test.ts",
+      "r2Evidence": [
+        "tests/app/environment.test.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/app/export-synthetic-contract-fixtures.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app/export-synthetic-contract-fixtures.py"
+      "impact": "RESTRICT",
+      "reason": "Przyszły eksport odpowiada nowym wejściom, historyczne fixture zachowane.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/app/export-synthetic-contract-fixtures.py",
+      "r2Evidence": [
+        "tests/app/export-synthetic-contract-fixtures.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/app/finance.test.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app/finance.test.ts"
+      "impact": "KEEP",
+      "reason": "Asercje arytmetyki, ruchów i odwróceń pozostają; nowe próby wykonywane wyłącznie w legalnych ścieżkach.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/app/finance.test.ts",
+      "r2Evidence": [
+        "tests/app/finance.test.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/app/financial-fixtures.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/app/financial-fixtures.ts"
+      "impact": "KEEP",
+      "reason": "Zachować oryginalne orakle kwot, kolorów i izolowane fixtures.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/app/financial-fixtures.ts",
+      "r2Evidence": [
+        "tests/app/financial-fixtures.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/browser/finance.spec.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/browser/finance.spec.ts"
+      "impact": "RESTRICT",
+      "reason": "W późniejszym odbiorze wykorzystać istniejące awarie, CAS i restart do legalnych commitów zamiast dodatniej historycznej korekty.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/browser/finance.spec.ts",
+      "r2Evidence": [
+        "tests/browser/finance.spec.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/browser/financial-harness.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/browser/financial-harness.ts"
+      "impact": "RESTRICT",
+      "reason": "Zachować rzeczywiste IndexedDB i kontrolowane awarie; przyszła ścieżka używa legalnego planu.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/browser/financial-harness.ts",
+      "r2Evidence": [
+        "tests/browser/financial-harness.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/browser/game-harness.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/browser/game-harness.ts"
+      "impact": "RESTRICT",
+      "reason": "Wpiąć syntetyczne potwierdzenie planu i dwa rodzaje zwrotu przy zachowaniu rzeczywistego dispatchera.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/browser/game-harness.ts",
+      "r2Evidence": [
+        "tests/browser/game-harness.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/browser/game.spec.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/browser/game.spec.ts"
+      "impact": "RESTRICT",
+      "reason": "Późniejsze R3 mapuje historyczne dodatnie korekty do odmów, zachowując istniejące próby legalnego recovery.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/browser/game.spec.ts",
+      "r2Evidence": [
+        "tests/browser/game.spec.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/browser/harness.html",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/browser/harness.html"
+      "impact": "KEEP",
+      "reason": "Punkt uruchomienia przeglądarkowej próby pozostaje.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/browser/harness.html",
+      "r2Evidence": [
+        "tests/browser/harness.html",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/browser/harness.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/browser/harness.ts"
+      "impact": "KEEP",
+      "reason": "Zachować infrastrukturalne testy ROOT/LOCAL jako źródło dowodów.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/browser/harness.ts",
+      "r2Evidence": [
+        "tests/browser/harness.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/browser/storage.spec.ts",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tests/browser/storage.spec.ts"
+      "impact": "KEEP",
+      "reason": "Zachować sprawdzanie magazynu, CAS, receipt oraz Web Locks, bez zmiany bieżących przypadków.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tests/browser/storage.spec.ts",
+      "r2Evidence": [
+        "tests/browser/storage.spec.ts",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tests/spec/test_arch_simplify_03.py",
@@ -31079,115 +31575,179 @@
     },
     {
       "id": "tools/spec-validation/atomicity.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/atomicity.py"
+      "impact": "HISTORICAL",
+      "reason": "connect belongs to the historical atomicity proof; preserve baseline execution.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/atomicity.py",
+      "r2Evidence": [
+        "tools/spec-validation/atomicity.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/audit.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/audit.py"
+      "impact": "RESTRICT",
+      "reason": "table, payload_schema and receipt_errors generate the active audit contract. Plan one action with two strict branches and path-specific receipts.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/audit.py",
+      "r2Evidence": [
+        "tools/spec-validation/audit.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/audit_relations.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/audit_relations.py"
+      "impact": "HISTORICAL",
+      "reason": "audit_relation_errors and retained_count_errors remain historical; production links belong to the application validator.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/audit_relations.py",
+      "r2Evidence": [
+        "tools/spec-validation/audit_relations.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/authority.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/authority.py"
+      "impact": "HISTORICAL",
+      "reason": "The local/root and transition receipt model stays archived; actual authority gates remain unchanged.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/authority.py",
+      "r2Evidence": [
+        "tools/spec-validation/authority.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/backup.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/backup.py"
+      "impact": "HISTORICAL",
+      "reason": "read_snapshot and model backup/restore errors stay baseline evidence; DEV-05 implements real import.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/backup.py",
+      "r2Evidence": [
+        "tools/spec-validation/backup.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/backup_evidence.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/backup_evidence.py"
+      "impact": "HISTORICAL",
+      "reason": "Retain diagnostic rejection and readback model outputs; use actual file handling in DEV-05.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/backup_evidence.py",
+      "r2Evidence": [
+        "tools/spec-validation/backup_evidence.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/backup_policy.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/backup_policy.py"
+      "impact": "HISTORICAL",
+      "reason": "Keep the historical committed_effects and stability evidence. Plan new AUTO only in the implementation and active normative overlay.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/backup_policy.py",
+      "r2Evidence": [
+        "tools/spec-validation/backup_policy.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/blocker_guards.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/blocker_guards.py"
+      "impact": "HISTORICAL",
+      "reason": "exchange_boundary_errors preserves the approved need for documented chip exchange boundaries.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/blocker_guards.py",
+      "r2Evidence": [
+        "tools/spec-validation/blocker_guards.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/capacity.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/capacity.py"
+      "impact": "HISTORICAL",
+      "reason": "Keep the historical strict NONE parser and measured preflight inputs; use existing limits in runtime plans.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/capacity.py",
+      "r2Evidence": [
+        "tools/spec-validation/capacity.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/capacity_evidence.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/capacity_evidence.py"
+      "impact": "HISTORICAL",
+      "reason": "measured_preflight preserves earlier actual-byte proof scope.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/capacity_evidence.py",
+      "r2Evidence": [
+        "tools/spec-validation/capacity_evidence.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/closure_capacity.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/closure_capacity.py"
+      "impact": "HISTORICAL",
+      "reason": "closing_final_image remains an earlier settlement capacity witness.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/closure_capacity.py",
+      "r2Evidence": [
+        "tools/spec-validation/closure_capacity.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/closure_experiment.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/closure_experiment.py"
+      "impact": "HISTORICAL",
+      "reason": "Experimental closure images are evidence from the previous cutoff.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/closure_experiment.py",
+      "r2Evidence": [
+        "tools/spec-validation/closure_experiment.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/closure_paths.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/closure_paths.py"
+      "impact": "HISTORICAL",
+      "reason": "paths retains previous synthetic legal closure alternatives.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/closure_paths.py",
+      "r2Evidence": [
+        "tools/spec-validation/closure_paths.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/closures.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/closures.py"
+      "impact": "HISTORICAL",
+      "reason": "closure_errors and closure_receipt_errors preserve FundingClosure history; runtime must distinguish a redemption from source closure.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/closures.py",
+      "r2Evidence": [
+        "tools/spec-validation/closures.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/coins.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/coins.py"
+      "impact": "HISTORICAL",
+      "reason": "stock_errors preserves the older chip projection test oracle; do not extend the historical model.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/coins.py",
+      "r2Evidence": [
+        "tools/spec-validation/coins.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/commands.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/commands.py"
+      "impact": "RESTRICT",
+      "reason": "check_inventory and contract definitions must recognize one planned command; context conditions belong to actual domain code.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/commands.py",
+      "r2Evidence": [
+        "tools/spec-validation/commands.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/contracts.py",
@@ -31207,136 +31767,212 @@
     },
     {
       "id": "tools/spec-validation/controls.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/controls.py"
+      "impact": "HISTORICAL",
+      "reason": "Historical cash/chip control errors remain evidence; positive historical corrections are excluded at runtime in 02A.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/controls.py",
+      "r2Evidence": [
+        "tools/spec-validation/controls.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/domain.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/domain.py"
+      "impact": "HISTORICAL",
+      "reason": "check_data and its subchecks are baseline V0–V6 evidence; current-code validation is the planned proof.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/domain.py",
+      "r2Evidence": [
+        "tools/spec-validation/domain.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/durable_proofs.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/durable_proofs.py"
+      "impact": "HISTORICAL",
+      "reason": "observation_receipts and retained_exchange_boundaries remain evidence for durable binding; PLAN_CONFIRMED keeps the durable detailed shape.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/durable_proofs.py",
+      "r2Evidence": [
+        "tools/spec-validation/durable_proofs.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/effect_proofs.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/effect_proofs.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve assignment, compensation and terminal booking evidence; these checks do not authorize a new historical correction.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/effect_proofs.py",
+      "r2Evidence": [
+        "tools/spec-validation/effect_proofs.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/evidence.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/evidence.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve published evidence inputs and result identity.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/evidence.py",
+      "r2Evidence": [
+        "tools/spec-validation/evidence.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/evidence_arch03.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/evidence_arch03.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve historical DEC-559–564 regression artifact.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/evidence_arch03.py",
+      "r2Evidence": [
+        "tools/spec-validation/evidence_arch03.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/evidence_arch04a.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/evidence_arch04a.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve archived operational backup-policy verification.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/evidence_arch04a.py",
+      "r2Evidence": [
+        "tools/spec-validation/evidence_arch04a.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/evidence_arch04b.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/evidence_arch04b.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve earlier NONE format, diagnostic and capacity results.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/evidence_arch04b.py",
+      "r2Evidence": [
+        "tools/spec-validation/evidence_arch04b.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/evidence_arch04c1.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/evidence_arch04c1.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve common coordinator and transition measurements.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/evidence_arch04c1.py",
+      "r2Evidence": [
+        "tools/spec-validation/evidence_arch04c1.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/evidence_arch04c2.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/evidence_arch04c2.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve baseline STANDARD import proof scope.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/evidence_arch04c2.py",
+      "r2Evidence": [
+        "tools/spec-validation/evidence_arch04c2.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/evidence_r12.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/evidence_r12.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve invariant execution and level coverage baseline.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/evidence_r12.py",
+      "r2Evidence": [
+        "tools/spec-validation/evidence_r12.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/evidence_r13.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/evidence_r13.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve pre-DEC-578 financial evidence.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/evidence_r13.py",
+      "r2Evidence": [
+        "tools/spec-validation/evidence_r13.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/evidence_r14.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/evidence_r14.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve funding and lineage evidence at its original cutoff.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/evidence_r14.py",
+      "r2Evidence": [
+        "tools/spec-validation/evidence_r14.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/finance.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/finance.py"
+      "impact": "HISTORICAL",
+      "reason": "Keep posting_errors and funding allocation checks as prior oracle, without adding cases to an old model.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/finance.py",
+      "r2Evidence": [
+        "tools/spec-validation/finance.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/freshness.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/freshness.py"
+      "impact": "HISTORICAL",
+      "reason": "control_is_current captures earlier freshness evidence; preserve the rule and existing results.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/freshness.py",
+      "r2Evidence": [
+        "tools/spec-validation/freshness.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/funding.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/funding.py"
+      "impact": "HISTORICAL",
+      "reason": "stored_funding_errors and references remain historical; redemption requires no new fundingId.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/funding.py",
+      "r2Evidence": [
+        "tools/spec-validation/funding.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/funding_partition.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/funding_partition.py"
+      "impact": "HISTORICAL",
+      "reason": "Keep unambiguous original funding partition evidence; no allocation of redemption per funding source.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/funding_partition.py",
+      "r2Evidence": [
+        "tools/spec-validation/funding_partition.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/import_coordinator.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/import_coordinator.py"
+      "impact": "HISTORICAL",
+      "reason": "Keep STANDARD/TRANSFER/EMERGENCY projection evidence. DEV-05 adds production image verification.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/import_coordinator.py",
+      "r2Evidence": [
+        "tools/spec-validation/import_coordinator.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/integrity.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/integrity.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve canonical hashing and earlier snapshot checks. The new step domain reuses runtime canonicalization.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/integrity.py",
+      "r2Evidence": [
+        "tools/spec-validation/integrity.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/operations.py",
@@ -31356,59 +31992,91 @@
     },
     {
       "id": "tools/spec-validation/processes.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/processes.py"
+      "impact": "HISTORICAL",
+      "reason": "comparison_errors keeps prior migration/process evidence. No fabricated migrations.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/processes.py",
+      "r2Evidence": [
+        "tools/spec-validation/processes.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/protocols.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/protocols.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve historical legal ordering of transitions and app update gates.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/protocols.py",
+      "r2Evidence": [
+        "tools/spec-validation/protocols.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/raw_records.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/raw_records.py"
+      "impact": "HISTORICAL",
+      "reason": "Retain check_received_records for historical evidence, preserve strict actual import as a DEV-05 obligation.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/raw_records.py",
+      "r2Evidence": [
+        "tools/spec-validation/raw_records.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/record_links.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/record_links.py"
+      "impact": "HISTORICAL",
+      "reason": "Maintain earlier nested_reference_errors evidence. Active EXITED references must be checked by the actual writer and import validator.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/record_links.py",
+      "r2Evidence": [
+        "tools/spec-validation/record_links.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/recovery_history.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/recovery_history.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve scope, terminal settlement and restore evidence tests; live handler still retains FULL, PARTIAL, NONE and UNKNOWN.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/recovery_history.py",
+      "r2Evidence": [
+        "tools/spec-validation/recovery_history.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/requirements.txt",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/requirements.txt"
+      "impact": "KEEP",
+      "reason": "No new validation dependencies or formal runners.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/requirements.txt",
+      "r2Evidence": [
+        "tools/spec-validation/requirements.txt",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/retained_funding.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/retained_funding.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve lineage and projection history. Neither zero exit nor redemption creates new funding.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/retained_funding.py",
+      "r2Evidence": [
+        "tools/spec-validation/retained_funding.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/rotation_evidence.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/rotation_evidence.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve prior reliable rotation evidence; operational AUTO is a runtime duty.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/rotation_evidence.py",
+      "r2Evidence": [
+        "tools/spec-validation/rotation_evidence.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/schemas.py",
@@ -31428,38 +32096,58 @@
     },
     {
       "id": "tools/spec-validation/settlements.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/settlements.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve snapshot and payout proof at its prior cutoff. New calculations will be verified in actual application code.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/settlements.py",
+      "r2Evidence": [
+        "tools/spec-validation/settlements.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/standard_controls.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/standard_controls.py"
+      "impact": "HISTORICAL",
+      "reason": "Keep the historical refusal and controlled refresh of gate evidence.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/standard_controls.py",
+      "r2Evidence": [
+        "tools/spec-validation/standard_controls.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/structure_r11.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/structure_r11.py"
+      "impact": "HISTORICAL",
+      "reason": "Preserve 19-table baseline, strict references and shape evidence.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/structure_r11.py",
+      "r2Evidence": [
+        "tools/spec-validation/structure_r11.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/validate.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/validate.py"
+      "impact": "KEEP",
+      "reason": "check_catalog and check_dec578_inventory already validate the frozen evidence and 582 decisions; no checker change required.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/validate.py",
+      "r2Evidence": [
+        "tools/spec-validation/validate.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "tools/spec-validation/versions.py",
-      "impact": "BLOCKED",
-      "reason": "Brak indywidualnego dowodu rozstrzygającego pełną semantykę. Wpis zinwentaryzowany i wymaga przeglądu przed odbiorem.",
-      "norm": "docs/86-dec-578-active-contract.md",
-      "evidence": "tools/spec-validation/versions.py"
+      "impact": "RESTRICT",
+      "reason": "gate_error remains fail-closed. Review the DEC-555 version inventory when updating the real graph in 02; no compatibility adapter.",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "tools/spec-validation/versions.py",
+      "r2Evidence": [
+        "tools/spec-validation/versions.py",
+        "docs/dev/DEV-04-CLOSE-R2-results.md"
+      ]
     },
     {
       "id": "docs/87-dec-579-plan-confirmation.md",
@@ -31557,6 +32245,13 @@
       "norm": "docs/90-dec-582-exit-without-chips.md",
       "evidence": "tasks/DEV-04-SIMPLIFY-01-CLOSE-R1-FINAL.md",
       "reason": "R1-FINAL projektuje zerowe wyjście w ramach tych samych inwentarzy."
+    },
+    {
+      "id": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "impact": "RESTRICT",
+      "norm": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "evidence": "docs/dev/DEV-04-CLOSE-R2-results.md",
+      "reason": "R2 jest aktywnym planem implementacji i pierwszeństwa."
     }
   ],
   "reviewBase": "d2ba888",
@@ -31808,5 +32503,16 @@
       "metadata"
     ],
     "r1Unresolved": 0
+  },
+  "r2Projection": {
+    "source": "docs/dev/DEV-04-CLOSE-R2-results.md",
+    "reviewBase": "51bc027f32aa9a7888a40ee7d90ac93f69a41bbe",
+    "previousBlockedFiles": 172,
+    "remainingBlockedFiles": 0,
+    "reviewedDispositions": {
+      "KEEP": 34,
+      "RESTRICT": 37,
+      "HISTORICAL": 101
+    }
   }
 }

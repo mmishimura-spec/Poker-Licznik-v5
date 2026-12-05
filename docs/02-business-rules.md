@@ -38,3 +38,8 @@ DEC-137–160: szczegółowy kontrakt w 21. DEC-143: numer anulowanej sesji pono
 Wynik = końcowa wartość minus faktyczny wkład do puli; ROI z tych samych kwalifikujących się par. Rezerwa, wypłaty i anulowane sesje poza wynikiem. Aktualna rewizja, niezweryfikowane historyczne tylko informacyjnie.
 
 [23 – Statystyki, rankingi i raporty](23-statistics-rankings-and-reporting.md).
+
+
+## Aktywna delta DEC-578–582
+
+BR08 należy czytać z DEC-580: wynik uwzględnia wcześniejsze zwroty, a finalne żetony pokrywają pozostałą pulę. BR09 nie dopuszcza anulowania po dodatnim zwrocie lub trwałym wyjściu bez żetonów. Reguły historycznej korekty zastępuje METADATA_ONLY. [Plan R2](dev/DEV-04-CLOSE-R2-results.md)

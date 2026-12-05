@@ -207,3 +207,8 @@ DEV-04-FINAL mapuje DEC-575 do odmów G03/DF-01 oraz DEC-576 do G09/DF-02–06. 
 ## DEC-578 — obowiązująca delta Home
 
 REQ-FIN-014 i REQ-FIN-015 obejmują odpowiednio niezmienność księgi i kontrolę rewizji, w tym zachowany METADATA_ONLY oraz odmowę ponownego rozliczenia. Stare dodatnie próby korekt finansowych mają znaczenie historyczne. Ich asercje atomowości, braku podwójnego skutku i trwałości obowiązują w legalnych ścieżkach. Powiązania i decyzję o wdrożeniu weryfikacji podają [kontrakt](86-dec-578-active-contract.md), [katalog](35-home-active-tests.json) i [macierz wpływu](traceability/dec-578-impact.json).
+
+
+## Aktywna delta DEC-578–582
+
+CLOSE-R2 mapuje wyłączenie korekt finansowych, deklarację FULL i rozłączne ścieżki zwrotu oraz EXITED na ścieżki implementacji. Wcześniejsze wyniki pozostają dowodami historycznymi. Przegląd asercji należy do odrębnego R3. [Plan R2](dev/DEV-04-CLOSE-R2-results.md)
