@@ -57,6 +57,11 @@ def check_catalog(matrix):
     previous = read(ROOT / "docs/traceability/arch-simplify-05b-results.json")
     if catalog["acceptanceScenarios"] != previous["scenarios"]:
         raise ValueError("The approved scenario catalog changed")
+    restore_refinement = catalog["dec590Acceptance"]
+    if (restore_refinement["decision"] != "DEC-590"
+        or set(restore_refinement["scenarios"]) != {"S17", "S22", "S23", "S24", "S25", "S28"}
+        or not all(restore_refinement["scenarios"].values())):
+        raise ValueError("Incomplete DEC-590 scenario refinement")
     if len(catalog["v4Regressions"]) != 17 or len({row["id"] for row in catalog["v4Regressions"]}) != 17:
         raise ValueError("Missing or repeated v4 regression")
     if not all(row["scenario"] in ids for row in catalog["v4Regressions"]):
@@ -67,7 +72,7 @@ def check_catalog(matrix):
     final_ids = set(final_review["newDecisionIds"])
     historical_ids = {row["id"] for row in matrix["decisions"]}
     # These implementation decisions postdate the frozen G1 assessment and catalog.
-    implementation_ids = {"DEC-575", "DEC-576", "DEC-577", "DEC-578", "DEC-579", "DEC-580", "DEC-581", "DEC-582", "DEC-583"}
+    implementation_ids = {"DEC-575", "DEC-576", "DEC-577", "DEC-578", "DEC-579", "DEC-580", "DEC-581", "DEC-582", "DEC-583", "DEC-584", "DEC-585", "DEC-586", "DEC-587", "DEC-588", "DEC-589", "DEC-590"}
     approved_additions = final_ids | implementation_ids
     if (len(registry) != len(active_ids) or historical_ids & approved_additions or final_ids & implementation_ids
         or active_ids != historical_ids | approved_additions

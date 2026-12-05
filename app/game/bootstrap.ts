@@ -38,7 +38,7 @@ export async function openingBalance(db: Stores, input: unknown, build: Build) {
     (state.stage === 'FINAL' && local.lastCompletedTransitionId)), 'Opening only on an empty installation or its exact continuation');
   verify(build.environment === db.environment && build.minSchemaVersion === 1 && build.maxSchemaVersion === 1, 'Wrong build profile');
   const now = new Date().toISOString();
-  const to = { ...local.context, authorityStatus: 'ACTIVE' as const, authorityEpoch: 1, databaseId: uuid(), dataGenerationId: uuid(), recoveryAuthorityBinding: null, transferId: null };
+  const to = { ...local.context, authorityStatus: 'ACTIVE' as const, authorityEpoch: 1, databaseId: uuid(), dataGenerationId: uuid(), recoveryAuthorityBinding: null };
   const binding: Binding = state.binding ?? {
     from: local.context, to, kind: 'INITIALIZE', transitionId: state.stage === 'FINAL' ? local.lastCompletedTransitionId! : uuid(),
     commandId: envelope.commandId, commandKey: envelope.idempotencyKey, commandHash: envelope.commandHash, createdAt: now,
@@ -129,7 +129,7 @@ async function prepareOpening(command: ReturnType<typeof commandSchemas.OPENING_
     lastBusinessCommitAt: now, lastTechnicalCommitAt: now, activeDraftId: null, activeGameId: null, activeOperationIntentId: null,
     writerFencingToken: 0, lease: null, safetyGates: { cashCheckRequired: false, chipInventoryRequired: false, locks: [] },
     nextGameNumber: command.historicalGame ? 2 : 1, transition: null, appProcess: null, pendingMigrationId: null,
-    lastRestoreId: null, lastTransferAt: null, lastWrite: null });
+    lastRestoreId: null, lastWrite: null });
   const cashId = openingControlId(binding, '0'), chipId = openingControlId(binding, '1');
   const cashAccount = recordSchemas.accounts.parse(makeAccount(uuid(), 'CASH', null, now));
   const accounts = [cashAccount, ...players.map(({ id }) => recordSchemas.accounts.parse(makeAccount(uuid(), 'PLAYER_RESERVE', id, now)))];

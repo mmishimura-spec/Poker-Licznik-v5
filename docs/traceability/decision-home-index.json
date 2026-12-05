@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 583,
+  "count": 590,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8183,6 +8183,182 @@
         "DEC-580",
         "DEC-581",
         "DEC-582"
+      ]
+    },
+    {
+      "decisionId": "DEC-584",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "tasks/DEV-05.md#grupy-dowodów-b01b10",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-566",
+        "DEC-567",
+        "DEC-569",
+        "DEC-570"
+      ]
+    },
+    {
+      "decisionId": "DEC-585",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/30-home-backup-and-restore.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-560",
+        "DEC-565",
+        "DEC-572",
+        "DEC-583",
+        "DEC-584"
+      ]
+    },
+    {
+      "decisionId": "DEC-586",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/30-home-backup-and-restore.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-560",
+        "DEC-565",
+        "DEC-572",
+        "DEC-583",
+        "DEC-584"
+      ]
+    },
+    {
+      "decisionId": "DEC-587",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/30-home-backup-and-restore.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-560",
+        "DEC-565",
+        "DEC-572",
+        "DEC-583",
+        "DEC-584"
+      ]
+    },
+    {
+      "decisionId": "DEC-588",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "tasks/DEV-05.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-567",
+        "DEC-569",
+        "DEC-584"
+      ]
+    },
+    {
+      "decisionId": "DEC-589",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "AGENTS.md#metodologia-dev-0507-i-g2",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [],
+      "affectedDecisionsInScope": [
+        "DEC-584",
+        "DEC-588"
+      ]
+    },
+    {
+      "decisionId": "DEC-590",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/30-home-backup-and-restore.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-561",
+        "DEC-574",
+        "DEC-584",
+        "DEC-588",
+        "DEC-589"
       ]
     }
   ]

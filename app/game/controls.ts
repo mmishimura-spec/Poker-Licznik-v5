@@ -96,11 +96,13 @@ function inventoryRecord(context: GameContext, id: Uuid) {
   return row;
 }
 
-export const controlRules: InternalRules = {
+function buildControls(authority = false): InternalRules {
+  return {
   CASH_CONTROL_START: gameRule('R', standard('CASH_RECONCILIATION_STARTED'), (context) => {
     const command = commandSchemas.CASH_CONTROL_START.parse(context.request.payload);
-    verify(command.trigger !== 'INITIALIZATION' && command.trigger !== 'RESTORE' && command.trigger !== 'TRANSFER',
-      'Authority controls require their owning service');
+    verify(authority ? command.trigger === 'RESTORE' :
+      command.trigger !== 'INITIALIZATION' && command.trigger !== 'RESTORE',
+    'Authority controls require their owning service');
     verify(command.sessionId === null || command.sessionId === context.game?.sessionId, 'Wrong cash control session');
     if (command.trigger === 'BEFORE_GAME') {
       context.requireStatus('READY', 'COMPLETED');
@@ -181,7 +183,8 @@ export const controlRules: InternalRules = {
   }, { control: 'CASH', receiptActions: ['CASH_MISMATCH_RESOLVED'] }),
   CHIP_CONTROL_START: gameRule('R', standard('CHIP_INVENTORY_STARTED'), (context) => {
     const command = commandSchemas.CHIP_CONTROL_START.parse(context.request.payload);
-    verify(command.trigger !== 'INITIALIZATION' && command.trigger !== 'RESTORE' && command.trigger !== 'TRANSFER', 'Authority-specific control');
+    verify(authority ? command.trigger === 'RESTORE' :
+      command.trigger !== 'INITIALIZATION' && command.trigger !== 'RESTORE', 'Authority-specific control');
     verify(command.sessionId === null || command.sessionId === context.game?.sessionId, 'Incorrect inventory scope');
     const set = command.sessionId ? context.gameSet() : context.activeSet();
     verify(set.id === command.versionId && !context.data.chipInventories.some((row) =>
@@ -239,4 +242,16 @@ export const controlRules: InternalRules = {
     companions: [context.audit({ action: 'CHIP_MISMATCH_RESOLVED', inventoryId: row.id, observationId: last.observationId,
       reason: command.reason }, { id: uuid(), session: row.sessionId })] };
   }, { control: 'CHIP' }),
-};
+  };
+}
+
+function makeControlRules(authority = false): InternalRules {
+  const rules = buildControls(authority);
+  if (!authority) return rules;
+  return { CASH_CONTROL_START: rules.CASH_CONTROL_START!, CASH_COUNT_RECORD: rules.CASH_COUNT_RECORD!,
+    CASH_CONTROL_RESOLVE: rules.CASH_CONTROL_RESOLVE!, CHIP_CONTROL_START: rules.CHIP_CONTROL_START!,
+    CHIP_COUNT_RECORD: rules.CHIP_COUNT_RECORD!, CHIP_CONTROL_RESOLVE: rules.CHIP_CONTROL_RESOLVE! };
+}
+
+export const controlRules = makeControlRules();
+export const recoveryControlRules = makeControlRules(true);

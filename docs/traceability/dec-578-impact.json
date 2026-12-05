@@ -5509,6 +5509,55 @@
       "reason": "Wariant B. DEV-04 obejmuje R06A, czyli trwałe i idempotentne zlecenie AUTO po stabilnym commicie, z zachowaniem obowiązku po restarcie i awarii. DEV-05 obejmuje R06B, czyli zapis pliku, readback, potwierdzenie, awarie, rotację 3+1+2, ochronę kopii końcowej i rewalidację restore.",
       "norm": "docs/91-dec-583-redemption-backup-responsibility.md",
       "evidence": "docs/dev/DEV-04-SIMPLIFY-02C-CLOSE-results.md"
+    },
+    {
+      "id": "DEC-584",
+      "impact": "KEEP",
+      "reason": "Metodologia współdzielenia dowodów nie zmienia kontraktów DEC-578–583 ani ich kryteriów odbioru.",
+      "norm": "docs/09-project-decisions.md#dec-584-b--optymalizacja-metodologii-testowania",
+      "evidence": "tasks/DEV-05.md#grupy-dowodów-b01b10"
+    },
+    {
+      "id": "DEC-585",
+      "impact": "KEEP",
+      "reason": "Zachować OPFS oraz cykl SNAPSHOT, WRITE, VERIFY, CLEANUP. Cleanup jest powtarzalny i działa po readback nowej i sprawdzeniu zachowywanych kopii. Po awarii odczytać bieżące pliki. Brak pliku nie dowodzi udanej rotacji; nie wymagać atomowego RotationProof ani transakcyjnego magazynu artefaktów IndexedDB. Zachować historię i odróżniać historyczne VERIFIED od obecnej dostępności.",
+      "norm": "docs/30-home-backup-and-restore.md",
+      "evidence": "tasks/DEV-05.md"
+    },
+    {
+      "id": "DEC-586",
+      "impact": "KEEP",
+      "reason": "Retencja 2+1+1: dwie kopie lokalne operacyjne, jedna chroniona ostatniej rozliczonej gry, jedna zewnętrzna. Dopuszczać tymczasowe przekroczenie przy wymianie. Nigdy nie usuwać jedynej użytecznej kopii. Zastępuje liczebności DEC-572, zachowuje rozdzielenie klas i istniejące bramy DEC-560/565.",
+      "norm": "docs/30-home-backup-and-restore.md",
+      "evidence": "tasks/DEV-05.md"
+    },
+    {
+      "id": "DEC-587",
+      "impact": "KEEP",
+      "reason": "Jedna nowsza zweryfikowana kopia operacyjna może spełnić kilka oczekujących obowiązków AUTO wyłącznie wtedy, gdy rzeczywisty payload zawiera każde wymagane zdarzenie źródłowe i receipt, a powiązania gałęzi i rewizji są zgodne. Brak pliku lub brak dowodu pozostawia obowiązek. Współdzielenie nie zastępuje niezależnego pliku końcowego ani nie ponawia finansów.",
+      "norm": "docs/30-home-backup-and-restore.md",
+      "evidence": "tasks/DEV-05.md"
+    },
+    {
+      "id": "DEC-588",
+      "impact": "KEEP",
+      "reason": "Priorytet to funkcjonalna aplikacja i całościowy odbiór G2. Zamrozić architekturę, zachować DEC-584, pełne recovery, integralność finansową, ochronę danych i wszystkie wymagania G2. P0 naprawiać natychmiast, P1 przed zależną funkcjonalnością, P2 kierować do backlogu integracyjnego, P3 do utrzymaniowego. Dodatkowy CLOSE wymaga potwierdzonego P0/P1. Właściciel odbiera DEV-05B-CLOSE w zakresie wykonanych dowodów, przenosi B-CLOSE-01/02 do DEV-05E i wymaga ukierunkowanej próby B-CLOSE-03. Autoryzowany jest wspólny DEV-05C/D w PR #6, z C przed D; zatrzymanie między C i D tylko przy rzeczywistym P0/P1 lub decyzji biznesowej.",
+      "norm": "docs/09-project-decisions.md",
+      "evidence": "tasks/DEV-05.md"
+    },
+    {
+      "id": "DEC-589",
+      "impact": "KEEP",
+      "reason": "Metodologia zachowuje zakres kontraktów aplikacji, krytycznych asercji i pełnego recovery.",
+      "norm": "docs/09-project-decisions.md#dec-589--redukcja-testów-i-zużycia-tokenów",
+      "evidence": "AGENTS.md"
+    },
+    {
+      "id": "DEC-590",
+      "impact": "KEEP",
+      "reason": "Aktywna aplikacja używa RESTORE. Historyczne wyniki transferu pozostają w archiwum.",
+      "norm": "docs/09-project-decisions.md",
+      "evidence": "tasks/DEV-05.md"
     }
   ],
   "requirements": [

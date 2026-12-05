@@ -3,7 +3,7 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 
 ## Odbiór DEV-04
 
-Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 oczekuje na scalenie przez właściciela. Realizacja [planu DEV-05A–E](tasks/DEV-05.md) wymaga odrębnej autoryzacji.
+Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 scalono po odrębnej zgodzie właściciela. Commit na main to `94ab02f83dc7e68d72e42b38d27c93a8a4ba2396`. Właściciel odebrał DEV-05A i DEC-584 B dla `8c8455e773641c6566728f37c55841826c54db23`. Właściciel odebrał DEV-05B-CLOSE w zakresie wykonanych dowodów. W PR #6 obowiązuje [DEV-05E i DEC-590](tasks/DEV-05.md).
 
 ## Uruchomienie DEV-01
 
@@ -19,7 +19,7 @@ Wymagane są Node z `.node-version` oraz Python 3.12. Zainstaluj zależności pr
 - [RTM](docs/18-requirements-traceability-matrix.md)
 - [Luki](docs/traceability/gaps.json)
 
-583 wpisy w rejestrze decyzji, 19 tabel (DEC-518), 24 typy audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 3+1+2 w pełnym JSON NONE + SHA-256. Transfer używa jednego zamrożonego pliku. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
+590 wpisów w rejestrze decyzji, 18 tabel, 53 polecenia, 83 akcje w 23 typach audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 2+1+1 w pełnym JSON NONE + SHA-256. DEC-590 stosuje RESTORE do obecnej i nowej instalacji. Jeden operator używa jednej aktywnej instalacji. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
 
 
 **Historyczna DEC-553** szczegółowo opisana w [66](docs/66-final-04-approved-funding-reconstruction.md) została zastąpiona przez DEC-562. Obowiązuje zakaz nowego finansowania bez wcześniejszego trwałego intentu.
@@ -35,7 +35,7 @@ Historyczny projekt FINAL-05: [67](docs/67-final-05-semantic-close.md) — ścis
 [Raport walidacji FINAL-05 i instrukcja odtworzenia](docs/69-final-05-validation-report.md). Wyniki modeli i schematów utrwalono w [raporcie maszynowym](docs/traceability/final-05-results.json).
 DEC-554 A i DEC-555 B APPROVED (2026-12-02). [Kontynuacja PR #1](tasks/FINAL-05-CONTINUATION.md). GAP-001/002/011 OPEN, FINAL-05 OPEN, G1 BLOCKED.
 
-DEC-556/557/558 B APPROVED (2026-12-03). [Formalizacja R1.4D](docs/75-final-05-r14d-durable-contracts.md) i jej wykonane testy są dostępne. Pełna walidacja R1.4E pozostaje otwarta. B06 OPEN, GAP-001/002/011 OPEN, FINAL-05 OPEN, G1 BLOCKED. W tamtym przebiegu zakres wynosił 19 tabel, 56 poleceń i 86 akcji audytowych. Aktywny zakres po 03 ma 19 tabel, 55 poleceń i 85 akcji.
+DEC-556/557/558 B APPROVED (2026-12-03). [Formalizacja R1.4D](docs/75-final-05-r14d-durable-contracts.md) i jej wykonane testy są dostępne. Pełna walidacja R1.4E pozostaje otwarta. B06 OPEN, GAP-001/002/011 OPEN, FINAL-05 OPEN, G1 BLOCKED. W tamtym przebiegu zakres wynosił 19 tabel, 56 poleceń i 86 akcji audytowych. Historyczny zakres po ARCH-SIMPLIFY-03 wynosił 19 tabel, 55 poleceń i 85 akcji.
 
 DEC-559–564 B. [Konsolidacja ARCH-SIMPLIFY-03](docs/77-arch-simplify-03.md) i [macierz](docs/traceability/arch-simplify-03-results.json). R1.4E PAUSED, B06 OPEN, FINAL-05 OPEN, G1 BLOCKED.
 

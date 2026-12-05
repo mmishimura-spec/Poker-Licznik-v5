@@ -1,4 +1,6 @@
 import { contractSchemas } from '../../app/contracts';
+import { listAutoJobs } from '../../app/backup/automatic';
+import { readBackup } from '../../app/backup/format';
 import type { CommandEnvelope, Uuid } from '../../app/contracts';
 import { allocationInput } from '../../app/game/allocation';
 import { GameContext, hashDomain, tables } from '../../app/game/context';
@@ -31,7 +33,7 @@ async function setup(threePlayers = false) {
   const command = await signGameCommand({ commandId: id(11), commandHash: '0'.repeat(64), contractVersion: 1,
     idempotencyKey: 'bootstrap', expectedLocalRevision: reserve.revision, issuedAt: stamp, authority: {
       installationId: reserve.context.installationId, authorityStatus: 'UNASSIGNED', authorityEpoch: 0,
-      databaseId: null, dataGenerationId: null, environment: 'TEST', transferId: null,
+      databaseId: null, dataGenerationId: null, environment: 'TEST',
     }, revisions: { expectedBusinessRevision: null, expectedDraftId: null, expectedDraftRevision: null, expectedIntentRevision: null },
     payload: { type: 'OPENING_BALANCE', cash: { kind: 'TOTAL', totalCents: threePlayers ? 3100 : 2100 },
       players: [{ displayName: 'Alicja', playerId: ids.alice, reserveCents: 800 }, { displayName: 'Robert', playerId: ids.bob, reserveCents: 1300 },
@@ -171,11 +173,11 @@ async function start(gameId = ids.game, sessionId = ids.session, cash = 2100, th
   await doCommand({ type: 'SESSION_START', sessionId });
   return roster;
 }
-async function settled() {
-  const roster = await start();
-  await doCommand({ type: 'COUNTING_START', sessionId: ids.session });
-  await inventory(ids.session, 200, 100);
-  await doCommand({ type: 'GAME_SETTLEMENT', sessionId: ids.session,
+async function settled(gameId = ids.game, sessionId = ids.session, cash = 2100) {
+  const roster = await start(gameId, sessionId, cash);
+  await doCommand({ type: 'COUNTING_START', sessionId });
+  await inventory(sessionId, 200, 100);
+  await doCommand({ type: 'GAME_SETTLEMENT', sessionId,
     counts: roster.map(({ id: participantId }) => ({ participantId, counts: [{ colorId: ids.red, quantity: 100 }, { colorId: ids.blue, quantity: 50 }] })) });
   await commitFull();
 }
@@ -248,7 +250,29 @@ async function misbookWithdrawal(intentId: Uuid, incorrectCents: number) {
 declare global {
   interface Window { dev04: typeof api }
 }
+async function autoActions() {
+  const store = await opened();
+  const jobs = await listAutoJobs(store, ids.owner, await currentToken());
+  const events = await store.main.getStore('auditEvents').bulkGet(jobs.map((job) => job.auditEventId));
+  return events.map((row) => row?.payload.action);
+}
 const randomId = () => contractSchemas.U.parse(crypto.randomUUID());
 const api = { ids, randomId, setup, prepare, execute, doCommand, image, current, cashControl, inventory, allocation, active, preparation,
-  observation, planConfirmation, commitFull, start, settled, misbookWithdrawal, executePublic, pendingRedemptionBackups, seedBackupOutcome, currentToken };
+  observation, planConfirmation, commitFull, start, settled, misbookWithdrawal, executePublic, pendingRedemptionBackups, seedBackupOutcome, currentToken, autoActions };
 window.dev04 = api;
+
+export function backupTestApi() {
+  return {
+    open: () => openGame('TEST'),
+    readBackup,
+    sign: signGameCommand,
+    async request(backupId = randomId(), type: 'LOCAL' | 'EXTERNAL' = 'LOCAL') {
+      return { backupId, commandId: randomId(), type, owner: ids.owner, expected: await currentToken() };
+    },
+  };
+}
+
+declare global {
+  interface Window { dev05: ReturnType<typeof backupTestApi> }
+}
+window.dev05 = backupTestApi();

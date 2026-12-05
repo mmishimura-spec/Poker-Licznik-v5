@@ -21,7 +21,6 @@ export function authorityOf(root: Root): Context {
     dataGenerationId: root.dataGenerationId,
     authorityEpoch: root.authorityEpoch,
     authorityStatus: root.authorityStatus,
-    transferId: root.transferId,
     environment: root.environment,
     recoveryAuthorityBinding: root.recoveryAuthorityBinding,
   });
@@ -37,12 +36,9 @@ export async function readLocal(db: Stores): Promise<Installation | undefined> {
   const parsed = contractSchemas.InstallationAuthorityRecordV1.safeParse(value);
   requireState(parsed.success, 'DATA_INVALID', 'Invalid LOCAL record or version');
   const local = parsed.data;
-  const retired = [local.retiredTransferId, local.retiredBackupId, local.retiredChecksum];
   requireState(local.context.environment === db.environment &&
-    (retired.every((value) => value === null) || retired.every((value) => value !== null)) &&
-    (local.context.authorityStatus !== 'RETIRED' || (retired.every((value) => value !== null) && local.context.transferId === local.retiredTransferId)) &&
     (local.context.authorityStatus !== 'UNASSIGNED' || (local.context.authorityEpoch === 0 &&
-      local.lastCompletedTransitionId === null && retired.every((value) => value === null))) &&
+      local.lastCompletedTransitionId === null)) &&
     (!local.transition || same(local.transition.from, local.context)), 'DATA_INVALID', 'Invalid LOCAL context');
   return local;
 }
@@ -119,13 +115,12 @@ export async function transitionReceipt(db: Stores, binding: Binding, phase: 'MA
 }
 
 export async function checkRootReferences(db: Stores, root: Root) {
-  const [game, draft, intent, slot, migration, transfer] = await Promise.all([
+  const [game, draft, intent, slot, migration] = await Promise.all([
     root.activeGameId ? db.main.getStore('games').get(root.activeGameId) : undefined,
     root.activeDraftId ? db.main.getStore('gameDrafts').where('draftId').equals(root.activeDraftId).first() : undefined,
     root.activeOperationIntentId ? db.main.getStore('operationIntents').get(root.activeOperationIntentId) : undefined,
     db.main.getStore('operationIntents').where('activeSlot').equals('ACTIVE').first(),
     root.pendingMigrationId ? db.main.getStore('migrationHistory').get(root.pendingMigrationId) : undefined,
-    root.transferId ? db.main.getStore('deviceTransfers').get(root.transferId) : undefined,
   ]);
   if (root.activeGameId) {
     const currentGame = game && parseRecord('games', game);
@@ -141,11 +136,8 @@ export async function checkRootReferences(db: Stores, root: Root) {
     (!root.activeOperationIntentId || (intent && parseRecord('operationIntents', intent).dataGenerationId === root.dataGenerationId)),
     'DATA_INVALID', 'Invalid active intent');
   if (root.pendingMigrationId) requireState(migration && parseRecord('migrationHistory', migration), 'DATA_INVALID', 'Missing migration');
-  if (root.transferId) requireState(transfer && parseRecord('deviceTransfers', transfer).databaseId === root.databaseId,
-    'DATA_INVALID', 'Invalid transfer reference');
   const recovery = root.recoveryAuthorityBinding;
-  if (recovery) requireState(recovery.newGenerationId === root.dataGenerationId &&
-    (recovery.reason === 'RESTORE' || recovery.transferId === root.transferId),
+  if (recovery) requireState(recovery.newGenerationId === root.dataGenerationId,
     'DATA_INVALID', 'Invalid recovery authority reference');
   if (root.lastRestoreId) {
     const restored = await db.main.getStore('auditEvents').where('[transitionIndexId+transitionIndexStage]')

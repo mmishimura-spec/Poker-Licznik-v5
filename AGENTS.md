@@ -3,16 +3,26 @@ Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty 
 
 ## Odbiór DEV-04
 
-Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 oczekuje na scalenie przez właściciela. Realizacja [planu DEV-05A–E](tasks/DEV-05.md) wymaga odrębnej autoryzacji.
+Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 scalono po odrębnej zgodzie właściciela. Commit na main to `94ab02f83dc7e68d72e42b38d27c93a8a4ba2396`. Właściciel odebrał DEV-05A i DEC-584 B dla `8c8455e773641c6566728f37c55841826c54db23`. Właściciel odebrał DEV-05B-CLOSE w zakresie wykonanych dowodów. W PR #6 obowiązuje [DEV-05E i DEC-590](tasks/DEV-05.md).
 
 ## Niezmienne zasady
 - Całkowite grosze, bezpieczna arytmetyka, podwójny zapis, niezmienna księga i korekty przez odwrócenie. DEC111/534: pełna zgodność wartości puli i każdego koloru względem zatwierdzonej ewidencji netto sesji, w tym zweryfikowanych ruchów recovery; zero tolerancji, brak bypass.
 - Jeden nierozliczony zamiar, trwały plan przed fizycznym działaniem, brak automatycznego ponowienia. Atomowość, CAS, idempotencja, generacja, authorityEpoch i fencing. Fail closed przy konflikcie magazynów.
-- Zod strict, jedno źródło kontraktów, V0–V6. DATA_INVALID bez resetu. 19 tabel logicznych, osobna gameParticipants (DEC-518).
-- Backup HomeSnapshotV1, SHA256 payloadu, wyłącznie JSON NONE, bez kompresji i wyłącznie w stabilnym stanie, recoveryRevision, 3+1+2 wg DEC-572 i docs/30, obowiązkowy ponowny odczyt. Restore atomowy i nowa generacja z kontrolami fizycznymi.
-- Transfer jednym plikiem, pięć stanów, RETIRED przed udostępnieniem; bez ECDSA/JWK/pakietów. Brak automatycznej reaktywacji. 24 typy audytu bez łańcucha hashy; ścisłe akcje i trwała historia.
+- Zod strict, jedno źródło kontraktów, V0–V6. DATA_INVALID bez resetu. 18 tabel logicznych, osobna gameParticipants (DEC-518).
+- Backup HomeSnapshotV1, SHA256 payloadu, wyłącznie JSON NONE, bez kompresji i wyłącznie w stabilnym stanie, recoveryRevision, 2+1+1 wg DEC-585–587 i docs/30, obowiązkowy ponowny odczyt. Restore atomowy i nowa generacja z kontrolami fizycznymi.
+- DEC-590 stosuje RESTORE na obecnym i nowym urządzeniu. Operator odpowiada za jedną aktywną instalację. Po utracie urządzenia użyj EMERGENCY z blokadą finansową. Zachowaj pełne kontrole fizyczne i utrwalone receipt.
 - Solver i statystyki bez redukcji funkcjonalności. Offline-first, spójne wersje PWA, TEST osobny origin/baza, PROD lokalnie i tylko zainstalowana mobilna PWA. Nie publikuj prawdziwych danych.
 - 30 nadrzędnych scenariuszy wg DEC-566, z zachowaniem historii katalogu i 735 dowodów modelowych. Zachować niezależne oracle, fixtures, fault injection, regresje v4, testy rzeczywiste na docelowym urządzeniu, minimum 95% linii krytycznych domen wg decyzji, wszystkie krytyczne gałęzie, zero Critical/High i niezależny audyt przed PROD. Nie deklaruj niewykonanych testów jako zaliczone. Nie zmieniaj GOLDEN bez zatwierdzenia.
+
+## Metodologia DEV-05–07 i G2
+
+DEC-584 B obowiązuje dla wspólnych mechanizmów technicznych. Utrzymuj jeden zestaw dowodów dla wspólnego mechanizmu. Stosuj klasy równoważności, parametryzację, współdzielone asercje i niezależne oracle. W kolejnych operacjach dokumentuj wykorzystane dowody i wykonuj próby różnic biznesowych lub wykonawczych. Współdziel fault injection, restart, retry, CAS, Web Locks, fencing, ROOT/LOCAL oraz preflight pojemności. Konsoliduj podczas pracy nad etapem dopiero po zapisaniu mapowania wszystkich istotnych asercji na dowody zastępcze. Zachowaj 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Bez nowych modeli formalnych i pełnej regresji formalnej poza polityką CI. Zachowaj pełne recovery, integralność finansową, ochronę danych i próg G2 z sekcji powyżej. [DEC-584](docs/09-project-decisions.md#dec-584-b--optymalizacja-metodologii-testowania) · [Grupy DEV-05](tasks/DEV-05.md#grupy-dowodów-b01b10)
+
+DEC-589 doprecyzowuje DEC-584 i DEC-588. Konsoliduj równoważne testy podczas bieżącej implementacji. Współdziel asercje i parametryzuj. Usuwaj wyłącznie udowodnione duplikaty po zapisaniu mapy zachowanych wymagań, krytycznych gałęzi i niezależnych oracle. Cel 30–35% jest orientacyjny. W trakcie pracy uruchamiaj testy zmienianych i zależnych modułów. Pełna regresja na zakończenie głównego pakietu i według CI. Wykorzystuj poprawne wyniki bez powtórki, jeżeli zmiana nie wpływa na ich wynik. Szczegółowe logi analizuj przy błędach. Zachowaj historyczne dowody formalne. Raport do 200 słów, z wyjątkiem rzeczywistych blokerów. Optymalizacja odbywa się w ramach autoryzowanego pakietu. [DEC-589](docs/09-project-decisions.md#dec-589--redukcja-testów-i-zużycia-tokenów)
+
+## Priorytety DEC-588
+
+Priorytetem jest funkcjonalna aplikacja i całościowy odbiór G2. Zamroź architekturę i zachowaj DEC-584. P0 napraw natychmiast, P1 przed zależną funkcjonalnością, P2 wpisz do backlogu integracyjnego, P3 do utrzymaniowego. Dodatkowy etap CLOSE wymaga potwierdzonego P0/P1. DEV-05C i DEV-05D mają wspólny raport i przebieg CI. Przejdź do D po C, chyba że wystąpi rzeczywisty P0/P1 lub wymagana decyzja biznesowa.
 
 ## Kolejność
 2026-12-04: właściciel zatwierdził raport G1-FINAL-CLOSE, ograniczenia CR04 i EMERGENCY, G1 READY oraz odrębnie zezwolił na implementację. G2 NOT EVALUATED; publikacja PROD nieautoryzowana. GAP-001–014, B06 i FINAL-05 pozostają OPEN, R1.4E PAUSED. Historyczne statusy BLOCKED nie są bieżącą bramą.

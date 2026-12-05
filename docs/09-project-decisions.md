@@ -911,3 +911,50 @@ Szczegóły: docs/90-dec-582-exit-without-chips.md. DEC-582 ma pierwszeństwo dl
 ## DEC-583 B — granica obowiązków backupu
 
 DEC-583 — APPROVED 2026-12-05. Wariant B. DEV-04 obejmuje R06A, czyli trwałe i idempotentne zlecenie AUTO po stabilnym commicie, z zachowaniem obowiązku po restarcie i awarii. DEV-05 obejmuje R06B, czyli zapis pliku, readback, potwierdzenie, awarie, rotację 3+1+2, ochronę kopii końcowej i rewalidację restore. [Szczegóły](91-dec-583-redemption-backup-responsibility.md)
+
+
+## DEC-584 B — optymalizacja metodologii testowania
+
+**APPROVED, 2026-12-05, wariant B.** Zakres obejmuje DEV-05–07 i G2.
+
+- Testować wspólny mechanizm techniczny w jego zestawie referencyjnym. Stosować klasy równoważności, parametryzację, współdzielone asercje i niezależne oracle. Dla kolejnych operacji sprawdzać różnice biznesowe i wykonawcze oraz powiązanie ze wspólnym mechanizmem.
+- Współdzielić mechanizmy wstrzykiwania awarii, restartu, retry, CAS, Web Locks, fencing, ROOT/LOCAL i preflight pojemności. Powtarzać próby, gdy zmienia się istotny kontrakt, granica atomowości, sposób odzyskiwania albo środowisko wykonania.
+- Konsolidować przy okazji autoryzowanych prac i wyłącznie po zapisaniu mapowania wcześniejszych asercji na dowody zastępcze. Zachować niezależność oracle i zakres odmów, awarii i przypadków granicznych. Zachować 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Nowych modeli formalnych nie tworzyć. Pełna regresja formalna wyłącznie według obowiązującej polityki CI.
+- Zachować pełne recovery techniczne, integralność finansową, ochronę danych i dotychczasowe kryteria odbioru. Próg G2 to minimum 95% linii krytycznych domen i dowód dla wszystkich krytycznych gałęzi. Zamknięcie GAP nadal wymaga dowodu. [Grupy B01–B10](../tasks/DEV-05.md#grupy-dowodów-b01b10)
+
+Doprecyzowanie obowiązującej metodologii zawiera [DEC-589](#dec-589--redukcja-testów-i-zużycia-tokenów).
+
+
+## DEC-585 — Bezpieczny cleanup OPFS
+
+**APPROVED, 2026-12-05.** Zachować OPFS oraz cykl SNAPSHOT, WRITE, VERIFY, CLEANUP. Cleanup jest powtarzalny i działa po readback nowej i sprawdzeniu zachowywanych kopii. Po awarii odczytać bieżące pliki. Brak pliku nie dowodzi udanej rotacji; nie wymagać atomowego RotationProof ani transakcyjnego magazynu artefaktów IndexedDB. Zachować historię i odróżniać historyczne VERIFIED od obecnej dostępności. [Aktywny kontrakt](30-home-backup-and-restore.md)
+
+
+## DEC-586 — Retencja 2+1+1
+
+**APPROVED, 2026-12-05.** Retencja 2+1+1: dwie kopie lokalne operacyjne, jedna chroniona ostatniej rozliczonej gry, jedna zewnętrzna. Dopuszczać tymczasowe przekroczenie przy wymianie. Nigdy nie usuwać jedynej użytecznej kopii. Zastępuje liczebności DEC-572, zachowuje rozdzielenie klas i istniejące bramy DEC-560/565. [Aktywny kontrakt](30-home-backup-and-restore.md)
+
+
+## DEC-587 — Wspólne pokrycie AUTO
+
+**APPROVED, 2026-12-05.** Jedna nowsza zweryfikowana kopia operacyjna może spełnić kilka oczekujących obowiązków AUTO wyłącznie wtedy, gdy rzeczywisty payload zawiera każde wymagane zdarzenie źródłowe i receipt, a powiązania gałęzi i rewizji są zgodne. Brak pliku lub brak dowodu pozostawia obowiązek. Współdzielenie nie zastępuje niezależnego pliku końcowego ani nie ponawia finansów. [Aktywny kontrakt](30-home-backup-and-restore.md)
+
+
+## DEC-588 — proces implementacji i odbioru
+
+**APPROVED, 2026-12-05.** Priorytet to funkcjonalna aplikacja i całościowy odbiór G2. Zamrozić architekturę, zachować DEC-584, pełne recovery, integralność finansową, ochronę danych i wszystkie wymagania G2. P0 naprawiać natychmiast, P1 przed zależną funkcjonalnością, P2 kierować do backlogu integracyjnego, P3 do utrzymaniowego. Dodatkowy CLOSE wymaga potwierdzonego P0/P1. Właściciel odbiera DEV-05B-CLOSE w zakresie wykonanych dowodów, przenosi B-CLOSE-01/02 do DEV-05E i wymaga ukierunkowanej próby B-CLOSE-03. Autoryzowany jest wspólny DEV-05C/D w PR #6, z C przed D; zatrzymanie między C i D tylko przy rzeczywistym P0/P1 lub decyzji biznesowej.
+
+Doprecyzowanie obowiązującej metodologii zawiera [DEC-589](#dec-589--redukcja-testów-i-zużycia-tokenów).
+
+## DEC-589 — redukcja testów i zużycia tokenów
+
+**APPROVED, 2026-12-05.** Uzupełnia DEC-584 i DEC-588. Konsoliduj równoważne testy podczas bieżącej implementacji. Współdziel asercje i stosuj parametryzację. Usuń przypadek dopiero po wykazaniu duplikacji i udokumentowaniu, który dowód zachowuje jego wymagania, krytyczne gałęzie i istotne asercje. Zachowaj niezależne oracle. Redukcja o 30–35% to cel orientacyjny bez limitu i bez odrębnego etapu.
+
+Podczas implementacji uruchamiaj testy zmienianych i zależnych modułów. Pełną regresję wykonuj na zakończenie głównego pakietu oraz zgodnie z wymaganym CI. Wykorzystuj poprawne wyniki ponownie, jeśli żadna zmiana na nie nie wpływa. Szczegółowe logi analizuj przy błędach. Zachowaj historyczne dowody formalne i uruchamiaj ponownie wyłącznie wymagane kontrole. Raport ogranicz do 200 słów. Opis rzeczywistego blokera może przekroczyć ten limit.
+
+Zachowaj pełne recovery, integralność finansową, ochronę danych i wszystkie wymagania G2, w tym minimum 95% linii krytycznych domen i wszystkie krytyczne gałęzie. Kontynuuj autoryzowany pakiet bez zatrzymywania prac z powodu optymalizacji.
+
+
+## DEC-590 — RESTORE na obecnym i nowym urządzeniu
+
+**APPROVED, 2026-12-05.** Wycofać dedykowany TRANSFER i mechanizm wycofywania źródła. Standardowy RESTORE działa na obecnej i nowej instalacji. Jeden zaufany operator odpowiada za używanie tylko jednej aktywnej instalacji. Zachować recovery, walidację, kontrole fizyczne, integralność finansową, backup 2+1+1 i blokadę nieuzgodnionych zobowiązań również po utracie urządzenia. Zachować wspólne asercje i historyczne dowody. DEV-05E kończy się jednym raportem i CI według DEC-584, DEC-588 i DEC-589.

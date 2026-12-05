@@ -55,8 +55,9 @@ test('G02 executes start and repeat cash/reserve rebuys through the terminal wri
         requestedCents: target, source, allocation });
       await dev.commitFull();
     }
-    return { ...await dev.image(), ids };
+    return { ...await dev.image(), ids, auto: await dev.autoActions() };
   });
+  expect(result.auto).toEqual(['INTENT_COMMITTED', 'INTENT_COMMITTED', 'SESSION_STARTED', 'REBUY_COMMITTED', 'REBUY_COMMITTED', 'REBUY_COMMITTED']);
   expect(result.games).toMatchObject([{ status: 'IN_PROGRESS' }]);
   expect(result.ledgerTransactions).toHaveLength(7);
   const entries = result.ledgerEntries as { accountId: string; transactionId: string; signedAmountCents: number }[];
@@ -114,8 +115,9 @@ test('G03 reconciles a replenished shortage without journal entries and blocks C
     const matched = await dev.image();
     await dev.doCommand({ type: 'CASH_WITHDRAWAL', playerId: ids.alice, requestedCents: 45 });
     await dev.commitFull();
-    return { before, cr04, tooEarly, stillShort, matched, after: await dev.image() };
+    return { before, cr04, tooEarly, stillShort, matched, after: await dev.image(), auto: await dev.autoActions() };
   });
+  expect(result.auto).toEqual(['CASH_WITHDRAWAL_COMMITTED']);
   expect(result.cr04).toEqual({ error: 'AUTHORITY_DENIED' });
   expect(result.tooEarly).toEqual({ error: 'VALIDATION_FAILED' });
   expect(result.stillShort.ledgerEntries).toEqual(result.before.ledgerEntries);
@@ -141,10 +143,11 @@ test('G04 chip exchange is value neutral, and incomplete or wrong-color control 
     const inventoryId = await dev.inventory(ids.session, 198, 101);
     const incomplete = await dev.execute(await dev.prepare({ type: 'CHIP_COUNT_RECORD', inventoryId, observationId: crypto.randomUUID(), reason: null,
       counts: [{ colorId: ids.red, available: 102, inGame: 198, disabled: 0, missing: 0 }] }));
-    return { bad, before, after: await dev.image(), incomplete };
+    return { bad, before, after: await dev.image(), incomplete, auto: await dev.autoActions() };
   });
   expect(result.bad).toEqual({ error: 'VALIDATION_FAILED' });
   expect(result.incomplete).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.auto.filter((action) => action === 'CHIP_EXCHANGE_COMMITTED')).toHaveLength(1);
   expect(result.after.ledgerEntries).toEqual(result.before.ledgerEntries);
   expect(result.after.chipMovements).toHaveLength(8);
 });
@@ -271,8 +274,9 @@ test('G08 removes and reselects an unfunded participant and cancels while retain
     const reselected = await dev.image();
     await dev.cashControl('MANUAL', 2100, ids.session);
     await dev.doCommand({ type: 'GAME_CANCELLATION', sessionId: ids.session, returnedChips: [], refundChoices: [], reason: 'Przerwano przygotowanie' });
-    return { original, reselected, before, after: await dev.image() };
+    return { original, reselected, before, after: await dev.image(), auto: await dev.autoActions() };
   });
+  expect(result.auto).toEqual([]);
   expect(result.reselected.gameParticipants).toContainEqual(expect.objectContaining({ ...result.original, status: 'SELECTED' }));
   expect(result.after.games).toEqual([]);
   expect(result.after.gameParticipants).toEqual([]);
@@ -532,8 +536,13 @@ test('G08 physical REFUND and KEEP close two sources in distinct transactions wi
     const intent = await dev.active();
     await dev.commitFull();
     const retry = await dev.execute(await dev.prepare(payload));
-    return { before, after: await dev.image(), intent, retry };
+    const after = await dev.image();
+    const deferred = await dev.autoActions();
+    await dev.cashControl('MANUAL', 2100);
+    return { before, after, intent, retry, deferred, auto: await dev.autoActions() };
   });
+  expect(result.deferred).toEqual([]);
+  expect(result.auto.filter((action) => action === 'SESSION_CANCELLED')).toHaveLength(1);
   expect(result.after.games).toEqual([]);
   expect(result.retry).toEqual({ error: 'AUTHORITY_DENIED' });
   expect(result.after.operationIntents).toContainEqual(expect.objectContaining({ id: result.intent.id, status: 'COMMITTED',

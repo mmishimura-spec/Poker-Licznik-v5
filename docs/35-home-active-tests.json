@@ -1,4 +1,26 @@
 {
+  "dec590Acceptance": {
+    "decision": "DEC-590",
+    "precedence": "Nadpisuje historyczne oczekiwania wskazanych scenariuszy. Próby dotyczące wyłącznie dedykowanego TRANSFER są historyczne.",
+    "scenarios": {
+      "S17": "Zachowaj jedną zweryfikowaną kopię zewnętrzną. Obowiązek po rozliczeniu trwa do readback. Zachowaj istniejące zasady korekty i migracji.",
+      "S22": "STANDARD Restore na innej instalacji z nową generacją. Używanie tylko jednej aktywnej instalacji jest odpowiedzialnością operatora.",
+      "S23": "Przerwany STANDARD Restore na nowej instalacji. Brak podwójnego MAIN i brak finansów przed FINAL oraz kontrolami.",
+      "S24": "Po utracie źródła import EMERGENCY z weryfikacją EXTERNAL i zachowaniem blokady zgodnie z DEC-574.",
+      "S25": "Nieuzgodnione zobowiązania blokują aktywację. Brak rekonstrukcji i fikcyjnych zapisów.",
+      "S28": "Przerwij zapis, weryfikację lub staging bez usuwania poprawnych kopii i danych. Wznów RESTORE pod właściwym CAS."
+    }
+  },
+  "dec585Acceptance": {
+    "decisions": ["DEC-585", "DEC-586", "DEC-587"],
+    "scenarios": {
+      "S15": "Zachowaj dwie operacyjne i dopuszczaj nadmiar do czasu sprawdzenia zachowywanych kopii. Wznów cleanup na podstawie rzeczywistych plików.",
+      "S16": "Chroń jedną końcową ostatniej rozliczonej gry. Podmień ją wyłącznie po zapisaniu i odczycie następnej chronionej kopii.",
+      "S17": "Po zweryfikowaniu nowego zewnętrznego pliku zachowaj jeden. EXPORTED nie spełnia obowiązku DEC-565.",
+      "S18": "Ustal aktualną dostępność po awarii WRITE, VERIFY lub CLEANUP i zachowaj historyczne VERIFIED.",
+      "S28": "Uwzględnij koszty zapisu przejściowego i księgowania technicznego poza rezerwą recovery."
+    }
+  },
   "status": "APPROVED",
   "count": 589,
   "mappingComplete": false,

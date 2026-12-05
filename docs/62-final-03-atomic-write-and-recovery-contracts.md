@@ -1,5 +1,8 @@
 # 62 — FINAL-03-CLOSE: warunkowe zapisy, receipt, recovery, kontrole
 
+**Aktywna delta DEC-585–587.** BACKUP_RECORD zachowuje dotychczasowe dowody GENERATED, EXPORTED, VERIFIED i FAILED. CLEANUP OPFS w retencji 2+1+1 działa według [30 §4](30-home-backup-and-restore.md#4-retencja-i-pojemność) i nie wymaga atomowego pokwitowania ROTATED. Schemat i historia dawnej akcji pozostają zachowane.
+
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza 90d7774db572455f527298964525a884a949bbad; DEC-525–550 APPROVED. Dokumentacja, nie implementacja. Normatywne ścieżki dla istniejących 56 poleceń; 60/61 pozostają źródłem ścisłych typów z deltami poniżej, 63 dotyczy procesów technicznych. Nie zmieniać funkcjonalności. U,N,P,M,S,H,K,T,UTC wg 60. G1 BLOCKED.
 

@@ -2,7 +2,7 @@
 
 **Aktualny stan: G1 READY, implementacja autoryzowana 2026-12-04.** [Plan](84-implementation-start.md).
 
-**Stan G1-FINAL-CLOSE:** DEC-001–574, 19 tabel, 55 poleceń, 85 akcji w 24 typach i 30 nadrzędnych scenariuszy. 589 ID i 25 wariantów to dotychczasowy katalog źródłowy. Aktywne są [backup 3+1+2](30-home-backup-and-restore.md), [G1/G2](37-home-implementation-readiness.md) i [rekomendacja G1](83-g1-final-close.md). R1.4E PAUSED.
+**Stan G1-FINAL-CLOSE:** DEC-001–574, 19 tabel, 55 poleceń, 85 akcji w 24 typach i 30 nadrzędnych scenariuszy. 589 ID i 25 wariantów to dotychczasowy katalog źródłowy. Aktywne są [backup 2+1+1](30-home-backup-and-restore.md), [G1/G2](37-home-implementation-readiness.md) i [rekomendacja G1](83-g1-final-close.md). R1.4E PAUSED.
 Historyczny stan: DEC-001–552 (552 wpisów w rejestrze, w tym historyczne statusy); 596 aktywnych ID, 28 obowiązkowych wariantów, 9 wycofanych, 621 historycznych. G1 BLOCKED. Bez implementacji.
 
 ## Hierarchia normatywna

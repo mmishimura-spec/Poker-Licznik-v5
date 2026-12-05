@@ -1,15 +1,22 @@
+import { activateImported } from '../backup/activation';
+import type { TransitionOptions } from '../backup/activation';
+import { importSnapshot } from '../backup/importer';
+import type { ImportOptions } from '../backup/importer';
+import { backupCoordinator } from '../backup/coordinator';
 import { contractSchemas } from '../contracts';
 import type { CommandEnvelope, Uuid } from '../contracts';
+import { recoveryReserveBytes } from '../storage/internal/capacity-budget';
 import { rootToken } from '../storage/internal/guards';
 import type { RootToken } from '../storage/internal/guards';
 import { openStores, requireState } from '../storage/internal/schema';
 import type { Environment, Root, Stores } from '../storage/internal/schema';
 import { inspect, reserveInstallation } from '../storage/internal/transition';
 import { commandHash, createInternalWriter, takeLease } from '../storage/internal/writer';
+import { readRoot } from '../storage/internal/state';
 import type { WriteResult } from '../storage/internal/writer';
 import { estimateSpace, openingBalance } from './bootstrap';
 import { closureRules } from './closures';
-import { controlRules } from './controls';
+import { controlRules, recoveryControlRules } from './controls';
 import { operationRules } from './operations';
 import { recoveryStepPlanHash } from './physical';
 import type { PhysicalPlan } from './physical';
@@ -41,8 +48,8 @@ export function gameDispatcher(db: Stores) {
     // Staging and recovery have separate space budgets. The writer also checks the actual records against both.
     const mebibyte = 1024 ** 2;
     const result = await dispatch({ command: parsed, owner, expected, preflight: { status: 'PASS', context: expected,
-      commandHash: parsed.commandHash, availableStorageEstimateBytes, requiredBytes: 16 * mebibyte,
-      reservedStorageBytes: 16 * mebibyte, largestRecordBytes: 2 * mebibyte, estimatedBackupBytes: 256 * mebibyte } });
+      commandHash: parsed.commandHash, availableStorageEstimateBytes, requiredBytes: recoveryReserveBytes,
+      reservedStorageBytes: recoveryReserveBytes, largestRecordBytes: 2 * mebibyte, estimatedBackupBytes: 256 * mebibyte } });
     if (result.status !== 'COMMITTED' || !result.auditEventId) return result;
     const eventId = result.auditEventId;
     const prepared = await db.main.transaction('r', [db.main.getStore('metadata'), db.main.getStore('operationIntents'), db.main.getStore('auditEvents')], async () => {
@@ -68,21 +75,36 @@ export function gameDispatcher(db: Stores) {
 export async function openGame(environment: Environment) {
   const db = await openStores(environment);
   const send = gameDispatcher(db);
+  const backup = backupCoordinator(db);
+  const resumeAuto = (owner: Uuid) => backup.flushAuto(owner).then(
+    (completed) => ({ completed }),
+    (error: unknown) => ({ error: error instanceof Error && 'code' in error ? error.code : 'TRANSACTION_ABORTED' }),
+  );
   return {
     inspect: () => inspect(db),
+    backup,
+    activateImport: (command: unknown, options: TransitionOptions) => activateImported(db, command, options),
+    importBackup: (command: unknown, options: ImportOptions, build: Root['activeBuild']) => importSnapshot(db, command, options, build),
+    recoveryControl: (command: unknown, owner: Uuid, expected: RootToken) =>
+      createInternalWriter(db, recoveryControlRules, { requireWebLocks: true, recoveryControl: true })({ command, owner, expected }),
     reserveInstallation: (installationId: Uuid) => reserveInstallation(db, installationId),
     openingBalance: (command: unknown, build: Root['activeBuild']) => openingBalance(db, command, build),
     lease: async (owner: Uuid, durationMs: number) => {
       const { root } = await inspect(db);
       requireState(root, 'AUTHORITY_DENIED', 'Opening must finish before taking the writer lease');
-      return takeLease(db, rootToken(root), owner, durationMs);
+      await takeLease(db, rootToken(root), owner, durationMs, root.authorityStatus === 'RECOVERY_PENDING');
+      await resumeAuto(owner);
+      const current = await readRoot(db);
+      requireState(current?.lease?.ownerId === owner, 'AUTHORITY_DENIED', 'Lease changed during backup recovery');
+      return rootToken(current);
     },
     dispatch: async (input: unknown, owner: Uuid, expected: RootToken) => {
       const command = contractSchemas.CommandEnvelopeV1.parse(input);
       try {
         const raw = await send(command, owner, expected);
         const response = await commandResult(db, command, raw);
-        return { response, ...(raw.instruction && { instruction: raw.instruction }) };
+        const backupResult = raw.status === 'COMMITTED' && !raw.instruction ? await resumeAuto(owner) : undefined;
+        return { response, ...(raw.instruction && { instruction: raw.instruction }), ...(backupResult && { backup: backupResult }) };
       } catch (error) {
         return { response: await recoveryAfterWriteFailure(db, command, error) };
       }

@@ -1,5 +1,8 @@
 # 31 – Home Edition: transfer urządzeń (28B)
 
+**Archiwum.** DEC-590 zastępuje cały dedykowany TRANSFER i wycofywanie źródła przez STANDARD Restore. Aktywny kontrakt i zachowana blokada EMERGENCY są w [30 §5](30-home-backup-and-restore.md#5-wspólny-koordynator-importu). Poniższe kontrakty są historyczne.
+
+
 **DEC-560–561:** przed transferem aktualna kopia lokalna i zewnętrzna, następnie odrębny zamrożony plik stabilnego TRANSFER. Import wspólnym koordynatorem i odrębnymi bramami. Obowiązuje [77](77-arch-simplify-03.md).
 Status: DEC-462–473 zatwierdzone; nadrzędna specyfikacja transferu Home. Szczegóły magazynu i authorityEpoch do 28D/E. Bez implementacji.
 ## 1. Cel i ograniczenia
