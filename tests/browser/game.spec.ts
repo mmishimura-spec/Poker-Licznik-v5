@@ -957,7 +957,21 @@ test('R01–R03 multiple redemptions, reserve rebuy and settlement preserve cent
           { colorId: ids.blue, quantity: playerId === ids.alice ? 50 : 90 }],
       })) });
     await dev.commitFull();
-    return { before, withoutWrites, invalid, cancellation, eligible, after: await dev.image(), ids };
+    const after = await dev.image();
+    const baseRevisionId = (after.gameRevisions![0] as { id: string }).id;
+    await dev.cashControl('AFTER_GAME', 3300, ids.session);
+    await dev.doCommand({ type: 'CORRECTION_START', gameId: ids.game, baseRevisionId,
+      mode: 'METADATA_ONLY', reason: 'Skorygowano datę' });
+    const draft = ((await dev.image()).gameDrafts![0] as { payload: object }).payload;
+    const proposal = { gameDate: '2026-12-03', participants: [], funding: [] };
+    await dev.doCommand({ type: 'DRAFT_SAVE_CORRECTION', gameId: ids.game, draft: { ...draft, proposal } });
+    const correction = await dev.prepare({ type: 'CORRECTION', gameId: ids.game, baseRevisionId,
+      mode: 'METADATA_ONLY', reason: 'Skorygowano datę', proposal });
+    const corrected = await dev.execute(correction);
+    const replay = await dev.execute(correction);
+    const autoAfterCorrection = await dev.pendingRedemptionBackups();
+    return { before, withoutWrites, invalid, cancellation, eligible, after, ids, corrected, replay, autoAfterCorrection,
+      afterCorrection: await dev.image() };
   });
   expect(result.invalid).toEqual({ error: 'VALIDATION_FAILED' });
   expect(result.cancellation).toEqual({ error: 'VALIDATION_FAILED' });
@@ -974,6 +988,19 @@ test('R01–R03 multiple redemptions, reserve rebuy and settlement preserve cent
         participation: expect.objectContaining({ status: 'EXITED' }) }),
     ],
   } }]);
+  expect(result.corrected).toMatchObject({ status: 'COMMITTED' });
+  expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
+  const original = result.after.gameRevisions![0] as { id: string; snapshot: Record<string, unknown> };
+  expect(result.afterCorrection.gameRevisions).toHaveLength(2);
+  expect(result.afterCorrection.gameRevisions).toContainEqual(original);
+  expect(result.afterCorrection.gameRevisions).toContainEqual(expect.objectContaining({
+    previousRevisionId: original.id, snapshot: { ...original.snapshot, gameDate: '2026-12-03' },
+  }));
+  for (const table of ['ledgerTransactions', 'ledgerEntries', 'chipMovements', 'operationIntents', 'accounts', 'gameParticipants'] as const) {
+    expect(result.afterCorrection[table]).toEqual(result.after[table]);
+  }
+  expect(result.autoAfterCorrection.map(({ backupId, source }) => ({ backupId, source })))
+    .toEqual(result.eligible.map(({ backupId, source }) => ({ backupId, source })));
   const entries = result.after.ledgerEntries as { transactionId: string; accountId: string; signedAmountCents: number }[];
   const transactions = result.after.ledgerTransactions as {
     id: string; type: string; cashEffectType: string; businessRevision: number; playerId: string;

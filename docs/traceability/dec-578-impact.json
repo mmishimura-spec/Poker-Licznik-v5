@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "baseline": "39ace5338d05826a36fadf634addc35950bbfc8b",
   "decision": "DEC-578",
-  "status": "02C_DEV04_SCOPE_VALIDATED_R06B_OPEN",
+  "status": "02C_CLOSE_ACCEPTED_SIMPLIFY_03_AUTHORIZED",
   "classificationNote": "Klasyfikacja DEC-578–582 po R1–R4. Dowody przeglądu kontraktowego są odrębne od planowanych prób wykonawczych, otwartych GAP i odbioru G2.",
   "decisions": [
     {
@@ -35907,7 +35907,7 @@
     "remainingContractBlockers": 0,
     "gates": {
       "ci": "REQUIRED_SUCCESS_FOR_REVIEWED_HEAD",
-      "implementation": "AUTHORIZED_02C_ONLY",
+      "implementation": "AUTHORIZED_SIMPLIFY_03_ONLY",
       "g2": "NOT_EVALUATED"
     },
     "acceptanceCriteria": {
@@ -36037,6 +36037,29 @@
       "status": "ACCEPTED",
       "commit": "2e1e0f85aa4702cb4271d7946ea810861f8eceb4"
     },
-    "closeReport": "docs/dev/DEV-04-SIMPLIFY-02C-CLOSE-results.md"
+    "closeReport": "docs/dev/DEV-04-SIMPLIFY-02C-CLOSE-results.md",
+    "ownerAcceptanceClose": {
+      "status": "ACCEPTED",
+      "commit": "ba0777d10f862f9b4cd4790f74c6828decc524f6",
+      "criteria": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06A"
+      ],
+      "scope": "DEV-04",
+      "R06B": "OPEN_DEV-05"
+    }
+  },
+  "implementation03": {
+    "reviewBase": "ba0777d10f862f9b4cd4790f74c6828decc524f6",
+    "authorization": "SIMPLIFY-03_ONLY",
+    "report": "docs/dev/DEV-04-SIMPLIFY-03-results.md",
+    "handoff": {
+      "P08Restore": "OPEN_DEV-05",
+      "R06B": "OPEN_DEV-05"
+    }
   }
 }

@@ -1,9 +1,9 @@
 # AGENTS.md — obowiązujące instrukcje Codex
 Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty domeny. G1 READY; implementacja autoryzowana przez właściciela 2026-12-04. Obowiązuje docs/84-implementation-start.md i tasks/DEV-01.md. Nie rozwiązuj niejasności reguł biznesowych samodzielnie. Rejestruj GAP. Nie używaj historycznych specyfikacji sprzecznych z Home (30–35). Zachowaj historię decyzji i testów.
 
-## Aktywny etap DEV-04-SIMPLIFY-02C-CLOSE
+## Aktywny etap DEV-04-SIMPLIFY-03
 
-Właściciel zaakceptował R01–R05 dla `2e1e0f85aa4702cb4271d7946ea810861f8eceb4`. Aktualny zakres PR #5 obejmuje wyłącznie DEV-04-SIMPLIFY-02C-CLOSE według DEC-583 B. R06A należy do DEV-04, R06B pozostaje OPEN w DEV-05. SIMPLIFY-03 i DEV-05 wymagają odrębnej autoryzacji. G1 READY i G2 NOT EVALUATED.
+Właściciel odebrał DEV-04-SIMPLIFY-02C-CLOSE dla `ba0777d10f862f9b4cd4790f74c6828decc524f6`. R01–R05 i R06A są zaakceptowane w zakresie DEV-04. Aktualny zakres PR #5 obejmuje wyłącznie SIMPLIFY-03 według DEC-578–583. P08 w zakresie rzeczywistego restore i R06B pozostają OPEN w DEV-05. Rozpoczęcie DEV-05 wymaga osobnej autoryzacji. G1 READY i G2 NOT EVALUATED.
 
 ## Niezmienne zasady
 - Całkowite grosze, bezpieczna arytmetyka, podwójny zapis, niezmienna księga i korekty przez odwrócenie. DEC111/534: pełna zgodność wartości puli i każdego koloru względem zatwierdzonej ewidencji netto sesji, w tym zweryfikowanych ruchów recovery; zero tolerancji, brak bypass.
