@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "baseline": "39ace5338d05826a36fadf634addc35950bbfc8b",
   "decision": "DEC-578",
-  "status": "02B_ACCEPTED_02C_AUTHORIZED",
+  "status": "02C_DEV04_SCOPE_VALIDATED_R06B_OPEN",
   "classificationNote": "Klasyfikacja DEC-578–582 po R1–R4. Dowody przeglądu kontraktowego są odrębne od planowanych prób wykonawczych, otwartych GAP i odbioru G2.",
   "decisions": [
     {
@@ -5502,6 +5502,13 @@
         "R05",
         "R06"
       ]
+    },
+    {
+      "id": "DEC-583",
+      "impact": "KEEP",
+      "reason": "Wariant B. DEV-04 obejmuje R06A, czyli trwałe i idempotentne zlecenie AUTO po stabilnym commicie, z zachowaniem obowiązku po restarcie i awarii. DEV-05 obejmuje R06B, czyli zapis pliku, readback, potwierdzenie, awarie, rotację 3+1+2, ochronę kopii końcowej i rewalidację restore.",
+      "norm": "docs/91-dec-583-redemption-backup-responsibility.md",
+      "evidence": "docs/dev/DEV-04-SIMPLIFY-02C-CLOSE-results.md"
     }
   ],
   "requirements": [
@@ -35433,7 +35440,8 @@
     "DEC-579",
     "DEC-580",
     "DEC-581",
-    "DEC-582"
+    "DEC-582",
+    "DEC-583"
   ],
   "inventoryCounts": {
     "current": {
@@ -35622,7 +35630,39 @@
         "S28"
       ],
       "assertion": "AUTO raz, pojemność i rewalidacja restore; odtworzenie i rewalidacja statusu EXITED oraz referencji terminalnych AUTO po stabilnym commicie EXITED dokładnie raz. Restore rewaliduje audit/receipt i blokadę anulowania.",
-      "execution": "PLANNED"
+      "execution": "PLANNED",
+      "replacedBy": [
+        "R06A",
+        "R06B"
+      ]
+    },
+    "R06A": {
+      "scope": "DEV-04",
+      "execution": "EXECUTED",
+      "scenarioRefs": [
+        "S15",
+        "S19",
+        "S20",
+        "S26",
+        "S27",
+        "S28"
+      ],
+      "assertion": "Trwałe zlecenie AUTO i dowód po restarcie",
+      "evidence": "docs/dev/DEV-04-SIMPLIFY-02C-CLOSE-results.md"
+    },
+    "R06B": {
+      "scope": "DEV-05",
+      "execution": "OPEN",
+      "scenarioRefs": [
+        "S15",
+        "S19",
+        "S20",
+        "S26",
+        "S27",
+        "S28"
+      ],
+      "assertion": "Zapis pliku, readback, potwierdzenie, awarie, rotacja i restore",
+      "evidence": "tasks/DEV-05.md"
     }
   },
   "dataCompatibility": {
@@ -35986,11 +36026,17 @@
       "R03",
       "R04",
       "R05",
-      "R06"
+      "R06A",
+      "R06B"
     ],
-    "backupExecution": "OPERATIONAL_TRIGGER_IMPLEMENTED_FILE_WRITER_PENDING",
+    "backupExecution": "R06A_DEV_04_R06B_OPEN_DEV_05",
     "runtimeRestore": "DEV-05",
     "report": "docs/dev/DEV-04-SIMPLIFY-02C-results.md",
-    "status": "PARTIAL_FILE_BACKUP_EXECUTION_UNAVAILABLE"
+    "status": "DEV_04_SCOPE_VALIDATED",
+    "ownerAcceptanceR01R05": {
+      "status": "ACCEPTED",
+      "commit": "2e1e0f85aa4702cb4271d7946ea810861f8eceb4"
+    },
+    "closeReport": "docs/dev/DEV-04-SIMPLIFY-02C-CLOSE-results.md"
   }
 }

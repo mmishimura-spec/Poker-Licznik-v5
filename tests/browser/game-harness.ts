@@ -3,7 +3,7 @@ import type { CommandEnvelope, Uuid } from '../../app/contracts';
 import { allocationInput } from '../../app/game/allocation';
 import { GameContext, hashDomain, tables } from '../../app/game/context';
 import { gameDispatcher, openGame, RedemptionRequiresSettlement, signGameCommand } from '../../app/game';
-import { rootToken } from '../../app/storage/internal/guards';
+import { advance, rootToken } from '../../app/storage/internal/guards';
 import { openStores, StorageError, tableNames } from '../../app/storage/internal/schema';
 import type { Stores } from '../../app/storage/internal/schema';
 import { readRoot } from '../../app/storage/internal/state';
@@ -186,10 +186,51 @@ async function executePublic(input: Prepared) {
   finally { api.close(); }
 }
 
-async function pendingRedemptionBackups() {
+async function pendingRedemptionBackups(owner = ids.owner, expected?: ReturnType<typeof rootToken>) {
   const api = await openGame('TEST');
-  try { return await api.pendingRedemptionBackups(); }
+  try { return await api.pendingRedemptionBackups(owner, expected ?? rootToken(await current())); }
   finally { api.close(); }
+}
+
+// Synthetic acknowledgement records exercise discovery only. No file or readback is simulated.
+async function seedBackupOutcome(backupId: Uuid, mode: 'abort' | 'stale' | 'verified') {
+  const { main } = await opened();
+  const root = await current();
+  const stamp = new Date().toISOString();
+  const technicalRevision = root.technicalRevision - (mode === 'stale' ? 1 : 0);
+  const bytes = 1024;
+  const checksum = 'a'.repeat(64);
+  try {
+    await main.transaction('rw', [main.getStore('metadata'), main.getStore('backupHistory'), main.getStore('auditEvents')], async () => {
+      await main.getStore('backupHistory').put({
+        id: backupId, backupType: 'LOCAL', status: 'VERIFIED', verifiedAt: stamp, checksum,
+        fileSize: bytes, fileName: 'synthetic.json', protection: 'NONE', formatVersion: 1,
+        createdAt: stamp, exportedAt: null, errorCode: null, databaseId: root.databaseId,
+        sourceInstallationId: root.installationId, dataGenerationId: root.dataGenerationId,
+        businessRevision: root.businessRevision, recoveryRevision: root.recoveryRevision,
+        technicalRevision, schemaVersion: root.schemaVersion, environment: root.environment,
+      });
+      if (mode === 'abort') throw new DOMException('Injected interruption before acknowledgement', 'AbortError');
+      const markerId = randomId(), next = advance(root, 'T', Date.parse(stamp));
+      await main.getStore('auditEvents').add(contractSchemas.AuditEventV1.parse({
+        id: markerId, eventKey: markerId, eventSchemaVersion: 1, eventType: 'BACKUP_STATUS_CHANGED',
+        databaseId: root.databaseId, installationId: root.installationId, dataGenerationId: root.dataGenerationId,
+        authorityEpoch: root.authorityEpoch, businessRevision: next.businessRevision,
+        technicalRevision: next.technicalRevision, sequenceInCommit: 0, correlationId: markerId,
+        occurredAt: stamp, sessionId: null, playerId: null, operationIntentId: null, receipt: null,
+        payload: { action: 'BACKUP_VERIFIED', backupId, checksum },
+      }));
+      await main.getStore('metadata').put(next);
+    });
+  } catch (error) {
+    if (mode !== 'abort' || !(error instanceof Error) || error.name !== 'AbortError') throw error;
+    return 'aborted';
+  }
+  return 'seeded';
+}
+
+function currentToken() {
+  return current().then(rootToken);
 }
 
 // Test-only seed of a known recording error, preserving the original operator observation.
@@ -209,5 +250,5 @@ declare global {
 }
 const randomId = () => contractSchemas.U.parse(crypto.randomUUID());
 const api = { ids, randomId, setup, prepare, execute, doCommand, image, current, cashControl, inventory, allocation, active, preparation,
-  observation, planConfirmation, commitFull, start, settled, misbookWithdrawal, executePublic, pendingRedemptionBackups };
+  observation, planConfirmation, commitFull, start, settled, misbookWithdrawal, executePublic, pendingRedemptionBackups, seedBackupOutcome, currentToken };
 window.dev04 = api;

@@ -906,3 +906,8 @@ Szczegóły: docs/89-dec-581-participant-exit.md. W zakresie wyjścia i routingu
 
 DEC-582 — wariant B, APPROVED 2026-12-05. Dobrowolne zakończenie uczestnictwa bez żetonów po jawnej deklaracji operatora decyzji gracza i zerowego posiadania. Naturalna utrata żetonów nie kończy udziału. Przy minimum trzech aktywnych atomowy EXITED bez księgowania, ruchów i fizycznego intentu; przy dwóch routing do standardowego COUNTING_START/GAME_SETTLEMENT przed zmianą statusu. Trwały dowód, audyt, receipt, CAS, idempotencja, autoryzacja, Web Locks, fencing, ROOT/LOCAL. Zakaz ponownego dołączenia i dokupienia, zachowanie historii i wyniku. AUTO backup operacyjny po trwałym wyjściu, bez zmiany chronionej kopii; odmowa GAME_CANCELLATION po takim wyjściu. Wykorzystać planowane CHIP_REDEMPTION bez dodatkowych tabel, poleceń i akcji względem 19/56/86; bez fikcyjnego dodatniego zwrotu. Zachować DEC-578–581, pełne recovery, 735 historycznych dowodów, 30 scenariuszy, 17 regresji v4, bez nowych modeli formalnych. Kryteria R01–R06.
 Szczegóły: docs/90-dec-582-exit-without-chips.md. DEC-582 ma pierwszeństwo dla wyjścia bez żetonów i blokady anulowania; dodatni zwrot nadal dotyczy fizycznej gałęzi. Raport R1 pozostaje historyczny. Obecnie tylko tasks/DEV-04-SIMPLIFY-01-CLOSE-R1-FINAL.md; dalsze etapy po odbiorze właściciela.
+
+
+## DEC-583 B — granica obowiązków backupu
+
+DEC-583 — APPROVED 2026-12-05. Wariant B. DEV-04 obejmuje R06A, czyli trwałe i idempotentne zlecenie AUTO po stabilnym commicie, z zachowaniem obowiązku po restarcie i awarii. DEV-05 obejmuje R06B, czyli zapis pliku, readback, potwierdzenie, awarie, rotację 3+1+2, ochronę kopii końcowej i rewalidację restore. [Szczegóły](91-dec-583-redemption-backup-responsibility.md)

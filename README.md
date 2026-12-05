@@ -3,7 +3,7 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 
 ## Aktualny etap DEV-04
 
-Właściciel odebrał SIMPLIFY-02B dla `cbacb20dfd3ddc168c3b5bec1264fdaef3bbe3f9`. Autoryzowany zakres obejmuje wyłącznie DEC-580 B1, DEC-581 i DEC-582 B w SIMPLIFY-02C na PR #5. G1 READY, G2 NOT EVALUATED. [Raport 02B](docs/dev/DEV-04-SIMPLIFY-02B-results.md) · [Zadanie 02C](tasks/DEV-04-SIMPLIFY-02.md)
+Właściciel zaakceptował R01–R05 dla `2e1e0f85aa4702cb4271d7946ea810861f8eceb4`. Aktualny zakres PR #5 obejmuje wyłącznie DEV-04-SIMPLIFY-02C-CLOSE według DEC-583 B. R06A należy do DEV-04, R06B pozostaje OPEN w DEV-05. SIMPLIFY-03 i DEV-05 wymagają odrębnej autoryzacji. G1 READY i G2 NOT EVALUATED.
 
 ## Uruchomienie DEV-01
 
@@ -19,7 +19,7 @@ Wymagane są Node z `.node-version` oraz Python 3.12. Zainstaluj zależności pr
 - [RTM](docs/18-requirements-traceability-matrix.md)
 - [Luki](docs/traceability/gaps.json)
 
-582 wpisy w rejestrze decyzji, 19 tabel (DEC-518), 24 typy audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 3+1+2 w pełnym JSON NONE + SHA-256. Transfer używa jednego zamrożonego pliku. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
+583 wpisy w rejestrze decyzji, 19 tabel (DEC-518), 24 typy audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 3+1+2 w pełnym JSON NONE + SHA-256. Transfer używa jednego zamrożonego pliku. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
 
 
 **Historyczna DEC-553** szczegółowo opisana w [66](docs/66-final-04-approved-funding-reconstruction.md) została zastąpiona przez DEC-562. Obowiązuje zakaz nowego finansowania bez wcześniejszego trwałego intentu.

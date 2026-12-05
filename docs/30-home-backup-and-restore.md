@@ -1,5 +1,8 @@
 # 30 — Home Edition: kopia operacyjna i import
 
+DEC-583 B rozdziela odbiór AUTO na R06A (trwałe zlecenie w DEV-04) i R06B (wykonanie plikowe oraz restore w DEV-05). [Podział odpowiedzialności](91-dec-583-redemption-backup-responsibility.md)
+
+
 Obowiązują DEC-559–565 w zakresie utrzymanym przez DEC-572. Niniejsza tabela zawiera obowiązującą zmianę retencji i eksportu względem [ARCH-SIMPLIFY-03](77-arch-simplify-03.md). Poprzedni tekst z DEC-449–461 pozostaje pod `d24057c`. **FINAL-05 OPEN, G1 BLOCKED.**
 
 ## 1. Format i bezpieczeństwo

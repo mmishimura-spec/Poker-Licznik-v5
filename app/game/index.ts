@@ -87,7 +87,7 @@ export async function openGame(environment: Environment) {
         return { response: await recoveryAfterWriteFailure(db, command, error) };
       }
     },
-    pendingRedemptionBackups: () => pendingRedemptionBackups(db),
+    pendingRedemptionBackups: (owner: Uuid, expected: RootToken) => pendingRedemptionBackups(db, owner, expected),
     pendingRecovery: async () => {
       const { root } = await inspect(db);
       if (!root?.activeOperationIntentId) return null;

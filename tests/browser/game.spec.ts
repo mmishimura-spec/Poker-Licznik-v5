@@ -991,7 +991,7 @@ test('R01–R03 multiple redemptions, reserve rebuy and settlement preserve cent
     })).toEqual([{ mode: 'NONE', postings: [150, -150] }, { mode: 'NONE', postings: [1125, -1125] }, { mode: 'NONE', postings: [100, -100] }]);
 });
 
-test('R03/R05/R06 zero exit, refusal routing, abort and retained AUTO identity after reload', async ({ page }) => {
+test('R03/R05/R06A zero exit, refusal routing, abort and retained AUTO identity after reload', async ({ page }) => {
   const saved = await page.evaluate(async () => {
     const dev = window.dev04, { ids } = dev;
     await dev.setup(true);
@@ -1041,14 +1041,23 @@ test('R03/R05/R06 zero exit, refusal routing, abort and retained AUTO identity a
   expect(recovered.backup).toEqual(saved.backup);
   const final = await page.evaluate(async () => {
     const dev = window.dev04, { ids } = dev;
+    const controlId = dev.randomId();
+    await dev.doCommand({ type: 'CASH_CONTROL_START', controlId, sessionId: ids.session, trigger: 'MANUAL' });
+    const deferred = await dev.pendingRedemptionBackups();
+    await dev.doCommand({ type: 'CASH_COUNT_RECORD', controlId, observationId: dev.randomId(),
+      count: { kind: 'TOTAL', totalCents: 3300 }, reason: null });
+    const resumed = await dev.pendingRedemptionBackups();
     const members = (await dev.image()).gameParticipants as { id: string; status: string }[];
     await dev.doCommand({ type: 'COUNTING_START', sessionId: ids.session });
     await dev.inventory(ids.session, 300, 150);
     await dev.doCommand({ type: 'GAME_SETTLEMENT', sessionId: ids.session, counts: members.filter((row) => row.status === 'SELECTED')
       .map((row) => ({ participantId: row.id, counts: [{ colorId: ids.red, quantity: 150 }, { colorId: ids.blue, quantity: 75 }] })) });
     await dev.commitFull();
-    return { image: await dev.image(), exited: ids.carol };
+    return { image: await dev.image(), exited: ids.carol, deferred, resumed };
   });
+  expect(final.deferred).toEqual([]);
+  expect(final.resumed).toMatchObject([{ backupId: saved.request.command.commandId, source: saved.backup[0]!.source }]);
+  expect(final.resumed[0]!.capture.technicalRevision).toBeGreaterThan(saved.backup[0]!.capture.technicalRevision);
   expect(final.image.gameRevisions).toMatchObject([{ snapshot: { redemptions: [], participants: expect.arrayContaining([
     expect.objectContaining({ playerId: final.exited, finalValueCents: 0, netResultCents: -1000, redemptionCount: 0,
       participation: expect.objectContaining({ status: 'EXITED',
@@ -1056,40 +1065,58 @@ test('R03/R05/R06 zero exit, refusal routing, abort and retained AUTO identity a
   ]) } }]);
 });
 
-test('R04 compensated redemption has no terminal fact and partial FULL keeps the participant active', async ({ page }) => {
-  const result = await page.evaluate(async () => {
-    const dev = window.dev04, { ids } = dev;
-    await dev.setup(true);
-    await dev.start(ids.game, ids.session, 3100, true);
-    const command = { type: 'CHIP_REDEMPTION', sessionId: ids.session, playerId: ids.alice,
-      playerConsentConfirmed: true, returnMode: 'FULL', returnedChips: [{ colorId: ids.red, quantity: 20 }] };
-    const before = await dev.image();
-    const partial = async () => {
-      await dev.doCommand(command);
-      const intent = await dev.active();
-      const observed = dev.observation(intent.plan, 'PARTIAL');
-      observed.chipMovements![0]!.quantity = 10;
-      await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: observed });
-      return { intent, selected: [{ scope: { kind: 'ORIGINAL', intentId: intent.id }, observationId: observed.observationId }] };
-    };
-    const first = await partial();
-    const stepId = dev.randomId();
-    const prepared = await dev.doCommand({ type: 'RECOVERY_STEP_PREPARE', intentId: first.intent.id, stepId,
-      action: 'REVERSE_PHYSICAL', reason: 'Oddano rzeczywiście zwrócone żetony' });
-    if (!('instruction' in prepared) || !prepared.instruction) throw new Error('Missing compensation step');
-    const observation = dev.planConfirmation(prepared.instruction.planHash);
-    await dev.doCommand({ type: 'RECOVERY_STEP_CONFIRM', intentId: first.intent.id, stepId, observation });
-    await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: first.intent.id, action: 'CANCEL_NO_NET_EFFECT',
-      selectedObservations: [...first.selected, { scope: { kind: 'STEP', intentId: first.intent.id, stepId }, observationId: observation.observationId }],
-      reason: 'Pełna kompensacja' });
-    const compensated = await dev.image();
-    const noBackups = await dev.pendingRedemptionBackups();
-    const second = await partial();
-    const unstable = await dev.pendingRedemptionBackups();
-    await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: second.intent.id, action: 'COMMIT_PARTIAL',
-      selectedObservations: second.selected, reason: 'Rozliczono obserwowane ilości' });
-    return { before, compensated, noBackups, unstable, final: await dev.image(), backups: await dev.pendingRedemptionBackups() };
-  });
+test('R04/R06A compensation and partial redemption preserve the AUTO obligation after process restart', async ({ page }, testInfo) => {
+  expect(page.url()).toBe(route);
+  const target = testInfo.outputPath('redemption-profile');
+  const options = process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {};
+  const initial = await chromium.launchPersistentContext(target, options);
+  const result = await (async () => {
+    try {
+      const current = await initial.newPage();
+      await current.goto(route);
+      await current.waitForFunction(() => Boolean(window.dev04));
+      return await current.evaluate(async () => {
+        const dev = window.dev04, { ids } = dev;
+        await dev.setup(true);
+        await dev.start(ids.game, ids.session, 3100, true);
+        const command = { type: 'CHIP_REDEMPTION', sessionId: ids.session, playerId: ids.alice,
+          playerConsentConfirmed: true, returnMode: 'FULL', returnedChips: [{ colorId: ids.red, quantity: 20 }] };
+        const before = await dev.image();
+        const partial = async () => {
+          await dev.doCommand(command);
+          const intent = await dev.active();
+          const observed = dev.observation(intent.plan, 'PARTIAL');
+          observed.chipMovements![0]!.quantity = 10;
+          await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: observed });
+          return { intent, selected: [{ scope: { kind: 'ORIGINAL', intentId: intent.id }, observationId: observed.observationId }] };
+        };
+        const first = await partial();
+        const stepId = dev.randomId();
+        const prepared = await dev.doCommand({ type: 'RECOVERY_STEP_PREPARE', intentId: first.intent.id, stepId,
+          action: 'REVERSE_PHYSICAL', reason: 'Oddano rzeczywiście zwrócone żetony' });
+        if (!('instruction' in prepared) || !prepared.instruction) throw new Error('Missing compensation step');
+        const observation = dev.planConfirmation(prepared.instruction.planHash);
+        await dev.doCommand({ type: 'RECOVERY_STEP_CONFIRM', intentId: first.intent.id, stepId, observation });
+        await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: first.intent.id, action: 'CANCEL_NO_NET_EFFECT',
+          selectedObservations: [...first.selected, { scope: { kind: 'STEP', intentId: first.intent.id, stepId }, observationId: observation.observationId }],
+          reason: 'Pełna kompensacja' });
+        const compensated = await dev.image();
+        const noBackups = await dev.pendingRedemptionBackups();
+        const second = await partial();
+        const unstable = await dev.pendingRedemptionBackups();
+        const terminal = await dev.prepare({ type: 'RECOVERY_RESOLVE', intentId: second.intent.id, action: 'COMMIT_PARTIAL',
+          selectedObservations: second.selected, reason: 'Rozliczono obserwowane ilości' });
+        const committed = await dev.execute(terminal);
+        const final = await dev.image();
+        const [backup] = await dev.pendingRedemptionBackups();
+        if (!backup) throw new Error('Missing AUTO obligation');
+        const interrupted = await dev.seedBackupOutcome(backup.backupId, 'abort');
+        const afterFailure = await dev.image();
+        const afterFailureBackups = await dev.pendingRedemptionBackups();
+        return { before, compensated, noBackups, unstable, final, backup, committed, terminal, interrupted, afterFailure, afterFailureBackups };
+      });
+    } finally { await initial.close(); }
+  })();
   expect(result.compensated.ledgerEntries).toEqual(result.before.ledgerEntries);
   expect(result.compensated.chipMovements).toEqual(result.before.chipMovements);
   expect(result.noBackups).toEqual([]);
@@ -1097,5 +1124,45 @@ test('R04 compensated redemption has no terminal fact and partial FULL keeps the
   expect(result.final.gameParticipants).toEqual(result.before.gameParticipants);
   expect(result.final.operationIntents).toContainEqual(expect.objectContaining({ status: 'RESOLVED_PARTIAL',
     terminalRedemption: expect.objectContaining({ returnMode: 'FULL', participationEnded: false, amountCents: 50 }) }));
-  expect(result.backups).toHaveLength(1);
+  expect(result.committed).toMatchObject({ status: 'COMMITTED' });
+  expect(result.interrupted).toBe('aborted');
+  expect(result.afterFailure).toEqual(result.final);
+  expect(result.afterFailureBackups).toEqual([result.backup]);
+  const restarted = await chromium.launchPersistentContext(target, options);
+  try {
+    const current = await restarted.newPage();
+    await current.goto(route);
+    await current.waitForFunction(() => Boolean(window.dev04));
+    const replay = await current.evaluate(async ({ terminal, backup }) => {
+      const dev = window.dev04;
+      const original = await dev.pendingRedemptionBackups();
+      const reply = await dev.executePublic(terminal);
+      const afterRetry = await dev.image();
+      const readFailure = async (owner: Parameters<typeof dev.pendingRedemptionBackups>[0], token: typeof backup.capture) => {
+        try { await dev.pendingRedemptionBackups(owner, token); return null; }
+        catch (error) { return error instanceof Error && 'code' in error ? error.code : String(error); }
+      };
+      const token = await dev.currentToken();
+      const unauthorized = await readFailure(dev.randomId(), token);
+      const staleGeneration = await readFailure(dev.ids.owner, { ...token, dataGenerationId: dev.randomId() });
+      const staleFence = await readFailure(dev.ids.owner, { ...token, fencingToken: token.fencingToken - 1 });
+      await dev.seedBackupOutcome(backup.backupId, 'stale');
+      const staleAck = await dev.pendingRedemptionBackups();
+      await dev.seedBackupOutcome(backup.backupId, 'verified');
+      return { original, reply, afterRetry, unauthorized, staleGeneration, staleFence, staleAck,
+        completed: await dev.pendingRedemptionBackups(), afterAck: await dev.image() };
+    }, { terminal: result.terminal, backup: result.backup });
+    expect(replay.original).toEqual([result.backup]);
+    expect(replay.reply).toMatchObject({ response: { status: 'ALREADY_COMMITTED' } });
+    expect(replay.reply).not.toHaveProperty('instruction');
+    expect(replay.afterRetry).toEqual(result.final);
+    expect(replay.unauthorized).toBe('AUTHORITY_DENIED');
+    expect(replay.staleGeneration).toBe('REVISION_CONFLICT');
+    expect(replay.staleFence).toBe('REVISION_CONFLICT');
+    expect(replay.staleAck).toMatchObject([{ backupId: result.backup.backupId, source: result.backup.source }]);
+    expect(replay.completed).toEqual([]);
+    for (const table of ['ledgerTransactions', 'ledgerEntries', 'chipMovements', 'operationIntents'] as const) {
+      expect(replay.afterAck[table]).toEqual(result.final[table]);
+    }
+  } finally { await restarted.close(); }
 });

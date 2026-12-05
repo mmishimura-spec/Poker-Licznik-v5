@@ -1,6 +1,6 @@
 # DEV-04-SIMPLIFY-02C — DEC-580 B1, DEC-581 i DEC-582 B
 
-Baza zaakceptowana przez właściciela to `cbacb20dfd3ddc168c3b5bec1264fdaef3bbe3f9`. Commit implementacji to `b8243d6b930aac87b163cdda0987ad75a40ed9a3`. Wynik całości **PARTIAL** z powodu nieweryfikowalnego wykonania kopii plikowej w R06. [PR #5](https://github.com/mmishimura-spec/Poker-Licznik-v5/pull/5) · [Macierz wpływu](../traceability/dec-578-impact.json)
+Baza zaakceptowana przez właściciela to `cbacb20dfd3ddc168c3b5bec1264fdaef3bbe3f9`. Commit implementacji to `b8243d6b930aac87b163cdda0987ad75a40ed9a3`. Pierwotna ocena wykonania kopii plikowej była PARTIAL. Odbiór po DEC-583 B rozdziela ją na R06A w DEV-04 oraz R06B OPEN w DEV-05. Właściciel zaakceptował R01–R05 dla `2e1e0f85aa4702cb4271d7946ea810861f8eceb4`. [Wynik R06A](DEV-04-SIMPLIFY-02C-CLOSE-results.md). [PR #5](https://github.com/mmishimura-spec/Poker-Licznik-v5/pull/5) · [Macierz wpływu](../traceability/dec-578-impact.json)
 
 ## Implementacja
 
@@ -19,7 +19,8 @@ Baza zaakceptowana przez właściciela to `cbacb20dfd3ddc168c3b5bec1264fdaef3bbe
 | R03 | Odmowa anulowania po dodatnim terminalnym skutku i po zerowym wyjściu. Routing przy dwóch i ostatnich żetonach bez zapisu. Migawki zachowują oba warianty dowodu EXITED, a istniejąca korekta metadanych zachowuje finansową treść migawki. |
 | R04 | Odwrócenie rzeczywistego skutku nie tworzy zapisu księgi ani zlecenia AUTO. Terminalizacja częściowego FULL rozlicza 50 gr i pozostawia uczestnika aktywnego. Regresja G05/G06 zachowuje NONE, UNKNOWN, skutki częściowe i rozliczenia wieloetapowe. |
 | R05 | Obcy uczestnik i kolor odmawiają. Unknown quota i abort nie zmieniają 19 tabel. Równoczesne ponowienie i replay po reload zwracają jeden trwały receipt bez instrukcji fizycznej. Istniejące G10 i T07–T12 obejmują Web Locks, CAS, fencing i restart. |
-| R06 | **PARTIAL.** Trwały klucz AUTO, stabilność, pojemność wejściowa oraz powtórny odczyt dowodu z IndexedDB objęte próbami. Faktyczny zapis plików, weryfikacja odczytu, rotacja, ochrona kopii końcowej oraz pełny restore i transfer pozostają bez dowodu runtime. |
+| R06A | Trwałość, autoryzacja, stabilność, idempotencja oraz odbiór po restarcie i abort. [Raport CLOSE](DEV-04-SIMPLIFY-02C-CLOSE-results.md) |
+| R06B | **OPEN** w DEV-05. Zapis pliku, readback, potwierdzenie, awarie, rotacja 3+1+2, ochrona kopii końcowej i restore. [Kryteria DEV-05](../../tasks/DEV-05.md) |
 
 ## Odtworzenie
 

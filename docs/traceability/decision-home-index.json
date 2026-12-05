@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 582,
+  "count": 583,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8160,6 +8160,29 @@
         "DEC-579",
         "DEC-580",
         "DEC-581"
+      ]
+    },
+    {
+      "decisionId": "DEC-583",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BACKUP",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/91-dec-583-redemption-backup-responsibility.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S15",
+        "S19",
+        "S20",
+        "S27",
+        "S28"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-580",
+        "DEC-581",
+        "DEC-582"
       ]
     }
   ]
