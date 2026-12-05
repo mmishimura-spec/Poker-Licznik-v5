@@ -1,3 +1,4 @@
+import { applyRestoreContracts } from './restore-contracts.mjs';
 import { extendRedemptionContracts } from './redemption-contracts.mjs';
 import { log } from 'node:console';
 import { pid } from 'node:process';
@@ -48,6 +49,7 @@ if ($schema !== 'https://json-schema.org/draft/2020-12/schema') {
 }
 
 await extendRedemptionContracts(definitions, $schema);
+applyRestoreContracts(definitions);
 
 const prefix = '#/$defs/';
 const keywords = new Set([

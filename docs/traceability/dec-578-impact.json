@@ -5551,6 +5551,13 @@
       "reason": "Metodologia zachowuje zakres kontraktów aplikacji, krytycznych asercji i pełnego recovery.",
       "norm": "docs/09-project-decisions.md#dec-589--redukcja-testów-i-zużycia-tokenów",
       "evidence": "AGENTS.md"
+    },
+    {
+      "id": "DEC-590",
+      "impact": "KEEP",
+      "reason": "Aktywna aplikacja używa RESTORE. Historyczne wyniki transferu pozostają w archiwum.",
+      "norm": "docs/09-project-decisions.md",
+      "evidence": "tasks/DEV-05.md"
     }
   ],
   "requirements": [

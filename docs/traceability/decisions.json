@@ -3986,6 +3986,12 @@
       "text": "Uzupełnia DEC-584 i DEC-588. Konsoliduj udowodnione duplikaty z zachowaniem dowodów, krytycznych gałęzi i niezależnych oracle. Orientacyjny cel redukcji to 30–35%, bez limitu. Uruchamiaj testy zmienianych i zależnych modułów oraz pełną regresję na końcu głównego pakietu i zgodnie z CI. Raporty do 200 słów, z wyjątkiem rzeczywistych blokerów. Zachowaj recovery, integralność finansową, ochronę danych i wszystkie wymagania G2.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
+    },
+    {
+      "id": "DEC-590",
+      "text": "Wycofać dedykowany TRANSFER i mechanizm wycofywania źródła. Standardowy RESTORE działa na obecnej i nowej instalacji. Jeden zaufany operator odpowiada za używanie tylko jednej aktywnej instalacji. Zachować recovery, walidację, kontrole fizyczne, integralność finansową, backup 2+1+1 i blokadę nieuzgodnionych zobowiązań również po utracie urządzenia. Zachować wspólne asercje i historyczne dowody. DEV-05E kończy się jednym raportem i CI według DEC-584, DEC-588 i DEC-589.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }

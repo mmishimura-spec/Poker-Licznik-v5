@@ -67,7 +67,7 @@ def check_catalog(matrix):
     final_ids = set(final_review["newDecisionIds"])
     historical_ids = {row["id"] for row in matrix["decisions"]}
     # These implementation decisions postdate the frozen G1 assessment and catalog.
-    implementation_ids = {"DEC-575", "DEC-576", "DEC-577", "DEC-578", "DEC-579", "DEC-580", "DEC-581", "DEC-582", "DEC-583", "DEC-584", "DEC-585", "DEC-586", "DEC-587", "DEC-588", "DEC-589"}
+    implementation_ids = {"DEC-575", "DEC-576", "DEC-577", "DEC-578", "DEC-579", "DEC-580", "DEC-581", "DEC-582", "DEC-583", "DEC-584", "DEC-585", "DEC-586", "DEC-587", "DEC-588", "DEC-589", "DEC-590"}
     approved_additions = final_ids | implementation_ids
     if (len(registry) != len(active_ids) or historical_ids & approved_additions or final_ids & implementation_ids
         or active_ids != historical_ids | approved_additions

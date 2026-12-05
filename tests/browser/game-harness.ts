@@ -33,7 +33,7 @@ async function setup(threePlayers = false) {
   const command = await signGameCommand({ commandId: id(11), commandHash: '0'.repeat(64), contractVersion: 1,
     idempotencyKey: 'bootstrap', expectedLocalRevision: reserve.revision, issuedAt: stamp, authority: {
       installationId: reserve.context.installationId, authorityStatus: 'UNASSIGNED', authorityEpoch: 0,
-      databaseId: null, dataGenerationId: null, environment: 'TEST', transferId: null,
+      databaseId: null, dataGenerationId: null, environment: 'TEST',
     }, revisions: { expectedBusinessRevision: null, expectedDraftId: null, expectedDraftRevision: null, expectedIntentRevision: null },
     payload: { type: 'OPENING_BALANCE', cash: { kind: 'TOTAL', totalCents: threePlayers ? 3100 : 2100 },
       players: [{ displayName: 'Alicja', playerId: ids.alice, reserveCents: 800 }, { displayName: 'Robert', playerId: ids.bob, reserveCents: 1300 },

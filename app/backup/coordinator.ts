@@ -16,7 +16,7 @@ import { cleanupLocal, coversSource, inspectLocalFiles } from './retention';
 import { encodeBackup, readBackup } from './format';
 import type { BackupType } from './format';
 
-type CopyType = Exclude<BackupType, 'TRANSFER'>;
+type CopyType = BackupType;
 type History = TableRecord<'backupHistory'>;
 type Stage = History['status'];
 type Request = { backupId: Uuid; commandId: Uuid; type: CopyType; owner: Uuid; expected: RootToken };

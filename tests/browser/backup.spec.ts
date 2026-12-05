@@ -34,7 +34,7 @@ test('DEV-05A saves and reopens a stable active game; EXPORTED has no readback p
   const { createHash } = await import('node:crypto');
   expect(result.envelope).toMatchObject({ format: 'POKER_LICZNIK_HOME_BACKUP', backupVersion: 1, protection: 'NONE' });
   expect(result.envelope.checksum).toBe(createHash('sha256').update(result.envelope.payload, 'utf8').digest('hex'));
-  expect(Object.keys(result.snapshot.data)).toHaveLength(19);
+  expect(Object.keys(result.snapshot.data)).toHaveLength(18);
   expect(result.snapshot.data.metadata[0]).not.toHaveProperty('lease');
   expect(result.snapshot.data.metadata[0]).not.toHaveProperty('writerFencingToken');
   expect(result.snapshot.data.games[0].status).toBe('IN_PROGRESS');

@@ -52,7 +52,7 @@ export interface Rule {
 
 export type InternalRules = Readonly<Partial<Record<CommandName, Rule>>>;
 const replaceable = new Set<TableName>(['players', 'accounts', 'games', 'gameParticipants', 'gameDrafts', 'settings', 'operationIntents',
-  'cashReconciliations', 'chipInventories', 'migrationHistory', 'backupHistory', 'deviceTransfers']);
+  'cashReconciliations', 'chipInventories', 'migrationHistory', 'backupHistory']);
 
 export async function commandHash(request: CommandEnvelope): Promise<string> {
   const { type, ...payload } = request.payload;
@@ -313,7 +313,7 @@ export function createInternalWriter(db: Stores, rules: InternalRules, options?:
     return locked(db, options?.requireWebLocks === true, () => writeTransaction(async () => {
       const local = await readLocal(db);
       const names = new Set<TableName>(['metadata', 'auditEvents', 'games', 'gameDrafts', 'operationIntents',
-        'migrationHistory', 'deviceTransfers', ...rule.tables]);
+        'migrationHistory', ...rule.tables]);
       const financial = rule.tables.some((name) => financialWrites.has(name));
       if (financial) for (const name of financialReads) names.add(name);
       if (request.revisions.expectedDraftId) names.add('gameDrafts');

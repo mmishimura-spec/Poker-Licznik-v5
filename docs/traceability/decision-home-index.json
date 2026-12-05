@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 589,
+  "count": 590,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8332,6 +8332,33 @@
       "affectedDecisionsInScope": [
         "DEC-584",
         "DEC-588"
+      ]
+    },
+    {
+      "decisionId": "DEC-590",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/30-home-backup-and-restore.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-561",
+        "DEC-574",
+        "DEC-584",
+        "DEC-588",
+        "DEC-589"
       ]
     }
   ]

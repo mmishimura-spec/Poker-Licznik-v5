@@ -1,5 +1,3 @@
-import type { TransferProof } from '../backup/transfer';
-import { exportRetired, transferSource } from '../backup/transfer';
 import { activateImported } from '../backup/activation';
 import type { TransitionOptions } from '../backup/activation';
 import { importSnapshot } from '../backup/importer';
@@ -18,7 +16,7 @@ import { readRoot } from '../storage/internal/state';
 import type { WriteResult } from '../storage/internal/writer';
 import { estimateSpace, openingBalance } from './bootstrap';
 import { closureRules } from './closures';
-import { controlRules, recoveryControlRules, transferControlRules } from './controls';
+import { controlRules, recoveryControlRules } from './controls';
 import { operationRules } from './operations';
 import { recoveryStepPlanHash } from './physical';
 import type { PhysicalPlan } from './physical';
@@ -85,13 +83,8 @@ export async function openGame(environment: Environment) {
   return {
     inspect: () => inspect(db),
     backup,
-    transferSource: (command: unknown, options: TransitionOptions, copies?: TransferProof) =>
-      transferSource(db, command, options, copies),
-    exportRetired: (transferId: Uuid, target: FileSystemFileHandle) => exportRetired(db, transferId, target),
     activateImport: (command: unknown, options: TransitionOptions) => activateImported(db, command, options),
     importBackup: (command: unknown, options: ImportOptions, build: Root['activeBuild']) => importSnapshot(db, command, options, build),
-    transferControl: (command: unknown, owner: Uuid, expected: RootToken) =>
-      createInternalWriter(db, transferControlRules, { requireWebLocks: true })({ command, owner, expected }),
     recoveryControl: (command: unknown, owner: Uuid, expected: RootToken) =>
       createInternalWriter(db, recoveryControlRules, { requireWebLocks: true, recoveryControl: true })({ command, owner, expected }),
     reserveInstallation: (installationId: Uuid) => reserveInstallation(db, installationId),

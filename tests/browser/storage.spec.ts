@@ -13,7 +13,7 @@ test.beforeEach(({ page }) => ready(page));
 
 test('T01 real Dexie stores, unique indexes and sparse audit keys', async ({ page }) => {
   const shape = await page.evaluate(() => window.dev02.layout());
-  expect(shape.main).toHaveLength(19);
+  expect(shape.main).toHaveLength(18);
   expect(shape.main).toContain('gameParticipants');
   expect(shape.local).toEqual(['installation']);
   expect(shape.indexes).toEqual(expect.arrayContaining([

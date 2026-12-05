@@ -82,4 +82,33 @@ samples["audit"]["CHIP_REDEMPTION_COMMITTED"] = {
     **old_event, "eventType": "FINANCIAL_OPERATION_COMMITTED", "payload": zero_event,
 }
 samples["auditVariants"]["CHIP_REDEMPTION_COMMITTED"] = [zero_event, positive_event]
-print(json.dumps(samples))
+# DEC-590 narrows only the application fixtures delivered to the generated validators.
+removed_fields = {"transferId", "lastTransferAt", "retiredTransferId", "retiredBackupId", "retiredChecksum"}
+
+
+def restore_fixture(value):
+    if isinstance(value, list):
+        return [restore_fixture(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    updated = {key: restore_fixture(item) for key, item in value.items() if key not in removed_fields}
+    if value.get("action") == "EMERGENCY_TAKEOVER" or value.get("reason") == "EMERGENCY":
+        updated["restoreId"] = value["transferId"]
+    if value.get("eventType") == "DEVICE_TRANSFER_CHANGED":
+        updated["eventType"] = "RESTORE_STATUS_CHANGED"
+    return updated
+
+
+samples["records"].pop("deviceTransfers")
+for name in ("TRANSFER_BEGIN", "TRANSFER_CANCEL", "TRANSFER_RETIRE", "TRANSFER_ACTIVATE"):
+    samples["commands"].pop(name)
+    variants = samples["commandVariants"].pop(name)
+    if name == "TRANSFER_ACTIVATE":
+        samples["commands"]["RESTORE_ACTIVATE"] = dict(variants[0], type="RESTORE_ACTIVATE")
+samples["commandVariants"]["RESTORE"] = []
+for action in ("DEVICE_RETIRED", "TRANSFER_LOCKED", "TRANSFER_CANCELLED"):
+    samples["audit"].pop(action)
+    samples["auditVariants"].pop(action)
+for action in ("DEVICE_ACTIVATED", "RESTORE_COMPLETED"):
+    samples["auditVariants"][action] = []
+print(json.dumps(restore_fixture(samples)))

@@ -14,9 +14,8 @@ export interface TransitionOptions { owner: Uuid; expected: RootToken; localRevi
 export async function activateImported(db: Stores, input: unknown, { owner, expected, localRevision }: TransitionOptions) {
   const command = contractSchemas.CommandEnvelopeV1.parse(input);
   const { payload } = command;
-  requireState(payload.type === 'TRANSFER_ACTIVATE' && await commandHash(command) === command.commandHash,
+  requireState(payload.type === 'RESTORE_ACTIVATE' && await commandHash(command) === command.commandHash,
     'VALIDATION_FAILED', 'Invalid activation command');
-  requireState(payload.mode !== 'EMERGENCY', 'AUTHORITY_DENIED', 'DEC-574 requires evidence of individual obligations');
   const state = await inspect(db);
   const root = state.root;
   requireState(root && state.local, 'AUTHORITY_DENIED', 'Activation requires initialized ROOT/LOCAL');
@@ -33,10 +32,8 @@ export async function activateImported(db: Stores, input: unknown, { owner, expe
   const existing = state.binding;
   const from = existing?.from ?? authorityOf(root);
   const provenance = from.recoveryAuthorityBinding;
-  requireState(provenance && provenance.backupId === payload.backupId &&
-    (payload.mode === 'STANDARD' ? provenance.reason === 'RESTORE' && provenance.restoreId === payload.restoreId :
-      provenance.reason === 'PLANNED_TRANSFER' && provenance.transferId === payload.transferId),
-  'AUTHORITY_DENIED', 'Activation differs from imported provenance');
+  requireState(provenance?.reason === 'RESTORE' && provenance.restoreId === payload.restoreId &&
+    provenance.backupId === payload.backupId, 'AUTHORITY_DENIED', 'Incomplete financial provenance cannot activate');
   const now = Date.now(), stamp = new Date(now).toISOString();
   const binding: Binding = existing ?? contractSchemas.TransitionBinding.parse({
     transitionId: command.commandId, kind: 'ACTIVATE', commandId: command.commandId, commandKey: command.idempotencyKey,
@@ -52,12 +49,6 @@ export async function activateImported(db: Stores, input: unknown, { owner, expe
       checksum: provenance.checksum, newGenerationId: next.dataGenerationId, transitionId: binding.transitionId,
       transitionStage: main ? 'FINAL' : 'MAIN_COMMITTED' }, now, main);
   };
-  const transfer = payload.mode === 'TRANSFER' ? await db.main.getStore('deviceTransfers').get(payload.transferId) : undefined;
-  if (payload.mode === 'TRANSFER' && !existing) {
-    requireState(transfer?.status === 'RECOVERY_PENDING' && transfer.targetInstallationId === root.installationId &&
-      transfer.backupId === provenance.backupId && transfer.checksum === provenance.checksum,
-    'AUTHORITY_DENIED', 'Target does not own imported transfer');
-  }
   return advanceTransition(db, binding, command, expected, localRevision, {
     preflight: async (current) => {
       if (current.binding) return;
@@ -67,22 +58,18 @@ export async function activateImported(db: Stores, input: unknown, { owner, expe
         !live.safetyGates.cashCheckRequired && !live.safetyGates.chipInventoryRequired,
       'AUTHORITY_DENIED', 'Physical verification is incomplete');
       await requireCurrentControls(db, live, payload.cashReconciliationId, payload.chipInventoryId,
-        payload.mode === 'STANDARD' ? 'RESTORE' : 'TRANSFER');
+        'RESTORE');
     },
     main: (current) => {
       requireState(current, 'DATA_INVALID', 'Activation lost ROOT');
       const next = advance(contractSchemas.metadata.parse({ ...current, ...binding.to, activatedAt: stamp }), 'R', now);
-      return { root: next, event: result(next), ...(transfer && { transfer: {
-        ...transfer, status: 'ACTIVATED', activatedAt: stamp, updatedAt: stamp,
-        cashReconciliationId: payload.cashReconciliationId, chipInventoryId: payload.chipInventoryId,
-      } }) };
+      return { root: next, event: result(next) };
     },
     final: result,
-    ...(transfer && { finalizeTransferId: transfer.id }),
   }, now);
 }
 
-export async function requireCurrentControls(db: Stores, root: Root, cashId: Uuid, inventoryId: Uuid, trigger: 'RESTORE' | 'TRANSFER') {
+export async function requireCurrentControls(db: Stores, root: Root, cashId: Uuid, inventoryId: Uuid, trigger: 'RESTORE') {
   const [cash, chips] = await Promise.all([db.main.getStore('cashReconciliations').get(cashId),
     db.main.getStore('chipInventories').get(inventoryId)]);
   const game = root.activeGameId ? await db.main.getStore('games').get(root.activeGameId) : undefined;

@@ -52,7 +52,7 @@ async function checkSnapshot(snapshot: Snapshot, environment: Environment, backu
   'DATA_INVALID', 'Backup header and ROOT disagree');
   requireState(!root.transition && !root.pendingMigrationId && !root.appProcess && !root.activeOperationIntentId &&
     !root.safetyGates.locks.length && !root.safetyGates.cashCheckRequired && !root.safetyGates.chipInventoryRequired &&
-    root.authorityStatus === (backupType === 'TRANSFER' ? 'TRANSFER_PENDING' : 'ACTIVE') &&
+    root.authorityStatus === 'ACTIVE' &&
     data.operationIntents.every((intent) => intent.activeSlot === undefined && terminalIntents.has(intent.status)) &&
     [...data.cashReconciliations, ...data.chipInventories].every((row) =>
       row.dataGenerationId !== root.dataGenerationId || (row.status !== 'PENDING' && row.status !== 'MISMATCH')),

@@ -24,7 +24,6 @@ export const stores = {
   cashReconciliations: 'id, sessionId, status, trigger, businessRevision, createdAt',
   chipInventories: 'id, chipSetId, chipSetVersionId, sessionId, status, createdAt',
   backupHistory: 'id, backupType, status, businessRevision, createdAt, verifiedAt',
-  deviceTransfers: 'id, status, databaseId, backupId, createdAt',
 } satisfies Record<TableName, string>;
 
 export const tableNames = Object.keys(stores) as TableName[];

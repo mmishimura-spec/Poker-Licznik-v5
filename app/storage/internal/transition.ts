@@ -19,16 +19,12 @@ interface Snapshot {
   binding?: Binding;
 }
 const commandTypes = {
-  INITIALIZE: 'OPENING_BALANCE', RESTORE: 'RESTORE', TRANSFER_LOCK: 'TRANSFER_BEGIN',
-  RETIRE: 'TRANSFER_RETIRE', TRANSFER_CANCEL: 'TRANSFER_CANCEL', ACTIVATE: 'TRANSFER_ACTIVATE',
+  INITIALIZE: 'OPENING_BALANCE', RESTORE: 'RESTORE', ACTIVATE: 'RESTORE_ACTIVATE',
   EMERGENCY: 'EMERGENCY_TAKEOVER',
 } as const satisfies Record<Binding['kind'], CommandEnvelope['payload']['type']>;
 const actions = {
   INITIALIZE: ['OPENING_BALANCE_COMMITTED', 'DATABASE_INITIALIZED'],
   RESTORE: ['RESTORE_COMPLETED', 'RESTORE_COMPLETED'],
-  TRANSFER_LOCK: ['TRANSFER_LOCKED', 'TRANSFER_LOCKED'],
-  RETIRE: ['DEVICE_RETIRED', 'DEVICE_RETIRED'],
-  TRANSFER_CANCEL: ['TRANSFER_CANCELLED', 'TRANSFER_CANCELLED'],
   ACTIVATE: ['DEVICE_ACTIVATED', 'DEVICE_ACTIVATED'],
   EMERGENCY: ['EMERGENCY_TAKEOVER', 'EMERGENCY_TAKEOVER'],
 } as const satisfies Record<Binding['kind'], readonly [string, string]>;
@@ -106,10 +102,9 @@ function unassigned(installationId: Uuid, environment: Context['environment']): 
     recordVersion: 1, revision: 1,
     context: {
       authorityStatus: 'UNASSIGNED', authorityEpoch: 0, installationId, environment,
-      databaseId: null, dataGenerationId: null, transferId: null, recoveryAuthorityBinding: null,
+      databaseId: null, dataGenerationId: null, recoveryAuthorityBinding: null,
     },
     transition: null, lastCompletedTransitionId: null,
-    retiredTransferId: null, retiredBackupId: null, retiredChecksum: null,
   };
 }
 
@@ -153,11 +148,8 @@ function checkBinding(binding: Binding, state: Snapshot, existing: boolean) {
   const to = binding.to.authorityStatus;
   const pairs = {
     INITIALIZE: !existing && from === 'UNASSIGNED' && to === 'ACTIVE' && !source,
-    RESTORE: from !== 'RETIRED' && from !== 'TRANSFER_PENDING' && to === 'RECOVERY_PENDING' && source,
-    EMERGENCY: from !== 'TRANSFER_PENDING' && to === 'RECOVERY_PENDING' && source,
-    TRANSFER_LOCK: from === 'ACTIVE' && to === 'TRANSFER_PENDING' && !source,
-    RETIRE: from === 'TRANSFER_PENDING' && to === 'RETIRED' && source,
-    TRANSFER_CANCEL: from === 'TRANSFER_PENDING' && to === 'ACTIVE',
+    RESTORE: (from === 'ACTIVE' || from === 'UNASSIGNED') && to === 'RECOVERY_PENDING' && source,
+    EMERGENCY: (from === 'ACTIVE' || from === 'UNASSIGNED') && to === 'RECOVERY_PENDING' && source,
     ACTIVATE: from === 'RECOVERY_PENDING' && to === 'ACTIVE' && source &&
       binding.from.recoveryAuthorityBinding?.reason !== 'EMERGENCY',
   };
@@ -183,12 +175,10 @@ function checkBinding(binding: Binding, state: Snapshot, existing: boolean) {
 export interface TransitionAdapter {
   main: (current: Root | undefined, binding: Binding) => { root: Root; event: AuditEvent;
     openingRows?: readonly { table: Exclude<TableName, 'metadata'>; record: unknown }[];
-    replacement?: { [N in Exclude<TableName, 'metadata'>]: readonly unknown[] };
-    transfer?: ReturnType<typeof contractSchemas.deviceTransfers.parse> };
+    replacement?: { [N in Exclude<TableName, 'metadata'>]: readonly unknown[] } };
   // File and quota checks run outside IndexedDB, while still holding the MAIN/LOCAL Web Lock.
   preflight?: (state: Snapshot) => Promise<void>;
   final: (next: Root, main: AuditEvent) => AuditEvent;
-  finalizeTransferId?: Uuid;
 }
 
 function checkStageEvent(event: AuditEvent, root: Root, binding: Binding, main?: AuditEvent) {
@@ -283,7 +273,7 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
       }
 
       if (current.stage === 'LOCAL_PREPARED') {
-        const { root, event, openingRows, replacement, transfer } = adapter.main(current.root, binding);
+        const { root, event, openingRows, replacement } = adapter.main(current.root, binding);
         const installed = parseRecord('metadata', { ...root, lease: null, transition: { phase: 'MAIN_COMMITTED', binding } });
         const sameGeneration = current.root?.dataGenerationId === installed.dataGenerationId;
         requireState(same(authorityOf(installed), binding.to) &&
@@ -315,7 +305,6 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
             await store.bulkAdd(replacement[table].map((row) => parseRecord(table, row)));
           }
         }
-        if (transfer) await db.main.getStore('deviceTransfers').put(parseRecord('deviceTransfers', transfer));
         await db.main.getStore('metadata').put(installed);
         await db.main.getStore('auditEvents').add(audit);
         await checkRootReferences(db, installed);
@@ -329,14 +318,6 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
         const next = { ...advance(root, 'R', now), transition: null };
         const final = parseRecord('auditEvents', adapter.final(next, main));
         checkStageEvent(final, next, binding, main);
-        if (adapter.finalizeTransferId) {
-          requireState(binding.kind === 'ACTIVATE' || binding.kind === 'TRANSFER_CANCEL', 'AUTHORITY_DENIED', 'Unexpected transfer finalization');
-          const store = db.main.getStore('deviceTransfers');
-          const transfer = await store.get(adapter.finalizeTransferId);
-          requireState(transfer && transfer.status === (binding.kind === 'ACTIVATE' ? 'ACTIVATED' : 'CANCELLED'),
-            'DATA_INVALID', 'Transfer finalization evidence is missing');
-          await store.put({ ...transfer, completedAt: final.occurredAt, updatedAt: final.occurredAt });
-        }
         await db.main.getStore('metadata').put(next);
         await db.main.getStore('auditEvents').add(final);
         return { ...current, stage: 'FINAL' as const };
@@ -349,13 +330,9 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
       return 'LOCAL_PREPARED';
     }
     if (state.local && state.stage === 'MAIN_COMMITTED') {
-      const retired = binding.to.authorityStatus === 'RETIRED';
       await replaceLocal(db, local, {
         ...local, revision: nextRevision(local.revision), context: binding.to, transition: null,
         lastCompletedTransitionId: binding.transitionId,
-        retiredTransferId: retired ? binding.to.transferId : local.retiredTransferId,
-        retiredBackupId: retired ? binding.sourceBackupId : local.retiredBackupId,
-        retiredChecksum: retired ? binding.frozenChecksum : local.retiredChecksum,
       });
       return 'LOCAL_COMMITTED';
     }

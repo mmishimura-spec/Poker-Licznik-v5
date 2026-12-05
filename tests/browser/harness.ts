@@ -44,14 +44,13 @@ function activeContext(): Context {
   return {
     authorityStatus: 'ACTIVE', installationId: installation, databaseId: database,
     dataGenerationId: generation, authorityEpoch: 1, environment: 'TEST',
-    recoveryAuthorityBinding: null, transferId: null,
+    recoveryAuthorityBinding: null,
   };
 }
 
 function assignedLocal(context: Context): Installation {
   return {
     recordVersion: 1, revision: 1, context, transition: null, lastCompletedTransitionId: null,
-    retiredTransferId: null, retiredBackupId: null, retiredChecksum: null,
   };
 }
 
@@ -237,7 +236,7 @@ async function preparation(kind: 'INITIALIZE' | 'RESTORE', number = 1) {
   const authority = {
     databaseId: from.databaseId, installationId: from.installationId,
     dataGenerationId: from.dataGenerationId, authorityEpoch: from.authorityEpoch, environment: from.environment,
-    ...(state.root ? { fencingToken: state.root.writerFencingToken } : { transferId: null, authorityStatus: 'UNASSIGNED' }),
+    ...(state.root ? { fencingToken: state.root.writerFencingToken } : { authorityStatus: 'UNASSIGNED' }),
   };
   const command = await signed({
     contractVersion: 1, commandId: fixtureId(900 + number), commandHash: hash, idempotencyKey: `transition-${number}`, issuedAt: stamp,

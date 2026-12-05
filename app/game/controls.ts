@@ -96,12 +96,12 @@ function inventoryRecord(context: GameContext, id: Uuid) {
   return row;
 }
 
-function buildControls(authority?: 'RECOVERY' | 'TRANSFER'): InternalRules {
+function buildControls(authority = false): InternalRules {
   return {
   CASH_CONTROL_START: gameRule('R', standard('CASH_RECONCILIATION_STARTED'), (context) => {
     const command = commandSchemas.CASH_CONTROL_START.parse(context.request.payload);
-    verify(authority ? command.trigger === (authority === 'RECOVERY' && context.root.recoveryAuthorityBinding?.reason === 'RESTORE' ? 'RESTORE' : 'TRANSFER') :
-      command.trigger !== 'INITIALIZATION' && command.trigger !== 'RESTORE' && command.trigger !== 'TRANSFER',
+    verify(authority ? command.trigger === 'RESTORE' :
+      command.trigger !== 'INITIALIZATION' && command.trigger !== 'RESTORE',
     'Authority controls require their owning service');
     verify(command.sessionId === null || command.sessionId === context.game?.sessionId, 'Wrong cash control session');
     if (command.trigger === 'BEFORE_GAME') {
@@ -183,8 +183,8 @@ function buildControls(authority?: 'RECOVERY' | 'TRANSFER'): InternalRules {
   }, { control: 'CASH', receiptActions: ['CASH_MISMATCH_RESOLVED'] }),
   CHIP_CONTROL_START: gameRule('R', standard('CHIP_INVENTORY_STARTED'), (context) => {
     const command = commandSchemas.CHIP_CONTROL_START.parse(context.request.payload);
-    verify(authority ? command.trigger === (authority === 'RECOVERY' && context.root.recoveryAuthorityBinding?.reason === 'RESTORE' ? 'RESTORE' : 'TRANSFER') :
-      command.trigger !== 'INITIALIZATION' && command.trigger !== 'RESTORE' && command.trigger !== 'TRANSFER', 'Authority-specific control');
+    verify(authority ? command.trigger === 'RESTORE' :
+      command.trigger !== 'INITIALIZATION' && command.trigger !== 'RESTORE', 'Authority-specific control');
     verify(command.sessionId === null || command.sessionId === context.game?.sessionId, 'Incorrect inventory scope');
     const set = command.sessionId ? context.gameSet() : context.activeSet();
     verify(set.id === command.versionId && !context.data.chipInventories.some((row) =>
@@ -245,7 +245,7 @@ function buildControls(authority?: 'RECOVERY' | 'TRANSFER'): InternalRules {
   };
 }
 
-function makeControlRules(authority?: 'RECOVERY' | 'TRANSFER'): InternalRules {
+function makeControlRules(authority = false): InternalRules {
   const rules = buildControls(authority);
   if (!authority) return rules;
   return { CASH_CONTROL_START: rules.CASH_CONTROL_START!, CASH_COUNT_RECORD: rules.CASH_COUNT_RECORD!,
@@ -254,5 +254,4 @@ function makeControlRules(authority?: 'RECOVERY' | 'TRANSFER'): InternalRules {
 }
 
 export const controlRules = makeControlRules();
-export const recoveryControlRules = makeControlRules('RECOVERY');
-export const transferControlRules = makeControlRules('TRANSFER');
+export const recoveryControlRules = makeControlRules(true);

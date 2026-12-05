@@ -86,7 +86,7 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
       return api.recoveryControl(prepared.command, dev.ids.owner, prepared.expected);
     };
     const cashReconciliationId = dev.randomId(), chipInventoryId = dev.randomId();
-    const activation = { type: 'TRANSFER_ACTIVATE', mode: 'STANDARD', restoreId: command.commandId,
+    const activation = { type: 'RESTORE_ACTIVATE', mode: 'STANDARD', restoreId: command.commandId,
       backupId, cashReconciliationId, chipInventoryId, confirmed: true };
     const early = await dev.prepare(activation);
     let premature;
@@ -129,7 +129,7 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
   expect(result.final.metadata).toMatchObject([{ authorityStatus: 'ACTIVE', recoveryAuthorityBinding: null }]);
 });
 
-test('B08/B09 TRANSFER proves retirement before release; EMERGENCY installs with activation blocked', async ({ browser, page }) => {
+test('New installations share STANDARD restore and preserve the EMERGENCY financial lock', async ({ browser, page }) => {
   const route = 'http://localhost:5173/tests/browser/harness.html';
   await page.goto(route);
   await page.waitForFunction(() => Boolean(window.dev05));
@@ -137,83 +137,39 @@ test('B08/B09 TRANSFER proves retirement before release; EMERGENCY installs with
     const dev = window.dev04;
     await dev.setup();
     const api = await window.dev05.open();
-    const send = async (payload: unknown) => {
-      const prepared = await dev.prepare(payload);
-      return api.transferControl(prepared.command, dev.ids.owner, prepared.expected);
-    };
-    const cashId = dev.randomId(), inventoryId = dev.randomId();
-    await send({ type: 'CASH_CONTROL_START', controlId: cashId, sessionId: null, trigger: 'TRANSFER' });
-    await send({ type: 'CASH_COUNT_RECORD', controlId: cashId, count: { kind: 'TOTAL', totalCents: 2100 },
-      observationId: dev.randomId(), reason: null });
-    await send({ type: 'CHIP_CONTROL_START', inventoryId, sessionId: null, trigger: 'TRANSFER', versionId: dev.ids.set });
-    await send({ type: 'CHIP_COUNT_RECORD', inventoryId, observationId: dev.randomId(), reason: null,
-      counts: [dev.ids.red, dev.ids.blue].map((colorId) => ({ colorId, available: 300, inGame: 0, disabled: 0, missing: 0 })) });
-    const [localCopy, externalCopy] = [await window.dev05.request(), await window.dev05.request(undefined, 'EXTERNAL')];
-    const storage = await navigator.storage.getDirectory();
-    await api.backup.generate(localCopy);
-    await api.backup.verify(await window.dev05.request(localCopy.backupId));
-    await api.backup.generate({ ...externalCopy, expected: await dev.currentToken() });
-    const external = await storage.getFileHandle('external.json', { create: true });
-    await api.backup.export(await window.dev05.request(externalCopy.backupId, 'EXTERNAL'), external);
-    await api.backup.verify(await window.dev05.request(externalCopy.backupId, 'EXTERNAL'), external);
-    const localDir = await storage.getDirectoryHandle('poker-backups-TEST');
-    const local = await localDir.getFileHandle(localCopy.backupId + '.json');
-    const transferId = dev.randomId();
-    const output = await storage.getFileHandle('transfer.json', { create: true });
-    const stages = async (payload: unknown) => {
-      const { command } = await dev.prepare(payload);
-      const results = [];
-      for (let i = 0; i < 6; i++) results.push(await api.transferSource(command, { owner: dev.ids.owner,
-        expected: await dev.currentToken(), localRevision: (await api.inspect()).local!.revision },
-      { local, external, cashId, inventoryId }));
-      return results;
-    };
-    const begin = await stages({ type: 'TRANSFER_BEGIN', transferId });
-    let preRetire;
-    try { await api.exportRetired(transferId, output); } catch (error) { preRetire = (error as { code?: string }).code; }
-    const before = (await output.getFile()).size;
-    const retire = await stages({ type: 'TRANSFER_RETIRE', transferId });
-    const proof = await api.exportRetired(transferId, output);
-    const fixed = await (await output.getFile()).text();
-    const retry = await api.exportRetired(transferId, output);
-    const again = await (await output.getFile()).text();
-    const externalText = await (await external.getFile()).text();
-    const retired = (await api.inspect()).root!.authorityStatus;
-    const sourceDenied = await dev.execute(await dev.prepare({ type: 'PLAYER_CREATE', playerId: dev.randomId(), displayName: 'Odmowa' }));
+    const draft = await window.dev05.request(undefined, 'EXTERNAL');
+    await api.backup.generate(draft);
+    const folder = await navigator.storage.getDirectory();
+    const target = await folder.getFileHandle('external.json', { create: true });
+    await api.backup.export(await window.dev05.request(draft.backupId, 'EXTERNAL'), target);
+    await api.backup.verify(await window.dev05.request(draft.backupId, 'EXTERNAL'), target);
+    const externalText = await (await target.getFile()).text();
+    const sourceImage = await dev.image();
     api.close();
-    return { begin, retire, preRetire, before, proof, retry, fixed, again, retired, sourceDenied, externalText, transferId, ledger: (await dev.image()).ledgerEntries };
+    return { externalText, sourceImage };
   });
   const sequence = ['ROOT_PREPARED', 'LOCAL_PREPARED', 'MAIN_COMMITTED', 'LOCAL_COMMITTED', 'FINAL', 'FINAL'];
-  expect(source.begin).toEqual(sequence);
-  expect(source.retire).toEqual(sequence);
-  expect(source.preRetire).toBe('AUTHORITY_DENIED');
-  expect(source.before).toBe(0);
-  expect(source.retired).toBe('RETIRED');
-  expect(source.sourceDenied).toEqual({ error: 'AUTHORITY_DENIED' });
-  expect(source.retry).toEqual(source.proof);
-  expect(source.fixed).toBe(source.again);
-
-  for (const mode of ['TRANSFER', 'EMERGENCY'] as const) {
+  for (const mode of ['STANDARD', 'EMERGENCY'] as const) {
     const context = await browser.newContext();
     try {
       const target = await context.newPage();
       await target.goto(route);
       await target.waitForFunction(() => Boolean(window.dev05));
-      const result = await target.evaluate(async ({ mode, source }) => {
+      const result = await target.evaluate(async ({ mode, externalText }) => {
         const dev = window.dev04;
         const api = await window.dev05.open();
         const installationId = dev.randomId();
         await api.reserveInstallation(installationId);
-        const file = new File([mode === 'TRANSFER' ? source.fixed : source.externalText], 'input.json');
-        const type = mode === 'TRANSFER' ? 'TRANSFER' : 'EXTERNAL';
+        const file = new File([externalText], 'input.json');
+        const type = 'EXTERNAL';
         const copy = await window.dev05.readBackup(file, 'TEST', type);
         const payload = { backupId: copy.snapshot.backupId, checksum: copy.checksum, reason: 'Próba rzeczywista',
-          ...(mode === 'TRANSFER' ? { type: 'RESTORE', mode, transferId: source.transferId, sourceRetiredConfirmed: true } :
+          ...(mode === 'STANDARD' ? { type: 'RESTORE', mode } :
             { type: 'EMERGENCY_TAKEOVER', sourceUnavailableConfirmed: true, noOtherActiveTargetConfirmed: true }) };
         const command = await window.dev05.sign({ commandId: dev.randomId(), commandHash: '0'.repeat(64), contractVersion: 1,
           idempotencyKey: dev.randomId(), expectedLocalRevision: 1, issuedAt: new Date().toISOString(),
           authority: { installationId, authorityStatus: 'UNASSIGNED', authorityEpoch: 0, databaseId: null, dataGenerationId: null,
-            environment: 'TEST', transferId: null },
+            environment: 'TEST' },
           revisions: { expectedBusinessRevision: null, expectedIntentRevision: null, expectedDraftId: null, expectedDraftRevision: null }, payload });
         const stages = [];
         for (let i = 0; i < 5; i++) {
@@ -228,17 +184,14 @@ test('B08/B09 TRANSFER proves retirement before release; EMERGENCY installs with
           return api.recoveryControl(prepared.command, dev.ids.owner, prepared.expected);
         };
         const cashReconciliationId = dev.randomId(), chipInventoryId = dev.randomId();
-        await send({ type: 'CASH_CONTROL_START', controlId: cashReconciliationId, sessionId: null, trigger: 'TRANSFER' });
+        await send({ type: 'CASH_CONTROL_START', controlId: cashReconciliationId, sessionId: null, trigger: 'RESTORE' });
         await send({ type: 'CASH_COUNT_RECORD', controlId: cashReconciliationId, count: { kind: 'TOTAL', totalCents: 2100 },
           observationId: dev.randomId(), reason: null });
-        await send({ type: 'CHIP_CONTROL_START', inventoryId: chipInventoryId, sessionId: null, trigger: 'TRANSFER', versionId: dev.ids.set });
+        await send({ type: 'CHIP_CONTROL_START', inventoryId: chipInventoryId, sessionId: null, trigger: 'RESTORE', versionId: dev.ids.set });
         await send({ type: 'CHIP_COUNT_RECORD', inventoryId: chipInventoryId, observationId: dev.randomId(), reason: null,
           counts: [dev.ids.red, dev.ids.blue].map((colorId) => ({ colorId, available: 300, inGame: 0, disabled: 0, missing: 0 })) });
-        const prepared = await dev.prepare({ type: 'TRANSFER_ACTIVATE', mode,
-          transferId: mode === 'EMERGENCY' ? command.commandId : source.transferId,
-          backupId: copy.snapshot.backupId, cashReconciliationId, chipInventoryId, confirmed: true,
-          ...(mode === 'EMERGENCY' ? { sourceUnavailableConfirmed: true, noOtherActiveTargetConfirmed: true } :
-            { sourceRetiredConfirmed: true }) });
+        const prepared = await dev.prepare({ type: 'RESTORE_ACTIVATE', mode: 'STANDARD',
+          restoreId: command.commandId, backupId: copy.snapshot.backupId, cashReconciliationId, chipInventoryId, confirmed: true });
         const beforeActivation = await dev.image();
         const activation = [];
         let deny;
@@ -249,20 +202,21 @@ test('B08/B09 TRANSFER proves retirement before release; EMERGENCY installs with
         const image = await dev.image();
         api.close();
         return { deny, image, stages, imported, activation, beforeActivation };
-      }, { mode, source });
+      }, { mode, externalText: source.externalText });
       expect(result.stages).toEqual(sequence.slice(1));
       expect(result.imported.metadata).toMatchObject([{ authorityStatus: 'RECOVERY_PENDING' }]);
-      expect(result.image.metadata).toMatchObject([{ authorityStatus: mode === 'TRANSFER' ? 'ACTIVE' : 'RECOVERY_PENDING' }]);
-      expect(result.image.ledgerEntries).toEqual(source.ledger);
+      expect(result.image.metadata).toMatchObject([{ authorityStatus: mode === 'STANDARD' ? 'ACTIVE' : 'RECOVERY_PENDING' }]);
+      expect(result.image.ledgerEntries).toEqual(source.sourceImage.ledgerEntries);
       if (mode === 'EMERGENCY') {
         expect(result.deny).toBe('AUTHORITY_DENIED');
         expect(result.image).toEqual(result.beforeActivation);
       } else {
         expect(result.activation).toEqual(sequence);
-        expect(result.image.deviceTransfers).toContainEqual(expect.objectContaining({ status: 'ACTIVATED', completedAt: expect.any(String) }));
+        expect(result.image.metadata).toMatchObject([{ authorityStatus: 'ACTIVE', recoveryAuthorityBinding: null }]);
       }
     } finally { await context.close(); }
   }
+  expect(await page.evaluate(() => window.dev04.image())).toEqual(source.sourceImage);
 });
 
 test('B07 older STANDARD keeps the newer protected branch and blocks unmatched obligations', async ({ page }) => {

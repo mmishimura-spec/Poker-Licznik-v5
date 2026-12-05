@@ -55,10 +55,10 @@ test('published inventories match independently parsed specification tables', ()
   sameKeys(commandSchemas, samples.commands);
   sameKeys(auditActionSchemas, samples.audit);
   sameKeys(auditTypeByAction, samples.audit);
-  assert.equal(Object.keys(recordSchemas).length, 19);
-  assert.equal(Object.keys(commandSchemas).length, 56);
-  assert.equal(Object.keys(auditActionSchemas).length, 86);
-  assert.equal(auditTypes.length, 24);
+  assert.equal(Object.keys(recordSchemas).length, 18);
+  assert.equal(Object.keys(commandSchemas).length, 53);
+  assert.equal(Object.keys(auditActionSchemas).length, 83);
+  assert.equal(auditTypes.length, 23);
   assert.deepEqual([...new Set(Object.values(auditTypeByAction))].sort(), [...auditTypes].sort());
   for (const [action, type] of Object.entries(auditTypeByAction)) {
     assert.equal(fixture(samples.audit, action).eventType, type);
@@ -220,19 +220,11 @@ test('plan confirmation is explicit and disjoint from recorded observations', ()
 });
 
 test('emergency and CR04 wire shapes do not represent authorization', () => {
-  const activation = fixture(samples.commands, 'TRANSFER_ACTIVATE');
-  const { restoreId, ...standard } = activation;
-  assert.ok(restoreId);
-  const emergency = {
-    ...standard,
-    mode: 'EMERGENCY',
-    transferId: restoreId,
-    sourceUnavailableConfirmed: true,
-    noOtherActiveTargetConfirmed: true,
-  };
-  assert.ok(commandSchemas.TRANSFER_ACTIVATE.safeParse(emergency).success);
-  rejects(commandSchemas.TRANSFER_ACTIVATE, { ...emergency, restoreId });
-  rejects(commandSchemas.TRANSFER_ACTIVATE, { ...emergency, sourceUnavailableConfirmed: false });
+  const activation = fixture(samples.commands, 'RESTORE_ACTIVATE');
+  assert.ok(commandSchemas.RESTORE_ACTIVATE.safeParse(activation).success);
+  rejects(contractSchemas.CommandPayload, { ...activation, type: 'TRANSFER_ACTIVATE' });
+  rejects(commandSchemas.RESTORE_ACTIVATE, { ...activation, mode: 'EMERGENCY' });
+  rejects(commandSchemas.RESTORE, { ...fixture(samples.commands, 'RESTORE'), mode: 'TRANSFER' });
   const cash = fixture(samples.commands, 'CASH_CONTROL_RESOLVE');
   assert.ok(commandSchemas.CASH_CONTROL_RESOLVE.safeParse({ ...cash, cause: 'CR04' }).success);
 });

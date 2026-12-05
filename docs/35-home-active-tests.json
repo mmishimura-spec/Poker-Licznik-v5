@@ -1,4 +1,13 @@
 {
+  "dec590Acceptance": {
+    "decision": "DEC-590",
+    "scenarios": {
+      "S22": "STANDARD Restore na innej instalacji z nową generacją. Używanie tylko jednej aktywnej instalacji jest odpowiedzialnością operatora.",
+      "S23": "Przerwany STANDARD Restore na nowej instalacji. Brak podwójnego MAIN i brak finansów przed FINAL oraz kontrolami.",
+      "S24": "Po utracie źródła import EMERGENCY z weryfikacją EXTERNAL i zachowaniem blokady zgodnie z DEC-574.",
+      "S25": "Nieuzgodnione zobowiązania blokują aktywację. Brak rekonstrukcji i fikcyjnych zapisów."
+    }
+  },
   "dec585Acceptance": {
     "decisions": ["DEC-585", "DEC-586", "DEC-587"],
     "scenarios": {

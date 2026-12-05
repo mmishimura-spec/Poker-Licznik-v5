@@ -953,3 +953,8 @@ Doprecyzowanie obowiązującej metodologii zawiera [DEC-589](#dec-589--redukcja-
 Podczas implementacji uruchamiaj testy zmienianych i zależnych modułów. Pełną regresję wykonuj na zakończenie głównego pakietu oraz zgodnie z wymaganym CI. Wykorzystuj poprawne wyniki ponownie, jeśli żadna zmiana na nie nie wpływa. Szczegółowe logi analizuj przy błędach. Zachowaj historyczne dowody formalne i uruchamiaj ponownie wyłącznie wymagane kontrole. Raport ogranicz do 200 słów. Opis rzeczywistego blokera może przekroczyć ten limit.
 
 Zachowaj pełne recovery, integralność finansową, ochronę danych i wszystkie wymagania G2, w tym minimum 95% linii krytycznych domen i wszystkie krytyczne gałęzie. Kontynuuj autoryzowany pakiet bez zatrzymywania prac z powodu optymalizacji.
+
+
+## DEC-590 — RESTORE na obecnym i nowym urządzeniu
+
+**APPROVED, 2026-12-05.** Wycofać dedykowany TRANSFER i mechanizm wycofywania źródła. Standardowy RESTORE działa na obecnej i nowej instalacji. Jeden zaufany operator odpowiada za używanie tylko jednej aktywnej instalacji. Zachować recovery, walidację, kontrole fizyczne, integralność finansową, backup 2+1+1 i blokadę nieuzgodnionych zobowiązań również po utracie urządzenia. Zachować wspólne asercje i historyczne dowody. DEV-05E kończy się jednym raportem i CI według DEC-584, DEC-588 i DEC-589.
