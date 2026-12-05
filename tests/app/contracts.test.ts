@@ -201,6 +201,24 @@ test('backup and command envelope reject crossed versions and extra fields', () 
   rejects(contractSchemas.CommandEnvelopeV1, { ...envelope, authority: { environment: 'TEST' } });
 });
 
+test('plan confirmation is explicit and disjoint from recorded observations', () => {
+  for (const type of ['INTENT_CONFIRM', 'RECOVERY_STEP_CONFIRM'] as const) {
+    const detailed = fixture(samples.commands, type);
+    const schema = commandSchemas[type];
+    const declaration = { kind: 'PLAN_CONFIRMED', observationId: detailed.intentId,
+      planHash: 'a'.repeat(64), confirmedByOperator: true };
+    acceptsStrictly(schema, { ...detailed, observation: declaration });
+    acceptsStrictly(schema, detailed);
+    for (const observation of [
+      { ...declaration, confirmedByOperator: false },
+      { ...declaration, cashOutCents: 0 },
+      { ...declaration, planHash: 'bad' },
+      { ...declaration, effect: 'PARTIAL' },
+    ]) rejects(schema, { ...detailed, observation });
+    rejects(commandSchemas.RECOVERY_OBSERVE, { ...fixture(samples.commands, 'RECOVERY_OBSERVE'), observation: declaration });
+  }
+});
+
 test('emergency and CR04 wire shapes do not represent authorization', () => {
   const activation = fixture(samples.commands, 'TRANSFER_ACTIVATE');
   const { restoreId, ...standard } = activation;

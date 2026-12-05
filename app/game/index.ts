@@ -6,10 +6,13 @@ import { openStores, requireState } from '../storage/internal/schema';
 import type { Environment, Root, Stores } from '../storage/internal/schema';
 import { inspect, reserveInstallation } from '../storage/internal/transition';
 import { commandHash, createInternalWriter, takeLease } from '../storage/internal/writer';
+import type { WriteResult } from '../storage/internal/writer';
 import { estimateSpace, openingBalance } from './bootstrap';
 import { closureRules } from './closures';
 import { controlRules } from './controls';
 import { operationRules } from './operations';
+import { recoveryStepPlanHash } from './physical';
+import type { PhysicalPlan } from './physical';
 import { playerRules } from './players';
 import { commandResult, recoveryAfterWriteFailure } from './result';
 import { recoveryRules } from './recovery';
@@ -26,7 +29,9 @@ export async function signGameCommand(input: unknown): Promise<CommandEnvelope> 
 
 export function gameDispatcher(db: Stores) {
   const dispatch = createInternalWriter(db, gameRules);
-  return async (command: unknown, owner: Uuid, expected: RootToken) => {
+  return async (command: unknown, owner: Uuid, expected: RootToken): Promise<WriteResult & {
+    instruction?: { intentId: Uuid; stepId: Uuid | null; planHash: string; plan: PhysicalPlan };
+  }> => {
     const parsed = contractSchemas.CommandEnvelopeV1.parse(command);
     const availableStorageEstimateBytes = await estimateSpace().catch(() => null);
     // Staging and recovery have separate space budgets. The writer also checks the actual records against both.
@@ -36,19 +41,23 @@ export function gameDispatcher(db: Stores) {
       reservedStorageBytes: 16 * mebibyte, largestRecordBytes: 2 * mebibyte, estimatedBackupBytes: 256 * mebibyte } });
     if (result.status !== 'COMMITTED' || !result.auditEventId) return result;
     const eventId = result.auditEventId;
-    return db.main.transaction('r', [db.main.getStore('metadata'), db.main.getStore('operationIntents'), db.main.getStore('auditEvents')], async () => {
+    const prepared = await db.main.transaction('r', [db.main.getStore('metadata'), db.main.getStore('operationIntents'), db.main.getStore('auditEvents')], async () => {
       const root = await db.main.getStore('metadata').get('ROOT');
       const event = await db.main.getStore('auditEvents').get(eventId);
       if (!root || root.technicalRevision !== result.revisions.technicalRevision || root.lease?.ownerId !== owner ||
         Date.parse(root.lease.expiresAt) <= Date.now() || !root.activeOperationIntentId ||
-        event?.receipt?.kind !== 'STANDARD' || event.receipt.phase !== 'PREPARED' || event.operationIntentId !== root.activeOperationIntentId) return result;
+        event?.receipt?.kind !== 'STANDARD' || event.receipt.phase !== 'PREPARED' || event.operationIntentId !== root.activeOperationIntentId) return;
       const intent = await db.main.getStore('operationIntents').get(root.activeOperationIntentId);
-      if (!intent) return result;
+      if (!intent) return;
       const stepId = event.payload.action === 'RECOVERY_STEP_PREPARED' && event.payload.stepId;
       const step = stepId ? intent.recoverySteps.find((item) => item.stepId === stepId && item.status === 'PREPARED') : undefined;
       const plan = event.payload.action === 'INTENT_PREPARED' && intent.status === 'PREPARED' ? intent.plan : step?.plannedEffect;
-      return plan ? { ...result, instruction: { intentId: intent.id, stepId: step?.stepId ?? null, planHash: intent.planHash, plan } } : result;
+      return plan ? { intent, step, plan } : undefined;
     });
+    if (!prepared) return result;
+    const { intent, step, plan } = prepared;
+    const planHash = step ? await recoveryStepPlanHash(intent.id, step) : intent.planHash;
+    return { ...result, instruction: { intentId: intent.id, stepId: step?.stepId ?? null, planHash, plan } };
   };
 }
 
@@ -69,7 +78,7 @@ export async function openGame(environment: Environment) {
       try {
         const raw = await send(command, owner, expected);
         const response = await commandResult(db, command, raw);
-        return { response, ...('instruction' in raw && { instruction: raw.instruction }) };
+        return { response, ...(raw.instruction && { instruction: raw.instruction }) };
       } catch (error) {
         return { response: await recoveryAfterWriteFailure(db, command, error) };
       }

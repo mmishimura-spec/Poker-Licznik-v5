@@ -160,6 +160,19 @@ export function verifyProposal(context: GameContext, intent: Intent, projected: 
   }
 }
 
+export function recoveryStepPlanHash(intentId: Uuid, { stepId, plannedEffect }: Intent['recoverySteps'][number]) {
+  return hashDomain('RECOVERY_STEP_PLAN', { intentId, stepId, plannedEffect });
+}
+
+export function observationFromPlan(observationId: Uuid, stamp: string, plan: PhysicalPlan) {
+  return contractSchemas.PhysicalObservationInput.parse({
+    observationId, observedAt: stamp, confirmedByOperator: true, reason: null, effect: 'FULL',
+    cashInCents: plan.cashInCents, cashOutCents: plan.cashOutCents,
+    cashMovements: plan.cashMovements.map((row) => ({ ...row, kind: 'PLANNED', observationMovementId: uuid(), reason: null })),
+    chipMovements: plan.chipMovements.map((row) => ({ ...row, kind: 'PLANNED', observationMovementId: uuid(), reason: null })),
+  });
+}
+
 export function actualObservation(context: GameContext, intent: Intent,
   input: ReturnType<typeof contractSchemas.PhysicalObservationInput.parse>, plan: PhysicalPlan): Observation {
   verify(![...intent.observations, ...intent.recoverySteps.flatMap((step) => step.observations)]

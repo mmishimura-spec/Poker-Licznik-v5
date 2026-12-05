@@ -1,4 +1,4 @@
-import { commandSchemas } from '../contracts';
+import { commandSchemas, contractSchemas } from '../contracts';
 import type { Uuid } from '../contracts';
 import { add, exact, persisted, unique } from '../finance/exact';
 import { fund, withdraw } from '../finance/ledger';
@@ -8,7 +8,7 @@ import { gameRecoveryReserve } from './capacity';
 import { gameRule, hashDomain, standard, uuid, verify } from './context';
 import type { GameContext } from './context';
 import { gates } from './controls';
-import { actualObservation, matchesFull, movement, transaction } from './physical';
+import { actualObservation, matchesFull, movement, observationFromPlan, recoveryStepPlanHash, transaction } from './physical';
 import type { Intent, Observation, PhysicalPlan, Scope } from './physical';
 import { finish } from './terminal';
 import type { Selected } from './terminal';
@@ -24,8 +24,10 @@ function blocked(context: GameContext, intent: Intent) {
   } };
 }
 
-function observe(context: GameContext, intent: Intent, scope: Scope, input: Parameters<typeof actualObservation>[2],
-  kind: 'CONFIRM' | 'OBSERVE' | 'STEP_CONFIRM'): PlannedEffect {
+type ConfirmationInput = Parameters<typeof actualObservation>[2] | ReturnType<typeof contractSchemas.PlanConfirmationInput.parse>;
+
+async function observe(context: GameContext, intent: Intent, scope: Scope, input: ConfirmationInput,
+  kind: 'CONFIRM' | 'OBSERVE' | 'STEP_CONFIRM'): Promise<PlannedEffect> {
   verify(scope.intentId === intent.id, 'Observation scope refers to another intent');
   const step = scope.kind === 'STEP' ? intent.recoverySteps.find((row) => row.stepId === scope.stepId) : undefined;
   verify(scope.kind === 'ORIGINAL' || (step && step.status !== 'CANCELLED'), 'Wrong recovery step');
@@ -35,8 +37,18 @@ function observe(context: GameContext, intent: Intent, scope: Scope, input: Para
   if (kind === 'STEP_CONFIRM') verify(step && step === intent.recoverySteps.at(-1) && step.status !== 'CANCELLED' &&
     !intent.selectedObservations.some(({ scope }) => scope.kind === 'STEP' && scope.stepId === step.stepId &&
       step.status === 'PHYSICAL_CONFIRMED'), 'Step already confirmed or has a dependent step');
+  const plan = step?.plannedEffect ?? intent.plan;
+  if ('kind' in input) {
+    // An observed or uncertain scope must use its actual recovery evidence.
+    verify(step ? step.status === 'PREPARED' && !step.observations.length :
+      intent.status === 'PREPARED' && !intent.observations.length && !intent.recoverySteps.length,
+    'Plan confirmation requires a prepared scope without prior observations');
+    verify(input.planHash === (step ? await recoveryStepPlanHash(intent.id, step) : intent.planHash),
+      'Confirmation hash does not match the prepared scope');
+    input = observationFromPlan(input.observationId, context.stamp, plan);
+  }
   if (step) verify(Date.parse(input.observedAt) >= Date.parse(step.createdAt), 'Observation predates the prepared step');
-  const observation = actualObservation(context, intent, input, step?.plannedEffect ?? intent.plan);
+  const observation = actualObservation(context, intent, input, plan);
   const knownFull = kind === 'CONFIRM' && intent.status === 'PREPARED' && observation.effect === 'FULL';
   const keepBlocked = !knownFull && (kind === 'CONFIRM' || observation.effect !== 'FULL' ||
     intent.status === 'RECOVERY_REQUIRED' || intent.status === 'PHYSICAL_CONFIRMED');

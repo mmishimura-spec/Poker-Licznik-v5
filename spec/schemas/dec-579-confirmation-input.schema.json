@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "PlanConfirmationInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "observationId",
+        "planHash",
+        "confirmedByOperator"
+      ],
+      "properties": {
+        "kind": {
+          "const": "PLAN_CONFIRMED"
+        },
+        "observationId": {
+          "$ref": "final-05.schema.json#/$defs/U"
+        },
+        "planHash": {
+          "$ref": "final-05.schema.json#/$defs/H"
+        },
+        "confirmedByOperator": {
+          "const": true
+        }
+      }
+    },
+    "Command_INTENT_CONFIRM": {
+      "additionalProperties": false,
+      "properties": {
+        "intentId": {
+          "$ref": "final-05.schema.json#/$defs/U"
+        },
+        "observation": {
+          "oneOf": [
+            {
+              "$ref": "final-05.schema.json#/$defs/PhysicalObservationInput"
+            },
+            {
+              "$ref": "#/$defs/PlanConfirmationInput"
+            }
+          ]
+        },
+        "type": {
+          "const": "INTENT_CONFIRM"
+        }
+      },
+      "required": [
+        "type",
+        "intentId",
+        "observation"
+      ],
+      "type": "object"
+    },
+    "Command_RECOVERY_STEP_CONFIRM": {
+      "additionalProperties": false,
+      "properties": {
+        "intentId": {
+          "$ref": "final-05.schema.json#/$defs/U"
+        },
+        "observation": {
+          "oneOf": [
+            {
+              "$ref": "final-05.schema.json#/$defs/PhysicalObservationInput"
+            },
+            {
+              "$ref": "#/$defs/PlanConfirmationInput"
+            }
+          ]
+        },
+        "stepId": {
+          "$ref": "final-05.schema.json#/$defs/U"
+        },
+        "type": {
+          "const": "RECOVERY_STEP_CONFIRM"
+        }
+      },
+      "required": [
+        "type",
+        "intentId",
+        "stepId",
+        "observation"
+      ],
+      "type": "object"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { log } from 'node:console';
 import { pid } from 'node:process';
+import { isDeepStrictEqual } from 'node:util';
 import { URL } from 'node:url';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 
@@ -19,6 +20,27 @@ const activeCorrections = Object.entries(activeDefinitions.$defs).map(([name, sc
   definitions[name] = { ...schema, $ref: `#/$defs/Command_${command}` };
   return [command, name];
 });
+
+// Extend only the two runtime inputs. The archived graph and persisted observations stay unchanged.
+const confirmationFile = new URL('../spec/schemas/dec-579-confirmation-input.schema.json', import.meta.url);
+const confirmation = JSON.parse(await readFile(confirmationFile, 'utf8'));
+if (confirmation.$schema !== $schema) throw new Error('Unsupported confirmation contract format');
+const confirmationDefinitions = JSON.parse(JSON.stringify(confirmation.$defs),
+  (key, value) => key === '$ref' && typeof value === 'string' && value.startsWith('final-05.schema.json#/$defs/')
+    ? value.slice('final-05.schema.json'.length) : value);
+const { PlanConfirmationInput, Command_INTENT_CONFIRM, Command_RECOVERY_STEP_CONFIRM } = confirmationDefinitions;
+if (!PlanConfirmationInput || Object.hasOwn(definitions, 'PlanConfirmationInput') ||
+    Object.keys(confirmationDefinitions).length !== 3) throw new Error('Unexpected confirmation definitions');
+for (const [name, extended] of Object.entries({ Command_INTENT_CONFIRM, Command_RECOVERY_STEP_CONFIRM })) {
+  const base = definitions[name];
+  const observation = extended?.properties?.observation;
+  if (!isDeepStrictEqual(observation, { oneOf: [base.properties.observation, { $ref: '#/$defs/PlanConfirmationInput' }] }) ||
+      !isDeepStrictEqual({ ...extended, properties: { ...extended.properties, observation: base.properties.observation } }, base)) {
+    throw new Error('Unexpected changes to ' + name);
+  }
+  definitions[name] = extended;
+}
+definitions.PlanConfirmationInput = PlanConfirmationInput;
 
 if ($schema !== 'https://json-schema.org/draft/2020-12/schema') {
   throw new Error('Unsupported contract format');

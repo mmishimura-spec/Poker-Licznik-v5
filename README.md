@@ -3,7 +3,7 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 
 ## Aktualny etap DEV-04
 
-Właściciel odebrał CLOSE-R1–R4 dla `44b120f2ff6e636d3ed320eccdd2e327b5a593d9` po SUCCESS trzech kontroli CI. Autoryzowany zakres obejmuje wyłącznie DEC-578 B w SIMPLIFY-02A na PR #5. G1 READY, G2 NOT EVALUATED. [Raport CLOSE](docs/dev/DEV-04-SIMPLIFY-01-CLOSE-results.md) · [Zadanie 02A](tasks/DEV-04-SIMPLIFY-02.md)
+Właściciel odebrał CLOSE-R1–R4 i SIMPLIFY-02A dla `ac33197b50c22614819a8d2813f107fa615c3a91`. Autoryzowany zakres obejmuje wyłącznie DEC-579 B2 w SIMPLIFY-02B na PR #5. G1 READY, G2 NOT EVALUATED. [Raport 02A](docs/dev/DEV-04-SIMPLIFY-02A-results.md) · [Zadanie 02B](tasks/DEV-04-SIMPLIFY-02.md)
 
 ## Uruchomienie DEV-01
 

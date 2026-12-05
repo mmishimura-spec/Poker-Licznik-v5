@@ -5,6 +5,13 @@ DEC-579 — wariant B2, APPROVED 2026-12-04. Bezbłędny operator wykonuje instr
 ## Kontrakt docelowy
 INTENT_CONFIRM oraz RECOVERY_STEP_CONFIRM: ścisła rozłączna alternatywa PLAN_CONFIRMED (observationId, planHash, confirmedByOperator literal true) i istniejące szczegółowe wejście wymagane dla recovery. Zakres ORIGINAL albo konkretny stepId z koperty/polecenia; dla kroku hash wiąże jego niezmienny plannedEffect, intent i tożsamość kroku, nie sam hash planu nadrzędnego. Dokładna domena hasha i kanonizacja do rozstrzygnięcia w 01, bez zmiany istniejącego OPERATION_PLAN. Nie ufać kwotom UI. Odczyt trwałego planu pod aktualną autoryzacją, sprawdzenie hash, CAS, stanu, zakresu i generacji; receipt lookup przed CAS zgodnie z 44. Wygenerować jednoznaczne identyfikatory obserwowanych ruchów, zachować retry i rzeczywisty czas potwierdzenia (nie fabrykować czasu fizycznego). Atomowo utrwalić istniejący pełny PhysicalObservation, audit i receipt; żadnego księgowania przez samą obserwację. Nie scalać P/confirmation/F w jedną transakcję fizyczną. Po restarcie nie wyświetlać instrukcji jako nowego wykonania. Nie przyjmować FULL dla nieznanego lub częściowego skutku; jawne ustalenie rzeczywistych faktów, nie zastępowanie poprzednich obserwacji. RECOVERY_OBSERVE pozostaje szczegółowe. Zachować istniejące ścieżki szczegółowe, jeżeli potrzebne do legalnego recovery; nie tworzyć obejścia przez normalne potwierdzenie. Nie zmieniać trwałych struktur obserwacji, ResolutionEvidence, RecoveryStep ani planu. 
 
+## Realizacja 02B
+
+[Aktywny kontrakt JSON](../spec/schemas/dec-579-confirmation-input.schema.json) dodaje wariant wejścia wyłącznie do INTENT_CONFIRM i RECOVERY_STEP_CONFIRM. Generator zasila wspólną kopertę i walidatory poleceń, zachowując bazowy graf historyczny, RECOVERY_OBSERVE i trwałe typy obserwacji. Instrukcja po udanym PREPARED zwraca hash właściwego zakresu. Dla STEP obowiązuje SHA-256 kanonicznego `{intentId, stepId, plannedEffect}` z prefiksem `PL5:RECOVERY_STEP_PLAN:1
+`.
+
+Skrót jest dopuszczalny dla przygotowanego zakresu, który nie ma wcześniejszej obserwacji. Rozbieżności, częściowy i nieznany skutek wymagają szczegółowych danych. Po kontroli hasha aplikacja zapisuje dokładne ruchy planu w istniejącym typie PhysicalObservation z identyfikatorami przypisanymi raz i czasem deklaracji. Księgowanie wymaga odrębnego polecenia. Ponowienie receipt nie wystawia instrukcji fizycznej. Pełny restore pozostaje w DEV-05.
+
 ## Macierz zakresu
 | Operacja | Potwierdzenie | Zachowane wymagania |
 |---|---|---|

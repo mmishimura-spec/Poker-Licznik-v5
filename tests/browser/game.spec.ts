@@ -55,10 +55,28 @@ test('G02 executes start and repeat cash/reserve rebuys through the terminal wri
         requestedCents: target, source, allocation });
       await dev.commitFull();
     }
-    return dev.image();
+    return { ...await dev.image(), ids };
   });
   expect(result.games).toMatchObject([{ status: 'IN_PROGRESS' }]);
   expect(result.ledgerTransactions).toHaveLength(7);
+  const entries = result.ledgerEntries as { accountId: string; transactionId: string; signedAmountCents: number }[];
+  for (const { id } of result.ledgerTransactions as { id: string }[]) {
+    expect(entries.filter((row) => row.transactionId === id).reduce((sum, row) => sum + row.signedAmountCents, 0)).toBe(0);
+  }
+  const accounts = result.accounts as { id: string; type: string; ownerId: string | null }[];
+  const amount = (type: string, ownerId: string | null) => {
+    const account = accounts.find((row) => row.type === type && row.ownerId === ownerId)!;
+    return entries.filter((row) => row.accountId === account.id).reduce((sum, row) => sum + row.signedAmountCents, 0);
+  };
+  expect(amount('CASH', null)).toBe(2423);
+  expect(amount('PLAYER_RESERVE', result.ids.alice)).toBe(-3);
+  expect(amount('PLAYER_RESERVE', result.ids.bob)).toBe(-250);
+  expect(amount('GAME_POOL', result.ids.session)).toBe(-2170);
+  const moves = result.chipMovements as { chipColorId: string; destination: string; quantity: number }[];
+  for (const [color, count] of [[result.ids.red, 234], [result.ids.blue, 100]] as const) {
+    expect(moves.filter((row) => row.destination === 'IN_GAME' && row.chipColorId === color)
+      .reduce((sum, row) => sum + row.quantity, 0)).toBe(count);
+  }
   const intents = result.operationIntents as { terminalFundingEvents: { cashReceivedCents: number; cashAddedToReserveCents: number;
     reserveUsedCents: number; allocatedCents: number }[] }[];
   expect(intents.flatMap((row) => row.terminalFundingEvents)).toEqual(expect.arrayContaining([
@@ -146,17 +164,23 @@ test('G05 restarts from PREPARED and distinguishes UNKNOWN from NONE', async ({ 
     const dev = window.dev04, before = await dev.image(), intent = await dev.active();
     const replay = await dev.execute(original.input);
     const unknown = await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: dev.observation(intent.plan, 'UNKNOWN') });
+    const uncertainImage = await dev.image();
+    const refusedFull = await dev.execute(await dev.prepare({ type: 'INTENT_CONFIRM', intentId: intent.id,
+      observation: dev.planConfirmation(intent.planHash) }));
+    const afterRefusedFull = await dev.image();
     const refused = await dev.execute(await dev.prepare({ type: 'INTENT_CANCEL', intentId: intent.id, reason: 'Nie wiadomo' }));
     const none = dev.observation(intent.plan, 'NONE');
     const scope = { kind: 'ORIGINAL', intentId: intent.id };
     await dev.doCommand({ type: 'RECOVERY_OBSERVE', intentId: intent.id, scope, observation: none });
     await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'CANCEL_NO_NET_EFFECT',
       selectedObservations: [{ scope, observationId: none.observationId }], reason: 'Nie przekazano gotówki' });
-    return { before, replay, unknown, refused, after: await dev.image() };
+    return { before, replay, unknown, refused, refusedFull, uncertainImage, afterRefusedFull, after: await dev.image() };
   }, original);
   expect(result.before).toEqual(original.state);
   expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
   expect(result.unknown).toMatchObject({ status: 'RECOVERY_REQUIRED' });
+  expect(result.refusedFull).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.afterRefusedFull).toEqual(result.uncertainImage);
   expect(result.refused).toEqual({ error: 'VALIDATION_FAILED' });
   expect(result.after.ledgerEntries).toEqual(original.state.ledgerEntries);
   expect(result.after.operationIntents).toMatchObject([{ status: 'CANCELLED' }]);
@@ -172,19 +196,36 @@ test('G06 partial withdrawal can finish with an explicit scoped step and one led
     const half = dev.observation(intent.plan, 'PARTIAL');
     await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: half });
     const stepId = crypto.randomUUID();
-    await dev.doCommand({ type: 'RECOVERY_STEP_PREPARE', intentId: intent.id, action: 'FINISH', stepId, reason: 'Dokończenie wypłaty' });
+    const prepared = await dev.doCommand({ type: 'RECOVERY_STEP_PREPARE', intentId: intent.id, action: 'FINISH', stepId, reason: 'Dokończenie wypłaty' });
     const step = (await dev.active()).recoverySteps[0]!;
-    const confirmed = dev.observation(step.plannedEffect);
-    await dev.doCommand({ type: 'RECOVERY_STEP_CONFIRM', intentId: intent.id, stepId, observation: confirmed });
+    if (!('instruction' in prepared) || !prepared.instruction) throw new Error('Missing prepared step');
+    const { planHash } = prepared.instruction;
+    const confirmed = dev.planConfirmation(planHash);
+    const command = { type: 'RECOVERY_STEP_CONFIRM', intentId: intent.id, stepId, observation: confirmed };
+    const pending = await dev.image();
+    const wrongHash = await dev.execute(await dev.prepare({ ...command, observation: { ...confirmed, planHash: intent.planHash } }));
+    const wrongStep = await dev.execute(await dev.prepare({ ...command, stepId: dev.randomId() }));
+    const originalAgain = await dev.execute(await dev.prepare({ type: 'INTENT_CONFIRM', intentId: intent.id,
+      observation: dev.planConfirmation(intent.planHash) }));
+    const afterRefusals = await dev.image();
+    await dev.doCommand(command);
+    const recorded = (await dev.active()).recoverySteps[0]!.observations[0]!;
+    if (prepared.instruction.stepId !== stepId || planHash === intent.planHash) throw new Error('Step hash is not scoped');
     const chosen = [{ scope: { kind: 'ORIGINAL', intentId: intent.id }, observationId: half.observationId },
       { scope: { kind: 'STEP', intentId: intent.id, stepId }, observationId: confirmed.observationId }];
     const incomplete = await dev.execute(await dev.prepare({ type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'COMMIT_FULL',
       selectedObservations: chosen.slice(0, 1), reason: 'Brak zakresu' }));
     await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'COMMIT_FULL',
       selectedObservations: chosen, reason: 'Wypłata w dwóch krokach' });
-    return { step, incomplete, after: await dev.image() };
+    return { step, incomplete, wrongHash, wrongStep, originalAgain, pending, afterRefusals, recorded, after: await dev.image() };
   });
   expect(result.step.plannedEffect.cashOutCents).toBe(40);
+  expect(result.wrongHash).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.wrongStep).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.originalAgain).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.afterRefusals).toEqual(result.pending);
+  expect(result.recorded).toMatchObject({ effect: 'FULL', reason: null, cashInCents: 0, cashOutCents: 40,
+    cashMovements: result.step.plannedEffect.cashMovements.map((row) => ({ ...row, kind: 'PLANNED' })) });
   expect(result.incomplete).toEqual({ error: 'VALIDATION_FAILED' });
   expect(result.after.operationIntents).toMatchObject([{ status: 'COMMITTED',
     resolutionEvidence: { cashOutCents: 80, cashAssignments: [{ amountCents: 40 }, { amountCents: 40 }] } }]);
@@ -263,6 +304,61 @@ for (const mode of ['RECORD_CORRECTION', 'PHYSICAL_CORRECTION'] as const) {
     expect(result.after).toEqual(result.before);
   });
 }
+
+test('P01–P06 bound plan is explicit, atomic and durable before terminal booking', async ({ page }) => {
+  const saved = await page.evaluate(async () => {
+    const dev = window.dev04;
+    await dev.setup();
+    await dev.cashControl('MANUAL', 2100);
+    const prepared = await dev.doCommand({ type: 'CASH_WITHDRAWAL', playerId: dev.ids.alice, requestedCents: 50 });
+    if (!('instruction' in prepared) || !prepared.instruction) throw new Error('Missing original instruction');
+    const { intentId, planHash } = prepared.instruction;
+    const intent = await dev.active();
+    const payload = { type: 'INTENT_CONFIRM', intentId, observation: dev.planConfirmation(planHash) };
+    const valid = await dev.prepare(payload);
+    const pending = await dev.image();
+    const premature = await dev.execute(await dev.prepare({ type: 'INTENT_COMMIT', intentId }));
+    const wrongHash = await dev.execute(await dev.prepare({ ...payload, observation: { ...payload.observation, planHash: '0'.repeat(64) } }));
+    const wrongIntent = await dev.execute(await dev.prepare({ ...payload, intentId: dev.randomId() }));
+    const unauthorized = await dev.execute(valid, undefined, dev.randomId());
+    const priorGeneration = await dev.prepare(payload, undefined, { dataGenerationId: dev.randomId() });
+    const staleGeneration = await dev.execute(priorGeneration);
+    const staleRevision = await dev.execute(await dev.prepare(payload, undefined, undefined, intent.intentRevision + 1));
+    const aborted = await dev.execute(valid, 'abort');
+    const afterRefusals = await dev.image();
+    const confirmations = await Promise.all([dev.execute(valid), dev.execute(valid)]);
+    return { valid, pending, premature, wrongHash, wrongIntent, unauthorized, staleGeneration, staleRevision, aborted,
+      afterRefusals, confirmations, intent: await dev.active(), beforeFinal: await dev.image(), plan: intent.plan };
+  });
+  for (const rejection of [saved.premature, saved.wrongHash, saved.wrongIntent, saved.unauthorized,
+    saved.staleGeneration, saved.staleRevision, saved.aborted]) expect(rejection).toHaveProperty('error');
+  expect(saved.unauthorized).toEqual({ error: 'AUTHORITY_DENIED' });
+  expect(saved.staleRevision).toEqual({ error: 'REVISION_CONFLICT' });
+  expect(saved.afterRefusals).toEqual(saved.pending);
+  expect(saved.confirmations).toEqual(expect.arrayContaining([
+    expect.objectContaining({ status: 'COMMITTED' }), expect.objectContaining({ status: 'ALREADY_COMMITTED' }),
+  ]));
+  expect(saved.intent).toMatchObject({ status: 'PHYSICAL_CONFIRMED', observations: [{ effect: 'FULL',
+    cashOutCents: 50, cashInCents: 0, chipMovements: [], cashMovements: saved.plan.cashMovements.map((row) => ({
+      ...row, kind: 'PLANNED', observationMovementId: expect.any(String),
+    })) }] });
+  expect(saved.beforeFinal.ledgerTransactions).toEqual(saved.pending.ledgerTransactions);
+  expect(saved.beforeFinal.ledgerEntries).toEqual(saved.pending.ledgerEntries);
+  expect(saved.beforeFinal.chipMovements).toEqual(saved.pending.chipMovements);
+  await page.reload();
+  const result = await page.evaluate(async (valid) => {
+    const dev = window.dev04;
+    const replay = await dev.executePublic(valid);
+    const beforeFinal = await dev.image();
+    const active = await dev.active();
+    await dev.doCommand({ type: 'INTENT_COMMIT', intentId: active.id });
+    return { replay, beforeFinal, afterFinal: await dev.image() };
+  }, saved.valid);
+  expect(result.beforeFinal).toEqual(saved.beforeFinal);
+  expect(result.replay).toMatchObject({ response: { status: 'ALREADY_COMMITTED', result: { phase: 'PHYSICAL_CONFIRMED' } } });
+  expect(result.replay).not.toHaveProperty('instruction');
+  expect(result.afterFinal.ledgerTransactions).toHaveLength(saved.pending.ledgerTransactions!.length + 1);
+});
 
 test('G10/G11 terminal quota preserves intent and ledger and a retry is exactly once', async ({ page }) => {
   const result = await page.evaluate(async () => {
@@ -560,10 +656,12 @@ test('G10 Chromium process restart replays a terminal receipt without another ph
         const prepare = await dev.prepare({ type: 'CASH_WITHDRAWAL', playerId: dev.ids.alice, requestedCents: 50 });
         await dev.execute(prepare);
         const intent = await dev.active();
-        await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: dev.observation(intent.plan) });
+        const confirmation = await dev.prepare({ type: 'INTENT_CONFIRM', intentId: intent.id,
+          observation: dev.planConfirmation(intent.planHash) });
+        await dev.execute(confirmation);
         const terminal = await dev.prepare({ type: 'INTENT_COMMIT', intentId: intent.id });
         await dev.execute(terminal); // Deliberately discard the response before closing Chromium.
-        return { terminal, prepare, image: await dev.image() };
+        return { terminal, prepare, confirmation, image: await dev.image() };
       });
     } finally { await initial.close(); }
   })();
@@ -573,13 +671,17 @@ test('G10 Chromium process restart replays a terminal receipt without another ph
     await current.goto(route);
     await current.waitForFunction(() => Boolean(window.dev04));
     expect(await current.evaluate(() => window.dev04.image())).toEqual(saved.image);
-    const result = await current.evaluate(async ({ terminal, prepare }) => ({
+    const result = await current.evaluate(async ({ terminal, prepare, confirmation }) => ({
+      confirmation: await window.dev04.executePublic(confirmation),
       terminal: await window.dev04.executePublic(terminal), prepare: await window.dev04.executePublic(prepare), image: await window.dev04.image(),
     }), saved);
     expect(result.terminal).toMatchObject({ response: { status: 'ALREADY_COMMITTED', result: {
       phase: 'FINAL', transactionIds: [expect.any(String)], auditEventIds: [expect.any(String), expect.any(String)] } } });
     expect(result.prepare).toMatchObject({ response: { status: 'ALREADY_COMMITTED', result: {
       phase: 'PREPARED', transactionIds: [], movementIds: [] } } });
+    expect(result.confirmation).toMatchObject({ response: { status: 'ALREADY_COMMITTED', result: {
+      phase: 'PHYSICAL_CONFIRMED', transactionIds: [], movementIds: [] } } });
+    expect(result.confirmation).not.toHaveProperty('instruction');
     expect(result.prepare).not.toHaveProperty('instruction');
     expect(result.image).toEqual(saved.image);
   } finally { await restarted.close(); }

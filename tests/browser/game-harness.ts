@@ -47,7 +47,8 @@ async function setup() {
 }
 
 type Prepared = { expected: ReturnType<typeof rootToken>; command: CommandEnvelope };
-async function prepare(payload: unknown, commandId = contractSchemas.U.parse(crypto.randomUUID())): Promise<Prepared> {
+async function prepare(payload: unknown, commandId = contractSchemas.U.parse(crypto.randomUUID()),
+  authorityOverride?: { dataGenerationId: Uuid }, expectedIntentRevision?: number): Promise<Prepared> {
   const root = await current();
   const store = await opened();
   const draft = root.activeDraftId ? await store.main.getStore('gameDrafts').where('draftId').equals(root.activeDraftId).first() : undefined;
@@ -56,18 +57,18 @@ async function prepare(payload: unknown, commandId = contractSchemas.U.parse(cry
   const { installationId, databaseId, dataGenerationId, authorityEpoch, environment, fencingToken } = expected;
   return { expected, command: await signGameCommand({ commandId, commandHash: '0'.repeat(64), contractVersion: 1,
     idempotencyKey: commandId, issuedAt: new Date().toISOString(),
-    authority: { installationId, databaseId, dataGenerationId, authorityEpoch, environment, fencingToken },
+    authority: { installationId, databaseId, dataGenerationId, authorityEpoch, environment, fencingToken, ...authorityOverride },
     revisions: { expectedBusinessRevision: root.businessRevision, expectedDraftId: draft?.draftId ?? null,
-      expectedDraftRevision: draft?.draftRevision ?? null, expectedIntentRevision: intent?.intentRevision ?? null }, payload }) };
+      expectedDraftRevision: draft?.draftRevision ?? null, expectedIntentRevision: expectedIntentRevision ?? intent?.intentRevision ?? null }, payload }) };
 }
 
-async function execute(input: Prepared, fault?: 'abort' | 'quota' | 'unknown') {
+async function execute(input: Prepared, fault?: 'abort' | 'quota' | 'unknown', owner = ids.owner) {
   const store = await opened();
   const fail = () => { throw new DOMException('Injected at durable audit boundary', fault === 'quota' ? 'QuotaExceededError' : 'AbortError'); };
   const estimate = navigator.storage.estimate;
   if (fault === 'quota' || fault === 'abort') store.main.getStore('auditEvents').hook('creating').subscribe(fail);
   if (fault === 'unknown') navigator.storage.estimate = async () => ({});
-  try { return await gameDispatcher(store)(input.command, ids.owner, input.expected); }
+  try { return await gameDispatcher(store)(input.command, owner, input.expected); }
   catch (error) { return { error: error instanceof StorageError ? error.code : String(error) }; }
   finally {
     if (fault === 'quota' || fault === 'abort') store.main.getStore('auditEvents').hook('creating').unsubscribe(fail);
@@ -144,9 +145,13 @@ function observation(plan: Intent['plan'], effect: 'FULL' | 'PARTIAL' | 'NONE' |
     cashMovements: effect === 'UNKNOWN' ? null : cashMovements, chipMovements: effect === 'UNKNOWN' ? null : actual ?
       plan.chipMovements.map((row) => ({ ...row, kind: 'PLANNED', observationMovementId: crypto.randomUUID(), reason: null })) : [], reason: null };
 }
+function planConfirmation(planHash: string) {
+  return { kind: 'PLAN_CONFIRMED', observationId: crypto.randomUUID(), planHash, confirmedByOperator: true };
+}
+
 async function commitFull() {
   const intent = await active();
-  await doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: observation(intent.plan) });
+  await doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: planConfirmation(intent.planHash) });
   return doCommand({ type: 'INTENT_COMMIT', intentId: intent.id });
 }
 async function start(gameId = ids.game, sessionId = ids.session, cash = 2100) {
@@ -193,5 +198,5 @@ declare global {
 }
 const randomId = () => contractSchemas.U.parse(crypto.randomUUID());
 const api = { ids, randomId, setup, prepare, execute, doCommand, image, current, cashControl, inventory, allocation, active, preparation,
-  observation, commitFull, start, settled, misbookWithdrawal, executePublic };
+  observation, planConfirmation, commitFull, start, settled, misbookWithdrawal, executePublic };
 window.dev04 = api;
