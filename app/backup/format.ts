@@ -8,7 +8,7 @@ import { validateFunding } from '../finance/funding';
 import { validateLedger } from '../finance/ledger';
 import { baseline, requireState, stores, StorageError, tableNames } from '../storage/internal/schema';
 import type { Environment } from '../storage/internal/schema';
-import { checkReceipt } from '../storage/internal/state';
+import { checkReceipt, same } from '../storage/internal/state';
 import { decodeJsonBytes, fileLimit, parseStrictJson } from './strict-json';
 
 export type Snapshot = ReturnType<typeof contractSchemas.HomeSnapshotV1.parse>;
@@ -110,8 +110,47 @@ async function checkSnapshot(snapshot: Snapshot, environment: Environment, backu
       game.chipMovementIds.every((key) => movements.get(key)?.sessionId === game.sessionId) &&
       revision.snapshotHash === await snapshotHash(game), 'DATA_INVALID', 'Backup revision differs from its frozen history');
   }
+  const audit = new Map(data.auditEvents.map((event) => [event.id, event]));
+  const participants = new Map(data.gameParticipants.map((row) => [row.id, row]));
   for (const row of data.auditEvents) {
     requireState(row.operationIntentId === null || intents.has(row.operationIntentId), 'DATA_INVALID', 'Missing audit intent');
+    const payload = row.payload;
+    if (payload.action !== 'CHIP_REDEMPTION_COMMITTED') continue;
+    if (payload.kind === 'EXIT_WITHOUT_CHIPS') {
+      const participant = participants.get(payload.participantId);
+      const receipt = row.receipt;
+      requireState(participant?.status === 'EXITED' && participant.playerId === payload.playerId &&
+        participant.exitEvidence.kind === 'EXIT_WITHOUT_CHIPS' && participant.exitEvidence.auditEventId === row.id &&
+        participant.exitedAt === row.occurredAt && games.get(participant.gameId)?.sessionId === payload.sessionId &&
+        row.operationIntentId === null && receipt?.kind === 'STANDARD' && receipt.phase === 'NON_PHYSICAL' &&
+        receipt.outcome.kind === 'COMMITTED' && receipt.intentId === null,
+      'DATA_INVALID', 'Backup contains an invalid zero-chip exit');
+    } else {
+      const intent = intents.get(payload.redemption.operationIntentId);
+      requireState(intent?.payload.kind === 'CHIP_REDEMPTION' && intent.id === row.operationIntentId &&
+        intent.dataGenerationId === row.dataGenerationId && same(intent.terminalRedemption, payload.redemption) &&
+        (intent.status === 'COMMITTED' || intent.status === 'RESOLVED_PARTIAL') &&
+        data.auditEvents.some((commit) => commit.operationIntentId === intent.id &&
+          commit.correlationId === row.correlationId && commit.technicalRevision === row.technicalRevision &&
+          commit.dataGenerationId === row.dataGenerationId && commit.receipt?.kind === 'STANDARD' &&
+          commit.receipt.phase === 'FINAL' && commit.receipt.outcome.kind === 'COMMITTED' && commit.receipt.intentId === intent.id),
+      'DATA_INVALID', 'Backup contains a redemption without its terminal intent and receipt');
+    }
+  }
+  for (const participant of data.gameParticipants) {
+    if (participant.status !== 'EXITED') continue;
+    const evidence = participant.exitEvidence;
+    if (evidence.kind === 'EXIT_WITHOUT_CHIPS') {
+      const event = audit.get(evidence.auditEventId);
+      requireState(event?.payload.action === 'CHIP_REDEMPTION_COMMITTED' && event.payload.kind === 'EXIT_WITHOUT_CHIPS' &&
+        event.payload.participantId === participant.id, 'DATA_INVALID', 'Backup EXITED is missing its zero-chip audit');
+    } else {
+      const intent = intents.get(evidence.operationIntentId);
+      requireState(intent?.payload.kind === 'CHIP_REDEMPTION' && intent.payload.participantId === participant.id &&
+        intent.terminalRedemption?.participationEnded && intent.terminalRedemption.playerId === participant.playerId &&
+        intent.terminalRedemption.sessionId === games.get(participant.gameId)?.sessionId,
+      'DATA_INVALID', 'Backup EXITED is missing its full redemption');
+    }
   }
   try {
     const ledger = validateLedger({ accounts: data.accounts, transactions: data.ledgerTransactions, entries: data.ledgerEntries,

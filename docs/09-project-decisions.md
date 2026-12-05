@@ -936,3 +936,8 @@ DEC-583 — APPROVED 2026-12-05. Wariant B. DEV-04 obejmuje R06A, czyli trwałe 
 ## DEC-587 — Wspólne pokrycie AUTO
 
 **APPROVED, 2026-12-05.** Jedna nowsza zweryfikowana kopia operacyjna może spełnić kilka oczekujących obowiązków AUTO wyłącznie wtedy, gdy rzeczywisty payload zawiera każde wymagane zdarzenie źródłowe i receipt, a powiązania gałęzi i rewizji są zgodne. Brak pliku lub brak dowodu pozostawia obowiązek. Współdzielenie nie zastępuje niezależnego pliku końcowego ani nie ponawia finansów. [Aktywny kontrakt](30-home-backup-and-restore.md)
+
+
+## DEC-588 — proces implementacji i odbioru
+
+**APPROVED, 2026-12-05.** Priorytet to funkcjonalna aplikacja i całościowy odbiór G2. Zamrozić architekturę, zachować DEC-584, pełne recovery, integralność finansową, ochronę danych i wszystkie wymagania G2. P0 naprawiać natychmiast, P1 przed zależną funkcjonalnością, P2 kierować do backlogu integracyjnego, P3 do utrzymaniowego. Dodatkowy CLOSE wymaga potwierdzonego P0/P1. Właściciel odbiera DEV-05B-CLOSE w zakresie wykonanych dowodów, przenosi B-CLOSE-01/02 do DEV-05E i wymaga ukierunkowanej próby B-CLOSE-03. Autoryzowany jest wspólny DEV-05C/D w PR #6, z C przed D; zatrzymanie między C i D tylko przy rzeczywistym P0/P1 lub decyzji biznesowej.

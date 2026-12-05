@@ -1,3 +1,9 @@
+import type { TransferProof } from '../backup/transfer';
+import { exportRetired, transferSource } from '../backup/transfer';
+import { activateImported } from '../backup/activation';
+import type { TransitionOptions } from '../backup/activation';
+import { importSnapshot } from '../backup/importer';
+import type { ImportOptions } from '../backup/importer';
 import { backupCoordinator } from '../backup/coordinator';
 import { contractSchemas } from '../contracts';
 import type { CommandEnvelope, Uuid } from '../contracts';
@@ -12,7 +18,7 @@ import { readRoot } from '../storage/internal/state';
 import type { WriteResult } from '../storage/internal/writer';
 import { estimateSpace, openingBalance } from './bootstrap';
 import { closureRules } from './closures';
-import { controlRules } from './controls';
+import { controlRules, recoveryControlRules, transferControlRules } from './controls';
 import { operationRules } from './operations';
 import { recoveryStepPlanHash } from './physical';
 import type { PhysicalPlan } from './physical';
@@ -79,12 +85,21 @@ export async function openGame(environment: Environment) {
   return {
     inspect: () => inspect(db),
     backup,
+    transferSource: (command: unknown, options: TransitionOptions, copies?: TransferProof) =>
+      transferSource(db, command, options, copies),
+    exportRetired: (transferId: Uuid, target: FileSystemFileHandle) => exportRetired(db, transferId, target),
+    activateImport: (command: unknown, options: TransitionOptions) => activateImported(db, command, options),
+    importBackup: (command: unknown, options: ImportOptions, build: Root['activeBuild']) => importSnapshot(db, command, options, build),
+    transferControl: (command: unknown, owner: Uuid, expected: RootToken) =>
+      createInternalWriter(db, transferControlRules, { requireWebLocks: true })({ command, owner, expected }),
+    recoveryControl: (command: unknown, owner: Uuid, expected: RootToken) =>
+      createInternalWriter(db, recoveryControlRules, { requireWebLocks: true, recoveryControl: true })({ command, owner, expected }),
     reserveInstallation: (installationId: Uuid) => reserveInstallation(db, installationId),
     openingBalance: (command: unknown, build: Root['activeBuild']) => openingBalance(db, command, build),
     lease: async (owner: Uuid, durationMs: number) => {
       const { root } = await inspect(db);
       requireState(root, 'AUTHORITY_DENIED', 'Opening must finish before taking the writer lease');
-      await takeLease(db, rootToken(root), owner, durationMs);
+      await takeLease(db, rootToken(root), owner, durationMs, root.authorityStatus === 'RECOVERY_PENDING');
       await resumeAuto(owner);
       const current = await readRoot(db);
       requireState(current?.lease?.ownerId === owner, 'AUTHORITY_DENIED', 'Lease changed during backup recovery');

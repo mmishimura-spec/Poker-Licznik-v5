@@ -182,8 +182,13 @@ function checkBinding(binding: Binding, state: Snapshot, existing: boolean) {
 // Stage adapters belong to the owning domain service. DEV-02 registers no application adapters.
 export interface TransitionAdapter {
   main: (current: Root | undefined, binding: Binding) => { root: Root; event: AuditEvent;
-    openingRows?: readonly { table: Exclude<TableName, 'metadata'>; record: unknown }[] };
+    openingRows?: readonly { table: Exclude<TableName, 'metadata'>; record: unknown }[];
+    replacement?: { [N in Exclude<TableName, 'metadata'>]: readonly unknown[] };
+    transfer?: ReturnType<typeof contractSchemas.deviceTransfers.parse> };
+  // File and quota checks run outside IndexedDB, while still holding the MAIN/LOCAL Web Lock.
+  preflight?: (state: Snapshot) => Promise<void>;
   final: (next: Root, main: AuditEvent) => AuditEvent;
+  finalizeTransferId?: Uuid;
 }
 
 function checkStageEvent(event: AuditEvent, root: Root, binding: Binding, main?: AuditEvent) {
@@ -233,6 +238,10 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
   return locked(db, true, () => writeTransaction(async (): Promise<Stage> => {
     const local = await readLocal(db);
     requireState(local, 'DATA_INVALID', 'Missing LOCAL');
+    if (adapter.preflight) {
+      const current = await db.main.transaction('r', db.main.tables, () => snapshot(db, local));
+      await adapter.preflight(current);
+    }
     const state = await db.main.transaction('rw', db.main.tables, async () => {
       const current = await snapshot(db, local);
       if (current.stage === 'FINAL' && local.lastCompletedTransitionId === binding.transitionId) {
@@ -274,7 +283,7 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
       }
 
       if (current.stage === 'LOCAL_PREPARED') {
-        const { root, event, openingRows } = adapter.main(current.root, binding);
+        const { root, event, openingRows, replacement, transfer } = adapter.main(current.root, binding);
         const installed = parseRecord('metadata', { ...root, lease: null, transition: { phase: 'MAIN_COMMITTED', binding } });
         const sameGeneration = current.root?.dataGenerationId === installed.dataGenerationId;
         requireState(same(authorityOf(installed), binding.to) &&
@@ -296,6 +305,17 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
           requireState(binding.kind === 'INITIALIZE' && !current.root, 'AUTHORITY_DENIED', 'Opening records require empty MAIN');
           for (const { table, record } of openingRows) await db.main.getStore(table).add(parseRecord(table, record));
         }
+        if (replacement) {
+          requireState(binding.kind === 'RESTORE' || binding.kind === 'EMERGENCY',
+            'AUTHORITY_DENIED', 'Only import may replace logical tables');
+          for (const table of tableNames) {
+            if (table === 'metadata') continue;
+            const store = db.main.getStore(table);
+            await store.clear();
+            await store.bulkAdd(replacement[table].map((row) => parseRecord(table, row)));
+          }
+        }
+        if (transfer) await db.main.getStore('deviceTransfers').put(parseRecord('deviceTransfers', transfer));
         await db.main.getStore('metadata').put(installed);
         await db.main.getStore('auditEvents').add(audit);
         await checkRootReferences(db, installed);
@@ -309,6 +329,14 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
         const next = { ...advance(root, 'R', now), transition: null };
         const final = parseRecord('auditEvents', adapter.final(next, main));
         checkStageEvent(final, next, binding, main);
+        if (adapter.finalizeTransferId) {
+          requireState(binding.kind === 'ACTIVATE' || binding.kind === 'TRANSFER_CANCEL', 'AUTHORITY_DENIED', 'Unexpected transfer finalization');
+          const store = db.main.getStore('deviceTransfers');
+          const transfer = await store.get(adapter.finalizeTransferId);
+          requireState(transfer && transfer.status === (binding.kind === 'ACTIVATE' ? 'ACTIVATED' : 'CANCELLED'),
+            'DATA_INVALID', 'Transfer finalization evidence is missing');
+          await store.put({ ...transfer, completedAt: final.occurredAt, updatedAt: final.occurredAt });
+        }
         await db.main.getStore('metadata').put(next);
         await db.main.getStore('auditEvents').add(final);
         return { ...current, stage: 'FINAL' as const };

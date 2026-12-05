@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 587,
+  "count": 588,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8290,6 +8290,31 @@
         "DEC-565",
         "DEC-572",
         "DEC-583",
+        "DEC-584"
+      ]
+    },
+    {
+      "decisionId": "DEC-588",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-BK",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "tasks/DEV-05.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-567",
+        "DEC-569",
         "DEC-584"
       ]
     }

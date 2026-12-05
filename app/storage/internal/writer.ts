@@ -67,20 +67,20 @@ export async function commandHash(request: CommandEnvelope): Promise<string> {
   return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-function activeContext(root: Root | undefined, local: Installation | undefined): asserts root is Root {
+function activeContext(root: Root | undefined, local: Installation | undefined, recoveryControl = false): asserts root is Root {
   requireState(root && local && !root.transition && !local.transition && !root.pendingMigrationId && !root.appProcess &&
-    root.authorityStatus === 'ACTIVE' && same(authorityOf(root), local.context),
+    root.authorityStatus === (recoveryControl ? 'RECOVERY_PENDING' : 'ACTIVE') && same(authorityOf(root), local.context),
   'AUTHORITY_DENIED', 'ROOT/LOCAL not authorized for ordinary writes');
 }
 
-export function takeLease(db: Stores, expected: RootToken, owner: Uuid, durationMs: number) {
+export function takeLease(db: Stores, expected: RootToken, owner: Uuid, durationMs: number, recoveryControl = false) {
   requireState(contractSchemas.U.safeParse(owner).success && Number.isSafeInteger(durationMs) && durationMs > 0,
     'VALIDATION_FAILED', 'Invalid lease request');
   return locked(db, false, () => writeTransaction(async () => {
     const local = await readLocal(db);
     return db.main.transaction('rw', db.main.getStore('metadata'), async () => {
       const root = await readRoot(db);
-      activeContext(root, local);
+      activeContext(root, local, recoveryControl);
       requireRootCas(root, expected);
       const now = Date.now();
       requireState(!root.lease || root.lease.ownerId === owner || Date.parse(root.lease.expiresAt) <= now,
@@ -295,7 +295,7 @@ export type WriteResult =
   | { status: 'RECOVERY_REQUIRED' | 'REJECTED'; error: ReturnType<typeof contractSchemas.DomainErrorV1.parse>;
       auditEventId: Uuid; intentId: Uuid | null };
 
-export function createInternalWriter(db: Stores, rules: InternalRules, options?: { requireWebLocks: true }) {
+export function createInternalWriter(db: Stores, rules: InternalRules, options?: { requireWebLocks: true; recoveryControl?: true }) {
   return async (input: WriteInput): Promise<WriteResult> => {
     const parsed = contractSchemas.CommandEnvelopeV1.safeParse(input.command);
     requireState(parsed.success && !('expectedLocalRevision' in parsed.data), 'VALIDATION_FAILED', 'Bad ordinary command');
@@ -322,7 +322,7 @@ export function createInternalWriter(db: Stores, rules: InternalRules, options?:
       const compiled = rule.compile ? await (async () => {
         const root = await db.main.transaction('r', stores, async () => {
           const root = await readRoot(db);
-          activeContext(root, local);
+          activeContext(root, local, options?.recoveryControl);
           authorize(root, request, input.owner, now);
           await checkRootReferences(db, root);
           if (await lookup(db, root, request)) return;
@@ -341,7 +341,7 @@ export function createInternalWriter(db: Stores, rules: InternalRules, options?:
       })() : undefined;
       return db.main.transaction('rw', stores, async () => {
         const root = await readRoot(db);
-        activeContext(root, local);
+        activeContext(root, local, options?.recoveryControl);
         authorize(root, request, input.owner, Date.now());
         await checkRootReferences(db, root);
         const previous = await lookup(db, root, request);

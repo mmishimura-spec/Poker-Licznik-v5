@@ -3,7 +3,7 @@ Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i pods
 
 ## Odbiór DEV-04
 
-Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 scalono po odrębnej zgodzie właściciela. Commit na main to `94ab02f83dc7e68d72e42b38d27c93a8a4ba2396`. Właściciel odebrał DEV-05A i DEC-584 B dla `8c8455e773641c6566728f37c55841826c54db23`. W PR #6 autoryzowany jest wyłącznie [DEV-05B-CLOSE](tasks/DEV-05.md#dev-05b--auto-r06b-idempotencja-awarie-i-rotacja).
+Właściciel zaakceptował DEV-04-SIMPLIFY-03 dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c` w PR #5. Odbiór obejmuje G01–G12, U01–U05, P01–P08, R01–R05 i R06A w zakresie DEV-04. P08 w części rzeczywistego restore oraz R06B pozostają OPEN w DEV-05. G1 READY. G2 NOT EVALUATED. PR #5 scalono po odrębnej zgodzie właściciela. Commit na main to `94ab02f83dc7e68d72e42b38d27c93a8a4ba2396`. Właściciel odebrał DEV-05A i DEC-584 B dla `8c8455e773641c6566728f37c55841826c54db23`. Właściciel odebrał DEV-05B-CLOSE w zakresie wykonanych dowodów. W PR #6 autoryzowany jest [wspólny DEV-05C/D](tasks/DEV-05.md), najpierw C.
 
 ## Uruchomienie DEV-01
 
@@ -19,7 +19,7 @@ Wymagane są Node z `.node-version` oraz Python 3.12. Zainstaluj zależności pr
 - [RTM](docs/18-requirements-traceability-matrix.md)
 - [Luki](docs/traceability/gaps.json)
 
-587 wpisów w rejestrze decyzji, 19 tabel (DEC-518), 24 typy audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 2+1+1 w pełnym JSON NONE + SHA-256. Transfer używa jednego zamrożonego pliku. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
+588 wpisów w rejestrze decyzji, 19 tabel (DEC-518), 24 typy audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 2+1+1 w pełnym JSON NONE + SHA-256. Transfer używa jednego zamrożonego pliku. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
 
 
 **Historyczna DEC-553** szczegółowo opisana w [66](docs/66-final-04-approved-funding-reconstruction.md) została zastąpiona przez DEC-562. Obowiązuje zakaz nowego finansowania bez wcześniejszego trwałego intentu.

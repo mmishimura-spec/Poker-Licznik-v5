@@ -49,7 +49,7 @@ async function directory(db: Stores) {
   return (await navigator.storage.getDirectory()).getDirectoryHandle(`poker-backups-${db.environment}`, { create: true });
 }
 
-async function existing(dir: FileSystemDirectoryHandle, name: string) {
+export async function existing(dir: FileSystemDirectoryHandle, name: string) {
   try {
     return await dir.getFileHandle(name);
   } catch (error) {
@@ -58,7 +58,7 @@ async function existing(dir: FileSystemDirectoryHandle, name: string) {
   }
 }
 
-async function writeFile(handle: FileSystemFileHandle, bytes: Uint8Array<ArrayBuffer>) {
+export async function writeFile(handle: FileSystemFileHandle, bytes: Uint8Array<ArrayBuffer>) {
   const writable = await handle.createWritable();
   try {
     await writable.write(bytes);
@@ -69,7 +69,7 @@ async function writeFile(handle: FileSystemFileHandle, bytes: Uint8Array<ArrayBu
   }
 }
 
-function sameBytes(first: Uint8Array, second: Uint8Array) {
+export function sameBytes(first: Uint8Array, second: Uint8Array) {
   return first.byteLength === second.byteLength && first.every((value, index) => value === second[index]);
 }
 
@@ -106,11 +106,10 @@ function historyIdentity(row: History): Artifact {
   return identity;
 }
 
-async function capture(db: Stores, request: Request) {
-  const authorized = await context(db, request);
+export async function captureSnapshot(db: Stores, authorized: Root, backupId: Uuid, backupType: BackupType) {
   return db.main.transaction('r', db.main.tables, async () => {
     const root = await readRoot(db);
-    requireRootCas(root, request.expected);
+    requireRootCas(root, rootToken(authorized));
     requireState(same(root, authorized), 'REVISION_CONFLICT', 'ROOT changed during backup capture');
     await checkRootReferences(db, root);
     requireState(await db.main.getStore('metadata').count() === 1, 'DATA_INVALID', 'Backup requires a single ROOT');
@@ -119,7 +118,7 @@ async function capture(db: Stores, request: Request) {
     const arrays = await Promise.all(tableNames.filter((name) => name !== 'metadata')
       .map(async (name) => [name, await db.main.getStore(name).toArray()] as const));
     return contractSchemas.HomeSnapshotV1.parse({
-      backupId: request.backupId, backupType: request.type,
+      backupId, backupType,
       appVersion: root.appVersion, schemaVersion: root.schemaVersion, environment: db.environment,
       createdAt: new Date().toISOString(), databaseId: root.databaseId, sourceInstallationId: root.installationId,
       dataGenerationId: root.dataGenerationId, businessRevision: root.businessRevision, recoveryRevision: root.recoveryRevision,
@@ -216,7 +215,7 @@ export function backupCoordinator(db: Stores) {
         const name = fileName(request.backupId);
         let handle = await existing(dir, name);
         if (stage === 'GENERATED' && !prior && (!handle || !(await handle.getFile()).size)) {
-          const snapshot = await capture(db, request);
+          const snapshot = await captureSnapshot(db, root, request.backupId, request.type);
           const bytes = await encodeBackup(snapshot, db.environment, request.type);
           const available = await estimateSpace();
           requireState(available !== null && available >= backupRequiredBytes(bytes.byteLength),

@@ -1,6 +1,6 @@
 # DEV-05 — plan i kryteria odbioru
 
-**Właściciel odebrał DEV-05A i DEC-584 B dla `8c8455e773641c6566728f37c55841826c54db23`. Autoryzowany jest wyłącznie DEV-05B-CLOSE od `8279dba17ec65b38b41ae9ad8de597639f733073`** w PR #6 na gałęzi `codex/dev-05`. DEV-05C–E wymagają osobnego odbioru i zgody na rozpoczęcie. DEV-04 odebrano dla `007f8d54cfc8becc2e329b8db67ace993bbb7a5c`. R06A zaakceptowany w DEV-04. **R06B oraz P08 w zakresie rzeczywistego restore pozostają OPEN.** G1 READY. G2 NOT EVALUATED. [Raport odbioru](../docs/dev/DEV-04-SIMPLIFY-03-results.md) · [Plan implementacji](../docs/84-implementation-start.md)
+**Właściciel odebrał DEV-05B-CLOSE w zakresie wykonanych dowodów dla `9c9607e1103d1e7e207fdb79bb2004b40a068152`.** W PR #6 autoryzowany jest wspólny pakiet DEV-05C/D z kolejnością C przed D. P08 i R06B.4 wymagają dowodów wykonawczych. G1 READY. G2 NOT EVALUATED. [DEC-588](../docs/09-project-decisions.md#dec-588--proces-implementacji-i-odbioru)
 
 ## Kolejność i wspólne mechanizmy
 
@@ -52,9 +52,11 @@ Grupy nie zastępują kryteriów etapów. Wspólne narzędzia awarii, restartu i
 
 ### DEV-05E — integracja, recovery i odbiór
 
+- B-CLOSE-01 i B-CLOSE-02 przeniesione do DEV-05E. B-CLOSE-03 ma ukierunkowaną próbę przed restore. Naprawa przed zależną funkcjonalnością jest wymagana po potwierdzeniu P0/P1. Przy klasyfikacji porównać wprost wynik z wcześniej wykonanymi dowodami, zachować zakres OPEN dla niewykonanych dowodów.
+
 - Połączyć dowody z A–D w jedną macierz scenariusz → kontrakt → test → wynik i SHA. Wspólne próby końcowe: zatwierdzenie → AUTO → restart → plik → restore, transfer z przerwaniem ROOT/LOCAL oraz odmowa EMERGENCY. Współdzielić przypadki błędów pliku i koordynatora. W kolejnym trybie dodać tylko różnice w autoryzacji, stanie i skutku. Udokumentować rzeczywistą konfigurację uruchomienia i odrębnie dowody z urządzenia docelowego.
 - Sprawdzić pojemność zgodnie z CAP-01–06 oraz S26–S28: reprezentatywna baza 480 gier, brak miejsca przy finansach i przy plikach/imporcie z TRANSFER. Użyć właściwego preflight dla stagingu i współistniejących danych, zachować rezerwę recovery i wykonać próbę zmiany rewizji opartej na CAS. Liczba 480 to rozmiar scenariusza, bez ograniczenia gier lub rebuy. Gdy próba na rzeczywistym urządzeniu pozostaje do G2, odnotować to wprost.
-- **Odbiór E:** pełny istniejący zestaw aplikacji i Chromium/IndexedDB, typecheck, lint, build TEST/PROD, kontrola katalogu i CI, z wynikami i bez nierozwiązanych Critical/High w zakresie odbioru. Regresja formalna według polityki CI. R06B i rzeczywisty P08 mogą uzyskać PASS dopiero po komplecie przypisanych dowodów. Zachować osobny status wymagań niezależnego audytu, pokrycia minimum 95% linii krytycznych domen i wszystkich krytycznych gałęzi, oraz walidacji docelowego urządzenia. Zachować 19 tabel, 56 poleceń, 86 akcji, 587 decyzji, 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Bramy i GAP zmieniać wyłącznie z odpowiednim dowodem i zgodą właściciela. [Katalog scenariuszy](../docs/35-home-active-tests.json) · [Bramy](../docs/37-home-implementation-readiness.md)
+- **Odbiór E:** pełny istniejący zestaw aplikacji i Chromium/IndexedDB, typecheck, lint, build TEST/PROD, kontrola katalogu i CI, z wynikami i bez nierozwiązanych Critical/High w zakresie odbioru. Regresja formalna według polityki CI. R06B i rzeczywisty P08 mogą uzyskać PASS dopiero po komplecie przypisanych dowodów. Zachować osobny status wymagań niezależnego audytu, pokrycia minimum 95% linii krytycznych domen i wszystkich krytycznych gałęzi, oraz walidacji docelowego urządzenia. Zachować 19 tabel, 56 poleceń, 86 akcji, 588 decyzji, 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Bramy i GAP zmieniać wyłącznie z odpowiednim dowodem i zgodą właściciela. [Katalog scenariuszy](../docs/35-home-active-tests.json) · [Bramy](../docs/37-home-implementation-readiness.md)
 
 ## R06B — kryteria odbioru
 

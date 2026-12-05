@@ -265,6 +265,7 @@ export function backupTestApi() {
   return {
     open: () => openGame('TEST'),
     readBackup,
+    sign: signGameCommand,
     async request(backupId = randomId(), type: 'LOCAL' | 'EXTERNAL' = 'LOCAL') {
       return { backupId, commandId: randomId(), type, owner: ids.owner, expected: await currentToken() };
     },
