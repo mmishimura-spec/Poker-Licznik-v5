@@ -24,9 +24,9 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
     const before = await dev.image();
     const { command } = await dev.prepare({ type: 'RESTORE', mode: 'STANDARD', backupId: freeze.backupId, checksum, reason: 'Próba restore' });
     const steps = [];
-    async function run(source: File) {
+    async function run(source?: File) {
       const current = await api.inspect();
-      return api.importBackup(command, { file: source, type: 'LOCAL', owner: dev.ids.owner, expected: await dev.currentToken(),
+      return api.importBackup(command, { ...(source ? { file: source } : {}), type: 'LOCAL', owner: dev.ids.owner, expected: await dev.currentToken(),
         localRevision: current.local!.revision, protection: handle }, current.root!.activeBuild);
     }
     let rejected;
@@ -57,7 +57,7 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
         finally { IDBObjectStore.prototype.add = add; }
         afterAbort = await dev.image();
       }
-      steps.push(await run(file));
+      steps.push(await run(i < 3 ? file : undefined));
     }
     const after = await dev.image();
     let block;

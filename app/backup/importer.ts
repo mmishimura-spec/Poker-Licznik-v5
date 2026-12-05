@@ -20,7 +20,7 @@ export interface ImportOptions {
   owner?: Uuid;
   expected: RootToken | null;
   localRevision: number;
-  file: File;
+  file?: File;
   type: BackupType;
   protection?: FileSystemFileHandle;
 }
@@ -105,15 +105,9 @@ export async function importSnapshot(db: Stores, input: unknown, options: Import
     await commandHash(command) === command.commandHash, 'VALIDATION_FAILED', 'Invalid import command');
   requireState(build.environment === db.environment, 'AUTHORITY_DENIED', 'Wrong build environment');
   contractSchemas.BuildIdentity.parse(build);
-  const copy = await readBackup(options.file, db.environment, options.type);
-  const frozen = checkSource(command, copy);
-  requireState(build.minSchemaVersion <= copy.snapshot.schemaVersion && build.maxSchemaVersion >= copy.snapshot.schemaVersion,
-    'UNKNOWN_CONTRACT_VERSION', 'Build cannot open the imported schema');
   const state = await inspect(db);
   const { root, local } = state;
   requireState(local, 'AUTHORITY_DENIED', 'Install target must be reserved');
-  requireState(!frozen || copy.snapshot.sourceInstallationId !== local.context.installationId,
-    'TRANSFER_TARGET_MISMATCH', 'Transfer source and target must differ');
   const existing = state.binding;
   if (!existing && state.stage === 'FINAL' && local.lastCompletedTransitionId === command.commandId) {
     const final = await db.main.getStore('auditEvents').where('[transitionIndexId+transitionIndexStage]')
@@ -125,6 +119,24 @@ export async function importSnapshot(db: Stores, input: unknown, options: Import
     checkReceipt(final);
     return 'FINAL';
   }
+  if (existing && (state.stage === 'MAIN_COMMITTED' || state.stage === 'LOCAL_COMMITTED')) {
+    return advanceTransition(db, existing, command, options.expected, options.localRevision, {
+      main: () => { throw new Error('Already committed import cannot replace MAIN again'); },
+      final: (next, main) => {
+        requireState(main.payload.action === 'RESTORE_COMPLETED' || main.payload.action === 'EMERGENCY_TAKEOVER',
+          'DATA_INVALID', 'MAIN receipt does not identify a committed import');
+        const now = Date.now();
+        return stageAudit(next, existing, { ...main.payload, transitionStage: 'FINAL' }, now, main);
+      },
+    });
+  }
+  requireState(options.file, 'VALIDATION_FAILED', 'Uncommitted import requires the actual backup file');
+  const copy = await readBackup(options.file, db.environment, options.type);
+  const frozen = checkSource(command, copy);
+  requireState(build.minSchemaVersion <= copy.snapshot.schemaVersion && build.maxSchemaVersion >= copy.snapshot.schemaVersion,
+    'UNKNOWN_CONTRACT_VERSION', 'Build cannot open the imported schema');
+  requireState(!frozen || copy.snapshot.sourceInstallationId !== local.context.installationId,
+    'TRANSFER_TARGET_MISMATCH', 'Transfer source and target must differ');
   const emergency = payload.type === 'EMERGENCY_TAKEOVER';
   const now = Date.now(), stamp = new Date(now).toISOString();
   const from = existing?.from ?? (root ? authorityOf(root) : local.context);
@@ -146,8 +158,7 @@ export async function importSnapshot(db: Stores, input: unknown, options: Import
   const image = copy.snapshot.data;
   const projected = image.metadata[0]!;
   let unresolvedObligations = false;
-  if (binding.protectedBranch && options.protection &&
-    state.stage !== 'MAIN_COMMITTED' && state.stage !== 'LOCAL_COMMITTED') {
+  if (binding.protectedBranch && options.protection) {
     const previous = await readBackup(await options.protection.getFile(), db.environment, 'LOCAL');
     requireState(previous.checksum === binding.protectedBranch.checksum, 'AUTHORITY_DENIED', 'Previous branch changed');
     unresolvedObligations = !same(obligations(image), obligations(previous.snapshot.data));
