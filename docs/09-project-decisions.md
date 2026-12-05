@@ -922,6 +922,8 @@ DEC-583 — APPROVED 2026-12-05. Wariant B. DEV-04 obejmuje R06A, czyli trwałe 
 - Konsolidować przy okazji autoryzowanych prac i wyłącznie po zapisaniu mapowania wcześniejszych asercji na dowody zastępcze. Zachować niezależność oracle i zakres odmów, awarii i przypadków granicznych. Zachować 735 historycznych dowodów, 30 scenariuszy i 17 regresji v4. Nowych modeli formalnych nie tworzyć. Pełna regresja formalna wyłącznie według obowiązującej polityki CI.
 - Zachować pełne recovery techniczne, integralność finansową, ochronę danych i dotychczasowe kryteria odbioru. Próg G2 to minimum 95% linii krytycznych domen i dowód dla wszystkich krytycznych gałęzi. Zamknięcie GAP nadal wymaga dowodu. [Grupy B01–B10](../tasks/DEV-05.md#grupy-dowodów-b01b10)
 
+Doprecyzowanie obowiązującej metodologii zawiera [DEC-589](#dec-589--redukcja-testów-i-zużycia-tokenów).
+
 
 ## DEC-585 — Bezpieczny cleanup OPFS
 
@@ -941,3 +943,13 @@ DEC-583 — APPROVED 2026-12-05. Wariant B. DEV-04 obejmuje R06A, czyli trwałe 
 ## DEC-588 — proces implementacji i odbioru
 
 **APPROVED, 2026-12-05.** Priorytet to funkcjonalna aplikacja i całościowy odbiór G2. Zamrozić architekturę, zachować DEC-584, pełne recovery, integralność finansową, ochronę danych i wszystkie wymagania G2. P0 naprawiać natychmiast, P1 przed zależną funkcjonalnością, P2 kierować do backlogu integracyjnego, P3 do utrzymaniowego. Dodatkowy CLOSE wymaga potwierdzonego P0/P1. Właściciel odbiera DEV-05B-CLOSE w zakresie wykonanych dowodów, przenosi B-CLOSE-01/02 do DEV-05E i wymaga ukierunkowanej próby B-CLOSE-03. Autoryzowany jest wspólny DEV-05C/D w PR #6, z C przed D; zatrzymanie między C i D tylko przy rzeczywistym P0/P1 lub decyzji biznesowej.
+
+Doprecyzowanie obowiązującej metodologii zawiera [DEC-589](#dec-589--redukcja-testów-i-zużycia-tokenów).
+
+## DEC-589 — redukcja testów i zużycia tokenów
+
+**APPROVED, 2026-12-05.** Uzupełnia DEC-584 i DEC-588. Konsoliduj równoważne testy podczas bieżącej implementacji. Współdziel asercje i stosuj parametryzację. Usuń przypadek dopiero po wykazaniu duplikacji i udokumentowaniu, który dowód zachowuje jego wymagania, krytyczne gałęzie i istotne asercje. Zachowaj niezależne oracle. Redukcja o 30–35% to cel orientacyjny bez limitu i bez odrębnego etapu.
+
+Podczas implementacji uruchamiaj testy zmienianych i zależnych modułów. Pełną regresję wykonuj na zakończenie głównego pakietu oraz zgodnie z wymaganym CI. Wykorzystuj poprawne wyniki ponownie, jeśli żadna zmiana na nie nie wpływa. Szczegółowe logi analizuj przy błędach. Zachowaj historyczne dowody formalne i uruchamiaj ponownie wyłącznie wymagane kontrole. Raport ogranicz do 200 słów. Opis rzeczywistego blokera może przekroczyć ten limit.
+
+Zachowaj pełne recovery, integralność finansową, ochronę danych i wszystkie wymagania G2, w tym minimum 95% linii krytycznych domen i wszystkie krytyczne gałęzie. Kontynuuj autoryzowany pakiet bez zatrzymywania prac z powodu optymalizacji.
