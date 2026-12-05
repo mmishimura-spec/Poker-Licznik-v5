@@ -4,7 +4,7 @@ import type {} from './game-harness';
 test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financial authority closed', async ({ page }) => {
   await page.goto('/tests/browser/harness.html');
   await page.waitForFunction(() => Boolean(window.dev05));
-  const result = await page.evaluate(async () => {
+  const committed = await page.evaluate(async () => {
     const dev = window.dev04;
     await dev.setup(true);
     await dev.start(dev.ids.game, dev.ids.session, 3100, true);
@@ -24,9 +24,9 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
     const before = await dev.image();
     const { command } = await dev.prepare({ type: 'RESTORE', mode: 'STANDARD', backupId: freeze.backupId, checksum, reason: 'Próba restore' });
     const steps = [];
-    async function run(source?: File) {
+    async function run(source: File) {
       const current = await api.inspect();
-      return api.importBackup(command, { ...(source ? { file: source } : {}), type: 'LOCAL', owner: dev.ids.owner, expected: await dev.currentToken(),
+      return api.importBackup(command, { file: source, type: 'LOCAL', owner: dev.ids.owner, expected: await dev.currentToken(),
         localRevision: current.local!.revision, protection: handle }, current.root!.activeBuild);
     }
     let rejected;
@@ -44,7 +44,7 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
     const rejectedImage = await dev.image();
     let interrupted;
     let beforeAbort, afterAbort;
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 3; i++) {
       if (i === 2) {
         beforeAbort = await dev.image();
         const add = IDBObjectStore.prototype.add;
@@ -57,7 +57,24 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
         finally { IDBObjectStore.prototype.add = add; }
         afterAbort = await dev.image();
       }
-      steps.push(await run(i < 3 ? file : undefined));
+      steps.push(await run(file));
+    }
+    api.close();
+    return { before, rejected, semanticDenial, rejectedImage, steps, beforeAbort, afterAbort, interrupted,
+      command, backupId: freeze.backupId };
+  });
+
+  // Exercise recovery with a new JS context and no retained File or OPFS handle.
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.dev05));
+  const resumed = await page.evaluate(async ({ command, backupId }) => {
+    const dev = window.dev04;
+    const api = await window.dev05.open();
+    const steps = [];
+    for (let i = 0; i < 3; i++) {
+      const current = await api.inspect();
+      steps.push(await api.importBackup(command, { type: 'LOCAL', owner: dev.ids.owner, expected: await dev.currentToken(),
+        localRevision: current.local!.revision }, current.root!.activeBuild));
     }
     const after = await dev.image();
     let block;
@@ -70,7 +87,7 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
     };
     const cashReconciliationId = dev.randomId(), chipInventoryId = dev.randomId();
     const activation = { type: 'TRANSFER_ACTIVATE', mode: 'STANDARD', restoreId: command.commandId,
-      backupId: freeze.backupId, cashReconciliationId, chipInventoryId, confirmed: true };
+      backupId, cashReconciliationId, chipInventoryId, confirmed: true };
     const early = await dev.prepare(activation);
     let premature;
     try { await api.activateImport(early.command, { owner: dev.ids.owner, expected: early.expected,
@@ -90,8 +107,9 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
     }));
     const final = await dev.image();
     api.close();
-    return { before, rejected, semanticDenial, rejectedImage, steps, beforeAbort, afterAbort, interrupted, after, block, premature, activationStages, final };
-  });
+    return { steps, after, block, premature, activationStages, final };
+  }, { command: committed.command, backupId: committed.backupId });
+  const result = { ...committed, ...resumed, steps: [...committed.steps, ...resumed.steps] };
   expect(result.rejected).toBe('VALIDATION_FAILED');
   expect(result.semanticDenial).toBe('DATA_INVALID');
   expect(result.rejectedImage).toEqual(result.before);
