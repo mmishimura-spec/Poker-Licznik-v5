@@ -1,3 +1,4 @@
+import { acceptSolver, SolverController } from '../../app/analysis/solver-client';
 import { contractSchemas } from '../../app/contracts';
 import { listAutoJobs } from '../../app/backup/automatic';
 import { readBackup } from '../../app/backup/format';
@@ -264,6 +265,17 @@ window.dev04 = api;
 export function backupTestApi() {
   return {
     open: () => openGame('TEST'),
+    async solveStart() {
+      const api = await openGame('TEST');
+      const controller = new SolverController();
+      try {
+        const requestId = randomId();
+        const current = () => api.allocationInput(requestId, ids.owner, { mode: 'START' });
+        const input = await current();
+        const result = await controller.solve(input);
+        return { result, accepted: await acceptSolver(input, result, null, current) };
+      } finally { controller.close(); api.close(); }
+    },
     readBackup,
     sign: signGameCommand,
     async request(backupId = randomId(), type: 'LOCAL' | 'EXTERNAL' = 'LOCAL') {

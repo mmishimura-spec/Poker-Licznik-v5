@@ -136,7 +136,16 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
   const source = await page.evaluate(async () => {
     const dev = window.dev04;
     await dev.setup();
+    const roster = await dev.start();
+    await dev.doCommand({ type: 'COUNTING_START', sessionId: dev.ids.session });
+    await dev.inventory(dev.ids.session, 200, 100);
+    await dev.doCommand({ type: 'GAME_SETTLEMENT', sessionId: dev.ids.session, counts: roster.map(({ id, playerId }) =>
+      ({ participantId: id, counts: [{ colorId: dev.ids.red, quantity: playerId === dev.ids.alice ? 150 : 50 },
+        { colorId: dev.ids.blue, quantity: playerId === dev.ids.alice ? 75 : 25 }] })) });
+    await dev.commitFull();
+    await dev.cashControl('AFTER_GAME', 2300, dev.ids.session);
     const api = await window.dev05.open();
+    const stats = (await api.statistics()).projection;
     const draft = await window.dev05.request(undefined, 'EXTERNAL');
     await api.backup.generate(draft);
     const folder = await navigator.storage.getDirectory();
@@ -146,7 +155,7 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
     const externalText = await (await target.getFile()).text();
     const sourceImage = await dev.image();
     api.close();
-    return { externalText, sourceImage };
+    return { externalText, sourceImage, stats };
   });
   const sequence = ['ROOT_PREPARED', 'LOCAL_PREPARED', 'MAIN_COMMITTED', 'LOCAL_COMMITTED', 'FINAL', 'FINAL'];
   for (const mode of ['STANDARD', 'EMERGENCY'] as const) {
@@ -185,7 +194,7 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
         };
         const cashReconciliationId = dev.randomId(), chipInventoryId = dev.randomId();
         await send({ type: 'CASH_CONTROL_START', controlId: cashReconciliationId, sessionId: null, trigger: 'RESTORE' });
-        await send({ type: 'CASH_COUNT_RECORD', controlId: cashReconciliationId, count: { kind: 'TOTAL', totalCents: 2100 },
+        await send({ type: 'CASH_COUNT_RECORD', controlId: cashReconciliationId, count: { kind: 'TOTAL', totalCents: 2300 },
           observationId: dev.randomId(), reason: null });
         await send({ type: 'CHIP_CONTROL_START', inventoryId: chipInventoryId, sessionId: null, trigger: 'RESTORE', versionId: dev.ids.set });
         await send({ type: 'CHIP_COUNT_RECORD', inventoryId: chipInventoryId, observationId: dev.randomId(), reason: null,
@@ -200,13 +209,19 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
             expected: await dev.currentToken(), localRevision: (await api.inspect()).local!.revision }));
         } catch (error) { deny = (error as { code?: string }).code; }
         const image = await dev.image();
+        const stats = (await api.statistics()).projection;
         api.close();
-        return { deny, image, stages, imported, activation, beforeActivation };
+        return { deny, image, stages, imported, activation, beforeActivation, stats };
       }, { mode, externalText: source.externalText });
       expect(result.stages).toEqual(sequence.slice(1));
       expect(result.imported.metadata).toMatchObject([{ authorityStatus: 'RECOVERY_PENDING' }]);
       expect(result.image.metadata).toMatchObject([{ authorityStatus: mode === 'STANDARD' ? 'ACTIVE' : 'RECOVERY_PENDING' }]);
       expect(result.image.ledgerEntries).toEqual(source.sourceImage.ledgerEntries);
+      expect(result.stats.dataGenerationId).not.toEqual(source.stats.dataGenerationId);
+      expect(result.stats.players).toEqual(source.stats.players);
+      expect(result.stats.ranking).toEqual(source.stats.ranking);
+      expect(result.stats.rows.map(({ investment, final, profit }) => ({ investment, final, profit })))
+        .toEqual([{ investment: 1000n, final: 1500n, profit: 500n }, { investment: 1000n, final: 500n, profit: -500n }]);
       if (mode === 'EMERGENCY') {
         expect(result.deny).toBe('AUTHORITY_DENIED');
         expect(result.image).toEqual(result.beforeActivation);

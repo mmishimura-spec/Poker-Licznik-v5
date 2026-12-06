@@ -1,3 +1,5 @@
+import { readAllocationInput } from '../analysis/allocation-source';
+import { readStatistics } from '../analysis/statistics';
 import { activateImported } from '../backup/activation';
 import type { TransitionOptions } from '../backup/activation';
 import { importSnapshot } from '../backup/importer';
@@ -83,6 +85,10 @@ export async function openGame(environment: Environment) {
   return {
     inspect: () => inspect(db),
     backup,
+    allocationInput: (...args: Parameters<typeof readAllocationInput> extends [Stores, ...infer Rest] ? Rest : never) =>
+      readAllocationInput(db, ...args),
+    statistics: (filter?: Parameters<typeof readStatistics>[1], rank?: Parameters<typeof readStatistics>[2]) =>
+      readStatistics(db, filter, rank),
     activateImport: (command: unknown, options: TransitionOptions) => activateImported(db, command, options),
     importBackup: (command: unknown, options: ImportOptions, build: Root['activeBuild']) => importSnapshot(db, command, options, build),
     recoveryControl: (command: unknown, owner: Uuid, expected: RootToken) =>

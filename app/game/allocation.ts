@@ -8,7 +8,7 @@ import type { GameContext } from './context';
 type Allocation = ReturnType<typeof contractSchemas.AcceptedAllocationV1.parse>;
 type Input = ReturnType<typeof contractSchemas.SolverInputV1.parse>;
 
-export async function allocationInput(context: GameContext, mode: 'START' | 'REBUY',
+export async function allocationInput(context: Pick<GameContext, 'root' | 'game' | 'draft' | 'chips' | 'gameSet' | 'setting'> & {request: {commandId: Uuid}}, mode: 'START' | 'REBUY',
   players: Input['players'], solverVersion: string): Promise<Input> {
   const { root, game } = context;
   verify(game, 'Allocation requires an active game');
