@@ -1,0 +1,109 @@
+const SELECTOR = 'poker-version-' + ENVIRONMENT;
+const selectionKey = '/__poker_current_shell';
+const database = 'poker-licznik-v5-' + ENVIRONMENT.toLowerCase();
+
+async function selectedCache() {
+  const selector = await caches.open(SELECTOR);
+  return (await (await selector.match(selectionKey))?.text()) ?? null;
+}
+async function setSelected(value) {
+  const selector = await caches.open(SELECTOR);
+  await selector.put(selectionKey, new Response(value));
+}
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const timeout = AbortSignal.timeout(20000);
+      await cache.addAll(Object.keys(ASSETS).map(path => new Request(path, { cache: 'reload', signal: timeout })));
+      for (const [path, expected] of Object.entries(ASSETS)) {
+        const response = await cache.match(path);
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await response.arrayBuffer()));
+        if (Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('') !== expected) throw new Error('Different shell bytes');
+      }
+    } catch (error) {
+      await caches.delete(CACHE);
+      throw error;
+    }
+  })());
+});
+
+self.addEventListener('activate', event => {
+  // With every tab closed the browser may activate a waiting worker during a game.
+  // Keep the previously accepted shell selected until an explicit, guarded update.
+  event.waitUntil((async () => {
+    if (!await selectedCache()) await setSelected(CACHE);
+  })());
+});
+
+function readRoot() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(database);
+    request.onupgradeneeded = () => request.transaction.abort();
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      try {
+        const tx = db.transaction('metadata', 'readonly');
+        const row = tx.objectStore('metadata').get('ROOT');
+        row.onsuccess = () => resolve(row.result ?? null);
+        row.onerror = () => reject(row.error);
+        tx.oncomplete = () => db.close();
+        tx.onabort = () => { db.close(); reject(tx.error); };
+      } catch (error) { db.close(); reject(error); }
+    };
+  });
+}
+self.addEventListener('message', event => {
+  const port = event.ports[0];
+  if (!port) return;
+  if (event.data?.type === 'GET_UPDATE_STATE') {
+    event.waitUntil(selectedCache().then(selected => port.postMessage({ pending: !!selected && selected !== CACHE })));
+    return;
+  }
+  if (event.data?.type !== 'ACTIVATE_UPDATE') return;
+  event.waitUntil((async () => {
+    try {
+      await navigator.locks.request(database + ':writer', async () => {
+        const root = await readRoot();
+        if (root && (root.authorityStatus !== 'ACTIVE' || root.activeGameId || root.activeDraftId ||
+          root.activeOperationIntentId || root.transition || root.appProcess || root.pendingMigrationId ||
+          root.safetyGates.locks.length || root.safetyGates.cashCheckRequired || root.safetyGates.chipInventoryRequired ||
+          root.lease?.ownerId !== event.data.owner || Date.parse(root.lease.expiresAt) <= Date.now() ||
+          root.dataGenerationId !== event.data.generation || root.businessRevision !== event.data.revision ||
+          root.recoveryRevision !== event.data.recoveryRevision || root.authorityEpoch !== event.data.authorityEpoch ||
+          root.writerFencingToken !== event.data.fencingToken)) throw new Error('Database state forbids update');
+        await setSelected(CACHE);
+      });
+      await self.skipWaiting();
+      port.postMessage({ ok: true });
+    } catch {
+      port.postMessage({ ok: false });
+    }
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  const path = request.mode === 'navigate' && url.pathname === '/' ? '/index.html' : url.pathname;
+  if (path !== '/index.html' && !path.startsWith('/assets/') && !Object.hasOwn(ASSETS, path)) return;
+  event.respondWith((async () => {
+    const selected = await selectedCache();
+    if (selected) {
+      const response = await (await caches.open(selected)).match(path);
+      if (response) return response;
+    }
+    // Previous documents can request a versioned chunk after another tab updates.
+    if (path.startsWith('/assets/')) {
+      for (const name of await caches.keys()) {
+        if (!name.startsWith('poker-home-' + ENVIRONMENT + '-')) continue;
+        const response = await (await caches.open(name)).match(path);
+        if (response) return response;
+      }
+    }
+    return Response.error();
+  })());
+});

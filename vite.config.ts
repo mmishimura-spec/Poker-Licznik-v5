@@ -1,3 +1,4 @@
+import { pwa } from './scripts/pwa.mjs';
 import { defineConfig } from 'vite';
 import { environmentForMode, environments } from './app/environment.ts';
 
@@ -12,6 +13,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     server: localServer,
+    plugins: [pwa(environment.name)],
     preview: localServer,
     build: { outDir: `dist/${environment.name.toLowerCase()}` },
   };

@@ -1,5 +1,7 @@
 # Poker Licznik 5.0 — Home Edition
 
+[DEV-07](docs/dev/DEV-07-results.md) integruje interfejs i PWA po scaleniu DEV-06. Do prób lokalnych użyj `npm run dev`; powłokę offline sprawdzaj po `npm run build:test` przez `npm run preview:test`. Fizyczne urządzenie iPadOS jest częścią G2.
+
 DEC-591–593 określają [solver od początku, bez checkpointu](docs/52-p1-solver-work-proof-validation.md) oraz poziomy A (pełny rygor danych, finansów i recovery), B (kontrola poprawności, granic i reprezentatywnych przypadków), C (główne scenariusze prezentacji). Obowiązkowe dowody formalne dotyczą integralności danych, bezpieczeństwa finansowego i recovery. Zachować dowody historyczne i wymagania krytyczne G2. DEV-06 w PR #7.
 Projekt domowy, offline-first PWA, React/TypeScript/Dexie, jeden operator i podstawowe urządzenie mobilne. TEST i PROD odseparowane, dane PROD wyłącznie lokalnie. Implementacja autoryzowana. G1 READY; G2 NOT EVALUATED.
 

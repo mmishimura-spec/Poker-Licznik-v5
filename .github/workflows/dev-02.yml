@@ -27,3 +27,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: GAME_COVERAGE=1 npm run test:storage
       - run: node scripts/game-coverage.mjs
+      - run: npm run build:test
+      - run: npx playwright test -c playwright.pwa.config.ts

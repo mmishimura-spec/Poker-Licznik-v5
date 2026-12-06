@@ -1,3 +1,4 @@
+import { readWorkspace } from './workspace';
 import { readAllocationInput } from '../analysis/allocation-source';
 import { readStatistics } from '../analysis/statistics';
 import { activateImported } from '../backup/activation';
@@ -84,6 +85,7 @@ export async function openGame(environment: Environment) {
   );
   return {
     inspect: () => inspect(db),
+    workspace: () => readWorkspace(db),
     backup,
     allocationInput: (...args: Parameters<typeof readAllocationInput> extends [Stores, ...infer Rest] ? Rest : never) =>
       readAllocationInput(db, ...args),
