@@ -8,6 +8,8 @@ import type { CommandEnvelope, Uuid } from '../../app/contracts';
 import { allocationInput } from '../../app/game/allocation';
 import { GameContext, hashDomain, tables } from '../../app/game/context';
 import { gameDispatcher, openGame, RedemptionRequiresSettlement, signGameCommand } from '../../app/game';
+import { makePlayer } from '../../app/game/players';
+import { replaceSetup } from '../../app/game/setup';
 import { advance, rootToken } from '../../app/storage/internal/guards';
 import { openStores, StorageError, tableNames } from '../../app/storage/internal/schema';
 import type { Stores } from '../../app/storage/internal/schema';
@@ -46,6 +48,14 @@ async function setup(threePlayers = false) {
   });
   const stages = [];
   try {
+    if (command.payload.type !== 'OPENING_BALANCE') throw new Error('Expected opening command');
+    const { chipSet, players } = command.payload;
+    await replaceSetup(await opened(), (await api.setup())!, {
+      players: players.map((player) => makePlayer(player.playerId, player.displayName, stamp)),
+      chipSet: { id: chipSet.versionId, chipSetId: chipSet.chipSetId, colors: chipSet.colors,
+        configurationHash: await hashDomain('CHIP_SET', chipSet), version: 1, previousVersionId: null,
+        createdAt: stamp, changeReason: 'INITIALIZATION' },
+    });
     for (let i = 0; i < 5; i++) stages.push(await api.openingBalance(command, build));
     await api.lease(ids.owner, 300_000);
     return stages;

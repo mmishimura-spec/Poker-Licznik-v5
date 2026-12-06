@@ -7,6 +7,10 @@ import { revisions, rootToken } from '../storage/internal/guards';
 import type { Binding, Root, Stores } from '../storage/internal/schema';
 import { scopeFor } from '../storage/internal/state';
 import { advanceTransition, inspect } from '../storage/internal/transition';
+import { readSetupRows } from '../storage/internal/setup';
+import type { Setup } from '../storage/internal/setup';
+import { same } from '../storage/internal/state';
+import { checkSetupHash } from './setup';
 import { commandHash } from '../storage/internal/writer';
 import { hashDomain, nameKey, uuid, verify } from './context';
 import { actualCash } from './controls';
@@ -56,7 +60,12 @@ export async function openingBalance(db: Stores, input: unknown, build: Build) {
   }
   verify(envelope.authority.installationId === binding.from.installationId && envelope.commandHash === await commandHash(envelope),
     'Incorrect opening authority or command hash');
-  const projection = await prepareOpening(command, envelope, binding, build, now);
+  const setup = !state.root ? await db.main.transaction('r', db.main.tables, () => readSetupRows(db)) : null;
+  if (setup) {
+    verify(setup.chipSet || state.binding?.kind === 'INITIALIZE', 'Save the chip definitions before opening');
+    await checkSetupHash(setup);
+  }
+  const projection = await prepareOpening(command, envelope, binding, build, now, setup);
   const stageEvent = (root: Root, final: boolean, mainId: Uuid | null) => {
     const id = uuid();
     const payload: AuditEvent['payload'] = final
@@ -82,6 +91,12 @@ export async function openingBalance(db: Stores, input: unknown, build: Build) {
   verify(space !== null && space >= size * 4 && size <= 256 * 1024 ** 2 && sizes.every((n) => n <= 2 * 1024 ** 2),
     'Cannot reserve storage for opening');
   return advanceTransition(db, binding, envelope, state.root ? rootToken(state.root) : null, local.revision, {
+    preflight: async (current) => {
+      if (!current.root) {
+        const saved = await db.main.transaction('r', db.main.tables, () => readSetupRows(db));
+        verify(same(saved, setup), 'Pre-opening configuration changed');
+      }
+    },
     main: () => ({ root: projection.root, event: stageEvent(projection.root, false, null), openingRows: projection.rows }),
     final: (root, main) => {
       verify(main.payload.action === 'OPENING_BALANCE_COMMITTED', 'Missing opening audit');
@@ -107,9 +122,17 @@ export function openingControlId(binding: Binding, suffix: '0' | '1') {
 }
 
 async function prepareOpening(command: ReturnType<typeof commandSchemas.OPENING_BALANCE.parse>,
-  envelope: CommandEnvelope, binding: Binding, build: Build, now: string) {
+  envelope: CommandEnvelope, binding: Binding, build: Build, now: string, setup: Setup | null) {
   const playerInput = unique(command.players, (row) => row.playerId);
-  const players = [...playerInput.values()].map(({ playerId, displayName }) => makePlayer(playerId, displayName, now));
+  if (setup?.players.length || setup?.chipSet) {
+    verify(setup.players.length === playerInput.size && setup.players.every((row) => playerInput.get(row.id)?.displayName === row.displayName),
+      'Opening roster differs from saved players');
+    const set = setup.chipSet;
+    verify(set && same(command.chipSet, { chipSetId: set.chipSetId, versionId: set.id, colors: set.colors }),
+      'Opening definitions differ from saved chip set');
+  }
+  const players = setup?.chipSet ? setup.players : [...playerInput.values()]
+    .map(({ playerId, displayName }) => makePlayer(playerId, displayName, now));
   unique(players, (row) => row.normalizedName);
   const total = actualCash(command.cash);
   verify(total <= 1000000000 && [...playerInput.values()].reduce((sum, row) => {
@@ -121,7 +144,7 @@ async function prepareOpening(command: ReturnType<typeof commandSchemas.OPENING_
   verify(stock.size === command.chipSet.colors.length && command.chipSet.colors.every((row) => stock.has(row.colorId)) &&
     command.inventory.every((row) => row.inGame === 0 && row.disabled === 0 && row.missing === 0),
   'Opening inventory needs all colors and no unsupported opening categories');
-  const set: TableRecord<'chipSets'> = { id: command.chipSet.versionId, chipSetId: command.chipSet.chipSetId,
+  const set: TableRecord<'chipSets'> = setup?.chipSet ?? { id: command.chipSet.versionId, chipSetId: command.chipSet.chipSetId,
     colors: command.chipSet.colors, configurationHash: await hashDomain('CHIP_SET', command.chipSet),
     version: 1, previousVersionId: null, createdAt: now, changeReason: 'INITIALIZATION' };
   const root = recordSchemas.metadata.parse({ ...binding.to, id: 'ROOT', schemaVersion: 1, activeBuild: build, appVersion: build.version,
@@ -184,7 +207,7 @@ async function prepareOpening(command: ReturnType<typeof commandSchemas.OPENING_
 }
 
 async function historicalRows(history: NonNullable<ReturnType<typeof commandSchemas.OPENING_BALANCE.parse>['historicalGame']>,
-  parent: CommandEnvelope, root: Root, players: ReturnType<typeof makePlayer>[], now: string): Promise<OpeningRows> {
+  parent: CommandEnvelope, root: Root, players: TableRecord<'players'>[], now: string): Promise<OpeningRows> {
   const { payload } = history;
   const source = payload.snapshot;
   verify(root.environment === 'PROD' && source.origin === 'HISTORICAL' && source.gameId === payload.gameId &&

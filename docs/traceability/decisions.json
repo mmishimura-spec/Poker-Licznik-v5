@@ -4010,6 +4010,12 @@
       "text": "Obowiązkowe dowody formalne ograniczyć do mechanizmów wpływających na integralność danych, bezpieczeństwo finansowe i recovery. Zachować dowody historyczne oraz wszystkie krytyczne wymagania G2. Wycofać nadmiarowe aktywne obowiązki kontraktów, kodu i katalogu.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
+    },
+    {
+      "id": "DEC-594",
+      "text": "Wariant C1. Zapisywać graczy i definicje żetonów przed bilansem w osobnych widokach. Bilans atomowo aktywuje finanse na podstawie zapisanej konfiguracji i fizycznego liczenia. Dopuścić kopię i odtworzenie konfiguracji przed bilansem z zachowaniem pełnego RESTORE.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }

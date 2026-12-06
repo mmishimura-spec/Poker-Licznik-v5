@@ -6,6 +6,8 @@ import { advance, revisions } from '../storage/internal/guards';
 import type { RootToken } from '../storage/internal/guards';
 import { requireState } from '../storage/internal/schema';
 import type { Binding, Root, Stores } from '../storage/internal/schema';
+import { readSetupRows } from '../storage/internal/setup';
+import type { Setup } from '../storage/internal/setup';
 import { authorityOf, checkReceipt, nextRevision, same, scopeFor, transitionReceipt } from '../storage/internal/state';
 import { advanceTransition, inspect } from '../storage/internal/transition';
 import { commandHash } from '../storage/internal/writer';
@@ -22,6 +24,7 @@ export interface ImportOptions {
   file?: File;
   type: BackupType;
   protection?: FileSystemFileHandle;
+  expectedSetup?: Setup;
 }
 
 export function stageAudit(root: Root, binding: Binding, payload: StagePayload, now: number, main?: AuditEvent) {
@@ -169,6 +172,11 @@ export async function importSnapshot(db: Stores, input: unknown, options: Import
     preflight: async (current) => {
       if (current.stage === 'MAIN_COMMITTED' || current.stage === 'LOCAL_COMMITTED' || current.binding &&
         await transitionReceipt(db, binding, 'MAIN_COMMITTED')) return;
+      if (!current.root && !current.binding) {
+        const saved = await db.main.transaction('r', db.main.tables, () => readSetupRows(db));
+        requireState(options.expectedSetup ? same(saved, options.expectedSetup) : !saved.players.length && !saved.chipSet,
+          'REVISION_CONFLICT', 'Confirm replacement of the current pre-opening configuration');
+      }
       if (current.root && !current.binding) {
         requireState(current.root.authorityStatus === 'ACTIVE' && options.owner && current.root.lease?.ownerId === options.owner &&
           Date.parse(current.root.lease.expiresAt) > Date.now(), 'AUTHORITY_DENIED', 'Import requires live authority');

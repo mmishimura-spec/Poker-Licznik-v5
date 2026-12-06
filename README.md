@@ -1,5 +1,7 @@
 # Poker Licznik 5.0 — Home Edition
 
+[DEC-594 C1](docs/92-dec-594-pre-opening-configuration.md) rozdziela konfigurację graczy i żetonów od bilansu otwarcia. Odtworzenie istniejącej kopii jest dostępne w Ustawieniach przy pierwszym uruchomieniu.
+
 [DEV-07](docs/dev/DEV-07-results.md) integruje interfejs i PWA po scaleniu DEV-06. Do prób lokalnych użyj `npm run dev`; powłokę offline sprawdzaj po `npm run build:test` przez `npm run preview:test`. Fizyczne urządzenie iPadOS jest częścią G2.
 
 DEC-591–593 określają [solver od początku, bez checkpointu](docs/52-p1-solver-work-proof-validation.md) oraz poziomy A (pełny rygor danych, finansów i recovery), B (kontrola poprawności, granic i reprezentatywnych przypadków), C (główne scenariusze prezentacji). Obowiązkowe dowody formalne dotyczą integralności danych, bezpieczeństwa finansowego i recovery. Zachować dowody historyczne i wymagania krytyczne G2. DEV-06 w PR #7.
@@ -23,7 +25,7 @@ Wymagane są Node z `.node-version` oraz Python 3.12. Zainstaluj zależności pr
 - [RTM](docs/18-requirements-traceability-matrix.md)
 - [Luki](docs/traceability/gaps.json)
 
-593 wpisy w rejestrze decyzji, 18 tabel, 53 polecenia, 83 akcje w 23 typach audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 2+1+1 w pełnym JSON NONE + SHA-256. DEC-590 stosuje RESTORE do obecnej i nowej instalacji. Jeden operator używa jednej aktywnej instalacji. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
+594 wpisy w rejestrze decyzji, 18 tabel, 53 polecenia, 83 akcje w 23 typach audytu. Zachowano historię 621 ID testów, dotychczasowe modele i zapis 735 PASS. Mechanizm backupu to 2+1+1 w pełnym JSON NONE + SHA-256. DEC-590 stosuje RESTORE do obecnej i nowej instalacji. Jeden operator używa jednej aktywnej instalacji. Dane TEST i PROD są odseparowane. Publiczne repozytorium używa wyłącznie danych syntetycznych.
 
 
 **Historyczna DEC-553** szczegółowo opisana w [66](docs/66-final-04-approved-funding-reconstruction.md) została zastąpiona przez DEC-562. Obowiązuje zakaz nowego finansowania bez wcześniejszego trwałego intentu.
