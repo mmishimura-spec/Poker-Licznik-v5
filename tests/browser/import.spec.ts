@@ -64,18 +64,19 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
       command, backupId: freeze.backupId };
   });
 
-  // Exercise recovery with a new JS context and no retained File or OPFS handle.
-  await page.reload();
+  // The actual application completes LOCAL and FINAL from durable receipts without the old envelope.
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Dokończ zatwierdzone przejście' }).click();
+  await expect(page.getByRole('heading', { name: 'Aktywacja odtworzonej bazy' })).toBeVisible();
+  await page.goto('/tests/browser/harness.html');
   await page.waitForFunction(() => Boolean(window.dev05));
   const resumed = await page.evaluate(async ({ command, backupId }) => {
     const dev = window.dev04;
     const api = await window.dev05.open();
-    const steps = [];
-    for (let i = 0; i < 3; i++) {
-      const current = await api.inspect();
-      steps.push(await api.importBackup(command, { type: 'LOCAL', owner: dev.ids.owner, expected: await dev.currentToken(),
-        localRevision: current.local!.revision }, current.root!.activeBuild));
-    }
+    const current = await api.inspect();
+    const replay = await api.importBackup(command, { type: 'LOCAL', owner: dev.ids.owner, expected: await dev.currentToken(),
+      localRevision: current.local!.revision }, current.root!.activeBuild);
+    const steps = ['LOCAL_COMMITTED', current.stage, replay];
     const after = await dev.image();
     let block;
     try { await dev.executePublic(await dev.prepare({ type: 'PLAYER_CREATE', playerId: dev.randomId(), displayName: 'Nowy gracz' })); }
@@ -229,6 +230,11 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
       expect(result.reports.csv).not.toContain(source.stats.players[0]!.playerId);
       expect(result.reports.print).toMatchObject({ rows: [expect.arrayContaining(['5,00']), expect.arrayContaining(['-5,00'])] });
       expect(result.reports.charts['CH-02']).toEqual([[500n], [-500n]]);
+      expect(result.reports.visuals).toHaveLength(12);
+      expect(result.reports.visuals[1]?.series.map(series => series.points[0]?.value)).toEqual([500n, -500n]);
+      expect(result.reports.visuals[7]?.series[0]?.points[0]).toMatchObject({ value: 1000n, secondary: 0n, count: 1 });
+      expect(result.reports.visuals[8]?.series[0]?.points[0]).toMatchObject({ value: 2000n, count: 1 });
+      expect(result.reports.visuals[11]?.series.map(series => series.points[0]?.label)).toEqual(['2026 · kw. 4', '2026 · kw. 4']);
       expect(result.stats.rows.map(({ investment, final, profit }) => ({ investment, final, profit })))
         .toEqual([{ investment: 1000n, final: 1500n, profit: 500n }, { investment: 1000n, final: 500n, profit: -500n }]);
       if (mode === 'EMERGENCY') {

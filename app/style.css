@@ -104,3 +104,5 @@ dt { color: var(--subtle); } dd { margin: 0; }
   body:has(.printable) .printable, body:has(.printable) .printable * { visibility: visible; color: #000; }
   .printable { position: absolute; inset: 0; }
 }
+
+.chart-table { overflow: auto; }

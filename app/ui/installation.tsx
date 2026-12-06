@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { writeFile } from '../backup/coordinator';
 import { readBackup } from '../backup/format';
+import { estimateSpace } from '../game/bootstrap';
+import { recoveryReserveBytes } from '../storage/internal/capacity-budget';
 import { hashDomain } from '../game/context';
 import { contractSchemas } from '../contracts';
-import type { Uuid } from '../contracts';
+import type { CommandEnvelope, Uuid } from '../contracts';
 import type { Environment } from '../storage/internal/schema';
 import { rootToken } from '../storage/internal/guards';
 import { cents, count, id, prepareTransition, prepare } from './commands';
@@ -15,42 +18,110 @@ async function buildFor(environment: Environment) {
     minSchemaVersion: 1, maxSchemaVersion: 1 };
 }
 const continuationKey = (environment: Environment) => 'poker-pending-' + environment;
-function keepCommand(environment: Environment, command: unknown) {
-  sessionStorage.setItem(continuationKey(environment), JSON.stringify(command));
+async function pendingFolder(environment: Environment) {
+  return (await navigator.storage.getDirectory()).getDirectoryHandle('poker-transitions-' + environment, { create: true });
 }
-function clearCommand(environment: Environment) { sessionStorage.removeItem(continuationKey(environment)); }
+
+async function keepCommand(environment: Environment, command: CommandEnvelope) {
+  const serialized = JSON.stringify(command);
+  const bytes = new TextEncoder().encode(serialized);
+  if (bytes.length > 2 * 1024 ** 2) throw new Error('Zbyt duże polecenie instalacji.');
+  const available = await estimateSpace().catch(() => null);
+  if (available === null || available < recoveryReserveBytes + bytes.length * 2) throw new Error('STORAGE_QUOTA_EXCEEDED');
+  const folder = await pendingFolder(environment);
+  const file = await folder.getFileHandle(command.commandId + '.json', { create: true });
+  await writeFile(file, bytes);
+  if (await (await file.getFile()).text() !== serialized) throw new Error('Nie można bezpiecznie zapisać wznowienia.');
+}
+
+async function readCommand(environment: Environment, commandId: Uuid) {
+  let durable: string | null = null;
+  try {
+    const folder = await pendingFolder(environment);
+    const file = await (await folder.getFileHandle(commandId + '.json')).getFile();
+    if (file.size > 2 * 1024 ** 2) throw new Error('Zbyt duży plik wznowienia.');
+    durable = await file.text();
+  } catch (error) {
+    if (!(error instanceof DOMException) || error.name !== 'NotFoundError') throw error;
+  }
+  const saved = durable ?? sessionStorage.getItem(continuationKey(environment));
+  return saved ? contractSchemas.CommandEnvelopeV1.parse(JSON.parse(saved)) : null;
+}
+
+async function clearCommand(environment: Environment, commandId: Uuid) {
+  sessionStorage.removeItem(continuationKey(environment));
+  try {
+    await (await pendingFolder(environment)).removeEntry(commandId + '.json');
+  } catch (error) {
+    if (!(error instanceof DOMException) || error.name !== 'NotFoundError') throw error;
+  }
+}
 
 export function ContinueInstallation({ api, environment, owner, run, disabled }: {
   api: Api; environment: Environment; owner: Uuid; run: Run; disabled: boolean;
 }) {
-  const saved = sessionStorage.getItem(continuationKey(environment));
+  const [state, setState] = useState<Awaited<ReturnType<Api['inspect']>>>();
+  const [command, setCommand] = useState<CommandEnvelope | null>();
+  const [error, setError] = useState('');
+  useEffect(() => {
+    let open = true;
+    api.inspect().then(async current => {
+      if (!open) return;
+      setState(current);
+      if (current.binding && current.stage !== 'MAIN_COMMITTED' && current.stage !== 'LOCAL_COMMITTED') {
+        const saved = await readCommand(environment, current.binding.commandId);
+        if (open) setCommand(saved?.commandId === current.binding.commandId &&
+          saved.commandHash === current.binding.commandHash ? saved : null);
+      }
+    }).catch(error => { if (open) { setCommand(null); setError(error instanceof Error ? error.message : String(error)); } });
+    return () => { open = false; };
+  }, [api, environment, disabled]);
+  const binding = state?.binding;
+  if (!binding) return <Tile title="Dokończ zapis instalacji"><p role="status">{error || 'Sprawdzanie trwałego etapu…'}</p></Tile>;
+  if (state.stage === 'MAIN_COMMITTED' || state.stage === 'LOCAL_COMMITTED') return <Tile title="Dokończ zapis instalacji">
+    <p>Baza główna została zatwierdzona. Pozostało uzgodnienie lokalnego zapisu instalacji i zapis końcowego potwierdzenia.</p>
+    <button className="primary" disabled={disabled} onClick={() => run(async () => {
+      for (let i = 0; i < 2; i++) if (await api.continueInstallation(binding.transitionId) === 'FINAL') {
+        await clearCommand(environment, binding.commandId);
+        return;
+      }
+    })}>Dokończ zatwierdzone przejście</button>
+  </Tile>;
   return <Tile title="Dokończ zapis instalacji">
-    {!saved ? <p>Brak polecenia w tej karcie. Poprzedni stan pozostaje zabezpieczony. Możesz wznowić z karty, na której rozpoczęto operację.</p> :
+    {error && <p role="alert">{error}</p>}
+    {command === undefined ? <p role="status">Odczyt zapisanego polecenia…</p> : command === null ?
+      <p>Brak zgodnego pierwotnego polecenia przed zatwierdzeniem bazy głównej. Zapis finansowy pozostaje zablokowany.</p> :
       <Form label="Wznów zapisane polecenie" run={run} disabled={disabled} action={async d => {
-        const command = contractSchemas.CommandEnvelopeV1.parse(JSON.parse(saved));
         const build = await buildFor(environment);
         const file = d.get('file'), type = d.get('format') === 'LOCAL' ? 'LOCAL' : 'EXTERNAL';
         for (let i = 0; i < 5; i++) {
-          const state = await api.inspect();
-          if (!state.local) throw new Error('Brak potwierdzonej instalacji.');
-          const expected = state.root ? rootToken(state.root) : null;
+          const current = await api.inspect();
+          if (!current.local) throw new Error('Brak potwierdzonej instalacji.');
+          const expected = current.root ? rootToken(current.root) : null;
           let result;
-          if (command.payload.type === 'OPENING_BALANCE') result = await api.openingBalance(command, build);
+          if (current.stage === 'MAIN_COMMITTED' || current.stage === 'LOCAL_COMMITTED') {
+            result = await api.continueInstallation(binding.transitionId);
+          } else if (command.payload.type === 'OPENING_BALANCE') result = await api.openingBalance(command, build);
           else if (command.payload.type === 'RESTORE_ACTIVATE' && expected) result = await api.activateImport(command,
-            { owner, expected, localRevision: state.local.revision });
+            { owner, expected, localRevision: current.local.revision });
           else {
-            const protection = state.stage === 'MAIN_COMMITTED' || state.stage === 'LOCAL_COMMITTED' ? null : state.binding?.protectedBranch;
+            const protection = current.binding?.protectedBranch;
             const source = protection ? await (await (await navigator.storage.getDirectory())
               .getDirectoryHandle('poker-backups-' + environment)).getFileHandle(protection.backupId + '.json') : undefined;
-            result = await api.importBackup(command, { type, owner, expected, localRevision: state.local.revision,
+            result = await api.importBackup(command, { type, owner, expected, localRevision: current.local.revision,
               ...(file instanceof File && file.size ? { file } : {}), ...(source ? { protection: source } : {}) }, build);
           }
-          if (result === 'FINAL') { clearCommand(environment); return; }
+          if (result === 'FINAL') { await clearCommand(environment, binding.commandId); return; }
         }
         throw new Error('Przejście nadal wymaga dokończenia.');
-      }}><label>Kopia źródłowa (gdy MAIN jeszcze nie został zatwierdzony)<input name="file" type="file" accept=".json" /></label>
+      }}>{(binding.kind === 'RESTORE' || binding.kind === 'EMERGENCY') && <>
+        <label>Pierwotna kopia źródłowa<input name="file" type="file" accept=".json" required /></label>
         <label>Rodzaj kopii<select name="format"><option value="EXTERNAL">Zewnętrzna</option><option value="LOCAL">Lokalna</option></select></label>
-      </Form>}
+      </>}</Form>}
+    {!state.root && state.stage === 'LOCAL_PREPARED' && <button disabled={disabled} onClick={() => run(async () => {
+      await api.cancelUncommittedBootstrap(binding.transitionId);
+      await clearCommand(environment, binding.commandId);
+    })}>Anuluj przygotowanie pustej instalacji</button>}
   </Tile>;
 }
 
@@ -75,8 +146,8 @@ export function Install({ api, environment, run, disabled }: { api: Api; environ
       };
       const command = await prepareTransition(state, payload);
       const build = await buildFor(environment);
-      keepCommand(environment, command);
-      for (let i = 0; i < 5; i++) if (await api.openingBalance(command, build) === 'FINAL') { clearCommand(environment); return; }
+      await keepCommand(environment, command);
+      for (let i = 0; i < 5; i++) if (await api.openingBalance(command, build) === 'FINAL') { await clearCommand(environment, command.commandId); return; }
       throw new Error('Bilans otwarcia czeka na dokończenie.');
     }}>
       <Field name="cash" label="Rzeczywista gotówka (zł)" mode="decimal" />
@@ -166,12 +237,12 @@ export function BackupPanel({ api, work, environment, owner, run, disabled }: {
           const current = await api.workspace();
           const command = current ? (await prepare(current, payload)).command : await prepareTransition(state, payload);
           const build = await buildFor(environment);
-          keepCommand(environment, command);
+          await keepCommand(environment, command);
           for (let i = 0; i < 5; i++) {
             state = await api.inspect();
             const result = await api.importBackup(command, { file, type, owner, localRevision: state.local!.revision,
               expected: state.root ? rootToken(state.root) : null, ...(protection ? { protection } : {}) }, build);
-            if (result === 'FINAL') { clearCommand(environment); return; }
+            if (result === 'FINAL') { await clearCommand(environment, command.commandId); return; }
           }
           throw new Error('Import jest rozpoczęty i wymaga dokończenia.');
         }}>
@@ -197,10 +268,10 @@ export function Activate({ api, work, owner, disabled, run }: {
     <Form label="Aktywuj po kontrolach" run={run} disabled={disabled || !cash || !chips} action={async () => {
       const { command } = await prepare(work, { type: 'RESTORE_ACTIVATE', mode: 'STANDARD', restoreId: binding.restoreId,
         backupId: binding.backupId, cashReconciliationId: cash!.id, chipInventoryId: chips!.id, confirmed: true });
-      keepCommand(work.root.environment, command);
+      await keepCommand(work.root.environment, command);
       for (let i = 0; i < 5; i++) {
         const state = await api.inspect();
-        if (await api.activateImport(command, { owner, expected: rootToken(state.root!), localRevision: state.local!.revision }) === 'FINAL') { clearCommand(work.root.environment); return; }
+        if (await api.activateImport(command, { owner, expected: rootToken(state.root!), localRevision: state.local!.revision }) === 'FINAL') { await clearCommand(work.root.environment, command.commandId); return; }
       }
     }}><label className="check"><input type="checkbox" required /> Kontrole fizyczne są aktualne.</label></Form>
   </Tile>;

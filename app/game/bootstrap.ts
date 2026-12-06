@@ -99,7 +99,7 @@ function auditContext(root: Root, correlationId: Uuid, now: string) {
     sequenceInCommit: 0, occurredAt: now, operationIntentId: null, playerId: null, sessionId: null, correlationId };
 }
 
-function openingControlId(binding: Binding, suffix: '0' | '1') {
+export function openingControlId(binding: Binding, suffix: '0' | '1') {
   const text = binding.transitionId;
   const last = Number.parseInt(text.at(-1)!, 16);
   // Deterministic control identifiers in their respective tables are tied to the durable transition.

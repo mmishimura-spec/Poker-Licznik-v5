@@ -1,3 +1,4 @@
+import { chartPresentation } from '../../app/analysis/chart-presentation';
 import { exportReport, chartSeries } from '../../app/analysis/reports';
 import { acceptSolver, SolverController } from '../../app/analysis/solver-client';
 import { contractSchemas } from '../../app/contracts';
@@ -274,7 +275,9 @@ export function backupTestApi() {
         const full = await Promise.all(kinds.map(kind => exportReport(read, kind, 'JSON', 'FULL', true)));
         const csv = await exportReport(read, 'REP-04', 'CSV', 'PSEUDONYMIZED', true);
         const print = await exportReport(read, 'REP-04', 'PRINT', 'PSEUDONYMIZED', true);
-        return { full, csv, print, charts: chartSeries(read) };
+        const ids = read.projection.players.map(row => row.playerId);
+        const visuals = Array.from({ length: 12 }, (_, chart) => chartPresentation(read, chart, ids, 'quarter'));
+        return { full, csv, print, charts: chartSeries(read), visuals };
       } finally { api.close(); }
     },
     async solveStart() {

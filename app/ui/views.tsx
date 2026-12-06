@@ -1,5 +1,6 @@
+import { Chart } from './chart';
 import { useEffect, useState } from 'react';
-import { chartSeries, exportReport } from '../analysis/reports';
+import { exportReport } from '../analysis/reports';
 import { rankingMetrics } from '../analysis/statistics';
 import type { Ratio } from '../analysis/rational';
 import type { Uuid } from '../contracts';
@@ -63,8 +64,6 @@ const kpiNames = ['Gry', 'Zyskowne', 'Stratne', 'Neutralne', 'Wpisowe', 'Dokupie
   'Średni wynik', 'Skuteczność', 'Najlepszy wynik', 'Najsłabszy wynik', 'Średni wkład', 'Liczba dokupień', 'Średnie dokupienie',
   'Mediana', 'Najdłuższa seria zysków', 'Najdłuższa seria strat', 'Bieżąca seria', 'Zyski brutto', 'Straty brutto',
   'Profit Factor', 'Maksymalne obsunięcie', 'Odchylenie populacyjne', 'Średnia krocząca', 'Udział gier z dokupieniem'];
-const chartNames = ['Wynik skumulowany', 'Wynik gier', 'Wynik miesięczny', 'Skumulowane ROI', 'Średnia krocząca', 'Porównanie graczy',
-  'Gry zyskowne / stratne / neutralne', 'Wpisowe i dokupienia', 'Pula gier', 'Aktywność miesięczna', 'Obsunięcie', 'Porównanie trendów'];
 const ratioNumber = (ratio: Ratio) => Number(ratio.numerator) / Number(ratio.denominator);
 function metricText(value: unknown, index: number) {
   if (value === null) return '—';
@@ -75,77 +74,6 @@ function metricText(value: unknown, index: number) {
   if ([11, 15, 17, 18, 27].includes(index)) return money(BigInt(Math.round(scalar)));
   return scalar.toLocaleString('pl-PL', { maximumFractionDigits: 2 }) + ([10, 12, 28].includes(index) ? '%' : '');
 }
-function scalar(value: unknown): number | null {
-  if (typeof value === 'bigint' || typeof value === 'number') return Number(value);
-  if (value && typeof value === 'object') {
-    if ('numerator' in value) return ratioNumber(value as Ratio);
-    if ('value' in value) return scalar(value.value);
-    if ('games' in value) return scalar(value.games);
-    if ('cumulative' in value) return scalar(value.cumulative);
-    if ('opening' in value && 'rebuy' in value) return (scalar(value.opening) ?? 0) + (scalar(value.rebuy) ?? 0);
-  }
-  return null;
-}
-function Chart({ read, selection }: { read: Read; selection: Uuid[] }) {
-  const [chart, setChart] = useState(0);
-  const values = Object.values(chartSeries(read, selection)).at(chart) ?? [];
-  const all = (values as unknown[]).map(row => {
-    if (Array.isArray(row)) return row.map(scalar);
-    if (row && typeof row === 'object' && 'points' in row) return (row.points as unknown[]).map(scalar);
-    return scalar(row);
-  });
-  const series = all.some(Array.isArray) ? all.filter(Array.isArray) : [all as (number | null)[]];
-  const flat = series.flat().filter((value): value is number => value !== null);
-  const peak = flat.length ? Math.max(...flat, 0) : 0;
-  const floor = flat.length ? Math.min(...flat, 0) : 0;
-  const y = (value: number) => 158 - 136 * (value - floor) / (peak - floor || 1);
-  const isLine = [0, 3, 4, 8, 10, 11].includes(chart);
-  return <Tile title="Trendy"><label>Wykres<select value={chart} onChange={event => setChart(Number(event.target.value))}>
-    {chartNames.map((name, i) => <option key={name} value={i}>{name}</option>)}</select></label>
-    {!flat.length ? <p>Brak danych dla wybranego wykresu.</p> : <svg className="chart" viewBox="0 0 640 180" role="img" aria-label={chartNames[chart]}>
-      <title>{chartNames[chart]}</title><line x1="20" y1={y(0)} x2="620" y2={y(0)} stroke="currentColor" opacity=".3" />
-      {chart === 6 ? series.map((points, i) => {
-        const total = points.reduce<number>((sum, value) => sum + (value ?? 0), 0);
-        const circumference = 2 * Math.PI * 37;
-        const center = 60 + i * (520 / Math.max(1, series.length - 1));
-        let offset = 0;
-        return points.map((value, j) => {
-          const length = total ? (value ?? 0) * circumference / total : 0;
-          const previous = offset;
-          offset += length;
-          return <circle key={i + ':' + j} cx={center} cy="91" r="37" fill="none" stroke={['#58aa88', '#ca765e', '#d2ad63'][j % 3]}
-            strokeWidth="19" strokeDasharray={length + ' ' + (circumference - length)}
-            strokeDashoffset={-previous} transform={'rotate(-90 ' + center + ' 91)'} />;
-        });
-      }) : chart === 5 ? (series[0] ?? []).map((value, i) => {
-        const extent = Math.max(Math.abs(peak), Math.abs(floor)) || 1;
-        const length = 280 * Math.abs(value ?? 0) / extent;
-        return <rect key={i} x={(value ?? 0) < 0 ? 320 - length : 320} y={12 + i * (154 / (series[0]?.length || 1))}
-          width={length} height="16" rx="3" fill={(value ?? 0) < 0 ? '#ca765e' : '#58aa88'} />;
-      }) : chart === 7 ? (values as { opening: bigint | null; rebuy: bigint | null }[][]).map((rows, i) =>
-        rows.map((row, j) => {
-          const opening = Number(row.opening ?? 0n), rebuy = Number(row.rebuy ?? 0n);
-          const interval = 600 / Math.max(1, rows.length), width = interval / Math.max(1, series.length);
-          const x = 20 + interval * j + width * i;
-          return <g key={i + ':' + j}><rect x={x} y={y(opening)} width={width * .75} height={y(0) - y(opening)} fill="#58aa88" />
-            <rect x={x} y={y(opening + rebuy)} width={width * .75} height={y(opening) - y(opening + rebuy)} fill="#d2ad63" /></g>;
-        })) : series.map((points, i) => {
-        const color = ['#d2ad63', '#4bb393', '#86b4e3', '#ea9682', '#b690dd', '#e4cf7a'][i % 6];
-        const interval = 600 / Math.max(points.length, 1);
-        return points.map((value, j) => {
-          if (value === null) return null;
-          const x = 20 + interval * (j + .5);
-          const prior = points[j - 1];
-          return isLine ? prior === null || prior === undefined ? <circle key={i + ':' + j} cx={x} cy={y(value)} r="3" fill={color} /> :
-            <line key={i + ':' + j} x1={x - interval} x2={x} y1={y(prior)} y2={y(value)} stroke={color} strokeWidth="2" /> :
-            <rect key={i + ':' + j} x={x - interval * .25} width={interval * .5} y={Math.min(y(value), y(0))}
-              height={Math.max(1, Math.abs(y(value) - y(0)))} rx="2" fill={color} />;
-        });
-      })}
-    </svg>}
-  </Tile>;
-}
-
 export function Statistics({ api, work, run }: OperationProps) {
   const [read, setRead] = useState<Read>();
   const [panel, setPanel] = useState('Przegląd');

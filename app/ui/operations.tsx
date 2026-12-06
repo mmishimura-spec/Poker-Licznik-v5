@@ -3,7 +3,7 @@ import { SolverController, acceptSolver } from '../analysis/solver-client';
 import type { SolverResult } from '../analysis/solver-client';
 import type { Uuid } from '../contracts';
 import { hashDomain } from '../game/context';
-import { recoveryStepPlanHash } from '../game/physical';
+import { Recovery } from './recovery';
 import { cents, count, gameDate, id, money } from './commands';
 import type { Api, Workspace } from './commands';
 import { Counts, Field, Form, fromCounts, Tile } from './forms';
@@ -74,89 +74,7 @@ export function ChipControl({ work, run, exec, disabled }: OperationProps) {
   </Tile>;
 }
 
-export function Recovery({ work, run, exec, disabled }: OperationProps) {
-  const intent = work.intent;
-  if (!intent) return null;
-  const step = intent.recoverySteps.find(row => row.status === 'PREPARED');
-  const plan = step?.plannedEffect ?? intent.plan;
-  const scope = step ? { kind: 'STEP', intentId: intent.id, stepId: step.stepId } : { kind: 'ORIGINAL', intentId: intent.id };
-  const last = intent.observations.at(-1);
-  const selectedFacts = [
-    ...(last && last.effect !== 'UNKNOWN' ? [{ scope: { kind: 'ORIGINAL', intentId: intent.id },
-      observationId: last.observationId }] : []),
-    ...intent.recoverySteps.flatMap(row => {
-      const latest = row.observations.at(-1);
-      return latest && latest.effect !== 'UNKNOWN' ? [{ scope: { kind: 'STEP', intentId: intent.id, stepId: row.stepId },
-        observationId: latest.observationId }] : [];
-    }),
-  ];
-  const observe = (effect: 'NONE' | 'UNKNOWN' | 'PARTIAL' | 'FULL', data?: FormData) => {
-    const known = effect !== 'UNKNOWN', detailed = effect === 'PARTIAL' || effect === 'FULL';
-    const unplanned = detailed && data?.get('unplanned') === 'on' && intent.operationType === 'CHIP_EXCHANGE' && !step;
-    const cashMovements = detailed ? plan.cashMovements.flatMap((row, i) => {
-      const amountCents = cents(data!.get('cash' + i));
-      return amountCents ? [{ ...row, amountCents, kind: 'PLANNED', observationMovementId: id(), reason: null }] : [];
-    }) : [];
-    const chipMovements = detailed ? plan.chipMovements.flatMap((row, i) => {
-      const quantity = count(data!.get('chip' + i));
-      return quantity ? [{ ...row, quantity, kind: unplanned ? 'UNPLANNED' : 'PLANNED',
-        movementPlanId: unplanned ? null : row.movementPlanId, observationMovementId: id(),
-        reason: unplanned ? data!.get('reason') : null }] : [];
-    }) : [];
-    const total = (direction: string) => cashMovements.filter(row => row.direction === direction).reduce((sum, row) => sum + row.amountCents, 0);
-    const observation = { observationId: id(), observedAt: new Date().toISOString(), effect, confirmedByOperator: known,
-      cashInCents: known ? total('CASH_IN') : null, cashOutCents: known ? total('CASH_OUT') : null,
-      cashMovements: known ? cashMovements : null, chipMovements: known ? chipMovements : null,
-      ...(unplanned ? { exchangeBoundaries: [{ exchangeId: id(), movementIds: chipMovements.map(row => row.observationMovementId) }] } : {}),
-      reason: data?.get('reason') || (known ? 'Wynik rzeczywistej kontroli' : 'Nieznany skutek fizyczny') };
-    if (known && step) return exec({ type: 'RECOVERY_STEP_CONFIRM', intentId: intent.id, stepId: step.stepId, observation });
-    if (known && !intent.recoverySteps.length) return exec({ type: 'INTENT_CONFIRM', intentId: intent.id, observation });
-    return exec({ type: 'RECOVERY_OBSERVE', intentId: intent.id, scope, observation });
-  };
-  return <Tile title="Operacja oczekuje na rozliczenie" className="danger">
-    <p>Sprawdź, co rzeczywiście wykonano. Po ponownym uruchomieniu nie powtarzaj wypłaty ani wydania żetonów.</p>
-    <dl><dt>Operacja</dt><dd>{intent.operationType}</dd><dt>Stan</dt><dd>{intent.status}</dd>
-      <dt>Gotówka w planie</dt><dd>{money(plan.cashInCents)} wejście · {money(plan.cashOutCents)} wyjście</dd></dl>
-    <ul className="details">{plan.cashMovements.map((row, i) => <li key={i}>{row.direction === 'CASH_IN' ? 'Przyjąć' : 'Wydać'} {money(row.amountCents)}</li>)}
-      {plan.chipMovements.map((row, i) => <li key={'chip' + i}>{work.set?.colors.find(color => color.colorId === row.colorId)?.displayName ?? row.colorId} · {row.quantity} · {row.source} → {row.destination}</li>)}</ul>
-    {intent.status === 'PHYSICAL_CONFIRMED' && !step ? <button className="primary" disabled={disabled} onClick={() =>
-      run(() => exec({ type: 'INTENT_COMMIT', intentId: intent.id }))}>Zatwierdź zapis w księdze</button> : <>
-      {(step || intent.status === 'PREPARED') && <Form label="Potwierdź wykonanie planu" run={run} disabled={disabled} action={async () => {
-        const planHash = step ? await recoveryStepPlanHash(intent.id, step) : intent.planHash;
-        return exec({ type: step ? 'RECOVERY_STEP_CONFIRM' : 'INTENT_CONFIRM', intentId: intent.id,
-          ...(step ? { stepId: step.stepId } : {}), observation: { kind: 'PLAN_CONFIRMED', planHash,
-            observationId: id(), confirmedByOperator: true } });
-      }}><label className="check"><input type="checkbox" required /> Sprawdziłem i potwierdzam pełne wykonanie wskazanego planu.</label></Form>}
-      <div className="buttons"><button disabled={disabled} onClick={() => run(() => observe('NONE'))}>Nie wykonano żadnego ruchu</button>
-        <button disabled={disabled} onClick={() => run(() => observe('UNKNOWN'))}>Skutek nieznany</button></div>
-      {(plan.cashMovements.length > 0 || plan.chipMovements.length > 0) && <details><summary>Zapisz rzeczywiste wykonanie</summary>
-        <Form label="Zapisz zaobserwowany skutek" run={run} disabled={disabled} action={d => observe(d.get('effect') === 'FULL' ? 'FULL' : 'PARTIAL', d)}>
-          <label>Zakres wykonania<select name="effect"><option value="PARTIAL">Częściowy</option><option value="FULL">Pełny</option></select></label>
-          {intent.operationType === 'CHIP_EXCHANGE' && !step && <label className="check"><input name="unplanned" type="checkbox" />
-            Ilości dotyczą jednej rzeczywistej wymiany poza planem. Potwierdzam obie strony tej samej wymiany.</label>}
-          {plan.cashMovements.map((row, i) => <Field key={i} name={'cash' + i} label={'Faktyczna kwota ' + row.direction + ' (zł)'} mode="decimal" />)}
-          {plan.chipMovements.map((row, i) => <Field key={i} name={'chip' + i} label={'Faktyczne żetony · ' +
-            (work.set?.colors.find(color => color.colorId === row.colorId)?.displayName ?? row.colorId) + ' · ' + row.destination} mode="numeric" />)}
-          <Field name="reason" label="Uzasadnienie" />
-        </Form></details>}
-      {last?.effect === 'NONE' && !intent.recoverySteps.length && <Form label="Anuluj potwierdzony brak skutku" run={run} disabled={disabled}
-        action={d => exec({ type: 'INTENT_CANCEL', intentId: intent.id, reason: d.get('reason') })}><Field name="reason" label="Uzasadnienie" /></Form>}
-      {intent.status === 'RECOVERY_REQUIRED' && !step && intent.selectedObservations.length > 0 &&
-        <Form label="Przygotuj fizyczny krok recovery" run={run} disabled={disabled}
-          action={d => exec({ type: 'RECOVERY_STEP_PREPARE', intentId: intent.id, stepId: id(), action: d.get('action'),
-            reason: d.get('reason') })}>
-          <label>Krok<select name="action"><option value="FINISH">Dokończ plan</option><option value="REVERSE_PHYSICAL">Kompensuj skutki</option></select></label>
-          <Field name="reason" label="Uzasadnienie kroku" />
-        </Form>}
-      {intent.status === 'RECOVERY_REQUIRED' && selectedFacts.length > 0 &&
-        <Form label="Rozlicz wybrane fakty" run={run} disabled={disabled} action={d => exec({ type: 'RECOVERY_RESOLVE', intentId: intent.id,
-          action: d.get('action'), reason: d.get('reason'), selectedObservations: selectedFacts })}>
-          <label>Wynik uzgodnienia<select name="action"><option value="COMMIT_PARTIAL">Częściowy</option><option value="COMMIT_FULL">Pełny</option>
-            <option value="CANCEL_NO_NET_EFFECT">Bez skutku netto</option></select></label><Field name="reason" label="Uzasadnienie" />
-        </Form>}
-    </>}
-  </Tile>;
-}
+export { Recovery } from './recovery';
 
 const stockOperations = [
   ['STOCK_ADD', 'EXTERNAL', 'AVAILABLE', 'Dodaj do zapasu'],
