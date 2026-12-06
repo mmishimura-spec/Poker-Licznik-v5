@@ -2,7 +2,7 @@ import { checkedInput, SolverSearch } from './solver';
 import { requestSchema, resultSchema } from './solver-protocol';
 
 let running: { attemptId: string; requestId: string; cancelled: boolean } | null = null;
-let retained: { token: string; search: SolverSearch } | null = null;
+let retained: { token: string; attemptId: string; search: SolverSearch } | null = null;
 
 self.addEventListener('message', async (event: MessageEvent<unknown>) => {
   const request = requestSchema.safeParse(event.data);
@@ -20,7 +20,7 @@ self.addEventListener('message', async (event: MessageEvent<unknown>) => {
   try {
     let search: SolverSearch;
     if (data.type === 'RESUME') {
-      if (!retained || retained.token !== data.resumeToken || retained.search.input.inputHash !== data.inputHash ||
+      if (!retained || retained.token !== data.resumeToken || retained.attemptId === attemptId || retained.search.input.inputHash !== data.inputHash ||
         retained.search.input.requestId !== requestId) throw new RangeError('Checkpoint is unavailable');
       search = retained.search;
     } else {
@@ -30,14 +30,15 @@ self.addEventListener('message', async (event: MessageEvent<unknown>) => {
     }
     retained = null;
     send({ type: 'STARTED', inputHash: search.input.inputHash });
-    const result = await search.run(data.type === 'RESUME' ? data.budget : search.input.budget, () => active.cancelled,
+    const budget = data.type === 'RESUME' ? data.budget : search.input.budget;
+    const result = await search.run(budget, () => active.cancelled,
       metrics => send({ type: 'PROGRESS', metrics, phase: 'SEARCH' }));
     if (active.cancelled) send({ type: 'CANCELLED', metrics: result.metrics });
     else {
       const canResume = !result.proof.searchComplete && result.terminationReason !== 'MEMORY_LIMIT' &&
-        result.metrics.peakControlledBytes <= Math.min(search.input.budget.maxMemoryBytes, 8388608);
+        result.metrics.peakControlledBytes <= Math.min(budget.maxMemoryBytes, 8388608);
       const resumeToken = canResume ? crypto.randomUUID() : null;
-      if (resumeToken) retained = { token: resumeToken, search };
+      if (resumeToken) retained = { token: resumeToken, attemptId, search };
       send({ type: 'RESULT', result: resultSchema.parse({ ...result, resumeToken, attemptId,
         metrics: { ...result.metrics, checkpointBytes: resumeToken ? result.metrics.peakControlledBytes : 0 } }) });
     }

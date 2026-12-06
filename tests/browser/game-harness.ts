@@ -1,3 +1,4 @@
+import { exportReport, chartSeries } from '../../app/analysis/reports';
 import { acceptSolver, SolverController } from '../../app/analysis/solver-client';
 import { contractSchemas } from '../../app/contracts';
 import { listAutoJobs } from '../../app/backup/automatic';
@@ -265,6 +266,17 @@ window.dev04 = api;
 export function backupTestApi() {
   return {
     open: () => openGame('TEST'),
+    async reports() {
+      const api = await openGame('TEST');
+      try {
+        const read = await api.statistics();
+        const kinds = ['REP-01', 'REP-02', 'REP-03', 'REP-04', 'REP-05', 'REP-06', 'REP-07', 'REP-08', 'REP-09', 'REP-10'] as const;
+        const full = await Promise.all(kinds.map(kind => exportReport(read, kind, 'JSON', 'FULL', true)));
+        const csv = await exportReport(read, 'REP-04', 'CSV', 'PSEUDONYMIZED', true);
+        const print = await exportReport(read, 'REP-04', 'PRINT', 'PSEUDONYMIZED', true);
+        return { full, csv, print, charts: chartSeries(read) };
+      } finally { api.close(); }
+    },
     async solveStart() {
       const api = await openGame('TEST');
       const controller = new SolverController();

@@ -91,3 +91,55 @@ test('ST reference numbers, paired ROI and unknown results; CSV quoting and form
   assert.deepEqual(unknown.kpi['KPI-10'], kpi['KPI-10']);
   assert.equal(encodeCsv(['Tekst', 'PLN'], [[' =1; "ą"', -100n]]), '\uFEFFTekst;PLN\r\n"\' =1; ""ą""";-1,00\r\n');
 });
+
+test('SV limits preserve search status and the incumbent across a new budget; AV rejects inconsistent replies', async () => {
+  const input = await scenario([5, 10, 20], [1, 1, 1], [17]);
+  const search = new SolverSearch(input);
+  const initial = await search.run({ ...input.budget, maxWorkUnits: 1 });
+  assert.equal(initial.terminationReason, 'WORK_LIMIT');
+  assert.equal(initial.status, 'TIMEOUT_UNKNOWN');
+  assert.equal(initial.proof.searchComplete, false);
+  assert.ok(initial.workUnits <= 1);
+  const memory = await search.run({ ...input.budget, maxMemoryBytes: 1 });
+  assert.equal(memory.terminationReason, 'MEMORY_LIMIT');
+  assert.equal(memory.metrics.peakControlledBytes, 0);
+  const answer = { ...await search.run(), attemptId: id(100) };
+  assert.deepEqual(answer.objectiveVector && 'smallDenominationUsageVector' in answer.objectiveVector &&
+    answer.objectiveVector.smallDenominationUsageVector, [1, 1, 0]);
+  const changes = [
+    { requestId: id(99) }, { inputHash: '0'.repeat(64) }, { status: 'EXACT_OPTIMAL' },
+    { allocation: [{ ...answer.allocation![0]!, playerId: id(90) }] },
+    { allocation: [{ ...answer.allocation![0]!, chips: [] }] },
+    { allocation: [{ ...answer.allocation![0]!, chips: [answer.allocation![0]!.chips[0]!, ...answer.allocation![0]!.chips] }] },
+    { allocation: [{ ...answer.allocation![0]!, chips: answer.allocation![0]!.chips.map(row => ({ ...row, count: -1 })) }] },
+    { allocation: [{ ...answer.allocation![0]!, allocatedCents: 16 }] },
+    { allocation: [{ ...answer.allocation![0]!, unallocatedCents: 0 }] },
+    { objectiveVector: null }, { warnings: [] }, { proof: { ...answer.proof, truncated: true } },
+    { metrics: { ...answer.metrics, checkpointBytes: 1 } },
+  ];
+  for (const change of changes) await assert.rejects(verifyResult(input, { ...answer, ...change }));
+});
+
+test('ST group average rebuys qualifies numerators and denominators on the same games', async () => {
+  const { groupMetrics } = await import('../../app/analysis/statistics');
+  const row: ResultRow = { gameId: id(1), revisionId: id(2), playerId: id(3), gameNumber: 1, gameDate: '2026-12-01',
+    historical: true, verified: true, corrected: false, opening: 100n, rebuy: 200n, investment: 300n, final: 300n,
+    redemption: null, profit: 0n, rebuys: 2 };
+  const game = { gameId: row.gameId, gameNumber: row.gameNumber, gameDate: row.gameDate, historical: true, verified: true };
+  const metrics = groupMetrics([{ ...game, rows: [row] }, { ...game, gameId: id(8), rows: [
+    { ...row, rebuys: 6 }, { ...row, playerId: id(4), rebuys: null, rebuy: null },
+  ] }]);
+  assert.equal(metrics['GKPI-11'], 8);
+  assert.deepEqual(metrics['GKPI-12'], { numerator: '2', denominator: '1' });
+});
+
+test('SV work meter refuses a multiword multiplication before starting it', async () => {
+  const { WorkMeter, WorkLimit } = await import('../../app/analysis/work-meter');
+  const a = 1n << 64n, b = 1n << 32n;
+  const refused = new WorkMeter(10);
+  assert.throws(() => refused.binary(a, b, '*'), WorkLimit);
+  assert.equal(refused.used, 5);
+  const exact = new WorkMeter(11);
+  assert.equal(exact.binary(a, b, '*'), 1n << 96n);
+  assert.equal(exact.used, 11);
+});

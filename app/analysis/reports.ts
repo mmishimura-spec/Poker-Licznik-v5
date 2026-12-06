@@ -164,8 +164,13 @@ export function chartSeries(read: Read, playerIds = read.projection.players.slic
     'CH-12': trends.map(series => {
       const byGame = new Map(series.points.map(point => [point.gameId, point.cumulative]));
       return { playerId: series.playerId, points: reducePoints(games.map(game => ({
-        gameDate: game.gameDate, gameId: game.gameId, cumulative: byGame.get(game.gameId) ?? null,
-      })), slice => slice.filter(point => point.cumulative !== null).at(-1) ?? last(slice)) };
+        from: game.gameDate, to: game.gameDate, firstGameId: game.gameId, lastGameId: game.gameId,
+        cumulative: byGame.get(game.gameId) ?? null, sourcePointCount: 1, hasUnavailable: !byGame.has(game.gameId),
+      })), slice => ({
+        from: slice[0]!.from, to: last(slice).to, firstGameId: slice[0]!.firstGameId, lastGameId: last(slice).lastGameId,
+        cumulative: slice.filter(point => point.cumulative !== null).at(-1)?.cumulative ?? null,
+        sourcePointCount: slice.length, hasUnavailable: slice.some(point => point.hasUnavailable),
+      })) };
     }),
   };
 }

@@ -210,8 +210,9 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
         } catch (error) { deny = (error as { code?: string }).code; }
         const image = await dev.image();
         const stats = (await api.statistics()).projection;
+        const reports = await window.dev05.reports();
         api.close();
-        return { deny, image, stages, imported, activation, beforeActivation, stats };
+        return { deny, image, stages, imported, activation, beforeActivation, stats, reports };
       }, { mode, externalText: source.externalText });
       expect(result.stages).toEqual(sequence.slice(1));
       expect(result.imported.metadata).toMatchObject([{ authorityStatus: 'RECOVERY_PENDING' }]);
@@ -220,6 +221,14 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
       expect(result.stats.dataGenerationId).not.toEqual(source.stats.dataGenerationId);
       expect(result.stats.players).toEqual(source.stats.players);
       expect(result.stats.ranking).toEqual(source.stats.ranking);
+      expect(result.reports.full.map(text => JSON.parse(String(text)).reportType)).toEqual([
+        'REP-01', 'REP-02', 'REP-03', 'REP-04', 'REP-05', 'REP-06', 'REP-07', 'REP-08', 'REP-09', 'REP-10',
+      ]);
+      expect(result.reports.csv).toContain('-5,00');
+      expect(result.reports.csv).not.toContain('Alicja');
+      expect(result.reports.csv).not.toContain(source.stats.players[0]!.playerId);
+      expect(result.reports.print).toMatchObject({ rows: [expect.arrayContaining(['5,00']), expect.arrayContaining(['-5,00'])] });
+      expect(result.reports.charts['CH-02']).toEqual([[500n], [-500n]]);
       expect(result.stats.rows.map(({ investment, final, profit }) => ({ investment, final, profit })))
         .toEqual([{ investment: 1000n, final: 1500n, profit: 500n }, { investment: 1000n, final: 500n, profit: -500n }]);
       if (mode === 'EMERGENCY') {

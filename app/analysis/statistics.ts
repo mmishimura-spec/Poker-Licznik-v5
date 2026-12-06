@@ -223,6 +223,9 @@ export function groupMetrics(games: GameResult[]) {
   const pools = valid.flatMap(game => game.rows.every(row => row.final !== null) ? [sum(game.rows.map(row => row.final!))] : []);
   const monthly = [...groupBy(valid, game => game.gameDate.slice(0, 7))].map(([month, group]) => ({ month, games: group.length }));
   const counts = known(rows.map(row => row.rebuys)), rebuyCount = counts.reduce((total, count) => total + count, 0);
+  const completeRebuyGames = valid.filter(game => game.rows.every(row => row.rebuys !== null));
+  const completeRebuys = completeRebuyGames.reduce((total, game) => total +
+    game.rows.reduce((subtotal, row) => subtotal + BigInt(row.rebuys!), 0n), 0n);
   const total = (key: 'opening' | 'rebuy' | 'investment') => {
     const values = known(rows.map(row => row[key]));
     return values.length ? sum(values) : null;
@@ -231,8 +234,7 @@ export function groupMetrics(games: GameResult[]) {
     'GKPI-03': divide(BigInt(rows.length), BigInt(valid.length)), 'GKPI-04': total('opening'), 'GKPI-05': total('rebuy'),
     'GKPI-06': total('investment'), 'GKPI-07': divide(sum(pools), BigInt(pools.length)),
     'GKPI-08': pools.sort(cmp).at(-1) ?? null, 'GKPI-09': profits.at(-1) ?? null, 'GKPI-10': profits[0] ?? null,
-    'GKPI-11': counts.length ? rebuyCount : null, 'GKPI-12': divide(BigInt(rebuyCount), BigInt(valid.filter(game =>
-      game.rows.every(row => row.rebuys !== null)).length)),
+    'GKPI-11': counts.length ? rebuyCount : null, 'GKPI-12': divide(completeRebuys, BigInt(completeRebuyGames.length)),
     'GKPI-13': monthly, 'GKPI-14': games.filter(game => game.historical && game.verified).length,
     'GKPI-15': games.filter(game => game.historical && !game.verified).length };
 }
