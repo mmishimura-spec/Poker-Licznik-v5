@@ -185,30 +185,40 @@ function better(a: Fraction[], b: Fraction[], meter: WorkMeter) {
 }
 type Candidate = NonNullable<ReturnType<typeof evaluate>>;
 
-// A paid segment runs only after its cost has been accepted. The cursor stays at the same
-// boundary on exhaustion, including a leaf whose evaluation did not finish.
-type Step = { cost: number; leaf?: true };
-function* search(input: SolverInput, matrix: Matrix, remaining: number[], cell = 0, value = 0): Generator<Step> {
-  const width = input.colors.length;
-  yield { cost: 4 }; // node, quotient, remainder and terminal comparison
-  const i = Math.floor(cell / width), c = cell % width;
-  if (i === input.players.length) { yield { cost: 0, leaf: true }; return; }
-  yield { cost: 7 }; // color, player, stock, subtract, divide, minimum, initial choice comparison
-  const denomination = input.colors[c]!.denominationCents;
-  const max = Math.min(remaining[c]!, Math.floor((input.players[i]!.targetCents - value) / denomination));
-  for (let count = max; count >= 0; count--) {
-    yield { cost: 6 }; // child, combination, multiply, add, last-color and zero comparisons
-    const updated = value + count * denomination;
-    if (c !== width - 1 || updated !== 0) {
-      yield { cost: 5 }; // read, subtract, two writes and next depth
-      remaining[c]! -= count;
-      matrix[i]![c] = count;
-      yield* search(input, matrix, remaining, cell + 1, c === width - 1 ? 0 : updated);
-      yield { cost: 3 }; // read, add and write
-      remaining[c]! += count;
-    }
-    yield { cost: 2 }; // decrement and next comparison
+interface Frame {
+  nextChoice: number;
+  selected: number;
+  prefixValue: number;
+}
+interface Frontier {
+  matrix: Matrix;
+  remaining: number[];
+  frames: Frame[];
+}
+
+function descend(input: SolverInput, frontier: Frontier, prefixValue: number, meter: WorkMeter) {
+  const depth = frontier.frames.length, width = input.colors.length;
+  meter.pay(4); // node, quotient, remainder and terminal comparison
+  const i = Math.floor(depth / width), c = depth % width;
+  let nextChoice = -1;
+  if (i < input.players.length) {
+    meter.pay(7);
+    nextChoice = Math.min(frontier.remaining[c]!, Math.floor(
+      (input.players[i]!.targetCents - prefixValue) / input.colors[c]!.denominationCents));
   }
+  meter.pay(3);
+  frontier.frames.push({ nextChoice, selected: 0, prefixValue });
+}
+
+function unwind(frontier: Frontier, width: number, meter: WorkMeter) {
+  const depth = frontier.frames.length - 2;
+  meter.pay(depth >= 0 ? 10 : 2);
+  if (depth >= 0) {
+    const parent = frontier.frames[depth]!;
+    frontier.remaining[depth % width]! += parent.selected;
+    parent.selected = 0;
+  }
+  frontier.frames.pop();
 }
 
 function seed(input: SolverInput, meter: WorkMeter) {
@@ -246,37 +256,70 @@ function seed(input: SolverInput, meter: WorkMeter) {
 }
 
 export class SolverSearch {
-  private matrix: Matrix | undefined;
-  private cursor: Generator<Step> | undefined;
-  private next: IteratorResult<Step> | undefined;
+  private frontier: Frontier | undefined;
   private best: Candidate | null = null;
   private complete = false;
   private seeded = false;
 
   constructor(readonly input: SolverInput) {}
 
+  checkFrontier() {
+    const { input, frontier } = this;
+    if (!frontier) return;
+    const width = input.colors.length;
+    const stock = input.colors.map(color => color.availableCount);
+    if (!frontier.frames.length || frontier.frames.length > input.players.length * width + 1) {
+      throw new RangeError('Checkpoint depth is invalid');
+    }
+    let value = 0;
+    for (const [depth, frame] of frontier.frames.entries()) {
+      if (frame.prefixValue !== value || !Number.isSafeInteger(frame.nextChoice) || frame.nextChoice < -1 ||
+        !Number.isSafeInteger(frame.selected) || frame.selected < 0) throw new RangeError('Invalid checkpoint frame');
+      const i = Math.floor(depth / width), c = depth % width;
+      if (i === input.players.length) {
+        if (frame.nextChoice !== -1 || frame.selected !== 0) throw new RangeError('Invalid checkpoint leaf');
+        continue;
+      }
+      const denomination = input.colors[c]!.denominationCents;
+      const max = Math.min(stock[c]!, Math.floor((input.players[i]!.targetCents - value) / denomination));
+      if (frame.nextChoice > max || frame.selected > max) throw new RangeError('Checkpoint choice exceeds stock or target');
+      if (depth < frontier.frames.length - 1) {
+        if (frontier.matrix[i]![c] !== frame.selected) throw new RangeError('Checkpoint choice differs from matrix');
+        stock[c]! -= frame.selected;
+        value += frame.selected * denomination;
+        if (c === width - 1) value = 0;
+      } else if (frame.selected !== 0) throw new RangeError('Checkpoint has no child for selected choice');
+    }
+    if (stock.some((remaining, c) => remaining !== frontier.remaining[c])) throw new RangeError('Invalid checkpoint stock');
+    if (this.best && !evaluate(input, this.best.allocation.map(row => row.chips.map(chip => chip.count)))) {
+      throw new RangeError('Invalid checkpoint incumbent');
+    }
+  }
+
   async run(budget = this.input.budget, cancelled = () => false, progress?: (metrics: Metrics) => void) {
     const started = performance.now();
     const { input } = this;
     const cells = input.players.length * input.colors.length;
     const meter = new WorkMeter(budget.maxWorkUnits);
-    let nodesVisited = 0, combinationsEvaluated = 0, comparisons = 0;
+    let nodesVisited = 0, nodesPruned = 0, combinationsEvaluated = 0, comparisons = 0;
     let lastProgress = started;
     let reason: 'COMPLETE' | 'WORK_LIMIT' | 'TIME_LIMIT' | 'MEMORY_LIMIT' | 'CANCELLED' = 'COMPLETE';
     // Reserve fixed capacity before constructing the search or keeping an incumbent.
     // Includes both matrices, stack frames, two candidates, scratch and bounded serialization.
     const controlledBytes = 2 * 65536 + cells * 256 + input.players.length * 4096;
-    const metrics = (): Metrics => ({ nodesVisited, nodesPruned: 0, dpStates: 0, combinationsEvaluated,
+    const metrics = (): Metrics => ({ nodesVisited, nodesPruned, dpStates: 0, combinationsEvaluated,
       objectiveEvaluations: combinationsEvaluated, comparisons, peakControlledBytes: reason === 'MEMORY_LIMIT' ? 0 : controlledBytes,
       checkpointBytes: 0, elapsedMs: Math.floor(performance.now() - started), workUnits: meter.used });
     if (budget.maxMemoryBytes < controlledBytes) reason = 'MEMORY_LIMIT';
     try {
-      if (reason === 'COMPLETE' && !this.cursor) {
+      if (reason === 'COMPLETE' && !this.frontier) {
         await prepare(input, meter);
         meter.pay(cells + input.players.length + input.colors.length * 2);
-        this.matrix = input.players.map(() => input.colors.map(() => 0));
-        this.cursor = search(input, this.matrix, input.colors.map(row => row.availableCount));
-        this.next = this.cursor.next();
+        const frontier: Frontier = { matrix: input.players.map(() => input.colors.map(() => 0)),
+          remaining: input.colors.map(row => row.availableCount), frames: [] };
+        descend(input, frontier, 0, meter);
+        nodesVisited++;
+        this.frontier = frontier;
       }
       while (!this.complete && reason === 'COMPLETE') {
         if (cancelled()) { reason = 'CANCELLED'; break; }
@@ -285,20 +328,41 @@ export class SolverSearch {
           this.best = seed(input, meter);
           this.seeded = true;
         }
+        const frontier = this.frontier!, width = input.colors.length;
         const deadline = Math.min(started + budget.maxTimeMs, performance.now() + 12);
         while (!this.complete && performance.now() < deadline) {
-          const next = this.next!;
-          if (next.done) { this.complete = true; break; }
-          meter.pay(next.value.cost);
-          if (next.value.cost === 4) nodesVisited++;
-          if (next.value.leaf) {
-            const candidate = evaluate(input, this.matrix!, meter);
+          meter.pay(5);
+          const depth = frontier.frames.length - 1, frame = frontier.frames[depth]!;
+          const i = Math.floor(depth / width), c = depth % width;
+          if (i === input.players.length) {
+            const candidate = evaluate(input, frontier.matrix, meter);
             const improved = candidate && (!this.best || better(candidate.order, this.best.order, meter));
+            unwind(frontier, width, meter);
             if (candidate && this.best) comparisons++;
             if (improved) this.best = candidate;
             combinationsEvaluated++;
+          } else if (frame.nextChoice < 0) {
+            unwind(frontier, width, meter);
+            this.complete = frontier.frames.length === 0;
+          } else {
+            meter.pay(8);
+            const count = frame.nextChoice, after = frame.prefixValue + count * input.colors[c]!.denominationCents;
+            if (c === width - 1 && after === 0) { frame.nextChoice--; nodesPruned++; continue; }
+            // Reserve enough work to roll back no partial state: calculate the child against a
+            // temporary stock value, and publish the selected choice only after the child exists.
+            meter.pay(10);
+            frontier.remaining[c]! -= count;
+            try {
+              descend(input, frontier, c === width - 1 ? 0 : after, meter);
+            } catch (error) {
+              frontier.remaining[c]! += count;
+              throw error;
+            }
+            nodesVisited++;
+            frame.nextChoice--;
+            frame.selected = count;
+            frontier.matrix[i]![c] = count;
           }
-          this.next = this.cursor!.next();
         }
         if (progress && performance.now() - lastProgress >= 200) {
           lastProgress = performance.now();
@@ -323,7 +387,7 @@ export class SolverSearch {
       allocatedValues: best?.allocation.map(row => ({ playerId: row.playerId, valueCents: row.allocatedCents })) ?? null,
       unallocatedValues: best?.allocation.map(row => ({ playerId: row.playerId, valueCents: row.unallocatedCents })) ?? null,
       remainingStock: best?.remaining.map((count, c) => ({ count, colorId: input.colors[c]!.colorId })) ?? null,
-      proof: { proofType: complete ? 'EXHAUSTIVE' : 'NONE', searchComplete: complete, nodesVisited, nodesPruned: 0,
+      proof: { proofType: complete ? 'EXHAUSTIVE' : 'NONE', searchComplete: complete, nodesVisited, nodesPruned,
         exactFeasibility: best?.full ? 'FEASIBLE' : complete ? 'INFEASIBLE_PROVEN' : 'UNKNOWN',
         provenObjectives, truncated: false, terminationReason: reason },
       warnings: [...(best && !best.full ? ['PARTIAL_ALLOCATION'] : []), ...(best && !complete ? ['OPTIMALITY_NOT_PROVEN'] : []),

@@ -104,6 +104,14 @@ test('SV limits preserve search status and the incumbent across a new budget; AV
   assert.equal(memory.terminationReason, 'MEMORY_LIMIT');
   assert.equal(memory.metrics.peakControlledBytes, 0);
   const answer = { ...await search.run(), attemptId: id(100) };
+  const paused = new SolverSearch(input);
+  const pause = await paused.run({ ...input.budget, maxWorkUnits: Math.floor(answer.workUnits * 0.8) });
+  assert.equal(pause.terminationReason, 'WORK_LIMIT');
+  paused.checkFrontier();
+  const resumed = await paused.run();
+  assert.equal(resumed.status, answer.status);
+  assert.deepEqual(resumed.objectiveVector, answer.objectiveVector);
+  assert.ok(resumed.workUnits < answer.workUnits);
   assert.deepEqual(answer.objectiveVector && 'smallDenominationUsageVector' in answer.objectiveVector &&
     answer.objectiveVector.smallDenominationUsageVector, [1, 1, 0]);
   const changes = [

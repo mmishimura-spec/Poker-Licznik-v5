@@ -23,6 +23,8 @@ self.addEventListener('message', async (event: MessageEvent<unknown>) => {
       if (!retained || retained.token !== data.resumeToken || retained.attemptId === attemptId || retained.search.input.inputHash !== data.inputHash ||
         retained.search.input.requestId !== requestId) throw new RangeError('Checkpoint is unavailable');
       search = retained.search;
+      retained = null;
+      search.checkFrontier();
     } else {
       const input = await checkedInput(data.input);
       if (requestId !== input.requestId) throw new RangeError('Solver request differs');
@@ -38,6 +40,7 @@ self.addEventListener('message', async (event: MessageEvent<unknown>) => {
       const canResume = !result.proof.searchComplete && result.terminationReason !== 'MEMORY_LIMIT' &&
         result.metrics.peakControlledBytes <= Math.min(budget.maxMemoryBytes, 8388608);
       const resumeToken = canResume ? crypto.randomUUID() : null;
+      if (resumeToken) search.checkFrontier();
       if (resumeToken) retained = { token: resumeToken, attemptId, search };
       send({ type: 'RESULT', result: resultSchema.parse({ ...result, resumeToken, attemptId,
         metrics: { ...result.metrics, checkpointBytes: resumeToken ? result.metrics.peakControlledBytes : 0 } }) });
