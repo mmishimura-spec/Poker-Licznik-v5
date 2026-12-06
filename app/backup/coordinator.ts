@@ -185,7 +185,7 @@ function fileError(error: unknown) {
 }
 
 export function backupCoordinator(db: Stores) {
-  async function perform(stage: Exclude<Stage, 'FAILED'>, request: InternalRequest, external?: FileSystemFileHandle) {
+  async function perform(stage: Exclude<Stage, 'FAILED'>, request: InternalRequest, external?: FileSystemFileHandle | File) {
     const scope = scopeFor(request.expected.installationId, request.expected.dataGenerationId);
     const priorReceipt = await db.main.getStore('auditEvents').where('[requestScope+requestKey]')
       .equals([scope, request.commandId]).first();
@@ -234,7 +234,7 @@ export function backupCoordinator(db: Stores) {
         if (stage === 'GENERATED') return;
         requireState(prior, 'VALIDATION_FAILED', 'Backup generation has not been recorded');
         if (stage === 'EXPORTED') {
-          requireState(request.type === 'EXTERNAL' && external, 'VALIDATION_FAILED', 'External export requires a destination file');
+          requireState(request.type === 'EXTERNAL' && external && 'getFile' in external, 'VALIDATION_FAILED', 'External export requires a destination file');
           const target = await external.getFile();
           if (target.size) {
             requireState(target.size === frozen.bytes.byteLength &&
@@ -250,7 +250,7 @@ export function backupCoordinator(db: Stores) {
         } else {
           requireState(request.type === 'LOCAL' || external, 'VALIDATION_FAILED', 'External verification requires file readback');
           if (external) {
-            const readback = await describe(db, request, root, await external.getFile());
+            const readback = await describe(db, request, root, 'getFile' in external ? await external.getFile() : external);
             requireState(readback.identity.checksum === identity.checksum && sameBytes(frozen.bytes, readback.bytes),
               'BACKUP_CHECKSUM_MISMATCH', 'Readback is not the frozen artifact');
           }
@@ -270,7 +270,7 @@ export function backupCoordinator(db: Stores) {
       'STORAGE_QUOTA_EXCEEDED', 'Backup history cannot be committed within the recovery reserve');
     return record(db, request, stage, identity);
   }
-  function run(stage: Exclude<Stage, 'FAILED'>, request: InternalRequest, external?: FileSystemFileHandle) {
+  function run(stage: Exclude<Stage, 'FAILED'>, request: InternalRequest, external?: FileSystemFileHandle | File) {
     requestCheck(request);
     // Keep retries of a file operation serialized through its MAIN receipt.
     return locked({ ...db, lockName: `${db.lockName}:backup` }, true, () => perform(stage, request, external));
@@ -350,6 +350,6 @@ export function backupCoordinator(db: Stores) {
     },
     generate: (request: Request) => run('GENERATED', request),
     export: (request: Request, destination: FileSystemFileHandle) => run('EXPORTED', request, destination),
-    verify: (request: Request, source?: FileSystemFileHandle) => run('VERIFIED', request, source),
+    verify: (request: Request, source?: FileSystemFileHandle | File) => run('VERIFIED', request, source),
   };
 }

@@ -1,8 +1,9 @@
+import { readWorkspace } from './workspace';
 import { readAllocationInput } from '../analysis/allocation-source';
 import { readStatistics } from '../analysis/statistics';
 import { activateImported } from '../backup/activation';
 import type { TransitionOptions } from '../backup/activation';
-import { importSnapshot } from '../backup/importer';
+import { importSnapshot, stageAudit } from '../backup/importer';
 import type { ImportOptions } from '../backup/importer';
 import { backupCoordinator } from '../backup/coordinator';
 import { contractSchemas } from '../contracts';
@@ -12,11 +13,11 @@ import { rootToken } from '../storage/internal/guards';
 import type { RootToken } from '../storage/internal/guards';
 import { openStores, requireState } from '../storage/internal/schema';
 import type { Environment, Root, Stores } from '../storage/internal/schema';
-import { inspect, reserveInstallation } from '../storage/internal/transition';
+import { cancelBootstrap, continueCommittedTransition, inspect, reserveInstallation } from '../storage/internal/transition';
 import { commandHash, createInternalWriter, takeLease } from '../storage/internal/writer';
 import { readRoot } from '../storage/internal/state';
 import type { WriteResult } from '../storage/internal/writer';
-import { estimateSpace, openingBalance } from './bootstrap';
+import { estimateSpace, openingBalance, openingControlId } from './bootstrap';
 import { closureRules } from './closures';
 import { controlRules, recoveryControlRules } from './controls';
 import { operationRules } from './operations';
@@ -84,6 +85,29 @@ export async function openGame(environment: Environment) {
   );
   return {
     inspect: () => inspect(db),
+    continueInstallation: async (transitionId: Uuid) => {
+      const state = await inspect(db);
+      const { binding, root, local } = state;
+      if (state.stage === 'FINAL' && local?.lastCompletedTransitionId === transitionId) return 'FINAL' as const;
+      requireState(binding?.transitionId === transitionId && root && local, 'AUTHORITY_DENIED', 'No matching committed installation');
+      return continueCommittedTransition(db, binding, rootToken(root), local.revision, (next, main) => {
+        const payload = main.payload;
+        if (payload.action === 'OPENING_BALANCE_COMMITTED') {
+          return stageAudit(next, binding, { action: 'DATABASE_INITIALIZED', transitionId,
+            transitionStage: 'FINAL', cashReconciliationId: payload.cashReconciliationId,
+            chipInventoryId: openingControlId(binding, '1'), ledger: payload.ledger }, Date.now(), main);
+        }
+        requireState(payload.action === 'RESTORE_COMPLETED' || payload.action === 'EMERGENCY_TAKEOVER' ||
+          payload.action === 'DEVICE_ACTIVATED', 'DATA_INVALID', 'Unexpected MAIN receipt');
+        return stageAudit(next, binding, { ...payload, transitionStage: 'FINAL' }, Date.now(), main);
+      });
+    },
+    cancelUncommittedBootstrap: async (transitionId: Uuid) => {
+      const { binding, local } = await inspect(db);
+      requireState(binding?.transitionId === transitionId && local, 'AUTHORITY_DENIED', 'No matching bootstrap');
+      return cancelBootstrap(db, binding, local.revision);
+    },
+    workspace: () => readWorkspace(db),
     backup,
     allocationInput: (...args: Parameters<typeof readAllocationInput> extends [Stores, ...infer Rest] ? Rest : never) =>
       readAllocationInput(db, ...args),

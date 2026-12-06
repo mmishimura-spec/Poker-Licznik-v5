@@ -312,16 +312,9 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
       }
 
       if (current.stage === 'LOCAL_COMMITTED') {
-        const root = current.root!;
-        const main = await transitionReceipt(db, binding, 'MAIN_COMMITTED');
-        requireState(main && main.technicalRevision === root.technicalRevision, 'DATA_INVALID', 'Wrong MAIN event');
-        const next = { ...advance(root, 'R', now), transition: null };
-        const final = parseRecord('auditEvents', adapter.final(next, main));
-        checkStageEvent(final, next, binding, main);
-        await db.main.getStore('metadata').put(next);
-        await db.main.getStore('auditEvents').add(final);
-        return { ...current, stage: 'FINAL' as const };
+        return finalizeCommitted(db, current, binding, adapter.final, now);
       }
+
       return current;
     });
 
@@ -329,13 +322,51 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
       await replaceLocal(db, local, { ...local, revision: nextRevision(local.revision), transition: binding });
       return 'LOCAL_PREPARED';
     }
-    if (state.local && state.stage === 'MAIN_COMMITTED') {
-      await replaceLocal(db, local, {
-        ...local, revision: nextRevision(local.revision), context: binding.to, transition: null,
-        lastCompletedTransitionId: binding.transitionId,
-      });
-      return 'LOCAL_COMMITTED';
-    }
+    if (state.local && state.stage === 'MAIN_COMMITTED') return commitLocal(db, state.local, binding);
     return state.stage;
+  }));
+}
+
+
+async function commitLocal(db: Stores, local: Installation, binding: Binding) {
+  await replaceLocal(db, local, {
+    ...local, revision: nextRevision(local.revision), context: binding.to, transition: null,
+    lastCompletedTransitionId: binding.transitionId,
+  });
+  return 'LOCAL_COMMITTED' as const;
+}
+
+async function finalizeCommitted(db: Stores, state: Snapshot, binding: Binding, final: TransitionAdapter['final'], now: number) {
+  const root = state.root!;
+  const main = await transitionReceipt(db, binding, 'MAIN_COMMITTED');
+  requireState(main && main.technicalRevision === root.technicalRevision, 'DATA_INVALID', 'Wrong MAIN event');
+  checkStageEvent(main, root, binding);
+  const next = { ...advance(root, 'R', now), transition: null };
+  const event = parseRecord('auditEvents', final(next, main));
+  checkStageEvent(event, next, binding, main);
+  await db.main.getStore('metadata').put(next);
+  await db.main.getStore('auditEvents').add(event);
+  return { ...state, stage: 'FINAL' as const };
+}
+
+// A verified MAIN receipt authorizes only the remaining LOCAL and FINAL steps.
+// The original command and file are needed to commit MAIN, not to repeat it.
+export function continueCommittedTransition(db: Stores, binding: Binding, expected: RootToken,
+  localRevision: number, final: TransitionAdapter['final']) {
+  return locked(db, true, () => writeTransaction(async () => {
+    const local = await readLocal(db);
+    const state = await db.main.transaction('rw', db.main.tables, async () => {
+      const current = await snapshot(db, local);
+      requireState(local && local.revision === localRevision && same(current.binding, binding),
+        'REVISION_CONFLICT', 'Pending transition changed');
+      requireRootCas(current.root, expected);
+      requireState(current.stage === 'MAIN_COMMITTED' || current.stage === 'LOCAL_COMMITTED',
+        'AUTHORITY_DENIED', 'MAIN has not committed');
+      const main = await transitionReceipt(db, binding, 'MAIN_COMMITTED');
+      requireState(main, 'DATA_INVALID', 'Missing committed transition receipt');
+      checkStageEvent(main, current.root, binding);
+      return current.stage === 'LOCAL_COMMITTED' ? finalizeCommitted(db, current, binding, final, Date.now()) : current;
+    });
+    return state.stage === 'MAIN_COMMITTED' ? commitLocal(db, local!, binding) : 'FINAL';
   }));
 }
