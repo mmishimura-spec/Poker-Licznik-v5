@@ -15,19 +15,14 @@ export async function verifyResult(input: SolverInput, raw: unknown) {
   input = await checkedInput(input);
   const result = resultSchema.parse(raw);
   if (result.requestId !== input.requestId || result.inputHash !== input.inputHash || result.solverVersion !== input.solverVersion ||
-    result.contractVersion !== input.contractVersion || result.workUnitVersion !== input.workUnitVersion) throw new Error('Stale solver result');
+    result.contractVersion !== input.contractVersion) throw new Error('Stale solver result');
   if (new TextEncoder().encode(JSON.stringify(result)).byteLength > 65536 ||
-    !Number.isSafeInteger(result.workUnits) || result.workUnits < 0 || result.workUnits > input.budget.maxWorkUnits ||
-    result.workUnits !== result.metrics.workUnits || result.elapsedMs !== result.metrics.elapsedMs ||
-    result.proof.nodesVisited !== result.metrics.nodesVisited || result.proof.nodesPruned !== result.metrics.nodesPruned ||
-    result.proof.terminationReason !== result.terminationReason ||
-    result.metrics.peakControlledBytes > input.budget.maxMemoryBytes ||
-    result.metrics.checkpointBytes > Math.min(8388608, result.metrics.peakControlledBytes)) throw new Error('Invalid solver metrics');
+    result.elapsedMs !== result.metrics.elapsedMs || result.proof.nodesVisited !== result.metrics.nodesVisited ||
+    result.proof.nodesPruned !== 0 || result.proof.terminationReason !== result.terminationReason ||
+    result.metrics.comparisons > result.metrics.combinationsEvaluated) throw new Error('Invalid solver metrics');
   const complete = result.proof.searchComplete;
-  if ((result.resumeToken !== null) !== (result.metrics.checkpointBytes > 0) ||
-    result.resumeToken && (complete || !['TIME_LIMIT', 'WORK_LIMIT'].includes(result.terminationReason)) ||
-    !complete && result.proof.proofType !== 'NONE' ||
-    new Set(result.warnings).size !== result.warnings.length) throw new Error('Invalid solver checkpoint or proof');
+  if (!complete && result.proof.proofType !== 'NONE' ||
+    new Set(result.warnings).size !== result.warnings.length) throw new Error('Invalid solver proof');
   if (complete !== (result.proof.proofType === 'EXHAUSTIVE' && result.terminationReason === 'COMPLETE') ||
     (complete && result.proof.truncated)) throw new Error('Invalid solver proof');
   if (!result.allocation) {
@@ -36,7 +31,7 @@ export async function verifyResult(input: SolverInput, raw: unknown) {
       result.allocatedValues || result.unallocatedValues || result.proof.provenObjectives.length ||
       result.proof.exactFeasibility !== (complete ? 'INFEASIBLE_PROVEN' : 'UNKNOWN') || result.warnings.length ||
       result.status === 'CANCELLED' && result.terminationReason !== 'CANCELLED' ||
-      result.status === 'TIMEOUT_UNKNOWN' && !['TIME_LIMIT', 'WORK_LIMIT', 'MEMORY_LIMIT'].includes(result.terminationReason)) throw new Error('Invalid solver result status');
+      result.status === 'TIMEOUT_UNKNOWN' && !['TIME_LIMIT', 'MEMORY_LIMIT'].includes(result.terminationReason)) throw new Error('Invalid solver result status');
     return;
   }
   const matrix = result.allocation.map(row => row.chips.map(chip => chip.count));
@@ -55,7 +50,7 @@ export async function verifyResult(input: SolverInput, raw: unknown) {
     ...(result.proof.truncated ? ['SEARCH_TRUNCATED'] : []),
     ...(checked.remaining.some((value, i) => value < input.colors[i]!.reserveThresholdCount) ? ['STOCK_BELOW_THRESHOLD'] : [])];
   if (!agrees([...warnings].sort(), [...result.warnings].sort()) || !complete &&
-    !['TIME_LIMIT', 'WORK_LIMIT'].includes(result.terminationReason)) throw new Error('Invalid solver warnings or termination');
+    result.terminationReason !== 'TIME_LIMIT') throw new Error('Invalid solver warnings or termination');
   const expected = complete ? input.mode === 'START' ?
     ['P1', 'P2', 'P3', 'P4_MAX', 'P4_SUM', 'P5', 'P6', 'P7'] : ['VALUE', 'CHIP_COUNT', 'SMALL_USAGE', 'STOCK_SHORTAGE', 'TIE_BREAK'] : [];
   if (!agrees(expected, result.proof.provenObjectives)) throw new Error('Invalid sequence of proved objectives');
@@ -82,28 +77,29 @@ export async function acceptSolver(input: SolverInput, result: SolverResult, par
 export class SolverController {
   private worker: Worker | null = null;
   private active = false;
+  private cancellation = 0;
   private hash: string | null = null;
   private attempts = 0;
   private result: SolverResult | null = null;
   private abort: (() => void) | null = null;
-  private checkpoint: { requestId: string; token: string } | null = null;
 
-  async solve(raw: SolverInput, resume = false, onProgress?: (metrics: z.infer<typeof metricsSchema>) => void): Promise<SolverResult> {
+  async solve(raw: SolverInput, onProgress?: (metrics: z.infer<typeof metricsSchema>) => void): Promise<SolverResult> {
     if (this.active) throw new Error('Solver is already running');
+    const cancellation = this.cancellation;
+    const started = performance.now();
     this.active = true;
     this.result = null;
     try {
       const input = await checkedInput(raw);
+      if (cancellation !== this.cancellation) throw new DOMException('Solver cancelled', 'AbortError');
+      const remainingTime = input.budget.maxTimeMs - (performance.now() - started);
+      if (remainingTime <= 0) throw new Error('Solver watchdog expired');
       if (this.hash !== input.inputHash) {
         this.hash = input.inputHash;
         this.attempts = 0;
-        this.checkpoint = null;
       }
-      const checkpoint = this.checkpoint;
-      if (resume && checkpoint?.requestId !== input.requestId) throw new Error('Checkpoint is unavailable');
       if (this.attempts >= 3) throw new Error('Solver attempt limit reached');
       this.attempts++;
-      this.checkpoint = null;
       const worker = this.worker ??= new Worker(new URL('./solver.worker.ts', import.meta.url), { type: 'module' });
       const attemptId = crypto.randomUUID();
       const envelope = { protocolVersion: 1, requestId: input.requestId, attemptId };
@@ -118,7 +114,7 @@ export class SolverController {
         const timeout = setTimeout(() => {
           this.closeWorker();
           finish(new Error('Solver watchdog expired'));
-        }, input.budget.maxTimeMs + 200);
+        }, remainingTime + 200);
         this.abort = () => {
           worker.postMessage({ ...envelope, type: 'CANCEL' });
           this.closeWorker();
@@ -138,18 +134,17 @@ export class SolverController {
           }
           else if (data.type === 'ERROR' || data.type === 'CANCELLED') finish(new Error(String(data.code ?? data.type)));
         };
-        worker.postMessage(resume ? { ...envelope, type: 'RESUME', inputHash: input.inputHash,
-          resumeToken: checkpoint!.token, budget: input.budget } : { ...envelope, type: 'SOLVE', input });
+        worker.postMessage({ ...envelope, type: 'SOLVE', input });
       });
       await verifyResult(input, result);
+      if (cancellation !== this.cancellation) throw new DOMException('Solver cancelled', 'AbortError');
       this.result = result;
       liveResults.set(result, () => this.result === result);
-      if (result.resumeToken) this.checkpoint = { token: result.resumeToken, requestId: input.requestId };
       return result;
-    } finally { this.active = false; }
+    } finally { this.closeWorker(); this.active = false; }
   }
 
-  private closeWorker() { this.worker?.terminate(); this.worker = null; this.checkpoint = null; }
-  cancel() { this.result = null; this.abort?.(); }
+  private closeWorker() { this.worker?.terminate(); this.worker = null; }
+  cancel() { this.cancellation++; this.result = null; this.abort?.(); }
   close() { this.cancel(); this.closeWorker(); }
 }

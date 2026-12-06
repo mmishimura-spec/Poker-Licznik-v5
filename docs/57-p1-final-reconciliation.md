@@ -1,5 +1,7 @@
 # 57 — P1-FINAL: weryfikacja niezależna i konsolidacja po audycie
 
+**DEC-591–593:** [aktywny kontrakt 52](52-p1-solver-work-proof-validation.md) zastępuje fragmenty o checkpointach solvera, RESUME, księgowaniu pracy/pamięci i odpowiadających im dowodach. Te fragmenty poniżej są historyczne. Recovery danych pozostaje aktywne.
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza 1e3337ad7410ad0c327618e860c36efee1ff919d. Dokument 56 i jego macierz pojawiły się na main w trakcie równoległego przeglądu bazującego na 5ba5cc5. Przerwano starszy zapis i porównano nową wersję; bez nadpisywania wyników 56. Niniejszy dokument uzupełnia, nie zastępuje 56. Wyłącznie specyfikacja, G1 BLOCKED.
 

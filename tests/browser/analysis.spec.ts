@@ -8,11 +8,12 @@ test('F3 browser worker reads the current funded draft and returns a feasible dr
     await window.dev04.setup();
     await window.dev04.preparation();
     const before = await window.dev04.image();
-    const { result, accepted } = await window.dev05.solveStart();
+    const { result, accepted, cancelled } = await window.dev05.solveStart();
     const after = await window.dev04.image();
     const reply = await window.dev04.doCommand({ type: 'ALLOCATION_ACCEPT', sessionId: window.dev04.ids.session, allocation: accepted });
-    return { before, after, result, reply, frozen: await window.dev04.image() };
+    return { before, after, result, cancelled, reply, frozen: await window.dev04.image() };
   });
+  expect(result.cancelled).toBe('AbortError');
   expect(result.after).toEqual(result.before);
   expect(result.reply).toMatchObject({ status: 'COMMITTED' });
   expect(result.frozen.ledgerEntries).toEqual(result.before.ledgerEntries);

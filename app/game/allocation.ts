@@ -26,13 +26,13 @@ export async function allocationInput(context: Pick<GameContext, 'root' | 'game'
       workingStockCount: working, reserveThresholdCount: threshold.kind === 'COUNT' ? threshold.quantity :
         persisted((exact(working) * units + 999999n) / 1000000n) };
   }).sort((a, b) => a.denominationCents - b.denominationCents || a.colorId.localeCompare(b.colorId));
-  const document = { mode, contractVersion: 1, workUnitVersion: 1, solverVersion, databaseId: root.databaseId,
+  const document = { mode, contractVersion: 1, solverVersion, databaseId: root.databaseId,
     installationId: root.installationId, dataGenerationId: root.dataGenerationId, authorityEpoch: root.authorityEpoch,
     businessRevision: root.businessRevision, draftRevision: context.draft?.draftRevision ?? null, sessionId: game.sessionId,
     gameNumber: game.gameNumber, chipSetVersionId: set.id, profile: profile.value,
     players: [...players].sort((a, b) => a.playerId.localeCompare(b.playerId)), colors };
   return contractSchemas.SolverInputV1.parse({ ...document, requestId: context.request.commandId,
-    budget: { maxTimeMs: 5000, maxMemoryBytes: 67108864, maxWorkUnits: 2000000 },
+    budget: { maxTimeMs: 5000, maxMemoryBytes: 67108864 },
     inputHash: await hashDomain('SOLVER_INPUT', document) });
 }
 

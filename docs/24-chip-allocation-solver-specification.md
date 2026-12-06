@@ -1,4 +1,6 @@
 # 24 — Szczegółowa specyfikacja solvera
+
+**DEC-591–593:** [aktywny kontrakt 52](52-p1-solver-work-proof-validation.md) zastępuje fragmenty o checkpointach solvera, RESUME, księgowaniu pracy/pamięci i odpowiadających im dowodach. Te fragmenty poniżej są historyczne. Recovery danych pozostaje aktywne.
 Status: zatwierdzona DEC-215–244. Implementacja i testy niewykonane.
 
 ## Model i cele

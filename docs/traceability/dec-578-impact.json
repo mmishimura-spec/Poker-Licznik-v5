@@ -5558,6 +5558,27 @@
       "reason": "Aktywna aplikacja używa RESTORE. Historyczne wyniki transferu pozostają w archiwum.",
       "norm": "docs/09-project-decisions.md",
       "evidence": "tasks/DEV-05.md"
+    },
+    {
+      "id": "DEC-591",
+      "impact": "KEEP",
+      "reason": "Wycofane wyłącznie checkpointy solvera i dokładne księgowanie; ochrona zapisu i recovery danych obowiązują.",
+      "norm": "docs/09-project-decisions.md",
+      "evidence": "docs/52-p1-solver-work-proof-validation.md"
+    },
+    {
+      "id": "DEC-592",
+      "impact": "KEEP",
+      "reason": "Poziomy A–C zachowują pełny rygor krytycznej domeny i współdzielą dowody.",
+      "norm": "docs/09-project-decisions.md",
+      "evidence": "docs/84-implementation-start.md"
+    },
+    {
+      "id": "DEC-593",
+      "impact": "KEEP",
+      "reason": "Obowiązkowe dowody formalne ograniczone do mechanizmów krytycznych; dowody historyczne zachowane.",
+      "norm": "docs/09-project-decisions.md",
+      "evidence": "docs/35-home-active-tests.json"
     }
   ],
   "requirements": [

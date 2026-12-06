@@ -1,5 +1,7 @@
 # 27 – Szczegółowe kontrakty danych
 
+**DEC-591–593:** [aktywny kontrakt 52](52-p1-solver-work-proof-validation.md) zastępuje fragmenty o checkpointach solvera, RESUME, księgowaniu pracy/pamięci i odpowiadających im dowodach. Te fragmenty poniżej są historyczne. Recovery danych pozostaje aktywne.
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 DEC-329–376 zatwierdzone. 19 tabel, 621 testów. Dokumentacja bez implementacji.
 ## 27A–B: zasady i finanse

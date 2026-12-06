@@ -284,8 +284,11 @@ export function backupTestApi() {
         const requestId = randomId();
         const current = () => api.allocationInput(requestId, ids.owner, { mode: 'START' });
         const input = await current();
+        const pending = controller.solve(input);
+        controller.cancel();
+        const cancelled = await pending.then(() => null, (error: unknown) => error instanceof Error ? error.name : null);
         const result = await controller.solve(input);
-        return { result, accepted: await acceptSolver(input, result, null, current) };
+        return { result, cancelled, accepted: await acceptSolver(input, result, null, current) };
       } finally { controller.close(); api.close(); }
     },
     readBackup,

@@ -1,5 +1,7 @@
 # 84 — Akceptacja G1 i plan implementacji
 
+DEC-591–593 określają [solver od początku, bez checkpointu](52-p1-solver-work-proof-validation.md) oraz poziomy A (pełny rygor danych, finansów i recovery), B (kontrola poprawności, granic i reprezentatywnych przypadków), C (główne scenariusze prezentacji). Obowiązkowe dowody formalne dotyczą integralności danych, bezpieczeństwa finansowego i recovery. Zachować dowody historyczne i wymagania krytyczne G2. Stosować poziomy także w DEV-07 i G2. Benchmarki urządzenia docelowego wykonywać w G2.
+
 2026-12-04: właściciel zatwierdził raport G1-FINAL-CLOSE, ograniczenia CR04 i EMERGENCY, G1 READY oraz odrębnie zezwolił na implementację. G2 NOT EVALUATED; publikacja PROD nieautoryzowana. GAP-001–014, B06 i FINAL-05 pozostają OPEN, R1.4E PAUSED. Historyczne statusy BLOCKED nie są bieżącą bramą.
 
 Źródło: raport 83 i macierz g1-final-results.json w c264bf38ab006fe32860e52f7a0ea21e56090ee0. Zachować je jako historyczny zapis odbioru, nie przepisywać wyników. Rejestr zawiera 574 wpisy (w tym historyczne statusy), 19 tabel, 55 poleceń, 85 akcji audytowych w 24 typach. CR04 bez intentu odmawia; EMERGENCY import do RECOVERY_PENDING bez aktywacji finansowej. W historycznym zakresie G1 obowiązywał również planowany TRANSFER, wycofany później przez DEC-590.

@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 590,
+  "count": 593,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8356,6 +8356,65 @@
       "affectedDecisionsInScope": [
         "DEC-561",
         "DEC-574",
+        "DEC-584",
+        "DEC-588",
+        "DEC-589"
+      ]
+    },
+    {
+      "decisionId": "DEC-591",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-GAME",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/52-p1-solver-work-proof-validation.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S01"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-232",
+        "DEC-234",
+        "DEC-236",
+        "DEC-243",
+        "DEC-253",
+        "DEC-414",
+        "DEC-415"
+      ]
+    },
+    {
+      "decisionId": "DEC-592",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-TEST",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/84-implementation-start.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [],
+      "affectedDecisionsInScope": [
+        "DEC-584",
+        "DEC-588",
+        "DEC-589"
+      ]
+    },
+    {
+      "decisionId": "DEC-593",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-TEST",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/84-implementation-start.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [],
+      "affectedDecisionsInScope": [
+        "DEC-566",
+        "DEC-570",
         "DEC-584",
         "DEC-588",
         "DEC-589"

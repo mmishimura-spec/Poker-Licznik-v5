@@ -1,5 +1,7 @@
 # 59 — FINAL-02/03: konsolidacja techniczna typów i ścieżek zapisu
 
+**DEC-591–593:** [aktywny kontrakt 52](52-p1-solver-work-proof-validation.md) zastępuje fragmenty o checkpointach solvera, RESUME, księgowaniu pracy/pamięci i odpowiadających im dowodach. Te fragmenty poniżej są historyczne. Recovery danych pozostaje aktywne.
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza 2273723c945a444a4a5aa8a1978574e8462ba01b; DEC-546–550 zatwierdzone, 58 obowiązuje. Wyłącznie specyfikacja. Jedno źródło na strukturę: 21 rekordy, 33 delta Home, 38/40/41 katalogi; poniżej jawne zastąpienia konfliktów, nie drugi niezależny model. U UUIDv4,N nieujemny safe integer,P dodatni,M nieujemne grosze,S signed safe integer,H SHA256 lowercase,UTC ISO,T uzasadnienie 1..2000,? null. Strict, bez coercion, rzadkie indeksy wyłącznie jawne wyjątki. Nie wprowadzać nowych funkcji. G1 BLOCKED.
 

@@ -1,5 +1,7 @@
 # 68 — FINAL-05A: normatywny katalog 19 schematów
 
+**DEC-591–593:** [aktywny kontrakt 52](52-p1-solver-work-proof-validation.md) zastępuje fragmenty o checkpointach solvera, RESUME, księgowaniu pracy/pamięci i odpowiadających im dowodach. Te fragmenty poniżej są historyczne. Recovery danych pozostaje aktywne.
+
 Bramy DEC-573/574 obowiązują przed zatwierdzeniem zapisu zgodnie z [64](64-final-03-approved-cash-and-process-contracts.md), [31](31-home-device-transfer.md) i [62](62-final-03-atomic-write-and-recovery-contracts.md). Poniższe kształty CR04 i EMERGENCY zachowują dotychczasowe dane i historyczne dowody. Sam ścisły typ nie rozstrzyga dopuszczenia operacji.
 
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.

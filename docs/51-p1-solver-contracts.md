@@ -1,4 +1,6 @@
 # 51 — P1-SOLVER: ścisłe kontrakty, dowody i budżet
+
+**DEC-591–593:** [aktywny kontrakt 52](52-p1-solver-work-proof-validation.md) zastępuje fragmenty o checkpointach solvera, RESUME, księgowaniu pracy/pamięci i odpowiadających im dowodach. Te fragmenty poniżej są historyczne. Recovery danych pozostaje aktywne.
 2026-12-02; baza 9bd7ad7b2e0b5f0a7a69971b945f997a12256133. Wyłącznie specyfikacja. DEC-215–244,253,270,413–421,505 obowiązują. Nie redukować P0–P7, nie dodawać funkcji, tabel, poleceń ani statusów. Poniższe techniczne doprecyzowania uzupełniają 24/27F; nie są implementacją ani wynikiem benchmarków. G1 BLOCKED.
 
 ## 1. Wejście i hashowanie

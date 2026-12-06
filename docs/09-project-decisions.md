@@ -958,3 +958,18 @@ Zachowaj pełne recovery, integralność finansową, ochronę danych i wszystkie
 ## DEC-590 — RESTORE na obecnym i nowym urządzeniu
 
 **APPROVED, 2026-12-05.** Wycofać dedykowany TRANSFER i mechanizm wycofywania źródła. Standardowy RESTORE działa na obecnej i nowej instalacji. Jeden zaufany operator odpowiada za używanie tylko jednej aktywnej instalacji. Zachować recovery, walidację, kontrole fizyczne, integralność finansową, backup 2+1+1 i blokadę nieuzgodnionych zobowiązań również po utracie urządzenia. Zachować wspólne asercje i historyczne dowody. DEV-05E kończy się jednym raportem i CI według DEC-584, DEC-588 i DEC-589.
+
+
+## DEC-591 — Uproszczenie solvera
+
+**APPROVED, 2026-12-06.** Wycofać CheckpointV1, RESUME oraz dokładne księgowanie workUnitVersion=1 i pamięci. Przerwaną próbę uruchomić od początku. Zachować Web Worker, skuteczne limity czasu i zasobów, bezpieczne przerwanie, P0–P7, niezależny oracle F3, walidację, CAS i akceptację operatora. [Kontrakt](52-p1-solver-work-proof-validation.md).
+
+
+## DEC-592 — Poziomy weryfikacji
+
+**APPROVED, 2026-12-06.** Poziom A obejmuje finanse, żetony, trwałe dane, backup, restore i recovery z pełnym rygorem. Poziom B obejmuje solver, statystyki i raporty z kontrolą poprawności, wartości granicznych i reprezentatywnych scenariuszy. Poziom C obejmuje główne scenariusze UI, prezentacji i wykresów. Współdzielić dowody zgodnie z DEC-584, DEC-588 i DEC-589. [Kontrakt](84-implementation-start.md).
+
+
+## DEC-593 — Zakres dowodów formalnych
+
+**APPROVED, 2026-12-06.** Obowiązkowe dowody formalne ograniczyć do mechanizmów wpływających na integralność danych, bezpieczeństwo finansowe i recovery. Zachować dowody historyczne oraz wszystkie krytyczne wymagania G2. Wycofać nadmiarowe aktywne obowiązki kontraktów, kodu i katalogu. [Kontrakt](84-implementation-start.md).

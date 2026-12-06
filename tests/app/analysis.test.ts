@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { contractSchemas } from '../../app/contracts';
 import { hashDomain } from '../../app/game/context';
-import { checkedInput, SolverSearch } from '../../app/analysis/solver';
+import { checkedInput, solveAllocation } from '../../app/analysis/solver';
+import { requestSchema } from '../../app/analysis/solver-protocol';
 import { verifyResult } from '../../app/analysis/solver-client';
 import { playerMetrics } from '../../app/analysis/statistics';
 import type { ResultRow } from '../../app/analysis/statistics';
@@ -11,7 +12,7 @@ import { encodeCsv } from '../../app/analysis/reports';
 const id = (n: number) => contractSchemas.U.parse('10000000-0000-4000-8000-' + String(n).padStart(12, '0'));
 async function scenario(nominals: number[], stock: number[], goals: number[]) {
   const business = {
-    contractVersion: 1, workUnitVersion: 1, solverVersion: '5.0.0', mode: goals.length === 1 ? 'REBUY' : 'START',
+    contractVersion: 1, solverVersion: '5.0.0', mode: goals.length === 1 ? 'REBUY' : 'START',
     databaseId: id(1), dataGenerationId: id(2), installationId: id(3), authorityEpoch: 1, businessRevision: 7,
     draftRevision: goals.length === 1 ? null : 8, gameNumber: 1, sessionId: id(4), chipSetVersionId: id(5),
     players: goals.map((targetCents, index) => ({ playerId: id(index + 10), targetCents })),
@@ -20,7 +21,7 @@ async function scenario(nominals: number[], stock: number[], goals: number[]) {
     profile: { smallPercent: 20, mediumPercent: 50, largePercent: 30 },
   };
   return checkedInput({ ...business, requestId: id(6), inputHash: await hashDomain('SOLVER_INPUT', business),
-    budget: { maxTimeMs: 5000, maxMemoryBytes: 67108864, maxWorkUnits: 2000000 } });
+    budget: { maxTimeMs: 5000, maxMemoryBytes: 67108864 } });
 }
 
 // F3 oracle enumerates each physical chip's possible destination. It shares no search code or bounds with the solver.
@@ -49,7 +50,7 @@ test('F3 independent oracle, exact and partial allocations, and no positive allo
     [[5, 10, 20], [1, 1, 1], [17], 'PARTIAL_OPTIMAL'],
   ] as const) {
     const input = await scenario([...denominations], [...stock], [...targets]);
-    const result = await new SolverSearch(input).run();
+    const result = await solveAllocation(input);
     const outputs = attainable([...denominations], [...stock], [...targets]);
     assert.equal(result.status, expected);
     if (!result.allocation) assert.equal(outputs.size, 0);
@@ -92,26 +93,26 @@ test('ST reference numbers, paired ROI and unknown results; CSV quoting and form
   assert.equal(encodeCsv(['Tekst', 'PLN'], [[' =1; "ą"', -100n]]), '\uFEFFTekst;PLN\r\n"\' =1; ""ą""";-1,00\r\n');
 });
 
-test('SV limits preserve search status and the incumbent across a new budget; AV rejects inconsistent replies', async () => {
+test('SV time, resource and cancellation boundaries; retry starts again and AV rejects inconsistent replies', async () => {
   const input = await scenario([5, 10, 20], [1, 1, 1], [17]);
-  const search = new SolverSearch(input);
-  const initial = await search.run({ ...input.budget, maxWorkUnits: 1 });
-  assert.equal(initial.terminationReason, 'WORK_LIMIT');
-  assert.equal(initial.status, 'TIMEOUT_UNKNOWN');
-  assert.equal(initial.proof.searchComplete, false);
-  assert.ok(initial.workUnits <= 1);
-  const memory = await search.run({ ...input.budget, maxMemoryBytes: 1 });
+  assert.equal(requestSchema.safeParse({ type: 'RESUME', protocolVersion: 1, requestId: input.requestId,
+    attemptId: id(100), inputHash: input.inputHash, resumeToken: id(101) }).success, false);
+  await assert.rejects(checkedInput({ ...input, workUnitVersion: 1 }));
+  const timeout = await solveAllocation(input, undefined, undefined, () => 5000, 0);
+  assert.equal(timeout.terminationReason, 'TIME_LIMIT');
+  assert.equal(timeout.status, 'TIMEOUT_UNKNOWN');
+  assert.equal(timeout.proof.searchComplete, false);
+  assert.equal(timeout.metrics.nodesVisited, 0);
+  const memory = await solveAllocation({ ...input, budget: { ...input.budget, maxMemoryBytes: 1 } });
   assert.equal(memory.terminationReason, 'MEMORY_LIMIT');
-  assert.equal(memory.metrics.peakControlledBytes, 0);
-  const answer = { ...await search.run(), attemptId: id(100) };
-  const paused = new SolverSearch(input);
-  const pause = await paused.run({ ...input.budget, maxWorkUnits: Math.floor(answer.workUnits * 0.8) });
-  assert.equal(pause.terminationReason, 'WORK_LIMIT');
-  paused.checkFrontier();
-  const resumed = await paused.run();
-  assert.equal(resumed.status, answer.status);
-  assert.deepEqual(resumed.objectiveVector, answer.objectiveVector);
-  assert.ok(resumed.workUnits < answer.workUnits);
+  assert.equal(memory.allocation, null);
+  const cancelled = await solveAllocation(input, () => true);
+  assert.equal(cancelled.status, 'CANCELLED');
+  assert.equal(cancelled.allocation, null);
+
+  const answer = { ...await solveAllocation(input), attemptId: id(100) };
+  assert.equal(answer.status, 'PARTIAL_OPTIMAL');
+  assert.ok(answer.metrics.nodesVisited > 0);
   assert.deepEqual(answer.objectiveVector && 'smallDenominationUsageVector' in answer.objectiveVector &&
     answer.objectiveVector.smallDenominationUsageVector, [1, 1, 0]);
   const changes = [
@@ -123,7 +124,7 @@ test('SV limits preserve search status and the incumbent across a new budget; AV
     { allocation: [{ ...answer.allocation![0]!, allocatedCents: 16 }] },
     { allocation: [{ ...answer.allocation![0]!, unallocatedCents: 0 }] },
     { objectiveVector: null }, { warnings: [] }, { proof: { ...answer.proof, truncated: true } },
-    { metrics: { ...answer.metrics, checkpointBytes: 1 } },
+    { metrics: { ...answer.metrics, comparisons: answer.metrics.combinationsEvaluated + 1 } },
   ];
   for (const change of changes) await assert.rejects(verifyResult(input, { ...answer, ...change }));
 });
@@ -139,15 +140,4 @@ test('ST group average rebuys qualifies numerators and denominators on the same 
   ] }]);
   assert.equal(metrics['GKPI-11'], 8);
   assert.deepEqual(metrics['GKPI-12'], { numerator: '2', denominator: '1' });
-});
-
-test('SV work meter refuses a multiword multiplication before starting it', async () => {
-  const { WorkMeter, WorkLimit } = await import('../../app/analysis/work-meter');
-  const a = 1n << 64n, b = 1n << 32n;
-  const refused = new WorkMeter(10);
-  assert.throws(() => refused.binary(a, b, '*'), WorkLimit);
-  assert.equal(refused.used, 5);
-  const exact = new WorkMeter(11);
-  assert.equal(exact.binary(a, b, '*'), 1n << 96n);
-  assert.equal(exact.used, 11);
 });

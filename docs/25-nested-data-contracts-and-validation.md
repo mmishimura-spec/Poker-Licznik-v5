@@ -1,5 +1,7 @@
 # 25 – Zagnieżdżone struktury danych i kontrakty komunikacyjne
 
+**DEC-591–593:** [aktywny kontrakt 52](52-p1-solver-work-proof-validation.md) zastępuje fragmenty o checkpointach solvera, RESUME, księgowaniu pracy/pamięci i odpowiadających im dowodach. Te fragmenty poniżej są historyczne. Recovery danych pozostaje aktywne.
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 DEC-245–280 zatwierdzone. Dokumentacja, nie implementacja. Normatywne pola i indeksy 19 tabel w 21/22, reguły domenowe 13–24 zachowane.
 

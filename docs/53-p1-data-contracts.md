@@ -1,4 +1,6 @@
 # 53 — P1-DATA: kontrakty zależne i kontrola spójności
+
+**DEC-591–593:** [aktywny kontrakt 52](52-p1-solver-work-proof-validation.md) zastępuje fragmenty o checkpointach solvera, RESUME, księgowaniu pracy/pamięci i odpowiadających im dowodach. Te fragmenty poniżej są historyczne. Recovery danych pozostaje aktywne.
 2026-12-02; baza 46dc9c3e40db61bf50518315b94250ddfd087ae4. Wyłącznie specyfikacja. Zachować DEC-187–214,253–259,406–435 w zakresie Home,500,502,518,525–541. Zod strict, bez coercion; U UUIDv4, N nieujemny safe integer, P dodatni, M nieujemne grosze safe integer, S signed safe integer, H SHA256 lowercase, UTC ISO, Date rzeczywista YYYY-MM-DD, T uzasadnienie 1..2000 znaków; ? jawne null. Wszystkie pola wymagane, dodatkowe odrzucać. Nie zmieniać funkcjonalności ani katalogów. G1 BLOCKED.
 
 ## 1. Statystyki — reprezentacja i kwalifikacja
