@@ -1,5 +1,7 @@
 # 56 — P1-FINAL: przekrojowa kontrola i warunki zamknięcia
 
+**DEC-591–593:** [aktywny kontrakt 52](52-p1-solver-work-proof-validation.md) zastępuje fragmenty o checkpointach solvera, RESUME, księgowaniu pracy/pamięci i odpowiadających im dowodach. Te fragmenty poniżej są historyczne. Recovery danych pozostaje aktywne.
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza 5ba5cc598152ab2861558299e49f621b43c27488. Dokumentacja, nie implementacja. DEC-525–545 zatwierdzone. P1-FINAL jest audytem specyfikacji, nie zgodą na kod. G1 BLOCKED.
 

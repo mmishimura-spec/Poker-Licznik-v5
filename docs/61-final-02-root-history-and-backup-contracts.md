@@ -1,5 +1,7 @@
 # 61 — FINAL-02-CLOSE: ROOT/LOCAL, historia, backup, transfer i wersje
 
+**DEC-591–593:** [aktywny kontrakt 52](52-p1-solver-work-proof-validation.md) zastępuje fragmenty o checkpointach solvera, RESUME, księgowaniu pracy/pamięci i odpowiadających im dowodach. Te fragmenty poniżej są historyczne. Recovery danych pozostaje aktywne.
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 2026-12-02; baza b92bee6f1dd32488bb31da3ac0652872d8758d74. Wyłącznie specyfikacja. DEC-455–500,518,525–550 oraz 30/31/44/50/55/58/60 obowiązują. 21 i 25 wskazują niniejsze ścisłe typy; wcześniejsze sprzeczne projekty 22/27/34/42/59 nie są alternatywnymi schematami Home. U UUIDv4,N safe integer >=0,P dodatni safe integer,M nieujemne grosze safe integer,S signed safe integer,H lowercase SHA256,UTC ISO,K ASCII 1..256,T uzasadnienie 1..2000,Name z 21,Date rzeczywista YYYY-MM-DD,V SemVer,? null. Strict, bez coercion, brak nieznanych pól; sparse wyjątki wg 44 i 60. Bez nowych tabel, komend, akcji audytu, funkcjonalności i testów. G1 BLOCKED.
 

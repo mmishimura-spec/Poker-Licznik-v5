@@ -1,4 +1,20 @@
 {
+  "dec591To593Acceptance": {
+    "decisions": ["DEC-591", "DEC-592", "DEC-593"],
+    "levels": {
+      "A": "Pełny rygor finansów, żetonów, trwałych danych, backupu, restore i recovery.",
+      "B": "Poprawność, granice i reprezentatywne wykonanie solvera, statystyk i raportów.",
+      "C": "Główne scenariusze UI, prezentacji i wykresów."
+    },
+    "historicalOnly": ["SV65", "SV66", "SV67"],
+    "sharedEvidence": {
+      "F3": "Niezależna enumeracja oraz Worker i akceptacja CAS w Chromium.",
+      "SV60/SV62/SV64": "Odmowy przy przekroczeniu czasu lub zasobów, anulowanie i nowa próba.",
+      "AV": "Reprezentatywne odmowy kandydata i zachowane kontrole domenowe klasy A.",
+      "S19": "Wspólny restore z kontrolą księgi, rankingu i eksportów."
+    },
+    "formalScope": "Integralność danych, bezpieczeństwo finansowe i recovery. Wcześniejsze dowody pozostają historyczne."
+  },
   "dec590Acceptance": {
     "decision": "DEC-590",
     "precedence": "Nadpisuje historyczne oczekiwania wskazanych scenariuszy. Próby dotyczące wyłącznie dedykowanego TRANSFER są historyczne.",
@@ -3490,14 +3506,14 @@
       "id": "SV65",
       "description": "jednostki pracy.",
       "source": "docs/24-chip-allocation-solver-specification.md",
-      "status": "SPECIFIED",
+      "status": "HISTORICAL",
       "variants": []
     },
     {
       "id": "SV66",
       "description": "checkpoint.",
       "source": "docs/24-chip-allocation-solver-specification.md",
-      "status": "SPECIFIED",
+      "status": "HISTORICAL",
       "variants": [
         {
           "legacyId": "NC78",
@@ -3512,7 +3528,7 @@
       "id": "SV67",
       "description": "alternatywna strategia.",
       "source": "docs/24-chip-allocation-solver-specification.md",
-      "status": "SPECIFIED",
+      "status": "HISTORICAL",
       "variants": []
     },
     {

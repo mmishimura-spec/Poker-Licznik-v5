@@ -83,7 +83,7 @@ samples["audit"]["CHIP_REDEMPTION_COMMITTED"] = {
 }
 samples["auditVariants"]["CHIP_REDEMPTION_COMMITTED"] = [zero_event, positive_event]
 # DEC-590 narrows only the application fixtures delivered to the generated validators.
-removed_fields = {"transferId", "lastTransferAt", "retiredTransferId", "retiredBackupId", "retiredChecksum"}
+removed_fields = {"transferId", "lastTransferAt", "retiredTransferId", "retiredBackupId", "retiredChecksum", "workUnitVersion", "maxWorkUnits"}
 
 
 def restore_fixture(value):
