@@ -53,6 +53,12 @@ await extendRedemptionContracts(definitions, $schema);
 applyRestoreContracts(definitions);
 applySolverContracts(definitions);
 
+const setupFile = new URL('../spec/schemas/dec-594-pre-opening-snapshot.schema.json', import.meta.url);
+const setup = JSON.parse(await readFile(setupFile, 'utf8'));
+if (setup.$schema !== $schema || Object.keys(setup.$defs).join() !== 'PreOpeningSnapshotV1' ||
+    Object.hasOwn(definitions, 'PreOpeningSnapshotV1')) throw new Error('Invalid pre-opening snapshot definition');
+definitions.PreOpeningSnapshotV1 = setup.$defs.PreOpeningSnapshotV1;
+
 const prefix = '#/$defs/';
 const keywords = new Set([
   '$ref', 'type', 'const', 'enum', 'properties', 'required', 'additionalProperties',

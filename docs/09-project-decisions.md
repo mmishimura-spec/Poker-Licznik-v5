@@ -973,3 +973,8 @@ Zachowaj pełne recovery, integralność finansową, ochronę danych i wszystkie
 ## DEC-593 — Zakres dowodów formalnych
 
 **APPROVED, 2026-12-06.** Obowiązkowe dowody formalne ograniczyć do mechanizmów wpływających na integralność danych, bezpieczeństwo finansowe i recovery. Zachować dowody historyczne oraz wszystkie krytyczne wymagania G2. Wycofać nadmiarowe aktywne obowiązki kontraktów, kodu i katalogu. [Kontrakt](84-implementation-start.md).
+
+
+## DEC-594 C1 — Konfiguracja przed bilansem otwarcia
+
+**APPROVED, 2026-12-06, wariant C1.** Zapisywać graczy i definicje żetonów przed bilansem w osobnych widokach. Bilans atomowo aktywuje finanse na podstawie zapisanej konfiguracji i fizycznego liczenia. Dopuścić kopię i odtworzenie konfiguracji przed bilansem z zachowaniem pełnego RESTORE. [Kontrakt](92-dec-594-pre-opening-configuration.md).

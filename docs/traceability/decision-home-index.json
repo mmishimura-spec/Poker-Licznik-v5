@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 593,
+  "count": 594,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8418,6 +8418,30 @@
         "DEC-584",
         "DEC-588",
         "DEC-589"
+      ]
+    },
+    {
+      "decisionId": "DEC-594",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-DATA",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/92-dec-594-pre-opening-configuration.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S01",
+        "S12",
+        "S14",
+        "S19",
+        "S20",
+        "S29"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-555",
+        "DEC-586",
+        "DEC-590"
       ]
     }
   ]

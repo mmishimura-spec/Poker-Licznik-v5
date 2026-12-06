@@ -29,6 +29,9 @@ import { pendingRedemptionBackups } from './redemption-backup';
 import { redemptionRules } from './redemption';
 import { recoveryRules } from './recovery';
 import { revisionRules } from './revisions';
+import { addSetupPlayer, readSetup, replaceSetup, saveSetupColors } from './setup';
+import type { Setup } from '../storage/internal/setup';
+import { readSetupBackup } from '../backup/setup';
 import { sessionRules } from './sessions';
 
 export { RedemptionRequiresSettlement } from './redemption';
@@ -108,6 +111,14 @@ export async function openGame(environment: Environment) {
       return cancelBootstrap(db, binding, local.revision);
     },
     workspace: () => readWorkspace(db),
+    setup: () => readSetup(db),
+    addSetupPlayer: (expected: Setup, input: unknown) => addSetupPlayer(db, expected, input),
+    saveSetupColors: (expected: Setup, input: unknown) => saveSetupColors(db, expected, input),
+    restoreSetup: async (expected: Setup, file: Blob) => {
+      const restored = await readSetupBackup(file, db.environment);
+      requireState(restored, 'VALIDATION_FAILED', 'Expected a pre-opening configuration backup');
+      return replaceSetup(db, expected, restored);
+    },
     backup,
     allocationInput: (...args: Parameters<typeof readAllocationInput> extends [Stores, ...infer Rest] ? Rest : never) =>
       readAllocationInput(db, ...args),

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { writeFile } from '../backup/coordinator';
+import { encodeSetupBackup, readRestoreSource } from '../backup/setup';
+import type { Setup } from '../storage/internal/setup';
 import { readBackup } from '../backup/format';
 import { estimateSpace } from '../game/bootstrap';
 import { recoveryReserveBytes } from '../storage/internal/capacity-budget';
@@ -121,47 +123,85 @@ export function ContinueInstallation({ api, environment, owner, run, disabled }:
     {!state.root && state.stage === 'LOCAL_PREPARED' && <button disabled={disabled} onClick={() => run(async () => {
       await api.cancelUncommittedBootstrap(binding.transitionId);
       await clearCommand(environment, binding.commandId);
-    })}>Anuluj przygotowanie pustej instalacji</button>}
+    })}>Anuluj przygotowane przejście</button>}
   </Tile>;
 }
 
-export function Install({ api, environment, run, disabled }: { api: Api; environment: Environment; run: Run; disabled: boolean }) {
-  const [playerCount, setPlayers] = useState(0);
-  const [colorCount, setColors] = useState(1);
-  return <Tile title="Konfiguracja instalacji"><p>Wprowadź policzoną gotówkę, przypisane rezerwy i stan kasetki. Używaj jednej aktywnej instalacji.</p>
-    <Form label="Zatwierdź bilans otwarcia" run={run} disabled={disabled} action={async d => {
-      const timestamp = new Date().toISOString();
-      const colors = Array.from({ length: colorCount }, (_, i) => ({ colorId: id(), denominationCents: cents(d.get('denom' + i)),
-        displayName: String(d.get('color' + i)), displayOrder: i + 1, displayColor: String(d.get('hex' + i)),
-        lowStockThreshold: { kind: 'PERCENT', percent: 20 }, status: 'ACTIVE', archivedAt: null, createdAt: timestamp,
+type SetupProps = { api: Api; setup: Setup; run: Run; disabled: boolean };
+
+async function reserveIfAbsent(api: Api) {
+  if ((await api.inspect()).stage === 'ABSENT') await api.reserveInstallation(id());
+}
+
+export function SetupPlayers({ api, setup, run, disabled }: SetupProps) {
+  return <Tile title="Lista graczy">
+    <ul>{setup.players.map(player => <li key={player.id}>{player.displayName}</li>)}</ul>
+    <Form key={setup.players.length} label="Dodaj gracza" run={run} disabled={disabled} action={async d => {
+      await reserveIfAbsent(api);
+      await api.addSetupPlayer(setup, { type: 'PLAYER_CREATE', playerId: id(), displayName: String(d.get('name')) });
+    }}>
+      <Field name="name" label="Nazwa gracza" />
+    </Form>
+  </Tile>;
+}
+
+export function SetupColors({ api, setup, run, disabled }: SetupProps) {
+  const [extra, setExtra] = useState(setup.chipSet ? 0 : 1);
+  const colors = setup.chipSet?.colors ?? [];
+  const total = colors.length + extra;
+  return <Tile title="Definicje żetonów">
+    <p>Policzone ilości wpiszesz przy bilansie otwarcia.</p>
+    <Form label="Zapisz definicje żetonów" run={run} disabled={disabled || total === 0} action={async d => {
+      const now = new Date().toISOString();
+      const definitions = Array.from({ length: total }, (_, i) => ({
+        colorId: colors[i]?.colorId ?? id(), denominationCents: cents(d.get('denom' + i)),
+        displayName: String(d.get('color' + i)).trim(), displayOrder: i + 1, displayColor: String(d.get('hex' + i)),
+        lowStockThreshold: colors[i]?.lowStockThreshold ?? { kind: 'PERCENT', percent: 20 },
+        status: 'ACTIVE', archivedAt: null, createdAt: colors[i]?.createdAt ?? now,
       }));
-      let state = await api.inspect();
-      if (state.stage === 'ABSENT') { await api.reserveInstallation(id()); state = await api.inspect(); }
+      await reserveIfAbsent(api);
+      await api.saveSetupColors(setup, definitions);
+    }} after={() => setExtra(0)}>
+      {Array.from({ length: total }, (_, i) => <div key={colors[i]?.colorId ?? i} className="field-grid">
+        <Field name={'color' + i} label={'Nazwa koloru ' + (i + 1)} initial={colors[i]?.displayName ?? ''} />
+        <Field name={'denom' + i} label={'Nominał (zł) ' + (i + 1)} mode="decimal"
+          initial={colors[i] ? colors[i].denominationCents / 100 : ''} />
+        <Field name={'hex' + i} label={'Wygląd ' + (i + 1)} type="color" initial={colors[i]?.displayColor ?? '#2c718f'} />
+      </div>)}
+      <button type="button" disabled={total >= 12} onClick={() => setExtra(extra + 1)}>Dodaj kolor</button>
+    </Form>
+  </Tile>;
+}
+
+export function Install({ api, setup, environment, run, disabled }: SetupProps & { environment: Environment }) {
+  const set = setup.chipSet;
+  return <Tile title="Bilans otwarcia"><p>Zapisz listę graczy w sekcji Gracze, a definicje żetonów w Ustawieniach. Następnie wpisz stan rzeczywisty.</p>
+    {set ? <Form label="Zatwierdź bilans otwarcia" run={run} disabled={disabled} action={async d => {
       const payload = {
         type: 'OPENING_BALANCE', cash: { kind: 'TOTAL', totalCents: cents(d.get('cash')) },
-        players: Array.from({ length: playerCount }, (_, i) => ({ playerId: id(), displayName: String(d.get('player' + i)),
-          reserveCents: cents(d.get('reserve' + i)) })),
-        chipSet: { chipSetId: id(), versionId: id(), colors },
-        inventory: colors.map(({ colorId }, i) => ({ colorId, available: count(d.get('qty' + i)), inGame: 0, disabled: 0, missing: 0 })), historicalGame: null,
+        players: setup.players.map(player => ({ playerId: player.id, displayName: player.displayName,
+          reserveCents: cents(d.get('reserve-' + player.id)) })),
+        chipSet: { chipSetId: set.chipSetId, versionId: set.id, colors: set.colors },
+        inventory: set.colors.map(({ colorId }) => ({
+          colorId, available: count(d.get('qty-' + colorId)), inGame: 0, disabled: 0, missing: 0,
+        })), historicalGame: null,
       };
-      const command = await prepareTransition(state, payload);
+      const command = await prepareTransition(await api.inspect(), payload);
       const build = await buildFor(environment);
       await keepCommand(environment, command);
-      for (let i = 0; i < 5; i++) if (await api.openingBalance(command, build) === 'FINAL') { await clearCommand(environment, command.commandId); return; }
+      for (let i = 0; i < 5; i++) if (await api.openingBalance(command, build) === 'FINAL') {
+        await clearCommand(environment, command.commandId);
+        return;
+      }
       throw new Error('Bilans otwarcia czeka na dokończenie.');
     }}>
       <Field name="cash" label="Rzeczywista gotówka (zł)" mode="decimal" />
-      {Array.from({ length: playerCount }, (_, i) => <div key={i} className="field-grid">
-        <Field name={'player' + i} label={'Gracz ' + (i + 1)} /><Field name={'reserve' + i} label="Rezerwa (zł)" mode="decimal" />
-      </div>)}<button type="button" onClick={() => setPlayers(playerCount + 1)}>Dodaj rezerwę gracza</button>
-      {Array.from({ length: colorCount }, (_, i) => <div key={i} className="field-grid">
-        <Field name={'color' + i} label={'Nazwa koloru ' + (i + 1)} /><Field name={'denom' + i} label="Nominał (zł)" mode="decimal" />
-        <Field name={'hex' + i} label="Wygląd" type="color" initial={i === 0 ? '#b65341' : '#2c718f'} />
-        <Field name={'qty' + i} label="Policzona liczba żetonów" mode="numeric" />
-      </div>)}
-      <button type="button" disabled={colorCount >= 12} onClick={() => setColors(colorCount + 1)}>Dodaj kolor</button>
+      {setup.players.map(player => <Field key={player.id} name={'reserve-' + player.id} label={'Rezerwa (zł) — ' + player.displayName}
+        mode="decimal" initial={0} />)}
+      {set.colors.map(color => <Field key={color.colorId} name={'qty-' + color.colorId}
+        label={'Policzona liczba żetonów — ' + color.displayName} mode="numeric" />)}
       <label className="check"><input type="checkbox" required /> Potwierdzam rzeczywiste ilości oraz przypisanie rezerw.</label>
-    </Form>
+    </Form> : <p>Aby zatwierdzić bilans, zapisz co najmniej jedną definicję koloru.</p>}
   </Tile>;
 }
 
@@ -172,8 +212,8 @@ export function download(data: Blob, name: string) {
   document.body.append(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
-export function BackupPanel({ api, work, environment, owner, run, disabled }: {
-  api: Api; work: Workspace | null; environment: Environment; owner: Uuid; run: Run; disabled: boolean;
+export function BackupPanel({ api, work, setup, environment, owner, run, disabled }: {
+  api: Api; work: Workspace | null; setup?: Setup; environment: Environment; owner: Uuid; run: Run; disabled: boolean;
 }) {
   const [exported, select] = useState<Uuid>();
   const root = work?.root;
@@ -210,16 +250,30 @@ export function BackupPanel({ api, work, environment, owner, run, disabled }: {
           await api.backup.verify(await request(copy.snapshot.backupId, 'EXTERNAL'), file);
         }}><label>Zapisany plik<input name="file" type="file" accept=".json" required /></label></Form>}
     </Tile>}
+    {setup && <Tile title="Kopia konfiguracji">
+      <p>Obejmuje graczy i definicje żetonów. W Plikach zachowaj najnowszą kopię konfiguracji.</p>
+      <button disabled={disabled || (!setup.players.length && !setup.chipSet)} onClick={() => run(async () => {
+        const bytes = await encodeSetupBackup(setup, environment);
+        download(new Blob([bytes], { type: 'application/json' }), 'Poker-konfiguracja.json');
+      })}>Pobierz kopię konfiguracji</button>
+    </Tile>}
     <Tile title="Odtwórz bazę">
       <p>STANDARD służy do odtworzenia ze znanego kompletnego punktu. Po utracie urządzenia wybierz EMERGENCY; blokada finansowa pozostanie.</p>
-      <Form label="Sprawdź i odtwórz wskazany plik" run={run} disabled={Boolean(work?.intent) || root?.authorityStatus === 'RECOVERY_PENDING' || Boolean(root && disabled)}
+      <Form label="Sprawdź i odtwórz wskazany plik" run={run} disabled={Boolean(work?.intent) || root?.authorityStatus === 'RECOVERY_PENDING' || disabled}
         action={async d => {
           const file = d.get('file');
           if (!(file instanceof File) || !file.size) throw new Error('Wskaż pełną kopię JSON.');
           const external = d.get('format') === 'EXTERNAL';
           const type = external ? 'EXTERNAL' : 'LOCAL';
           const mode = d.get('mode');
-          const copy = await readBackup(file, environment, type);
+          const source = await readRestoreSource(file, environment, type);
+          if (source.kind === 'PRE_OPENING') {
+            if (!setup || mode !== 'STANDARD') throw new Error('Kopię konfiguracji można odtworzyć przed bilansem otwarcia w trybie STANDARD.');
+            await reserveIfAbsent(api);
+            await api.restoreSetup(setup, file);
+            return;
+          }
+          const { copy } = source;
           let state = await api.inspect();
           if (state.stage === 'ABSENT') { await api.reserveInstallation(id()); state = await api.inspect(); }
           let protection: FileSystemFileHandle | undefined;
@@ -241,7 +295,7 @@ export function BackupPanel({ api, work, environment, owner, run, disabled }: {
           for (let i = 0; i < 5; i++) {
             state = await api.inspect();
             const result = await api.importBackup(command, { file, type, owner, localRevision: state.local!.revision,
-              expected: state.root ? rootToken(state.root) : null, ...(protection ? { protection } : {}) }, build);
+              expected: state.root ? rootToken(state.root) : null, ...(setup && { expectedSetup: setup }), ...(protection ? { protection } : {}) }, build);
             if (result === 'FINAL') { await clearCommand(environment, command.commandId); return; }
           }
           throw new Error('Import jest rozpoczęty i wymaga dokończenia.');
@@ -250,7 +304,7 @@ export function BackupPanel({ api, work, environment, owner, run, disabled }: {
         <label>Rodzaj kopii<select name="format"><option value="EXTERNAL">Zewnętrzna</option><option value="LOCAL">Lokalna</option></select></label>
         <label>Tryb<select name="mode"><option value="STANDARD">STANDARD</option><option value="EMERGENCY">Utrata urządzenia</option></select></label>
         <Field name="reason" label="Przyczyna odtworzenia" />
-        <label className="check"><input type="checkbox" required /> Potwierdzam właściwy tryb, pochodzenie kopii i używanie jednej aktywnej instalacji.</label>
+        <label className="check"><input type="checkbox" required /> Potwierdzam pochodzenie kopii, zastąpienie bieżących danych oraz używanie jednej aktywnej instalacji.</label>
       </Form>
     </Tile>
   </div>;

@@ -1,5 +1,7 @@
 # 32 – Home Edition: audyt (28C)
 
+[DEC-594 C1](92-dec-594-pre-opening-configuration.md) zachowuje audyt i receipt bilansu otwarcia w istniejącym przejściu. Przygotowanie konfiguracji przed ROOT nie zapisuje audytu finansowego.
+
 **ARCH-SIMPLIFY-03:** w zakresie kopii, importu, diagnostyki i nowego finansowania pierwszeństwo mają [30](30-home-backup-and-restore.md) i [77](77-arch-simplify-03.md). Wcześniejsze warianty i dowody zachowano historycznie pod d24057c.
 Status: DEC-474–483 zatwierdzone; nadrzędna specyfikacja audytu Home. Szczegółowe payloady i indeksy do 28E. Bez implementacji. Źródło pełnego katalogu: 28, commit 7074c40ad567e821e62a3ded502e9d14c5062f19.
 ## Zasada

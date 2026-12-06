@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "PreOpeningSnapshotV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "configurationVersion", "environment", "players", "chipSet"],
+      "properties": {
+        "kind": { "const": "PRE_OPENING" },
+        "configurationVersion": { "const": 1 },
+        "environment": { "enum": ["TEST", "PROD"] },
+        "players": { "type": "array", "items": { "$ref": "#/$defs/players" } },
+        "chipSet": { "oneOf": [{ "$ref": "#/$defs/chipSets" }, { "type": "null" }] }
+      }
+    }
+  }
+}
