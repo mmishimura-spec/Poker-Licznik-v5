@@ -1,7 +1,7 @@
 {
   "status": "DRAFT_MAPPING",
   "semanticVerified": false,
-  "count": 594,
+  "count": 595,
   "decisions": [
     {
       "decisionId": "DEC-001",
@@ -8442,6 +8442,26 @@
         "DEC-555",
         "DEC-586",
         "DEC-590"
+      ]
+    },
+    {
+      "decisionId": "DEC-595",
+      "status": "APPROVED",
+      "source": "docs/09-project-decisions.md",
+      "candidateModule": "MOD-DATA",
+      "candidateTestFamilies": [],
+      "requirementRefs": [],
+      "supersededBy": [],
+      "consolidationRef": "docs/93-dec-595-monetary-opening.md",
+      "semanticVerified": false,
+      "candidateScenarioRefs": [
+        "S01",
+        "S12",
+        "S14",
+        "S19"
+      ],
+      "affectedDecisionsInScope": [
+        "DEC-594"
       ]
     }
   ]

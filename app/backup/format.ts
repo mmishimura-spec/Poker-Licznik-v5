@@ -9,6 +9,7 @@ import { validateLedger } from '../finance/ledger';
 import { baseline, requireState, stores, StorageError, tableNames } from '../storage/internal/schema';
 import type { Environment } from '../storage/internal/schema';
 import { checkReceipt, same } from '../storage/internal/state';
+import { checkMonetaryOpening } from './opening';
 import { decodeJsonBytes, fileLimit, parseStrictJson } from './strict-json';
 
 export type Snapshot = ReturnType<typeof contractSchemas.HomeSnapshotV1.parse>;
@@ -156,6 +157,7 @@ async function checkSnapshot(snapshot: Snapshot, environment: Environment, backu
     const ledger = validateLedger({ accounts: data.accounts, transactions: data.ledgerTransactions, entries: data.ledgerEntries,
       playerIds: players, liveSessions });
     const chips = projectChips(data.chipSets, data.chipMovements, data.operationIntents);
+    checkMonetaryOpening(data);
     validateFunding(ledger, data.ledgerTransactions, data.chipMovements, data.operationIntents, data.gameRevisions, data.auditEvents);
     for (const game of data.games) {
       if (!liveSessions.has(game.sessionId) || !game.chipSetSnapshot) continue;

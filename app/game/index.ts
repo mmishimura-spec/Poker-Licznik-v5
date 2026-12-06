@@ -98,7 +98,7 @@ export async function openGame(environment: Environment) {
         if (payload.action === 'OPENING_BALANCE_COMMITTED') {
           return stageAudit(next, binding, { action: 'DATABASE_INITIALIZED', transitionId,
             transitionStage: 'FINAL', cashReconciliationId: payload.cashReconciliationId,
-            chipInventoryId: openingControlId(binding, '1'), ledger: payload.ledger }, Date.now(), main);
+            chipInventoryId: payload.openingMode ? null : openingControlId(binding, '1'), ledger: payload.ledger }, Date.now(), main);
         }
         requireState(payload.action === 'RESTORE_COMPLETED' || payload.action === 'EMERGENCY_TAKEOVER' ||
           payload.action === 'DEVICE_ACTIVATED', 'DATA_INVALID', 'Unexpected MAIN receipt');
@@ -129,7 +129,15 @@ export async function openGame(environment: Environment) {
     recoveryControl: (command: unknown, owner: Uuid, expected: RootToken) =>
       createInternalWriter(db, recoveryControlRules, { requireWebLocks: true, recoveryControl: true })({ command, owner, expected }),
     reserveInstallation: (installationId: Uuid) => reserveInstallation(db, installationId),
-    openingBalance: (command: unknown, build: Root['activeBuild']) => openingBalance(db, command, build),
+    openingBalance: async (input: unknown, build: Root['activeBuild']) => {
+      const command = contractSchemas.CommandEnvelopeV1.parse(input);
+      if (command.payload.type === 'OPENING_BALANCE' && !command.payload.openingMode) {
+        const state = await inspect(db);
+        requireState(state.binding?.kind === 'INITIALIZE' || state.stage === 'FINAL',
+          'VALIDATION_FAILED', 'Select zero or historical opening');
+      }
+      return openingBalance(db, command, build);
+    },
     lease: async (owner: Uuid, durationMs: number) => {
       const { root } = await inspect(db);
       requireState(root, 'AUTHORITY_DENIED', 'Opening must finish before taking the writer lease');

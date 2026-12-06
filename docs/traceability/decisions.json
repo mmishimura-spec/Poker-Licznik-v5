@@ -4016,6 +4016,12 @@
       "text": "Wariant C1. Zapisywać graczy i definicje żetonów przed bilansem w osobnych widokach. Bilans atomowo aktywuje finanse na podstawie zapisanej konfiguracji i fizycznego liczenia. Dopuścić kopię i odtworzenie konfiguracji przed bilansem z zachowaniem pełnego RESTORE.",
       "source": "docs/09-project-decisions.md",
       "status": "APPROVED"
+    },
+    {
+      "id": "DEC-595",
+      "text": "Otwarcie wyłącznie w pieniądzu, od zera albo z jedną grą historyczną. Rezerwy uczestników odpowiadają bilansom końcowym; pozostałe są zerowe. Potwierdzona gotówka musi równać się sumie rezerw. Historia, statystyki i ranking stosują wynik równy końcowemu bilansowi minus łączne wpisowe. Jeden atomowy zapis, bez fikcyjnej historii księgowej i bez zależności od ilości żetonów.",
+      "source": "docs/09-project-decisions.md",
+      "status": "APPROVED"
     }
   ]
 }

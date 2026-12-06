@@ -978,3 +978,8 @@ Zachowaj pełne recovery, integralność finansową, ochronę danych i wszystkie
 ## DEC-594 C1 — Konfiguracja przed bilansem otwarcia
 
 **APPROVED, 2026-12-06, wariant C1.** Zapisywać graczy i definicje żetonów przed bilansem w osobnych widokach. Bilans atomowo aktywuje finanse na podstawie zapisanej konfiguracji i fizycznego liczenia. Dopuścić kopię i odtworzenie konfiguracji przed bilansem z zachowaniem pełnego RESTORE. [Kontrakt](92-dec-594-pre-opening-configuration.md).
+
+
+## DEC-595 — Otwarcie finansowe w pieniądzu
+
+**APPROVED, 2026-12-06.** Otwarcie wyłącznie w pieniądzu, od zera albo z jedną grą historyczną. Rezerwy uczestników odpowiadają bilansom końcowym; pozostałe są zerowe. Potwierdzona gotówka musi równać się sumie rezerw. Historia, statystyki i ranking stosują wynik równy końcowemu bilansowi minus łączne wpisowe. Jeden atomowy zapis, bez fikcyjnej historii księgowej i bez zależności od ilości żetonów. [Kontrakt](93-dec-595-monetary-opening.md).

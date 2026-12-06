@@ -59,6 +59,11 @@ if (setup.$schema !== $schema || Object.keys(setup.$defs).join() !== 'PreOpening
     Object.hasOwn(definitions, 'PreOpeningSnapshotV1')) throw new Error('Invalid pre-opening snapshot definition');
 definitions.PreOpeningSnapshotV1 = setup.$defs.PreOpeningSnapshotV1;
 
+// DEC-595 extends the live bootstrap and its receipts while retaining the historical archive.
+definitions.Command_OPENING_BALANCE.properties.openingMode = { enum: ['ZERO', 'HISTORICAL'] };
+definitions.Audit_OPENING_BALANCE_COMMITTED.properties.openingMode = { enum: ['ZERO', 'HISTORICAL'] };
+definitions.Audit_DATABASE_INITIALIZED.properties.chipInventoryId = { oneOf: [{ $ref: '#/$defs/U' }, { type: 'null' }] };
+
 const prefix = '#/$defs/';
 const keywords = new Set([
   '$ref', 'type', 'const', 'enum', 'properties', 'required', 'additionalProperties',

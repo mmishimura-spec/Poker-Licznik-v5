@@ -232,7 +232,7 @@ export function Home({ environment }: { environment: Environment }) {
       {!opening && api && setup && !unavailable && <>
         {section === 'Rozgrywka' && <Tile title="Rozgrywka zablokowana"><p>Zatwierdź bilans otwarcia w sekcji Kasa.</p></Tile>}
         {section === 'Kasa' && <Install api={api} setup={setup} environment={environment} run={run} disabled={busy} />}
-        {section === 'Kasetka' && <Tile title="Stan kasetki"><p>Policzony stan kasetki pojawi się po zatwierdzeniu bilansu otwarcia.</p></Tile>}
+        {section === 'Kasetka' && <Tile title="Stan kasetki"><p>Po zatwierdzeniu bilansu otwarcia wprowadź fizyczny stan żetonów przez zmianę zapasu.</p></Tile>}
         {section === 'Historia' && <Tile title="Historia rozgrywek"><p>Brak rozgrywek przed bilansem otwarcia.</p></Tile>}
         {section === 'Statystyki' && <Tile title="Statystyki rozgrywek"><p>Brak danych do obliczenia statystyk.</p></Tile>}
         {section === 'Gracze' && <SetupPlayers api={api} setup={setup} run={run} disabled={busy} />}

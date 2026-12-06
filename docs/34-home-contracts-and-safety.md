@@ -1,5 +1,7 @@
 # 34 – Home Edition: kontrakty i bezpieczeństwo (28E)
 
+[DEC-595](93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.
+
 [DEC-594 C1](92-dec-594-pre-opening-configuration.md) pozwala zapisać graczy i definicje żetonów przed utworzeniem ROOT. Bilans otwarcia pozostaje jedynym poleceniem inicjalizacji finansowej nowej konfiguracji.
 Status: DEC-494–505 zatwierdzone; szczegóły pozostające otwarte wymagają konsolidacji. Dokument konsolidacyjny, nie kod. Źródła 21,25,27,30–33. W razie sprzeczności zatwierdzone decyzje Home mają pierwszeństwo. 19 tabel (DEC-518); 24 typy audytu; 621 testów historycznie.
 ## 1. Jeden kontrakt na strukturę

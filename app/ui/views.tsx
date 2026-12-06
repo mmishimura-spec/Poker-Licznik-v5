@@ -43,12 +43,12 @@ export function History({ work, run, exec, disabled }: OperationProps) {
     {!games.length && <p>Wyniki pojawią się po zatwierdzonym rozliczeniu.</p>}
     {games.map(game => {
       const revision = work.revisions.find(row => row.id === game.currentRevisionId);
-      return <details key={game.id}><summary>Gra {game.gameNumber} · {game.gameDate}{revision?.snapshot.verification.status !== 'VERIFIED' ? ' · Niezweryfikowana' : ''}</summary>
+      return <details key={game.id}><summary>Gra {game.gameNumber} · {game.gameDate}{game.origin === 'HISTORICAL' ? ' · Historyczna' : ''}{revision?.snapshot.verification.status !== 'VERIFIED' ? ' · Niezweryfikowana' : ''}</summary>
         <table><thead><tr><th>Gracz</th><th>Wkład</th><th>Wynik</th></tr></thead><tbody>
           {revision?.snapshot.participants.map(row => <tr key={row.playerId}><td>{row.playerNameSnapshot}</td>
             <td>{row.totalContributionCents === null ? '—' : money(row.totalContributionCents)}</td>
             <td>{row.netResultCents === null || revision.snapshot.verification.status !== 'VERIFIED' ? '—' : money(row.netResultCents)}</td></tr>)}</tbody></table>
-        {game.currentRevisionId && !correction && <Form label="Koryguj datę" run={run} disabled={disabled}
+        {game.origin === 'OPERATIONAL' && game.currentRevisionId && !correction && <Form label="Koryguj datę" run={run} disabled={disabled}
           action={d => exec({ type: 'CORRECTION_START', gameId: game.id, baseRevisionId: game.currentRevisionId, mode: 'METADATA_ONLY',
             reason: d.get('reason') })}><Field name="reason" label="Uzasadnienie" /></Form>}
       </details>;
@@ -144,7 +144,7 @@ export function ChipSettings({ work, run, exec, disabled }: OperationProps) {
   const [extra, setExtra] = useState(0);
   const set = work.set;
   if (!set || (work.game && work.game.status !== 'COMPLETED')) return null;
-  return <Tile title="Konfiguracja kasetki">
+  return <Tile title="Definicje żetonów">
     <Form label="Zapisz nową wersję kolorów" run={run} disabled={disabled || Boolean(work.intent)} action={data => {
       const now = new Date().toISOString();
       const colors = [...set.colors.map(color => {
