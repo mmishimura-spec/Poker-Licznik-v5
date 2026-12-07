@@ -1,4 +1,8 @@
 # 34 – Home Edition: kontrakty i bezpieczeństwo (28E)
+
+[DEC-595](93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.
+
+[DEC-594 C1](92-dec-594-pre-opening-configuration.md) pozwala zapisać graczy i definicje żetonów przed utworzeniem ROOT. Bilans otwarcia pozostaje jedynym poleceniem inicjalizacji finansowej nowej konfiguracji.
 Status: DEC-494–505 zatwierdzone; szczegóły pozostające otwarte wymagają konsolidacji. Dokument konsolidacyjny, nie kod. Źródła 21,25,27,30–33. W razie sprzeczności zatwierdzone decyzje Home mają pierwszeństwo. 19 tabel (DEC-518); 24 typy audytu; 621 testów historycznie.
 ## 1. Jeden kontrakt na strukturę
 Zachować Zod strict i z.infer, branded UUID, integer grosze/ilości/rewizje, UTC, null jawny (sparse activeSlot/reversalKey wyjątki). Bez coercion, nieznanych pól, duplikatów JSON, NaN, Infinity, niepoprawnego Unicode. Procenty max 4 miejsca i dokładne ułamki. Nie definiować odrębnych modeli UI/DB/API dla identycznej struktury: UI form state nie jest kontraktem finansowym. Jedna biblioteka contracts podzielona domenowo. Schemat bazowy 21 z delta 33, 25/27 kontrakty domenowe, 30 backup,31 transfer,32 audyt. Konsolidacja normatywnych plików w 28G; nie przepisywać 19 schematów w kolejnej równoległej kopii.

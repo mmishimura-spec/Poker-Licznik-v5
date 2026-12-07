@@ -29,6 +29,9 @@ import { pendingRedemptionBackups } from './redemption-backup';
 import { redemptionRules } from './redemption';
 import { recoveryRules } from './recovery';
 import { revisionRules } from './revisions';
+import { addSetupPlayer, readSetup, replaceSetup, saveSetupColors } from './setup';
+import type { Setup } from '../storage/internal/setup';
+import { readSetupBackup } from '../backup/setup';
 import { sessionRules } from './sessions';
 
 export { RedemptionRequiresSettlement } from './redemption';
@@ -95,7 +98,7 @@ export async function openGame(environment: Environment) {
         if (payload.action === 'OPENING_BALANCE_COMMITTED') {
           return stageAudit(next, binding, { action: 'DATABASE_INITIALIZED', transitionId,
             transitionStage: 'FINAL', cashReconciliationId: payload.cashReconciliationId,
-            chipInventoryId: openingControlId(binding, '1'), ledger: payload.ledger }, Date.now(), main);
+            chipInventoryId: payload.openingMode ? null : openingControlId(binding, '1'), ledger: payload.ledger }, Date.now(), main);
         }
         requireState(payload.action === 'RESTORE_COMPLETED' || payload.action === 'EMERGENCY_TAKEOVER' ||
           payload.action === 'DEVICE_ACTIVATED', 'DATA_INVALID', 'Unexpected MAIN receipt');
@@ -108,6 +111,14 @@ export async function openGame(environment: Environment) {
       return cancelBootstrap(db, binding, local.revision);
     },
     workspace: () => readWorkspace(db),
+    setup: () => readSetup(db),
+    addSetupPlayer: (expected: Setup, input: unknown) => addSetupPlayer(db, expected, input),
+    saveSetupColors: (expected: Setup, input: unknown) => saveSetupColors(db, expected, input),
+    restoreSetup: async (expected: Setup, file: Blob) => {
+      const restored = await readSetupBackup(file, db.environment);
+      requireState(restored, 'VALIDATION_FAILED', 'Expected a pre-opening configuration backup');
+      return replaceSetup(db, expected, restored);
+    },
     backup,
     allocationInput: (...args: Parameters<typeof readAllocationInput> extends [Stores, ...infer Rest] ? Rest : never) =>
       readAllocationInput(db, ...args),
@@ -118,7 +129,15 @@ export async function openGame(environment: Environment) {
     recoveryControl: (command: unknown, owner: Uuid, expected: RootToken) =>
       createInternalWriter(db, recoveryControlRules, { requireWebLocks: true, recoveryControl: true })({ command, owner, expected }),
     reserveInstallation: (installationId: Uuid) => reserveInstallation(db, installationId),
-    openingBalance: (command: unknown, build: Root['activeBuild']) => openingBalance(db, command, build),
+    openingBalance: async (input: unknown, build: Root['activeBuild']) => {
+      const command = contractSchemas.CommandEnvelopeV1.parse(input);
+      if (command.payload.type === 'OPENING_BALANCE' && !command.payload.openingMode) {
+        const state = await inspect(db);
+        requireState(state.binding?.kind === 'INITIALIZE' || state.stage === 'FINAL',
+          'VALIDATION_FAILED', 'Select zero or historical opening');
+      }
+      return openingBalance(db, command, build);
+    },
     lease: async (owner: Uuid, durationMs: number) => {
       const { root } = await inspect(db);
       requireState(root, 'AUTHORITY_DENIED', 'Opening must finish before taking the writer lease');

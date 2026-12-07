@@ -9,6 +9,7 @@ import { validateLedger } from '../finance/ledger';
 import { baseline, requireState, stores, StorageError, tableNames } from '../storage/internal/schema';
 import type { Environment } from '../storage/internal/schema';
 import { checkReceipt, same } from '../storage/internal/state';
+import { checkMonetaryOpening } from './opening';
 import { decodeJsonBytes, fileLimit, parseStrictJson } from './strict-json';
 
 export type Snapshot = ReturnType<typeof contractSchemas.HomeSnapshotV1.parse>;
@@ -156,6 +157,7 @@ async function checkSnapshot(snapshot: Snapshot, environment: Environment, backu
     const ledger = validateLedger({ accounts: data.accounts, transactions: data.ledgerTransactions, entries: data.ledgerEntries,
       playerIds: players, liveSessions });
     const chips = projectChips(data.chipSets, data.chipMovements, data.operationIntents);
+    checkMonetaryOpening(data);
     validateFunding(ledger, data.ledgerTransactions, data.chipMovements, data.operationIntents, data.gameRevisions, data.auditEvents);
     for (const game of data.games) {
       if (!liveSessions.has(game.sessionId) || !game.chipSetSnapshot) continue;
@@ -171,7 +173,7 @@ async function checkSnapshot(snapshot: Snapshot, environment: Environment, backu
   }
 }
 
-export async function encodeBackup(snapshot: Snapshot, environment: Environment, type: BackupType) {
+export async function encodePayload(snapshot: object) {
   const payload = JSON.stringify(snapshot);
   const payloadBytes = encoder.encode(payload);
   requireState(payloadBytes.byteLength <= fileLimit, 'BACKUP_LIMIT_EXCEEDED', 'Backup payload exceeds byte limit');
@@ -179,12 +181,17 @@ export async function encodeBackup(snapshot: Snapshot, environment: Environment,
   const bytes = encoder.encode(JSON.stringify({
     format: 'POKER_LICZNIK_HOME_BACKUP', backupVersion: 1, protection: 'NONE', checksum, payload,
   }));
-  // The writer and readback use the same validation, including exact token limits.
+  requireState(bytes.byteLength <= fileLimit, 'BACKUP_LIMIT_EXCEEDED', 'Backup file exceeds byte limit');
+  return bytes;
+}
+
+export async function encodeBackup(snapshot: Snapshot, environment: Environment, type: BackupType) {
+  const bytes = await encodePayload(snapshot);
   await readBackup(new Blob([bytes]), environment, type);
   return bytes;
 }
 
-export async function readBackup(file: Blob, environment: Environment, type: BackupType) {
+export async function readPayload(file: Blob) {
   requireState(file.size <= fileLimit, 'BACKUP_LIMIT_EXCEEDED', 'Backup file exceeds byte limit');
   const bytes = new Uint8Array(await file.arrayBuffer());
   const raw = parseStrictJson(decodeJsonBytes(bytes));
@@ -197,8 +204,17 @@ export async function readBackup(file: Blob, environment: Environment, type: Bac
   const payload = encoder.encode(envelope.data.payload);
   requireState(payload.byteLength <= fileLimit, 'BACKUP_LIMIT_EXCEEDED', 'Backup payload exceeds byte limit');
   requireState(await sha256(payload) === envelope.data.checksum, 'BACKUP_CHECKSUM_MISMATCH', 'Backup payload does not match checksum');
-  const snapshot = contractSchemas.HomeSnapshotV1.safeParse(parseStrictJson(decodeJsonBytes(payload), true));
+  return { payload: parseStrictJson(decodeJsonBytes(payload), true), checksum: envelope.data.checksum, bytes };
+}
+
+export async function readBackup(file: Blob, environment: Environment, type: BackupType) {
+  return validateBackupPayload(await readPayload(file), environment, type);
+}
+
+export async function validateBackupPayload({ payload, checksum, bytes }: Awaited<ReturnType<typeof readPayload>>,
+  environment: Environment, type: BackupType) {
+  const snapshot = contractSchemas.HomeSnapshotV1.safeParse(payload);
   requireState(snapshot.success, 'VALIDATION_FAILED', 'Invalid backup snapshot');
   await checkSnapshot(snapshot.data, environment, type);
-  return { snapshot: snapshot.data, checksum: envelope.data.checksum, bytes };
+  return { snapshot: snapshot.data, checksum, bytes };
 }

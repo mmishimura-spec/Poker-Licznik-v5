@@ -1,5 +1,9 @@
 # AGENTS.md — obowiązujące instrukcje Codex
 
+[DEC-595](docs/93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.
+
+[DEC-594 C1](docs/92-dec-594-pre-opening-configuration.md) dopuszcza wyłącznie podstawowe rekordy graczy i definicji żetonów przed bilansem. Zachowaj atomowy OPENING_BALANCE, odrębne liczenie fizyczne i pełne bramy RESTORE.
+
 DEC-591–593 określają [solver od początku, bez checkpointu](docs/52-p1-solver-work-proof-validation.md) oraz poziomy A (pełny rygor danych, finansów i recovery), B (kontrola poprawności, granic i reprezentatywnych przypadków), C (główne scenariusze prezentacji). Obowiązkowe dowody formalne dotyczą integralności danych, bezpieczeństwa finansowego i recovery. Zachować dowody historyczne i wymagania krytyczne G2. DEV-06 w PR #7.
 Najpierw README i docs/36-home-consolidation.md, następnie decyzje i dokumenty domeny. G1 READY; implementacja autoryzowana przez właściciela 2026-12-04. Obowiązuje docs/84-implementation-start.md i tasks/DEV-01.md. Nie rozwiązuj niejasności reguł biznesowych samodzielnie. Rejestruj GAP. Nie używaj historycznych specyfikacji sprzecznych z Home (30–35). Zachowaj historię decyzji i testów.
 

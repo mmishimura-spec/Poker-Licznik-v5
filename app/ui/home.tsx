@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { openGame, RedemptionRequiresSettlement } from '../game';
+import type { Setup } from '../storage/internal/setup';
 import type { Environment } from '../storage/internal/schema';
 import { id, money, send } from './commands';
 import type { Api, Workspace } from './commands';
 import { Tile } from './forms';
-import { Activate, BackupPanel, ContinueInstallation, Install } from './installation';
+import { Activate, BackupPanel, ContinueInstallation, Install, SetupColors, SetupPlayers } from './installation';
 import { CashControl, ChipControl, GamePanel, Recovery, StockChanges, Withdrawal } from './operations';
 import { ChipSettings, History, Players, Settings, Statistics } from './views';
 
@@ -54,6 +55,7 @@ function workerMessage(worker: ServiceWorker, message: object) {
 export function Home({ environment }: { environment: Environment }) {
   const [api, setApi] = useState<Api>();
   const [work, setWork] = useState<Workspace | null>(null);
+  const [setup, setSetup] = useState<Setup | null>(null);
   const [opening, setOpening] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
   const [interrupted, setInterrupted] = useState(false);
@@ -79,7 +81,8 @@ export function Home({ environment }: { environment: Environment }) {
       setApi(current);
       const state = await current.inspect();
       if (state.stage === 'FINAL' || state.stage === 'CONSISTENT') setWork(await current.workspace());
-      else if (state.stage !== 'UNASSIGNED' && state.stage !== 'ABSENT') {
+      else if (state.stage === 'UNASSIGNED' || state.stage === 'ABSENT') setSetup(await current.setup());
+      else {
         setUnavailable(true);
         setInterrupted(true);
         setFailure('Wykryto przerwane przejście instalacji. Dane zabezpieczono przed zapisem.');
@@ -91,7 +94,14 @@ export function Home({ environment }: { environment: Environment }) {
 
   useEffect(() => {
     const refresh = () => {
-      if (!active.current) opened.current?.workspace().then(setWork, error => { setWork(null); setFailure(failureText(error)); });
+      if (active.current || !opened.current) return;
+      const current = opened.current;
+      current.inspect().then(async state => {
+        const pending = state.binding !== undefined;
+        setWork(state.root ? await current.workspace() : null);
+        setSetup(!state.root && !pending ? await current.setup() : null);
+        setUnavailable(pending); setInterrupted(pending);
+      }).catch(error => { setWork(null); setSetup(null); setUnavailable(true); setFailure(failureText(error)); });
     };
     const network = () => setOnline(navigator.onLine);
     const broadcasts = new BroadcastChannel('poker-v5-' + environment);
@@ -152,8 +162,9 @@ export function Home({ environment }: { environment: Environment }) {
           setWork(state.root ? await api.workspace() : null);
           const pending = state.stage === 'ROOT_PREPARED' || state.stage === 'LOCAL_PREPARED' ||
             state.stage === 'MAIN_COMMITTED' || state.stage === 'LOCAL_COMMITTED';
+          setSetup(!state.root && !pending ? await api.setup() : null);
           setUnavailable(pending); setInterrupted(pending);
-        } catch (error) { setFailure(failureText(error)); setWork(null); }
+        } catch (error) { setFailure(failureText(error)); setWork(null); setSetup(null); setUnavailable(true); }
         active.current = false;
         transaction.current = null;
         setBusy(false);
@@ -173,13 +184,14 @@ export function Home({ environment }: { environment: Environment }) {
     setLight(!light);
   };
   const lease = () => run(async () => { if (api) await api.lease(owner, 10 * 60 * 1000); });
-  const activationSafe = !busy && !work?.game && !work?.draft && !work?.intent && !work?.root.transition && !work?.root.appProcess &&
+  const activationSafe = !busy && !unavailable && !interrupted && !work?.game && !work?.draft && !work?.intent && !work?.root.transition && !work?.root.appProcess &&
     !work?.root.pendingMigrationId && !work?.root.safetyGates.locks.length && !work?.root.safetyGates.cashCheckRequired &&
     !work?.root.safetyGates.chipInventoryRequired && (!work || work.root.authorityStatus === 'ACTIVE' && hasLease);
   async function update() {
     if (!waiting || !activationSafe || !api) return;
     const state = await api.inspect();
     const root = state.root;
+    if (state.binding) throw new Error('Aktualizacja poczeka na dokończenie przejścia.');
     if (root && (state.stage !== 'FINAL' || root.activeGameId || root.activeDraftId || root.activeOperationIntentId ||
       root.appProcess || root.pendingMigrationId || root.safetyGates.locks.length || root.safetyGates.cashCheckRequired ||
       root.safetyGates.chipInventoryRequired || root.lease?.ownerId !== owner)) throw new Error('Aktualizacja poczeka na stabilny stan.');
@@ -199,7 +211,7 @@ export function Home({ environment }: { environment: Environment }) {
     <aside className="rail">
       <div className="brand"><div className="mark">♦</div><div><strong>Poker Licznik</strong><small>Home Edition</small></div></div>
       <nav aria-label="Nawigacja główna">{sections.map((name, i) => <button key={name}
-        aria-current={section === name ? 'page' : undefined} onClick={() => setSection(name)}><Icon kind={glyphs[i]!} /><span>{name}</span></button>)}</nav>
+        disabled={interrupted} aria-current={section === name ? 'page' : undefined} onClick={() => setSection(name)}><Icon kind={glyphs[i]!} /><span>{name}</span></button>)}</nav>
       <div className="rail-end"><button aria-label="Zmień motyw" onClick={switchTheme}>{light ? '◐' : '◑'}</button>
         <span>v5 · {environment}</span></div>
     </aside>
@@ -217,31 +229,43 @@ export function Home({ environment }: { environment: Environment }) {
           <button disabled={busy || unavailable} onClick={lease}>Włącz zapis</button></div>}
         {work?.root.safetyGates.locks.map(lock => <p className="banner danger" key={lock.lock} role="alert">{lock.reason}</p>)}
       </div>
-      {!opening && api && !work && !unavailable && <div className="cards"><Install api={api} environment={environment} run={run} disabled={busy} />
-        <BackupPanel api={api} work={null} environment={environment} owner={owner} run={run} disabled={busy} /></div>}
+      {!opening && api && setup && !unavailable && <>
+        {section === 'Rozgrywka' && <Tile title="Rozgrywka zablokowana"><p>Zatwierdź bilans otwarcia w sekcji Kasa.</p></Tile>}
+        {section === 'Kasa' && <Install api={api} setup={setup} environment={environment} run={run} disabled={busy} />}
+        {section === 'Kasetka' && <Tile title="Stan kasetki"><p>Po zatwierdzeniu bilansu otwarcia wprowadź fizyczny stan żetonów przez zmianę zapasu.</p></Tile>}
+        {section === 'Historia' && <Tile title="Historia rozgrywek"><p>Brak rozgrywek przed bilansem otwarcia.</p></Tile>}
+        {section === 'Statystyki' && <Tile title="Statystyki rozgrywek"><p>Brak danych do obliczenia statystyk.</p></Tile>}
+        {section === 'Gracze' && <SetupPlayers api={api} setup={setup} run={run} disabled={busy} />}
+        {section === 'Ustawienia' && <div className="cards">
+          <SetupColors key={setup.chipSet?.id ?? 'empty'} api={api} setup={setup} run={run} disabled={busy} />
+          <BackupPanel api={api} work={null} setup={setup} environment={environment} owner={owner} run={run} disabled={busy} />
+        </div>}
+      </>}
       {interrupted && api && <ContinueInstallation api={api} environment={environment} owner={owner} run={run} disabled={busy} />}
-      {context && !interrupted && (
-        recovering ? <div className="stack"><Activate {...context} /><div className="cards"><CashControl {...context} /><ChipControl {...context} /></div></div> :
-        <>
-          {section === 'Rozgrywka' && <><div className="hero"><div><p>Pula rozgrywki</p>
+      {context && !interrupted && <>
+          {recovering && section === 'Rozgrywka' && <Activate {...context} />}
+          {recovering && section === 'Kasa' && <CashControl {...context} />}
+          {recovering && section === 'Kasetka' && <ChipControl {...context} />}
+          {recovering && (section === 'Gracze' || section === 'Ustawienia') &&
+            <Tile title={section}><p>Zapis niedostępny do zakończenia recovery.</p></Tile>}
+          {!recovering && section === 'Rozgrywka' && <><div className="hero"><div><p>Pula rozgrywki</p>
             <strong>{money(work?.pool ? work.balances.get(work.pool.id) ?? 0 : 0)}</strong>
             <small>{work?.game ? 'Gra ' + work.game.gameNumber + ' · ' + work.game.gameDate : 'Brak aktywnej gry'}</small></div>
             <div className="hero-art" aria-hidden="true">♦</div></div><GamePanel {...context} /></>}
-          {section === 'Kasa' && <div className="cards"><CashControl {...context} /><Withdrawal {...context} /><Recovery {...context} /></div>}
-          {section === 'Kasetka' && <div className="cards"><Tile title="Stan kasetki">
+          {!recovering && section === 'Kasa' && <div className="cards"><CashControl {...context} /><Withdrawal {...context} /><Recovery {...context} /></div>}
+          {!recovering && section === 'Kasetka' && <div className="cards"><Tile title="Stan kasetki">
             <table><thead><tr><th>Kolor</th><th>Dostępne</th><th>W grze</th><th>Wył.</th><th>Brak</th></tr></thead>
               <tbody>{work?.colors.map(color => <tr key={color.colorId}><td><span className="swatch" style={{ backgroundColor: color.displayColor }} />{color.displayName}</td>
                 <td>{color.stock.available}</td><td>{color.stock.inGame}</td><td>{color.stock.disabled}</td><td>{color.stock.missing}</td></tr>)}</tbody></table>
           </Tile><ChipControl {...context} /><StockChanges {...context} /><Recovery {...context} /></div>}
           {section === 'Historia' && <History {...context} />}
           {section === 'Statystyki' && <Statistics {...context} />}
-          {section === 'Gracze' && <Players {...context} />}
-          {section === 'Ustawienia' && <div className="cards"><Settings {...context} light={light} toggle={switchTheme} />
+          {!recovering && section === 'Gracze' && <Players {...context} />}
+          {!recovering && section === 'Ustawienia' && <div className="cards"><Settings {...context} light={light} toggle={switchTheme} />
             <BackupPanel {...context} environment={environment} /><ChipSettings {...context} />
             {registration && <Tile title="Aktualizacje"><button disabled={busy || !online} onClick={() => run(() => registration.update())}>Sprawdź aktualizację</button></Tile>}
           </div>}
-        </>
-      )}
+      </>}
     </main>
   </div>;
 }

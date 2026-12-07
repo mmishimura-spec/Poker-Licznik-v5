@@ -1,4 +1,5 @@
 import { contractSchemas } from '../../contracts';
+import { checkUninitializedMain } from './setup';
 import { commandHash } from './writer';
 import type { AuditEvent, CommandEnvelope, TableName, Uuid } from '../../contracts';
 import { advance, locked, requireRootCas, writeTransaction } from './guards';
@@ -29,15 +30,14 @@ const actions = {
   EMERGENCY: ['EMERGENCY_TAKEOVER', 'EMERGENCY_TAKEOVER'],
 } as const satisfies Record<Binding['kind'], readonly [string, string]>;
 
-async function emptyMain(db: Stores): Promise<boolean> {
-  return (await Promise.all(tableNames.map((name) => db.main.getStore(name).count()))).every((count) => count === 0);
-}
-
 async function snapshot(db: Stores, local: Installation | undefined, full = false): Promise<Snapshot> {
   const root = await readRoot(db);
   if (!root) {
-    requireState(await emptyMain(db), 'DATA_INVALID', 'Records without ROOT');
-    if (!local) return { stage: 'ABSENT', root, local };
+    const setup = await checkUninitializedMain(db);
+    if (!local) {
+      requireState(!setup.players.length && !setup.chipSet, 'DATA_INVALID', 'Setup records without LOCAL');
+      return { stage: 'ABSENT', root, local };
+    }
     requireState(local.context.authorityStatus === 'UNASSIGNED', 'DATA_INVALID', 'Missing ROOT for assigned LOCAL');
     if (!local.transition) return { stage: 'UNASSIGNED', root, local };
     requireState(local.transition.acceptedLocalRevision !== null &&
@@ -293,7 +293,14 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
         checkStageEvent(audit, installed, binding);
         if (openingRows) {
           requireState(binding.kind === 'INITIALIZE' && !current.root, 'AUTHORITY_DENIED', 'Opening records require empty MAIN');
-          for (const { table, record } of openingRows) await db.main.getStore(table).add(parseRecord(table, record));
+          // Pre-opening definitions are checked under the writer lock by the opening adapter.
+          // Promote them together with the financial rows, ROOT and receipt.
+          for (const { table, record } of openingRows) {
+            const store = db.main.getStore(table);
+            const row = parseRecord(table, record);
+            if (table === 'players' || table === 'chipSets') await store.put(row);
+            else await store.add(row);
+          }
         }
         if (replacement) {
           requireState(binding.kind === 'RESTORE' || binding.kind === 'EMERGENCY',

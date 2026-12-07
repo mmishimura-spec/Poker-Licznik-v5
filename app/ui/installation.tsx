@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { writeFile } from '../backup/coordinator';
+import { encodeSetupBackup, readRestoreSource } from '../backup/setup';
+import type { Setup } from '../storage/internal/setup';
 import { readBackup } from '../backup/format';
 import { estimateSpace } from '../game/bootstrap';
 import { recoveryReserveBytes } from '../storage/internal/capacity-budget';
@@ -8,7 +10,7 @@ import { contractSchemas } from '../contracts';
 import type { CommandEnvelope, Uuid } from '../contracts';
 import type { Environment } from '../storage/internal/schema';
 import { rootToken } from '../storage/internal/guards';
-import { cents, count, id, prepareTransition, prepare } from './commands';
+import { cents, gameDate, id, money, prepareTransition, prepare } from './commands';
 import type { Api, Workspace } from './commands';
 import { Field, Form, Tile } from './forms';
 import type { Run } from './forms';
@@ -121,47 +123,147 @@ export function ContinueInstallation({ api, environment, owner, run, disabled }:
     {!state.root && state.stage === 'LOCAL_PREPARED' && <button disabled={disabled} onClick={() => run(async () => {
       await api.cancelUncommittedBootstrap(binding.transitionId);
       await clearCommand(environment, binding.commandId);
-    })}>Anuluj przygotowanie pustej instalacji</button>}
+    })}>Anuluj przygotowane przejście</button>}
   </Tile>;
 }
 
-export function Install({ api, environment, run, disabled }: { api: Api; environment: Environment; run: Run; disabled: boolean }) {
-  const [playerCount, setPlayers] = useState(0);
-  const [colorCount, setColors] = useState(1);
-  return <Tile title="Konfiguracja instalacji"><p>Wprowadź policzoną gotówkę, przypisane rezerwy i stan kasetki. Używaj jednej aktywnej instalacji.</p>
-    <Form label="Zatwierdź bilans otwarcia" run={run} disabled={disabled} action={async d => {
-      const timestamp = new Date().toISOString();
-      const colors = Array.from({ length: colorCount }, (_, i) => ({ colorId: id(), denominationCents: cents(d.get('denom' + i)),
-        displayName: String(d.get('color' + i)), displayOrder: i + 1, displayColor: String(d.get('hex' + i)),
-        lowStockThreshold: { kind: 'PERCENT', percent: 20 }, status: 'ACTIVE', archivedAt: null, createdAt: timestamp,
+type SetupProps = { api: Api; setup: Setup; run: Run; disabled: boolean };
+
+async function reserveIfAbsent(api: Api) {
+  if ((await api.inspect()).stage === 'ABSENT') await api.reserveInstallation(id());
+}
+
+export function SetupPlayers({ api, setup, run, disabled }: SetupProps) {
+  return <Tile title="Lista graczy">
+    <ul>{setup.players.map(player => <li key={player.id}>{player.displayName}</li>)}</ul>
+    <Form key={setup.players.length} label="Dodaj gracza" run={run} disabled={disabled} action={async d => {
+      await reserveIfAbsent(api);
+      await api.addSetupPlayer(setup, { type: 'PLAYER_CREATE', playerId: id(), displayName: String(d.get('name')) });
+    }}>
+      <Field name="name" label="Nazwa gracza" />
+    </Form>
+  </Tile>;
+}
+
+export function SetupColors({ api, setup, run, disabled }: SetupProps) {
+  const [extra, setExtra] = useState(setup.chipSet ? 0 : 1);
+  const colors = setup.chipSet?.colors ?? [];
+  const total = colors.length + extra;
+  return <Tile title="Definicje żetonów">
+    <p>Policzone ilości wpiszesz przy bilansie otwarcia.</p>
+    <Form label="Zapisz definicje żetonów" run={run} disabled={disabled || total === 0} action={async d => {
+      const now = new Date().toISOString();
+      const definitions = Array.from({ length: total }, (_, i) => ({
+        colorId: colors[i]?.colorId ?? id(), denominationCents: cents(d.get('denom' + i)),
+        displayName: String(d.get('color' + i)).trim(), displayOrder: i + 1, displayColor: String(d.get('hex' + i)),
+        lowStockThreshold: colors[i]?.lowStockThreshold ?? { kind: 'PERCENT', percent: 20 },
+        status: 'ACTIVE', archivedAt: null, createdAt: colors[i]?.createdAt ?? now,
       }));
-      let state = await api.inspect();
-      if (state.stage === 'ABSENT') { await api.reserveInstallation(id()); state = await api.inspect(); }
+      await reserveIfAbsent(api);
+      await api.saveSetupColors(setup, definitions);
+    }} after={() => setExtra(0)}>
+      {Array.from({ length: total }, (_, i) => <div key={colors[i]?.colorId ?? i} className="field-grid">
+        <Field name={'color' + i} label={'Nazwa koloru ' + (i + 1)} initial={colors[i]?.displayName ?? ''} />
+        <Field name={'denom' + i} label={'Nominał (zł) ' + (i + 1)} mode="decimal"
+          initial={colors[i] ? colors[i].denominationCents / 100 : ''} />
+        <Field name={'hex' + i} label={'Wygląd ' + (i + 1)} type="color" initial={colors[i]?.displayColor ?? '#2c718f'} />
+      </div>)}
+      <button type="button" disabled={total >= 12} onClick={() => setExtra(extra + 1)}>Dodaj kolor</button>
+    </Form>
+  </Tile>;
+}
+
+function historicalOpening(date: string, players: { playerId: Uuid; displayName: string; entry: number; final: number }[]) {
+  const gameId = id(), sessionId = id(), commandId = id();
+  return { commandId, idempotencyKey: commandId, payload: { type: 'HISTORICAL_GAME_RECORD', gameId, sessionId,
+    snapshot: { origin: 'HISTORICAL', snapshotSchemaVersion: 1, gameId, sessionId, gameNumber: 1, gameDate: date,
+      verification: { status: 'PENDING', source: 'HISTORICAL_MANUAL', verifiedAt: null, reason: null, evidenceItems: [] },
+      ledgerTransactionIds: [], chipMovementIds: [], chipSet: null, startingLimitCents: null, fundingEvents: null,
+      startedAt: null, completedAt: null,
+      totals: { participantCount: players.length, openingContributionCents: null, rebuyContributionCents: null,
+        totalContributionCents: null, finalValueCents: null, netResultCents: null, rebuyCount: null },
+      participants: players.map(({ playerId, displayName, entry, final }) => ({
+        playerId, playerNameSnapshot: displayName, historicalBalances: { openingBalanceCents: entry, closingBalanceCents: final },
+        openingContributionCents: null, openingCarryCents: null, openingCashReceivedCents: null, rebuyContributionCents: null,
+        totalContributionCents: null, rebuyCount: null, finalValueCents: null, finalChips: null, netResultCents: null,
+        dataCompleteness: { openingKnown: false, rebuyKnown: false, totalContributionKnown: false, finalValueKnown: false,
+          finalChipsKnown: false, netResultKnown: false, fundingDetailsKnown: false },
+      })),
+    } } };
+}
+
+export function Install({ api, setup, environment, run, disabled }: SetupProps & { environment: Environment }) {
+  const set = setup.chipSet;
+  const [historical, setHistorical] = useState(false);
+  const [rows, setRows] = useState(new Map<Uuid, { entry: string; final: string }>());
+  const update = (playerId: Uuid, field: 'entry' | 'final', value: string) => setRows(before =>
+    new Map(before).set(playerId, { entry: '', final: '', ...before.get(playerId), [field]: value }));
+  const participants = setup.players.filter(player => rows.has(player.id));
+  const preview = (value: string | undefined) => {
+    try { return value ? BigInt(cents(value)) : null; } catch { return null; }
+  };
+  const expectedCash = participants.reduce<bigint | null>((total, player) => {
+    const final = preview(rows.get(player.id)?.final);
+    return total === null || final === null ? null : total + final;
+  }, 0n);
+  return <Tile title="Bilans otwarcia"><p>Bilans obejmuje tylko gotówkę i rezerwy. Fizyczne ilości żetonów zapisz w Kasetce po otwarciu.</p>
+    {set ? <Form label="Zatwierdź bilans otwarcia" run={run} disabled={disabled} action={async d => {
+      if (historical && participants.length < 2) throw new Error('Wybierz co najmniej dwóch uczestników.');
+      const actual = cents(d.get('cash'));
+      const members = historical ? participants.map(({ id: playerId, displayName }) =>
+        ({ playerId, displayName, entry: cents(d.get('entry-' + playerId)), final: cents(d.get('final-' + playerId)) })) : [];
+      if (BigInt(actual) !== members.reduce((sum, player) => sum + BigInt(player.final), 0n)) {
+        throw new Error('Rzeczywista gotówka nie zgadza się z wyliczoną kwotą.');
+      }
       const payload = {
-        type: 'OPENING_BALANCE', cash: { kind: 'TOTAL', totalCents: cents(d.get('cash')) },
-        players: Array.from({ length: playerCount }, (_, i) => ({ playerId: id(), displayName: String(d.get('player' + i)),
-          reserveCents: cents(d.get('reserve' + i)) })),
-        chipSet: { chipSetId: id(), versionId: id(), colors },
-        inventory: colors.map(({ colorId }, i) => ({ colorId, available: count(d.get('qty' + i)), inGame: 0, disabled: 0, missing: 0 })), historicalGame: null,
+        type: 'OPENING_BALANCE', openingMode: historical ? 'HISTORICAL' : 'ZERO',
+        cash: { kind: 'TOTAL', totalCents: actual },
+        players: setup.players.map(player => ({ playerId: player.id, displayName: player.displayName,
+          reserveCents: members.find(row => row.playerId === player.id)?.final ?? 0 })),
+        chipSet: { chipSetId: set.chipSetId, versionId: set.id, colors: set.colors },
+        inventory: set.colors.map(({ colorId }) => ({ colorId, available: 0, inGame: 0, disabled: 0, missing: 0 })),
+        historicalGame: historical ? historicalOpening(String(d.get('date')), members) : null,
       };
-      const command = await prepareTransition(state, payload);
+      const command = await prepareTransition(await api.inspect(), payload);
       const build = await buildFor(environment);
       await keepCommand(environment, command);
-      for (let i = 0; i < 5; i++) if (await api.openingBalance(command, build) === 'FINAL') { await clearCommand(environment, command.commandId); return; }
+      for (let i = 0; i < 5; i++) if (await api.openingBalance(command, build) === 'FINAL') {
+        await clearCommand(environment, command.commandId);
+        return;
+      }
       throw new Error('Bilans otwarcia czeka na dokończenie.');
     }}>
+      <label>Wariant otwarcia<select value={historical ? 'HISTORICAL' : 'ZERO'} onChange={event => setHistorical(event.target.value === 'HISTORICAL')}>
+        <option value="ZERO">Start od zera</option><option value="HISTORICAL">Start z jedną historyczną rozgrywką</option>
+      </select></label>
+      {historical && <>
+        <label>Data gry<input name="date" type="date" required max={gameDate()} /></label>
+        <p>Wybierz od 2 do 12 uczestników z listy graczy.</p>
+        {setup.players.map(player => {
+          const row = rows.get(player.id);
+          const entry = preview(row?.entry), final = preview(row?.final);
+          return <div key={player.id}>
+            <label className="check"><input type="checkbox" checked={Boolean(row)} disabled={!row && participants.length >= 12}
+              onChange={event => {
+                const next = new Map(rows);
+                if (event.target.checked) next.set(player.id, { entry: '', final: '' });
+                else next.delete(player.id);
+                setRows(next);
+              }} />{player.displayName}</label>
+            {row && <div className="field-grid">
+              <label>Łączne wpisowe — {player.displayName}<input name={'entry-' + player.id} inputMode="decimal" required
+                value={row.entry} onChange={event => update(player.id, 'entry', event.target.value)} /></label>
+              <label>Bilans końcowy — {player.displayName}<input name={'final-' + player.id} inputMode="decimal" required
+                value={row.final} onChange={event => update(player.id, 'final', event.target.value)} /></label>
+              {entry !== null && final !== null && <p>Rezerwa {money(final)} · Wynik {money(final - entry)}</p>}
+            </div>}
+          </div>;
+        })}
+      </>}
+      <p>Wyliczona gotówka: {historical ? expectedCash === null ? '—' : money(expectedCash) : money(0)}.</p>
       <Field name="cash" label="Rzeczywista gotówka (zł)" mode="decimal" />
-      {Array.from({ length: playerCount }, (_, i) => <div key={i} className="field-grid">
-        <Field name={'player' + i} label={'Gracz ' + (i + 1)} /><Field name={'reserve' + i} label="Rezerwa (zł)" mode="decimal" />
-      </div>)}<button type="button" onClick={() => setPlayers(playerCount + 1)}>Dodaj rezerwę gracza</button>
-      {Array.from({ length: colorCount }, (_, i) => <div key={i} className="field-grid">
-        <Field name={'color' + i} label={'Nazwa koloru ' + (i + 1)} /><Field name={'denom' + i} label="Nominał (zł)" mode="decimal" />
-        <Field name={'hex' + i} label="Wygląd" type="color" initial={i === 0 ? '#b65341' : '#2c718f'} />
-        <Field name={'qty' + i} label="Policzona liczba żetonów" mode="numeric" />
-      </div>)}
-      <button type="button" disabled={colorCount >= 12} onClick={() => setColors(colorCount + 1)}>Dodaj kolor</button>
-      <label className="check"><input type="checkbox" required /> Potwierdzam rzeczywiste ilości oraz przypisanie rezerw.</label>
-    </Form>
+      <label className="check"><input type="checkbox" required /> Potwierdzam zgodność rzeczywistej gotówki z wyliczoną kwotą.</label>
+    </Form> : <p>Aby zatwierdzić bilans, zapisz co najmniej jedną definicję koloru.</p>}
   </Tile>;
 }
 
@@ -172,8 +274,8 @@ export function download(data: Blob, name: string) {
   document.body.append(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
-export function BackupPanel({ api, work, environment, owner, run, disabled }: {
-  api: Api; work: Workspace | null; environment: Environment; owner: Uuid; run: Run; disabled: boolean;
+export function BackupPanel({ api, work, setup, environment, owner, run, disabled }: {
+  api: Api; work: Workspace | null; setup?: Setup; environment: Environment; owner: Uuid; run: Run; disabled: boolean;
 }) {
   const [exported, select] = useState<Uuid>();
   const root = work?.root;
@@ -198,7 +300,9 @@ export function BackupPanel({ api, work, environment, owner, run, disabled }: {
         const folder = await opfs();
         const staged = await folder.getFileHandle('export-' + backupId + '.json', { create: true });
         await api.backup.export(await request(backupId, 'EXTERNAL'), staged);
-        download(await staged.getFile(), 'Poker-' + backupId + '.json');
+        const file = await staged.getFile();
+        const contents = new Blob([await file.arrayBuffer()], { type: 'application/json' });
+        download(contents, 'Poker-' + backupId + '.json');
         await folder.removeEntry(staged.name);
         select(backupId);
       })}>Pobierz kopię zewnętrzną</button></div>
@@ -210,16 +314,30 @@ export function BackupPanel({ api, work, environment, owner, run, disabled }: {
           await api.backup.verify(await request(copy.snapshot.backupId, 'EXTERNAL'), file);
         }}><label>Zapisany plik<input name="file" type="file" accept=".json" required /></label></Form>}
     </Tile>}
+    {setup && <Tile title="Kopia konfiguracji">
+      <p>Obejmuje graczy i definicje żetonów. W Plikach zachowaj najnowszą kopię konfiguracji.</p>
+      <button disabled={disabled || (!setup.players.length && !setup.chipSet)} onClick={() => run(async () => {
+        const bytes = await encodeSetupBackup(setup, environment);
+        download(new Blob([bytes], { type: 'application/json' }), 'Poker-konfiguracja.json');
+      })}>Pobierz kopię konfiguracji</button>
+    </Tile>}
     <Tile title="Odtwórz bazę">
       <p>STANDARD służy do odtworzenia ze znanego kompletnego punktu. Po utracie urządzenia wybierz EMERGENCY; blokada finansowa pozostanie.</p>
-      <Form label="Sprawdź i odtwórz wskazany plik" run={run} disabled={Boolean(work?.intent) || root?.authorityStatus === 'RECOVERY_PENDING' || Boolean(root && disabled)}
+      <Form label="Sprawdź i odtwórz wskazany plik" run={run} disabled={Boolean(work?.intent) || root?.authorityStatus === 'RECOVERY_PENDING' || disabled}
         action={async d => {
           const file = d.get('file');
           if (!(file instanceof File) || !file.size) throw new Error('Wskaż pełną kopię JSON.');
           const external = d.get('format') === 'EXTERNAL';
           const type = external ? 'EXTERNAL' : 'LOCAL';
           const mode = d.get('mode');
-          const copy = await readBackup(file, environment, type);
+          const source = await readRestoreSource(file, environment, type);
+          if (source.kind === 'PRE_OPENING') {
+            if (!setup || mode !== 'STANDARD') throw new Error('Kopię konfiguracji można odtworzyć przed bilansem otwarcia w trybie STANDARD.');
+            await reserveIfAbsent(api);
+            await api.restoreSetup(setup, file);
+            return;
+          }
+          const { copy } = source;
           let state = await api.inspect();
           if (state.stage === 'ABSENT') { await api.reserveInstallation(id()); state = await api.inspect(); }
           let protection: FileSystemFileHandle | undefined;
@@ -241,7 +359,7 @@ export function BackupPanel({ api, work, environment, owner, run, disabled }: {
           for (let i = 0; i < 5; i++) {
             state = await api.inspect();
             const result = await api.importBackup(command, { file, type, owner, localRevision: state.local!.revision,
-              expected: state.root ? rootToken(state.root) : null, ...(protection ? { protection } : {}) }, build);
+              expected: state.root ? rootToken(state.root) : null, ...(setup && { expectedSetup: setup }), ...(protection ? { protection } : {}) }, build);
             if (result === 'FINAL') { await clearCommand(environment, command.commandId); return; }
           }
           throw new Error('Import jest rozpoczęty i wymaga dokończenia.');
@@ -250,7 +368,7 @@ export function BackupPanel({ api, work, environment, owner, run, disabled }: {
         <label>Rodzaj kopii<select name="format"><option value="EXTERNAL">Zewnętrzna</option><option value="LOCAL">Lokalna</option></select></label>
         <label>Tryb<select name="mode"><option value="STANDARD">STANDARD</option><option value="EMERGENCY">Utrata urządzenia</option></select></label>
         <Field name="reason" label="Przyczyna odtworzenia" />
-        <label className="check"><input type="checkbox" required /> Potwierdzam właściwy tryb, pochodzenie kopii i używanie jednej aktywnej instalacji.</label>
+        <label className="check"><input type="checkbox" required /> Potwierdzam pochodzenie kopii, zastąpienie bieżących danych oraz używanie jednej aktywnej instalacji.</label>
       </Form>
     </Tile>
   </div>;

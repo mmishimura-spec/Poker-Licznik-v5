@@ -1,5 +1,9 @@
 # 30 — Home Edition: kopia operacyjna i import
 
+[DEC-595](93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.
+
+[DEC-594 C1](92-dec-594-pre-opening-configuration.md) dodaje ścisły payload PRE_OPENING do istniejącej obudowy HomeBackupV1. Odtworzenie konfiguracji działa wyłącznie przed bilansem i nie zastępuje odtworzenia księgi ani kontroli fizycznych.
+
 DEC-583 B rozdziela odbiór AUTO na R06A (trwałe zlecenie w DEV-04) i R06B (wykonanie plikowe oraz restore w DEV-05). [Podział odpowiedzialności](91-dec-583-redemption-backup-responsibility.md)
 
 

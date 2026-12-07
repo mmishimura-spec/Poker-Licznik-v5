@@ -5579,6 +5579,20 @@
       "reason": "Obowiązkowe dowody formalne ograniczone do mechanizmów krytycznych; dowody historyczne zachowane.",
       "norm": "docs/09-project-decisions.md",
       "evidence": "docs/35-home-active-tests.json"
+    },
+    {
+      "id": "DEC-594",
+      "impact": "KEEP",
+      "reason": "Konfiguracja przed bilansem nie zmienia skutków finansowych, rozliczeń ani zasad recovery z DEC-578–583.",
+      "norm": "docs/92-dec-594-pre-opening-configuration.md",
+      "evidence": "tests/browser/home.spec.ts"
+    },
+    {
+      "id": "DEC-595",
+      "impact": "KEEP",
+      "reason": "Otwarcie księgi i jednorazowa migawka historyczna zachowują ograniczenie korekt i recovery.",
+      "norm": "docs/93-dec-595-monetary-opening.md",
+      "evidence": "tests/browser/home.spec.ts"
     }
   ],
   "requirements": [

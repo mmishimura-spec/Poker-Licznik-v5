@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { configureChips, goTo, registerPhysicalStock } from '../pre-opening-ui';
 
 test('S29–S30: offline reload and guarded same-schema update preserve real local data', async ({ context, page, request }) => {
   test.setTimeout(60_000);
@@ -7,13 +8,14 @@ test('S29–S30: offline reload and guarded same-schema update preserve real loc
   expect(manifest).toMatchObject({ name: 'Poker Licznik v5 TEST', display: 'standalone', start_url: '/' });
   await page.goto('/');
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await configureChips(page);
+  await goTo(page, 'Kasa');
   await page.getByLabel('Rzeczywista gotówka (zł)').fill('0');
-  await page.getByLabel('Nazwa koloru 1').fill('Niebieski');
-  await page.getByLabel('Nominał (zł)').fill('0,05');
-  await page.getByLabel('Policzona liczba żetonów').fill('600');
-  await page.getByLabel(/Potwierdzam rzeczywiste ilości/).check();
+  await page.getByLabel(/Potwierdzam zgodność rzeczywistej gotówki/).check();
   await page.getByRole('button', { name: 'Zatwierdź bilans otwarcia' }).click();
   await expect(page.getByRole('button', { name: 'Włącz zapis' })).toBeVisible();
+  await page.getByRole('button', { name: 'Włącz zapis' }).click();
+  await registerPhysicalStock(page);
   await page.reload();
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await context.setOffline(true);
@@ -22,6 +24,7 @@ test('S29–S30: offline reload and guarded same-schema update preserve real loc
   await page.getByRole('button', { name: 'Kasetka' }).click();
   await expect(page.getByRole('row', { name: /Niebieski 600/ })).toBeVisible();
   await context.setOffline(false);
+  await page.clock.setFixedTime(new Date(Date.now() + 11 * 60 * 1000));
   await page.getByRole('button', { name: 'Rozgrywka' }).click();
   await page.getByRole('button', { name: 'Włącz zapis' }).click();
   await page.getByRole('button', { name: 'Kontrola przed grą' }).click();

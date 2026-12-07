@@ -7,6 +7,10 @@ import { revisions, rootToken } from '../storage/internal/guards';
 import type { Binding, Root, Stores } from '../storage/internal/schema';
 import { scopeFor } from '../storage/internal/state';
 import { advanceTransition, inspect } from '../storage/internal/transition';
+import { readSetupRows } from '../storage/internal/setup';
+import type { Setup } from '../storage/internal/setup';
+import { same } from '../storage/internal/state';
+import { checkSetupHash } from './setup';
 import { commandHash } from '../storage/internal/writer';
 import { hashDomain, nameKey, uuid, verify } from './context';
 import { actualCash } from './controls';
@@ -37,7 +41,7 @@ export async function openingBalance(db: Stores, input: unknown, build: Build) {
   verify(local && (state.stage === 'UNASSIGNED' || state.binding?.kind === 'INITIALIZE' ||
     (state.stage === 'FINAL' && local.lastCompletedTransitionId)), 'Opening only on an empty installation or its exact continuation');
   verify(build.environment === db.environment && build.minSchemaVersion === 1 && build.maxSchemaVersion === 1, 'Wrong build profile');
-  const now = new Date().toISOString();
+  const now = state.binding?.createdAt ?? new Date().toISOString();
   const to = { ...local.context, authorityStatus: 'ACTIVE' as const, authorityEpoch: 1, databaseId: uuid(), dataGenerationId: uuid(), recoveryAuthorityBinding: null };
   const binding: Binding = state.binding ?? {
     from: local.context, to, kind: 'INITIALIZE', transitionId: state.stage === 'FINAL' ? local.lastCompletedTransitionId! : uuid(),
@@ -56,14 +60,20 @@ export async function openingBalance(db: Stores, input: unknown, build: Build) {
   }
   verify(envelope.authority.installationId === binding.from.installationId && envelope.commandHash === await commandHash(envelope),
     'Incorrect opening authority or command hash');
-  const projection = await prepareOpening(command, envelope, binding, build, now);
+  const setup = !state.root ? await db.main.transaction('r', db.main.tables, () => readSetupRows(db)) : null;
+  if (setup) {
+    verify(setup.chipSet || state.binding?.kind === 'INITIALIZE', 'Save the chip definitions before opening');
+    await checkSetupHash(setup);
+  }
+  const projection = await prepareOpening(command, envelope, binding, build, now, setup);
   const stageEvent = (root: Root, final: boolean, mainId: Uuid | null) => {
     const id = uuid();
     const payload: AuditEvent['payload'] = final
       ? { action: 'DATABASE_INITIALIZED', transitionId: binding.transitionId, transitionStage: 'FINAL',
         cashReconciliationId: projection.cashId, chipInventoryId: projection.chipId, ledger: projection.ledger }
       : { action: 'OPENING_BALANCE_COMMITTED', transitionId: binding.transitionId, transitionStage: 'MAIN_COMMITTED',
-        cashReconciliationId: projection.cashId, ledger: projection.ledger };
+        cashReconciliationId: projection.cashId, ledger: projection.ledger,
+        ...(command.openingMode && { openingMode: command.openingMode }) };
     return recordSchemas.auditEvents.parse({ id, eventKey: id, eventSchemaVersion: 1, ...auditContext(root, envelope.commandId, now),
       payload, eventType: auditTypeByAction[payload.action], transitionIndexId: binding.transitionId, transitionIndexStage: payload.transitionStage,
       ...(!final && { requestScope: scopeFor(binding.from.installationId, null), requestKey: envelope.idempotencyKey }),
@@ -82,6 +92,12 @@ export async function openingBalance(db: Stores, input: unknown, build: Build) {
   verify(space !== null && space >= size * 4 && size <= 256 * 1024 ** 2 && sizes.every((n) => n <= 2 * 1024 ** 2),
     'Cannot reserve storage for opening');
   return advanceTransition(db, binding, envelope, state.root ? rootToken(state.root) : null, local.revision, {
+    preflight: async (current) => {
+      if (!current.root) {
+        const saved = await db.main.transaction('r', db.main.tables, () => readSetupRows(db));
+        verify(same(saved, setup), 'Pre-opening configuration changed');
+      }
+    },
     main: () => ({ root: projection.root, event: stageEvent(projection.root, false, null), openingRows: projection.rows }),
     final: (root, main) => {
       verify(main.payload.action === 'OPENING_BALANCE_COMMITTED', 'Missing opening audit');
@@ -107,11 +123,32 @@ export function openingControlId(binding: Binding, suffix: '0' | '1') {
 }
 
 async function prepareOpening(command: ReturnType<typeof commandSchemas.OPENING_BALANCE.parse>,
-  envelope: CommandEnvelope, binding: Binding, build: Build, now: string) {
+  envelope: CommandEnvelope, binding: Binding, build: Build, now: string, setup: Setup | null) {
   const playerInput = unique(command.players, (row) => row.playerId);
-  const players = [...playerInput.values()].map(({ playerId, displayName }) => makePlayer(playerId, displayName, now));
+  if (setup?.players.length || setup?.chipSet) {
+    verify(setup.players.length === playerInput.size && setup.players.every((row) => playerInput.get(row.id)?.displayName === row.displayName),
+      'Opening roster differs from saved players');
+    const set = setup.chipSet;
+    verify(set && same(command.chipSet, { chipSetId: set.chipSetId, versionId: set.id, colors: set.colors }),
+      'Opening definitions differ from saved chip set');
+  }
+  const players = setup?.chipSet ? setup.players : [...playerInput.values()]
+    .map(({ playerId, displayName }) => makePlayer(playerId, displayName, now));
   unique(players, (row) => row.normalizedName);
   const total = actualCash(command.cash);
+  const monetary = command.openingMode !== undefined;
+  const historical = command.historicalGame?.payload.snapshot;
+  if (command.openingMode === 'ZERO') {
+    verify(!historical && total === 0 && [...playerInput.values()].every(row => row.reserveCents === 0),
+      'Zero opening requires empty cash and reserves');
+  } else if (command.openingMode === 'HISTORICAL') {
+    verify(historical?.origin === 'HISTORICAL', 'Historical opening requires one historical game');
+    const balances = unique(historical.participants, row => row.playerId);
+    verify([...balances.values()].every(row => playerInput.has(row.playerId) &&
+      row.historicalBalances.openingBalanceCents >= 0 && row.historicalBalances.closingBalanceCents >= 0) &&
+      [...playerInput.values()].every(row => row.reserveCents === (balances.get(row.playerId)?.historicalBalances.closingBalanceCents ?? 0)),
+    'Opening reserves must match historical final balances');
+  }
   verify(total <= 1000000000 && [...playerInput.values()].reduce((sum, row) => {
     verify(row.reserveCents <= 100000000, 'Opening reserve limit');
     return sum + exact(row.reserveCents);
@@ -121,7 +158,8 @@ async function prepareOpening(command: ReturnType<typeof commandSchemas.OPENING_
   verify(stock.size === command.chipSet.colors.length && command.chipSet.colors.every((row) => stock.has(row.colorId)) &&
     command.inventory.every((row) => row.inGame === 0 && row.disabled === 0 && row.missing === 0),
   'Opening inventory needs all colors and no unsupported opening categories');
-  const set: TableRecord<'chipSets'> = { id: command.chipSet.versionId, chipSetId: command.chipSet.chipSetId,
+  verify(!monetary || command.inventory.every(row => row.available === 0), 'Monetary opening cannot change physical stock');
+  const set: TableRecord<'chipSets'> = setup?.chipSet ?? { id: command.chipSet.versionId, chipSetId: command.chipSet.chipSetId,
     colors: command.chipSet.colors, configurationHash: await hashDomain('CHIP_SET', command.chipSet),
     version: 1, previousVersionId: null, createdAt: now, changeReason: 'INITIALIZATION' };
   const root = recordSchemas.metadata.parse({ ...binding.to, id: 'ROOT', schemaVersion: 1, activeBuild: build, appVersion: build.version,
@@ -130,7 +168,7 @@ async function prepareOpening(command: ReturnType<typeof commandSchemas.OPENING_
     writerFencingToken: 0, lease: null, safetyGates: { cashCheckRequired: false, chipInventoryRequired: false, locks: [] },
     nextGameNumber: command.historicalGame ? 2 : 1, transition: null, appProcess: null, pendingMigrationId: null,
     lastRestoreId: null, lastWrite: null });
-  const cashId = openingControlId(binding, '0'), chipId = openingControlId(binding, '1');
+  const cashId = openingControlId(binding, '0'), chipId = monetary ? null : openingControlId(binding, '1');
   const cashAccount = recordSchemas.accounts.parse(makeAccount(uuid(), 'CASH', null, now));
   const accounts = [cashAccount, ...players.map(({ id }) => recordSchemas.accounts.parse(makeAccount(uuid(), 'PLAYER_RESERVE', id, now)))];
   const transactions: TableRecord<'ledgerTransactions'>[] = [], entries: TableRecord<'ledgerEntries'>[] = [];
@@ -177,18 +215,19 @@ async function prepareOpening(command: ReturnType<typeof commandSchemas.OPENING_
   const list = (table: OpeningRows[number]['table'], records: readonly unknown[]): OpeningRows => records.map((record) => ({ table, record }));
   const rows: OpeningRows = [...list('players', players), ...list('accounts', accounts), ...list('chipSets', [set]), ...list('chipMovements', moves),
     ...list('ledgerTransactions', transactions), ...list('ledgerEntries', entries), ...list('cashReconciliations', [cash]),
-    ...list('chipInventories', [inventory]), ...list('settings', Object.entries(settings).map(([key, value]) => ({
+    ...list('chipInventories', chipId ? [inventory] : []), ...list('settings', Object.entries(settings).map(([key, value]) => ({
       key, value, valueSchemaVersion: 1, revision: 1, updatedAt: now, lastWrite: null })))];
-  if (command.historicalGame) rows.push(...await historicalRows(command.historicalGame, envelope, root, players, now));
+  if (command.historicalGame) rows.push(...await historicalRows(command.historicalGame, envelope, root, players, now, monetary));
   return { root, rows, cashId, chipId, ledger };
 }
 
 async function historicalRows(history: NonNullable<ReturnType<typeof commandSchemas.OPENING_BALANCE.parse>['historicalGame']>,
-  parent: CommandEnvelope, root: Root, players: ReturnType<typeof makePlayer>[], now: string): Promise<OpeningRows> {
+  parent: CommandEnvelope, root: Root, players: TableRecord<'players'>[], now: string, monetary: boolean): Promise<OpeningRows> {
   const { payload } = history;
   const source = payload.snapshot;
-  verify(root.environment === 'PROD' && source.origin === 'HISTORICAL' && source.gameId === payload.gameId &&
-    source.sessionId === payload.sessionId && source.gameNumber === 1 && source.gameDate <= now.slice(0, 10) &&
+  verify((monetary || root.environment === 'PROD') && source.origin === 'HISTORICAL' && source.gameId === payload.gameId &&
+    source.sessionId === payload.sessionId && source.gameNumber === 1 && source.gameDate <= new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw', year: 'numeric',
+      month: '2-digit', day: '2-digit' }).format(new Date(now)) &&
     history.commandId !== parent.commandId && history.idempotencyKey !== parent.idempotencyKey, 'Historical bootstrap fails its authority or identity');
   const roster = unique(source.participants, (row) => row.playerId);
   verify(roster.size >= 2 && roster.size <= 12, 'Invalid historical roster');
@@ -199,33 +238,46 @@ async function historicalRows(history: NonNullable<ReturnType<typeof commandSche
       BigInt(row.historicalBalances.openingBalanceCents), Number.MIN_SAFE_INTEGER);
     return { playerId: player.id, playerNameSnapshot: player.displayName, historicalBalances: row.historicalBalances,
       openingContributionCents: null, openingCarryCents: null, openingCashReceivedCents: null, rebuyContributionCents: null,
-      totalContributionCents: null, rebuyCount: null, finalValueCents: null, finalChips: null, netResultCents,
-      dataCompleteness: { openingKnown: false, rebuyKnown: false, totalContributionKnown: false, finalValueKnown: false,
+      totalContributionCents: monetary ? row.historicalBalances.openingBalanceCents : null, rebuyCount: null,
+      finalValueCents: monetary ? row.historicalBalances.closingBalanceCents : null, finalChips: null, netResultCents,
+      dataCompleteness: { openingKnown: false, rebuyKnown: false, totalContributionKnown: monetary, finalValueKnown: monetary,
         finalChipsKnown: false, netResultKnown: true, fundingDetailsKnown: false } };
   });
   const net = persisted(participants.reduce((sum, row) => sum + BigInt(row.netResultCents), 0n), Number.MIN_SAFE_INTEGER);
-  verify(net === 0 || source.verification.reason, 'Historical imbalance requires explanation');
-  const verificationStatus = net === 0 && source.verification.evidenceItems.length ? 'VERIFIED' : 'UNVERIFIED';
+  verify(monetary || net === 0 || source.verification.reason, 'Historical imbalance requires explanation');
+  const verificationStatus = monetary || (net === 0 && source.verification.evidenceItems.length) ? 'VERIFIED' : 'UNVERIFIED';
+  const evidenceItems = monetary ? participants.map(row => ({
+    kind: 'MANUAL', statement: { scope: 'HISTORICAL_RESULT', gameId: payload.gameId, playerId: row.playerId,
+      basis: 'Wpisowe i bilans końcowy podane przez operatora przy zatwierdzeniu bilansu otwarcia',
+      confirmedAt: now, confirmedByOperator: true, ...row.historicalBalances, openingMeaning: 'TOTAL_GAME_CONTRIBUTION',
+      closingMeaning: 'OTHER_COMPARABLE_BALANCE', confirmedNetCents: row.netResultCents,
+      knownOpeningContributionCents: null, knownRebuyContributionCents: null, knownRebuyCount: null,
+      knownTotalContributionCents: row.totalContributionCents, knownFinalValueCents: row.finalValueCents },
+  })) : source.verification.evidenceItems;
+  const total = (key: 'openingBalanceCents' | 'closingBalanceCents') => monetary
+    ? persisted(participants.reduce((sum, row) => sum + exact(row.historicalBalances[key]), 0n)) : null;
   const snapshot = contractSchemas.GameSnapshotV1.parse({ ...source, chipSet: null, startingLimitCents: null, participants,
+    ...(monetary && { startedAt: null, completedAt: null }),
     verification: { ...source.verification, status: verificationStatus, source: 'HISTORICAL_MANUAL',
-      verifiedAt: verificationStatus === 'VERIFIED' ? now : null },
+      verifiedAt: verificationStatus === 'VERIFIED' ? now : null, ...(monetary && { reason: null }), evidenceItems },
     totals: { participantCount: participants.length, netResultCents: net, openingContributionCents: null,
-      finalValueCents: null, totalContributionCents: null, rebuyContributionCents: null, rebuyCount: null } });
+      finalValueCents: total('closingBalanceCents'), totalContributionCents: total('openingBalanceCents'),
+      rebuyContributionCents: null, rebuyCount: null } });
   const revision: TableRecord<'gameRevisions'> = { id: uuid(), gameId: payload.gameId, revisionType: 'HISTORICAL',
     previousRevisionId: null, correctionBatchId: null, revisionNumber: 1, snapshotSchemaVersion: 1, snapshot,
-    snapshotHash: await snapshotHash(snapshot), createdAt: now, reason: source.verification.reason };
+    snapshotHash: await snapshotHash(snapshot), createdAt: now, reason: snapshot.verification.reason };
   const commandHash = await hashDomain('COMMAND', { contractVersion: parent.contractVersion, type: payload.type,
     payload: { gameId: payload.gameId, sessionId: payload.sessionId, snapshot: source } });
   return [{ table: 'games', record: { id: payload.gameId, sessionId: payload.sessionId, origin: 'HISTORICAL',
-    status: 'COMPLETED', gameNumber: 1, gameDate: source.gameDate, createdAt: now, startedAt: source.startedAt,
-    completedAt: source.completedAt, revisionNumber: 1, currentRevisionId: revision.id, chipSetSnapshot: null,
+    status: 'COMPLETED', gameNumber: 1, gameDate: source.gameDate, createdAt: now, startedAt: snapshot.startedAt,
+    completedAt: snapshot.completedAt, revisionNumber: 1, currentRevisionId: revision.id, chipSetSnapshot: null,
     chipSetVersionId: null, startingLimitCents: null, verificationStatus } },
   { table: 'gameRevisions', record: revision },
   ...participants.map((row, position) => ({ table: 'gameParticipants' as const, record: { id: uuid(), gameId: payload.gameId,
     playerId: row.playerId, playerNameSnapshot: row.playerNameSnapshot, status: 'SELECTED', position, createdAt: now, removedAt: null } })),
-  { table: 'migrationHistory', record: { id: uuid(), migrationKey: 'INITIALIZATION', migrationType: 'INITIALIZATION',
+  ...(!monetary ? [{ table: 'migrationHistory' as const, record: { id: uuid(), migrationKey: 'INITIALIZATION', migrationType: 'INITIALIZATION',
     source: 'HISTORICAL_MANUAL', status: 'COMMITTED', fromSchemaVersion: null, toSchemaVersion: 1, startedAt: now, migratedAt: now,
-    historicalGameId: payload.gameId, backupId: null, errorCode: null, validationResult: null } },
+    historicalGameId: payload.gameId, backupId: null, errorCode: null, validationResult: null } }] : []),
   { table: 'auditEvents', record: { ...auditContext(root, history.commandId, now), id: history.commandId, eventKey: history.commandId,
     eventSchemaVersion: 1, eventType: auditTypeByAction.HISTORICAL_GAME_RECORDED, sequenceInCommit: 1, sessionId: payload.sessionId,
     payload: { action: 'HISTORICAL_GAME_RECORDED', gameId: payload.gameId, revision: revisionRef(revision), verificationStatus },
