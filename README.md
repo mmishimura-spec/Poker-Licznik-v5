@@ -1,5 +1,7 @@
 # Poker Licznik 5.0 — Home Edition
 
+[Instrukcja Vercel TEST](docs/VERCEL-TEST.md) obejmuje konfigurację jednego zatwierdzonego adresu. Wdrożenie i odbiór iPadOS wymagają etapu C.
+
 [DEC-595](docs/93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.
 
 [DEC-594 C1](docs/92-dec-594-pre-opening-configuration.md) rozdziela konfigurację graczy i żetonów od bilansu otwarcia. Odtworzenie istniejącej kopii jest dostępne w Ustawieniach przy pierwszym uruchomieniu.

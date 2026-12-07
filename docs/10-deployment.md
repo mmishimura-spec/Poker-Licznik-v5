@@ -1,4 +1,6 @@
 # Wdrożenie
+
+**Aktualny zakres INFRA-D01–D05.** Vercel służy wyłącznie TEST na jednej stałej bezpłatnej domenie z wyłączonymi Preview. Wybór hostingu PROD jest odłożony. Szczegóły etapu B i weryfikacji środowiska zawiera [instrukcja Vercel TEST](VERCEL-TEST.md). Dalszy opis częściowo dokumentuje wcześniejsze warianty.
 Jedno repozytorium, proponowane main stabilne i develop TEST. Odrębne origin, manifesty, ikony, bazy i identyfikatory środowiska; TEST tylko dane syntetyczne, blokada importu TEST do PROD. TEST automatycznie po CI; PROD ręcznie po akceptacji dokładnego artefaktu/SHA, audycie i testach. Hosting statyczny HTTPS do wyboru (np. Cloudflare Pages); brak backendu danych. PROD tylko mobilna zainstalowana PWA; kontrola platformy jest ograniczeniem UX, nie zabezpieczeniem kryptograficznym. Aktualizacja atomowego zestawu zasobów, zachowanie poprzedniej działającej wersji, odroczenie podczas gry, obowiązkowy backup przed zmianą schematu, rollback bez utraty danych. Jedno urządzenie autorytatywne, dedykowany transfer szyfrowanym .pokerbackup; nie używać dwóch niezależnych kopii równolegle. Nie publikować teraz.
 Pobieranie aktualizacji podczas gry dozwolone, aktywacja wyłącznie w bezpiecznym stanie bez oczekujących operacji. [14](14-state-machine-specification.md).
 
