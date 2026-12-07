@@ -1,0 +1,2 @@
+# AI Coordination Workspace
+Punkt wymiany poleceń i raportów ChatGPT, Claude i Codex. Zacznij od [AI-WORKFLOW](AI-WORKFLOW.md) i [PROJECT-STATUS](PROJECT-STATUS.md). Normatywne pozostają ../AGENTS.md, ../README.md, ../docs/ i ../tasks/. Nie duplikuj kontraktów: polecenia wskazują właściwe zadania. Issues służą do śledzenia statusu; pliki do trwałych dowodów. Repo publiczne: wyłącznie dane syntetyczne, bez sekretów i danych osobowych.
