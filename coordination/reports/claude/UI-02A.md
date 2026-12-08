@@ -1,24 +1,15 @@
 # Raport UI-02A
-- Autor / data / Issue: Claude Code / 2026-12-08 / #20 (zależność #13)
-- Status: PARTIAL. Kod i dowody Chromium są kompletne; test C3 i testy na iPadOS NOT RUN; przegląd Codex oczekuje.
-- Repo / branch / PR / HEAD SHA: baza `36603df`; gałąź `claude/poker-licznik-status-review-xa0g21`; PR i SHA w Issue #20.
-- Wykonane zmiany:
-  - UI2-01 (F-01, GAP-UI-04 B): lease z uwzględnieniem `expiresAt`; odnowienie żywego lease przy ≤2 min, tylko w widocznym UI; świeży ROOT/CAS przed kopertą; jawne „Włącz zapis” po wygaśnięciu.
+- Autor / data / Issue: Claude Code / 2026-12-08 / #20
+- Status: PARTIAL. Kod i dowody Chromium kompletne; C3 i iPadOS NOT RUN; przegląd Codex oczekuje.
+- Baza / gałąź: `36603df` / `claude/poker-licznik-status-review-xa0g21`; PR i SHA w Issue #20.
+- Zmiany:
+  - UI2-01 (F-01, GAP-UI-04 B): lease z `expiresAt`; odnowienie żywego lease przy ≤2 min, tylko w widocznym UI; świeży ROOT/CAS przed kopertą; jawne „Włącz zapis” po wygaśnięciu.
   - UI2-02 (F-02): „Porzuć korektę” przez `CORRECTION_CANCEL`.
   - UI2-03 (F-04, GAP-UI-01 B): „Sprawdź aktualizację” w stanach P i R.
-  - Pliki: `app/ui/home.tsx`, `app/ui/views.tsx`, `app/ui/lease.ts` oraz testy.
-- Dowody i testy:
+- Dowody:
   - F-01 i F-02 odtworzone przed zmianą;
-  - typecheck i lint: PASS;
-  - testy jednostkowe: 193/193;
-  - Playwright: 75/75;
-  - PWA: 3/3, w tym dwa prawdziwe buildy (8ca24cb → UI-02A) z zachowaniem 3 graczy i 5 nominałów, identyczną kopią konfiguracji i uruchomieniem offline.
-  - Mapa kryteriów (PASS/PARTIAL/NOT RUN) jest w [dowodach](../../handover/UI-02A-evidence.md) §3.
-- GAP / blokery / odstępstwa:
-  - brak nowego GAP;
-  - ryzyka O1–O6 w dowodach §5; O4 (brama SW przy braku ROOT) do decyzji;
-  - lokalnie Node 22 zamiast 24.
-- Rekomendacja odbioru i następny krok (bez autoryzacji):
-  - przegląd Codex i zielone CI;
-  - następnie osobna zgoda na publikację TEST i test C3 na iPadzie;
-  - bez UI-02B.
+  - typecheck, lint: PASS; jednostkowe 193/193; Playwright 75/75;
+  - PWA 3/3, w tym dwa buildy (8ca24cb → UI-02A): 3 graczy, 5 nominałów, identyczna kopia konfiguracji, offline.
+  - Mapa kryteriów: [dowody](../../handover/UI-02A-evidence.md) §3.
+- GAP / ryzyka: brak nowego GAP; O1–O6 w dowodach §5, O4 do decyzji; lokalnie Node 22.
+- Następny krok (bez autoryzacji): przegląd Codex, zielone CI, osobna zgoda na TEST i C3 na iPadzie; bez UI-02B.
