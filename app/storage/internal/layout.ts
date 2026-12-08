@@ -25,4 +25,3 @@ export const stores = {
 export const tableNames = Object.keys(stores) as TableName[];
 export const localKey = 'authority';
 export const localStores = { installation: '' };
-
