@@ -1,5 +1,7 @@
 # 34 – Home Edition: kontrakty i bezpieczeństwo (28E)
 
+**AS06-D01–05.** Następca lease/fencing wymaga dowodu na każdej granicy zapisu i procesu technicznego. Obecny kontrakt pozostaje w mocy przy otwartych GAP-AS06-01 i GAP-AS06-02. [Macierz R1-CLOSE](../coordination/handover/ARCH-SIMPLIFY-06-R1-CLOSE.md)
+
 [DEC-595](93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.
 
 [DEC-594 C1](92-dec-594-pre-opening-configuration.md) pozwala zapisać graczy i definicje żetonów przed utworzeniem ROOT. Bilans otwarcia pozostaje jedynym poleceniem inicjalizacji finansowej nowej konfiguracji.

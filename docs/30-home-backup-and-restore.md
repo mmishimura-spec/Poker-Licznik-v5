@@ -1,5 +1,7 @@
 # 30 — Home Edition: kopia operacyjna i import
 
+**AS06-D01–05.** Retencja 2+1+1 i walidacja źródeł V1 pozostają wymagane. Wycofanie dotychczasowej autoryzacji backupu, cleanup lub restore zależy od odbioru następcy i ścieżki wersjonowania. [Macierz R1-CLOSE](../coordination/handover/ARCH-SIMPLIFY-06-R1-CLOSE.md)
+
 [DEC-595](93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.
 
 [DEC-594 C1](92-dec-594-pre-opening-configuration.md) dodaje ścisły payload PRE_OPENING do istniejącej obudowy HomeBackupV1. Odtworzenie konfiguracji działa wyłącznie przed bilansem i nie zastępuje odtworzenia księgi ani kontroli fizycznych.

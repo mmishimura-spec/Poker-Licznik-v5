@@ -1,5 +1,7 @@
 # AGENTS.md — obowiązujące instrukcje Codex
 
+**AS06-D01–05.** R1-CLOSE dokumentuje docelowe warunki zmiany mechanizmu zapisu. GAP-AS06-01 i GAP-AS06-02 blokują wycofanie fencing. Do odbioru rozwiązania obowiązują dotychczasowe bramy, w tym DEC-529 oraz trwałe receipt DEC-536. [Macierz R1-CLOSE](coordination/handover/ARCH-SIMPLIFY-06-R1-CLOSE.md)
+
 [DEC-595](docs/93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.
 
 [DEC-594 C1](docs/92-dec-594-pre-opening-configuration.md) dopuszcza wyłącznie podstawowe rekordy graczy i definicji żetonów przed bilansem. Zachowaj atomowy OPENING_BALANCE, odrębne liczenie fizyczne i pełne bramy RESTORE.
