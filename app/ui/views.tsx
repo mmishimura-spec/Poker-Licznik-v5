@@ -40,6 +40,10 @@ export function History({ work, run, exec, disabled }: OperationProps) {
         mode: 'METADATA_ONLY', proposal, reason });
     }}><Field type="date" name="date" label="Prawidłowa data gry" initial={correction.payload.proposal.gameDate ?? gameDate()} />
       <Field name="reason" label="Uzasadnienie korekty" /></Form>}
+    {correction && <Form label="Porzuć korektę" run={run} disabled={disabled} action={d =>
+      exec({ type: 'CORRECTION_CANCEL', gameId: correction.gameId, reason: d.get('cancelReason') })}>
+      <p>Porzucenie zamyka rozpoczętą korektę bez zmiany zatwierdzonej gry, księgi ani wyników.</p>
+      <Field name="cancelReason" label="Uzasadnienie porzucenia korekty" /></Form>}
     {!games.length && <p>Wyniki pojawią się po zatwierdzonym rozliczeniu.</p>}
     {games.map(game => {
       const revision = work.revisions.find(row => row.id === game.currentRevisionId);
