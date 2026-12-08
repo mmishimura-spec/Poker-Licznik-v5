@@ -1,6 +1,6 @@
 # AGENTS.md — obowiązujące instrukcje Codex
 
-**AS06-D01–05.** R1-CLOSE dokumentuje docelowe warunki zmiany mechanizmu zapisu. GAP-AS06-01 i GAP-AS06-02 blokują wycofanie fencing. Do odbioru rozwiązania obowiązują dotychczasowe bramy, w tym DEC-529 oraz trwałe receipt DEC-536. [Macierz R1-CLOSE](coordination/handover/ARCH-SIMPLIFY-06-R1-CLOSE.md)
+**AS06-D03 C / D06 C / D07 B (APPROVED 2026-12-08).** W docelowym kontrakcie wszystkie zapisy i konfliktujące skutki plikowe/cache wymagają wspólnego rzeczywistego Web Lock; brak API = odmowa, bez fallbacku. Zastępuje fallback DEC-162/496/529 tylko w tym zakresie (obowiązkowa wyłączność ROOT/LOCAL pozostaje). Jednorazowy TEST V1→V2 przez zweryfikowany eksport, kontrolowane odcięcie V1, czystą instalację i restore; bez mostu i bez automatycznego kasowania. Warunki odbioru i ograniczenia: [GAP-CLOSE](coordination/reports/chatgpt/ARCH-SIMPLIFY-06-GAP-CLOSE.md). Aktualny kod V1 i historyczne dowody bez zmian; R2 nieautoryzowany, fizyczny iPad NOT RUN.
 
 [DEC-595](docs/93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.
 
