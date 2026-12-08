@@ -1,5 +1,5 @@
 # ARCH-SIMPLIFY-06 — Writer Authority Simplification
-2026-12-08. Model jednej instancji i kierunek eliminacji lease APPROVED przez właściciela. Szczegółowe decyzje poniżej PROPOSED. Analiza statyczna main 36603dfaf01373ee07b3701906f5a9b9c82c4197; PR #25 HEAD 7a2d7367677eb6551e853426a53cf1f608ddca50 HOLD. Bez implementacji.
+2026-12-08. Model jednej instancji i kierunek eliminacji lease APPROVED przez właściciela. AS06-D01 B, D02 C, D03 B, D04 B, D05 B APPROVED przez właściciela 2026-12-08. D02 pozostaje warunkowa: brak dowodu równoważności = STOP. R1 PARTIAL; R2 nieautoryzowany. Analiza statyczna main 36603dfaf01373ee07b3701906f5a9b9c82c4197; PR #25 HEAD 7a2d7367677eb6551e853426a53cf1f608ddca50 HOLD. Bez implementacji.
 ## Ustalenia
 Jedna osoba, jedno urządzenie, jedna instancja; brak transferu, restore pozostaje. Usunąć czasowe prawo zapisu, nie autoryzację trwałego kontekstu. Zachować integralność finansową, PREPARED/PHYSICAL_CONFIRMED/FINAL, receipt, CAS, idempotencję, Web Locks, ROOT/LOCAL, generację, epokę, rewizje, backup 2+1+1, wszystkie fizyczne kontrole i recovery. Nie ponawiać fizycznej czynności automatycznie.
 ## Mapa zależności (wstępna, nie wyczerpująca)
@@ -10,7 +10,7 @@ Jedna osoba, jedno urządzenie, jedna instancja; brak transferu, restore pozosta
 - spec/schemas/final-05.schema.json: WriterLease, metadata, ActiveCommandAuthority, błędy; generator scripts/generate-contracts.mjs i źródłowy model tools/spec-validation/authority.py, pozostałe projekcje i walidatory do pełnego skanu. Nie usuwać ownerId gracza/konta/żetonów. Zachować hash historycznych receipt; zbadać koperty bootstrap z authority w projekcji hasha, format backupu, wersjonowanie i odrzucanie niekompatybilnego kodu.
 - tests/browser/storage.spec.ts T09 (lease/fence), T12 (Web Locks/fallback) i harness; game/backup/import/home/PWA, fixtures i narzędzia spec do mapowania. Usunąć tylko testy zastąpionych wymagań, zachować historyczne dowody. Zastąpić test stale fence testem starej generacji/epoch/revision/kontraktu, zachować blokadę opóźnionych zapisów i przerwanych przejść. Bez nowych modeli formalnych.
 - Normy: DEC-065/162/496, DEC-529 (zachować), DEC-536, DEC-579/580/582 (zmiana wyłącznie mechanizmu authority), GAP-UI-04 i kryteria UI-02A. Pozostałe decyzje i kryteria bez zmian. Pełny graf odwołań przed implementacją.
-## Propozycje
+## Zatwierdzone decyzje (alternatywy historyczne)
 AS06-D01 B: całkowite usunięcie lease, expiry, renew, takeover i właściciela writera. A: pozostawienie.
 AS06-D02 C: usunąć fence po wykazaniu równoważności kontroli kontekstu, CAS, locków, rewizji, trwałych etapów oraz receipt. Jeśli brak dowodu, STOP; alternatywy A: zachować, B: ograniczyć do przejść.
 AS06-D03 B: zachować Web Locks i transakcyjny fallback zwykłych zapisów; obowiązkowy rzeczywisty lock dla ROOT/LOCAL. A: usunąć; C: wymagać dla każdego zapisu.
@@ -21,3 +21,5 @@ R1: pełna mapa aktywnych kontraktów, source/generated, projekcji, proof i test
 R2: wspólna zmiana kontraktów i kodu authority/backup/restore/SW oraz testy ryzyka, bez zmiany finansów. R3: odtworzyć UI-02A bez lease, przenieść poprawki #25, niezależny review Codex i ukierunkowane testy; osobna publikacja TEST i C3. Każdy etap osobny odbiór, bez automatycznego startu. G2 NOT EVALUATED, GAP-012 OPEN, PROD nieautoryzowany.
 ## Ograniczenia
 Przegląd wybranych źródeł i drzewa repo, bez kompletnego grep wszystkich plików, bez testów i bez formalnego dowodu równoważności. Nie stwierdzono możliwości bezwarunkowego usunięcia fencing. Nie zmieniono kodu ani istniejących decyzji.
+
+Aktualny raport: [R1](../reports/chatgpt/ARCH-SIMPLIFY-06-R1.md). Normatywny kierunek zastępuje GAP-UI-04 B i DEC-065/162/496 oraz odwołania do lease/fence wyłącznie w zakresie zatwierdzonym; wdrożone kontrakty pozostają obowiązujące do osobnego zatwierdzenia ich następcy. Nie traktować tego jako zgody na zmianę kodu.
