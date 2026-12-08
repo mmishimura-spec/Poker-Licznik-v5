@@ -6,7 +6,7 @@ import type { Stores } from '../storage/internal/schema';
 import { authorityOf, checkReceipt, readLocal, readRoot, same } from '../storage/internal/state';
 import { readBackup } from './format';
 
-export async function inspectObligations(db: Stores, owner: Uuid, expected: RootToken,
+export async function inspectObligations(db: Stores, expected: RootToken,
   candidates: readonly { type: 'LOCAL' | 'EXTERNAL'; file: Blob; handle?: FileSystemFileHandle }[],
   cleanup?: FileSystemDirectoryHandle) {
   return locked(db, true, async () => {
@@ -16,7 +16,7 @@ export async function inspectObligations(db: Stores, owner: Uuid, expected: Root
         const root = await readRoot(db);
         requireRootCas(root, expected);
         requireState(local && !local.transition && !root.transition && same(local.context, authorityOf(root)) &&
-          root.authorityStatus === 'ACTIVE' && root.lease?.ownerId === owner && Date.parse(root.lease.expiresAt) > Date.now(),
+          root.authorityStatus === 'ACTIVE',
         'AUTHORITY_DENIED', 'Backup obligations require current authority');
         const [events, history] = await Promise.all([
           db.main.getStore('auditEvents').toArray(), db.main.getStore('backupHistory').toArray(),
@@ -74,8 +74,6 @@ export async function inspectObligations(db: Stores, owner: Uuid, expected: Root
     }
     const after = await readRoot(db);
     requireRootCas(after, expected);
-    requireState(after.lease?.ownerId === owner && Date.parse(after.lease.expiresAt) > Date.now(),
-      'AUTHORITY_DENIED', 'Backup proof outlived its authority');
     if (cleanup && stableRoot) {
       external.sort((a, b) => b.revision - a.revision);
       const [retained, ...older] = external;
@@ -92,7 +90,6 @@ export async function inspectObligations(db: Stores, owner: Uuid, expected: Root
         const oldFile = await target.getFile().catch(() => undefined);
         const oldCopy = oldFile && await readBackup(oldFile, db.environment, 'EXTERNAL').catch(() => undefined);
         if (oldFile?.size === previous.size && oldCopy?.checksum === previous.checksum) {
-          requireState(Date.parse(after.lease!.expiresAt) > Date.now(), 'AUTHORITY_DENIED', 'Backup cleanup outlived its authority');
           await cleanup.removeEntry(previous.handle.name);
         }
       }

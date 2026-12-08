@@ -324,7 +324,8 @@ test('P01–P06 bound plan is explicit, atomic and durable before terminal booki
     const premature = await dev.execute(await dev.prepare({ type: 'INTENT_COMMIT', intentId }));
     const wrongHash = await dev.execute(await dev.prepare({ ...payload, observation: { ...payload.observation, planHash: '0'.repeat(64) } }));
     const wrongIntent = await dev.execute(await dev.prepare({ ...payload, intentId: dev.randomId() }));
-    const unauthorized = await dev.execute(valid, undefined, dev.randomId());
+    if ('expectedLocalRevision' in valid.command) throw new Error('Expected ordinary confirmation');
+    const unauthorized = await dev.execute({ ...valid, command: { ...valid.command, authority: { ...valid.command.authority, installationId: dev.randomId() } } });
     const priorGeneration = await dev.prepare(payload, undefined, { dataGenerationId: dev.randomId() });
     const staleGeneration = await dev.execute(priorGeneration);
     const staleRevision = await dev.execute(await dev.prepare(payload, undefined, undefined, intent.intentRevision + 1));
@@ -1174,27 +1175,27 @@ test('R04/R06A compensation and partial redemption preserve the AUTO obligation 
       const original = await dev.pendingRedemptionBackups();
       const reply = await dev.executePublic(terminal);
       const afterRetry = await dev.image();
-      const readFailure = async (owner: Parameters<typeof dev.pendingRedemptionBackups>[0], token: typeof backup.capture) => {
-        try { await dev.pendingRedemptionBackups(owner, token); return null; }
+      const readFailure = async (token: typeof backup.capture) => {
+        try { await dev.pendingRedemptionBackups(token); return null; }
         catch (error) { return error instanceof Error && 'code' in error ? error.code : String(error); }
       };
       const token = await dev.currentToken();
-      const unauthorized = await readFailure(dev.randomId(), token);
-      const staleGeneration = await readFailure(dev.ids.owner, { ...token, dataGenerationId: dev.randomId() });
-      const staleFence = await readFailure(dev.ids.owner, { ...token, fencingToken: token.fencingToken - 1 });
+      const unauthorized = await readFailure({ ...token, installationId: dev.randomId() });
+      const staleGeneration = await readFailure({ ...token, dataGenerationId: dev.randomId() });
+      const staleRevision = await readFailure({ ...token, technicalRevision: token.technicalRevision - 1 });
       await dev.seedBackupOutcome(backup.backupId, 'stale');
       const staleAck = await dev.pendingRedemptionBackups();
       await dev.seedBackupOutcome(backup.backupId, 'verified');
-      return { original, reply, afterRetry, unauthorized, staleGeneration, staleFence, staleAck,
+      return { original, reply, afterRetry, unauthorized, staleGeneration, staleRevision, staleAck,
         completed: await dev.pendingRedemptionBackups(), afterAck: await dev.image() };
     }, { terminal: result.terminal, backup: result.backup });
     expect(replay.original).toEqual([result.backup]);
     expect(replay.reply).toMatchObject({ response: { status: 'ALREADY_COMMITTED' } });
     expect(replay.reply).not.toHaveProperty('instruction');
     expect(replay.afterRetry).toEqual(result.final);
-    expect(replay.unauthorized).toBe('AUTHORITY_DENIED');
+    expect(replay.unauthorized).toBe('REVISION_CONFLICT');
     expect(replay.staleGeneration).toBe('REVISION_CONFLICT');
-    expect(replay.staleFence).toBe('REVISION_CONFLICT');
+    expect(replay.staleRevision).toBe('REVISION_CONFLICT');
     expect(replay.staleAck).toMatchObject([{ backupId: result.backup.backupId, source: result.backup.source }]);
     expect(replay.completed).toEqual([]);
     for (const table of ['ledgerTransactions', 'ledgerEntries', 'chipMovements', 'operationIntents'] as const) {

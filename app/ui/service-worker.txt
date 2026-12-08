@@ -1,4 +1,4 @@
-const SELECTOR = 'poker-version-' + ENVIRONMENT;
+const SELECTOR = 'poker-version-v2-' + ENVIRONMENT;
 const selectionKey = '/__poker_current_shell';
 const database = 'poker-licznik-v5-' + ENVIRONMENT.toLowerCase();
 
@@ -12,7 +12,8 @@ async function setSelected(value) {
 }
 
 self.addEventListener('install', event => {
-  event.waitUntil((async () => {
+  event.waitUntil(navigator.locks.request(database + ':writer', { mode: 'exclusive' }, async lock => {
+    if (!lock) throw new Error('Update lock denied');
     const cache = await caches.open(CACHE);
     try {
       const timeout = AbortSignal.timeout(20000);
@@ -26,61 +27,124 @@ self.addEventListener('install', event => {
       await caches.delete(CACHE);
       throw error;
     }
-  })());
+  }));
 });
 
-self.addEventListener('activate', event => {
-  // With every tab closed the browser may activate a waiting worker during a game.
-  // Keep the previously accepted shell selected until an explicit, guarded update.
-  event.waitUntil((async () => {
-    if (!await selectedCache()) await setSelected(CACHE);
-  })());
-});
+const localDatabase = database + '-local';
+const lockName = database + ':writer';
 
-function readRoot() {
+function readDatabase(name, layout, read) {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(database);
-    request.onupgradeneeded = () => request.transaction.abort();
-    request.onerror = () => reject(request.error);
+    let absent = false;
+    const request = indexedDB.open(name);
+    request.onupgradeneeded = () => { absent = true; request.transaction.abort(); };
+    request.onblocked = () => reject(new Error('Database blocked'));
+    request.onerror = () => absent ? resolve(null) : reject(request.error);
     request.onsuccess = () => {
       const db = request.result;
       try {
-        const tx = db.transaction('metadata', 'readonly');
-        const row = tx.objectStore('metadata').get('ROOT');
-        row.onsuccess = () => resolve(row.result ?? null);
-        row.onerror = () => reject(row.error);
-        tx.oncomplete = () => db.close();
-        tx.onabort = () => { db.close(); reject(tx.error); };
+        const stores = Object.keys(layout);
+        if (db.version !== 20 || !same(Array.from(db.objectStoreNames).sort(), stores.sort())) throw new Error('Wrong layout');
+        const transaction = db.transaction(stores, 'readonly');
+        for (const [name, spec] of Object.entries(layout)) {
+          const [key, ...indexes] = spec.split(',').map(part => part.trim());
+          const table = transaction.objectStore(name);
+          const indexName = definition => definition.replace(/^&/, '');
+          if (!same(table.keyPath, key || null) || table.autoIncrement ||
+            !same(Array.from(table.indexNames).sort(), indexes.map(indexName).sort())) throw new Error('Wrong store layout');
+          for (const definition of indexes) {
+            const field = indexName(definition), index = table.index(field);
+            const keyPath = field.startsWith('[') ? field.slice(1, -1).split('+') : field;
+            if (index.unique !== definition.startsWith('&') || index.multiEntry || !same(index.keyPath, keyPath)) {
+              throw new Error('Wrong index layout');
+            }
+          }
+        }
+        const requests = read(transaction);
+        transaction.oncomplete = () => { db.close(); resolve(requests.map(item => item.result)); };
+        transaction.onabort = () => { db.close(); reject(transaction.error); };
       } catch (error) { db.close(); reject(error); }
     };
   });
 }
+async function inspectInstallation() {
+  const localRows = await readDatabase(localDatabase, LAYOUTS.local, tx => [tx.objectStore('installation').getAll(), tx.objectStore('installation').getAllKeys()]);
+  const mainRows = await readDatabase(database, LAYOUTS.main, tx => [
+    ...['metadata', 'players', 'chipSets'].map(name => tx.objectStore(name).getAll()),
+    ...Object.keys(LAYOUTS.main).filter(name => !['metadata', 'players', 'chipSets'].includes(name))
+      .map(name => tx.objectStore(name).count()),
+  ]);
+  if ((localRows === null) !== (mainRows === null)) throw new Error('Incomplete database pair');
+  const [roots = [], players = [], chipSets = [], ...otherCounts] = mainRows ?? [];
+  const [installations = [], keys = []] = localRows ?? [];
+  if (roots.length > 1 || installations.length > 1 || (keys.length && keys[0] !== 'authority')) throw new Error('Invalid authority singleton');
+  const root = roots[0] ?? null, local = installations[0] ?? null;
+  if (local && (local.recordVersion !== 2 || local.transition || local.context.environment !== ENVIRONMENT)) {
+    throw new Error('LOCAL forbids update');
+  }
+  if (root) {
+    if (!local || root.id !== 'ROOT' || root.schemaVersion !== 2 || root.environment !== ENVIRONMENT ||
+      root.authorityStatus !== 'ACTIVE' || local.context.recoveryAuthorityBinding !== null || root.recoveryAuthorityBinding !== null ||
+      root.activeBuild.environment !== ENVIRONMENT || root.activeBuild.minSchemaVersion > 2 || root.activeBuild.maxSchemaVersion < 2 || root.activeGameId || root.activeDraftId || root.activeOperationIntentId ||
+      root.transition || root.appProcess || root.pendingMigrationId || root.safetyGates.locks.length ||
+      root.safetyGates.cashCheckRequired || root.safetyGates.chipInventoryRequired ||
+      ['authorityStatus', 'authorityEpoch', 'databaseId', 'dataGenerationId', 'installationId', 'environment']
+        .some(field => local.context[field] !== root[field])) throw new Error('ROOT forbids update');
+  } else if (otherCounts.some(count => count !== 0) || chipSets.length > 1 || (local ? local.context.authorityStatus !== 'UNASSIGNED' : players.length || chipSets.length)) {
+    throw new Error('Pre-opening authority differs');
+  }
+  return { root, local, setup: root ? null : { players: players.sort((a, b) => a.id.localeCompare(b.id)), chipSet: chipSets[0] ?? null } };
+}
+
+function normalized(value) {
+  if (Array.isArray(value)) return value.map(normalized);
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.keys(value).sort().map(key => [key, normalized(value[key])]));
+}
+const same = (left, right) => JSON.stringify(normalized(left)) === JSON.stringify(normalized(right));
+
+self.addEventListener('activate', event => {
+  event.waitUntil(navigator.locks.request(lockName, { mode: 'exclusive' }, async lock => {
+    if (!lock || await selectedCache()) return;
+    await inspectInstallation();
+    await setSelected(CACHE);
+  }).catch(() => undefined));
+});
+
 self.addEventListener('message', event => {
   const port = event.ports[0];
   if (!port) return;
   if (event.data?.type === 'GET_UPDATE_STATE') {
-    event.waitUntil(selectedCache().then(selected => port.postMessage({ pending: !!selected && selected !== CACHE })));
+    event.waitUntil(selectedCache().then(selected => port.postMessage({
+      pending: selected !== CACHE, protocol: 2, selected, target: CACHE,
+    })));
     return;
   }
   if (event.data?.type !== 'ACTIVATE_UPDATE') return;
   event.waitUntil((async () => {
     try {
-      await navigator.locks.request(database + ':writer', async () => {
-        const root = await readRoot();
-        if (root && (root.authorityStatus !== 'ACTIVE' || root.activeGameId || root.activeDraftId ||
-          root.activeOperationIntentId || root.transition || root.appProcess || root.pendingMigrationId ||
-          root.safetyGates.locks.length || root.safetyGates.cashCheckRequired || root.safetyGates.chipInventoryRequired ||
-          root.lease?.ownerId !== event.data.owner || Date.parse(root.lease.expiresAt) <= Date.now() ||
-          root.dataGenerationId !== event.data.generation || root.businessRevision !== event.data.revision ||
-          root.recoveryRevision !== event.data.recoveryRevision || root.authorityEpoch !== event.data.authorityEpoch ||
-          root.writerFencingToken !== event.data.fencingToken)) throw new Error('Database state forbids update');
+      const { protocol, source, target, shellAsset, root, local, setup } = event.data;
+      if (protocol !== 2 || target !== CACHE || source === target || !event.source ||
+        new URL(event.source.url).origin !== self.location.origin) throw new Error('Wrong update request');
+      await navigator.locks.request(lockName, { mode: 'exclusive' }, async lock => {
+        if (!lock || await selectedCache() !== source ||
+          !same(await inspectInstallation(), { root, local, setup })) throw new Error('Update context changed');
+        if (typeof shellAsset !== 'string' || !shellAsset.startsWith('/assets/') ||
+          (source ? !await (await caches.open(source)).match(shellAsset) : !Object.hasOwn(ASSETS, shellAsset))) {
+          throw new Error('Request belongs to a different shell');
+        }
+        const cache = await caches.open(CACHE);
+        for (const [path, expected] of Object.entries(ASSETS)) {
+          const response = await cache.match(path);
+          if (!response) throw new Error('Missing update resource');
+          const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', await response.arrayBuffer()));
+          if (Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('') !== expected) throw new Error('Different update bytes');
+        }
         await setSelected(CACHE);
       });
       await self.skipWaiting();
       port.postMessage({ ok: true });
-    } catch {
-      port.postMessage({ ok: false });
-    }
+    } catch { port.postMessage({ ok: false }); }
   })());
 });
 
@@ -92,6 +156,7 @@ self.addEventListener('fetch', event => {
   if (path !== '/index.html' && !path.startsWith('/assets/') && !Object.hasOwn(ASSETS, path)) return;
   event.respondWith((async () => {
     const selected = await selectedCache();
+    if (!selected) return fetch(request);
     if (selected) {
       const response = await (await caches.open(selected)).match(path);
       if (response) return response;

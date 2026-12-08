@@ -32,7 +32,7 @@ export async function snapshotHash(snapshot: TableRecord<'gameRevisions'>['snaps
 }
 
 export async function openingBalance(db: Stores, input: unknown, build: Build) {
-  const envelope = contractSchemas.CommandEnvelopeV1.parse(input);
+  const envelope = contractSchemas.CommandEnvelopeV2.parse(input);
   verify('expectedLocalRevision' in envelope && envelope.payload.type === 'OPENING_BALANCE',
     'Opening requires a bootstrap request');
   const command = commandSchemas.OPENING_BALANCE.parse(envelope.payload);
@@ -40,7 +40,7 @@ export async function openingBalance(db: Stores, input: unknown, build: Build) {
   const local = state.local;
   verify(local && (state.stage === 'UNASSIGNED' || state.binding?.kind === 'INITIALIZE' ||
     (state.stage === 'FINAL' && local.lastCompletedTransitionId)), 'Opening only on an empty installation or its exact continuation');
-  verify(build.environment === db.environment && build.minSchemaVersion === 1 && build.maxSchemaVersion === 1, 'Wrong build profile');
+  verify(build.environment === db.environment && build.minSchemaVersion === 2 && build.maxSchemaVersion === 2, 'Wrong build profile');
   const now = state.binding?.createdAt ?? new Date().toISOString();
   const to = { ...local.context, authorityStatus: 'ACTIVE' as const, authorityEpoch: 1, databaseId: uuid(), dataGenerationId: uuid(), recoveryAuthorityBinding: null };
   const binding: Binding = state.binding ?? {
@@ -162,10 +162,10 @@ async function prepareOpening(command: ReturnType<typeof commandSchemas.OPENING_
   const set: TableRecord<'chipSets'> = setup?.chipSet ?? { id: command.chipSet.versionId, chipSetId: command.chipSet.chipSetId,
     colors: command.chipSet.colors, configurationHash: await hashDomain('CHIP_SET', command.chipSet),
     version: 1, previousVersionId: null, createdAt: now, changeReason: 'INITIALIZATION' };
-  const root = recordSchemas.metadata.parse({ ...binding.to, id: 'ROOT', schemaVersion: 1, activeBuild: build, appVersion: build.version,
+  const root = recordSchemas.metadata.parse({ ...binding.to, id: 'ROOT', schemaVersion: 2, activeBuild: build, appVersion: build.version,
     createdAt: now, activatedAt: now, initializationMarker: 'INITIALIZED', businessRevision: 1, recoveryRevision: 1, technicalRevision: 1,
     lastBusinessCommitAt: now, lastTechnicalCommitAt: now, activeDraftId: null, activeGameId: null, activeOperationIntentId: null,
-    writerFencingToken: 0, lease: null, safetyGates: { cashCheckRequired: false, chipInventoryRequired: false, locks: [] },
+    safetyGates: { cashCheckRequired: false, chipInventoryRequired: false, locks: [] },
     nextGameNumber: command.historicalGame ? 2 : 1, transition: null, appProcess: null, pendingMigrationId: null,
     lastRestoreId: null, lastWrite: null });
   const cashId = openingControlId(binding, '0'), chipId = monetary ? null : openingControlId(binding, '1');

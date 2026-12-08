@@ -8,7 +8,7 @@ import { authorityOf, checkReceipt, readLocal, readRoot, same } from '../storage
 
 // Stable work is derived from committed events rather than dispatch responses.
 // A future file writer must bind its readback and acknowledgement to the same job and capture context.
-export async function pendingRedemptionBackups(db: Stores, owner: Uuid, expected: RootToken, includeVerified = false) {
+export async function pendingRedemptionBackups(db: Stores, expected: RootToken, includeVerified = false) {
   return locked(db, true, async () => {
     const local = await readLocal(db);
     const main = db.main;
@@ -17,9 +17,8 @@ export async function pendingRedemptionBackups(db: Stores, owner: Uuid, expected
       main.getStore('gameParticipants'), main.getStore('games')], async () => {
       const root = await readRoot(db);
       requireRootCas(root, expected);
-      requireState(local && same(authorityOf(root), local.context) && root.authorityStatus === 'ACTIVE' &&
-        root.lease?.ownerId === owner && Date.parse(root.lease.expiresAt) > Date.now(),
-      'AUTHORITY_DENIED', 'Backup discovery requires current ROOT/LOCAL authority and writer lease');
+      requireState(local && same(authorityOf(root), local.context) && root.authorityStatus === 'ACTIVE',
+      'AUTHORITY_DENIED', 'Backup discovery requires current ROOT/LOCAL authority');
       if (root.transition || local.transition || root.pendingMigrationId || root.appProcess || root.activeOperationIntentId ||
         root.safetyGates.locks.length || root.safetyGates.cashCheckRequired || root.safetyGates.chipInventoryRequired) return [];
       const [audit, backups, cash, chips] = await Promise.all([

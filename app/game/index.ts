@@ -9,13 +9,13 @@ import { backupCoordinator } from '../backup/coordinator';
 import { contractSchemas } from '../contracts';
 import type { CommandEnvelope, Uuid } from '../contracts';
 import { recoveryReserveBytes } from '../storage/internal/capacity-budget';
-import { rootToken } from '../storage/internal/guards';
+import { locked, rootToken } from '../storage/internal/guards';
 import type { RootToken } from '../storage/internal/guards';
 import { openStores, requireState } from '../storage/internal/schema';
 import type { Environment, Root, Stores } from '../storage/internal/schema';
 import { cancelBootstrap, continueCommittedTransition, inspect, reserveInstallation } from '../storage/internal/transition';
-import { commandHash, createInternalWriter, takeLease } from '../storage/internal/writer';
-import { readRoot } from '../storage/internal/state';
+import { commandHash, createInternalWriter } from '../storage/internal/writer';
+import { authorityOf, readLocal, same } from '../storage/internal/state';
 import type { WriteResult } from '../storage/internal/writer';
 import { estimateSpace, openingBalance, openingControlId } from './bootstrap';
 import { closureRules } from './closures';
@@ -40,36 +40,41 @@ export const gameRules = Object.freeze({ ...playerRules, ...sessionRules, ...con
   ...recoveryRules, ...redemptionRules, ...revisionRules });
 
 export async function signGameCommand(input: unknown): Promise<CommandEnvelope> {
-  const command = contractSchemas.CommandEnvelopeV1.parse(input);
+  const command = contractSchemas.CommandEnvelopeV2.parse(input);
   return { ...command, commandHash: await commandHash(command) };
 }
 
 export function gameDispatcher(db: Stores) {
   const dispatch = createInternalWriter(db, gameRules);
-  return async (command: unknown, owner: Uuid, expected: RootToken): Promise<WriteResult & {
+  return async (command: unknown, expected: RootToken): Promise<WriteResult & {
     instruction?: { intentId: Uuid; stepId: Uuid | null; planHash: string; plan: PhysicalPlan };
   }> => {
-    const parsed = contractSchemas.CommandEnvelopeV1.parse(command);
+    const parsed = contractSchemas.CommandEnvelopeV2.parse(command);
     const availableStorageEstimateBytes = await estimateSpace().catch(() => null);
     // Staging and recovery have separate space budgets. The writer also checks the actual records against both.
     const mebibyte = 1024 ** 2;
-    const result = await dispatch({ command: parsed, owner, expected, preflight: { status: 'PASS', context: expected,
+    const result = await dispatch({ command: parsed, expected, preflight: { status: 'PASS', context: expected,
       commandHash: parsed.commandHash, availableStorageEstimateBytes, requiredBytes: recoveryReserveBytes,
       reservedStorageBytes: recoveryReserveBytes, largestRecordBytes: 2 * mebibyte, estimatedBackupBytes: 256 * mebibyte } });
     if (result.status !== 'COMMITTED' || !result.auditEventId) return result;
     const eventId = result.auditEventId;
-    const prepared = await db.main.transaction('r', [db.main.getStore('metadata'), db.main.getStore('operationIntents'), db.main.getStore('auditEvents')], async () => {
-      const root = await db.main.getStore('metadata').get('ROOT');
-      const event = await db.main.getStore('auditEvents').get(eventId);
-      if (!root || root.technicalRevision !== result.revisions.technicalRevision || root.lease?.ownerId !== owner ||
-        Date.parse(root.lease.expiresAt) <= Date.now() || !root.activeOperationIntentId ||
-        event?.receipt?.kind !== 'STANDARD' || event.receipt.phase !== 'PREPARED' || event.operationIntentId !== root.activeOperationIntentId) return;
-      const intent = await db.main.getStore('operationIntents').get(root.activeOperationIntentId);
-      if (!intent) return;
-      const stepId = event.payload.action === 'RECOVERY_STEP_PREPARED' && event.payload.stepId;
-      const step = stepId ? intent.recoverySteps.find((item) => item.stepId === stepId && item.status === 'PREPARED') : undefined;
-      const plan = event.payload.action === 'INTENT_PREPARED' && intent.status === 'PREPARED' ? intent.plan : step?.plannedEffect;
-      return plan ? { intent, step, plan } : undefined;
+    const prepared = await locked(db, true, async () => {
+      const local = await readLocal(db);
+      return db.main.transaction('r', [db.main.getStore('metadata'), db.main.getStore('operationIntents'), db.main.getStore('auditEvents')], async () => {
+        const root = await db.main.getStore('metadata').get('ROOT');
+        const event = await db.main.getStore('auditEvents').get(eventId);
+        if (!root || !local || local.transition || root.transition || !same(local.context, authorityOf(root)) ||
+          !same(rootToken(root), { ...expected, ...result.revisions }) || !root.activeOperationIntentId ||
+          event?.receipt?.kind !== 'STANDARD' || event.receipt.phase !== 'PREPARED' ||
+          event.receipt.commandHash !== parsed.commandHash || event.receipt.commandId !== parsed.commandId ||
+          event.operationIntentId !== root.activeOperationIntentId) return;
+        const intent = await db.main.getStore('operationIntents').get(root.activeOperationIntentId);
+        if (!intent) return;
+        const stepId = event.payload.action === 'RECOVERY_STEP_PREPARED' && event.payload.stepId;
+        const step = stepId ? intent.recoverySteps.find((item) => item.stepId === stepId && item.status === 'PREPARED') : undefined;
+        const plan = event.payload.action === 'INTENT_PREPARED' && intent.status === 'PREPARED' ? intent.plan : step?.plannedEffect;
+        return plan ? { intent, step, plan } : undefined;
+      });
     });
     if (!prepared) return result;
     const { intent, step, plan } = prepared;
@@ -82,7 +87,7 @@ export async function openGame(environment: Environment) {
   const db = await openStores(environment);
   const send = gameDispatcher(db);
   const backup = backupCoordinator(db);
-  const resumeAuto = (owner: Uuid) => backup.flushAuto(owner).then(
+  const resumeAuto = () => backup.flushAuto().then(
     (completed) => ({ completed }),
     (error: unknown) => ({ error: error instanceof Error && 'code' in error ? error.code : 'TRANSACTION_ABORTED' }),
   );
@@ -111,6 +116,7 @@ export async function openGame(environment: Environment) {
       return cancelBootstrap(db, binding, local.revision);
     },
     workspace: () => readWorkspace(db),
+    resumeAuto,
     setup: () => readSetup(db),
     addSetupPlayer: (expected: Setup, input: unknown) => addSetupPlayer(db, expected, input),
     saveSetupColors: (expected: Setup, input: unknown) => saveSetupColors(db, expected, input),
@@ -126,11 +132,11 @@ export async function openGame(environment: Environment) {
       readStatistics(db, filter, rank),
     activateImport: (command: unknown, options: TransitionOptions) => activateImported(db, command, options),
     importBackup: (command: unknown, options: ImportOptions, build: Root['activeBuild']) => importSnapshot(db, command, options, build),
-    recoveryControl: (command: unknown, owner: Uuid, expected: RootToken) =>
-      createInternalWriter(db, recoveryControlRules, { requireWebLocks: true, recoveryControl: true })({ command, owner, expected }),
+    recoveryControl: (command: unknown, expected: RootToken) =>
+      createInternalWriter(db, recoveryControlRules, { recoveryControl: true })({ command, expected }),
     reserveInstallation: (installationId: Uuid) => reserveInstallation(db, installationId),
     openingBalance: async (input: unknown, build: Root['activeBuild']) => {
-      const command = contractSchemas.CommandEnvelopeV1.parse(input);
+      const command = contractSchemas.CommandEnvelopeV2.parse(input);
       if (command.payload.type === 'OPENING_BALANCE' && !command.payload.openingMode) {
         const state = await inspect(db);
         requireState(state.binding?.kind === 'INITIALIZE' || state.stage === 'FINAL',
@@ -138,27 +144,18 @@ export async function openGame(environment: Environment) {
       }
       return openingBalance(db, command, build);
     },
-    lease: async (owner: Uuid, durationMs: number) => {
-      const { root } = await inspect(db);
-      requireState(root, 'AUTHORITY_DENIED', 'Opening must finish before taking the writer lease');
-      await takeLease(db, rootToken(root), owner, durationMs, root.authorityStatus === 'RECOVERY_PENDING');
-      await resumeAuto(owner);
-      const current = await readRoot(db);
-      requireState(current?.lease?.ownerId === owner, 'AUTHORITY_DENIED', 'Lease changed during backup recovery');
-      return rootToken(current);
-    },
-    dispatch: async (input: unknown, owner: Uuid, expected: RootToken) => {
-      const command = contractSchemas.CommandEnvelopeV1.parse(input);
+    dispatch: async (input: unknown, expected: RootToken) => {
+      const command = contractSchemas.CommandEnvelopeV2.parse(input);
       try {
-        const raw = await send(command, owner, expected);
+        const raw = await send(command, expected);
         const response = await commandResult(db, command, raw);
-        const backupResult = raw.status === 'COMMITTED' && !raw.instruction ? await resumeAuto(owner) : undefined;
+        const backupResult = raw.status === 'COMMITTED' && !raw.instruction ? await resumeAuto() : undefined;
         return { response, ...(raw.instruction && { instruction: raw.instruction }), ...(backupResult && { backup: backupResult }) };
       } catch (error) {
         return { response: await recoveryAfterWriteFailure(db, command, error) };
       }
     },
-    pendingRedemptionBackups: (owner: Uuid, expected: RootToken) => pendingRedemptionBackups(db, owner, expected),
+    pendingRedemptionBackups: (expected: RootToken) => pendingRedemptionBackups(db, expected),
     pendingRecovery: async () => {
       const { root } = await inspect(db);
       if (!root?.activeOperationIntentId) return null;

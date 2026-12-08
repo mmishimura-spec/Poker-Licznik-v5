@@ -1,6 +1,5 @@
 import type { AuditEvent, TableRecord, Uuid } from '../contracts';
 import type { Root, Stores } from '../storage/internal/schema';
-import { requireState } from '../storage/internal/schema';
 import { checkReceipt, same } from '../storage/internal/state';
 import { stageId } from './automatic';
 import type { BackupSource } from './automatic';
@@ -134,7 +133,6 @@ export async function cleanupLocal(db: Stores, dir: FileSystemDirectoryHandle, r
     const copy = candidate && await readBackup(candidate, db.environment, 'LOCAL').catch(() => undefined);
     if (candidate?.size !== file.size || copy?.checksum !== file.checksum ||
       copy.snapshot.backupId !== file.snapshot.backupId) continue;
-    requireState(root.lease && Date.parse(root.lease.expiresAt) > Date.now(), 'AUTHORITY_DENIED', 'Backup cleanup outlived its authority');
     try {
       await dir.removeEntry(file.name);
       removed.push(file.snapshot.backupId);

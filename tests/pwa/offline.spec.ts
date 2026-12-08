@@ -13,8 +13,7 @@ test('S29–S30: offline reload and guarded same-schema update preserve real loc
   await page.getByLabel('Rzeczywista gotówka (zł)').fill('0');
   await page.getByLabel(/Potwierdzam zgodność rzeczywistej gotówki/).check();
   await page.getByRole('button', { name: 'Zatwierdź bilans otwarcia' }).click();
-  await expect(page.getByRole('button', { name: 'Włącz zapis' })).toBeVisible();
-  await page.getByRole('button', { name: 'Włącz zapis' }).click();
+  await expect(page.getByRole('status')).toHaveText('Zapisano.');
   await registerPhysicalStock(page);
   await page.reload();
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
@@ -24,9 +23,7 @@ test('S29–S30: offline reload and guarded same-schema update preserve real loc
   await page.getByRole('button', { name: 'Kasetka' }).click();
   await expect(page.getByRole('row', { name: /Niebieski 600/ })).toBeVisible();
   await context.setOffline(false);
-  await page.clock.setFixedTime(new Date(Date.now() + 11 * 60 * 1000));
   await page.getByRole('button', { name: 'Rozgrywka' }).click();
-  await page.getByRole('button', { name: 'Włącz zapis' }).click();
   await page.getByRole('button', { name: 'Kontrola przed grą' }).click();
   await page.getByLabel('Policzona gotówka (zł)').fill('0');
   await page.getByRole('button', { name: 'Zapisz rzeczywiste liczenie' }).click();
@@ -41,6 +38,15 @@ test('S29–S30: offline reload and guarded same-schema update preserve real loc
     const activate = page.getByRole('button', { name: 'Aktywuj aktualizację' });
     await expect(activate).toBeVisible();
     await expect(activate).toBeDisabled();
+    const stale = await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.ready;
+      return new Promise<unknown>(resolve => {
+        const channel = new MessageChannel();
+        channel.port1.onmessage = event => { channel.port1.close(); resolve(event.data); };
+        (registration.waiting ?? registration.active)!.postMessage({ type: 'ACTIVATE_UPDATE', generation: null }, [channel.port2]);
+      });
+    });
+    expect(stale).toEqual({ ok: false });
 
     await page.getByRole('button', { name: 'Kasa', exact: true }).click();
     await page.getByRole('button', { name: 'Kontrola w trakcie sesji' }).click();
@@ -51,11 +57,13 @@ test('S29–S30: offline reload and guarded same-schema update preserve real loc
     await page.getByLabel('Powód anulowania').fill('Próba aktualizacji');
     await page.getByRole('button', { name: 'Sprawdź i przygotuj anulowanie' }).click();
     await expect(activate).toBeEnabled();
+    const reload = page.waitForEvent('framenavigated', frame => frame === page.mainFrame());
     await activate.click();
-    await expect(page.getByRole('button', { name: 'Włącz zapis' })).toBeVisible();
+    await reload;
+    await expect(page.getByRole('heading', { name: 'Nowa rozgrywka' })).toBeVisible();
     await page.getByRole('button', { name: 'Kasetka' }).click();
     await expect(page.getByRole('row', { name: /Niebieski 600/ })).toBeVisible();
-    const cache = await page.evaluate(async () => (await (await caches.open('poker-version-TEST')).match('/__poker_current_shell'))?.text());
+    const cache = await page.evaluate(async () => (await (await caches.open('poker-version-v2-TEST')).match('/__poker_current_shell'))?.text());
     expect(cache).toBe('poker-home-TEST-' + 'e'.repeat(64));
   } finally { await writeFile(path, original); }
 });

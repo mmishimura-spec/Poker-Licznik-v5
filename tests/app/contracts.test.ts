@@ -67,7 +67,14 @@ test('published inventories match independently parsed specification tables', ()
 
 for (const [name, schema] of Object.entries(recordSchemas)) {
   test(`record ${name} enforces shape and required fields`, () => {
-    acceptsStrictly(schema, fixture(samples.records, name));
+    const record = fixture(samples.records, name);
+    if (name === 'metadata') {
+      acceptsStrictly(contractSchemas.metadata, record);
+      rejects(schema, record);
+      const { lease, writerFencingToken, ...fields } = record;
+      void [lease, writerFencingToken];
+      acceptsStrictly(schema, { ...fields, schemaVersion: 2 });
+    } else acceptsStrictly(schema, record);
   });
 }
 

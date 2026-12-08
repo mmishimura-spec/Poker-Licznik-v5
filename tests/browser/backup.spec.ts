@@ -71,7 +71,7 @@ test('DEV-05A rejects tampered readback, insufficient space, stale and unauthori
     try { quota = await toCode(() => api.backup.generate(request)); }
     finally { navigator.storage.estimate = estimate; }
     const current = await window.dev05.request(request.backupId, 'EXTERNAL');
-    const unauthorized = await toCode(() => api.backup.generate({ ...current, owner: window.dev04.randomId() }));
+    const unauthorized = await toCode(() => api.backup.generate({ ...current, expected: { ...current.expected, installationId: window.dev04.randomId() } }));
     const stale = await toCode(() => api.backup.generate(request));
     await api.backup.generate(current);
     const external = await (await navigator.storage.getDirectory()).getFileHandle('changed.json', { create: true });
@@ -96,7 +96,7 @@ test('DEV-05A rejects tampered readback, insufficient space, stale and unauthori
     return { quota, unauthorized, stale, tampered, before, after, unstable };
   });
   expect(result).toMatchObject({
-    quota: 'STORAGE_QUOTA_EXCEEDED', unauthorized: 'AUTHORITY_DENIED', stale: 'REVISION_CONFLICT', tampered: 'BACKUP_CHECKSUM_MISMATCH',
+    quota: 'STORAGE_QUOTA_EXCEEDED', unauthorized: 'REVISION_CONFLICT', stale: 'REVISION_CONFLICT', tampered: 'BACKUP_CHECKSUM_MISMATCH',
     unstable: 'RECOVERY_REQUIRED',
   });
   expect(result.after.backupHistory).toMatchObject([{ status: 'FAILED', verifiedAt: null }]);
@@ -136,7 +136,9 @@ test('DEV-05A keeps the frozen file after an aborted A2 and verifies on restart 
     const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('poker-backups-TEST');
     const artifact = await dir.getFileHandle(request.backupId + '.json');
     const before = await (await artifact.getFile()).text();
-    await api.lease(request.owner, 300_000);
+
+    const newer = await window.dev05.request();
+    await api.backup.generate(newer);
     let stale;
     try { await api.backup.generate(request); }
     catch (error) { stale = (error as { code?: string }).code; }
@@ -155,5 +157,5 @@ test('DEV-05A keeps the frozen file after an aborted A2 and verifies on restart 
     recoveryRevision: request.expected.recoveryRevision } });
   expect(result.verify).toMatchObject({ status: 'COMMITTED' });
   expect(result.wrongEnvironment).toBe('VALIDATION_FAILED');
-  expect(result.after.backupHistory).toMatchObject([{ status: 'VERIFIED', exportedAt: null }]);
+  expect(result.after.backupHistory).toEqual(expect.arrayContaining([expect.objectContaining({ id: request.backupId, status: 'VERIFIED', exportedAt: null })]));
 });

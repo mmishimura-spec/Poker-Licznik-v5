@@ -26,7 +26,7 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
     const steps = [];
     async function run(source: File) {
       const current = await api.inspect();
-      return api.importBackup(command, { file: source, type: 'LOCAL', owner: dev.ids.owner, expected: await dev.currentToken(),
+      return api.importBackup(command, { file: source, type: 'LOCAL', expected: await dev.currentToken(),
         localRevision: current.local!.revision, protection: handle }, current.root!.activeBuild);
     }
     let rejected;
@@ -74,24 +74,24 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
     const dev = window.dev04;
     const api = await window.dev05.open();
     const current = await api.inspect();
-    const replay = await api.importBackup(command, { type: 'LOCAL', owner: dev.ids.owner, expected: await dev.currentToken(),
+    const replay = await api.importBackup(command, { type: 'LOCAL', expected: await dev.currentToken(),
       localRevision: current.local!.revision }, current.root!.activeBuild);
     const steps = ['LOCAL_COMMITTED', current.stage, replay];
     const after = await dev.image();
     let block;
     try { await dev.executePublic(await dev.prepare({ type: 'PLAYER_CREATE', playerId: dev.randomId(), displayName: 'Nowy gracz' })); }
     catch (error) { block = (error as { code?: string }).code; }
-    await api.lease(dev.ids.owner, 300_000);
+
     const send = async (payload: unknown) => {
       const prepared = await dev.prepare(payload);
-      return api.recoveryControl(prepared.command, dev.ids.owner, prepared.expected);
+      return api.recoveryControl(prepared.command, prepared.expected);
     };
     const cashReconciliationId = dev.randomId(), chipInventoryId = dev.randomId();
     const activation = { type: 'RESTORE_ACTIVATE', mode: 'STANDARD', restoreId: command.commandId,
       backupId, cashReconciliationId, chipInventoryId, confirmed: true };
     const early = await dev.prepare(activation);
     let premature;
-    try { await api.activateImport(early.command, { owner: dev.ids.owner, expected: early.expected,
+    try { await api.activateImport(early.command, { expected: early.expected,
       localRevision: (await api.inspect()).local!.revision }); }
     catch (error) { premature = (error as { code?: string }).code; }
     await send({ type: 'CASH_CONTROL_START', controlId: cashReconciliationId, sessionId: null, trigger: 'RESTORE' });
@@ -104,7 +104,7 @@ test('B06/B07 STANDARD replaces the image atomically, resumes and keeps financia
     const finalCommand = await dev.prepare(activation);
     const activationStages = [];
     for (let i = 0; i < 6; i++) activationStages.push(await api.activateImport(finalCommand.command, {
-      owner: dev.ids.owner, expected: await dev.currentToken(), localRevision: (await api.inspect()).local!.revision,
+      expected: await dev.currentToken(), localRevision: (await api.inspect()).local!.revision,
     }));
     const final = await dev.image();
     api.close();
@@ -153,7 +153,17 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
     const target = await folder.getFileHandle('external.json', { create: true });
     await api.backup.export(await window.dev05.request(draft.backupId, 'EXTERNAL'), target);
     await api.backup.verify(await window.dev05.request(draft.backupId, 'EXTERNAL'), target);
-    const externalText = await (await target.getFile()).text();
+    const exported = JSON.parse(await (await target.getFile()).text());
+    // The pre-V2 wire projection never included lease/fence. Preserve every historical row and receipt byte.
+    const legacy = JSON.parse(exported.payload);
+    legacy.schemaVersion = 1;
+    legacy.data.metadata[0].schemaVersion = 1;
+    legacy.data.metadata[0].activeBuild.minSchemaVersion = 1;
+    legacy.data.metadata[0].activeBuild.maxSchemaVersion = 1;
+    exported.payload = JSON.stringify(legacy);
+    exported.checksum = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(exported.payload))),
+      byte => byte.toString(16).padStart(2, '0')).join('');
+    const externalText = JSON.stringify(exported);
     const sourceImage = await dev.image();
     api.close();
     return { externalText, sourceImage, stats };
@@ -173,10 +183,13 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
         const file = new File([externalText], 'input.json');
         const type = 'EXTERNAL';
         const copy = await window.dev05.readBackup(file, 'TEST', type);
+        if (copy.snapshot.schemaVersion !== 1) throw new Error('Expected source snapshot V1');
+        const build = { ...copy.snapshot.data.metadata[0]!.activeBuild, buildId: '5'.repeat(64),
+          minSchemaVersion: 2, maxSchemaVersion: 2 };
         const payload = { backupId: copy.snapshot.backupId, checksum: copy.checksum, reason: 'Próba rzeczywista',
           ...(mode === 'STANDARD' ? { type: 'RESTORE', mode } :
             { type: 'EMERGENCY_TAKEOVER', sourceUnavailableConfirmed: true, noOtherActiveTargetConfirmed: true }) };
-        const command = await window.dev05.sign({ commandId: dev.randomId(), commandHash: '0'.repeat(64), contractVersion: 1,
+        const command = await window.dev05.sign({ commandId: dev.randomId(), commandHash: '0'.repeat(64), contractVersion: 2,
           idempotencyKey: dev.randomId(), expectedLocalRevision: 1, issuedAt: new Date().toISOString(),
           authority: { installationId, authorityStatus: 'UNASSIGNED', authorityEpoch: 0, databaseId: null, dataGenerationId: null,
             environment: 'TEST' },
@@ -185,13 +198,13 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
         for (let i = 0; i < 5; i++) {
           const state = await api.inspect();
           stages.push(await api.importBackup(command, { file, type, localRevision: state.local!.revision,
-            expected: state.root ? await dev.currentToken() : null }, copy.snapshot.data.metadata[0]!.activeBuild));
+            expected: state.root ? await dev.currentToken() : null }, build));
         }
         const imported = await dev.image();
-        await api.lease(dev.ids.owner, 300_000);
+
         const send = async (payload: unknown) => {
           const prepared = await dev.prepare(payload);
-          return api.recoveryControl(prepared.command, dev.ids.owner, prepared.expected);
+          return api.recoveryControl(prepared.command, prepared.expected);
         };
         const cashReconciliationId = dev.randomId(), chipInventoryId = dev.randomId();
         await send({ type: 'CASH_CONTROL_START', controlId: cashReconciliationId, sessionId: null, trigger: 'RESTORE' });
@@ -206,7 +219,7 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
         const activation = [];
         let deny;
         try {
-          for (let i = 0; i < 6; i++) activation.push(await api.activateImport(prepared.command, { owner: dev.ids.owner,
+          for (let i = 0; i < 6; i++) activation.push(await api.activateImport(prepared.command, {
             expected: await dev.currentToken(), localRevision: (await api.inspect()).local!.revision }));
         } catch (error) { deny = (error as { code?: string }).code; }
         const image = await dev.image();
@@ -216,7 +229,7 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
         return { deny, image, stages, imported, activation, beforeActivation, stats, reports };
       }, { mode, externalText: source.externalText });
       expect(result.stages).toEqual(sequence.slice(1));
-      expect(result.imported.metadata).toMatchObject([{ authorityStatus: 'RECOVERY_PENDING' }]);
+      expect(result.imported.metadata).toMatchObject([{ schemaVersion: 2, authorityStatus: 'RECOVERY_PENDING' }]);
       expect(result.image.metadata).toMatchObject([{ authorityStatus: mode === 'STANDARD' ? 'ACTIVE' : 'RECOVERY_PENDING' }]);
       expect(result.image.ledgerEntries).toEqual(source.sourceImage.ledgerEntries);
       expect(result.stats.dataGenerationId).not.toEqual(source.stats.dataGenerationId);
@@ -274,7 +287,7 @@ test('B07 older STANDARD keeps the newer protected branch and blocks unmatched o
     const { command } = await dev.prepare({ type: 'RESTORE', mode: 'STANDARD', backupId: snapshot.backupId, checksum, reason: 'Starsza kopia' });
     for (let i = 0; i < 5; i++) {
       const state = await api.inspect();
-      await api.importBackup(command, { file: input, type: 'LOCAL', owner: dev.ids.owner, expected: await dev.currentToken(),
+      await api.importBackup(command, { file: input, type: 'LOCAL', expected: await dev.currentToken(),
         protection, localRevision: state.local!.revision }, state.root!.activeBuild);
     }
     const restored = await dev.image();

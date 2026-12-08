@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { SolverController, acceptSolver } from '../analysis/solver-client';
 import type { SolverResult } from '../analysis/solver-client';
-import type { Uuid } from '../contracts';
 import { hashDomain } from '../game/context';
 import { Recovery } from './recovery';
 import { cents, count, gameDate, id, money } from './commands';
@@ -9,7 +8,7 @@ import type { Api, Workspace } from './commands';
 import { Counts, Field, Form, fromCounts, Tile } from './forms';
 import type { Command, Run } from './forms';
 
-export interface OperationProps { api: Api; owner: Uuid; work: Workspace; run: Run; exec: Command; disabled: boolean }
+export interface OperationProps { api: Api; work: Workspace; run: Run; exec: Command; disabled: boolean }
 function PlayerSelect({ work, roster = true }: { work: Workspace; roster?: boolean }) {
   const values = roster ? work.roster.filter(row => row.status === 'SELECTED').map(row => [row.playerId, row.playerNameSnapshot]) :
     work.players.filter(row => row.status === 'ACTIVE').map(row => [row.id, row.displayName]);
@@ -125,15 +124,21 @@ function Cancellation({ work, run, exec, disabled }: OperationProps) {
 }
 
 export function GamePanel(props: OperationProps) {
-  const { work, exec, disabled, run, api, owner } = props;
+  const { work, exec, disabled, run, api } = props;
   const [solver] = useState(() => new SolverController());
   const [preview, show] = useState<{ input: Awaited<ReturnType<Api['allocationInput']>>; result: SolverResult;
-    target: Parameters<Api['allocationInput']>[2] } | null>(null);
+    target: Parameters<Api['allocationInput']>[1] } | null>(null);
   const game = work.game, draft = work.draft;
   const selected = work.roster.filter(row => row.status === 'SELECTED');
-  async function solve(target: Parameters<Api['allocationInput']>[2]) {
+  const startPlan = draft?.payload.kind === 'PREPARATION' ? draft.payload.startExecutionPlan : null;
+  const hasFunding = (fundingId: string) => work.intents.some(intent =>
+    (intent.status === 'COMMITTED' || intent.status === 'RESOLVED_PARTIAL') &&
+    intent.terminalFundingEvents.some(event => event.fundingId === fundingId)) &&
+    !work.intents.some(intent => intent.fundingClosures.some(closure => closure.fundingId === fundingId));
+  const fundedStart = startPlan && startPlan.players.every(row => hasFunding(row.fundingId));
+  async function solve(target: Parameters<Api['allocationInput']>[1]) {
     show(null);
-    const input = await api.allocationInput(id(), owner, target);
+    const input = await api.allocationInput(id(), target);
     show({ input, target, result: await solver.solve(input) });
   }
   const actionsBlocked = disabled || Boolean(work.intent);
@@ -145,7 +150,7 @@ export function GamePanel(props: OperationProps) {
     <Form label="Akceptuj przydział" run={run} disabled={actionsBlocked} action={async d => {
       const { input, result, target } = preview;
       const allocation = await acceptSolver(input, result, String(d.get('reason') || '') || null,
-        () => api.allocationInput(input.requestId, owner, target));
+        () => api.allocationInput(input.requestId, target));
       if (target.mode === 'START') await exec({ type: 'ALLOCATION_ACCEPT', sessionId: game!.sessionId, allocation });
       else await exec({ type: 'REBUY', sessionId: game!.sessionId, participantId: target.participantId, source: target.source,
         requestedCents: target.targetCents, allocation });
@@ -186,7 +191,7 @@ export function GamePanel(props: OperationProps) {
         </Form><button onClick={() => solver.cancel()}>Anuluj obliczenia</button>
         <details><summary>Przydział ręczny dla zapisanych dopłat</summary>
           <Form label="Akceptuj ręczny przydział" run={run} disabled={actionsBlocked} action={async d => {
-            const input = await api.allocationInput(id(), owner, { mode: 'START' });
+            const input = await api.allocationInput(id(), { mode: 'START' });
             const allocation = input.players.map(player => {
               const chips = input.colors.map(color => ({ colorId: color.colorId, count: count(d.get(player.playerId + color.colorId)) }));
               const allocatedCents = chips.reduce((total, chip, i) => total + chip.count * input.colors[i]!.denominationCents, 0);
@@ -204,14 +209,13 @@ export function GamePanel(props: OperationProps) {
         </details></Tile>
       </> : <Tile title="Rozdaj przygotowane żetony">
         {draft.payload.startExecutionPlan.players.map(row => {
-          const funded = work.intents.some(intent => intent.payload.kind === 'BUY_IN' && intent.payload.fundingId === row.fundingId &&
-            (intent.status === 'COMMITTED' || intent.status === 'RESOLVED_PARTIAL'));
+          const funded = hasFunding(row.fundingId);
           return <div key={row.playerId} className="row"><span>{work.players.find(player => player.id === row.playerId)?.displayName}</span>
             <button disabled={actionsBlocked || funded} onClick={() => run(() => exec({ type: 'BUY_IN', sessionId: game.sessionId,
               participantId: row.participantId, allocation: draft.payload.startExecutionPlan!.allocation,
               cashOfferedCents: row.cashOfferedCents, targetCents: row.targetCents }))}>{funded ? 'Zaksięgowano' : 'Przygotuj wydanie'}</button></div>;
         })}
-        <button className="primary" disabled={actionsBlocked} onClick={() => run(() => exec({ type: 'SESSION_START', sessionId: game.sessionId }))}>Rozpocznij grę</button>
+        <button className="primary" disabled={actionsBlocked || !fundedStart} onClick={() => run(() => exec({ type: 'SESSION_START', sessionId: game.sessionId }))}>Rozpocznij grę</button>
       </Tile>}
     </div>}
     {game.status === 'IN_PROGRESS' && <div className="cards">

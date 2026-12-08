@@ -1,0 +1,15 @@
+# AS06 — zapis V2 i kontrolowane przejście TEST
+
+[Decyzje AS06-D01–07](../coordination/decisions/ARCH-SIMPLIFY-06.md) i [autoryzacja R2](https://github.com/mmishimura-spec/Poker-Licznik-v5/issues/20). G2 NOT EVALUATED. Dokument dotyczy gałęzi R2 do niezależnego odbioru.
+
+- Exclusive `<database>:writer` obejmuje utworzenie pary, mutacje MAIN/LOCAL, wykonawcze skutki plikowe oraz selektor PWA. Brak lub odmowa Web Locks zatrzymuje zapis. Odczyty istniejących danych mogą zachować fallback odczytu. Backup zachowuje kolejność `backup-auto → backup → writer` oraz oddzielne fazy z ponowną kwalifikacją. CLEANUP sprawdza aktualny kontekst i pliki pod lockiem aż do zakończenia usunięcia. Przekroczenie retencji pozostaje bezpieczniejsze od utraty kopii.
+- Polecenia V2 używają trwałego kontekstu instalacji, bazy, generacji i epoki. CAS ROOT porównuje B/R/T i wersję, a zapis kontroluje zgodność LOCAL oraz właściwe rewizje biznesowe. Receipt pozwala rozpoznać dokładne ponowienie pod aktualnym autorytetem. Nie zwraca nowej instrukcji. PREPARED, PHYSICAL_CONFIRMED, FINAL i recovery działają z niezmienioną semantyką. AUTO przeszukuje trwałe dowody przy bezpiecznym starcie i po istniejących triggerach.
+- Dexie baseline 2, fizyczne IndexedDB 20, ROOT `schemaVersion=2`, LOCAL `recordVersion=2`. Nazwy baz i origin bez zmiany. Zwykłe uruchomienie odmawia starej lub mieszanej parze. Stary klient nie może ponownie otworzyć starszej wersji pod tą samą nazwą. Brak automatycznej migracji finansowej.
+- JSON NONE + SHA-256 i konfiguracja PRE_OPENING V1 pozostają. Pełny obraz V1 jest sprawdzany w wersji źródła, a zgodny STANDARD RESTORE tworzy ROOT V2 z nową generacją. Zachowuje źródłowe hashe, trwałe receipt, niezależne kontrole fizyczne i blokadę EMERGENCY. Backup 2+1+1.
+- Aktualizacja zgodnych shelli V2 wymaga jawnego potwierdzenia, tego samego originu, identyfikacji źródłowego zasobu i celu, wersjonowanego selektora cache oraz zgodności ROOT/LOCAL i pre-opening pod lockiem. Stary komunikat, O4 z oczekującym LOCAL, stara rewizja albo nieprawidłowy layout blokują aktywację.
+
+## Odbiór fizyczny po osobnej zgodzie
+
+Po potwierdzeniu stabilnej V1 UNASSIGNED bez ROOT/bindingu lub finansów zweryfikuj istniejący eksport do Files. Porównaj trzy tożsamości graczy i pięć definicji, zachowaj plik poza pamięcią originu. Zamknij wszystkie V1 klienty i wycofaj powłokę V1 zgodnie z uzgodnioną procedurą. Nie kasuj IndexedDB ani danych. Uruchom V2 na tym samym originie i jawnie wybierz ten sam plik. MAIN przełącza fizyczną wersję atomowo, po czym LOCAL jest przełączany osobno. Po przerwaniu między krokami zwykły zapis pozostaje zablokowany. Powtórzenie jawnej procedury wymaga zgodności tej samej konfiguracji i finansowo pustej pary. Niezgodność oznacza odmowę i zachowanie danych.
+
+Na iPadzie zweryfikuj Web Locks online i offline w uruchomionej PWA. Współbieżne żądania exclusive muszą się uszeregować. Sprawdź zwolnienie po błędzie/przerwaniu i możliwość kolejnego zapisu po restarcie. Potwierdź zachowanie konfiguracji offline oraz C3 na dwóch osobno zatwierdzonych zgodnych buildach. Brak wykonania oznacz NOT RUN.

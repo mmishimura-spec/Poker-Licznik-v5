@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { openGame, RedemptionRequiresSettlement } from '../game';
+import { cutoverPreOpening } from '../storage/internal/cutover';
+import { StorageError } from '../storage/internal/schema';
 import type { Setup } from '../storage/internal/setup';
 import type { Environment } from '../storage/internal/schema';
-import { id, money, send } from './commands';
+import { money, send } from './commands';
 import type { Api, Workspace } from './commands';
-import { Tile } from './forms';
+import { Form, Tile } from './forms';
 import { Activate, BackupPanel, ContinueInstallation, Install, SetupColors, SetupPlayers } from './installation';
 import { CashControl, ChipControl, GamePanel, Recovery, StockChanges, Withdrawal } from './operations';
 import { ChipSettings, History, Players, Settings, Statistics } from './views';
@@ -42,7 +44,7 @@ function failureText(error: unknown) {
 const stages = { PREPARATION: 'Przygotowanie', IN_PROGRESS: 'Gra w toku', COUNTING: 'Podliczanie', COMPLETED: 'Rozliczona' };
 
 function workerMessage(worker: ServiceWorker, message: object) {
-  return new Promise<{ pending?: boolean; ok?: boolean }>((resolve, reject) => {
+  return new Promise<{ pending?: boolean; ok?: boolean; protocol?: number; selected?: string | null; target?: string }>((resolve, reject) => {
     const channel = new MessageChannel();
     const timeout = setTimeout(() => { channel.port1.close(); reject(new Error('Brak odpowiedzi Workera.')); }, 20000);
     channel.port1.onmessage = event => {
@@ -57,6 +59,7 @@ export function Home({ environment }: { environment: Environment }) {
   const [work, setWork] = useState<Workspace | null>(null);
   const [setup, setSetup] = useState<Setup | null>(null);
   const [opening, setOpening] = useState(true);
+  const [cutover, setCutover] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [interrupted, setInterrupted] = useState(false);
   const [section, setSection] = useState<Section>('Rozgrywka');
@@ -64,7 +67,6 @@ export function Home({ environment }: { environment: Environment }) {
   const [notice, setNotice] = useState<string>();
   const [failure, setFailure] = useState<string>();
   const [online, setOnline] = useState(navigator.onLine);
-  const [owner] = useState(id);
   const [light, setLight] = useState(() => localStorage.getItem('poker-theme-' + environment) === 'light');
   const [registration, setRegistration] = useState<ServiceWorkerRegistration>();
   const [waiting, setWaiting] = useState<ServiceWorker>();
@@ -80,7 +82,10 @@ export function Home({ environment }: { environment: Environment }) {
       opened.current = current;
       setApi(current);
       const state = await current.inspect();
-      if (state.stage === 'FINAL' || state.stage === 'CONSISTENT') setWork(await current.workspace());
+      if (state.stage === 'FINAL' || state.stage === 'CONSISTENT') {
+        if (state.root?.authorityStatus === 'ACTIVE' && navigator.locks) await current.resumeAuto();
+        if (alive) setWork(await current.workspace());
+      }
       else if (state.stage === 'UNASSIGNED' || state.stage === 'ABSENT') setSetup(await current.setup());
       else {
         setUnavailable(true);
@@ -88,7 +93,10 @@ export function Home({ environment }: { environment: Environment }) {
         setFailure('Wykryto przerwane przejście instalacji. Dane zabezpieczono przed zapisem.');
         if (state.root) setWork(await current.workspace());
       }
-    }).catch(error => { if (alive) { setUnavailable(true); setFailure(failureText(error)); } }).finally(() => { if (alive) setOpening(false); });
+    }).catch(error => { if (alive) { setUnavailable(true); setFailure(failureText(error));
+      setCutover(environment === 'TEST' && error instanceof StorageError &&
+        ['DATA_INVALID', 'UNKNOWN_CONTRACT_VERSION'].includes(error.code));
+    } }).finally(() => { if (alive) setOpening(false); });
     return () => { alive = false; opened.current?.close(); opened.current = null; };
   }, [environment]);
 
@@ -140,8 +148,7 @@ export function Home({ environment }: { environment: Environment }) {
     });
     return () => { alive = false; };
   }, []);
-  const hasLease = work?.root.lease?.ownerId === owner;
-  const disabled = busy || !hasLease || unavailable;
+  const disabled = busy || !navigator.locks || unavailable;
   const recovering = work?.root.authorityStatus === 'RECOVERY_PENDING';
 
   function run(action: () => Promise<unknown>) {
@@ -174,19 +181,18 @@ export function Home({ environment }: { environment: Environment }) {
   async function exec(payload: unknown) {
     const current = transaction.current;
     if (!api || !current) throw new Error('Dane instalacji są niedostępne.');
-    const answer = await send(api, owner, current, payload);
+    const answer = await send(api, current, payload);
     transaction.current = await api.workspace();
     return answer;
   }
-  const context = api && work ? { api, work, owner, run, exec, disabled } : null;
+  const context = api && work ? { api, work, run, exec, disabled } : null;
   const switchTheme = () => {
     localStorage.setItem('poker-theme-' + environment, light ? 'dark' : 'light');
     setLight(!light);
   };
-  const lease = () => run(async () => { if (api) await api.lease(owner, 10 * 60 * 1000); });
   const activationSafe = !busy && !unavailable && !interrupted && !work?.game && !work?.draft && !work?.intent && !work?.root.transition && !work?.root.appProcess &&
     !work?.root.pendingMigrationId && !work?.root.safetyGates.locks.length && !work?.root.safetyGates.cashCheckRequired &&
-    !work?.root.safetyGates.chipInventoryRequired && (!work || work.root.authorityStatus === 'ACTIVE' && hasLease);
+    !work?.root.safetyGates.chipInventoryRequired && (!work || work.root.authorityStatus === 'ACTIVE');
   async function update() {
     if (!waiting || !activationSafe || !api) return;
     const state = await api.inspect();
@@ -194,14 +200,16 @@ export function Home({ environment }: { environment: Environment }) {
     if (state.binding) throw new Error('Aktualizacja poczeka na dokończenie przejścia.');
     if (root && (state.stage !== 'FINAL' || root.activeGameId || root.activeDraftId || root.activeOperationIntentId ||
       root.appProcess || root.pendingMigrationId || root.safetyGates.locks.length || root.safetyGates.cashCheckRequired ||
-      root.safetyGates.chipInventoryRequired || root.lease?.ownerId !== owner)) throw new Error('Aktualizacja poczeka na stabilny stan.');
+      root.safetyGates.chipInventoryRequired)) throw new Error('Aktualizacja poczeka na stabilny stan.');
     const activated = new Promise<void>(resolve => {
       if (waiting.state === 'activated') resolve();
       else waiting.addEventListener('statechange', () => { if (waiting.state === 'activated') resolve(); });
     });
-    const answer = await workerMessage(waiting, { type: 'ACTIVATE_UPDATE', owner, generation: root?.dataGenerationId,
-      revision: root?.businessRevision, recoveryRevision: root?.recoveryRevision, authorityEpoch: root?.authorityEpoch,
-      fencingToken: root?.writerFencingToken });
+    const info = await workerMessage(waiting, { type: 'GET_UPDATE_STATE' });
+    if (info.protocol !== 2 || !info.target) throw new Error('Niezgodny protokół aktualizacji.');
+    const answer = await workerMessage(waiting, { type: 'ACTIVATE_UPDATE', protocol: 2,
+      source: info.selected ?? null, target: info.target, shellAsset: new URL(import.meta.url).pathname, root: root ?? null, local: state.local ?? null,
+      setup: root ? null : await api.setup() });
     if (!answer.ok) throw new Error('Nie udało się aktywować aktualizacji w obecnym stanie.');
     await activated;
     location.reload();
@@ -225,10 +233,25 @@ export function Home({ environment }: { environment: Environment }) {
         {!busy && notice && <p className="banner" role="status">{notice}</p>}
         {waiting && <div className="banner row"><span>{activationSafe ? 'Aktualizacja dostępna' : 'Aktualizacja poczeka na stabilny stan'}</span>
           <button disabled={!activationSafe} onClick={() => run(update)}>Aktywuj aktualizację</button></div>}
-        {work && !hasLease && <div className="banner row"><span>Tryb odczytu. Przejmij zapis na tej karcie.</span>
-          <button disabled={busy || unavailable} onClick={lease}>Włącz zapis</button></div>}
+
         {work?.root.safetyGates.locks.map(lock => <p className="banner danger" key={lock.lock} role="alert">{lock.reason}</p>)}
       </div>
+      {cutover && <Tile title="Kontrolowane przejście TEST do V2">
+        <p>Wybierz zweryfikowaną kopię konfiguracji sprzed bilansu. Zamknij wszystkie pozostałe karty i stare instalacje.</p>
+        <Form disabled={busy} label="Odtwórz konfigurację i odetnij V1" action={async data => {
+          const file = data.get('file');
+          if (!(file instanceof File) || !file.size) throw new Error('Wybierz kopię konfiguracji.');
+          await cutoverPreOpening(file);
+          location.reload();
+        }} run={action => {
+          if (busy) return;
+          setBusy(true);
+          void action().catch(error => setFailure(failureText(error))).finally(() => setBusy(false));
+        }}>
+          <label>Kopia konfiguracji V1<input name="file" type="file" accept=".json" required /></label>
+          <label><input type="checkbox" required /> Potwierdzam kopię i kontrolowane odcięcie V1.</label>
+        </Form>
+      </Tile>}
       {!opening && api && setup && !unavailable && <>
         {section === 'Rozgrywka' && <Tile title="Rozgrywka zablokowana"><p>Zatwierdź bilans otwarcia w sekcji Kasa.</p></Tile>}
         {section === 'Kasa' && <Install api={api} setup={setup} environment={environment} run={run} disabled={busy} />}
@@ -238,10 +261,12 @@ export function Home({ environment }: { environment: Environment }) {
         {section === 'Gracze' && <SetupPlayers api={api} setup={setup} run={run} disabled={busy} />}
         {section === 'Ustawienia' && <div className="cards">
           <SetupColors key={setup.chipSet?.id ?? 'empty'} api={api} setup={setup} run={run} disabled={busy} />
-          <BackupPanel api={api} work={null} setup={setup} environment={environment} owner={owner} run={run} disabled={busy} />
+          {registration && <Tile title="Aktualizacje"><button disabled={busy || !online}
+            onClick={() => run(() => registration.update())}>Sprawdź aktualizację</button></Tile>}
+          <BackupPanel api={api} work={null} setup={setup} environment={environment} run={run} disabled={busy} />
         </div>}
       </>}
-      {interrupted && api && <ContinueInstallation api={api} environment={environment} owner={owner} run={run} disabled={busy} />}
+      {interrupted && api && <ContinueInstallation api={api} environment={environment} run={run} disabled={busy} />}
       {context && !interrupted && <>
           {recovering && section === 'Rozgrywka' && <Activate {...context} />}
           {recovering && section === 'Kasa' && <CashControl {...context} />}

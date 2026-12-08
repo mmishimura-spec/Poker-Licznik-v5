@@ -1,5 +1,7 @@
 # AGENTS.md — obowiązujące instrukcje Codex
 
+**AS06-R2.** Właściciel autoryzował implementację AS06-D01–07 w Issue #20. D03 C i D06 C wymagają rzeczywistych Web Locks bez fallbacku zapisu. D07 B dopuszcza wyłącznie jawne przejście pustego finansowo TEST z kopią konfiguracji. [Kontrakt V2](docs/as06-writer-v2.md).
+
 **AS06-D03 C / D06 C / D07 B (APPROVED 2026-12-08).** W docelowym kontrakcie wszystkie zapisy i konfliktujące skutki plikowe/cache wymagają wspólnego rzeczywistego Web Lock; brak API = odmowa, bez fallbacku. Zastępuje fallback DEC-162/496/529 tylko w tym zakresie (obowiązkowa wyłączność ROOT/LOCAL pozostaje). Jednorazowy TEST V1→V2 przez zweryfikowany eksport, kontrolowane odcięcie V1, czystą instalację i restore; bez mostu i bez automatycznego kasowania. Warunki odbioru i ograniczenia: [GAP-CLOSE](coordination/reports/chatgpt/ARCH-SIMPLIFY-06-GAP-CLOSE.md). Aktualny kod V1 i historyczne dowody bez zmian; R2 nieautoryzowany, fizyczny iPad NOT RUN.
 
 [DEC-595](docs/93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.

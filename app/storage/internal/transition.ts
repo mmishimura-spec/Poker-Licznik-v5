@@ -99,7 +99,7 @@ export function inspect(db: Stores) {
 
 function unassigned(installationId: Uuid, environment: Context['environment']): Installation {
   return {
-    recordVersion: 1, revision: 1,
+    recordVersion: 2, revision: 1,
     context: {
       authorityStatus: 'UNASSIGNED', authorityEpoch: 0, installationId, environment,
       databaseId: null, dataGenerationId: null, recoveryAuthorityBinding: null,
@@ -111,7 +111,7 @@ function unassigned(installationId: Uuid, environment: Context['environment']): 
 async function replaceLocal(db: Stores, before: Installation | undefined, after: Installation) {
   await db.local.transaction('rw', db.local.installation, async () => {
     requireState(same(await readLocal(db), before), 'REVISION_CONFLICT', 'LOCAL compare-and-swap');
-    await db.local.installation.put(contractSchemas.InstallationAuthorityRecordV1.parse(after), localKey);
+    await db.local.installation.put(contractSchemas.InstallationAuthorityRecordV2.parse(after), localKey);
   });
 }
 
@@ -210,7 +210,7 @@ function checkStageEvent(event: AuditEvent, root: Root, binding: Binding, main?:
 export async function advanceTransition(db: Stores, source: Binding, envelope: unknown, expectedRoot: RootToken | null,
   expectedLocalRevision: number, adapter: TransitionAdapter, now = Date.now()) {
   const binding = contractSchemas.TransitionBinding.parse(source);
-  const request = contractSchemas.CommandEnvelopeV1.safeParse(envelope);
+  const request = contractSchemas.CommandEnvelopeV2.safeParse(envelope);
   requireState(request.success, 'VALIDATION_FAILED', 'Invalid transition command');
   const command = request.data;
   const authority = command.authority;
@@ -256,7 +256,7 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
         requireState(!prior && !await transitionReceipt(db, binding, 'MAIN_COMMITTED'),
           'IDEMPOTENCY_CONFLICT', 'Transition request already recorded');
         if (current.root) {
-          requireState('fencingToken' in authority && authority.fencingToken === current.root.writerFencingToken &&
+          requireState(!('expectedLocalRevision' in command) &&
             command.revisions.expectedBusinessRevision === current.root.businessRevision,
           'REVISION_CONFLICT', 'Stale initial transition command');
           requireState(!current.root.activeOperationIntentId && !current.root.pendingMigrationId && !current.root.appProcess,
@@ -264,8 +264,6 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
           const next = advance(current.root, 'R', now);
           await db.main.getStore('metadata').put(parseRecord('metadata', {
             ...next,
-            lease: null,
-            writerFencingToken: nextRevision(next.writerFencingToken),
             transition: { phase: 'PREPARED', binding },
           }));
           return { ...current, stage: 'ROOT_PREPARED' as const, local: undefined };
@@ -274,7 +272,7 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
 
       if (current.stage === 'LOCAL_PREPARED') {
         const { root, event, openingRows, replacement } = adapter.main(current.root, binding);
-        const installed = parseRecord('metadata', { ...root, lease: null, transition: { phase: 'MAIN_COMMITTED', binding } });
+        const installed = parseRecord('metadata', { ...root, transition: { phase: 'MAIN_COMMITTED', binding } });
         const sameGeneration = current.root?.dataGenerationId === installed.dataGenerationId;
         requireState(same(authorityOf(installed), binding.to) &&
           ((binding.kind !== 'RESTORE' && binding.kind !== 'EMERGENCY') ||
@@ -286,8 +284,7 @@ export async function advanceTransition(db: Stores, source: Binding, envelope: u
             (installed.technicalRevision === nextRevision(current.root.technicalRevision) &&
               installed.recoveryRevision === nextRevision(current.root.recoveryRevision) &&
               installed.businessRevision >= current.root.businessRevision &&
-              installed.businessRevision - current.root.businessRevision <= 1 &&
-              installed.writerFencingToken === current.root.writerFencingToken) : installed.writerFencingToken === 0),
+              installed.businessRevision - current.root.businessRevision <= 1) : true),
         'VALIDATION_FAILED', 'Invalid MAIN committed revision or authority');
         const audit = parseRecord('auditEvents', event);
         checkStageEvent(audit, installed, binding);

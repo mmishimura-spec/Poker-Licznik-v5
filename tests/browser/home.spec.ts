@@ -47,8 +47,7 @@ test('Tablet: actual opening, guarded preparation, Worker allocation and durable
   await page.evaluate(() => sessionStorage.clear());
   await page.reload();
   await page.getByRole('button', { name: 'Wznów zapisane polecenie' }).tap();
-  await expect(page.getByRole('button', { name: 'Włącz zapis' })).toBeVisible();
-  await page.getByRole('button', { name: 'Włącz zapis' }).tap();
+  await expect(page.getByRole('status')).toHaveText('Zapisano.');
   await goTo(page, 'Historia');
   await expect(page.getByText('Gra 1 · 2025-01-19 · Historyczna')).toBeVisible();
   await page.getByText('Gra 1 · 2025-01-19 · Historyczna').click();
@@ -70,7 +69,7 @@ test('Tablet: actual opening, guarded preparation, Worker allocation and durable
     await target.getByLabel('Przyczyna odtworzenia').fill('Sprawdzenie odtworzenia bilansu');
     await target.getByLabel(/Potwierdzam pochodzenie kopii/).check();
     await target.getByRole('button', { name: 'Sprawdź i odtwórz wskazany plik' }).click();
-    await expect(target.getByRole('button', { name: 'Włącz zapis' })).toBeVisible();
+    await expect(target.getByText('Zapisano.', { exact: true })).toBeVisible();
     await goTo(target, 'Historia');
     await expect(target.getByText('Gra 1 · 2025-01-19 · Historyczna')).toBeVisible();
   } finally { await restored.close(); }
@@ -147,7 +146,6 @@ test('DEC-594: a configuration backup restores only setup to a fresh installatio
     await goTo(restored, 'Kasa');
     await expect(restored.getByText('Wyliczona gotówka: 0,00 zł.')).toBeVisible();
     await expect(restored.getByLabel(/Policzona liczba żetonów/)).toHaveCount(0);
-    await expect(restored.getByRole('button', { name: 'Włącz zapis' })).toHaveCount(0);
   } finally {
     await target.close();
   }
