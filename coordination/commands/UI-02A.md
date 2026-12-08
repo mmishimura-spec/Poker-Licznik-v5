@@ -1,4 +1,6 @@
 # UI-02A — Stabilność techniczna (UI2-01–03)
+
+**HOLD / HISTORICAL COMMAND:** AS06-D01–05 zastępują zakres lease. Nie wykonywać tego polecenia, nie scalać PR #25. Nowe polecenie dopiero po domknięciu R1 i osobnej zgodzie. UI2-02/03 zachowane do R3.
 Autor ChatGPT, wykonawca Claude Code, Issue #20, zależność #13. Baza a6930fda5d828adeefcc5ca1def23cea5a5574d9; sprawdź aktualny HEAD. PREPARED: nie rozpoczynaj bez osobnej autoryzacji właściciela i publikacji polecenia na main.
 ## Normy
 Przeczytaj AGENTS.md, README, docs/36-home-consolidation.md, coordination/AI-WORKFLOW.md, coordination/handover/UI-01-plan.md (§5–9), coordination/acceptance/UI-02.md, coordination/decisions/UI-02-GAP.md (APPROVED), docs/VERCEL-TEST.md i raporty C2/C3. Aktualne decyzje mają pierwszeństwo nad historycznym planem UI-01. Zachowaj DEC-065, DEC-578/579, DEC-584/589/591–593, backup 2+1+1, pełne recovery i wszystkie bramy.
