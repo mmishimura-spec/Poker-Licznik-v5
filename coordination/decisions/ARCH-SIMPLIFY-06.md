@@ -1,5 +1,5 @@
 # ARCH-SIMPLIFY-06 — Writer Authority Simplification
-2026-12-08. Model jednej instancji i kierunek eliminacji lease APPROVED przez właściciela. AS06-D01 B, D02 C, D03 B, D04 B, D05 B APPROVED przez właściciela 2026-12-08. D02 pozostaje warunkowa: brak dowodu równoważności = STOP. R1 PARTIAL; R2 nieautoryzowany. Analiza statyczna main 36603dfaf01373ee07b3701906f5a9b9c82c4197; PR #25 HEAD 7a2d7367677eb6551e853426a53cf1f608ddca50 HOLD. Bez implementacji.
+2026-12-08. Model jednej instancji i kierunek eliminacji lease APPROVED przez właściciela. AS06-D01 B, D02 C, D03 C (B superseded), D04 B, D05 B, D06 C, D07 B APPROVED przez właściciela 2026-12-08. D02 pozostaje warunkowa: brak dowodu równoważności = STOP. R1: rozwiązania GAP zatwierdzone, walidacja warunków OPEN; R2 nieautoryzowany. Analiza statyczna main 36603dfaf01373ee07b3701906f5a9b9c82c4197; PR #25 HEAD 7a2d7367677eb6551e853426a53cf1f608ddca50 HOLD. Bez implementacji.
 ## Ustalenia
 Jedna osoba, jedno urządzenie, jedna instancja; brak transferu, restore pozostaje. Usunąć czasowe prawo zapisu, nie autoryzację trwałego kontekstu. Zachować integralność finansową, PREPARED/PHYSICAL_CONFIRMED/FINAL, receipt, CAS, idempotencję, Web Locks, ROOT/LOCAL, generację, epokę, rewizje, backup 2+1+1, wszystkie fizyczne kontrole i recovery. Nie ponawiać fizycznej czynności automatycznie.
 ## Mapa zależności (wstępna, nie wyczerpująca)
@@ -13,9 +13,11 @@ Jedna osoba, jedno urządzenie, jedna instancja; brak transferu, restore pozosta
 ## Zatwierdzone decyzje (alternatywy historyczne)
 AS06-D01 B: całkowite usunięcie lease, expiry, renew, takeover i właściciela writera. A: pozostawienie.
 AS06-D02 C: usunąć fence po wykazaniu równoważności kontroli kontekstu, CAS, locków, rewizji, trwałych etapów oraz receipt. Jeśli brak dowodu, STOP; alternatywy A: zachować, B: ograniczyć do przejść.
-AS06-D03 B: zachować Web Locks i transakcyjny fallback zwykłych zapisów; obowiązkowy rzeczywisty lock dla ROOT/LOCAL. A: usunąć; C: wymagać dla każdego zapisu.
+AS06-D03 C (zmiana B na C przez właściciela): rzeczywisty Web Lock obowiązkowy dla każdego zapisu i konfliktujących skutków technicznych; brak API = odmowa, bez fallbacku. B historyczne.
 AS06-D04 B: czysty model bez migracji syntetycznych finansowych baz, potwierdzić brak rzeczywistych danych; zachować 3 graczy/5 definicji przez kompatybilny PRE_OPENING lub jawny zweryfikowany restore, bez cichego resetu. Sprawdzić kompatybilność pełnych kopii i wersjonowanie, brak dowodu => STOP. A: migracja; C: pola nieaktywne dla kompatybilności.
 AS06-D05 B: nowy PR z main, przenieść potrzebne poprawki CORRECTION_CANCEL i check update z #25, bez odnowień. A: merge #25; C: odrzucić całość. #25 nie scalać.
+AS06-D06 C APPROVED: rozwiązać GAP-AS06-01 wspólnym Web Lock dla wszystkich zapisów i konfliktujących skutków plikowych/cache; bez nowych trwałych blokad cleanup. Warunek: zgodność fizycznego iPada online/offline i kompletność ścieżek.
+AS06-D07 B APPROVED: jednorazowa czysta instalacja TEST i jawny zweryfikowany restore PRE_OPENING V1, bez mostu automatycznej migracji i bez kasowania przed weryfikacją. Zachować ścisłe odcięcie V1 oraz odczyt pełnych kopii V1. Szczegóły i warunki: [GAP-CLOSE](../reports/chatgpt/ARCH-SIMPLIFY-06-GAP-CLOSE.md).
 ## Proponowana realizacja po osobnych zgodach
 R1: pełna mapa aktywnych kontraktów, source/generated, projekcji, proof i testów; wykazać zastąpienie fence na każdej granicy (w szczególności delayed command, receipt retry, stale worker, restore, backup cleanup). Zdefiniować wersję i zgodność backup/PWA, zaktualizować normy i kryteria A. Bez kodu.
 R2: wspólna zmiana kontraktów i kodu authority/backup/restore/SW oraz testy ryzyka, bez zmiany finansów. R3: odtworzyć UI-02A bez lease, przenieść poprawki #25, niezależny review Codex i ukierunkowane testy; osobna publikacja TEST i C3. Każdy etap osobny odbiór, bez automatycznego startu. G2 NOT EVALUATED, GAP-012 OPEN, PROD nieautoryzowany.

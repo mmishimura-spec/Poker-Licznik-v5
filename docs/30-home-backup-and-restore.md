@@ -1,5 +1,7 @@
 # 30 — Home Edition: kopia operacyjna i import
 
+**AS06-D03 C / D06 C / D07 B (APPROVED 2026-12-08).** W docelowym kontrakcie wszystkie zapisy i konfliktujące skutki plikowe/cache wymagają wspólnego rzeczywistego Web Lock; brak API = odmowa, bez fallbacku. Zastępuje fallback DEC-162/496/529 tylko w tym zakresie (obowiązkowa wyłączność ROOT/LOCAL pozostaje). Jednorazowy TEST V1→V2 przez zweryfikowany eksport, kontrolowane odcięcie V1, czystą instalację i restore; bez mostu i bez automatycznego kasowania. Warunki odbioru i ograniczenia: [GAP-CLOSE](../coordination/reports/chatgpt/ARCH-SIMPLIFY-06-GAP-CLOSE.md). Aktualny kod V1 i historyczne dowody bez zmian; R2 nieautoryzowany, fizyczny iPad NOT RUN.
+
 **AS06-D01–05.** Retencja 2+1+1 i walidacja źródeł V1 pozostają wymagane. Wycofanie dotychczasowej autoryzacji backupu, cleanup lub restore zależy od odbioru następcy i ścieżki wersjonowania. [Macierz R1-CLOSE](../coordination/handover/ARCH-SIMPLIFY-06-R1-CLOSE.md)
 
 [DEC-595](93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.

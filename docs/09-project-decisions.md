@@ -1,5 +1,7 @@
 # Rejestr decyzji
 
+**AS06-D03 C / D06 C / D07 B (APPROVED 2026-12-08).** W docelowym kontrakcie wszystkie zapisy i konfliktujące skutki plikowe/cache wymagają wspólnego rzeczywistego Web Lock; brak API = odmowa, bez fallbacku. Zastępuje fallback DEC-162/496/529 tylko w tym zakresie (obowiązkowa wyłączność ROOT/LOCAL pozostaje). Jednorazowy TEST V1→V2 przez zweryfikowany eksport, kontrolowane odcięcie V1, czystą instalację i restore; bez mostu i bez automatycznego kasowania. Warunki odbioru i ograniczenia: [GAP-CLOSE](../coordination/reports/chatgpt/ARCH-SIMPLIFY-06-GAP-CLOSE.md). Aktualny kod V1 i historyczne dowody bez zmian; R2 nieautoryzowany, fizyczny iPad NOT RUN.
+
 **AS06-D01–05, zakres autoryzacji technicznej.** D01 zastępuje kierunek DEC-065; wycofanie zabezpieczeń z DEC-162 i DEC-496 pozostaje warunkowe zgodnie z D02. DEC-529 i powiązane receipt DEC-536 pozostają wymagane. W DEC-579/580/582 zmiana może dotyczyć wyłącznie technicznej autoryzacji writera. Zabezpieczenia wykonawcze obowiązują do odbioru następcy. [Macierz i otwarte GAP](../coordination/handover/ARCH-SIMPLIFY-06-R1-CLOSE.md)
 - DEC-001: limit startowy konfigurowalny 10 zł.
 - DEC-002: dokupienia oddzielne.
