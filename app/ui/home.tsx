@@ -8,6 +8,8 @@ import { money, send } from './commands';
 import type { Api, Workspace } from './commands';
 import { lockRefusal, locksAvailable, sameView, UiRefusal } from './context';
 import { LockDiagnostic } from './diagnostics';
+import { BuildTile } from './about';
+import { releaseLabel, shortCommit } from '../build-info';
 import { Form, Tile } from './forms';
 import { Activate, BackupPanel, ContinueInstallation, Install, SetupColors, SetupPlayers } from './installation';
 import { CashControl, ChipControl, GamePanel, Recovery, StockChanges, Withdrawal } from './operations';
@@ -276,6 +278,7 @@ export function Home({ environment }: { environment: Environment }) {
     <p>Sprawdzenie pobiera nową wersję w tle. Aktywacja jest możliwa wyłącznie w stabilnym stanie.</p>
     <button disabled={busy || !online} onClick={() => run(() => registration.update(), 'Sprawdzono dostępność aktualizacji.')}>Sprawdź aktualizację</button></Tile>;
   const diagnostic = import.meta.env.MODE === 'test' && section === 'Ustawienia' && !opening && <LockDiagnostic />;
+  const about = section === 'Ustawienia' && !opening && !interrupted && <BuildTile />;
   async function update() {
     if (!waiting || !activationSafe || !api || !registration ||
       waiting !== registration.waiting && waiting !== registration.active) throw new UiRefusal('VIEW_STALE');
@@ -310,7 +313,8 @@ export function Home({ environment }: { environment: Environment }) {
   return <div className={'shell' + (light ? ' light' : '')}>
     <a className="skip" href="#content">Przejdź do treści</a>
     <aside className="rail">
-      <div className="brand"><div className="mark">♦</div><div><strong>Poker Licznik</strong><small>Home Edition</small></div></div>
+      <div className="brand"><div className="mark">♦</div><div><strong>Poker Licznik</strong><small className="version" data-testid="version">{releaseLabel()}</small>
+        <small>{shortCommit() ?? 'commit nieznany'}</small></div></div>
       <nav aria-label="Nawigacja główna">{sections.map((name, i) => <button key={name} aria-label={name}
         aria-describedby={name === 'Uzgodnienia' && items.length ? 'reconcile-count' : undefined}
         disabled={interrupted && name !== 'Uzgodnienia'} aria-current={shownSection === name ? 'page' : undefined} onClick={() => setSection(name)}><Icon kind={glyphs[i]!} /><span>{name}</span>
@@ -320,7 +324,7 @@ export function Home({ environment }: { environment: Environment }) {
         <span>v5 · {environment}</span></div>
     </aside>
     <main id="content">
-      <header className="top"><div><div className="section-label"><span className="dot" />{work?.game ? stages[work.game.status] : work ? 'Gotowość' : 'Instalacja'}</div>
+      <header className="top"><p className="mobile-brand"><strong>Poker Licznik</strong> <small data-testid="mobile-version">{releaseLabel()}</small></p><div><div className="section-label"><span className="dot" />{work?.game ? stages[work.game.status] : work ? 'Gotowość' : 'Instalacja'}</div>
         <h1>{shownSection}</h1></div><div className="badges"><span className="badge">{environment}</span><span className="badge">{online ? 'Online' : 'Offline'}</span></div></header>
       <div className="announcements">
         {opening && <p role="status">Otwieranie lokalnej bazy…</p>}
@@ -392,6 +396,7 @@ export function Home({ environment }: { environment: Environment }) {
             {updateTile}
           </div>}
       </>}
+      {about}
       {diagnostic}
     </main>
   </div>;

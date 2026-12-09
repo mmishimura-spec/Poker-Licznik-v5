@@ -1,3 +1,4 @@
+import { contractVersion } from '../build-info';
 import { contractSchemas } from '../contracts';
 import type { Uuid } from '../contracts';
 import { signGameCommand } from '../game';
@@ -26,7 +27,7 @@ export function gameDate() {
   return parts.format(new Date());
 }
 
-const commandBase = (commandId: Uuid) => ({ commandId, commandHash: '0'.repeat(64), contractVersion: 2,
+const commandBase = (commandId: Uuid) => ({ commandId, commandHash: '0'.repeat(64), contractVersion,
   idempotencyKey: commandId, issuedAt: new Date().toISOString() });
 export async function prepare(work: Workspace, payload: unknown) {
   const expected = rootToken(work.root);

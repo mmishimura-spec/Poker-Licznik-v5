@@ -7,6 +7,7 @@ import type { FreshPreparation } from './recovery';
 import { cents, count, gameDate, id, money } from './commands';
 import type { Api, Workspace } from './commands';
 import { Counts, Field, Form, fromCounts, Tile } from './forms';
+import { Counting, ParticipantCards, PlayerActions, StageGuide, stageOf } from './table';
 import type { Command, Run } from './forms';
 
 export interface OperationProps { api: Api; work: Workspace; run: Run; exec: Command; disabled: boolean; preparation?: FreshPreparation | undefined }
@@ -127,6 +128,7 @@ function Cancellation({ work, run, exec, disabled }: OperationProps) {
 export function GamePanel(props: OperationProps) {
   const { work, exec, disabled, run, api } = props;
   const [solver] = useState(() => new SolverController());
+  const [actor, select] = useState<string | null>(null);
   const [preview, show] = useState<{ input: Awaited<ReturnType<Api['allocationInput']>>; result: SolverResult;
     target: Parameters<Api['allocationInput']>[1] } | null>(null);
   const game = work.game, draft = work.draft;
@@ -155,23 +157,24 @@ export function GamePanel(props: OperationProps) {
       if (target.mode === 'START') await exec({ type: 'ALLOCATION_ACCEPT', sessionId: game!.sessionId, allocation });
       else await exec({ type: 'REBUY', sessionId: game!.sessionId, participantId: target.participantId, source: target.source,
         requestedCents: target.targetCents, allocation });
-    }} after={() => show(null)}>
+    }} after={() => { show(null); select(null); }}>
       {preview.result.status.startsWith('PARTIAL_') && <Field name="reason" label="Powód akceptacji częściowej" />}
     </Form>
   </Tile> : preview && <p role="status">Rozdział nie dał dostępnego przydziału ({preview.result.status}).</p>;
+  const participant = work.roster.find(row => row.id === actor && row.status === 'SELECTED');
   return <div className="stack">
+    {game && <StageGuide work={work} preparation={props.preparation} />}
     <Recovery {...props} />
     {!game ? <div className="cards"><Tile title="Nowa rozgrywka">
+      <p className="next" role="note"><strong>Następna czynność:</strong> {stageOf(work, props.preparation).next}</p>
       <Form label="Przygotuj grę" run={run} disabled={actionsBlocked} action={d => exec({
         type: 'SESSION_CREATE', gameDate: d.get('gameDate'), gameId: id(), sessionId: id(),
       })}><Field name="gameDate" label="Data gry" initial={gameDate()} type="date" /></Form>
-      <p>Przed rozpoczęciem wykonaj kontrolę gotówki w Kasie.</p>
     </Tile><CashControl {...props} /></div> : <>
-    <Tile title={'Uczestnicy · gra ' + game.gameNumber}><div className="roster">
-      {work.roster.filter(row => row.status !== 'REMOVED').map(row => <div key={row.id}><strong>{row.playerNameSnapshot}</strong>
-        <small>{row.status === 'EXITED' ? 'Zakończył udział' : 'W składzie'} · Rezerwa {money(work.reserves.get(row.playerId) ?? 0)}</small></div>)}
-      {!work.roster.length && <p>Wybierz graczy do tej rozgrywki.</p>}</div>
-    </Tile>
+    <ParticipantCards {...props} actor={participant ? actor : null} select={select} />
+    {participant && game.status === 'IN_PROGRESS' && <PlayerActions {...props} participant={participant} close={() => select(null)} cancel={() => solver.cancel()}
+      rebuy={(row, targetCents, source) => solve({ mode: 'REBUY', participantId: row.id, targetCents, source })} />}
+    {view}
     {game.status === 'PREPARATION' && draft?.state === 'PREPARATION' && <div className="cards">
       {!draft.payload.startExecutionPlan ? <>
         <Tile title="Skład i wpisowe"><Form label="Dodaj uczestnika" run={run} disabled={actionsBlocked}
@@ -209,76 +212,30 @@ export function GamePanel(props: OperationProps) {
           </Form>
         </details></Tile>
       </> : <Tile title="Rozdaj przygotowane żetony">
-        {draft.payload.startExecutionPlan.players.map(row => {
+        <p>Wydawaj wpisowe po kolei. Każde wydanie pokazuje dokładny plan; potwierdź je po wykonaniu.</p>
+        <div className="issue-list">{draft.payload.startExecutionPlan.players.map(row => {
           const funded = hasFunding(row.fundingId);
           return <div key={row.playerId} className="row"><span>{work.players.find(player => player.id === row.playerId)?.displayName}</span>
+            <small className="grow">{money(row.targetCents)}{row.cashOfferedCents ? ', w tym gotówka ' + money(row.cashOfferedCents) : ''}</small>
             <button disabled={actionsBlocked || funded} onClick={() => run(() => exec({ type: 'BUY_IN', sessionId: game.sessionId,
               participantId: row.participantId, allocation: draft.payload.startExecutionPlan!.allocation,
               cashOfferedCents: row.cashOfferedCents, targetCents: row.targetCents }))}>{funded ? 'Zaksięgowano' : 'Przygotuj wydanie'}</button></div>;
-        })}
+        })}</div>
         <button className="primary" disabled={actionsBlocked || !fundedStart} onClick={() => run(() => exec({ type: 'SESSION_START', sessionId: game.sessionId }))}>Rozpocznij grę</button>
       </Tile>}
     </div>}
     {game.status === 'IN_PROGRESS' && <div className="cards">
-      <Tile title="Dokupienie"><Form label="Oblicz przydział" run={run} disabled={actionsBlocked} action={d => {
-        const participant = selected.find(row => row.playerId === d.get('player'));
-        if (!participant) throw new Error('Wybierz aktywnego gracza.');
-        return solve({ mode: 'REBUY', participantId: participant.id, targetCents: cents(d.get('amount')),
-          source: d.get('source') === 'RESERVE' ? 'RESERVE' : 'CASH' });
-      }}><PlayerSelect work={work} /><Field name="amount" label="Kwota dokupienia (zł)" mode="decimal" />
-        <label>Źródło<select name="source"><option value="CASH">Gotówka</option><option value="RESERVE">Rezerwa</option></select></label>
-      </Form><button onClick={() => solver.cancel()}>Anuluj obliczenia</button></Tile>
-      <Tile title="Zwrot żetonów">
-        <Form label="Przygotuj zwrot do rezerwy" run={run} disabled={actionsBlocked} action={d => {
-          const returnMode = d.get('mode');
-          return exec({ type: 'CHIP_REDEMPTION', sessionId: game.sessionId, playerId: d.get('player'), playerConsentConfirmed: true, returnMode,
-            ...(returnMode === 'EXIT_WITHOUT_CHIPS' ? { zeroChipsConfirmed: true } :
-              { returnedChips: fromCounts(d, work.colors, 'return', true).filter(row => row.quantity > 0) }) });
-        }}><PlayerSelect work={work} /><label>Rodzaj zwrotu<select name="mode"><option value="PARTIAL">Częściowy</option>
-          <option value="FULL">Pełny</option><option value="EXIT_WITHOUT_CHIPS">Zakończenie bez żetonów</option></select></label>
-          <Counts colors={work.colors} prefix="return" required={false} />
-          <label className="check"><input type="checkbox" required /> Gracz wyraził zgodę. Przy wyjściu bez żetonów potwierdzam zerowy stan.</label>
-        </Form>
-      </Tile>
-      <Tile title="Wymiana żetonów"><Form label="Przygotuj wymianę" run={run} disabled={actionsBlocked}
-        action={d => exec({ type: 'CHIP_EXCHANGE', sessionId: game.sessionId, playerId: d.get('player'),
-          issued: fromCounts(d, work.colors, 'out', true).filter(row => row.quantity > 0),
-          returned: fromCounts(d, work.colors, 'in', true).filter(row => row.quantity > 0) })}>
-        <PlayerSelect work={work} /><h3>Oddawane przez gracza</h3><Counts colors={work.colors} prefix="in" required={false} />
-        <h3>Wydawane graczowi</h3><Counts colors={work.colors} prefix="out" required={false} />
-      </Form></Tile>
-      <Tile title="Zakończenie gry"><button className="primary" disabled={actionsBlocked} onClick={() =>
+      <Tile title="Zakończenie gry"><p>Po ostatnim rozdaniu rozpocznij podliczanie. Do gry można jeszcze wrócić przed rozliczeniem.</p>
+        <button className="primary" disabled={actionsBlocked} onClick={() =>
         run(() => exec({ type: 'COUNTING_START', sessionId: game.sessionId }))}>Rozpocznij podliczanie</button></Tile>
     </div>}
-    {game.status === 'COUNTING' && draft?.state === 'COUNTING' && <div className="cards"><ChipControl {...props} />
-      <Tile title="Rozliczenie końcowe">
-        <Form label="Zapisz szkic liczenia" autosave run={run} disabled={actionsBlocked} action={d => {
-          const counts = selected.map(row => ({ participantId: row.id, counts: work.colors.map(({ colorId }) => ({
-            colorId, quantity: d.get(row.id + colorId) ? count(d.get(row.id + colorId)) : null,
-          })) }));
-          return exec({ type: 'DRAFT_SAVE_COUNTING', sessionId: game.sessionId, draft: { ...draft.payload, counts,
-            completedPlayerIds: counts.filter(row => row.counts.every(color => color.quantity !== null)).map(row => row.participantId) } });
-        }}>
-          {selected.map(row => <div key={row.id}><h3>{row.playerNameSnapshot}</h3><div className="field-grid">
-            {work.colors.map(color => <Field key={color.colorId} name={row.id + color.colorId} label={color.displayName}
-              mode="numeric" required={false} initial={draft.payload.counts.find(item => item.participantId === row.id)
-                ?.counts.find(item => item.colorId === color.colorId)?.quantity ?? ''} />)}
-          </div></div>)}
-        </Form>
-        <Form label="Przygotuj rozliczenie zapisanego szkicu" run={run}
-          disabled={actionsBlocked || draft.payload.completedPlayerIds.length !== selected.length}
-          action={() => exec({ type: 'GAME_SETTLEMENT', sessionId: game.sessionId, counts: draft.payload.counts })}>
-          <label className="check"><input type="checkbox" required /> Potwierdzam zapisane liczby i aktualną inwentaryzację.</label>
-        </Form>
-        <button disabled={actionsBlocked} onClick={() =>
-          run(() => exec({ type: 'COUNTING_RETURN_TO_PLAY', sessionId: game.sessionId }))}>Wróć do gry</button></Tile>
-    </div>}
+    {game.status === 'COUNTING' && draft?.state === 'COUNTING' && <div className="stack"><Counting {...props} /><ChipControl {...props} /></div>}
     {game.status === 'COMPLETED' && <div className="cards"><CashControl {...props} /><Tile title="Zakończono">
       <button disabled={actionsBlocked} onClick={() => run(() => exec({ type: 'COMPLETED_RETURN_READY', gameId: game.id }))}>Wróć do gotowości</button>
     </Tile></div>}
     </>}
-    {view}
-    <Cancellation {...props} />
+    {!game && view}
+    {game && game.status !== 'COMPLETED' && <details className="more"><summary>Więcej akcji</summary><Cancellation {...props} /></details>}
   </div>;
 }
 

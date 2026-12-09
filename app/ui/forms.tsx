@@ -32,6 +32,6 @@ export function Counts({ colors, prefix, required = true }: { colors: Workspace[
 export function fromCounts(data: FormData, colors: Workspace['colors'], prefix: string, defaultZero = false) {
   return colors.map(({ colorId }) => ({ colorId, quantity: defaultZero && !data.get(prefix + colorId) ? 0 : count(data.get(prefix + colorId)) }));
 }
-export function Tile({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
-  return <section className={'tile ' + className}><h2>{title}</h2>{children}</section>;
+export function Tile({ title, children, className = '', id }: { title: string; children: ReactNode; className?: string; id?: string }) {
+  return <section className={'tile ' + className} id={id}><h2>{title}</h2>{children}</section>;
 }

@@ -1,5 +1,6 @@
 import { localStores, stores } from './app/storage/internal/layout.ts';
 import { pwa } from './scripts/pwa.mjs';
+import { buildInfo } from './scripts/build-info.mjs';
 import { defineConfig } from 'vite';
 import { environmentForMode, localTestOrigin, testOriginForBuild } from './app/environment.ts';
 
@@ -20,7 +21,8 @@ export default defineConfig(({ command, mode }) => {
   };
 
   return {
-    define: { __POKER_TEST_ORIGIN__: JSON.stringify(testOrigin) },
+    define: { __POKER_TEST_ORIGIN__: JSON.stringify(testOrigin),
+      __POKER_BUILD__: JSON.stringify(buildInfo({ environment: environment.name, command })) },
     server: localServer,
     plugins: [pwa(environment.name, { main: stores, local: localStores })],
     preview: localServer,

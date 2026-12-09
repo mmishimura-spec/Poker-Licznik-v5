@@ -1,3 +1,4 @@
+import { engineVersion } from '../build-info';
 import { useEffect, useState } from 'react';
 import { writeFile } from '../backup/coordinator';
 import { encodeSetupBackup, readRestoreSource } from '../backup/setup';
@@ -17,7 +18,7 @@ import { Field, Form, Tile } from './forms';
 import type { Run } from './forms';
 
 async function buildFor(environment: Environment) {
-  return { buildId: await hashDomain('BUILD', { environment, version: 2 }), version: '5.0.0', environment,
+  return { buildId: await hashDomain('BUILD', { environment, version: 2 }), version: engineVersion, environment,
     minSchemaVersion: 2, maxSchemaVersion: 2 };
 }
 const continuationKey = (environment: Environment) => 'poker-pending-' + environment;

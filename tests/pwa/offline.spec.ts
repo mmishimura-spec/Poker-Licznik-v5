@@ -53,6 +53,8 @@ test('S29–S30: offline reload and guarded same-schema update preserve real loc
     await page.getByLabel('Policzona gotówka (zł)').fill('0');
     await page.getByRole('button', { name: 'Zapisz rzeczywiste liczenie' }).click();
     await page.getByRole('button', { name: 'Rozgrywka' }).click();
+    // UI-02C: cancellation lives under “Więcej akcji”.
+    await page.getByText('Więcej akcji', { exact: true }).click();
     await page.getByText('Przygotuj anulowanie', { exact: true }).click();
     await page.getByLabel('Powód anulowania').fill('Próba aktualizacji');
     await page.getByRole('button', { name: 'Sprawdź i przygotuj anulowanie' }).click();
