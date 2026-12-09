@@ -1,6 +1,5 @@
 # UI-02C-REVIEW — PR #34
-- Autor / data: Claude Code (zastępczo za Codex, zgoda właściciela) / 2026-12-09 / Issue #20
-- Baza przeglądu: `b8df2f2`; wynik: **O1 FIXED, O2 FIXED, O3 FIXED**.
+- Claude Code zamiast Codex (zgoda właściciela), 2026-12-09, Issue #20. Baza `b8df2f2`, HEAD w PR. Wynik: **O1 FIXED, O2 FIXED, O3 FIXED**.
 
 ## Błędy i poprawki (tylko UI i skrypt metadanych)
 - **O1 (P1):** rozliczenie zapisanego szkicu było możliwe, gdy widoczne pola różniły się od szkicu (odrzucony zapis, błędna wartość, pole nieopuszczone na iPadOS). Teraz odmowa z komunikatem.
@@ -12,7 +11,7 @@
 - Nowa regresja 1/1 PASS; bez każdej z trzech poprawek UI odpowiednio FAIL.
 - `ui-02c.spec` 5/5, PWA 3/3 (dwa buildy `3eb9e25` → HEAD), typecheck i lint PASS.
 - Dwie kompilacje: identyczny cache (wcześniej różny).
-- Bez zmian: domena, schemat, kontrakty, Web Locks, CAS, receipt, backup 2+1+1, SW, Vercel.
+- Bez zmian domeny, schematu, kontraktów, Web Locks, CAS, receipt, backupu 2+1+1, SW i Vercel.
 - Fizyczny iPad i C3 TEST V4: NOT RUN.
 
 ## Rekomendacja
