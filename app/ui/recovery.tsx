@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { contractSchemas } from '../contracts';
 import { recoveryStepPlanHash } from '../game/physical';
 import { cents, count, id, money } from './commands';
@@ -168,7 +168,12 @@ function RecoveryScope({ work, run, exec, disabled, intent, preparation }: Opera
     });
   }
   const title = normal || freshStep ? 'Wykonaj czynność fizyczną' : committing ? 'Dokończ zapis w księdze' : 'Operacja oczekuje na rozliczenie';
-  return <Tile title={title} className={normal || freshStep ? 'plan-sheet' : committing ? 'warning' : 'danger'}>
+  // UI-02C: a fresh instruction prepared from a participant card further down is brought into view; nothing else changes.
+  const instruction = normal || freshStep;
+  useEffect(() => {
+    if (instruction) document.getElementById('intent-' + intent.id)?.scrollIntoView?.({ block: 'start' });
+  }, [instruction, intent.id]);
+  return <Tile id={'intent-' + intent.id} title={title} className={normal || freshStep ? 'plan-sheet' : committing ? 'warning' : 'danger'}>
     <dl><div><dt>Operacja</dt><dd>{operationName(intent.operationType)}</dd></div><div><dt>Stan</dt><dd>{untouched && !normal ? 'przygotowana wcześniej, ustal rzeczywisty skutek' : intentStatusName(intent.status)}</dd></div></dl>
     {normal && <>
       <p>Plan jest zapisany. Wykonaj dokładnie poniższe czynności, a potem potwierdź pełne wykonanie. Jeśli wykonano inaczej, wybierz właściwy skutek niżej.</p>

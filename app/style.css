@@ -123,3 +123,36 @@ nav .count { margin-left: auto; min-width: 24px; height: 24px; border-radius: 12
 nav .count.alert { border-color: #c18770; color: #c18770; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .plan-sheet h3, .warning h3 { margin-top: 18px; }
+.brand small { display: block; }
+.brand .version { color: var(--accent); font-variant-numeric: tabular-nums; }
+.mobile-brand { display: none; margin: 0; flex-basis: 100%; font-size: .86rem; }
+.mobile-brand small { color: var(--accent); }
+dl.build code { overflow-wrap: anywhere; font-size: .82rem; }
+dl.build dd { text-align: right; }
+@media (max-width: 640px) { .mobile-brand { display: block; } }
+.guide { display: grid; gap: 10px; }
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.stages li { display: grid; justify-items: center; gap: 4px; text-align: center; font-size: .78rem; color: var(--subtle); }
+.stages li span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--border); }
+.stages li.done span { background: var(--control); color: var(--text); }
+.stages li.current { color: var(--accent); font-weight: 600; }
+.stages li.current span { border-color: var(--accent); color: var(--accent); }
+.next { margin: 0; }
+.hint { color: var(--subtle); font-size: .88rem; }
+.roster .card { display: grid; gap: 6px; align-content: start; }
+.roster .card.selected { border-color: var(--accent); }
+.roster .card.exited { opacity: .7; }
+.roster .card button { min-height: 48px; }
+.segmented { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; margin-bottom: 12px; }
+.segmented [aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+.count-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.count-card { border: 1px solid var(--border); border-radius: 9px; padding: 10px; }
+.count-card legend { padding: 0 6px; font-weight: 600; }
+.count-card.missing legend { color: #c9a45b; }
+.count-card.complete legend { color: var(--accent); }
+progress { width: 100%; height: 10px; accent-color: var(--accent); }
+.issue-list { display: grid; gap: 6px; margin-bottom: 12px; }
+.issue-list .row button { min-height: 48px; }
+details.more > summary { font-weight: 600; }
+@media (max-width: 640px) { .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.issue-list .grow { flex: 1; color: var(--subtle); }

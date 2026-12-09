@@ -1,0 +1,17 @@
+# Raport UI-02C (UI2-06, UI2-07, metadane wersji)
+- Autor / data / Issue: Claude Code / 2026-12-09 / #20
+- Status: **PARTIAL**. Kod i dowody Chromium kompletne. Fizyczny iPad, C3 na publikacji i niezależny przegląd NOT RUN.
+- Baza / gałąź: `3eb9e25` / `claude/ui-02c`; HEAD w PR.
+- Zmiany (tylko UI i metadane kompilacji):
+  - etapy gry z następną czynnością;
+  - karty 6–8 uczestników z arkuszem akcji gracza; anulowanie w „Więcej akcji”;
+  - podliczanie per uczestnik z postępem, brakami i null ≠ 0; autosave bez blokowania pól; rozliczenie dopiero po komplecie i inwentaryzacji;
+  - etykieta `5.0.0-test.4` i metadane buildu (commit, data, silnik, kontrakt, schemat).
+- Bez zmian domeny, schematu, kontraktów, silnika, backupu 2+1+1, SW i Vercel.
+- Dowody:
+  - typecheck, lint, build PASS;
+  - testy jednostkowe 190/190, Playwright 84 + 17 powtórzonych PASS, PWA 3/3 (w tym dwa buildy z metadanymi);
+  - pełna gra 8 graczy z niezależnym oracle (wyniki co do grosza, suma 0, Wn = Ma), szkic po restarcie, offline.
+- [Dowody i mapa](../../handover/UI-02C-evidence.md) · [checklista iPad](../../handover/UI-02C-ipad-checklist.md)
+- Blokery: brak.
+- Następny krok (bez autoryzacji): przegląd, publikacja TEST z C3 i checklista iPad. Bez UI-02D/E.

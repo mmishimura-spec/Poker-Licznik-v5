@@ -52,6 +52,10 @@ async function controlled(page: Page) {
   await page.reload();
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
 }
+async function buildMetadata(page: Page) {
+  const tile = page.getByRole('heading', { name: 'Wersja aplikacji' }).locator('xpath=ancestor::section[1]');
+  return { label: await page.getByTestId('version').innerText(), details: await tile.locator('dl').innerText() };
+}
 async function shell(page: Page) {
   return page.evaluate(async (name) => (await (await caches.open(name)).match('/__poker_current_shell'))?.text(), cacheName);
 }
@@ -82,6 +86,9 @@ test('C3 analogue: previous V2 build → R3 build with 3 players and 5 nominals 
     await expect.poll(() => shell(page)).not.toBe(oldShell);
     await goTo(page, 'Ustawienia');
     await expect(page.getByRole('heading', { name: 'Diagnostyka Web Locks (TEST)' })).toBeVisible();
+    // UI-02C: metadata come from the running (updated) shell and stay the same offline and after restart.
+    const metadata = await buildMetadata(page);
+    expect(metadata.label).toMatch(/^5\.0\.0-test\.4/u);
     await expectPreserved(page);
     const after = await configurationCopy(page);
     expect({ ...after, sha256: undefined }).toEqual({ ...before, sha256: undefined });
@@ -103,6 +110,7 @@ test('C3 analogue: previous V2 build → R3 build with 3 players and 5 nominals 
     await goTo(page, 'Ustawienia');
     await expect(page.getByRole('row', { name: /Ponowny zapis po restarcie PASS offline/ })).toBeVisible();
     await expect(page.getByRole('row', { name: /FAIL/ })).toHaveCount(0);
+    expect(await buildMetadata(page)).toEqual(metadata);
     await context.setOffline(false);
   } finally {
     await rm(served, { recursive: true, force: true });

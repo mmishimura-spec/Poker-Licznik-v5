@@ -28,7 +28,9 @@ async function current() {
   return root;
 }
 
-async function setup(threePlayers = false) {
+// UI-02C: an 8-seat table — the same opening with more synthetic players (reserve each) and a larger colour stock.
+const tableNames8 = ['Alicja', 'Robert', 'Celina', 'Dawid', 'Ewa', 'Filip', 'Gosia', 'Henryk'];
+async function setup(threePlayers = false, table?: { players: number; reserveCents: number; stock: number }) {
   const api = await openGame('TEST');
   const stamp = new Date().toISOString();
   const reserve = await api.reserveInstallation(id(10));
@@ -41,11 +43,13 @@ async function setup(threePlayers = false) {
       installationId: reserve.context.installationId, authorityStatus: 'UNASSIGNED', authorityEpoch: 0,
       databaseId: null, dataGenerationId: null, environment: 'TEST',
     }, revisions: { expectedBusinessRevision: null, expectedDraftId: null, expectedDraftRevision: null, expectedIntentRevision: null },
-    payload: { type: 'OPENING_BALANCE', cash: { kind: 'TOTAL', totalCents: threePlayers ? 3100 : 2100 },
-      players: [{ displayName: 'Alicja', playerId: ids.alice, reserveCents: 800 }, { displayName: 'Robert', playerId: ids.bob, reserveCents: 1300 },
+    payload: { type: 'OPENING_BALANCE', cash: { kind: 'TOTAL', totalCents: table ? table.players * table.reserveCents : threePlayers ? 3100 : 2100 },
+      players: table ? tableNames8.slice(0, table.players).map((displayName, i) => ({ displayName, playerId: i === 0 ? ids.alice : i === 1 ? ids.bob : id(100 + i),
+        reserveCents: table.reserveCents })) :
+        [{ displayName: 'Alicja', playerId: ids.alice, reserveCents: 800 }, { displayName: 'Robert', playerId: ids.bob, reserveCents: 1300 },
         ...(threePlayers ? [{ displayName: 'Karolina', playerId: ids.carol, reserveCents: 1000 }] : [])],
       chipSet: { chipSetId: ids.family, versionId: ids.set, colors: [color(ids.red, 5, 'Czerwony'), color(ids.blue, 10, 'Niebieski')] },
-      inventory: [ids.red, ids.blue].map((colorId) => ({ colorId, available: 300, inGame: 0, disabled: 0, missing: 0 })), historicalGame: null },
+      inventory: [ids.red, ids.blue].map((colorId) => ({ colorId, available: table?.stock ?? 300, inGame: 0, disabled: 0, missing: 0 })), historicalGame: null },
   });
   const stages = [];
   try {
