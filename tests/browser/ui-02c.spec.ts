@@ -276,3 +276,59 @@ test('C: iPad portrait and landscape — stage guide, participant cards, action 
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await overflow()).toBe(false);
 });
+
+// UI-02C-REVIEW: targeted regressions. Stale inventory after a later chip movement, unsaved counting fields before settlement,
+// and the stage note after a restart with a prepared settlement (no repetition of the physical step).
+test('B: review — stale inventory, unsaved counting fields and settlement restart guidance', async ({ page }) => {
+  await page.goto(harness);
+  await page.waitForFunction(() => Boolean(window.dev04));
+  await page.evaluate(async () => {
+    const dev = window.dev04, { session: sessionId, alice, red } = dev.ids;
+    await dev.setup(); await dev.start();
+    await dev.doCommand({ type: 'COUNTING_START', sessionId });
+    await dev.inventory(sessionId, 200, 100);
+    await dev.doCommand({ type: 'COUNTING_RETURN_TO_PLAY', sessionId });
+    await dev.doCommand({ type: 'CHIP_REDEMPTION', sessionId, playerId: alice, playerConsentConfirmed: true, returnMode: 'PARTIAL',
+      returnedChips: [{ colorId: red, quantity: 10 }] });
+    await dev.commitFull();
+    await dev.doCommand({ type: 'COUNTING_START', sessionId });
+  });
+  await page.goto('/');
+  await expect(page.getByText('Otwieranie lokalnej bazy…')).toHaveCount(0);
+  const fields = (name: string) => page.getByRole('textbox', { name: new RegExp('^' + name + ' · ') });
+  await fillAll(fields('Alicja'), ['90', '50']);
+  await fillAll(fields('Robert'), ['100', '50']);
+  await page.getByRole('button', { name: 'Zapisz szkic liczenia' }).click();
+  await expect(page.getByText(/Policzono 2 z 2 uczestników/)).toBeVisible();
+  // The inventory matched before the return was made earlier in the session and is no longer current.
+  await expectStage(page, 'Podliczanie', /inwentaryzację kolorów/);
+  const settle = page.getByRole('button', { name: 'Przygotuj rozliczenie zapisanego szkicu' });
+  await expect(settle).toBeDisabled();
+  await page.getByRole('button', { name: 'Rozpocznij liczenie kolorów' }).click();
+  await expect(page.getByLabel(/ · oczekiwane \d+$/).first()).toBeVisible();
+  for (const field of await page.getByLabel(/ · oczekiwane \d+$/).all())
+    await field.fill(/oczekiwane (\d+)$/.exec(await field.locator('xpath=..').innerText())![1]!);
+  await page.getByRole('button', { name: 'Zapisz rzeczywiste ilości' }).click();
+  await expectStage(page, 'Rozliczenie', /Przygotuj rozliczenie/);
+  // A refused save leaves a visible value that differs from the saved draft: the saved draft is not settled.
+  await fields('Alicja').first().fill('9x');
+  await page.getByRole('button', { name: 'Zapisz szkic liczenia' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Wpisz całkowitą liczbę żetonów.');
+  const before = await dump(page);
+  await page.getByLabel('Potwierdzam zapisane liczby i aktualną inwentaryzację.').check();
+  await settle.click();
+  await expect(page.getByRole('alert')).toContainText('różnią się od zapisanego szkicu');
+  expect((await dump(page)).operationIntents).toEqual(before.operationIntents);
+  await fields('Alicja').first().fill('90');
+  await page.getByRole('button', { name: 'Zapisz szkic liczenia' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toBeVisible();
+  await page.getByLabel('Potwierdzam zapisane liczby i aktualną inwentaryzację.').check();
+  await settle.click();
+  await expectStage(page, 'Rozliczenie', /plan rozliczenia/);
+  await expect(sheet(page)).toBeVisible();
+  // Restart with the settlement PREPARED: no instruction to perform it again, only to establish the real effect.
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Operacja oczekuje na rozliczenie' })).toBeVisible();
+  await expectStage(page, 'Rozliczenie', /nie powtarzaj/);
+  await expect(stage(page).getByRole('note')).not.toContainText('Wykonaj plan');
+});

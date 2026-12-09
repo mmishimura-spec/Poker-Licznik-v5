@@ -163,10 +163,10 @@ export function GamePanel(props: OperationProps) {
   </Tile> : preview && <p role="status">Rozdział nie dał dostępnego przydziału ({preview.result.status}).</p>;
   const participant = work.roster.find(row => row.id === actor && row.status === 'SELECTED');
   return <div className="stack">
-    {game && <StageGuide work={work} />}
+    {game && <StageGuide work={work} preparation={props.preparation} />}
     <Recovery {...props} />
     {!game ? <div className="cards"><Tile title="Nowa rozgrywka">
-      <p className="next" role="note"><strong>Następna czynność:</strong> {stageOf(work).next}</p>
+      <p className="next" role="note"><strong>Następna czynność:</strong> {stageOf(work, props.preparation).next}</p>
       <Form label="Przygotuj grę" run={run} disabled={actionsBlocked} action={d => exec({
         type: 'SESSION_CREATE', gameDate: d.get('gameDate'), gameId: id(), sessionId: id(),
       })}><Field name="gameDate" label="Data gry" initial={gameDate()} type="date" /></Form>

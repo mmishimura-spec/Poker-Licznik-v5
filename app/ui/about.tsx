@@ -10,7 +10,7 @@ export function BuildTile() {
       <div><dt>Środowisko</dt><dd>{buildInfo.environment ?? 'nieznane'}</dd></div>
       <div><dt>Commit</dt><dd><code>{buildInfo.commit ?? 'nieznany — kompilacja bez identyfikatora'}</code>
         {buildInfo.dirty && ' (z lokalnymi zmianami)'}</dd></div>
-      <div><dt>Data kompilacji</dt><dd>{buildInfo.builtAt ? new Date(buildInfo.builtAt).toLocaleString('pl-PL') : 'nieznana'}</dd></div>
+      <div><dt>Data źródła kompilacji</dt><dd>{buildInfo.builtAt ? new Date(buildInfo.builtAt).toLocaleString('pl-PL') : 'nieznana'}</dd></div>
       <div><dt>Silnik</dt><dd>{buildInfo.engineVersion}</dd></div>
       <div><dt>Kontrakt poleceń</dt><dd>v{buildInfo.contractVersion}</dd></div>
       <div><dt>Schemat bazy</dt><dd>{buildInfo.schemaVersion}</dd></div>

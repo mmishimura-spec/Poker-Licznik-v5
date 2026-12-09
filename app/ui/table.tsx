@@ -3,6 +3,7 @@ import { cents, count, money } from './commands';
 import type { Workspace } from './commands';
 import { Counts, Field, Form, fromCounts, Tile } from './forms';
 import type { OperationProps } from './operations';
+import { freshPreparation } from './recovery';
 
 // UI2-06/07: presentation of the game table. Every action below issues the same commands and payloads as before; the engine
 // keeps all gates (DEC-578–582), CAS, receipts and the physical PREPARED → PHYSICAL_CONFIRMED → FINAL flow.
@@ -13,12 +14,16 @@ export function fundingOf(work: Workspace) {
   return work.intents.filter(intent => intent.status === 'COMMITTED' || intent.status === 'RESOLVED_PARTIAL')
     .flatMap(intent => intent.terminalFundingEvents).filter(row => !closed.has(row.fundingId));
 }
+// UI-02C-REVIEW: like the engine's freshInventory, a closed inventory counts only for the game's chip-set version and while
+// its final counts equal the current stock of every colour; a later chip movement makes it stale. The engine remains the gate.
 export function inventoryReady(work: Workspace) {
   const game = work.game;
   if (!game) return false;
   const rows = work.inventories.filter(row => row.sessionId === game.sessionId);
   return !rows.some(row => row.status === 'PENDING' || row.status === 'MISMATCH') &&
-    rows.some(row => row.status === 'MATCHED' || row.status === 'RESOLVED');
+    rows.some(row => (row.status === 'MATCHED' || row.status === 'RESOLVED') && row.chipSetVersionId === game.chipSetVersionId &&
+      work.colors.every(({ colorId, stock }) => row.finalCounts?.some(item => item.colorId === colorId &&
+        item.available === stock.available && item.inGame === stock.inGame && item.disabled === stock.disabled && item.missing === stock.missing)));
 }
 export function countingProgress(work: Workspace) {
   const draft = work.draft, active = work.roster.filter(row => row.status === 'SELECTED');
@@ -35,11 +40,25 @@ export function countingProgress(work: Workspace) {
   return { rows, done: rows.filter(row => !row.missing.length).length, total: rows.length };
 }
 
-export function stageOf(work: Workspace): { index: number; next: string } {
+// UI-02C-REVIEW: an open intent is described by the same predicates as the sheet below it. Only a fresh preparation from this
+// view is an instruction to act; after a restart the operator establishes the real effect and never repeats the physical step.
+function intentNext(work: Workspace, preparation?: OperationProps['preparation']) {
+  const intent = work.intent!, fresh = freshPreparation(work, preparation);
+  const step = intent.recoverySteps.find(row => row.status === 'PREPARED');
+  const instruction = (intent.status === 'PREPARED' && !intent.observations.length && !intent.recoverySteps.length &&
+    fresh?.stepId === null && fresh.planHash === intent.planHash) || (step !== undefined && fresh?.stepId === step.stepId);
+  if (instruction) return intent.operationType === 'GAME_SETTLEMENT' ? 'Wykonaj plan rozliczenia z arkusza poniżej i potwierdź wykonanie.' :
+    'Wykonaj czynność z arkusza poniżej i potwierdź wykonanie.';
+  if (intent.status === 'PHYSICAL_CONFIRMED' && !intent.recoverySteps.length)
+    return 'Czynność fizyczna jest już potwierdzona. Dokończ zapis w księdze w arkuszu poniżej; nie powtarzaj jej.';
+  return 'Operacja została przerwana. W arkuszu poniżej ustal rzeczywisty skutek; nie powtarzaj czynności fizycznej.';
+}
+
+export function stageOf(work: Workspace, preparation?: OperationProps['preparation']): { index: number; next: string } {
   const game = work.game, draft = work.draft, intent = work.intent;
   if (intent && intent.operationType !== 'GAME_SETTLEMENT')
     return { index: game ? (game.status === 'PREPARATION' ? 1 : game.status === 'IN_PROGRESS' ? 2 : 3) : -1,
-      next: 'Dokończ operację opisaną w arkuszu powyżej albo w Uzgodnieniach.' };
+      next: intentNext(work, preparation) };
   if (!game) {
     const open = work.controls.some(row => row.status === 'PENDING' || row.status === 'MISMATCH');
     return { index: -1, next: open ? 'Zakończ rozpoczętą kontrolę gotówki.' :
@@ -58,7 +77,7 @@ export function stageOf(work: Workspace): { index: number; next: string } {
   if (game.status === 'IN_PROGRESS') return { index: 2,
     next: 'Gra trwa. Dokupienie, wymiana i zwrot są na karcie uczestnika. Po zakończeniu rozpocznij podliczanie.' };
   if (game.status === 'COUNTING') {
-    if (intent) return { index: 4, next: 'Wykonaj plan rozliczenia w arkuszu powyżej.' };
+    if (intent) return { index: 4, next: intentNext(work, preparation) };
     const progress = countingProgress(work);
     if (progress.done < progress.total) return { index: 3, next: 'Policz żetony uczestników: ' + progress.done + ' z ' + progress.total + '.' };
     if (!inventoryReady(work)) return { index: 3, next: 'Wykonaj inwentaryzację kolorów.' };
@@ -68,8 +87,8 @@ export function stageOf(work: Workspace): { index: number; next: string } {
   return { index: 5, next: open || work.root.safetyGates.cashCheckRequired ? 'Wykonaj kontrolę gotówki po grze.' : 'Wróć do gotowości.' };
 }
 
-export function StageGuide({ work }: { work: Workspace }) {
-  const { index, next } = stageOf(work);
+export function StageGuide({ work, preparation }: { work: Workspace; preparation?: OperationProps['preparation'] }) {
+  const { index, next } = stageOf(work, preparation);
   return <section className="tile guide" aria-label="Przebieg gry">
     <ol className="stages">{stageNames.map((name, i) => <li key={name} aria-current={i === index ? 'step' : undefined}
       className={i < index ? 'done' : i === index ? 'current' : ''}><span>{i + 1}</span>{name}</li>)}</ol>
@@ -189,6 +208,18 @@ export function Counting(props: OperationProps) {
       fields.forEach((field, i) => { if (field.value === values[i]) field.defaultValue = values[i]!; });
     });
   }
+  // UI-02C-REVIEW: settlement uses the saved draft only when every visible field equals it (a refused save, an invalid value or
+  // a field not yet left — e.g. on iPadOS, where tapping a button does not blur it — must not settle an older draft).
+  function unsaved() {
+    const element = form.current;
+    if (!element) return true;
+    return selected.some(row => work.colors.some(({ colorId }) => {
+      const field = element.elements.namedItem(row.id + colorId);
+      if (!(field instanceof HTMLInputElement)) return true;
+      const text = field.value, stored = saved(row.id, colorId) ?? null;
+      return text === '' ? stored !== null : !/^\d{1,6}$/u.test(text) || Number(text) !== stored;
+    }));
+  }
 
   return <Tile title="Podliczanie uczestników">
     <p className="progress" aria-live="polite">Policzono {progress.done} z {progress.total} uczestników ·
@@ -211,7 +242,10 @@ export function Counting(props: OperationProps) {
     {!complete && <p role="note">Rozliczenie będzie dostępne po policzeniu wszystkich uczestników.</p>}
     {complete && !inventory && <p role="note">Przed rozliczeniem wykonaj i uzgodnij inwentaryzację kolorów.</p>}
     <Form label="Przygotuj rozliczenie zapisanego szkicu" run={run} disabled={blocked || !complete || !inventory}
-      action={() => exec({ type: 'GAME_SETTLEMENT', sessionId: game.sessionId, counts: payload.counts })}>
+      action={() => {
+        if (unsaved()) throw new Error('Pola liczenia różnią się od zapisanego szkicu. Zapisz szkic liczenia, a potem przygotuj rozliczenie.');
+        return exec({ type: 'GAME_SETTLEMENT', sessionId: game.sessionId, counts: payload.counts });
+      }}>
       <label className="check"><input type="checkbox" required /> Potwierdzam zapisane liczby i aktualną inwentaryzację.</label>
     </Form>
     <button disabled={blocked} onClick={() => run(() => exec({ type: 'COUNTING_RETURN_TO_PLAY', sessionId: game.sessionId }))}>Wróć do gry</button>

@@ -2,7 +2,7 @@ import { baseline } from './storage/internal/layout';
 
 interface Compiled {
   release: string | null; packageVersion: string; environment: string; kind: 'build' | 'dev';
-  commit: string | null; dirty: boolean | null; builtAt: string;
+  commit: string | null; dirty: boolean | null; builtAt: string | null;
 }
 declare const __POKER_BUILD__: Compiled;
 

@@ -14,7 +14,10 @@ export function buildInfo({ environment, command }) {
   const candidate = process.env.POKER_BUILD_COMMIT ?? process.env.VERCEL_GIT_COMMIT_SHA ?? git(['rev-parse', 'HEAD']);
   const commit = typeof candidate === 'string' && /^[0-9a-f]{40}$/u.test(candidate) ? candidate : null;
   const status = commit && !process.env.POKER_BUILD_COMMIT && !process.env.VERCEL_GIT_COMMIT_SHA ? git(['status', '--porcelain']) : null;
-  const epoch = Number(process.env.SOURCE_DATE_EPOCH);
+  // UI-02C-REVIEW: the date is part of the bundle and therefore of the shell cache identifier. It comes from SOURCE_DATE_EPOCH or,
+  // by the reproducible-builds convention, from the commit time; never from the clock, so the same source gives the same shell.
+  const source = process.env.SOURCE_DATE_EPOCH ?? (commit ? git(['show', '-s', '--format=%ct', commit]) : null);
+  const epoch = Number(source);
   return {
     release: typeof release === 'string' && release ? release : null,
     packageVersion: pkg,
@@ -23,6 +26,6 @@ export function buildInfo({ environment, command }) {
     commit,
     // null = unknown (no git metadata or commit supplied from outside); true = built from a working tree with local changes.
     dirty: status === null ? null : status.length > 0,
-    builtAt: new Date(Number.isFinite(epoch) && epoch > 0 ? epoch * 1000 : Date.now()).toISOString(),
+    builtAt: Number.isInteger(epoch) && epoch > 0 ? new Date(epoch * 1000).toISOString() : null,
   };
 }
