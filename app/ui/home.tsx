@@ -6,6 +6,8 @@ import type { Setup } from '../storage/internal/setup';
 import type { Environment } from '../storage/internal/schema';
 import { money, send } from './commands';
 import type { Api, Workspace } from './commands';
+import { lockRefusal, locksAvailable, sameView, UiRefusal } from './context';
+import { LockDiagnostic } from './diagnostics';
 import { Form, Tile } from './forms';
 import { Activate, BackupPanel, ContinueInstallation, Install, SetupColors, SetupPlayers } from './installation';
 import { CashControl, ChipControl, GamePanel, Recovery, StockChanges, Withdrawal } from './operations';
@@ -33,8 +35,12 @@ const errorMessages: Record<string, string> = {
   DATA_INVALID: 'Wykryto niespójne dane. Zapis został wstrzymany.',
   BACKUP_CHECKSUM_MISMATCH: 'Zawartość kopii nie zgadza się z sumą kontrolną.',
   VALIDATION_FAILED: 'Dane lub warunki operacji są niepoprawne.',
+  VIEW_STALE: 'Dane na ekranie były nieaktualne. Nic nie zapisano. Sprawdź odświeżony stan przed ponowieniem czynności.',
 };
+const locksText = 'Ta przeglądarka nie udostępnia wymaganych blokad Web Locks albo odmówiła blokady. Zapis jest wyłączony, ' +
+  'dane pozostają bez zmian. Uruchom zainstalowaną aplikację w aktualnym Safari i zamknij pozostałe jej okna.';
 function failureText(error: unknown) {
+  if (lockRefusal(error)) return locksText;
   if (error instanceof RedemptionRequiresSettlement) return 'Ten zwrot wymaga standardowego rozliczenia. Wybierz rozpoczęcie podliczania.';
   const code = error instanceof Error && 'code' in error ? String(error.code) : error instanceof Error ? error.message : String(error);
   if (error instanceof Error && error.name === 'ZodError') return 'Sprawdź wymagane pola, kwoty i dozwolone wartości.';
@@ -71,6 +77,7 @@ export function Home({ environment }: { environment: Environment }) {
   const [registration, setRegistration] = useState<ServiceWorkerRegistration>();
   const [waiting, setWaiting] = useState<ServiceWorker>();
   const active = useRef(false);
+  const refreshRevision = useRef(0);
   const transaction = useRef<Workspace | null>(null);
   const channel = useRef<BroadcastChannel>(null);
   const opened = useRef<Api>(null);
@@ -102,64 +109,105 @@ export function Home({ environment }: { environment: Environment }) {
 
   useEffect(() => {
     const refresh = () => {
-      if (active.current || !opened.current) return;
+      if (opening || active.current || !opened.current) return;
       const current = opened.current;
+      const revision = ++refreshRevision.current;
+      const latest = () => revision === refreshRevision.current && opened.current === current && !active.current;
       current.inspect().then(async state => {
         const pending = state.binding !== undefined;
-        setWork(state.root ? await current.workspace() : null);
-        setSetup(!state.root && !pending ? await current.setup() : null);
+        const nextWork = state.root ? await current.workspace() : null;
+        const nextSetup = !state.root && !pending ? await current.setup() : null;
+        if (!latest()) return;
+        setWork(nextWork); setSetup(nextSetup);
         setUnavailable(pending); setInterrupted(pending);
-      }).catch(error => { setWork(null); setSetup(null); setUnavailable(true); setFailure(failureText(error)); });
+      }).catch(error => {
+        if (latest()) { setWork(null); setSetup(null); setUnavailable(true); setFailure(failureText(error)); }
+      });
     };
     const network = () => setOnline(navigator.onLine);
+    // After sleep or app switching the view is read again from the durable state; nothing is renewed or retried.
+    const wake = () => { if (document.visibilityState === 'visible') refresh(); };
     const broadcasts = new BroadcastChannel('poker-v5-' + environment);
     channel.current = broadcasts;
     broadcasts.onmessage = refresh;
     window.addEventListener('focus', refresh);
+    window.addEventListener('pageshow', wake);
+    document.addEventListener('visibilitychange', wake);
     window.addEventListener('online', network);
     window.addEventListener('offline', network);
     return () => {
+      ++refreshRevision.current;
       broadcasts.close(); channel.current = null;
       window.removeEventListener('focus', refresh);
+      window.removeEventListener('pageshow', wake);
+      document.removeEventListener('visibilitychange', wake);
       window.removeEventListener('online', network);
       window.removeEventListener('offline', network);
     };
-  }, [environment]);
+  }, [environment, opening]);
   useEffect(() => {
     const serviceWorker = navigator.serviceWorker;
     if (!import.meta.env.PROD || !serviceWorker) return;
     let alive = true;
+    let stopTracking: (() => void) | undefined;
     const track = (reg: ServiceWorkerRegistration) => {
       if (!alive) return;
       setRegistration(reg);
+      let revision = 0;
+      let installing: ServiceWorker | null = null;
       const inspect = () => {
         if (!alive) return;
+        const ticket = ++revision;
         if (reg.waiting) { setWaiting(reg.waiting); return; }
-        if (!reg.active) return;
-        workerMessage(reg.active, { type: 'GET_UPDATE_STATE' }).then(reply => {
-          if (alive && reply.pending) setWaiting(reg.active ?? undefined);
-        }, () => undefined);
+        const worker = reg.active;
+        if (!worker) { setWaiting(undefined); return; }
+        workerMessage(worker, { type: 'GET_UPDATE_STATE' }).then(reply => {
+          if (alive && ticket === revision) setWaiting(reply.protocol === 2 && reply.pending ? worker : undefined);
+        }, () => { if (alive && ticket === revision) setWaiting(undefined); });
       };
-      inspect();
-      reg.addEventListener('updatefound', () => reg.installing?.addEventListener('statechange', inspect));
+      const trackInstalling = () => {
+        installing?.removeEventListener('statechange', inspect);
+        installing = reg.installing;
+        installing?.addEventListener('statechange', inspect);
+        inspect();
+      };
+      trackInstalling();
+      reg.addEventListener('updatefound', trackInstalling);
+      serviceWorker.addEventListener('controllerchange', inspect);
+      stopTracking = () => {
+        installing?.removeEventListener('statechange', inspect);
+        reg.removeEventListener('updatefound', trackInstalling);
+        serviceWorker.removeEventListener('controllerchange', inspect);
+      };
     };
     serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(track, () => {
       if (alive) setFailure('Nie udało się przygotować powłoki offline.');
     });
-    return () => { alive = false; };
+    return () => { alive = false; stopTracking?.(); };
   }, []);
-  const disabled = busy || !navigator.locks || unavailable;
+  const locks = locksAvailable();
+  const disabled = busy || !locks || unavailable;
   const recovering = work?.root.authorityStatus === 'RECOVERY_PENDING';
 
-  function run(action: () => Promise<unknown>) {
+  function run(action: () => Promise<unknown>, done = 'Zapisano.') {
     if (active.current || !api) return;
     active.current = true;
+    ++refreshRevision.current;
     transaction.current = work;
     setBusy(true); setFailure(undefined); setNotice(undefined);
+    const shown = work;
     void (async () => {
       try {
+        if (!locksAvailable()) throw new UiRefusal('LOCKS_UNAVAILABLE');
+        if (shown) {
+          // Fresh durable context before the envelope is built; a different view is refused without sending.
+          const current = await api.workspace();
+          if (!current || !sameView(shown, current)) throw new UiRefusal('VIEW_STALE');
+          transaction.current = current;
+        }
+        if (setup && JSON.stringify(setup) !== JSON.stringify(await api.setup())) throw new UiRefusal('VIEW_STALE');
         await action();
-        setNotice('Zapisano.');
+        setNotice(done);
         channel.current?.postMessage('changed');
       } catch (error) {
         setFailure(failureText(error));
@@ -190,28 +238,42 @@ export function Home({ environment }: { environment: Environment }) {
     localStorage.setItem('poker-theme-' + environment, light ? 'dark' : 'light');
     setLight(!light);
   };
-  const activationSafe = !busy && !unavailable && !interrupted && !work?.game && !work?.draft && !work?.intent && !work?.root.transition && !work?.root.appProcess &&
+  const activationSafe = locks && !busy && !unavailable && !interrupted && !work?.game && !work?.draft && !work?.intent && !work?.root.transition && !work?.root.appProcess &&
     !work?.root.pendingMigrationId && !work?.root.safetyGates.locks.length && !work?.root.safetyGates.cashCheckRequired &&
     !work?.root.safetyGates.chipInventoryRequired && (!work || work.root.authorityStatus === 'ACTIVE');
+  const updateTile = registration && <Tile title="Aktualizacje">
+    <p>Sprawdzenie pobiera nową wersję w tle. Aktywacja jest możliwa wyłącznie w stabilnym stanie.</p>
+    <button disabled={busy || !online} onClick={() => run(() => registration.update(), 'Sprawdzono dostępność aktualizacji.')}>Sprawdź aktualizację</button></Tile>;
+  const diagnostic = import.meta.env.MODE === 'test' && section === 'Ustawienia' && !opening && <LockDiagnostic />;
   async function update() {
-    if (!waiting || !activationSafe || !api) return;
+    if (!waiting || !activationSafe || !api || !registration ||
+      waiting !== registration.waiting && waiting !== registration.active) throw new UiRefusal('VIEW_STALE');
     const state = await api.inspect();
     const root = state.root;
     if (state.binding) throw new Error('Aktualizacja poczeka na dokończenie przejścia.');
     if (root && (state.stage !== 'FINAL' || root.activeGameId || root.activeDraftId || root.activeOperationIntentId ||
       root.appProcess || root.pendingMigrationId || root.safetyGates.locks.length || root.safetyGates.cashCheckRequired ||
       root.safetyGates.chipInventoryRequired)) throw new Error('Aktualizacja poczeka na stabilny stan.');
-    const activated = new Promise<void>(resolve => {
-      if (waiting.state === 'activated') resolve();
-      else waiting.addEventListener('statechange', () => { if (waiting.state === 'activated') resolve(); });
-    });
     const info = await workerMessage(waiting, { type: 'GET_UPDATE_STATE' });
     if (info.protocol !== 2 || !info.target) throw new Error('Niezgodny protokół aktualizacji.');
     const answer = await workerMessage(waiting, { type: 'ACTIVATE_UPDATE', protocol: 2,
       source: info.selected ?? null, target: info.target, shellAsset: new URL(import.meta.url).pathname, root: root ?? null, local: state.local ?? null,
       setup: root ? null : await api.setup() });
     if (!answer.ok) throw new Error('Nie udało się aktywować aktualizacji w obecnym stanie.');
-    await activated;
+    await new Promise<void>((resolve, reject) => {
+      const finish = (error?: Error) => {
+        clearTimeout(timeout);
+        waiting.removeEventListener('statechange', changed);
+        if (error) reject(error); else resolve();
+      };
+      const changed = () => {
+        if (waiting.state === 'activated') finish();
+        else if (waiting.state === 'redundant') finish(new Error('Worker aktualizacji został zastąpiony.'));
+      };
+      const timeout = setTimeout(() => finish(new Error('Worker nie zakończył aktywacji. Sprawdź aktualizację ponownie.')), 20000);
+      waiting.addEventListener('statechange', changed);
+      changed();
+    });
     location.reload();
   }
   return <div className={'shell' + (light ? ' light' : '')}>
@@ -233,7 +295,8 @@ export function Home({ environment }: { environment: Environment }) {
         {!busy && notice && <p className="banner" role="status">{notice}</p>}
         {waiting && <div className="banner row"><span>{activationSafe ? 'Aktualizacja dostępna' : 'Aktualizacja poczeka na stabilny stan'}</span>
           <button disabled={!activationSafe} onClick={() => run(update)}>Aktywuj aktualizację</button></div>}
-
+        {!opening && !locks && failure !== locksText && <p className="banner danger" role="alert">{locksText}</p>}
+        {work?.draft?.state === 'CORRECTION' && <p className="banner" role="note">Rozpoczęto korektę zakończonej gry. Zapisz ją albo porzuć w sekcji Historia; do tego czasu powrót do gotowości, nowa gra i aktywacja aktualizacji są wstrzymane.</p>}
         {work?.root.safetyGates.locks.map(lock => <p className="banner danger" key={lock.lock} role="alert">{lock.reason}</p>)}
       </div>
       {cutover && <Tile title="Kontrolowane przejście TEST do V2">
@@ -261,8 +324,7 @@ export function Home({ environment }: { environment: Environment }) {
         {section === 'Gracze' && <SetupPlayers api={api} setup={setup} run={run} disabled={busy} />}
         {section === 'Ustawienia' && <div className="cards">
           <SetupColors key={setup.chipSet?.id ?? 'empty'} api={api} setup={setup} run={run} disabled={busy} />
-          {registration && <Tile title="Aktualizacje"><button disabled={busy || !online}
-            onClick={() => run(() => registration.update())}>Sprawdź aktualizację</button></Tile>}
+          {updateTile}
           <BackupPanel api={api} work={null} setup={setup} environment={environment} run={run} disabled={busy} />
         </div>}
       </>}
@@ -273,6 +335,7 @@ export function Home({ environment }: { environment: Environment }) {
           {recovering && section === 'Kasetka' && <ChipControl {...context} />}
           {recovering && (section === 'Gracze' || section === 'Ustawienia') &&
             <Tile title={section}><p>Zapis niedostępny do zakończenia recovery.</p></Tile>}
+          {recovering && section === 'Ustawienia' && updateTile}
           {!recovering && section === 'Rozgrywka' && <><div className="hero"><div><p>Pula rozgrywki</p>
             <strong>{money(work?.pool ? work.balances.get(work.pool.id) ?? 0 : 0)}</strong>
             <small>{work?.game ? 'Gra ' + work.game.gameNumber + ' · ' + work.game.gameDate : 'Brak aktywnej gry'}</small></div>
@@ -288,9 +351,10 @@ export function Home({ environment }: { environment: Environment }) {
           {!recovering && section === 'Gracze' && <Players {...context} />}
           {!recovering && section === 'Ustawienia' && <div className="cards"><Settings {...context} light={light} toggle={switchTheme} />
             <BackupPanel {...context} environment={environment} /><ChipSettings {...context} />
-            {registration && <Tile title="Aktualizacje"><button disabled={busy || !online} onClick={() => run(() => registration.update())}>Sprawdź aktualizację</button></Tile>}
+            {updateTile}
           </div>}
       </>}
+      {diagnostic}
     </main>
   </div>;
 }
