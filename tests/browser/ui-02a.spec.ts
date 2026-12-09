@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import type {} from './game-harness';
@@ -270,7 +271,7 @@ test('Diagnostic (TEST): real exclusive locks serialise and release online/offli
   for (const offline of [false, true]) {
     await context.setOffline(offline);
     await page.getByRole('button', { name: 'Uruchom test blokad' }).click();
-    for (const name of ['Dostępność API', 'Dwa żądania exclusive', 'Zwolnienie po błędzie', 'Zwolnienie po przerwaniu'])
+    for (const name of ['Dostępność API', 'Dwa żądania exclusive', 'Zwolnienie po błędzie', 'Anulowanie oczekującego żądania'])
       await expect(page.getByRole('row', { name: new RegExp(name + ' PASS ' + (offline ? 'offline' : 'online')) })).toBeVisible();
   }
   await context.setOffline(false);
@@ -279,6 +280,7 @@ test('Diagnostic (TEST): real exclusive locks serialise and release online/offli
   await page.getByRole('button', { name: 'Przygotuj test restartu' }).click();
   await expect(page.getByRole('row', { name: /Restart — przygotowanie PASS/ })).toBeVisible();
   await expect(page.getByRole('note')).toContainText('Blokada diagnostyczna jest trzymana');
+  await expect(page.getByRole('button', { name: 'Wyczyść wyniki' })).toBeDisabled();
   const held = await page.evaluate(async () => (await navigator.locks.query()).held!.map((row) => row.name));
   expect(held).toContain('poker-licznik-v5-test:diagnostic');
   expect(held).not.toContain('poker-licznik-v5-test:writer');
@@ -288,10 +290,53 @@ test('Diagnostic (TEST): real exclusive locks serialise and release online/offli
   await expect(page.getByRole('note')).toHaveCount(0);
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Pobierz raport diagnostyczny' }).click();
-  const report = JSON.parse(await (await (await download).createReadStream()).toArray().then((chunks) => Buffer.concat(chunks).toString('utf8')));
+  const bytes = Buffer.concat(await (await (await download).createReadStream()).toArray());
+  const report = JSON.parse(bytes.toString('utf8'));
   expect(report).toMatchObject({ kind: 'POKER_V5_WEB_LOCKS_DIAGNOSTIC', environment: 'TEST', lockName: 'poker-licznik-v5-test:diagnostic' });
   expect(report.steps.map((row: { result: string }) => row.result)).not.toContain('FAIL');
-  await expect(page.getByText(/SHA-256 raportu: [0-9a-f]{64}/)).toBeVisible();
+  await expect(page.getByText(createHash('sha256').update(bytes).digest('hex'), { exact: true })).toBeVisible();
   // Only the diagnostic localStorage record changed; IndexedDB is byte-for-byte the same.
   expect(await dump(page)).toEqual(before);
+});
+
+test('Diagnostic (TEST): rejected request, query timeout and failed restart marker release the diagnostic lock', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Otwieranie lokalnej bazy…')).toHaveCount(0);
+  await goTo(page, 'Ustawienia');
+  const error = page.getByRole('alert');
+  const arm = page.getByRole('button', { name: 'Przygotuj test restartu' });
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith('poker-lock-diagnostic-marker-')) throw new DOMException('Próba zapisu znacznika', 'QuotaExceededError');
+      original.call(this, key, value);
+    };
+  });
+  await arm.click();
+  await expect(error).toContainText('Próba zapisu znacznika');
+  const state = () => page.evaluate(async () => {
+    const { held, pending } = await navigator.locks.query();
+    return [...(held ?? []), ...(pending ?? [])].filter(row => row.name?.endsWith(':diagnostic'));
+  });
+  await expect.poll(state).toEqual([]);
+  await page.evaluate(() => {
+    const request = navigator.locks.request;
+    const query = navigator.locks.query;
+    let rejected = false, queries = 0;
+    navigator.locks.request = new Proxy(request, {
+      apply(target, receiver, args) {
+        if (String(args[0]).endsWith(':diagnostic') && !rejected) {
+          rejected = true;
+          return Promise.reject(new DOMException('Odmowa żądania', 'SecurityError'));
+        }
+        return Reflect.apply(target, receiver, args);
+      },
+    });
+    navigator.locks.query = () => queries++ === 0 ? new Promise(() => undefined) : query.call(navigator.locks);
+  });
+  await page.getByRole('button', { name: 'Uruchom test blokad' }).click();
+  await expect(page.getByRole('row', { name: /Dwa żądania exclusive FAIL/ })).toBeVisible({ timeout: 10000 });
+  await expect(page.getByRole('row', { name: /Anulowanie oczekującego żądania FAIL/ })).toBeVisible();
+  await expect.poll(state).toEqual([]);
+  await expect(page.getByRole('row', { name: /Restart .* PASS/ })).toHaveCount(0);
 });

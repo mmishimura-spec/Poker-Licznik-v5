@@ -95,7 +95,7 @@ test('C3 analogue: previous V2 build → R3 build with 3 players and 5 nominals 
     await expectPreserved(page);
     // The TEST diagnostic in the updated, offline-served shell; then restart (reload) while it holds its own lock.
     await page.getByRole('button', { name: 'Uruchom test blokad' }).click();
-    for (const name of ['Dostępność API', 'Dwa żądania exclusive', 'Zwolnienie po błędzie', 'Zwolnienie po przerwaniu'])
+    for (const name of ['Dostępność API', 'Dwa żądania exclusive', 'Zwolnienie po błędzie', 'Anulowanie oczekującego żądania'])
       await expect(page.getByRole('row', { name: new RegExp(name + ' PASS offline') })).toBeVisible();
     await page.getByRole('button', { name: 'Przygotuj test restartu' }).click();
     await expect(page.getByRole('row', { name: /Restart — przygotowanie PASS offline/ })).toBeVisible();
@@ -191,4 +191,51 @@ test('UI2-03: manual check before opening, in an interrupted state and after res
       await expect(target.getByRole('button', { name: 'Aktywuj aktualizację' })).toBeDisabled();
     } finally { await restored.close(); }
   } finally { await writeFile(path, original); }
+});
+
+test('V1 shell: close old clients before reaching V2 diagnostics without cutting over IndexedDB', async ({ context, page }) => {
+  const base = process.env.UI02A_V1_BASE_DIR;
+  test.skip(!base || !existsSync(base), 'UI02A_V1_BASE_DIR (TEST build V1) not provided');
+  test.setTimeout(60_000);
+  const next = 'dist/ui02a-next';
+  await rm(next, { recursive: true, force: true });
+  await cp(served, next, { recursive: true });
+  try {
+    await rm(served, { recursive: true, force: true });
+    await cp(base!, served, { recursive: true });
+    await page.goto('/');
+    await controlled(page);
+    await configure(page);
+    const before = await configurationCopy(page);
+    const version = (document: Page) => document.evaluate(async () =>
+      (await indexedDB.databases()).filter(db => db.name?.startsWith('poker-licznik')).map(db => db.version).sort());
+    expect(await version(page)).toEqual([10, 10]);
+
+    await rm(served, { recursive: true, force: true });
+    await cp(next, served, { recursive: true });
+    await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); });
+    await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state)).toBe('installed');
+    await page.reload();
+    await expectPreserved(page);
+    await expect(page.getByRole('heading', { name: 'Diagnostyka Web Locks (TEST)' })).toHaveCount(0);
+
+    // Empty client set lets the browser promote the worker, without using the legacy activation message.
+    const waiting = (context.serviceWorkers()).at(-1)!;
+    await page.close();
+    const restarted = await context.newPage();
+    await expect.poll(() => waiting.evaluate(() => (self as unknown as { registration: ServiceWorkerRegistration }).registration.active?.state)).toBe('activated');
+    await restarted.goto('/');
+    await expect(restarted.getByRole('heading', { name: 'Kontrolowane przejście TEST do V2' })).toBeVisible();
+    await goTo(restarted, 'Ustawienia');
+    await expect(restarted.getByRole('heading', { name: 'Diagnostyka Web Locks (TEST)' })).toBeVisible();
+    await restarted.getByRole('button', { name: 'Uruchom test blokad' }).click();
+    await expect(restarted.getByRole('row', { name: /Dwa żądania exclusive PASS online/ })).toBeVisible();
+    expect(await version(restarted)).toEqual([10, 10]);
+    expect(await shell(restarted)).toBeUndefined();
+    expect(before.players).toEqual([...players].sort());
+  } finally {
+    await rm(served, { recursive: true, force: true });
+    await cp(next, served, { recursive: true });
+    await rm(next, { recursive: true, force: true });
+  }
 });

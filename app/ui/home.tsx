@@ -77,6 +77,7 @@ export function Home({ environment }: { environment: Environment }) {
   const [registration, setRegistration] = useState<ServiceWorkerRegistration>();
   const [waiting, setWaiting] = useState<ServiceWorker>();
   const active = useRef(false);
+  const refreshRevision = useRef(0);
   const transaction = useRef<Workspace | null>(null);
   const channel = useRef<BroadcastChannel>(null);
   const opened = useRef<Api>(null);
@@ -108,14 +109,20 @@ export function Home({ environment }: { environment: Environment }) {
 
   useEffect(() => {
     const refresh = () => {
-      if (active.current || !opened.current) return;
+      if (opening || active.current || !opened.current) return;
       const current = opened.current;
+      const revision = ++refreshRevision.current;
+      const latest = () => revision === refreshRevision.current && opened.current === current && !active.current;
       current.inspect().then(async state => {
         const pending = state.binding !== undefined;
-        setWork(state.root ? await current.workspace() : null);
-        setSetup(!state.root && !pending ? await current.setup() : null);
+        const nextWork = state.root ? await current.workspace() : null;
+        const nextSetup = !state.root && !pending ? await current.setup() : null;
+        if (!latest()) return;
+        setWork(nextWork); setSetup(nextSetup);
         setUnavailable(pending); setInterrupted(pending);
-      }).catch(error => { setWork(null); setSetup(null); setUnavailable(true); setFailure(failureText(error)); });
+      }).catch(error => {
+        if (latest()) { setWork(null); setSetup(null); setUnavailable(true); setFailure(failureText(error)); }
+      });
     };
     const network = () => setOnline(navigator.onLine);
     // After sleep or app switching the view is read again from the durable state; nothing is renewed or retried.
@@ -129,6 +136,7 @@ export function Home({ environment }: { environment: Environment }) {
     window.addEventListener('online', network);
     window.addEventListener('offline', network);
     return () => {
+      ++refreshRevision.current;
       broadcasts.close(); channel.current = null;
       window.removeEventListener('focus', refresh);
       window.removeEventListener('pageshow', wake);
@@ -136,29 +144,46 @@ export function Home({ environment }: { environment: Environment }) {
       window.removeEventListener('online', network);
       window.removeEventListener('offline', network);
     };
-  }, [environment]);
+  }, [environment, opening]);
   useEffect(() => {
     const serviceWorker = navigator.serviceWorker;
     if (!import.meta.env.PROD || !serviceWorker) return;
     let alive = true;
+    let stopTracking: (() => void) | undefined;
     const track = (reg: ServiceWorkerRegistration) => {
       if (!alive) return;
       setRegistration(reg);
+      let revision = 0;
+      let installing: ServiceWorker | null = null;
       const inspect = () => {
         if (!alive) return;
+        const ticket = ++revision;
         if (reg.waiting) { setWaiting(reg.waiting); return; }
-        if (!reg.active) return;
-        workerMessage(reg.active, { type: 'GET_UPDATE_STATE' }).then(reply => {
-          if (alive && reply.pending) setWaiting(reg.active ?? undefined);
-        }, () => undefined);
+        const worker = reg.active;
+        if (!worker) { setWaiting(undefined); return; }
+        workerMessage(worker, { type: 'GET_UPDATE_STATE' }).then(reply => {
+          if (alive && ticket === revision) setWaiting(reply.protocol === 2 && reply.pending ? worker : undefined);
+        }, () => { if (alive && ticket === revision) setWaiting(undefined); });
       };
-      inspect();
-      reg.addEventListener('updatefound', () => reg.installing?.addEventListener('statechange', inspect));
+      const trackInstalling = () => {
+        installing?.removeEventListener('statechange', inspect);
+        installing = reg.installing;
+        installing?.addEventListener('statechange', inspect);
+        inspect();
+      };
+      trackInstalling();
+      reg.addEventListener('updatefound', trackInstalling);
+      serviceWorker.addEventListener('controllerchange', inspect);
+      stopTracking = () => {
+        installing?.removeEventListener('statechange', inspect);
+        reg.removeEventListener('updatefound', trackInstalling);
+        serviceWorker.removeEventListener('controllerchange', inspect);
+      };
     };
     serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(track, () => {
       if (alive) setFailure('Nie udało się przygotować powłoki offline.');
     });
-    return () => { alive = false; };
+    return () => { alive = false; stopTracking?.(); };
   }, []);
   const locks = locksAvailable();
   const disabled = busy || !locks || unavailable;
@@ -167,6 +192,7 @@ export function Home({ environment }: { environment: Environment }) {
   function run(action: () => Promise<unknown>, done = 'Zapisano.') {
     if (active.current || !api) return;
     active.current = true;
+    ++refreshRevision.current;
     transaction.current = work;
     setBusy(true); setFailure(undefined); setNotice(undefined);
     const shown = work;
@@ -179,6 +205,7 @@ export function Home({ environment }: { environment: Environment }) {
           if (!current || !sameView(shown, current)) throw new UiRefusal('VIEW_STALE');
           transaction.current = current;
         }
+        if (setup && JSON.stringify(setup) !== JSON.stringify(await api.setup())) throw new UiRefusal('VIEW_STALE');
         await action();
         setNotice(done);
         channel.current?.postMessage('changed');
@@ -219,24 +246,34 @@ export function Home({ environment }: { environment: Environment }) {
     <button disabled={busy || !online} onClick={() => run(() => registration.update(), 'Sprawdzono dostępność aktualizacji.')}>Sprawdź aktualizację</button></Tile>;
   const diagnostic = import.meta.env.MODE === 'test' && section === 'Ustawienia' && !opening && <LockDiagnostic />;
   async function update() {
-    if (!waiting || !activationSafe || !api) return;
+    if (!waiting || !activationSafe || !api || !registration ||
+      waiting !== registration.waiting && waiting !== registration.active) throw new UiRefusal('VIEW_STALE');
     const state = await api.inspect();
     const root = state.root;
     if (state.binding) throw new Error('Aktualizacja poczeka na dokończenie przejścia.');
     if (root && (state.stage !== 'FINAL' || root.activeGameId || root.activeDraftId || root.activeOperationIntentId ||
       root.appProcess || root.pendingMigrationId || root.safetyGates.locks.length || root.safetyGates.cashCheckRequired ||
       root.safetyGates.chipInventoryRequired)) throw new Error('Aktualizacja poczeka na stabilny stan.');
-    const activated = new Promise<void>(resolve => {
-      if (waiting.state === 'activated') resolve();
-      else waiting.addEventListener('statechange', () => { if (waiting.state === 'activated') resolve(); });
-    });
     const info = await workerMessage(waiting, { type: 'GET_UPDATE_STATE' });
     if (info.protocol !== 2 || !info.target) throw new Error('Niezgodny protokół aktualizacji.');
     const answer = await workerMessage(waiting, { type: 'ACTIVATE_UPDATE', protocol: 2,
       source: info.selected ?? null, target: info.target, shellAsset: new URL(import.meta.url).pathname, root: root ?? null, local: state.local ?? null,
       setup: root ? null : await api.setup() });
     if (!answer.ok) throw new Error('Nie udało się aktywować aktualizacji w obecnym stanie.');
-    await activated;
+    await new Promise<void>((resolve, reject) => {
+      const finish = (error?: Error) => {
+        clearTimeout(timeout);
+        waiting.removeEventListener('statechange', changed);
+        if (error) reject(error); else resolve();
+      };
+      const changed = () => {
+        if (waiting.state === 'activated') finish();
+        else if (waiting.state === 'redundant') finish(new Error('Worker aktualizacji został zastąpiony.'));
+      };
+      const timeout = setTimeout(() => finish(new Error('Worker nie zakończył aktywacji. Sprawdź aktualizację ponownie.')), 20000);
+      waiting.addEventListener('statechange', changed);
+      changed();
+    });
     location.reload();
   }
   return <div className={'shell' + (light ? ' light' : '')}>

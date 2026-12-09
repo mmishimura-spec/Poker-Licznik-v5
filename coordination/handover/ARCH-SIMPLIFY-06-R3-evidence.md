@@ -59,3 +59,11 @@ Node 22.23.5 lokalnie (repozytorium 24.x, CI 24). `--test-isolation=none` nieobs
 - O2: przy aktywnej korekcie „Wróć do gotowości” pokazuje ogólny komunikat AUTHORITY_DENIED; nota wskazuje przyczynę. Doprecyzowanie komunikatów w UI-02B/D.
 - O3: `CORRECTION_START` ustawia grę jako aktywną; po porzuceniu operator ponownie wybiera „Wróć do gotowości” (zachowanie domeny).
 - O4: druga karta tej samej instalacji nie jest blokowana przez UI; serializację zapewnia writer lock, a nieaktualny widok jest odrzucany (A2). Model jednej instancji pozostaje obowiązkiem operatora (DEC-590).
+
+## 6. Niezależny przegląd R3
+
+Rzeczywisty SW V1 (`f7bc012`) nadal serwuje powłokę V1 po pobraniu oczekującego SW V2. W Chromium zamknięcie wszystkich klientów i ponowne wejście online w tym samym profilu uruchamia powłokę V2. Aktywacja SW nie wybiera wtedy cache V2, ponieważ obie bazy pozostają w fizycznej wersji 10. Ustawienia udostępniają diagnostykę przed finansowo pustym cutover. Nie używano komunikatu aktywacji V1 ani nie usuwano danych. W tym stanie dostęp do nowej powłoki zależy od sieci. Próba offline w docelowej powłoce, fizyczny cutover i zachowanie tej samej instalacji iPadOS wymagają osobnego odbioru.
+
+Do powtórzenia testów PWA z lokalnymi buildami TEST: wygeneruj kontrakty i zbuduj TEST na `f7bc012`, `e4f4954` oraz na HEAD PR. Uruchom `UI02A_V1_BASE_DIR=<dist/test V1> UI02A_BASE_DIR=<dist/test V2> npx playwright test -c playwright.pwa.config.ts` z checkoutu HEAD, podając bezwzględne ścieżki do obu oddzielnych buildów bazowych.
+
+[Raport niezależny](../reports/codex/ARCH-SIMPLIFY-06-R3-REVIEW.md).

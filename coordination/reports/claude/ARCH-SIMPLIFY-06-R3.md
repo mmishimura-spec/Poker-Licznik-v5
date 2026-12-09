@@ -1,6 +1,6 @@
 # Raport ARCH-SIMPLIFY-06-R3 / UI-02A
 - Autor / data / Issue: Claude Code / 2026-12-09 / #20
-- Status: **PARTIAL**. Kod i dowody Chromium kompletne. Fizyczny iPad, cutover V1→V2 i C3 NOT RUN. Przegląd Codex oczekuje.
+- Status: **PARTIAL**. Kod i dowody Chromium kompletne. Fizyczny iPad, cutover V1→V2 i C3 NOT RUN. [Niezależny przegląd Codex](../codex/ARCH-SIMPLIFY-06-R3-REVIEW.md).
 - Baza / gałąź: `e4f4954` / `claude/as06-r3-ui-02a`; SHA w PR.
 - Zmiany (UI, bez silnika i reguł):
   - z #25 tylko „Porzuć korektę” (`CORRECTION_CANCEL`) i ręczne sprawdzanie aktualizacji w P, R i G; bez lease, fencing i odnowień;
