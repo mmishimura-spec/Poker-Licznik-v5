@@ -253,8 +253,12 @@ test('A: PARTIAL, NONE and UNKNOWN take no shortcut — no commit; recovery rema
   const partial = await dump(page);
   expect(actions(before, partial)).not.toContain('INTENT_COMMITTED');
   expect(partial.ledgerEntries).toEqual(before.ledgerEntries);
+  const lastEffect = async () => (intentOf(await dump(page)).observations.at(-1) as Row | undefined)?.effect;
   await page.getByRole('button', { name: 'Skutek nieznany' }).click();
+  await expect.poll(lastEffect).toBe('UNKNOWN');
+  await expect(page.getByRole('button', { name: 'Przygotuj fizyczny krok recovery' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Nie wykonano żadnego ruchu' }).click();
+  await expect.poll(lastEffect).toBe('NONE');
   const recorded = await dump(page);
   expect(intentOf(recorded).status).toBe('RECOVERY_REQUIRED');
   expect(actions(before, recorded)).not.toContain('INTENT_COMMITTED');
@@ -267,7 +271,7 @@ test('A: PARTIAL, NONE and UNKNOWN take no shortcut — no commit; recovery rema
   for (const name of ['Rozlicz wybrane fakty', 'Nie wykonano żadnego ruchu', 'Skutek nieznany'])
     await expect(page.getByRole('button', { name })).toHaveCount(1);
   await expect(page.getByText('Zapisz rzeczywiste wykonanie')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Przygotuj fizyczny krok recovery' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Przygotuj fizyczny krok recovery' })).toBeVisible();
 });
 
 test('UI2-05: centre lists cause, state and action; cash control and correction reachable; empty when nothing pending', async ({ page }) => {
