@@ -36,8 +36,8 @@ function groupBy<T, K>(rows: readonly T[], key: (row: T) => K) {
   return groups;
 }
 
-export async function listAutoJobs(db: Stores, owner: Uuid, expected: RootToken) {
-  const redemptions = await pendingRedemptionBackups(db, owner, expected, true);
+export async function listAutoJobs(db: Stores, expected: RootToken) {
+  const redemptions = await pendingRedemptionBackups(db, expected, true);
   const jobs: AutoJob[] = redemptions.map(({ backupId, kind, source }) => ({ backupId, kind, ...source }));
   const main = db.main;
   const projected = await locked(db, true, async () => {
@@ -47,8 +47,7 @@ export async function listAutoJobs(db: Stores, owner: Uuid, expected: RootToken)
     return main.transaction('r', names.map((name) => main.getStore(name)), async () => {
       const root = await readRoot(db);
       requireRootCas(root, expected);
-      requireState(local && same(authorityOf(root), local.context) && root.authorityStatus === 'ACTIVE' &&
-        root.lease?.ownerId === owner && Date.parse(root.lease.expiresAt) > Date.now(),
+      requireState(local && same(authorityOf(root), local.context) && root.authorityStatus === 'ACTIVE',
       'AUTHORITY_DENIED', 'Backup discovery requires current authority');
       if (root.transition || local.transition || root.pendingMigrationId || root.appProcess || root.activeOperationIntentId ||
         root.safetyGates.locks.length || root.safetyGates.cashCheckRequired || root.safetyGates.chipInventoryRequired) return;

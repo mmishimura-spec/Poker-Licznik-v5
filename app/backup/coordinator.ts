@@ -19,7 +19,7 @@ import type { BackupType } from './format';
 type CopyType = BackupType;
 type History = TableRecord<'backupHistory'>;
 type Stage = History['status'];
-type Request = { backupId: Uuid; commandId: Uuid; type: CopyType; owner: Uuid; expected: RootToken };
+type Request = { backupId: Uuid; commandId: Uuid; type: CopyType; expected: RootToken };
 type InternalRequest = Request & { jobs?: readonly AutoJob[] };
 type Artifact = Omit<History, 'status' | 'exportedAt' | 'verifiedAt' | 'errorCode'>;
 
@@ -30,9 +30,8 @@ async function context(db: Stores, request: Request) {
   const local = await readLocal(db);
   const root = await readRoot(db);
   requireRootCas(root, request.expected);
-  requireState(local && same(authorityOf(root), local.context) && root.authorityStatus === 'ACTIVE' &&
-    root.lease?.ownerId === request.owner && Date.parse(root.lease.expiresAt) > Date.now(),
-  'AUTHORITY_DENIED', 'Backup requires live ROOT/LOCAL authority and writer lease');
+  requireState(local && same(authorityOf(root), local.context) && root.authorityStatus === 'ACTIVE',
+  'AUTHORITY_DENIED', 'Backup requires live ROOT/LOCAL authority');
   requireState(!local.transition && !root.transition && !root.pendingMigrationId && !root.appProcess &&
     !root.activeOperationIntentId && !root.safetyGates.locks.length && !root.safetyGates.cashCheckRequired &&
     !root.safetyGates.chipInventoryRequired, 'RECOVERY_REQUIRED', 'Backup requires a stable point');
@@ -113,8 +112,7 @@ export async function captureSnapshot(db: Stores, authorized: Root, backupId: Uu
     requireState(same(root, authorized), 'REVISION_CONFLICT', 'ROOT changed during backup capture');
     await checkRootReferences(db, root);
     requireState(await db.main.getStore('metadata').count() === 1, 'DATA_INVALID', 'Backup requires a single ROOT');
-    const { lease, writerFencingToken, ...projection } = root;
-    void [lease, writerFencingToken];
+    const projection = root;
     const arrays = await Promise.all(tableNames.filter((name) => name !== 'metadata')
       .map(async (name) => [name, await db.main.getStore(name).toArray()] as const));
     return contractSchemas.HomeSnapshotV1.parse({
@@ -155,10 +153,10 @@ function mutation(stage: Stage, request: Request, identity: Artifact | undefined
 async function record(db: Stores, request: Request, stage: Stage, identity?: Artifact, errorCode?: StorageError['code'], failedStage?: Stage) {
   const draftId = (await readRoot(db))?.activeDraftId;
   const draft = draftId ? await db.main.getStore('gameDrafts').where('draftId').equals(draftId).first() : undefined;
-  const { businessRevision, installationId, authorityEpoch, databaseId, dataGenerationId, environment, fencingToken } = request.expected;
+  const { businessRevision, installationId, authorityEpoch, databaseId, dataGenerationId, environment } = request.expected;
   const input: OrdinaryEnvelope = {
-    contractVersion: 1, commandHash: emptyHash, commandId: request.commandId, idempotencyKey: request.commandId,
-    issuedAt: new Date().toISOString(), authority: { installationId, authorityEpoch, databaseId, dataGenerationId, environment, fencingToken },
+    contractVersion: 2, commandHash: emptyHash, commandId: request.commandId, idempotencyKey: request.commandId,
+    issuedAt: new Date().toISOString(), authority: { installationId, authorityEpoch, databaseId, dataGenerationId, environment },
     revisions: { expectedBusinessRevision: businessRevision, expectedIntentRevision: null,
       ...(draft ? { expectedDraftId: draft.draftId, expectedDraftRevision: draft.draftRevision }
         : { expectedDraftId: null, expectedDraftRevision: null }) },
@@ -174,8 +172,8 @@ async function record(db: Stores, request: Request, stage: Stage, identity?: Art
         'VALIDATION_FAILED', 'Backup generation has not been recorded');
       return mutation(stage, request, identity, previous, errorCode, failedStage);
     },
-  } }, { requireWebLocks: true });
-  return write({ command, owner: request.owner, expected: request.expected });
+  } });
+  return write({ command, expected: request.expected });
 }
 
 function fileError(error: unknown) {
@@ -275,14 +273,14 @@ export function backupCoordinator(db: Stores) {
     // Keep retries of a file operation serialized through its MAIN receipt.
     return locked({ ...db, lockName: `${db.lockName}:backup` }, true, () => perform(stage, request, external));
   }
-  function cleanup(owner: Uuid, expected: RootToken, contextId?: Uuid) {
+  function cleanup(expected: RootToken, contextId?: Uuid) {
     const id = contextId ?? contractSchemas.U.parse(crypto.randomUUID());
     return locked({ ...db, lockName: `${db.lockName}:backup` }, true, () => locked(db, true, async () => {
-      const root = await context(db, { owner, expected, backupId: id, commandId: id, type: 'LOCAL' });
+      const root = await context(db, { expected, backupId: id, commandId: id, type: 'LOCAL' });
       return cleanupLocal(db, await directory(db), root);
     }));
   }
-  async function flushAuto(owner: Uuid, expected?: RootToken) {
+  async function flushAuto(expected?: RootToken) {
     return locked({ ...db, lockName: `${db.lockName}:backup-auto` }, true, async () => {
       const current = async () => {
         const root = await readRoot(db);
@@ -290,18 +288,17 @@ export function backupCoordinator(db: Stores) {
         return rootToken(root);
       };
       const authority = expected ?? await current();
-      const jobs = await listAutoJobs(db, owner, authority);
+      const jobs = await listAutoJobs(db, authority);
       const refreshed = async () => {
         const token = await current();
         requireState(token.dataGenerationId === authority.dataGenerationId && token.databaseId === authority.databaseId &&
-          token.authorityEpoch === authority.authorityEpoch && token.installationId === authority.installationId &&
-          token.fencingToken === authority.fencingToken, 'AUTHORITY_DENIED', 'AUTO authority changed; requalification required');
+          token.authorityEpoch === authority.authorityEpoch && token.installationId === authority.installationId && token.environment === authority.environment, 'AUTHORITY_DENIED', 'AUTO authority changed; requalification required');
         return token;
       };
       if (!jobs.length) return [];
       const projected = await locked(db, true, async () => {
         const token = await refreshed();
-        const root = await context(db, { owner, expected: token, backupId: jobs[0]!.backupId,
+        const root = await context(db, { expected: token, backupId: jobs[0]!.backupId,
           type: 'LOCAL', commandId: jobs[0]!.backupId });
         return inspectLocalFiles(db, await directory(db), root);
       });
@@ -321,7 +318,7 @@ export function backupCoordinator(db: Stores) {
         // Historical VERIFIED without a live file is not proof of completion or permission to replace immutable bytes.
         const backupId = prior?.verifiedAt ?
           await stageId(newest.backupId, `RECAPTURE:${capture.technicalRevision}`) : newest.backupId;
-        const request = { backupId, type: 'LOCAL' as const, owner, jobs: batch };
+        const request = { backupId, type: 'LOCAL' as const, jobs: batch };
         await run('GENERATED', { ...request, expected: capture, commandId: await stageId(backupId, 'GENERATED') });
         const outcome = await run('VERIFIED', { ...request, expected: await refreshed(), commandId: await stageId(backupId, 'VERIFIED') });
         if (outcome.status === 'COMMITTED' || outcome.status === 'ALREADY_COMMITTED') {
@@ -330,23 +327,23 @@ export function backupCoordinator(db: Stores) {
           completed.push(backupId);
         }
       }
-      await cleanup(owner, await refreshed(), jobs[0]!.backupId);
+      await cleanup(await refreshed(), jobs[0]!.backupId);
       return completed;
     });
   }
   return {
     flushAuto,
     cleanup,
-    obligations: (owner: Uuid, expected: RootToken, files: readonly { type: CopyType; file: Blob }[]) =>
-      inspectObligations(db, owner, expected, files),
-    cleanupExternal: async (owner: Uuid, expected: RootToken, folder: FileSystemDirectoryHandle,
+    obligations: (expected: RootToken, files: readonly { type: CopyType; file: Blob }[]) =>
+      inspectObligations(db, expected, files),
+    cleanupExternal: async (expected: RootToken, folder: FileSystemDirectoryHandle,
       names: readonly string[]) => {
       const files = await Promise.all([...new Set(names)].map(async (name) => {
         const handle = await existing(folder, name);
         const file = await handle?.getFile();
         return handle && file ? { type: 'EXTERNAL' as const, file, handle } : undefined;
       }));
-      return inspectObligations(db, owner, expected, files.filter((file) => file !== undefined), folder);
+      return inspectObligations(db, expected, files.filter((file) => file !== undefined), folder);
     },
     generate: (request: Request) => run('GENERATED', request),
     export: (request: Request, destination: FileSystemFileHandle) => run('EXPORTED', request, destination),

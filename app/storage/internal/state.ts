@@ -33,7 +33,7 @@ export async function readLocal(db: Stores): Promise<Installation | undefined> {
     Promise.all([db.local.installation.toCollection().primaryKeys(), db.local.installation.get(localKey)]));
   requireState(keys.length <= 1 && (keys.length === 0 || keys[0] === localKey), 'DATA_INVALID', 'Invalid LOCAL singleton');
   if (keys.length === 0) return undefined;
-  const parsed = contractSchemas.InstallationAuthorityRecordV1.safeParse(value);
+  const parsed = contractSchemas.InstallationAuthorityRecordV2.safeParse(value);
   requireState(parsed.success, 'DATA_INVALID', 'Invalid LOCAL record or version');
   const local = parsed.data;
   requireState(local.context.environment === db.environment &&
@@ -47,12 +47,11 @@ export async function readRoot(db: Stores): Promise<Root | undefined> {
   const rows = await db.main.getStore('metadata').toArray();
   requireState(rows.length <= 1, 'DATA_INVALID', 'Invalid ROOT singleton');
   if (!rows.length) return undefined;
+  requireState(rows[0]?.schemaVersion === baseline, 'UNKNOWN_CONTRACT_VERSION', 'Unknown ROOT schema version');
   const root = parseRecord('metadata', rows[0]);
-  requireState(root.schemaVersion === baseline, 'UNKNOWN_CONTRACT_VERSION', 'Unknown ROOT schema version');
   requireState(root.environment === db.environment && root.activeBuild.environment === db.environment &&
     root.activeBuild.minSchemaVersion <= root.schemaVersion && root.activeBuild.maxSchemaVersion >= root.schemaVersion &&
-    root.businessRevision <= root.recoveryRevision && root.recoveryRevision <= root.technicalRevision &&
-    (!root.lease || root.lease.fencingToken === root.writerFencingToken),
+    root.businessRevision <= root.recoveryRevision && root.recoveryRevision <= root.technicalRevision,
     'DATA_INVALID', 'Invalid ROOT context or revisions');
   const context = authorityOf(root);
   requireState(!root.transition || same(context, root.transition.phase === 'PREPARED'

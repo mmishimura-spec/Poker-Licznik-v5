@@ -9,6 +9,7 @@ import { hashDomain } from '../game/context';
 import { contractSchemas } from '../contracts';
 import type { CommandEnvelope, Uuid } from '../contracts';
 import type { Environment } from '../storage/internal/schema';
+import { environments } from '../environment';
 import { rootToken } from '../storage/internal/guards';
 import { cents, gameDate, id, money, prepareTransition, prepare } from './commands';
 import type { Api, Workspace } from './commands';
@@ -16,12 +17,20 @@ import { Field, Form, Tile } from './forms';
 import type { Run } from './forms';
 
 async function buildFor(environment: Environment) {
-  return { buildId: await hashDomain('BUILD', { environment, version: 1 }), version: '5.0.0', environment,
-    minSchemaVersion: 1, maxSchemaVersion: 1 };
+  return { buildId: await hashDomain('BUILD', { environment, version: 2 }), version: '5.0.0', environment,
+    minSchemaVersion: 2, maxSchemaVersion: 2 };
 }
 const continuationKey = (environment: Environment) => 'poker-pending-' + environment;
-async function pendingFolder(environment: Environment) {
-  return (await navigator.storage.getDirectory()).getDirectoryHandle('poker-transitions-' + environment, { create: true });
+async function withWriterLock<T>(environment: Environment, action: () => Promise<T>) {
+  if (!navigator.locks) throw new Error('AUTHORITY_DENIED');
+  return navigator.locks.request(environments[environment].databaseName + ':writer', { mode: 'exclusive' }, lock => {
+    if (!lock) throw new Error('AUTHORITY_DENIED');
+    return action();
+  });
+}
+
+async function pendingFolder(environment: Environment, create = false) {
+  return (await navigator.storage.getDirectory()).getDirectoryHandle('poker-transitions-' + environment, { create });
 }
 
 async function keepCommand(environment: Environment, command: CommandEnvelope) {
@@ -30,10 +39,12 @@ async function keepCommand(environment: Environment, command: CommandEnvelope) {
   if (bytes.length > 2 * 1024 ** 2) throw new Error('Zbyt duże polecenie instalacji.');
   const available = await estimateSpace().catch(() => null);
   if (available === null || available < recoveryReserveBytes + bytes.length * 2) throw new Error('STORAGE_QUOTA_EXCEEDED');
-  const folder = await pendingFolder(environment);
-  const file = await folder.getFileHandle(command.commandId + '.json', { create: true });
-  await writeFile(file, bytes);
-  if (await (await file.getFile()).text() !== serialized) throw new Error('Nie można bezpiecznie zapisać wznowienia.');
+  await withWriterLock(environment, async () => {
+    const folder = await pendingFolder(environment, true);
+    const file = await folder.getFileHandle(command.commandId + '.json', { create: true });
+    await writeFile(file, bytes);
+    if (await (await file.getFile()).text() !== serialized) throw new Error('Nie można bezpiecznie zapisać wznowienia.');
+  });
 }
 
 async function readCommand(environment: Environment, commandId: Uuid) {
@@ -47,20 +58,20 @@ async function readCommand(environment: Environment, commandId: Uuid) {
     if (!(error instanceof DOMException) || error.name !== 'NotFoundError') throw error;
   }
   const saved = durable ?? sessionStorage.getItem(continuationKey(environment));
-  return saved ? contractSchemas.CommandEnvelopeV1.parse(JSON.parse(saved)) : null;
+  return saved ? contractSchemas.CommandEnvelopeV2.parse(JSON.parse(saved)) : null;
 }
 
 async function clearCommand(environment: Environment, commandId: Uuid) {
   sessionStorage.removeItem(continuationKey(environment));
   try {
-    await (await pendingFolder(environment)).removeEntry(commandId + '.json');
+    await withWriterLock(environment, async () => (await pendingFolder(environment)).removeEntry(commandId + '.json'));
   } catch (error) {
     if (!(error instanceof DOMException) || error.name !== 'NotFoundError') throw error;
   }
 }
 
-export function ContinueInstallation({ api, environment, owner, run, disabled }: {
-  api: Api; environment: Environment; owner: Uuid; run: Run; disabled: boolean;
+export function ContinueInstallation({ api, environment, run, disabled }: {
+  api: Api; environment: Environment; run: Run; disabled: boolean;
 }) {
   const [state, setState] = useState<Awaited<ReturnType<Api['inspect']>>>();
   const [command, setCommand] = useState<CommandEnvelope | null>();
@@ -105,12 +116,12 @@ export function ContinueInstallation({ api, environment, owner, run, disabled }:
             result = await api.continueInstallation(binding.transitionId);
           } else if (command.payload.type === 'OPENING_BALANCE') result = await api.openingBalance(command, build);
           else if (command.payload.type === 'RESTORE_ACTIVATE' && expected) result = await api.activateImport(command,
-            { owner, expected, localRevision: current.local.revision });
+            { expected, localRevision: current.local.revision });
           else {
             const protection = current.binding?.protectedBranch;
             const source = protection ? await (await (await navigator.storage.getDirectory())
               .getDirectoryHandle('poker-backups-' + environment)).getFileHandle(protection.backupId + '.json') : undefined;
-            result = await api.importBackup(command, { type, owner, expected, localRevision: current.local.revision,
+            result = await api.importBackup(command, { type, expected, localRevision: current.local.revision,
               ...(file instanceof File && file.size ? { file } : {}), ...(source ? { protection: source } : {}) }, build);
           }
           if (result === 'FINAL') { await clearCommand(environment, binding.commandId); return; }
@@ -274,17 +285,17 @@ export function download(data: Blob, name: string) {
   document.body.append(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
-export function BackupPanel({ api, work, setup, environment, owner, run, disabled }: {
-  api: Api; work: Workspace | null; setup?: Setup; environment: Environment; owner: Uuid; run: Run; disabled: boolean;
+export function BackupPanel({ api, work, setup, environment, run, disabled }: {
+  api: Api; work: Workspace | null; setup?: Setup; environment: Environment; run: Run; disabled: boolean;
 }) {
   const [exported, select] = useState<Uuid>();
   const root = work?.root;
   const last = work?.backups.filter(row => row.status === 'VERIFIED').sort((a, b) => b.verifiedAt!.localeCompare(a.verifiedAt!))[0];
-  const opfs = async () => (await navigator.storage.getDirectory()).getDirectoryHandle('poker-backups-' + environment, { create: true });
+  const opfs = async () => (await navigator.storage.getDirectory()).getDirectoryHandle('poker-backups-' + environment);
   const request = async (backupId: Uuid, type: 'LOCAL' | 'EXTERNAL') => {
     const current = (await api.inspect()).root;
     if (!current) throw new Error('Brak aktywnej bazy.');
-    return { backupId, type, commandId: id(), owner, expected: rootToken(current) };
+    return { backupId, type, commandId: id(), expected: rootToken(current) };
   };
   return <div className="stack">
     {root?.authorityStatus === 'ACTIVE' && <Tile title="Kopie zapasowe">
@@ -297,13 +308,18 @@ export function BackupPanel({ api, work, setup, environment, owner, run, disable
       <button disabled={disabled} onClick={() => run(async () => {
         const backupId = id();
         await api.backup.generate(await request(backupId, 'EXTERNAL'));
-        const folder = await opfs();
-        const staged = await folder.getFileHandle('export-' + backupId + '.json', { create: true });
+        const { folder, staged } = await withWriterLock(environment, async () => {
+          const folder = await opfs();
+          return { folder, staged: await folder.getFileHandle('export-' + backupId + '.json', { create: true }) };
+        });
         await api.backup.export(await request(backupId, 'EXTERNAL'), staged);
         const file = await staged.getFile();
         const contents = new Blob([await file.arrayBuffer()], { type: 'application/json' });
         download(contents, 'Poker-' + backupId + '.json');
-        await folder.removeEntry(staged.name);
+        await withWriterLock(environment, async () => {
+          const actual = await folder.getFileHandle(staged.name);
+          if (await actual.isSameEntry(staged)) await folder.removeEntry(staged.name);
+        });
         select(backupId);
       })}>Pobierz kopię zewnętrzną</button></div>
       {(exported || work?.backups.some(row => row.backupType === 'EXTERNAL' && row.status !== 'GENERATED')) &&
@@ -358,7 +374,7 @@ export function BackupPanel({ api, work, setup, environment, owner, run, disable
           await keepCommand(environment, command);
           for (let i = 0; i < 5; i++) {
             state = await api.inspect();
-            const result = await api.importBackup(command, { file, type, owner, localRevision: state.local!.revision,
+            const result = await api.importBackup(command, { file, type, localRevision: state.local!.revision,
               expected: state.root ? rootToken(state.root) : null, ...(setup && { expectedSetup: setup }), ...(protection ? { protection } : {}) }, build);
             if (result === 'FINAL') { await clearCommand(environment, command.commandId); return; }
           }
@@ -374,8 +390,8 @@ export function BackupPanel({ api, work, setup, environment, owner, run, disable
   </div>;
 }
 
-export function Activate({ api, work, owner, disabled, run }: {
-  api: Api; work: Workspace; owner: Uuid; disabled: boolean; run: Run;
+export function Activate({ api, work, disabled, run }: {
+  api: Api; work: Workspace; disabled: boolean; run: Run;
 }) {
   const binding = work.root.recoveryAuthorityBinding;
   if (binding?.reason !== 'RESTORE') return <Tile title="Finanse zablokowane"><p>Odtworzono obraz do odczytu. Brak dowodu kompletności zobowiązań wyklucza aktywację awaryjną.</p></Tile>;
@@ -389,7 +405,7 @@ export function Activate({ api, work, owner, disabled, run }: {
       await keepCommand(work.root.environment, command);
       for (let i = 0; i < 5; i++) {
         const state = await api.inspect();
-        if (await api.activateImport(command, { owner, expected: rootToken(state.root!), localRevision: state.local!.revision }) === 'FINAL') { await clearCommand(work.root.environment, command.commandId); return; }
+        if (await api.activateImport(command, { expected: rootToken(state.root!), localRevision: state.local!.revision }) === 'FINAL') { await clearCommand(work.root.environment, command.commandId); return; }
       }
     }}><label className="check"><input type="checkbox" required /> Kontrole fizyczne są aktualne.</label></Form>
   </Tile>;

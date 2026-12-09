@@ -18,8 +18,8 @@ import { readRoot } from '../../app/storage/internal/state';
 import type { Intent } from '../../app/game/physical';
 
 const id = (number: number) => contractSchemas.U.parse('00000000-0000-4000-8000-' + number.toString(16).padStart(12, '0'));
-const ids = { owner: id(1), alice: id(2), bob: id(3), red: id(4), blue: id(5), game: id(6), session: id(7), family: id(8), set: id(9), carol: id(12) };
-const build = { buildId: '4'.repeat(64), version: '5.0.0', environment: 'TEST' as const, minSchemaVersion: 1, maxSchemaVersion: 1 };
+const ids = { alice: id(2), bob: id(3), red: id(4), blue: id(5), game: id(6), session: id(7), family: id(8), set: id(9), carol: id(12) };
+const build = { buildId: '4'.repeat(64), version: '5.0.0', environment: 'TEST' as const, minSchemaVersion: 2, maxSchemaVersion: 2 };
 let db: Stores | undefined;
 async function opened() { return db ??= await openStores('TEST'); }
 async function current() {
@@ -36,7 +36,7 @@ async function setup(threePlayers = false) {
     colorId, denominationCents, displayName, displayOrder: denominationCents, displayColor: '#112233',
     lowStockThreshold: { kind: 'COUNT', quantity: 0 }, status: 'ACTIVE', archivedAt: null, createdAt: stamp,
   });
-  const command = await signGameCommand({ commandId: id(11), commandHash: '0'.repeat(64), contractVersion: 1,
+  const command = await signGameCommand({ commandId: id(11), commandHash: '0'.repeat(64), contractVersion: 2,
     idempotencyKey: 'bootstrap', expectedLocalRevision: reserve.revision, issuedAt: stamp, authority: {
       installationId: reserve.context.installationId, authorityStatus: 'UNASSIGNED', authorityEpoch: 0,
       databaseId: null, dataGenerationId: null, environment: 'TEST',
@@ -58,7 +58,7 @@ async function setup(threePlayers = false) {
         createdAt: stamp, changeReason: 'INITIALIZATION' },
     });
     for (let i = 0; i < 5; i++) stages.push(await openingBalance(await opened(), command, build));
-    await api.lease(ids.owner, 300_000);
+
     return stages;
   } finally { api.close(); }
 }
@@ -71,21 +71,21 @@ async function prepare(payload: unknown, commandId = contractSchemas.U.parse(cry
   const draft = root.activeDraftId ? await store.main.getStore('gameDrafts').where('draftId').equals(root.activeDraftId).first() : undefined;
   const intent = root.activeOperationIntentId ? await store.main.getStore('operationIntents').get(root.activeOperationIntentId) : undefined;
   const expected = rootToken(root);
-  const { installationId, databaseId, dataGenerationId, authorityEpoch, environment, fencingToken } = expected;
-  return { expected, command: await signGameCommand({ commandId, commandHash: '0'.repeat(64), contractVersion: 1,
+  const { installationId, databaseId, dataGenerationId, authorityEpoch, environment } = expected;
+  return { expected, command: await signGameCommand({ commandId, commandHash: '0'.repeat(64), contractVersion: 2,
     idempotencyKey: commandId, issuedAt: new Date().toISOString(),
-    authority: { installationId, databaseId, dataGenerationId, authorityEpoch, environment, fencingToken, ...authorityOverride },
+    authority: { installationId, databaseId, dataGenerationId, authorityEpoch, environment, ...authorityOverride },
     revisions: { expectedBusinessRevision: root.businessRevision, expectedDraftId: draft?.draftId ?? null,
       expectedDraftRevision: draft?.draftRevision ?? null, expectedIntentRevision: expectedIntentRevision ?? intent?.intentRevision ?? null }, payload }) };
 }
 
-async function execute(input: Prepared, fault?: 'abort' | 'quota' | 'unknown', owner = ids.owner) {
+async function execute(input: Prepared, fault?: 'abort' | 'quota' | 'unknown') {
   const store = await opened();
   const fail = () => { throw new DOMException('Injected at durable audit boundary', fault === 'quota' ? 'QuotaExceededError' : 'AbortError'); };
   const estimate = navigator.storage.estimate;
   if (fault === 'quota' || fault === 'abort') store.main.getStore('auditEvents').hook('creating').subscribe(fail);
   if (fault === 'unknown') navigator.storage.estimate = async () => ({});
-  try { return await gameDispatcher(store)(input.command, owner, input.expected); }
+  try { return await gameDispatcher(store)(input.command, input.expected); }
   catch (error) {
     return { error: error instanceof StorageError ? error.code : String(error),
       ...(error instanceof RedemptionRequiresSettlement && { nextCommands: error.nextCommands }) };
@@ -198,13 +198,13 @@ async function settled(gameId = ids.game, sessionId = ids.session, cash = 2100) 
 
 async function executePublic(input: Prepared) {
   const api = await openGame('TEST');
-  try { return await api.dispatch(input.command, ids.owner, input.expected); }
+  try { return await api.dispatch(input.command, input.expected); }
   finally { api.close(); }
 }
 
-async function pendingRedemptionBackups(owner = ids.owner, expected?: ReturnType<typeof rootToken>) {
+async function pendingRedemptionBackups(expected?: ReturnType<typeof rootToken>) {
   const api = await openGame('TEST');
-  try { return await api.pendingRedemptionBackups(owner, expected ?? rootToken(await current())); }
+  try { return await api.pendingRedemptionBackups(expected ?? rootToken(await current())); }
   finally { api.close(); }
 }
 
@@ -266,7 +266,7 @@ declare global {
 }
 async function autoActions() {
   const store = await opened();
-  const jobs = await listAutoJobs(store, ids.owner, await currentToken());
+  const jobs = await listAutoJobs(store, await currentToken());
   const events = await store.main.getStore('auditEvents').bulkGet(jobs.map((job) => job.auditEventId));
   return events.map((row) => row?.payload.action);
 }
@@ -296,7 +296,7 @@ export function backupTestApi() {
       const controller = new SolverController();
       try {
         const requestId = randomId();
-        const current = () => api.allocationInput(requestId, ids.owner, { mode: 'START' });
+        const current = () => api.allocationInput(requestId, { mode: 'START' });
         const input = await current();
         const pending = controller.solve(input);
         controller.cancel();
@@ -308,7 +308,7 @@ export function backupTestApi() {
     readBackup,
     sign: signGameCommand,
     async request(backupId = randomId(), type: 'LOCAL' | 'EXTERNAL' = 'LOCAL') {
-      return { backupId, commandId: randomId(), type, owner: ids.owner, expected: await currentToken() };
+      return { backupId, commandId: randomId(), type, expected: await currentToken() };
     },
   };
 }

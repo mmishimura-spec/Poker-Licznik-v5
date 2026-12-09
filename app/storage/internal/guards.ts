@@ -33,7 +33,7 @@ export function rootToken(root: Root) {
     environment: root.environment,
     dataGenerationId: root.dataGenerationId,
     authorityEpoch: root.authorityEpoch,
-    fencingToken: root.writerFencingToken,
+    schemaVersion: root.schemaVersion,
   };
 }
 
@@ -46,9 +46,12 @@ export function requireRootCas(root: Root | undefined, expected: RootToken | nul
 export async function locked<T>(db: Stores, required: boolean, action: () => Promise<T>): Promise<T> {
   const manager = navigator.locks;
   if (typeof manager?.request === 'function') {
-    return manager.request(db.lockName, { mode: 'exclusive' }, () => action());
+    return manager.request(db.lockName, { mode: 'exclusive' }, lock => {
+      requireState(lock, 'AUTHORITY_DENIED', 'Web Lock refused');
+      return action();
+    });
   }
-  requireState(!required, 'AUTHORITY_DENIED', 'Web Locks required for cross-store transition');
+  requireState(!required, 'AUTHORITY_DENIED', 'Web Locks are required for writes');
   return action();
 }
 

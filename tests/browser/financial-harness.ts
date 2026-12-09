@@ -144,19 +144,19 @@ function financialRules(invalidColor = false): InternalRules {
 }
 
 export function financialCommands(open: () => Promise<Stores>, current: () => Promise<Root>,
-  sign: (input: unknown) => Promise<CommandEnvelope>, owner: typeof alice, commandFixture: unknown) {
+  sign: (input: unknown) => Promise<CommandEnvelope>, _owner: typeof alice, commandFixture: unknown) {
   return {
     prepare: async (index: number, kind: 'correction' | 'cr04' = 'correction') => {
       const root = await current();
       const expected = rootToken(root);
-      const { installationId, databaseId, dataGenerationId, authorityEpoch, environment, fencingToken } = expected;
+      const { installationId, databaseId, dataGenerationId, authorityEpoch, environment } = expected;
       const payload = kind === 'correction'
         ? { type: 'CORRECTION', gameId, baseRevisionId: firstRevision, mode: 'RECORD_CORRECTION',
             proposal: { gameDate: null, participants: [], funding: [] }, reason: 'Korekta przypisania rozliczenia' }
         : { ...contractSchemas.Command_CASH_CONTROL_RESOLVE.parse(commandFixture), cause: 'CR04' };
-      const command = await sign({ contractVersion: 1, commandId: id(800 + index), commandHash: hash,
+      const command = await sign({ contractVersion: 2, commandId: id(800 + index), commandHash: hash,
         idempotencyKey: 'financial-test-' + index, issuedAt: stamp, authority: {
-          installationId, databaseId, dataGenerationId, authorityEpoch, environment, fencingToken,
+          installationId, databaseId, dataGenerationId, authorityEpoch, environment,
         }, payload, revisions: { expectedBusinessRevision: root.businessRevision, expectedDraftId: null,
           expectedDraftRevision: null, expectedIntentRevision: null } });
       return { command, expected };
@@ -177,7 +177,7 @@ export function financialCommands(open: () => Promise<Stores>, current: () => Pr
         reservedStorageBytes: 90000 };
       try {
         const writer = createInternalWriter(store, fault === 'unregistered' ? {} : financialRules(fault === 'color'));
-        return { result: await writer({ ...prepared, owner, ...(fault !== 'missing' && { preflight }) }), recordsWritten };
+        return { result: await writer({ ...prepared, ...(fault !== 'missing' && { preflight }) }), recordsWritten };
       } catch (error) {
         return { error: error && typeof error === 'object' && 'code' in error ? String(error.code) : String(error), recordsWritten };
       } finally {

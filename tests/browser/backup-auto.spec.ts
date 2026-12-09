@@ -10,10 +10,10 @@ test('B04 commits a redemption and a zero exit once across failed backup attempt
     await dev.setup(true);
     await dev.start(ids.game, ids.session, 3100, true);
     const api = await window.dev05.open();
-    const prior = await api.backup.flushAuto(ids.owner);
+    const prior = await api.backup.flushAuto();
     await dev.doCommand({ type: 'CHIP_REDEMPTION', sessionId: ids.session, playerId: ids.alice, playerConsentConfirmed: true,
       returnMode: 'PARTIAL', returnedChips: [{ colorId: ids.red, quantity: 2 }] });
-    const deferred = await api.backup.flushAuto(ids.owner);
+    const deferred = await api.backup.flushAuto();
     await dev.commitFull();
     await dev.doCommand({ type: 'CHIP_REDEMPTION', sessionId: ids.session, playerId: ids.carol, playerConsentConfirmed: true,
       returnMode: 'EXIT_WITHOUT_CHIPS', zeroChipsConfirmed: true });
@@ -44,7 +44,7 @@ test('B04 commits a redemption and a zero exit once across failed backup attempt
         return nativeAdd.call(this, value, key);
       };
       try {
-        await api.backup.flushAuto(ids.owner);
+        await api.backup.flushAuto();
         throw new Error('Failure was not injected: ' + boundary);
       } catch (error) {
         if ((error as { code?: string }).code !== 'TRANSACTION_ABORTED') throw error;
@@ -71,11 +71,11 @@ test('B04 commits a redemption and a zero exit once across failed backup attempt
   const completed = await page.evaluate(async () => {
     const dev = window.dev04;
     const api = await window.dev05.open(), rival = await window.dev05.open();
-    const workers = await Promise.all([api.backup.flushAuto(dev.ids.owner), rival.backup.flushAuto(dev.ids.owner)]);
+    const workers = await Promise.all([api.backup.flushAuto(), rival.backup.flushAuto()]);
     const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('poker-backups-TEST');
     const [backupId] = workers.flat();
     const file = await (await dir.getFileHandle(backupId + '.json')).getFile();
-    const retry = await api.backup.flushAuto(dev.ids.owner);
+    const retry = await api.backup.flushAuto();
     api.close();
     rival.close();
     return { workers, retry, file: await file.text(), state: await dev.image() };
@@ -108,7 +108,7 @@ test('B04 settlement backup waits for controls and keeps the external obligation
     const dev = window.dev04, { ids } = dev;
     await dev.setup();
     const api = await window.dev05.open();
-    const obligations = async (external?: File) => api.backup.obligations(ids.owner, await dev.currentToken(),
+    const obligations = async (external?: File) => api.backup.obligations(await dev.currentToken(),
       external ? [{ type: 'EXTERNAL', file: external }] : []);
     const old = await window.dev05.request(undefined, 'EXTERNAL');
     const storage = await navigator.storage.getDirectory();
@@ -121,10 +121,10 @@ test('B04 settlement backup waits for controls and keeps the external obligation
     const oldFile = await exportCopy(old.backupId, 'older.json');
     await api.backup.verify(await window.dev05.request(old.backupId, 'EXTERNAL'), oldFile);
     await dev.settled();
-    const deferred = await api.backup.flushAuto(ids.owner);
+    const deferred = await api.backup.flushAuto();
     const pending = await obligations(await oldFile.getFile());
     await dev.cashControl('AFTER_GAME', 2300, ids.session);
-    const completed = await api.backup.flushAuto(ids.owner);
+    const completed = await api.backup.flushAuto();
     const next = await window.dev05.request(undefined, 'EXTERNAL');
     await api.backup.generate(next);
     const exported = await exportCopy(next.backupId, 'settled.json');
@@ -132,13 +132,13 @@ test('B04 settlement backup waits for controls and keeps the external obligation
     api.close();
 
     const reopened = await window.dev05.open();
-    const query = (files: Parameters<typeof reopened.backup.obligations>[2]) =>
-      dev.currentToken().then((token) => reopened.backup.obligations(ids.owner, token, files));
+    const query = (files: Parameters<typeof reopened.backup.obligations>[1]) =>
+      dev.currentToken().then((token) => reopened.backup.obligations(token, files));
     const afterRestart = await query([]);
     await reopened.backup.verify(await window.dev05.request(next.backupId, 'EXTERNAL'), exported);
     const verified = await query([{ type: 'EXTERNAL', file: await exported.getFile() }]);
     const missing = await query([]);
-    await reopened.backup.cleanupExternal(ids.owner, await dev.currentToken(), storage, ['older.json', 'settled.json']);
+    await reopened.backup.cleanupExternal(await dev.currentToken(), storage, ['older.json', 'settled.json']);
     const retainedExternal = await Promise.all(['older.json', 'settled.json'].map((name) =>
       storage.getFileHandle(name).then(() => name, () => null)));
     const image = await dev.image();
@@ -164,7 +164,7 @@ test('B05 retries real cleanup and preserves historical VERIFIED, the protected 
     await dev.settled();
     await dev.cashControl('AFTER_GAME', 2300, ids.session);
     const api = await window.dev05.open();
-    const initial = await api.backup.flushAuto(ids.owner);
+    const initial = await api.backup.flushAuto();
     const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('poker-backups-TEST');
     const idsKept = [...initial];
     const orphan = await window.dev05.request();
@@ -192,7 +192,7 @@ test('B05 retries real cleanup and preserves historical VERIFIED, the protected 
     FileSystemDirectoryHandle.prototype.removeEntry = async function () {
       throw new DOMException('Injected cleanup interruption', 'AbortError');
     };
-    try { await api.backup.cleanup(ids.owner, await dev.currentToken()); }
+    try { await api.backup.cleanup(await dev.currentToken()); }
     catch (error) { interrupted = error instanceof DOMException && error.name === 'AbortError'; }
     finally { FileSystemDirectoryHandle.prototype.removeEntry = remove; }
     const available = async () => Promise.all(idsKept.map((id) =>
@@ -200,25 +200,45 @@ test('B05 retries real cleanup and preserves historical VERIFIED, the protected 
     const afterFailure = await available();
     api.close();
     const reopened = await window.dev05.open();
-    const removed = await reopened.backup.cleanup(ids.owner, await dev.currentToken());
-    const replay = await reopened.backup.cleanup(ids.owner, await dev.currentToken());
+    const queued = await dev.prepare({ type: 'PLAYER_CREATE', playerId: dev.randomId(), displayName: 'Próba konfliktu cleanup' });
+    queued.expected.technicalRevision--;
+    let writer: ReturnType<typeof dev.execute> | undefined;
+    let waited = false;
+    FileSystemDirectoryHandle.prototype.removeEntry = async function (...args) {
+      if (!writer) {
+        writer = dev.execute(queued);
+        for (let attempt = 0; attempt < 30; attempt++) {
+          const locks = await navigator.locks.query();
+          if (locks.pending?.some(lock => lock.name === 'poker-licznik-v5-test:writer')) { waited = true; break; }
+          await new Promise(resolve => setTimeout(resolve, 10));
+        }
+      }
+      return remove.apply(this, args);
+    };
+    let removed;
+    try { removed = await reopened.backup.cleanup(await dev.currentToken()); }
+    finally { FileSystemDirectoryHandle.prototype.removeEntry = remove; }
+    const queuedResult = await writer;
+    const replay = await reopened.backup.cleanup(await dev.currentToken());
     const after = await available();
     const state = await dev.image();
     const newSession = dev.randomId();
     await dev.settled(dev.randomId(), newSession, 2300);
-    const deferred = await reopened.backup.flushAuto(ids.owner);
+    const deferred = await reopened.backup.flushAuto();
     const protectedBeforeReplacement = (await available())[1];
     const financial = await dev.image();
     const cashAccount = (financial.accounts as { id: string; type: string }[]).find(({ type }) => type === 'CASH')!;
     const cash = (financial.ledgerEntries as { accountId: string; signedAmountCents: number }[]).filter(({ accountId }) =>
       accountId === cashAccount.id).reduce((total, entry) => total + entry.signedAmountCents, 0);
     await dev.cashControl('AFTER_GAME', cash, newSession);
-    const replacement = await reopened.backup.flushAuto(ids.owner);
+    const replacement = await reopened.backup.flushAuto();
     const protectedAfterReplacement = (await available())[1];
     reopened.close();
-    return { idsKept, before, interrupted, afterFailure, removed, replay, after, state, deferred,
+    return { waited, queuedResult, idsKept, before, interrupted, afterFailure, removed, replay, after, state, deferred,
       protectedBeforeReplacement, replacement, protectedAfterReplacement };
   });
+  expect(result.waited).toBe(true);
+  expect(result.queuedResult).toEqual({ error: 'REVISION_CONFLICT' });
   expect(result.idsKept).toHaveLength(5);
   expect(result.interrupted).toBe(true);
   expect(result.afterFailure).toEqual(result.idsKept);

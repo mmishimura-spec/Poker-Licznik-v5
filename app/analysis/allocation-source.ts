@@ -9,12 +9,11 @@ import { inspect } from '../storage/internal/transition';
 import { same } from '../storage/internal/state';
 
 type Target = { mode: 'START' } | { mode: 'REBUY'; participantId: Uuid; targetCents: number; source: 'CASH' | 'RESERVE' };
-export async function readAllocationInput(db: Stores, requestId: Uuid, owner: Uuid, target: Target) {
+export async function readAllocationInput(db: Stores, requestId: Uuid, target: Target) {
   const before = await inspect(db);
-  requireState(before.stage === 'FINAL' && before.root?.authorityStatus === 'ACTIVE' && before.root.lease?.ownerId === owner &&
-    Date.parse(before.root.lease.expiresAt) > Date.now() && !before.root.activeOperationIntentId &&
+  requireState(before.stage === 'FINAL' && before.root?.authorityStatus === 'ACTIVE' && !before.root.activeOperationIntentId &&
     !before.root.safetyGates.locks.length && !before.root.safetyGates.cashCheckRequired && !before.root.safetyGates.chipInventoryRequired,
-  'AUTHORITY_DENIED', 'Solver requires an active stable installation and writer lease');
+  'AUTHORITY_DENIED', 'Solver requires an active stable installation');
   const names = ['metadata', 'players', 'accounts', 'games', 'gameParticipants', 'gameDrafts', 'settings', 'chipSets',
     'chipMovements', 'operationIntents', 'ledgerTransactions', 'ledgerEntries'] as const;
   const snapshot = await db.main.transaction('r', names.map(name => db.main.getStore(name)), async () => {
@@ -69,7 +68,7 @@ export async function readAllocationInput(db: Stores, requestId: Uuid, owner: Uu
     setting: key => snapshot.settings.find(row => row.key === key),
     chips: () => projectChips(snapshot.sets, snapshot.movements, snapshot.intents) }, target.mode, players, '5.0.0');
   const after = await inspect(db);
-  requireState(after.stage === 'FINAL' && same(root, after.root) && Date.parse(root.lease!.expiresAt) > Date.now(),
+  requireState(after.stage === 'FINAL' && same(root, after.root),
     'REVISION_CONFLICT', 'Allocation context changed before publication');
   return input;
 }

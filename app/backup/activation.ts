@@ -9,10 +9,10 @@ import { advanceTransition, inspect } from '../storage/internal/transition';
 import { commandHash } from '../storage/internal/writer';
 import { stageAudit } from './importer';
 
-export interface TransitionOptions { owner: Uuid; expected: RootToken; localRevision: number }
+export interface TransitionOptions { expected: RootToken; localRevision: number }
 
-export async function activateImported(db: Stores, input: unknown, { owner, expected, localRevision }: TransitionOptions) {
-  const command = contractSchemas.CommandEnvelopeV1.parse(input);
+export async function activateImported(db: Stores, input: unknown, { expected, localRevision }: TransitionOptions) {
+  const command = contractSchemas.CommandEnvelopeV2.parse(input);
   const { payload } = command;
   requireState(payload.type === 'RESTORE_ACTIVATE' && await commandHash(command) === command.commandHash,
     'VALIDATION_FAILED', 'Invalid activation command');
@@ -53,8 +53,7 @@ export async function activateImported(db: Stores, input: unknown, { owner, expe
     preflight: async (current) => {
       if (current.binding) return;
       const live = current.root;
-      requireState(live && same(authorityOf(live), from) && live.lease?.ownerId === owner &&
-        Date.parse(live.lease.expiresAt) > Date.now() && !live.safetyGates.locks.length &&
+      requireState(live && same(authorityOf(live), from) && !live.safetyGates.locks.length &&
         !live.safetyGates.cashCheckRequired && !live.safetyGates.chipInventoryRequired,
       'AUTHORITY_DENIED', 'Physical verification is incomplete');
       await requireCurrentControls(db, live, payload.cashReconciliationId, payload.chipInventoryId,
@@ -62,7 +61,7 @@ export async function activateImported(db: Stores, input: unknown, { owner, expe
     },
     main: (current) => {
       requireState(current, 'DATA_INVALID', 'Activation lost ROOT');
-      const next = advance(contractSchemas.metadata.parse({ ...current, ...binding.to, activatedAt: stamp }), 'R', now);
+      const next = advance(contractSchemas.MetadataV2.parse({ ...current, ...binding.to, activatedAt: stamp }), 'R', now);
       return { root: next, event: result(next) };
     },
     final: result,

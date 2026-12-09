@@ -18,7 +18,6 @@ type Verified = Awaited<ReturnType<typeof readBackup>>;
 type StagePayload = Extract<AuditEvent['payload'], { transitionId: Uuid }>;
 
 export interface ImportOptions {
-  owner?: Uuid;
   expected: RootToken | null;
   localRevision: number;
   file?: File;
@@ -91,7 +90,7 @@ function checkSource(command: CommandEnvelope, copy: Verified) {
 }
 
 export async function importSnapshot(db: Stores, input: unknown, options: ImportOptions, build: Root['activeBuild']) {
-  const command = contractSchemas.CommandEnvelopeV1.parse(input);
+  const command = contractSchemas.CommandEnvelopeV2.parse(input);
   const { payload } = command;
   requireState((payload.type === 'RESTORE' || payload.type === 'EMERGENCY_TAKEOVER') &&
     await commandHash(command) === command.commandHash, 'VALIDATION_FAILED', 'Invalid import command');
@@ -125,7 +124,7 @@ export async function importSnapshot(db: Stores, input: unknown, options: Import
   requireState(options.file, 'VALIDATION_FAILED', 'Uncommitted import requires the actual backup file');
   const copy = await readBackup(options.file, db.environment, options.type);
   checkSource(command, copy);
-  requireState(build.minSchemaVersion <= copy.snapshot.schemaVersion && build.maxSchemaVersion >= copy.snapshot.schemaVersion,
+  requireState(build.minSchemaVersion === 2 && build.maxSchemaVersion === 2,
     'UNKNOWN_CONTRACT_VERSION', 'Build cannot open the imported schema');
   const emergency = payload.type === 'EMERGENCY_TAKEOVER';
   const now = Date.now(), stamp = new Date(now).toISOString();
@@ -152,7 +151,7 @@ export async function importSnapshot(db: Stores, input: unknown, options: Import
   }
   const installed = advance(recordSchemas.metadata.parse({
     ...projected, ...binding.to,
-    lastRestoreId: emergency ? null : binding.transitionId, lastWrite: null, lease: null, writerFencingToken: 0,
+    lastRestoreId: emergency ? null : binding.transitionId, lastWrite: null, schemaVersion: 2,
     safetyGates: { ...projected.safetyGates, cashCheckRequired: true, chipInventoryRequired: true,
       locks: unresolvedObligations ? [{ lock: 'RECOVERY_REQUIRED', reason: 'Zobowiązania różnią się od zabezpieczonej gałęzi', activatedAt: stamp }]
         : projected.safetyGates.locks },
@@ -178,8 +177,7 @@ export async function importSnapshot(db: Stores, input: unknown, options: Import
           'REVISION_CONFLICT', 'Confirm replacement of the current pre-opening configuration');
       }
       if (current.root && !current.binding) {
-        requireState(current.root.authorityStatus === 'ACTIVE' && options.owner && current.root.lease?.ownerId === options.owner &&
-          Date.parse(current.root.lease.expiresAt) > Date.now(), 'AUTHORITY_DENIED', 'Import requires live authority');
+        requireState(current.root.authorityStatus === 'ACTIVE', 'AUTHORITY_DENIED', 'Import requires live authority');
       }
       if (current.root) {
         // PREPARE advances R once. Its immutable binding and CAS distinguish it from a business change.
@@ -190,8 +188,6 @@ export async function importSnapshot(db: Stores, input: unknown, options: Import
       const space = await estimateSpace().catch(() => null);
       requireState(space !== null && space >= copy.bytes.byteLength * 3 + recoveryReserveBytes,
         'STORAGE_QUOTA_EXCEEDED', 'Import cannot reserve staging and recovery space');
-      requireState(current.binding || !current.root || current.root.lease && Date.parse(current.root.lease.expiresAt) > Date.now(),
-        'AUTHORITY_DENIED', 'Import preflight outlived its authority');
     },
     main: () => ({ root: installed, event: stage(installed),
       replacement: { ...image, settings: image.settings.map((row) => ({ ...row, lastWrite: null })),

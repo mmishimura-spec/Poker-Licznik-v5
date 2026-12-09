@@ -2,13 +2,13 @@ import canonicalize from 'canonicalize';
 import { financialReads, financialWrites } from './financial';
 import { activeCorrectionSchemas, auditTypeByAction, contractSchemas } from '../../contracts';
 import type { AuditEvent, CommandEnvelope, CommandName, TableName, TableRecord, Uuid } from '../../contracts';
-import { advance, locked, requirePreflight, requireRootCas, revisions, rootToken, writeTransaction } from './guards';
+import { advance, locked, requirePreflight, requireRootCas, revisions, writeTransaction } from './guards';
 import type { Effect, Preflight, RootToken } from './guards';
 import { parseRecord, requireState, rowKey } from './schema';
 import type { Installation, Root, Stores } from './schema';
 import { assertUnusedCommandId, authorityOf, checkReceipt, checkRootReferences, nextRevision, readLocal, readRoot, same, scopeFor } from './state';
 
-export type OrdinaryEnvelope = Extract<CommandEnvelope, { authority: { fencingToken: number } }>;
+export type OrdinaryEnvelope = Exclude<CommandEnvelope, { expectedLocalRevision: number }>;
 type Address = { table: TableName; key: string };
 export type Mutation = {
   [N in Exclude<TableName, 'metadata' | 'auditEvents'>]: {
@@ -73,36 +73,10 @@ function activeContext(root: Root | undefined, local: Installation | undefined, 
   'AUTHORITY_DENIED', 'ROOT/LOCAL not authorized for ordinary writes');
 }
 
-export function takeLease(db: Stores, expected: RootToken, owner: Uuid, durationMs: number, recoveryControl = false) {
-  requireState(contractSchemas.U.safeParse(owner).success && Number.isSafeInteger(durationMs) && durationMs > 0,
-    'VALIDATION_FAILED', 'Invalid lease request');
-  return locked(db, false, () => writeTransaction(async () => {
-    const local = await readLocal(db);
-    return db.main.transaction('rw', db.main.getStore('metadata'), async () => {
-      const root = await readRoot(db);
-      activeContext(root, local, recoveryControl);
-      requireRootCas(root, expected);
-      const now = Date.now();
-      requireState(!root.lease || root.lease.ownerId === owner || Date.parse(root.lease.expiresAt) <= now,
-        'AUTHORITY_DENIED', 'Writer lease is held');
-      const liveOwner = root.lease?.ownerId === owner && Date.parse(root.lease.expiresAt) > now;
-      const fencingToken = liveOwner ? root.writerFencingToken : nextRevision(root.writerFencingToken);
-      const next = parseRecord('metadata', {
-        ...advance(root, 'T', now), writerFencingToken: fencingToken,
-        lease: { ownerId: owner, fencingToken, expiresAt: new Date(now + durationMs).toISOString() },
-      });
-      await db.main.getStore('metadata').put(next);
-      return rootToken(next);
-    });
-  }));
-}
-
-function authorize(root: Root, request: OrdinaryEnvelope, owner: Uuid, now: number) {
+function authorize(root: Root, request: OrdinaryEnvelope) {
   const a = request.authority;
   requireState(root.dataGenerationId === a.dataGenerationId, 'GENERATION_MISMATCH', 'Old generation');
-  requireState(root.writerFencingToken === a.fencingToken, 'FENCING_TOKEN_MISMATCH', 'Old fence');
-  requireState(root.lease?.ownerId === owner && Date.parse(root.lease.expiresAt) > now &&
-    root.authorityEpoch === a.authorityEpoch && root.environment === a.environment &&
+  requireState(root.authorityEpoch === a.authorityEpoch && root.environment === a.environment &&
     root.installationId === a.installationId && root.databaseId === a.databaseId, 'AUTHORITY_DENIED', 'Wrong writer authority');
 }
 
@@ -285,7 +259,6 @@ function auditRecord(template: AuditTemplate, root: Root, request: OrdinaryEnvel
 
 export interface WriteInput {
   command: unknown;
-  owner: Uuid;
   expected: RootToken;
   preflight?: Preflight;
 }
@@ -295,9 +268,9 @@ export type WriteResult =
   | { status: 'RECOVERY_REQUIRED' | 'REJECTED'; error: ReturnType<typeof contractSchemas.DomainErrorV1.parse>;
       auditEventId: Uuid; intentId: Uuid | null };
 
-export function createInternalWriter(db: Stores, rules: InternalRules, options?: { requireWebLocks: true; recoveryControl?: true }) {
+export function createInternalWriter(db: Stores, rules: InternalRules, options?: { recoveryControl?: true }) {
   return async (input: WriteInput): Promise<WriteResult> => {
-    const parsed = contractSchemas.CommandEnvelopeV1.safeParse(input.command);
+    const parsed = contractSchemas.CommandEnvelopeV2.safeParse(input.command);
     requireState(parsed.success && !('expectedLocalRevision' in parsed.data), 'VALIDATION_FAILED', 'Bad ordinary command');
     const request = parsed.data;
     const type = request.payload.type;
@@ -310,7 +283,7 @@ export function createInternalWriter(db: Stores, rules: InternalRules, options?:
     const rule = rules[request.payload.type];
     requireState(rule, 'AUTHORITY_DENIED', 'No internal command handler registered');
     requireState(await commandHash(request) === request.commandHash, 'VALIDATION_FAILED', 'Command hash mismatch');
-    return locked(db, options?.requireWebLocks === true, () => writeTransaction(async () => {
+    return locked(db, true, () => writeTransaction(async () => {
       const local = await readLocal(db);
       const names = new Set<TableName>(['metadata', 'auditEvents', 'games', 'gameDrafts', 'operationIntents',
         'migrationHistory', ...rule.tables]);
@@ -323,7 +296,7 @@ export function createInternalWriter(db: Stores, rules: InternalRules, options?:
         const root = await db.main.transaction('r', stores, async () => {
           const root = await readRoot(db);
           activeContext(root, local, options?.recoveryControl);
-          authorize(root, request, input.owner, now);
+          authorize(root, request);
           await checkRootReferences(db, root);
           if (await lookup(db, root, request)) return;
           if (rule.receipt.kind === 'CAS_ONLY') {
@@ -342,7 +315,7 @@ export function createInternalWriter(db: Stores, rules: InternalRules, options?:
       return db.main.transaction('rw', stores, async () => {
         const root = await readRoot(db);
         activeContext(root, local, options?.recoveryControl);
-        authorize(root, request, input.owner, Date.now());
+        authorize(root, request);
         await checkRootReferences(db, root);
         const previous = await lookup(db, root, request);
         if (previous?.receipt?.kind === 'STANDARD') {

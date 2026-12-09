@@ -26,26 +26,26 @@ export function gameDate() {
   return parts.format(new Date());
 }
 
-const commandBase = (commandId: Uuid) => ({ commandId, commandHash: '0'.repeat(64), contractVersion: 1,
+const commandBase = (commandId: Uuid) => ({ commandId, commandHash: '0'.repeat(64), contractVersion: 2,
   idempotencyKey: commandId, issuedAt: new Date().toISOString() });
 export async function prepare(work: Workspace, payload: unknown) {
   const expected = rootToken(work.root);
-  const { installationId, databaseId, dataGenerationId, authorityEpoch, environment, fencingToken } = expected;
+  const { installationId, databaseId, dataGenerationId, authorityEpoch, environment } = expected;
   return { expected, command: await signGameCommand({
-    ...commandBase(id()), authority: { installationId, databaseId, dataGenerationId, authorityEpoch, environment, fencingToken },
+    ...commandBase(id()), authority: { installationId, databaseId, dataGenerationId, authorityEpoch, environment },
     revisions: { expectedBusinessRevision: work.root.businessRevision, expectedDraftId: work.draft?.draftId ?? null,
       expectedDraftRevision: work.draft?.draftRevision ?? null, expectedIntentRevision: work.intent?.intentRevision ?? null }, payload,
   }) };
 }
 
-export async function send(api: Api, owner: Uuid, work: Workspace, payload: unknown) {
+export async function send(api: Api, work: Workspace, payload: unknown) {
   const { command, expected } = await prepare(work, payload);
   if (work.root.authorityStatus === 'RECOVERY_PENDING') {
-    const response = await api.recoveryControl(command, owner, expected);
+    const response = await api.recoveryControl(command, expected);
     if ('error' in response) throw new Error(response.error.code);
     return response;
   }
-  const { response } = await api.dispatch(command, owner, expected);
+  const { response } = await api.dispatch(command, expected);
   if ('error' in response) throw new Error(response.error.code);
   return response;
 }

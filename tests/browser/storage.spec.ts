@@ -60,7 +60,7 @@ for (const variant of ['no-root', 'no-local', 'mismatch', 'version', 'dangling']
 test('T03 refuses an existing newer physical database version without upgrade or reset', async ({ page }) => {
   const result = await page.evaluate(async () => {
     await new Promise<void>((resolve, reject) => {
-      const open = indexedDB.open('poker-licznik-v5-test', 20);
+      const open = indexedDB.open('poker-licznik-v5-test', 30);
       open.onupgradeneeded = () => open.result.createObjectStore('fixture').put('unchanged', 'marker');
       open.onsuccess = () => { open.result.close(); resolve(); };
       open.onerror = () => reject(open.error);
@@ -78,13 +78,26 @@ test('T03 refuses an existing newer physical database version without upgrade or
     });
     return { check, marker };
   });
-  expect(result).toEqual({ check: { error: 'UNKNOWN_CONTRACT_VERSION' }, marker: [20, 'unchanged'] });
+  expect(result).toEqual({ check: { error: 'UNKNOWN_CONTRACT_VERSION' }, marker: [30, 'unchanged'] });
+});
+
+test('T03 verified pre-opening cutover blocks mixed versions and resumes without recreating V1', async ({ page }) => {
+  const result = await page.evaluate(() => window.dev02.cutoverEvidence());
+  expect(result.before).toEqual({ error: 'UNKNOWN_CONTRACT_VERSION' });
+  expect(result.wrong).toEqual({ error: 'DATA_INVALID' });
+  expect(result.interrupted).toBe(true);
+  expect(result.mixed).toEqual({ error: 'UNKNOWN_CONTRACT_VERSION' });
+  expect(result.players).toEqual(result.setup.players);
+  expect(result.versions).toEqual([20, 20]);
+  expect(result.local).toMatchObject({ recordVersion: 2, context: { authorityStatus: 'UNASSIGNED' } });
+  expect(result.financial).toBe(0);
+  expect(result.retired).toBe('VersionError');
 });
 
 test('T04 a registered synthetic write publishes one atomic record, ROOT and receipt', async ({ page }) => {
   const evidence = await page.evaluate(async () => {
     await window.dev02.seed('active');
-    await window.dev02.lease();
+
     const prepared = await window.dev02.prepare('player', 1);
     const unknown = await window.dev02.execute(prepared, 'empty');
     const before = await window.dev02.snapshot();
@@ -94,18 +107,18 @@ test('T04 a registered synthetic write publishes one atomic record, ROOT and rec
   expect(evidence.unknown).toEqual({ error: 'AUTHORITY_DENIED' });
   expect(evidence.before.data.players).toEqual([]);
   expect(evidence.result).toHaveProperty('result.status', 'COMMITTED');
-  expect(evidence.result).toHaveProperty('result.revisions', { businessRevision: 2, recoveryRevision: 2, technicalRevision: 3 });
+  expect(evidence.result).toHaveProperty('result.revisions', { businessRevision: 2, recoveryRevision: 2, technicalRevision: 2 });
   expect(evidence.after.data.players).toHaveLength(1);
   expect(evidence.after.data.auditEvents).toHaveLength(1);
   expect(evidence.after.data.auditEvents?.[0]).toMatchObject({
-    receipt: { kind: 'STANDARD', businessRevision: 2, recoveryRevision: 2, technicalRevision: 3 },
+    receipt: { kind: 'STANDARD', businessRevision: 2, recoveryRevision: 2, technicalRevision: 2 },
   });
 });
 
 test('T05 abort during real IndexedDB transaction rolls back first successful request', async ({ page }) => {
   const evidence = await page.evaluate(async () => {
     await window.dev02.seed('active');
-    await window.dev02.lease();
+
     const settings = await window.dev02.prepare('player', 4);
     const before = await window.dev02.snapshot();
     const result = await window.dev02.execute(settings, 'abort');
@@ -119,7 +132,7 @@ test('T05 abort during real IndexedDB transaction rolls back first successful re
 test('T06 T and R increments, CAS-only replay and no-op without audit', async ({ page }) => {
   const evidence = await page.evaluate(async () => {
     await window.dev02.seed('draft');
-    await window.dev02.lease();
+
     const initial = await window.dev02.token();
     const setting = await window.dev02.prepare('theme', 5);
     const technical = await window.dev02.execute(setting);
@@ -129,13 +142,13 @@ test('T06 T and R increments, CAS-only replay and no-op without audit', async ({
     const business = await window.dev02.execute(await window.dev02.prepare('player', 8));
     return { initial, technical, noOp, retry, draft, business, after: await window.dev02.snapshot() };
   });
-  expect(evidence.initial).toMatchObject({ businessRevision: 1, recoveryRevision: 1, technicalRevision: 2 });
-  expect(evidence.technical).toHaveProperty('result.revisions', { businessRevision: 1, recoveryRevision: 1, technicalRevision: 3 });
+  expect(evidence.initial).toMatchObject({ businessRevision: 1, recoveryRevision: 1, technicalRevision: 1 });
+  expect(evidence.technical).toHaveProperty('result.revisions', { businessRevision: 1, recoveryRevision: 1, technicalRevision: 2 });
   expect(evidence.noOp).toHaveProperty('result.changed', false);
-  expect(evidence.noOp).toHaveProperty('result.revisions.technicalRevision', 3);
+  expect(evidence.noOp).toHaveProperty('result.revisions.technicalRevision', 2);
   expect(evidence.retry).toHaveProperty('result.status', 'ALREADY_COMMITTED');
-  expect(evidence.draft).toHaveProperty('result.revisions', { businessRevision: 1, recoveryRevision: 2, technicalRevision: 4 });
-  expect(evidence.business).toHaveProperty('result.revisions', { businessRevision: 2, recoveryRevision: 3, technicalRevision: 5 });
+  expect(evidence.draft).toHaveProperty('result.revisions', { businessRevision: 1, recoveryRevision: 2, technicalRevision: 3 });
+  expect(evidence.business).toHaveProperty('result.revisions', { businessRevision: 2, recoveryRevision: 3, technicalRevision: 4 });
   expect(evidence.after.data.auditEvents).toHaveLength(1);
   expect(evidence.after.data.settings?.[0]).toMatchObject({ value: 'DARK', revision: 2, lastWrite: { committedRevision: 2 } });
   expect(evidence.after.data.gameDrafts?.[0]).toMatchObject({ draftRevision: 2, lastWrite: { committedRevision: 2 } });
@@ -155,9 +168,9 @@ test('T06 maximum revision refuses the write without overflow', async ({ page })
 test('T07 stale ROOT, setting and draft revision are distinct compare-and-swap failures', async ({ page }) => {
   const evidence = await page.evaluate(async () => {
     await window.dev02.seed('draft');
-    await window.dev02.lease();
+
     const staleRoot = await window.dev02.prepare('player', 31);
-    await window.dev02.lease();
+    await window.dev02.execute(await window.dev02.prepare('player', 30));
     const root = await window.dev02.execute(staleRoot);
     const setting = await window.dev02.prepare('theme', 32);
     const staleSetting = await window.dev02.prepare('theme', 33);
@@ -179,14 +192,10 @@ test('T07 stale ROOT, setting and draft revision are distinct compare-and-swap f
   expect(evidence.before.data.settings).toEqual(evidence.after.data.settings);
 });
 
-for (const mode of ['Web Locks', 'fallback']) {
-  test(`T08 two tabs share one commit and one rejection (${mode})`, async ({ page, context }) => {
-    await page.evaluate(async () => { await window.dev02.seed('active'); await window.dev02.lease(); });
+test('T08 two tabs share one commit and one rejection under Web Locks', async ({ page, context }) => {
+    await page.evaluate(async () => { await window.dev02.seed('active'); });
     const other = await context.newPage();
     await ready(other);
-    if (mode === 'fallback') {
-      await Promise.all([page.evaluate(() => window.dev02.disableLocks()), other.evaluate(() => window.dev02.disableLocks())]);
-    }
     const a = await page.evaluate(() => window.dev02.prepare('player', 10));
     const b = await other.evaluate(() => window.dev02.prepare('player', 11));
     expect(a.expected).toEqual(b.expected);
@@ -199,34 +208,24 @@ for (const mode of ['Web Locks', 'fallback']) {
     expect(image.data.players).toHaveLength(1);
     expect(image.data.auditEvents).toHaveLength(1);
   });
-}
 
-test('T09 lease acquisition, renewal and takeover fence the old writer', async ({ page }) => {
+test('T09 refuses V1 command before mutation', async ({ page }) => {
   const evidence = await page.evaluate(async () => {
     await window.dev02.seed('active');
-    const first = await window.dev02.lease();
-    const renewal = await window.dev02.lease();
-    const stale = await window.dev02.prepare('player', 12);
-    const denied = await window.dev02.lease('second');
-    await window.dev02.patchRoot('expired');
-    const takeover = await window.dev02.lease('second');
     const before = await window.dev02.snapshot();
-    const rejected = await window.dev02.execute(stale);
-    return { first, renewal, denied, takeover, rejected, before, after: await window.dev02.snapshot() };
+    const request = await window.dev02.prepare('player', 12);
+    Object.assign(request.command, { contractVersion: 1 });
+    return { before, result: await window.dev02.execute(request), after: await window.dev02.snapshot() };
   });
-  expect(evidence.first).toHaveProperty('result.fencingToken', 1);
-  expect(evidence.renewal).toHaveProperty('result.fencingToken', 1);
-  expect(evidence.denied).toEqual({ error: 'AUTHORITY_DENIED' });
-  expect(evidence.takeover).toHaveProperty('result.fencingToken', 2);
-  expect(evidence.rejected).toEqual({ error: 'FENCING_TOKEN_MISMATCH' });
-  expect(evidence.before).toEqual(evidence.after);
+  expect(evidence.result).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(evidence.after).toEqual(evidence.before);
 });
 
 for (const variant of ['generation', 'epoch'] as const) {
   test(`T09 old ${variant} cannot write`, async ({ page }) => {
     const evidence = await page.evaluate(async (variant) => {
       await window.dev02.seed('active');
-      await window.dev02.lease();
+
       const request = await window.dev02.prepare('player', 13);
       await window.dev02.patchRoot(variant);
       const before = await window.dev02.snapshot();
@@ -240,7 +239,7 @@ for (const variant of ['generation', 'epoch'] as const) {
 test('T10 exact receipt replay precedes stale CAS; changed hash or reused identity refuses', async ({ page }) => {
   const evidence = await page.evaluate(async () => {
     await window.dev02.seed('active');
-    await window.dev02.lease();
+
     const first = await window.dev02.prepare('player', 14);
     await window.dev02.execute(first);
     const before = await window.dev02.snapshot();
@@ -281,7 +280,7 @@ test('T11 lost reply and real Chromium restart preserve exactly one receipt', as
       await ready(page);
       const prepared = await page.evaluate(async () => {
         await window.dev02.seed('active');
-        await window.dev02.lease();
+
         return window.dev02.prepare('player', 17);
       });
       // Only observe the durable state, deliberately discard the command result.
@@ -329,7 +328,7 @@ test('T11 bootstrap can cancel before MAIN and resume from a durable binding aft
 });
 
 test('T11 existing branch crosses all five durable stages and remains recovery pending', async ({ page, context }) => {
-  await page.evaluate(async () => { await window.dev02.seed('active'); await window.dev02.lease(); });
+  await page.evaluate(async () => { await window.dev02.seed('active'); });
   const saved = await page.evaluate(() => window.dev02.prepare('player', 26));
   const prepared = await page.evaluate(() => window.dev02.preparation('RESTORE', 27));
   expect(await page.evaluate((p) => window.dev02.transition(p), prepared)).toEqual({ result: 'ROOT_PREPARED' });
@@ -340,13 +339,13 @@ test('T11 existing branch crosses all five durable stages and remains recovery p
     expect(await other.evaluate((p) => window.dev02.transition(p), prepared)).toEqual({ result: stage });
   }
   const image = await other.evaluate(() => window.dev02.snapshot());
-  expect(image.data.metadata?.[0]).toMatchObject({ authorityStatus: 'RECOVERY_PENDING', lease: null, transition: null });
+  expect(image.data.metadata?.[0]).toMatchObject({ authorityStatus: 'RECOVERY_PENDING', transition: null });
   expect(image.data.auditEvents).toHaveLength(2);
-  expect(await other.evaluate(() => window.dev02.lease())).toEqual({ error: 'AUTHORITY_DENIED' });
+
 });
 
-test('T12 actual Web Lock blocks the other tab until released, absent API permits only main fallback', async ({ page, context }) => {
-  await page.evaluate(async () => { await window.dev02.seed('active'); await window.dev02.lease(); });
+test('T12 actual Web Lock blocks the other tab until released, absent API refuses transition', async ({ page, context }) => {
+  await page.evaluate(async () => { await window.dev02.seed('active'); });
   const other = await context.newPage();
   await ready(other);
   const transition = await other.evaluate(() => window.dev02.preparation('RESTORE', 28));
@@ -369,11 +368,9 @@ test('T12 actual Web Lock blocks the other tab until released, absent API permit
   expect(await other.evaluate(() => window.dev02.inspect())).toEqual({ result: 'ROOT_PREPARED' });
 });
 
-test('T12 without Web Locks normal single-basis transaction works; quota and stale preflight refuse safely', async ({ page }) => {
+test('T12 without Web Locks refuses mutation; quota and stale preflight refuse safely', async ({ page }) => {
   const evidence = await page.evaluate(async () => {
     await window.dev02.seed('active');
-    window.dev02.disableLocks();
-    const lease = await window.dev02.lease();
     const request = await window.dev02.prepare('player', 29);
     const before = await window.dev02.snapshot();
     const unknown = await window.dev02.execute(request, 'preflight');
@@ -391,9 +388,15 @@ test('T12 without Web Locks normal single-basis transaction works; quota and sta
     const quota = await window.dev02.execute(request, 'quota');
     const unchanged = await window.dev02.snapshot();
     const success = await window.dev02.execute(request, 'preflight', quote);
-    return { lease, unknown, stale, wrongQuote, overLimit, quota, before, unchanged, success, wrongOrigin: await window.dev02.profile('PROD') };
+    const second = await window.dev02.prepare('player', 30);
+    const beforeDenied = await window.dev02.snapshot();
+    window.dev02.disableLocks();
+    const denied = await window.dev02.execute(second);
+    const afterDenied = await window.dev02.snapshot();
+    return { denied, beforeDenied, afterDenied, unknown, stale, wrongQuote, overLimit, quota, before, unchanged, success, wrongOrigin: await window.dev02.profile('PROD') };
   });
-  expect(evidence.lease).toHaveProperty('result');
+  expect(evidence.denied).toEqual({ error: 'AUTHORITY_DENIED' });
+  expect(evidence.afterDenied).toEqual(evidence.beforeDenied);
   expect(evidence.unknown).toEqual({ error: 'AUTHORITY_DENIED' });
   expect(evidence.stale).toEqual({ error: 'AUTHORITY_DENIED' });
   expect(evidence.wrongQuote).toEqual({ error: 'AUTHORITY_DENIED' });
@@ -404,10 +407,10 @@ test('T12 without Web Locks normal single-basis transaction works; quota and sta
   expect(evidence.wrongOrigin).toEqual({ error: 'AUTHORITY_DENIED' });
 });
 
-test('T12 safety gate refuses even a matching lease and command', async ({ page }) => {
+test('T12 safety gate refuses even a matching command', async ({ page }) => {
   const result = await page.evaluate(async () => {
     await window.dev02.seed('blocked');
-    await window.dev02.lease();
+
     return window.dev02.execute(await window.dev02.prepare('player', 30));
   });
   expect(result).toEqual({ error: 'AUTHORITY_DENIED' });

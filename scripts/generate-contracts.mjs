@@ -64,6 +64,24 @@ definitions.Command_OPENING_BALANCE.properties.openingMode = { enum: ['ZERO', 'H
 definitions.Audit_OPENING_BALANCE_COMMITTED.properties.openingMode = { enum: ['ZERO', 'HISTORICAL'] };
 definitions.Audit_DATABASE_INITIALIZED.properties.chipInventoryId = { oneOf: [{ $ref: '#/$defs/U' }, { type: 'null' }] };
 
+// V1 remains available for source backup validation and historical fixtures.
+const cloneSchema = schema => JSON.parse(JSON.stringify(schema));
+
+function withoutFields(schema, fields) {
+  for (const field of fields) delete schema.properties[field];
+  schema.required = schema.required.filter(field => !fields.includes(field));
+  return schema;
+}
+
+definitions.MetadataV2 = withoutFields(cloneSchema(definitions.metadata), ['lease', 'writerFencingToken']);
+definitions.MetadataV2.properties.schemaVersion = { const: 2 };
+definitions.InstallationAuthorityRecordV2 = cloneSchema(definitions.InstallationAuthorityRecordV1);
+definitions.InstallationAuthorityRecordV2.properties.recordVersion = { const: 2 };
+definitions.ActiveCommandAuthorityV2 = withoutFields(cloneSchema(definitions.ActiveCommandAuthority), ['fencingToken']);
+definitions.CommandEnvelopeV2 = cloneSchema(definitions.CommandEnvelopeV1);
+for (const branch of definitions.CommandEnvelopeV2.oneOf) branch.properties.contractVersion = { const: 2 };
+definitions.CommandEnvelopeV2.oneOf[0].properties.authority = { $ref: '#/$defs/ActiveCommandAuthorityV2' };
+
 const prefix = '#/$defs/';
 const keywords = new Set([
   '$ref', 'type', 'const', 'enum', 'properties', 'required', 'additionalProperties',
@@ -206,7 +224,7 @@ const names = (union, discriminator) => definitions[union].oneOf.map(({ $ref }) 
   const name = referenceName($ref);
   return [name.slice(discriminator.length), name];
 });
-const records = Object.keys(definitions.HomeSnapshotV1.properties.data.properties).map((name) => [name, name]);
+const records = Object.keys(definitions.HomeSnapshotV1.properties.data.properties).map((name) => [name, name === 'metadata' ? 'MetadataV2' : name]);
 const commands = names('CommandPayload', 'Command_');
 const actions = names('AuditPayload', 'Audit_');
 const auditTypes = definitions.AuditType.enum;

@@ -4,34 +4,11 @@ import { contractSchemas, recordSchemas } from '../../contracts';
 import type { TableName, TableRecord } from '../../contracts';
 import { acceptsOrigin, environments } from '../../environment';
 
-export const baseline = 1;
-export const stores = {
-  players: 'id, &normalizedName, status, createdAt',
-  accounts: 'id, &accountKey, type, ownerId, status',
-  games: 'id, &sessionId, &gameNumber, gameDate, status, origin, completedAt',
-  gameParticipants: 'id, gameId, playerId, &[gameId+playerId], &[gameId+position]',
-  gameRevisions: 'id, gameId, &[gameId+revisionNumber], previousRevisionId, correctionBatchId',
-  ledgerTransactions: 'id, &idempotencyKey, sessionId, playerId, type, operationIntentId, revisionId, correctionBatchId, &reversalKey, &[businessRevision+sequenceInCommit]',
-  ledgerEntries: 'id, transactionId, accountId, &[transactionId+lineNumber]',
-  chipSets: 'id, chipSetId, &[chipSetId+version], previousVersionId',
-  chipMovements: 'id, &movementKey, operationId, sessionId, chipColorId, chipSetVersionId, transactionId, operationIntentId, &reversalKey, [sessionId+chipColorId], &[businessRevision+sequenceInCommit]',
-  gameDrafts: 'gameId, &draftId, state, updatedAt',
-  settings: 'key',
-  metadata: 'id',
-  migrationHistory: 'id, migrationKey, &successKey, migrationType, status, toSchemaVersion, startedAt',
-  auditEvents: 'id, &eventKey, eventType, sessionId, playerId, operationIntentId, correlationId, &[technicalRevision+sequenceInCommit], &[requestScope+requestKey], &[transitionIndexId+transitionIndexStage], occurredAt',
-  operationIntents: 'id, &idempotencyKey, &activeSlot, status, sessionId, playerId, createdAt',
-  cashReconciliations: 'id, sessionId, status, trigger, businessRevision, createdAt',
-  chipInventories: 'id, chipSetId, chipSetVersionId, sessionId, status, createdAt',
-  backupHistory: 'id, backupType, status, businessRevision, createdAt, verifiedAt',
-} satisfies Record<TableName, string>;
-
-export const tableNames = Object.keys(stores) as TableName[];
-export const localKey = 'authority';
-const localStores = { installation: '' };
+import { baseline, localStores, stores } from './layout';
+export { baseline, localKey, localStores, stores, tableNames } from './layout';
 
 export type Root = TableRecord<'metadata'>;
-export type Installation = ReturnType<typeof contractSchemas.InstallationAuthorityRecordV1.parse>;
+export type Installation = ReturnType<typeof contractSchemas.InstallationAuthorityRecordV2.parse>;
 export type Binding = NonNullable<Installation['transition']>;
 export type Context = Installation['context'];
 export type Environment = keyof typeof environments;
@@ -69,8 +46,8 @@ export class Local extends Dexie {
   }
 }
 
-export function checkPhysicalLayout(database: IDBDatabase, declarations: Record<string, string>) {
-  requireState(database.version === baseline * 10, 'UNKNOWN_CONTRACT_VERSION', 'Unexpected IndexedDB version');
+export function checkPhysicalLayout(database: IDBDatabase, declarations: Record<string, string>, version = baseline) {
+  requireState(database.version === version * 10, 'UNKNOWN_CONTRACT_VERSION', 'Unexpected IndexedDB version');
   const actual = Array.from(database.objectStoreNames).sort();
   const expected = Object.keys(declarations).sort();
   requireState(JSON.stringify(actual) === JSON.stringify(expected), 'DATA_INVALID', 'Unexpected object stores');
@@ -92,7 +69,7 @@ export function checkPhysicalLayout(database: IDBDatabase, declarations: Record<
   }
 }
 
-function inspectExisting(name: string, declarations: Record<string, string>): Promise<void> {
+function inspectExisting(name: string, declarations: Record<string, string>): Promise<boolean> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(name);
     let absent = false;
@@ -102,14 +79,14 @@ function inspectExisting(name: string, declarations: Record<string, string>): Pr
     };
     request.onblocked = () => reject(new StorageError('AUTHORITY_DENIED', 'IndexedDB open blocked'));
     request.onerror = () => {
-      if (absent && request.error?.name === 'AbortError') resolve();
+      if (absent && request.error?.name === 'AbortError') resolve(false);
       else reject(request.error);
     };
     request.onsuccess = () => {
       const database = request.result;
       try {
         checkPhysicalLayout(database, declarations);
-        resolve();
+        resolve(true);
       } catch (error) {
         reject(error);
       } finally {
@@ -130,23 +107,32 @@ export async function openStores(environment: Environment): Promise<Stores> {
   requireState(acceptsOrigin(environment, location.origin), 'AUTHORITY_DENIED', 'Wrong environment origin');
   const name = environments[environment].databaseName;
   const localName = `${name}-local`;
-  await Promise.all([inspectExisting(name, stores), inspectExisting(localName, localStores)]);
-  const main = new Main(name);
-  const local = new Local(localName);
-  try {
-    await main.open();
-    checkPhysicalLayout(main.backendDB(), stores);
-    await local.open();
-    checkPhysicalLayout(local.backendDB(), localStores);
-    return { main, local, environment, lockName: `${name}:writer` };
-  } catch (error) {
-    main.close();
-    local.close();
-    if (error instanceof Error && error.name === 'VersionError') {
-      throw new StorageError('UNKNOWN_CONTRACT_VERSION', 'Database version changed', { cause: error });
+  const manager = navigator.locks;
+  requireState(typeof manager?.request === 'function', 'AUTHORITY_DENIED', 'Web Locks required to open installation');
+  const lockName = `${name}:writer`;
+  return manager.request(lockName, { mode: 'exclusive' }, async (lock) => {
+    requireState(lock, 'AUTHORITY_DENIED', 'Installation lock refused');
+    const [mainExists, localExists] = await Promise.all([
+      inspectExisting(name, stores), inspectExisting(localName, localStores),
+    ]);
+    requireState(mainExists === localExists, 'DATA_INVALID', 'MAIN and LOCAL must exist together');
+    const main = new Main(name);
+    const local = new Local(localName);
+    try {
+      await main.open();
+      checkPhysicalLayout(main.backendDB(), stores);
+      await local.open();
+      checkPhysicalLayout(local.backendDB(), localStores);
+      return { main, local, environment, lockName };
+    } catch (error) {
+      main.close();
+      local.close();
+      if (error instanceof Error && error.name === 'VersionError') {
+        throw new StorageError('UNKNOWN_CONTRACT_VERSION', 'Database version changed', { cause: error });
+      }
+      throw error;
     }
-    throw error;
-  }
+  });
 }
 
 export function parseRecord<N extends TableName>(name: N, value: unknown): TableRecord<N> {

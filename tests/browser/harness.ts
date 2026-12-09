@@ -1,3 +1,8 @@
+import Dexie from 'dexie';
+import { cutoverPreOpening } from '../../app/storage/internal/cutover';
+import { stores as layout, localStores } from '../../app/storage/internal/layout';
+import { encodeSetupBackup } from '../../app/backup/setup';
+import { makePlayer } from '../../app/game/players';
 import "./game-harness";
 // Served only by the local development server. This file is not a Vite build entry.
 import { contractSchemas } from '../../app/contracts';
@@ -9,7 +14,7 @@ import type { Binding, Context, Environment, Installation, Root, Stores } from '
 import { authorityOf, readRoot, same, scopeFor } from '../../app/storage/internal/state';
 import { advanceTransition, cancelBootstrap, inspect, reserveInstallation } from '../../app/storage/internal/transition';
 import type { TransitionAdapter } from '../../app/storage/internal/transition';
-import { commandHash, createInternalWriter, takeLease } from '../../app/storage/internal/writer';
+import { commandHash, createInternalWriter } from '../../app/storage/internal/writer';
 import type { InternalRules } from '../../app/storage/internal/writer';
 import { financialCommands, seedFinancial } from './financial-harness';
 import fixtureText from '../app/.synthetic-contract-fixtures.json?raw';
@@ -20,7 +25,6 @@ const stamp = '2026-12-04T10:00:00Z';
 const hash = '0'.repeat(64);
 const fixtureId = (id: number) => contractSchemas.U.parse(`00000000-0000-4000-8000-${id.toString(16).padStart(12, '0')}`);
 const actor = fixtureId(500);
-const second = fixtureId(501);
 const installation = fixtureId(100);
 const database = fixtureId(101);
 const generation = fixtureId(102);
@@ -28,14 +32,16 @@ const gameId = fixtureId(303);
 const draftId = fixtureId(304);
 
 function aRoot(context: Context, changes: Partial<Root> = {}): Root {
-  return contractSchemas.metadata.parse({
-    ...source.records.metadata, ...context, schemaVersion: 1,
-    activeBuild: { buildId: hash, environment: context.environment, maxSchemaVersion: 1, minSchemaVersion: 1, version: '5.0.0' },
+  const { lease, writerFencingToken, ...record } = contractSchemas.metadata.parse(source.records.metadata);
+  void [lease, writerFencingToken];
+  return contractSchemas.MetadataV2.parse({
+    ...record, ...context, schemaVersion: 2,
+    activeBuild: { buildId: hash, environment: context.environment, maxSchemaVersion: 2, minSchemaVersion: 2, version: '5.0.0' },
     activeDraftId: null, activeGameId: null, activeOperationIntentId: null,
     businessRevision: 1, recoveryRevision: 1, technicalRevision: 1,
     pendingMigrationId: null, lastRestoreId: null, lastWrite: null, appProcess: null,
     safetyGates: { cashCheckRequired: false, chipInventoryRequired: false, locks: [] },
-    transition: null, lease: null, writerFencingToken: 0,
+    transition: null,
     ...changes,
   });
 }
@@ -50,7 +56,7 @@ function activeContext(): Context {
 
 function assignedLocal(context: Context): Installation {
   return {
-    recordVersion: 1, revision: 1, context, transition: null, lastCompletedTransitionId: null,
+    recordVersion: 2, revision: 1, context, transition: null, lastCompletedTransitionId: null,
   };
 }
 
@@ -90,8 +96,7 @@ async function seed(variant: 'active' | 'no-local' | 'no-root' | 'mismatch' | 'b
   }
   const changes: Partial<Root> = variant === 'overflow' ? {
     businessRevision: Number.MAX_SAFE_INTEGER, recoveryRevision: Number.MAX_SAFE_INTEGER,
-    technicalRevision: Number.MAX_SAFE_INTEGER, writerFencingToken: 1,
-    lease: { ownerId: actor, fencingToken: 1, expiresAt: '2099-12-04T10:00:00Z' },
+    technicalRevision: Number.MAX_SAFE_INTEGER,
   } : {};
   if (variant === 'blocked') changes.safetyGates = { cashCheckRequired: true, chipInventoryRequired: false, locks: [] };
   if (variant === 'dangling') changes.activeDraftId = draftId;
@@ -168,7 +173,7 @@ const rules: InternalRules = {
 };
 
 async function signed(input: unknown): Promise<CommandEnvelope> {
-  const command = contractSchemas.CommandEnvelopeV1.parse(input);
+  const command = contractSchemas.CommandEnvelopeV2.parse(input);
   return { ...command, commandHash: await commandHash(command) };
 }
 
@@ -188,10 +193,10 @@ async function prepare(kind: 'player' | 'theme' | 'draft', index: number, option
   };
   const authority = {
     databaseId: root.databaseId, installationId: root.installationId, dataGenerationId: root.dataGenerationId,
-    authorityEpoch: root.authorityEpoch, fencingToken: root.writerFencingToken, environment: root.environment,
+    authorityEpoch: root.authorityEpoch, environment: root.environment,
   };
   const command = await signed({
-    contractVersion: 1, commandId: fixtureId(index + 1000), commandHash: hash,
+    contractVersion: 2, commandId: fixtureId(index + 1000), commandHash: hash,
     idempotencyKey: `test-${index}`, issuedAt: stamp, authority, payload,
     revisions: { expectedBusinessRevision: root.businessRevision, expectedDraftId: draft?.draftId ?? null,
       expectedDraftRevision: draft?.draftRevision ?? null, expectedIntentRevision: null },
@@ -211,7 +216,7 @@ async function execute(prepared: Prepared, fault?: 'abort' | 'quota' | 'prefligh
   if (fault === 'abort' || fault === 'quota') store.main.getStore('auditEvents').hook('creating').subscribe(hook);
   try {
     return await attempt(() => createInternalWriter(store, hypothetical)({
-      ...prepared, owner: actor, ...(preflight && { preflight }),
+      ...prepared, ...(preflight && { preflight }),
     }));
   } finally {
     if (fault === 'abort' || fault === 'quota') store.main.getStore('auditEvents').hook('creating').unsubscribe(hook);
@@ -236,10 +241,10 @@ async function preparation(kind: 'INITIALIZE' | 'RESTORE', number = 1) {
   const authority = {
     databaseId: from.databaseId, installationId: from.installationId,
     dataGenerationId: from.dataGenerationId, authorityEpoch: from.authorityEpoch, environment: from.environment,
-    ...(state.root ? { fencingToken: state.root.writerFencingToken } : { authorityStatus: 'UNASSIGNED' }),
+    ...(!state.root && { authorityStatus: 'UNASSIGNED' }),
   };
   const command = await signed({
-    contractVersion: 1, commandId: fixtureId(900 + number), commandHash: hash, idempotencyKey: `transition-${number}`, issuedAt: stamp,
+    contractVersion: 2, commandId: fixtureId(900 + number), commandHash: hash, idempotencyKey: `transition-${number}`, issuedAt: stamp,
     authority, payload, ...(!state.root && { expectedLocalRevision: state.local.revision }),
     revisions: { expectedBusinessRevision: state.root?.businessRevision ?? null, expectedDraftId: null,
       expectedDraftRevision: null, expectedIntentRevision: null },
@@ -300,7 +305,7 @@ async function transition(prepared: PreparedTransition, options?: { root?: RootT
     main: (root, binding) => {
       if (options?.failMain) throw new DOMException('Controlled MAIN abort', 'AbortError');
       const next = aRoot(binding.to, root ? {
-        ...revisions(advance(root, 'R', Date.now())), writerFencingToken: 0,
+        ...revisions(advance(root, 'R', Date.now())),
         safetyGates: { cashCheckRequired: true, chipInventoryRequired: true, locks: [] },
       } : {});
       return { root: next, event: stageEvent(next, binding) };
@@ -319,12 +324,50 @@ export const scenario = {
     await seedFinancial(await opened(), source.records.operationIntents!, await current());
   },
   seed, prepare, execute, signed, preparation, transition,
-  hash: commandHash,
-  lease: async (owner: 'first' | 'second' = 'first') => {
-    const store = await opened();
-    const expected = rootToken(await current());
-    return attempt(() => takeLease(store, expected, owner === 'first' ? actor : second, 60_000));
+  cutoverEvidence: async () => {
+    const name = 'poker-licznik-v5-test';
+    const oldMain = new Dexie(name);
+    oldMain.version(1).stores(layout);
+    const oldLocal = new Dexie(name + '-local');
+    oldLocal.version(1).stores(localStores);
+    const setup = { players: [makePlayer(actor, 'Syntetyczny V1', stamp)], chipSet: null };
+    await oldMain.table('players').bulkAdd(setup.players);
+    await oldLocal.table('installation').put({ recordVersion: 1, revision: 1,
+      context: { environment: 'TEST', authorityStatus: 'UNASSIGNED', authorityEpoch: 0,
+        installationId: installation, databaseId: null, dataGenerationId: null, recoveryAuthorityBinding: null },
+      lastCompletedTransitionId: null, transition: null }, localKey);
+    oldMain.close();
+    oldLocal.close();
+    const file = new File([await encodeSetupBackup(setup, 'TEST')], 'config.json');
+    const before = await attempt(() => openStores('TEST'));
+    const wrongFile = new File([await encodeSetupBackup({ ...setup, players: [] }, 'TEST')], 'wrong.json');
+    const wrong = await attempt(() => cutoverPreOpening(wrongFile));
+    const original = IDBFactory.prototype.open;
+    let interrupted;
+    try {
+      IDBFactory.prototype.open = function (db, version) {
+        if (db === name + '-local' && version === 20) throw new DOMException('Injected cutover interrupt', 'AbortError');
+        return original.call(this, db, version);
+      };
+      interrupted = await cutoverPreOpening(file).then(() => false, () => true);
+    } finally { IDBFactory.prototype.open = original; }
+    const mixed = await attempt(() => openStores('TEST'));
+    await cutoverPreOpening(file);
+    const next = await openStores('TEST');
+    const players = await next.main.getStore('players').toArray();
+    const local = await next.local.installation.get(localKey);
+    const versions = [next.main.backendDB().version, next.local.backendDB().version];
+    const financial = (await next.main.getStore('metadata').count()) + (await next.main.getStore('accounts').count());
+    next.main.close();
+    next.local.close();
+    const retired = await new Promise<string>(resolve => {
+      const open = indexedDB.open(name, 10);
+      open.onerror = () => resolve(open.error!.name);
+      open.onsuccess = () => { open.result.close(); resolve('OPENED'); };
+    });
+    return { before, wrong, interrupted, mixed, setup, players, local, versions, financial, retired };
   },
+  hash: commandHash,
   reserve: async () => {
     const store = await opened();
     return attempt(() => reserveInstallation(store, installation));
@@ -353,14 +396,12 @@ export const scenario = {
     };
   },
   // Direct manipulations are limited to synthetic fixtures, corruption or fault setup.
-  patchRoot: async (variant: 'expired' | 'generation' | 'epoch' | 'version') => {
+  patchRoot: async (variant: 'generation' | 'epoch' | 'version') => {
     const store = await opened();
     const root = await current();
-    if (variant === 'expired' && root.lease) root.lease.expiresAt = '2000-01-01T00:00:00Z';
     if (variant === 'generation') root.dataGenerationId = fixtureId(2000);
     if (variant === 'epoch') root.authorityEpoch += 1;
-    if (variant === 'version') root.schemaVersion = 2;
-    await store.main.getStore('metadata').put(root);
+    await store.main.getStore('metadata').put(variant === 'version' ? { ...root, schemaVersion: 3 } as unknown as Root : root);
     await store.local.installation.put(assignedLocal(authorityOf(root)), localKey);
   },
   sparseAudit: async (index: number, revision: number) => {

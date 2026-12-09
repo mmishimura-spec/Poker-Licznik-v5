@@ -7,7 +7,7 @@ test('DEC-578 refuses the former financial writer even with a registered rule an
   const evidence = await page.evaluate(async () => {
     const dev = window.dev02;
     await dev.seedFinancial();
-    await dev.lease();
+
     const before = await dev.snapshot();
     const command = await dev.financial.prepare(1);
     const results = [await dev.financial.execute(command), await dev.financial.execute(command, 'color')];
