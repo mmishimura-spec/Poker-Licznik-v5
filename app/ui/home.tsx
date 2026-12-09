@@ -11,14 +11,16 @@ import { LockDiagnostic } from './diagnostics';
 import { Form, Tile } from './forms';
 import { Activate, BackupPanel, ContinueInstallation, Install, SetupColors, SetupPlayers } from './installation';
 import { CashControl, ChipControl, GamePanel, Recovery, StockChanges, Withdrawal } from './operations';
+import { Reconciliation, reconciliationItems } from './reconciliation';
 import { ChipSettings, History, Players, Settings, Statistics } from './views';
 
-const sections = ['Rozgrywka', 'Kasa', 'Kasetka', 'Historia', 'Statystyki', 'Gracze', 'Ustawienia'] as const;
+const sections = ['Rozgrywka', 'Uzgodnienia', 'Kasa', 'Kasetka', 'Historia', 'Statystyki', 'Gracze', 'Ustawienia'] as const;
 type Section = typeof sections[number];
-const glyphs = ['game', 'cash', 'chips', 'history', 'stats', 'players', 'settings'] as const;
+const glyphs = ['game', 'reconcile', 'cash', 'chips', 'history', 'stats', 'players', 'settings'] as const;
 function Icon({ kind }: { kind: typeof glyphs[number] }) {
   const paths = {
-    game: 'M12 2 21 12 12 22 3 12Z', cash: 'M3 6h18v12H3z M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+    game: 'M12 2 21 12 12 22 3 12Z', reconcile: 'M5 12l4 4 10-10 M4 4h9 M4 20h16',
+    cash: 'M3 6h18v12H3z M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
     chips: 'M3 7a9 4 0 1 0 18 0 9 4 0 1 0-18 0 M3 7v5c0 5 18 5 18 0V7 M3 12v5c0 5 18 5 18 0v-5',
     history: 'M4 13a8 8 0 1 1 2 5 M4 7v6h6 M12 7v5l3 2', stats: 'M4 4v16h16 M8 15v-4 M13 15V7 M18 15v-7',
     players: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M2 20v-2a6 6 0 0 1 12 0v2 M16 6a3 3 0 0 1 0 5 M17 14a5 5 0 0 1 5 5v1',
@@ -35,6 +37,8 @@ const errorMessages: Record<string, string> = {
   DATA_INVALID: 'Wykryto niespójne dane. Zapis został wstrzymany.',
   BACKUP_CHECKSUM_MISMATCH: 'Zawartość kopii nie zgadza się z sumą kontrolną.',
   VALIDATION_FAILED: 'Dane lub warunki operacji są niepoprawne.',
+  PLAN_CONFIRMED_STATE_CHANGED: 'Pełne wykonanie zapisano, ale zapisu w księdze nie wysłano, bo stan operacji się zmienił. ' +
+    'Nie powtarzaj czynności fizycznej; sprawdź Uzgodnienia.',
   VIEW_STALE: 'Dane na ekranie były nieaktualne. Nic nie zapisano. Sprawdź odświeżony stan przed ponowieniem czynności.',
 };
 const locksText = 'Ta przeglądarka nie udostępnia wymaganych blokad Web Locks albo odmówiła blokady. Zapis jest wyłączony, ' +
@@ -234,6 +238,7 @@ export function Home({ environment }: { environment: Environment }) {
     return answer;
   }
   const context = api && work ? { api, work, run, exec, disabled } : null;
+  const items = reconciliationItems(work, interrupted);
   const switchTheme = () => {
     localStorage.setItem('poker-theme-' + environment, light ? 'dark' : 'light');
     setLight(!light);
@@ -280,8 +285,11 @@ export function Home({ environment }: { environment: Environment }) {
     <a className="skip" href="#content">Przejdź do treści</a>
     <aside className="rail">
       <div className="brand"><div className="mark">♦</div><div><strong>Poker Licznik</strong><small>Home Edition</small></div></div>
-      <nav aria-label="Nawigacja główna">{sections.map((name, i) => <button key={name}
-        disabled={interrupted} aria-current={section === name ? 'page' : undefined} onClick={() => setSection(name)}><Icon kind={glyphs[i]!} /><span>{name}</span></button>)}</nav>
+      <nav aria-label="Nawigacja główna">{sections.map((name, i) => <button key={name} aria-label={name}
+        aria-describedby={name === 'Uzgodnienia' && items.length ? 'reconcile-count' : undefined}
+        disabled={interrupted && name !== 'Uzgodnienia'} aria-current={section === name ? 'page' : undefined} onClick={() => setSection(name)}><Icon kind={glyphs[i]!} /><span>{name}</span>
+        {name === 'Uzgodnienia' && items.length > 0 && <span className={'count' + (items.some(row => row.severity === 'danger') ? ' alert' : '')}
+          id="reconcile-count" aria-hidden="false"><span className="sr">Wymagane działania: </span>{items.length}</span>}</button>)}</nav>
       <div className="rail-end"><button aria-label="Zmień motyw" onClick={switchTheme}>{light ? '◐' : '◑'}</button>
         <span>v5 · {environment}</span></div>
     </aside>
@@ -316,6 +324,7 @@ export function Home({ environment }: { environment: Environment }) {
         </Form>
       </Tile>}
       {!opening && api && setup && !unavailable && <>
+        {section === 'Uzgodnienia' && <Tile title="Brak wymaganych uzgodnień"><p>Przed bilansem otwarcia nie ma operacji fizycznych ani kontroli.</p></Tile>}
         {section === 'Rozgrywka' && <Tile title="Rozgrywka zablokowana"><p>Zatwierdź bilans otwarcia w sekcji Kasa.</p></Tile>}
         {section === 'Kasa' && <Install api={api} setup={setup} environment={environment} run={run} disabled={busy} />}
         {section === 'Kasetka' && <Tile title="Stan kasetki"><p>Po zatwierdzeniu bilansu otwarcia wprowadź fizyczny stan żetonów przez zmianę zapasu.</p></Tile>}
@@ -329,7 +338,10 @@ export function Home({ environment }: { environment: Environment }) {
         </div>}
       </>}
       {interrupted && api && <ContinueInstallation api={api} environment={environment} run={run} disabled={busy} />}
+      {interrupted && section === 'Uzgodnienia' && <Tile title="Wymagane działania"><ol className="reconcile">{items.map(row =>
+        <li key={row.key} className={row.severity}><strong>{row.cause}</strong><small>Stan: {row.state}</small><span>{row.action}</span></li>)}</ol></Tile>}
       {context && !interrupted && <>
+          {section === 'Uzgodnienia' && <Reconciliation {...context} items={items} open={setSection} />}
           {recovering && section === 'Rozgrywka' && <Activate {...context} />}
           {recovering && section === 'Kasa' && <CashControl {...context} />}
           {recovering && section === 'Kasetka' && <ChipControl {...context} />}

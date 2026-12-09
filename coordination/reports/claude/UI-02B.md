@@ -1,0 +1,16 @@
+# Raport UI-02B (UI2-04, UI2-05, GAP-UI-02 B)
+- Autor / data / Issue: Claude Code / 2026-12-09 / #20
+- Status: **PARTIAL**. Kod i dowody Chromium kompletne. Fizyczny iPad i C3 NOT RUN. Niezależny przegląd oczekuje.
+- Baza / gałąź: `3723f3b` / `claude/ui-02b`; SHA w PR.
+- Zmiany (tylko UI):
+  - wspólny arkusz planu fizycznego: kierunek, kwota, właściciel, kolor, nominał, skąd i dokąd, sumy; normalny PREPARED jest neutralny;
+  - GAP-UI-02 B: jedna akcja FULL wysyła osobne INTENT_CONFIRM i INTENT_COMMIT; COMMIT dopiero po odczycie trwałego PHYSICAL_CONFIRMED; błąd albo restart kończą się bez ponowienia, z istniejącym „Dokończ zapis”;
+  - centrum „Uzgodnienia” z licznikiem: przyczyna, stan, działanie oraz istniejące ścieżki recovery, restore, kontroli, blokad i przerwanej instalacji.
+- Bez zmian domeny, schematu, kontraktów, silnika, backupu 2+1+1, SW, lease i fencing.
+- Dowody:
+  - typecheck, lint, build PASS;
+  - testy jednostkowe 190/190, Playwright 87/87 (10 nowych), PWA 2/2 plus dwa buildy PASS;
+  - oracle finansowy, przerwanie CONFIRM→COMMIT, utrata odpowiedzi, stary kontekst, duplikat.
+- Mapa kryteriów i asercji: [dowody](../../handover/UI-02B-evidence.md).
+- GAP / blokery: brak.
+- Następny krok (bez autoryzacji): przegląd i odbiór. C3 przy kolejnej publikacji TEST. Bez UI-02C.

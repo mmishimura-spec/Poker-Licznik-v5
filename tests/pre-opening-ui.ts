@@ -21,8 +21,7 @@ export async function registerPhysicalStock(page: Page) {
   await stock.getByLabel('Uzasadnienie zmiany').fill('Fizycznie policzony stan początkowy');
   await stock.getByRole('button', { name: 'Przygotuj zmianę zapasu' }).click();
   await page.getByLabel('Potwierdzam pełne wykonanie wskazanego planu.').check();
-  await page.getByRole('button', { name: 'Potwierdź wykonanie planu' }).click();
-  await page.getByRole('button', { name: 'Zatwierdź zapis w księdze' }).click();
+  await page.getByRole('button', { name: 'Potwierdź wykonanie i zapisz' }).click();
   await expect(page.getByRole('row', { name: /Niebieski 600/ })).toBeVisible();
   await page.getByRole('button', { name: 'Rozpocznij liczenie kolorów' }).click();
   await page.getByLabel('Dostępne · oczekiwane 600').fill('600');
