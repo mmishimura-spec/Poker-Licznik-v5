@@ -43,11 +43,12 @@ export async function send(api: Api, work: Workspace, payload: unknown) {
   if (work.root.authorityStatus === 'RECOVERY_PENDING') {
     const response = await api.recoveryControl(command, expected);
     if ('error' in response) throw new Error(response.error.code);
-    return response;
+    return { response, instruction: undefined } as const;
   }
-  const { response } = await api.dispatch(command, expected);
+  const result = await api.dispatch(command, expected);
+  const { response } = result;
   if ('error' in response) throw new Error(response.error.code);
-  return response;
+  return { response, instruction: result.instruction } as const;
 }
 
 export async function prepareTransition(state: Awaited<ReturnType<Api['inspect']>>, payload: unknown) {

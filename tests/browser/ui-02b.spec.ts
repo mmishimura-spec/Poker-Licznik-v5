@@ -24,18 +24,20 @@ async function dump(page: Page): Promise<Image> {
     };
   }));
 }
-// Durable BUY_IN intent for Alicja (cash 2,00 zł in, start chips out) prepared through the engine, not through the UI.
+// Seed the durable allocation, then prepare BUY_IN through the displayed UI.
 async function buyInIntent(page: Page) {
   await page.goto(harness);
   await page.waitForFunction(() => Boolean(window.dev04));
   await page.evaluate(async () => {
-    const dev = window.dev04, { ids } = dev;
+    const dev = window.dev04;
     await dev.setup();
     const matrix = await dev.preparation();
-    await dev.doCommand({ type: 'ALLOCATION_ACCEPT', sessionId: ids.session, allocation: matrix });
-    const alice = (await dev.image()).gameParticipants!.find((row: unknown) => (row as { playerId: string }).playerId === ids.alice) as { id: string };
-    await dev.doCommand({ type: 'BUY_IN', participantId: alice.id, sessionId: ids.session, allocation: matrix, cashOfferedCents: 200, targetCents: 1000 });
+    await dev.doCommand({ type: 'ALLOCATION_ACCEPT', sessionId: dev.ids.session, allocation: matrix });
   });
+  await openUi(page);
+  await page.locator('.row').filter({ has: page.getByText('Alicja', { exact: true }) })
+    .getByRole('button', { name: 'Przygotuj wydanie' }).click();
+  await expect(sheet(page)).toBeVisible();
 }
 async function openUi(page: Page) {
   await page.goto('/');
@@ -71,7 +73,6 @@ const confirmFull = async (page: Page) => {
 
 test('A: normal FULL — neutral plan sheet, one operator action, two separate durable commands, oracle exact once', async ({ page }) => {
   await buyInIntent(page);
-  await openUi(page);
   const before = await dump(page);
   const intent = intentOf(before);
   expect(intent.status).toBe('PREPARED');
@@ -105,7 +106,6 @@ test('A: normal FULL — neutral plan sheet, one operator action, two separate d
 
 test('A: commit interrupted after CONFIRM — no blind retry; restart shows “Dokończ zapis”, one commit, no physical repeat', async ({ page }) => {
   await buyInIntent(page);
-  await openUi(page);
   const before = await dump(page);
   await page.evaluate(() => {
     const add = IDBObjectStore.prototype.add;
@@ -139,48 +139,54 @@ test('A: commit interrupted after CONFIRM — no blind retry; restart shows “D
   expect(check.chips).toEqual(check.plannedChips);
 });
 
-test('A: lost response of INTENT_CONFIRM — COMMIT is not sent; the refreshed durable state leads to the existing completion', async ({ page }) => {
-  await buyInIntent(page);
-  await openUi(page);
-  const before = await dump(page);
-  // The confirmation is stored, but its answer never reaches the UI.
-  await page.evaluate(() => {
-    const original = LockManager.prototype.request;
-    let lost = false;
-    const confirmed = () => new Promise<boolean>((resolve, reject) => {
-      const request = indexedDB.open('poker-licznik-v5-test');
-      request.onerror = () => reject(request.error);
-      request.onsuccess = () => {
-        const all = request.result.transaction('operationIntents', 'readonly').objectStore('operationIntents').getAll();
-        all.onsuccess = () => { request.result.close(); resolve(all.result.some(row => row.status === 'PHYSICAL_CONFIRMED')); };
-      };
-    });
-    LockManager.prototype.request = async function (this: LockManager, ...args: unknown[]) {
-      const result = await (original as (...rest: unknown[]) => Promise<unknown>).apply(this, args);
-      if (!lost && String(args[0]).endsWith(':writer') && await confirmed()) { lost = true; throw new Error('Odpowiedź utracona'); }
-      return result;
-    } as typeof original;
+for (const interruption of ['lost response', 'document hidden'] as const) {
+  test(`A: ${interruption} after INTENT_CONFIRM — COMMIT is not sent; durable recovery completes once`, async ({ page }) => {
+    await buyInIntent(page);
+    const before = await dump(page);
+    // Intervene after the native writer resolves and before UI code resumes.
+    await page.evaluate((mode) => {
+      const original = LockManager.prototype.request;
+      let lost = false;
+      const confirmed = () => new Promise<boolean>((resolve, reject) => {
+        const request = indexedDB.open('poker-licznik-v5-test');
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const all = request.result.transaction('operationIntents', 'readonly').objectStore('operationIntents').getAll();
+          all.onsuccess = () => { request.result.close(); resolve(all.result.some(row => row.status === 'PHYSICAL_CONFIRMED')); };
+        };
+      });
+      LockManager.prototype.request = async function (this: LockManager, ...args: unknown[]) {
+        const result = await (original as (...rest: unknown[]) => Promise<unknown>).apply(this, args);
+        if (!lost && String(args[0]).endsWith(':writer') && await confirmed()) {
+          lost = true;
+          if (mode === 'lost response') throw new Error('Odpowiedź utracona');
+          Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+          document.dispatchEvent(new Event('visibilitychange'));
+        }
+        return result;
+      } as typeof original;
+    }, interruption);
+    await confirmFull(page);
+    await expect(page.getByRole('alert')).toBeVisible();
+    if (interruption === 'document hidden') await expect(page.getByRole('alert')).toContainText('zapisu w księdze nie wysłano');
+    const state = await dump(page);
+    expect(intentOf(state).status).toBe('PHYSICAL_CONFIRMED');
+    expect(actions(before, state)).toEqual(['INTENT_PHYSICAL_CONFIRMED']);
+    await expect(page.getByRole('heading', { name: 'Dokończ zapis w księdze' })).toBeVisible();
+    await page.reload();
+    await page.getByRole('button', { name: 'Zatwierdź zapis w księdze' }).click();
+    await expect(page.getByRole('heading', { name: 'Dokończ zapis w księdze' })).toHaveCount(0);
+    const after = await dump(page);
+    expect(after.auditEvents!.filter(row => (row.payload as Row).action === 'INTENT_COMMITTED')).toHaveLength(1);
+    expect(oracle(before, after, intentOf(before).plan).cashDelta).toBe(200);
   });
-  await confirmFull(page);
-  await expect(page.getByRole('alert')).toBeVisible();
-  const state = await dump(page);
-  expect(intentOf(state).status).toBe('PHYSICAL_CONFIRMED');
-  expect(actions(before, state)).toEqual(['INTENT_PHYSICAL_CONFIRMED']);
-  await expect(page.getByRole('heading', { name: 'Dokończ zapis w księdze' })).toBeVisible();
-  await page.reload();
-  await page.getByRole('button', { name: 'Zatwierdź zapis w księdze' }).click();
-  await expect(page.getByRole('heading', { name: 'Dokończ zapis w księdze' })).toHaveCount(0);
-  const after = await dump(page);
-  expect(after.auditEvents!.filter(row => (row.payload as Row).action === 'INTENT_COMMITTED')).toHaveLength(1);
-  expect(oracle(before, after, intentOf(before).plan).cashDelta).toBe(200);
-});
+}
 
 test('A: a view outdated by another document (new observation) is refused; the full confirmation is not sent', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
   try {
     const page = await context.newPage();
     await buyInIntent(page);
-    await openUi(page);
     const other = await context.newPage();
     await other.goto(harness);
     await other.waitForFunction(() => Boolean(window.dev04));
@@ -203,13 +209,16 @@ test('A: a view outdated by another document (new observation) is refused; the f
 
 test('A: double tap sends one confirmation and one commit; an envelope from the old context is refused (duplicate/stale)', async ({ page }) => {
   await buyInIntent(page);
-  await page.evaluate(async () => {
-    const dev = window.dev04, intent = await dev.active();
-    (window as unknown as { stale: unknown }).stale = await dev.prepare({ type: 'INTENT_CONFIRM', intentId: intent.id,
-      observation: dev.planConfirmation(intent.planHash) });
+  const stale = await page.evaluate(async () => {
+    const { openGame } = await import('/app/game/index.ts' as string);
+    const { prepare, id } = await import('/app/ui/commands.ts' as string);
+    const api = await openGame('TEST');
+    try {
+      const current = await api.workspace();
+      return await prepare(current, { type: 'INTENT_CONFIRM', intentId: current.intent.id,
+        observation: { kind: 'PLAN_CONFIRMED', planHash: current.intent.planHash, observationId: id(), confirmedByOperator: true } });
+    } finally { api.close(); }
   });
-  const stale = await page.evaluate(() => (window as unknown as { stale: unknown }).stale);
-  await openUi(page);
   const before = await dump(page);
   await page.getByLabel('Potwierdzam pełne wykonanie wskazanego planu.').check();
   await page.getByRole('button', { name: 'Potwierdź wykonanie i zapisz' }).dblclick();
@@ -231,7 +240,6 @@ test('A: double tap sends one confirmation and one commit; an envelope from the 
 
 test('A: PARTIAL, NONE and UNKNOWN take no shortcut — no commit; recovery remains with its own steps', async ({ page }) => {
   await buyInIntent(page);
-  await openUi(page);
   const before = await dump(page);
   await page.getByText('Zapisz rzeczywiste wykonanie').click();
   const form = page.getByRole('button', { name: 'Zapisz zaobserwowany skutek' }).locator('xpath=ancestor::form');
@@ -277,9 +285,11 @@ test('UI2-05: centre lists cause, state and action; cash control and correction 
   await page.getByLabel('Policzona gotówka (zł)').fill('1');
   await page.getByRole('button', { name: 'Zapisz rzeczywiste liczenie' }).click();
   await expect(page.locator('.reconcile li.danger')).toContainText('Rozbieżność gotówki');
+  await expect(page.locator('.reconcile li.danger')).toContainText('przygotuj uzupełnienie niedoboru');
   await expect(page.getByText(/Rozbieżność: /)).toBeVisible();
   await page.getByLabel('Policzona gotówka (zł)').fill('23');
   await page.getByRole('button', { name: 'Zapisz rzeczywiste liczenie' }).click();
+  await expect(page.locator('.reconcile li.danger')).toContainText('Zakończ uzgodnienie po zgodnym liczeniu.');
   await page.getByRole('button', { name: 'Zakończ uzgodnienie' }).locator('xpath=ancestor::form').getByLabel('Uzasadnienie').fill('Ponowne liczenie');
   await page.getByRole('button', { name: 'Zakończ uzgodnienie' }).click();
   await expect(page.getByRole('heading', { name: 'Brak wymaganych uzgodnień' })).toBeVisible();
@@ -363,7 +373,7 @@ test('UI2-05: interrupted installation is listed in the centre, the only reachab
   const nav = page.getByRole('navigation', { name: 'Nawigacja główna' });
   await expect(nav.getByRole('button', { name: 'Kasa' })).toBeDisabled();
   await expect(nav.getByRole('button', { name: 'Uzgodnienia' })).toHaveAccessibleDescription('Wymagane działania: 1');
-  await goTo(page, 'Uzgodnienia');
+  await expect(nav.getByRole('button', { name: 'Uzgodnienia' })).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.reconcile li.danger')).toContainText('Przerwane przejście instalacji');
   await page.reload();
   await page.getByRole('button', { name: 'Wznów zapisane polecenie' }).click();
@@ -373,7 +383,6 @@ test('UI2-05: interrupted installation is listed in the centre, the only reachab
 
 test('C: iPad portrait — plan sheet and reconciliation centre without horizontal overflow (screenshots)', async ({ page }, info) => {
   await buyInIntent(page);
-  await openUi(page);
   await expect(sheet(page)).toBeVisible();
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(await overflow()).toBe(false);

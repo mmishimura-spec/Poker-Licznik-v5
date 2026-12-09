@@ -11,6 +11,7 @@ import { LockDiagnostic } from './diagnostics';
 import { Form, Tile } from './forms';
 import { Activate, BackupPanel, ContinueInstallation, Install, SetupColors, SetupPlayers } from './installation';
 import { CashControl, ChipControl, GamePanel, Recovery, StockChanges, Withdrawal } from './operations';
+import type { FreshPreparation } from './recovery';
 import { Reconciliation, reconciliationItems } from './reconciliation';
 import { ChipSettings, History, Players, Settings, Statistics } from './views';
 
@@ -80,6 +81,9 @@ export function Home({ environment }: { environment: Environment }) {
   const [light, setLight] = useState(() => localStorage.getItem('poker-theme-' + environment) === 'light');
   const [registration, setRegistration] = useState<ServiceWorkerRegistration>();
   const [waiting, setWaiting] = useState<ServiceWorker>();
+  const [preparation, setPreparation] = useState<FreshPreparation>();
+  const documentEpoch = useRef(0);
+  const actionEpoch = useRef(0);
   const active = useRef(false);
   const refreshRevision = useRef(0);
   const transaction = useRef<Workspace | null>(null);
@@ -130,7 +134,12 @@ export function Home({ environment }: { environment: Environment }) {
     };
     const network = () => setOnline(navigator.onLine);
     // After sleep or app switching the view is read again from the durable state; nothing is renewed or retried.
-    const wake = () => { if (document.visibilityState === 'visible') refresh(); };
+    const forgetPreparation = () => { ++documentEpoch.current; setPreparation(undefined); };
+    const wake = () => {
+      if (document.visibilityState === 'visible') refresh();
+      else forgetPreparation();
+    };
+    window.addEventListener('pagehide', forgetPreparation);
     const broadcasts = new BroadcastChannel('poker-v5-' + environment);
     channel.current = broadcasts;
     broadcasts.onmessage = refresh;
@@ -144,6 +153,7 @@ export function Home({ environment }: { environment: Environment }) {
       broadcasts.close(); channel.current = null;
       window.removeEventListener('focus', refresh);
       window.removeEventListener('pageshow', wake);
+      window.removeEventListener('pagehide', forgetPreparation);
       document.removeEventListener('visibilitychange', wake);
       window.removeEventListener('online', network);
       window.removeEventListener('offline', network);
@@ -198,6 +208,7 @@ export function Home({ environment }: { environment: Environment }) {
     active.current = true;
     ++refreshRevision.current;
     transaction.current = work;
+    actionEpoch.current = documentEpoch.current;
     setBusy(true); setFailure(undefined); setNotice(undefined);
     const shown = work;
     void (async () => {
@@ -214,6 +225,7 @@ export function Home({ environment }: { environment: Environment }) {
         setNotice(done);
         channel.current?.postMessage('changed');
       } catch (error) {
+        setPreparation(undefined);
         setFailure(failureText(error));
       } finally {
         try {
@@ -230,15 +242,29 @@ export function Home({ environment }: { environment: Environment }) {
       }
     })();
   }
-  async function exec(payload: unknown) {
+  async function exec(payload: unknown, guard?: (current: Workspace) => void) {
     const current = transaction.current;
     if (!api || !current) throw new Error('Dane instalacji są niedostępne.');
-    const answer = await send(api, current, payload);
-    transaction.current = await api.workspace();
-    return answer;
+    if (guard && (actionEpoch.current !== documentEpoch.current || document.visibilityState !== 'visible')) throw new Error('PLAN_CONFIRMED_STATE_CHANGED');
+    guard?.(current);
+    const epoch = documentEpoch.current;
+    setPreparation(undefined);
+    const { response, instruction } = await send(api, current, payload);
+    const next = await api.workspace();
+    transaction.current = next;
+    if (instruction && response.status === 'COMMITTED' && 'result' in response &&
+      response.result.phase === 'PREPARED' && next?.intent?.id === instruction.intentId &&
+      next.root.dataGenerationId === current.root.dataGenerationId && next.root.dataGenerationId === response.result.dataGenerationId &&
+      next.root.authorityEpoch === current.root.authorityEpoch && next.root.recoveryRevision === response.result.recoveryRevision &&
+      epoch === documentEpoch.current && document.visibilityState === 'visible') {
+      setPreparation({ ...instruction, intentRevision: next.intent.intentRevision, dataGenerationId: next.root.dataGenerationId,
+        authorityEpoch: next.root.authorityEpoch, recoveryRevision: next.root.recoveryRevision });
+    }
+    return response;
   }
-  const context = api && work ? { api, work, run, exec, disabled } : null;
-  const items = reconciliationItems(work, interrupted);
+  const context = api && work ? { api, work, run, exec, disabled, preparation } : null;
+  const items = reconciliationItems(work, interrupted, preparation);
+  const shownSection = interrupted ? 'Uzgodnienia' : section;
   const switchTheme = () => {
     localStorage.setItem('poker-theme-' + environment, light ? 'dark' : 'light');
     setLight(!light);
@@ -287,7 +313,7 @@ export function Home({ environment }: { environment: Environment }) {
       <div className="brand"><div className="mark">♦</div><div><strong>Poker Licznik</strong><small>Home Edition</small></div></div>
       <nav aria-label="Nawigacja główna">{sections.map((name, i) => <button key={name} aria-label={name}
         aria-describedby={name === 'Uzgodnienia' && items.length ? 'reconcile-count' : undefined}
-        disabled={interrupted && name !== 'Uzgodnienia'} aria-current={section === name ? 'page' : undefined} onClick={() => setSection(name)}><Icon kind={glyphs[i]!} /><span>{name}</span>
+        disabled={interrupted && name !== 'Uzgodnienia'} aria-current={shownSection === name ? 'page' : undefined} onClick={() => setSection(name)}><Icon kind={glyphs[i]!} /><span>{name}</span>
         {name === 'Uzgodnienia' && items.length > 0 && <span className={'count' + (items.some(row => row.severity === 'danger') ? ' alert' : '')}
           id="reconcile-count" aria-hidden="false"><span className="sr">Wymagane działania: </span>{items.length}</span>}</button>)}</nav>
       <div className="rail-end"><button aria-label="Zmień motyw" onClick={switchTheme}>{light ? '◐' : '◑'}</button>
@@ -295,7 +321,7 @@ export function Home({ environment }: { environment: Environment }) {
     </aside>
     <main id="content">
       <header className="top"><div><div className="section-label"><span className="dot" />{work?.game ? stages[work.game.status] : work ? 'Gotowość' : 'Instalacja'}</div>
-        <h1>{section}</h1></div><div className="badges"><span className="badge">{environment}</span><span className="badge">{online ? 'Online' : 'Offline'}</span></div></header>
+        <h1>{shownSection}</h1></div><div className="badges"><span className="badge">{environment}</span><span className="badge">{online ? 'Online' : 'Offline'}</span></div></header>
       <div className="announcements">
         {opening && <p role="status">Otwieranie lokalnej bazy…</p>}
         {failure && <p className="banner danger" role="alert">{failure}</p>}
@@ -338,7 +364,7 @@ export function Home({ environment }: { environment: Environment }) {
         </div>}
       </>}
       {interrupted && api && <ContinueInstallation api={api} environment={environment} run={run} disabled={busy} />}
-      {interrupted && section === 'Uzgodnienia' && <Tile title="Wymagane działania"><ol className="reconcile">{items.map(row =>
+      {interrupted && <Tile title="Wymagane działania"><ol className="reconcile">{items.map(row =>
         <li key={row.key} className={row.severity}><strong>{row.cause}</strong><small>Stan: {row.state}</small><span>{row.action}</span></li>)}</ol></Tile>}
       {context && !interrupted && <>
           {section === 'Uzgodnienia' && <Reconciliation {...context} items={items} open={setSection} />}

@@ -1,9 +1,9 @@
 import type { FormEvent, ReactNode } from 'react';
 import { count } from './commands';
-import type { Workspace } from './commands';
+import type { send, Workspace } from './commands';
 
 export type Run = (action: () => Promise<unknown>) => void;
-export type Command = (payload: unknown) => Promise<unknown>;
+export type Command = (payload: unknown, guard?: (current: Workspace) => void) => Promise<Awaited<ReturnType<typeof send>>['response']>;
 export function Form({ children, label, run, action, disabled = false, after, autosave }: {
   children?: ReactNode; label: string; run: Run; action: (data: FormData) => Promise<unknown>;
   disabled?: boolean; after?: () => void; autosave?: boolean;

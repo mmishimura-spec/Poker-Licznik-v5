@@ -2,7 +2,8 @@ import type { Workspace } from './commands';
 import { Activate } from './installation';
 import { CashControl, ChipControl } from './operations';
 import type { OperationProps } from './operations';
-import { intentStatusName, operationName, Recovery } from './recovery';
+import { freshPreparation, intentStatusName, operationName, Recovery } from './recovery';
+import type { FreshPreparation } from './recovery';
 import { Tile } from './forms';
 
 // UI2-05: one place listing everything that needs the operator, with cause, state and the required action. It only reads
@@ -21,26 +22,31 @@ const lockText: Record<string, [string, string]> = {
   MIGRATING: ['Migracja danych w toku', 'Poczekaj na zakończenie migracji; zapis jest wstrzymany.'],
 };
 
-export function reconciliationItems(work: Workspace | null, interrupted: boolean): Item[] {
+export function reconciliationItems(work: Workspace | null, interrupted: boolean, preparation?: FreshPreparation): Item[] {
   const items: Item[] = [];
   if (interrupted) items.push({ key: 'installation', cause: 'Przerwane przejście instalacji', state: 'zapis zablokowany',
     action: 'Dokończ zapis instalacji zapisanym poleceniem.', where: 'ten ekran', severity: 'danger' });
-  if (!work) return items;
+  if (!work || interrupted) return items;
   const root = work.root, intent = work.intent;
   if (root.authorityStatus === 'RECOVERY_PENDING') items.push({ key: 'restore', cause: 'Odtworzona baza czeka na aktywację',
     state: 'finanse zablokowane', action: 'Wykonaj kontrolę gotówki i wszystkich kolorów, potem aktywuj bazę.', where: 'Uzgodnienia', severity: 'danger' });
   if (intent) {
-    const normal = intent.status === 'PREPARED' && !intent.observations.length && !intent.recoverySteps.length;
-    items.push({ key: 'intent', cause: operationName(intent.operationType), state: intentStatusName(intent.status),
+    const fresh = freshPreparation(work, preparation);
+    const normal = intent.status === 'PREPARED' && !intent.observations.length && !intent.recoverySteps.length &&
+      fresh?.stepId === null && fresh.planHash === intent.planHash;
+    items.push({ key: 'intent', cause: operationName(intent.operationType), state: intent.status === 'PREPARED' && !normal ? 'przygotowana wcześniej, ustal rzeczywisty skutek' : intentStatusName(intent.status),
       action: normal ? 'Wykonaj zapisany plan i potwierdź pełne wykonanie albo zapisz inny skutek.' :
         intent.status === 'PHYSICAL_CONFIRMED' && !intent.recoverySteps.length ? 'Dokończ zapis w księdze bez powtarzania czynności.' :
-          'Zapisz rzeczywisty skutek, a następnie rozlicz operację. Nie powtarzaj czynności automatycznie.',
+          'Zapisz rzeczywisty skutek, a następnie rozlicz operację. Nie powtarzaj zapisanej czynności.',
       where: 'Uzgodnienia', severity: normal ? 'normal' : intent.status === 'PHYSICAL_CONFIRMED' ? 'warning' : 'danger' });
   }
   const cash = work.controls.find(row => row.status === 'PENDING' || row.status === 'MISMATCH');
+  const difference = cash?.observations.at(-1)?.differenceCents;
   if (cash) items.push({ key: 'cash', cause: cash.status === 'MISMATCH' ? 'Rozbieżność gotówki' : 'Rozpoczęta kontrola gotówki',
     state: cash.status === 'MISMATCH' ? 'niezgodność z księgą' : 'czeka na liczenie',
-    action: cash.status === 'MISMATCH' ? 'Policz ponownie albo uzupełnij niedobór i zakończ uzgodnienie.' : 'Zapisz rzeczywiste liczenie gotówki.',
+    action: cash.status === 'MISMATCH' ? (difference === 0 ? 'Zakończ uzgodnienie po zgodnym liczeniu.' :
+      difference !== undefined && difference < 0 && root.authorityStatus !== 'RECOVERY_PENDING' ?
+        'Policz ponownie albo przygotuj uzupełnienie niedoboru.' : 'Policz ponownie i zapisz rzeczywisty stan gotówki.') : 'Zapisz rzeczywiste liczenie gotówki.',
     where: 'Uzgodnienia', severity: cash.status === 'MISMATCH' ? 'danger' : 'warning' });
   else if (root.safetyGates.cashCheckRequired && root.authorityStatus !== 'RECOVERY_PENDING') items.push({ key: 'cash', cause: 'Wymagana kontrola gotówki',
     state: 'kolejne operacje mogą być wstrzymane', action: 'Rozpocznij kontrolę gotówki i zapisz liczenie.', where: 'Uzgodnienia', severity: 'warning' });
