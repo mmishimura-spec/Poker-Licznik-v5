@@ -161,7 +161,7 @@ test('A: sleep and restart during a physical intent keep the plan; the fresh vie
   await stock.getByLabel('Czerwony').fill('7');
   await stock.getByLabel('Uzasadnienie zmiany').fill('Dodatkowe żetony syntetyczne');
   await stock.getByRole('button', { name: 'Przygotuj zmianę zapasu' }).click();
-  await expect(page.getByRole('heading', { name: 'Operacja oczekuje na rozliczenie' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Wykonaj czynność fizyczną' })).toBeVisible();
   const prepared = await dump(page);
   await visibility(page, 'hidden');
   await page.clock.runFor(2 * 60 * 60_000);
@@ -169,12 +169,20 @@ test('A: sleep and restart during a physical intent keep the plan; the fresh vie
   await page.reload();
   await goTo(page, 'Kasetka');
   await expect(page.getByRole('heading', { name: 'Operacja oczekuje na rozliczenie' })).toBeVisible();
-  // No physical instruction is repeated and nothing is confirmed automatically.
+  await expect(page.getByRole('heading', { name: 'Wykonaj czynność fizyczną' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Potwierdź wykonanie i zapisz' })).toHaveCount(0);
   expect(financial(await dump(page))).toBe(financial(prepared));
-  await page.getByLabel('Potwierdzam pełne wykonanie wskazanego planu.').check();
-  await page.getByRole('button', { name: 'Potwierdź wykonanie planu' }).click();
+  await goTo(page, 'Uzgodnienia');
+  await expect(page.locator('.reconcile li').filter({ hasText: 'Zmiana zapasu żetonów' })).toContainText('ustal rzeczywisty skutek');
+  await page.getByLabel('Ustaliłem, że zapisany plan wykonano w całości.').check();
+  await page.getByRole('button', { name: 'Zapisz ustalone pełne wykonanie' }).click();
+  await expect(page.getByRole('heading', { name: 'Dokończ zapis w księdze' })).toBeVisible();
+  const confirmed = await dump(page);
+  for (const table of ['ledgerTransactions', 'ledgerEntries', 'chipMovements']) expect(confirmed[table]).toEqual(prepared[table]);
   await page.getByRole('button', { name: 'Zatwierdź zapis w księdze' }).click();
-  await expect(page.getByRole('heading', { name: 'Operacja oczekuje na rozliczenie' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Dokończ zapis w księdze' })).toHaveCount(0);
+  await expect(page.getByText('Wymagana inwentaryzacja żetonów')).toBeVisible();
+  await goTo(page, 'Kasetka');
   const done = await dump(page);
   expect(done.chipMovements!.filter((row) => row.quantity === 7)).toHaveLength(1);
   expect(done.operationIntents!.filter((row) => row.status === 'COMMITTED' && row.operationType === 'CHIP_STOCK_CHANGE')).toHaveLength(1);

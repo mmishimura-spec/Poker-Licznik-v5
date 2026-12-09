@@ -3,12 +3,13 @@ import { SolverController, acceptSolver } from '../analysis/solver-client';
 import type { SolverResult } from '../analysis/solver-client';
 import { hashDomain } from '../game/context';
 import { Recovery } from './recovery';
+import type { FreshPreparation } from './recovery';
 import { cents, count, gameDate, id, money } from './commands';
 import type { Api, Workspace } from './commands';
 import { Counts, Field, Form, fromCounts, Tile } from './forms';
 import type { Command, Run } from './forms';
 
-export interface OperationProps { api: Api; work: Workspace; run: Run; exec: Command; disabled: boolean }
+export interface OperationProps { api: Api; work: Workspace; run: Run; exec: Command; disabled: boolean; preparation?: FreshPreparation | undefined }
 function PlayerSelect({ work, roster = true }: { work: Workspace; roster?: boolean }) {
   const values = roster ? work.roster.filter(row => row.status === 'SELECTED').map(row => [row.playerId, row.playerNameSnapshot]) :
     work.players.filter(row => row.status === 'ACTIVE').map(row => [row.id, row.displayName]);

@@ -8,12 +8,63 @@ import type { OperationProps } from './operations';
 type Intent = NonNullable<OperationProps['work']['intent']>;
 type Scope = ReturnType<typeof contractSchemas.Scope.parse>;
 type Input = ReturnType<typeof contractSchemas.PhysicalObservationInput.parse>;
+type Plan = Intent['plan'];
+export type FreshPreparation = Pick<Intent, 'planHash' | 'intentRevision' | 'dataGenerationId'> & {
+  intentId: Intent['id']; stepId: Intent['id'] | null;
+  authorityEpoch: OperationProps['work']['root']['authorityEpoch'];
+  recoveryRevision: OperationProps['work']['root']['recoveryRevision'];
+};
+export function freshPreparation(work: OperationProps['work'], preparation?: FreshPreparation) {
+  const { root, intent } = work;
+  return intent && preparation?.intentId === intent.id && preparation.intentRevision === intent.intentRevision &&
+    preparation.dataGenerationId === root.dataGenerationId && preparation.authorityEpoch === root.authorityEpoch &&
+    preparation.recoveryRevision === root.recoveryRevision ? preparation : undefined;
+}
+const operationNames: Record<string, string> = {
+  BUY_IN: 'Wydanie wpisowego', REBUY: 'Dokupienie', CASH_WITHDRAWAL: 'Wypłata z rezerwy', GAME_SETTLEMENT: 'Rozliczenie gry',
+  GAME_CANCELLATION: 'Anulowanie gry', SESSION_PLAYER_REMOVE: 'Usunięcie uczestnika', CORRECTION: 'Korekta', CHIP_EXCHANGE: 'Wymiana żetonów',
+  CHIP_STOCK_CHANGE: 'Zmiana zapasu żetonów', CASH_SHORTAGE_REPLENISH: 'Uzupełnienie niedoboru gotówki', CASH_CONTROL_RESOLVE: 'Uzgodnienie gotówki',
+  CHIP_CONTROL_RESOLVE: 'Uzgodnienie żetonów', CHIP_REDEMPTION: 'Zwrot żetonów',
+};
+const statusNames: Record<string, string> = {
+  PREPARED: 'przygotowana, czeka na wykonanie', PHYSICAL_CONFIRMED: 'wykonanie potwierdzone, czeka na zapis w księdze',
+  RECOVERY_REQUIRED: 'wymaga uzgodnienia skutku', COMMITTED: 'zapisana', CANCELLED: 'anulowana', RESOLVED_PARTIAL: 'rozliczona częściowo',
+};
+const places: Record<string, string> = { AVAILABLE: 'zapas dostępny', IN_GAME: 'w grze', DISABLED: 'wyłączone', MISSING: 'brakujące', EXTERNAL: 'poza kasetką' };
+export const operationName = (type: string) => operationNames[type] ?? type;
+export const intentStatusName = (status: string) => statusNames[status] ?? status;
+
+// UI2-04: one durable plan rendered as explicit operator instructions: who, which direction, how much, which colour and
+// nominal, from where to where. The instruction is shown only for a stored intent, i.e. after the durable PREPARED.
+export function PlanSteps({ work, plan, reference = false }: { work: OperationProps['work']; plan: Plan; reference?: boolean }) {
+  const person = (playerId: string | null) => playerId ? work.players.find(row => row.id === playerId)?.displayName ?? 'gracz' : null;
+  const color = (colorId: string) => work.set?.colors.find(row => row.colorId === colorId) ?? work.colors.find(row => row.colorId === colorId);
+  const cashIn = plan.cashMovements.filter(row => row.direction === 'CASH_IN').reduce((sum, row) => sum + row.amountCents, 0);
+  const cashOut = plan.cashMovements.filter(row => row.direction === 'CASH_OUT').reduce((sum, row) => sum + row.amountCents, 0);
+  const chipValue = plan.chipMovements.reduce((sum, row) => sum + row.quantity * row.denominationCents, 0);
+  return <>
+    <ol className="plan">
+      {plan.cashMovements.map(row => <li key={row.movementPlanId}>
+        <strong>{reference ? (row.direction === 'CASH_IN' ? 'Planowana wpłata do kasy' : 'Planowana wypłata z kasy') :
+          (row.direction === 'CASH_IN' ? 'Przyjmij do kasy' : 'Wydaj z kasy')} {money(row.amountCents)}</strong>
+        {person(row.playerId) && <> · {row.direction === 'CASH_IN' ? 'od' : 'dla'} {person(row.playerId)}</>}</li>)}
+      {plan.chipMovements.map(row => <li key={row.movementPlanId}>
+        <strong><span className="swatch" style={{ backgroundColor: color(row.colorId)?.displayColor }} />{color(row.colorId)?.displayName ?? 'Kolor'} ·
+          {' '}{row.quantity} szt. × {money(row.denominationCents)}</strong>
+        {' '}· {places[row.source] ?? row.source} → {places[row.destination] ?? row.destination}
+        {person(row.playerId) && <> · {person(row.playerId)}</>}</li>)}
+      {!plan.cashMovements.length && !plan.chipMovements.length && <li>Plan nie wymaga ruchu gotówki ani żetonów.</li>}
+    </ol>
+    <p className="plan-total">Gotówka: {reference ? 'planowana wpłata' : 'przyjąć'} {money(cashIn)}, {reference ? 'planowana wypłata' : 'wydać'} {money(cashOut)} · Żetony: {plan.chipMovements.reduce((sum, row) => sum + row.quantity, 0)} szt.
+      o wartości {money(chipValue)}</p>
+  </>;
+}
 export function Recovery(props: OperationProps) {
   const intent = props.work.intent;
   return intent ? <RecoveryScope key={intent.id} {...props} intent={intent} /> : null;
 }
 
-function RecoveryScope({ work, run, exec, disabled, intent }: OperationProps & { intent: Intent }) {
+function RecoveryScope({ work, run, exec, disabled, intent, preparation }: OperationProps & { intent: Intent }) {
   const [scopeKey, setScope] = useState('');
   const [groups, setGroups] = useState(1);
   const scopes = [{ label: 'Operacja podstawowa', scope: { kind: 'ORIGINAL', intentId: intent.id } as Scope,
@@ -89,28 +140,67 @@ function RecoveryScope({ work, run, exec, disabled, intent }: OperationProps & {
       exchangeBoundaries: movements.map(rows => ({ exchangeId: id(), movementIds: rows.map(row => row.observationMovementId) })),
     });
   }
-  return <Tile title="Operacja oczekuje na rozliczenie" className="danger">
-    <p>Sprawdź, co rzeczywiście wykonano. Po ponownym uruchomieniu nie powtarzaj wypłaty ani wydania żetonów.</p>
-    <dl><dt>Operacja</dt><dd>{intent.operationType}</dd><dt>Stan</dt><dd>{intent.status}</dd></dl>
-    {intent.status === 'PHYSICAL_CONFIRMED' && !intent.recoverySteps.length ? <button className="primary" disabled={disabled}
-      onClick={() => run(() => exec({ type: 'INTENT_COMMIT', intentId: intent.id }))}>Zatwierdź zapis w księdze</button> : <>
-      <label>Zakres obserwacji<select value={key(scope)} onChange={event => setScope(event.target.value)}>
+  const untouched = intent.status === 'PREPARED' && !intent.observations.length && !intent.recoverySteps.length;
+  const fresh = freshPreparation(work, preparation);
+  const normal = untouched && fresh?.stepId === null && fresh.planHash === intent.planHash;
+  const freshStep = step?.status === 'PREPARED' && fresh?.stepId === step.stepId;
+  const committing = intent.status === 'PHYSICAL_CONFIRMED' && !intent.recoverySteps.length;
+  const observationForPlan = (planHash: Intent['planHash'], observationId = id()) =>
+    ({ kind: 'PLAN_CONFIRMED', planHash, observationId, confirmedByOperator: true });
+  async function confirmAndCommit() {
+    const observationId = id();
+    const response = await exec({ type: 'INTENT_CONFIRM', intentId: intent.id,
+      observation: observationForPlan(intent.planHash, observationId) });
+    await exec({ type: 'INTENT_COMMIT', intentId: intent.id }, ({ root, intent: after }) => {
+      // This is the exact snapshot used to sign COMMIT. CAS rejects a write between this check and dispatch.
+      if (response.status !== 'COMMITTED' || !('result' in response) || response.result.phase !== 'PHYSICAL_CONFIRMED' ||
+        response.result.intentId !== intent.id || !response.result.auditEventIds.length ||
+        response.result.dataGenerationId !== work.root.dataGenerationId ||
+        root.installationId !== work.root.installationId || root.databaseId !== work.root.databaseId ||
+        root.dataGenerationId !== work.root.dataGenerationId || root.authorityEpoch !== work.root.authorityEpoch ||
+        root.authorityStatus !== work.root.authorityStatus || root.businessRevision !== response.result.businessRevision ||
+        root.recoveryRevision !== response.result.recoveryRevision || root.technicalRevision !== response.result.technicalRevision ||
+        !after || after.id !== intent.id || after.planHash !== intent.planHash || after.status !== 'PHYSICAL_CONFIRMED' ||
+        after.recoverySteps.length || after.observations.at(-1)?.observationId !== observationId ||
+        after.selectedObservations.length !== 1 || after.selectedObservations[0]?.observationId !== observationId ||
+        after.selectedObservations[0]?.scope.kind !== 'ORIGINAL' || after.selectedObservations[0]?.scope.intentId !== intent.id)
+        throw new Error('PLAN_CONFIRMED_STATE_CHANGED');
+    });
+  }
+  const title = normal || freshStep ? 'Wykonaj czynność fizyczną' : committing ? 'Dokończ zapis w księdze' : 'Operacja oczekuje na rozliczenie';
+  return <Tile title={title} className={normal || freshStep ? 'plan-sheet' : committing ? 'warning' : 'danger'}>
+    <dl><div><dt>Operacja</dt><dd>{operationName(intent.operationType)}</dd></div><div><dt>Stan</dt><dd>{untouched && !normal ? 'przygotowana wcześniej, ustal rzeczywisty skutek' : intentStatusName(intent.status)}</dd></div></dl>
+    {normal && <>
+      <p>Plan jest zapisany. Wykonaj dokładnie poniższe czynności, a potem potwierdź pełne wykonanie. Jeśli wykonano inaczej, wybierz właściwy skutek niżej.</p>
+      <PlanSteps work={work} plan={intent.plan} />
+      <Form label="Potwierdź wykonanie i zapisz" run={run} disabled={disabled} action={confirmAndCommit}>
+        <label className="check"><input type="checkbox" required /> Potwierdzam pełne wykonanie wskazanego planu.</label>
+      </Form>
+      <h3>Wykonanie inne niż plan</h3>
+    </>}
+    {!normal && !committing && !freshStep && <p>Ustal, co rzeczywiście wykonano. Nie wykonuj ponownie czynności z zapisanego planu. Jeśli skutku nie da się ustalić, wybierz „Skutek nieznany”.</p>}
+    {committing ? <>
+      <p>Pełne wykonanie planu jest już potwierdzone i zapisane. Nie powtarzaj czynności fizycznej; dokończ wyłącznie zapis w księdze.</p>
+      <button className="primary" disabled={disabled}
+        onClick={() => run(() => exec({ type: 'INTENT_COMMIT', intentId: intent.id }))}>Zatwierdź zapis w księdze</button></> : <>
+      {!normal && <label>Zakres obserwacji<select value={key(scope)} onChange={event => setScope(event.target.value)}>
         {scopes.map(row => <option key={key(row.scope)} value={key(row.scope)}>{row.label}</option>)}
-      </select></label>
-      <h3>Trwały plan wybranego zakresu</h3>
-      <ul className="details">{plan.cashMovements.map(row => <li key={row.movementPlanId}>
-        {row.direction === 'CASH_IN' ? 'Przyjąć' : 'Wydać'} {money(row.amountCents)}</li>)}
-        {plan.chipMovements.map(row => <li key={row.movementPlanId}>{work.set?.colors.find(color => color.colorId === row.colorId)?.displayName ??
-          row.colorId} · {row.quantity} · {row.source} → {row.destination}</li>)}</ul>
+      </select></label>}
+      {!normal && <><h3>{freshStep ? 'Wykonaj zapisany krok' : 'Zapisany plan do porównania z rzeczywistym skutkiem'}</h3>
+        <PlanSteps work={work} plan={plan} reference={!freshStep} /></>}
       {active.observations.length > 0 && <details><summary>Zapisane obserwacje tego zakresu</summary>
         <ol>{active.observations.map(row => <li key={row.observationId}>{new Date(row.observedAt).toLocaleString('pl-PL')} · {row.effect}
           {row.reason ? ' · ' + row.reason : ''} · gotówka {row.cashInCents === null ? '—' : money(row.cashInCents)} / {row.cashOutCents === null ? '—' : money(row.cashOutCents)}</li>)}</ol>
       </details>}
-      {(step?.status === 'PREPARED' || !step && intent.status === 'PREPARED') && !active.observations.length &&
+      {untouched && !normal && <Form label="Zapisz ustalone pełne wykonanie" run={run} disabled={disabled}
+        action={() => confirmScope(observationForPlan(intent.planHash))}>
+        <label className="check"><input type="checkbox" required /> Ustaliłem, że zapisany plan wykonano w całości.</label>
+      </Form>}
+      {step?.status === 'PREPARED' && !active.observations.length &&
         <Form label="Potwierdź wykonanie planu" run={run} disabled={disabled} action={async () => confirmScope({
           kind: 'PLAN_CONFIRMED', planHash: step ? await recoveryStepPlanHash(intent.id, step) : intent.planHash,
           observationId: id(), confirmedByOperator: true,
-        })}><label className="check"><input type="checkbox" required /> Potwierdzam pełne wykonanie wskazanego planu.</label></Form>}
+        })}><label className="check"><input type="checkbox" required /> {freshStep ? 'Potwierdzam pełne wykonanie wskazanego planu.' : 'Ustaliłem, że zapisany krok wykonano w całości.'}</label></Form>}
       {mayRecord && <div className="buttons"><button disabled={disabled} onClick={() => run(() => observe('NONE'))}>Nie wykonano żadnego ruchu</button>
         <button disabled={disabled} onClick={() => run(() => observe('UNKNOWN'))}>Skutek nieznany</button></div>}
       {mayRecord && <details><summary>Zapisz rzeczywiste wykonanie</summary>

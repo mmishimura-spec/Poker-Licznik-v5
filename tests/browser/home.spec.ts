@@ -91,8 +91,10 @@ test('Tablet: actual opening, guarded preparation, Worker allocation and durable
   await expect(page.getByText('0,00 zł', { exact: true })).toBeVisible();
   const prepare = page.getByRole('button', { name: 'Przygotuj wydanie' }).first();
   await prepare.tap();
-  await expect(page.getByRole('heading', { name: 'Operacja oczekuje na rozliczenie' })).toBeVisible();
+  // UI-02B: the normal PREPARED plan is a neutral instruction sheet; other outcomes stay directly available on it.
+  await expect(page.getByRole('heading', { name: 'Wykonaj czynność fizyczną' })).toBeVisible();
   await page.getByRole('button', { name: 'Skutek nieznany' }).tap();
+  await expect(page.getByRole('heading', { name: 'Operacja oczekuje na rozliczenie' })).toBeVisible();
   const resolve = page.getByRole('button', { name: 'Rozlicz wybrane fakty' });
   await expect(resolve).toBeDisabled();
   await page.getByRole('button', { name: 'Nie wykonano żadnego ruchu' }).tap();
