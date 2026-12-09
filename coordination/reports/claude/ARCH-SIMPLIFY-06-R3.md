@@ -1,0 +1,16 @@
+# Raport ARCH-SIMPLIFY-06-R3 / UI-02A
+- Autor / data / Issue: Claude Code / 2026-12-09 / #20
+- Status: **PARTIAL**. Kod i dowody Chromium kompletne. Fizyczny iPad, cutover V1→V2 i C3 NOT RUN. Przegląd Codex oczekuje.
+- Baza / gałąź: `e4f4954` / `claude/as06-r3-ui-02a`; SHA w PR.
+- Zmiany (UI, bez silnika i reguł):
+  - z #25 tylko „Porzuć korektę” (`CORRECTION_CANCEL`) i ręczne sprawdzanie aktualizacji w P, R i G; bez lease, fencing i odnowień;
+  - V2: świeży stan przed czynnością, odmowa nieaktualnego widoku bez wysyłki, odświeżenie po wybudzeniu, czytelna odmowa bez Web Locks;
+  - diagnostyka Web Locks tylko w TEST, z osobną blokadą i raportem do Files.
+- Dowody:
+  - typecheck i lint PASS;
+  - testy jednostkowe 190/190, Playwright 76/76, PWA 3/3 (×3);
+  - dwa buildy (`e4f4954` → R3): 3 graczy i 5 nominałów, identyczny checksum kopii, offline;
+  - PROD bez diagnostyki.
+- Mapa kryteriów i procedura iPad: [dowody](../../handover/ARCH-SIMPLIFY-06-R3-evidence.md).
+- GAP / ryzyka: brak nowego GAP. Obserwacje O1–O4 w dowodach §5. Lokalnie Node 22.
+- Następny krok (bez autoryzacji): przegląd Codex, zielone CI i osobna zgoda na publikację TEST. Potem diagnostyka i C3 na iPadzie. Bez UI-02B i bez #25.
