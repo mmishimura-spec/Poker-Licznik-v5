@@ -66,6 +66,18 @@ export function freshCash(context: GameContext, session: Uuid | null, trigger?: 
   return result;
 }
 
+export function hasOpenInventory(rows: readonly Inventory[], generation: Inventory['dataGenerationId']) {
+  return rows.some(row => row.dataGenerationId === generation && (row.status === 'PENDING' || row.status === 'MISMATCH'));
+}
+
+export function stockInitialized(set: TableRecord<'chipSets'>, versions: readonly TableRecord<'chipSets'>[],
+  movements: readonly TableRecord<'chipMovements'>[], inventories: readonly Inventory[]) {
+  const family = new Set(versions.filter(row => row.chipSetId === set.chipSetId).map(row => row.id));
+  return movements.some(row => family.has(row.chipSetVersionId) && (row.type === 'INITIAL_STOCK' || row.type === 'STOCK_ADD')) ||
+    inventories.some(row => family.has(row.chipSetVersionId) && (row.status === 'MATCHED' || row.status === 'RESOLVED') &&
+      row.finalCounts !== null && row.observations.length > 0);
+}
+
 export function freshInventory(context: GameContext, set: TableRecord<'chipSets'>, sessionId: Uuid,
   beforeTechnicalRevision = Infinity) {
   const counts = stockCounts(context, set);

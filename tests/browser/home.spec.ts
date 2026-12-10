@@ -73,7 +73,14 @@ test('Tablet: actual opening, guarded preparation, Worker allocation and durable
     await goTo(target, 'Historia');
     await expect(target.getByText('Gra 1 · 2025-01-19 · Historyczna')).toBeVisible();
   } finally { await restored.close(); }
-  await registerPhysicalStock(page);
+  await goTo(page, 'Rozgrywka');
+  await expect(page.getByRole('button', { name: 'Przygotuj grę' })).toBeDisabled();
+  await registerPhysicalStock(page, 500, false);
+  await page.reload();
+  await goTo(page, 'Kasetka');
+  await expect(page.getByRole('row', { name: /Niebieski 500 0 0 0/ })).toBeVisible();
+  await goTo(page, 'Uzgodnienia');
+  await expect(page.getByRole('heading', { name: 'Brak wymaganych uzgodnień' })).toBeVisible();
   await goTo(page, 'Rozgrywka');
   await page.getByRole('button', { name: 'Kontrola przed grą' }).tap();
   await page.getByLabel('Policzona gotówka (zł)').fill('20');

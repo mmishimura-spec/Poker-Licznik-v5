@@ -1,5 +1,7 @@
 # Poker Licznik 5.0 — Home Edition
 
+[AS07](docs/as07-cashbox-simplification.md) opisuje zmiany Kasetki i stan wdrożenia w PR #35.
+
 [AS06-R2](docs/as06-writer-v2.md) określa zapis V2 z obowiązkowymi Web Locks oraz jawne przejście TEST z kopią konfiguracji.
 
 [Instrukcja Vercel TEST](docs/VERCEL-TEST.md) obejmuje konfigurację jednego zatwierdzonego adresu. Wdrożenie i odbiór iPadOS wymagają etapu C.

@@ -60,6 +60,7 @@ export function stageOf(work: Workspace, preparation?: OperationProps['preparati
     return { index: game ? (game.status === 'PREPARATION' ? 1 : game.status === 'IN_PROGRESS' ? 2 : 3) : -1,
       next: intentNext(work, preparation) };
   if (!game) {
+    if (!work.initialStockConfirmed) return { index: -1, next: 'Potwierdź zapas początkowy w Kasetce.' };
     const open = work.controls.some(row => row.status === 'PENDING' || row.status === 'MISMATCH');
     return { index: -1, next: open ? 'Zakończ rozpoczętą kontrolę gotówki.' :
       'Wykonaj kontrolę gotówki przed grą, a następnie przygotuj grę.' };

@@ -1,3 +1,4 @@
+import { stockInitialized } from './controls';
 import { projectChips } from '../finance/chips';
 import { validateLedger } from '../finance/ledger';
 import { requireState } from '../storage/internal/schema';
@@ -25,8 +26,8 @@ export async function readWorkspace(db: Stores) {
       (root.activeOperationIntentId === null || intent), 'DATA_INVALID', 'Workspace has a dangling reference');
     const ledger = validateLedger({ accounts, transactions, entries, playerIds: new Set(players.map(row => row.id)),
       liveSessions: new Set(games.filter(row => row.origin === 'OPERATIONAL' && row.status !== 'COMPLETED').map(row => row.sessionId)) });
-    const set = sets.find(row => row.id === (game?.chipSetVersionId ??
-      settings.find(row => row.key === 'chips.activeChipSetVersionId')?.value));
+    const activeVersion = settings.find(row => row.key === 'chips.activeChipSetVersionId')?.value;
+    const set = sets.find(row => row.id === (game && game.status !== 'COMPLETED' ? game.chipSetVersionId : activeVersion));
     const chips = projectChips(sets, movements, intents);
     const colors = set?.colors.filter(row => row.status === 'ACTIVE').map(color => ({ ...color,
       stock: chips.stock(set.chipSetId, color.colorId), onTable: game ? chips.sessionCount(game.sessionId, color.colorId) : 0,
@@ -34,6 +35,7 @@ export async function readWorkspace(db: Stores) {
     const scope = <T extends { dataGenerationId: string }>(rows: T[]) =>
       rows.filter(row => row.dataGenerationId === root.dataGenerationId);
     return { root, players, games, game, draft, intent, settings, set, colors, revisions, backups,
+      initialStockConfirmed: !!set && stockInitialized(set, sets, movements, inventories),
       roster: participants.filter(row => row.gameId === game?.id).sort((a, b) => a.position - b.position),
       intents: intents.filter(row => row.sessionId === game?.sessionId), cash: ledger.cash,
       pool: accounts.find(row => row.type === 'GAME_POOL' && row.ownerId === game?.sessionId),

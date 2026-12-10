@@ -149,7 +149,7 @@ export function ChipSettings({ work, run, exec, disabled }: OperationProps) {
   const set = work.set;
   if (!set || (work.game && work.game.status !== 'COMPLETED')) return null;
   return <Tile title="Definicje żetonów">
-    <Form label="Zapisz nową wersję kolorów" run={run} disabled={disabled || Boolean(work.intent)} action={data => {
+    <Form label="Zapisz nową wersję kolorów" run={run} disabled={disabled || Boolean(work.intent) || work.draft?.state === 'CORRECTION'} action={data => {
       const now = new Date().toISOString();
       const colors = [...set.colors.map(color => {
         const status = data.get(color.colorId + 'status');
@@ -165,8 +165,9 @@ export function ChipSettings({ work, run, exec, disabled }: OperationProps) {
         <Field name={color.colorId + 'name'} label="Nazwa koloru" initial={color.displayName} />
         <Field name={color.colorId + 'value'} label="Nominał (zł)" initial={color.denominationCents / 100} mode="decimal" />
         <Field name={color.colorId + 'hex'} label="Wygląd" type="color" initial={color.displayColor} />
-        <label>Stan<select name={color.colorId + 'status'} defaultValue={color.status}><option value="ACTIVE">Aktywny</option>
-          <option value="DISABLED">Wyłączony</option><option value="ARCHIVED">Archiwalny</option></select></label>
+        <label>Stan<select name={color.colorId + 'status'} defaultValue={color.status}>{color.status !== 'ARCHIVED' && <>
+          <option value="ACTIVE">Aktywny</option><option value="DISABLED">Wyłączony</option></>}
+          <option value="ARCHIVED">Archiwalny</option></select></label>
       </div>)}
       {Array.from({ length: extra }, (_, i) => <div key={i} className="field-grid">
         <Field name={'newName' + i} label="Nowy kolor" /><Field name={'newValue' + i} label="Nominał nowego koloru (zł)" mode="decimal" />

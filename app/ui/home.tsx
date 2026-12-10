@@ -310,6 +310,8 @@ export function Home({ environment }: { environment: Environment }) {
     });
     location.reload();
   }
+  const stage = work?.game ? stages[work.game.status] : !work ? 'Instalacja' :
+    work.initialStockConfirmed ? 'Gotowość' : 'Zapas początkowy do potwierdzenia';
   return <div className={'shell' + (light ? ' light' : '')}>
     <a className="skip" href="#content">Przejdź do treści</a>
     <aside className="rail">
@@ -324,7 +326,7 @@ export function Home({ environment }: { environment: Environment }) {
         <span>v5 · {environment}</span></div>
     </aside>
     <main id="content">
-      <header className="top"><p className="mobile-brand"><strong>Poker Licznik</strong> <small data-testid="mobile-version">{releaseLabel()}</small></p><div><div className="section-label"><span className="dot" />{work?.game ? stages[work.game.status] : work ? 'Gotowość' : 'Instalacja'}</div>
+      <header className="top"><p className="mobile-brand"><strong>Poker Licznik</strong> <small data-testid="mobile-version">{releaseLabel()}</small></p><div><div className="section-label"><span className="dot" />{stage}</div>
         <h1>{shownSection}</h1></div><div className="badges"><span className="badge">{environment}</span><span className="badge">{online ? 'Online' : 'Offline'}</span></div></header>
       <div className="announcements">
         {opening && <p role="status">Otwieranie lokalnej bazy…</p>}

@@ -1,5 +1,8 @@
 # AS07-R1 — kontrakt uproszczenia Kasetki (UX-06–10)
 Status: zatwierdzony kierunek przez właściciela 2026-12-10; dokument do odbioru przed AS07-R2. Baza f1cad9c5ed5d1353303a70a8ecb914c074f59e0b. Bez implementacji.
+## Stan AS07-R2
+[Raport PR #35](../coordination/reports/codex/AS07-R2.md). Uruchomienie rozliczenia bez rutynowego liczenia oczekuje na decyzję o kompatybilności: dotychczasowy czytnik V2 wymaga UUID w `SESSION_SETTLED.inventoryId`. Zapis zgodnego ze specyfikacją `null` nie wymagałby zmian nagłówka, lecz stary czytnik odmówi odczytu takiej kopii. Do rozstrzygnięcia pozostaje stary kontrakt przy rozliczeniu. Dowód magazynowy pierwszej dodatniej ilości wykorzystuje istniejący terminalny ruch; jawne zero można potwierdzić rzeczywistą dobrowolną inwentaryzacją po bilansie. Formularz łączący szkic ilości z edycją definicji należy do UI-02D.
+
 ## Normatywna delta
 W zakresie rutynowych kontroli poniższe reguły zastępują sprzeczne wymagania 19, 20, 58, 60, 62 i Home; pozostałe reguły, DEC-111/534, 578–582, 594/595 i AS06 pozostają. Historyczne dowody bez zmian.
 1. Pierwsza konfiguracja: kolor, nominał, ilość początkowa w Kasetce. Ilość jest szkicem zapasu, nie atrybutem definicji ani bilansem pieniężnym. Jawne potwierdzenie rzeczywistej ilości, trwały zapis przez istniejący mechanizm ruchów po otwarciu, bez ponowienia po restarcie. ZERO/HISTORICAL bez zmian. Nie oznaczać gotowości do pierwszej gry przed zakończeniem wymaganej inicjalizacji; jawne zero dopuszczalne, brak zapasu blokuje wydanie.

@@ -70,7 +70,7 @@ export function ChipControl({ work, run, exec, disabled }: OperationProps) {
       {open.status === 'MISMATCH' && <Form label="Zakończ uzgodnienie" run={run} disabled={disabled} action={d =>
         exec({ type: 'CHIP_CONTROL_RESOLVE', inventoryId: open.id, reason: d.get('reason') })}><Field name="reason" label="Uzasadnienie" /></Form>}
     </> : work.set && <button disabled={disabled} onClick={() => run(() => exec({ type: 'CHIP_CONTROL_START',
-      versionId: work.set!.id, inventoryId: id(), sessionId: restore ? null : work.game?.sessionId ?? null,
+      versionId: work.set!.id, inventoryId: id(), sessionId: restore || work.game?.status === 'COMPLETED' ? null : work.game?.sessionId ?? null,
       trigger: restore ? 'RESTORE' : 'MANUAL' }))}>Rozpocznij liczenie kolorów</button>}
   </Tile>;
 }
@@ -90,15 +90,17 @@ const stockOperations = [
 ] as const;
 export function StockChanges({ work, run, exec, disabled }: OperationProps) {
   if (!work.set || (work.game && work.game.status !== 'COMPLETED')) return null;
+  const initial = !work.initialStockConfirmed;
   return <Tile title="Zmiana zapasu">
+    {initial && <p>Wprowadź zapas początkowy. Jeżeli kasetka jest pusta, potwierdź wszystkie zera w inwentaryzacji.</p>}
     <Form label="Przygotuj zmianę zapasu" run={run} disabled={disabled || Boolean(work.intent)} action={data => {
-      const row = stockOperations[Number(data.get('action'))];
+      const row = stockOperations[initial ? 0 : Number(data.get('action'))];
       if (!row) throw new Error('Wybierz rodzaj zmiany.');
       return exec({ type: 'CHIP_STOCK_CHANGE', versionId: work.set!.id, action: row[0], reason: data.get('reason'),
         counts: fromCounts(data, work.colors, 'stock', true).filter(color => color.quantity > 0)
           .map(color => ({ ...color, source: row[1], destination: row[2] })) });
-    }}><label>Rodzaj zmiany<select name="action">{stockOperations.map((row, i) => <option key={i} value={i}>{row[3]}</option>)}</select></label>
-      <Counts colors={work.colors} prefix="stock" required={false} /><Field name="reason" label="Uzasadnienie zmiany" />
+    }}>{!initial && <label>Rodzaj zmiany<select name="action">{stockOperations.map((row, i) => <option key={i} value={i}>{row[3]}</option>)}</select></label>}
+      <Counts colors={work.colors} prefix="stock" required={initial} /><Field name="reason" label="Uzasadnienie zmiany" />
     </Form>
   </Tile>;
 }
@@ -167,7 +169,7 @@ export function GamePanel(props: OperationProps) {
     <Recovery {...props} />
     {!game ? <div className="cards"><Tile title="Nowa rozgrywka">
       <p className="next" role="note"><strong>Następna czynność:</strong> {stageOf(work, props.preparation).next}</p>
-      <Form label="Przygotuj grę" run={run} disabled={actionsBlocked} action={d => exec({
+      <Form label="Przygotuj grę" run={run} disabled={actionsBlocked || !work.initialStockConfirmed} action={d => exec({
         type: 'SESSION_CREATE', gameDate: d.get('gameDate'), gameId: id(), sessionId: id(),
       })}><Field name="gameDate" label="Data gry" initial={gameDate()} type="date" /></Form>
     </Tile><CashControl {...props} /></div> : <>

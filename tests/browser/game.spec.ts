@@ -245,7 +245,15 @@ test('G07 return to play invalidates counts and settlement rejects equal-value c
     await dev.execute(returned);
     const replay = await dev.execute(returned);
     await dev.doCommand({ type: 'COUNTING_START', sessionId: ids.session });
-    await dev.inventory(ids.session, 200, 100);
+    const inventoryId = await dev.inventory(ids.session, 198, 101);
+    const blocked = await dev.execute(await dev.prepare({ type: 'GAME_SETTLEMENT', sessionId: ids.session,
+      counts: roster.map(({ id: participantId }) => ({ participantId, counts: [
+        { colorId: ids.red, quantity: 100 }, { colorId: ids.blue, quantity: 50 },
+      ] })) }));
+    await dev.doCommand({ type: 'CHIP_COUNT_RECORD', inventoryId, observationId: crypto.randomUUID(), reason: null,
+      counts: [{ colorId: ids.red, available: 100, inGame: 200, disabled: 0, missing: 0 },
+        { colorId: ids.blue, available: 200, inGame: 100, disabled: 0, missing: 0 }] });
+    await dev.doCommand({ type: 'CHIP_CONTROL_RESOLVE', inventoryId, reason: 'Weryfikacja każdego koloru' });
     const counts = roster.map(({ id: participantId }) => ({ participantId,
       counts: [{ colorId: ids.red, quantity: 100 }, { colorId: ids.blue, quantity: 50 }] }));
     const invalid = structuredClone(counts);
@@ -254,9 +262,15 @@ test('G07 return to play invalidates counts and settlement rejects equal-value c
     const mismatched = await dev.execute(await dev.prepare({ type: 'GAME_SETTLEMENT', sessionId: ids.session, counts: invalid }));
     await dev.doCommand({ type: 'GAME_SETTLEMENT', sessionId: ids.session, counts });
     await dev.commitFull();
-    return { replay, mismatched, image: await dev.image() };
+    const image = await dev.image();
+    const event = image.auditEvents!.find((row: unknown) => (row as { payload: { action: string } }).payload.action === 'SESSION_SETTLED') as { payload: object };
+    const { recordSchemas } = await import('/app/contracts/index.ts' as string);
+    return { replay, mismatched, blocked, image,
+      legacyAuditAcceptsNull: recordSchemas.auditEvents.safeParse({ ...event, payload: { ...event.payload, inventoryId: null } }).success };
   });
   expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
+  expect(result.blocked).toEqual({ error: 'AUTHORITY_DENIED' });
+  expect(result.legacyAuditAcceptsNull).toBe(false);
   expect(result.mismatched).toEqual({ error: 'VALIDATION_FAILED' });
   expect(result.image.games).toMatchObject([{ status: 'COMPLETED', revisionNumber: 1 }]);
   expect(result.image.gameRevisions).toMatchObject([{ snapshot: { totals: { finalValueCents: 2000, netResultCents: 0 } } }]);
@@ -708,13 +722,25 @@ test('G01/G04 durable player revisions, business settings and immutable chip-set
     const stale = await dev.execute(await dev.prepare({ type: 'PLAYER_ARCHIVE', playerId: id, expectedPlayerRevision: 1, reason: 'Powód' }));
     await dev.doCommand({ type: 'PLAYER_ARCHIVE', playerId: id, expectedPlayerRevision: 2, reason: 'Powód' });
     await dev.doCommand({ type: 'PLAYER_REACTIVATE', playerId: id, expectedPlayerRevision: 3 });
+    await dev.settled();
+    await dev.cashControl('AFTER_GAME', 2300, dev.ids.session);
     await dev.doCommand({ type: 'SETTING_CHANGE', key: 'finance.startingLimitCents', value: 1200, expectedSettingRevision: 1 });
     const data = await dev.image();
     const original = data.chipSets![0] as { id: string; colors: { denominationCents: number }[] };
     const colors = original.colors.map((row, i) => ({ ...row, denominationCents: i === 0 ? 6 : row.denominationCents }));
     await dev.doCommand({ type: 'CHIP_SET_VERSION_CREATE', previousVersionId: original.id, colors, reason: 'Zmiana nominału' });
     const versions = await dev.image();
-    return { id, duplicate, stale, original, versions };
+    const added = { ...colors[0]!, colorId: crypto.randomUUID(), denominationCents: 25, displayName: 'Zielony' };
+    const newVersion = (versions.chipSets! as typeof original[]).find(row => row.id !== original.id)!;
+    await dev.doCommand({ type: 'CHIP_SET_VERSION_CREATE', previousVersionId: newVersion.id,
+      colors: [{ ...colors[0], status: 'DISABLED' }, { ...colors[1], status: 'ARCHIVED', archivedAt: new Date().toISOString() }, added],
+      reason: 'Wymiana konfiguracji' });
+    const archived = await dev.image();
+    const previous = (archived.chipSets! as { id: string; version: number }[]).find(row => row.version === 3)!;
+    await dev.doCommand({ type: 'CHIP_SET_VERSION_CREATE', previousVersionId: previous.id,
+      colors: [colors[0], (archived.chipSets! as (typeof original & { version: number })[]).find(row => row.version === 3)!.colors[1], added],
+      reason: 'Reaktywacja' });
+    return { id, duplicate, stale, original, versions, archived, data, reactivated: await dev.image() };
   });
   expect(result.duplicate).toEqual({ error: 'VALIDATION_FAILED' });
   expect(result.stale).toEqual({ error: 'REVISION_CONFLICT' });
@@ -722,7 +748,46 @@ test('G01/G04 durable player revisions, business settings and immutable chip-set
   expect(result.versions.chipSets).toEqual(expect.arrayContaining([
     result.original, expect.objectContaining({ previousVersionId: result.original.id, version: 2 }),
   ]));
-  expect(result.versions.metadata).toMatchObject([{ safetyGates: { chipInventoryRequired: true } }]);
+  expect(result.versions.metadata).toMatchObject([{ safetyGates: { chipInventoryRequired: false } }]);
+  expect(result.archived.metadata).toMatchObject([{ safetyGates: { chipInventoryRequired: false } }]);
+  expect(result.reactivated.metadata).toMatchObject([{ safetyGates: { chipInventoryRequired: true } }]);
+  for (const table of ['gameRevisions', 'ledgerTransactions', 'ledgerEntries', 'chipMovements'])
+    expect(result.reactivated[table]).toEqual(result.data[table]);
+});
+
+test('AS07 T4 full stock changes need no inventory; uncertainty retains recovery and blocks another change', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    await dev.setup();
+    const before = await dev.image();
+    const add = { type: 'CHIP_STOCK_CHANGE', versionId: ids.set, action: 'STOCK_ADD', reason: 'Przeliczono nowe żetony',
+      counts: [{ colorId: ids.red, quantity: 20, source: 'EXTERNAL', destination: 'AVAILABLE' }] };
+    const command = await dev.prepare(add);
+    await dev.execute(command);
+    await dev.commitFull();
+    const replay = await dev.execute(command);
+    await dev.doCommand({ ...add, action: 'STOCK_REMOVE',
+      counts: [{ colorId: ids.red, quantity: 5, source: 'AVAILABLE', destination: 'EXTERNAL' }] });
+    await dev.commitFull();
+    const full = await dev.image();
+    await dev.doCommand(add);
+    const intent = await dev.active();
+    await dev.execute(await dev.prepare({ type: 'RECOVERY_OBSERVE', intentId: intent.id,
+      scope: { kind: 'ORIGINAL', intentId: intent.id }, observation: dev.observation(intent.plan, 'UNKNOWN') }));
+    const refused = await dev.execute(await dev.prepare(add));
+    return { before, full, replay, refused, after: await dev.image() };
+  });
+  expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
+  expect(result.full.metadata).toMatchObject([{ safetyGates: { chipInventoryRequired: false } }]);
+  expect(result.full.chipMovements).toEqual(expect.arrayContaining([
+    expect.objectContaining({ type: 'STOCK_ADD', quantity: 20 }), expect.objectContaining({ type: 'STOCK_REMOVE', quantity: 5 }),
+  ]));
+  expect(result.full.chipMovements).toHaveLength(result.before.chipMovements!.length + 2);
+  expect(result.full.chipInventories).toEqual(result.before.chipInventories);
+  expect(result.refused).toEqual({ error: 'AUTHORITY_DENIED' });
+  expect(result.after.operationIntents).toContainEqual(expect.objectContaining({ status: 'RECOVERY_REQUIRED' }));
+  expect(result.after.chipMovements).toEqual(result.full.chipMovements);
+  expect(result.after.ledgerEntries).toEqual(result.before.ledgerEntries);
 });
 
 test('G03 CR08 refuses an alleged outside owner and preserves the cash lock', async ({ page }) => {

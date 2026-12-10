@@ -243,7 +243,9 @@ export async function finish(context: GameContext, intent: Intent, refs: readonl
     const actions = { STOCK_ADD: 'CHIP_STOCK_ADDED', STOCK_REMOVE: 'CHIP_STOCK_REMOVED', STOCK_DISABLE: 'CHIP_STOCK_DISABLED',
       STOCK_ENABLE: 'CHIP_STOCK_ENABLED', STOCK_MISSING: 'CHIP_STOCK_MISSING', STOCK_FOUND: 'CHIP_STOCK_FOUND' } as const;
     companions.push(context.audit({ action: actions[payload.action], chips, reason: payload.reason }, info));
-    patch = { safetyGates: { ...context.root.safetyGates, chipInventoryRequired: true } };
+    if (recovery || mode !== 'COMMIT_FULL') {
+      patch = { safetyGates: { ...context.root.safetyGates, chipInventoryRequired: true } };
+    }
   } else if (payload.kind === 'CASH_SHORTAGE_REPLENISH') {
     const row = context.data.cashReconciliations.find((item) => item.id === payload.controlId);
     verify(row?.status === 'MISMATCH', 'Shortage control no longer open');
