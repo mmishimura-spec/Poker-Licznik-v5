@@ -181,7 +181,7 @@ test('A: sleep and restart during a physical intent keep the plan; the fresh vie
   for (const table of ['ledgerTransactions', 'ledgerEntries', 'chipMovements']) expect(confirmed[table]).toEqual(prepared[table]);
   await page.getByRole('button', { name: 'Zatwierdź zapis w księdze' }).click();
   await expect(page.getByRole('heading', { name: 'Dokończ zapis w księdze' })).toHaveCount(0);
-  await expect(page.getByText('Wymagana inwentaryzacja żetonów')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Brak wymaganych uzgodnień' })).toBeVisible();
   await goTo(page, 'Kasetka');
   const done = await dump(page);
   expect(done.chipMovements!.filter((row) => row.quantity === 7)).toHaveLength(1);
