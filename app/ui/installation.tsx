@@ -9,6 +9,7 @@ import { recoveryReserveBytes } from '../storage/internal/capacity-budget';
 import { hashDomain } from '../game/context';
 import { contractSchemas } from '../contracts';
 import type { CommandEnvelope, Uuid } from '../contracts';
+import { baseline } from '../storage/internal/schema';
 import type { Environment } from '../storage/internal/schema';
 import { environments } from '../environment';
 import { rootToken } from '../storage/internal/guards';
@@ -19,7 +20,7 @@ import type { Run } from './forms';
 
 async function buildFor(environment: Environment) {
   return { buildId: await hashDomain('BUILD', { environment, version: 2 }), version: engineVersion, environment,
-    minSchemaVersion: 2, maxSchemaVersion: 2 };
+    minSchemaVersion: baseline, maxSchemaVersion: baseline };
 }
 const continuationKey = (environment: Environment) => 'poker-pending-' + environment;
 async function withWriterLock<T>(environment: Environment, action: () => Promise<T>) {

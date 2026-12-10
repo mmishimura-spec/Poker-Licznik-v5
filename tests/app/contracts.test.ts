@@ -73,7 +73,9 @@ for (const [name, schema] of Object.entries(recordSchemas)) {
       rejects(schema, record);
       const { lease, writerFencingToken, ...fields } = record;
       void [lease, writerFencingToken];
-      acceptsStrictly(schema, { ...fields, schemaVersion: 2 });
+      acceptsStrictly(schema, { ...fields, schemaVersion: 3 });
+      // GAP-AS07-01 D: the current reader refuses a schema 2 ROOT; it is explicitly versioned, never migrated.
+      rejects(schema, { ...fields, schemaVersion: 2 });
     } else acceptsStrictly(schema, record);
   });
 }

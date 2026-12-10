@@ -4,6 +4,8 @@
 
 **AS06-D03 C / D06 C / D07 B (APPROVED 2026-12-08).** W docelowym kontrakcie wszystkie zapisy i konfliktujące skutki plikowe/cache wymagają wspólnego rzeczywistego Web Lock; brak API = odmowa, bez fallbacku. Zastępuje fallback DEC-162/496/529 tylko w tym zakresie (obowiązkowa wyłączność ROOT/LOCAL pozostaje). Jednorazowy TEST V1→V2 przez zweryfikowany eksport, kontrolowane odcięcie V1, czystą instalację i restore; bez mostu i bez automatycznego kasowania. Warunki odbioru i ograniczenia: [GAP-CLOSE](coordination/reports/chatgpt/ARCH-SIMPLIFY-06-GAP-CLOSE.md). Historyczne dowody bez zmian; R2/R3 odebrane warunkowo (PR #31/#32), TEST V2 na iPadzie: Web Locks online/offline 12/12 PASS, C3 NOT RUN. UI-02B zakończony (PR #33); UI-02C wg [raportu](coordination/reports/claude/UI-02C.md).
 
+**GAP-AS07-01 wariant D (APPROVED 2026-12-10).** Brak obowiązku odczytu starszych backupów TEST i migracji nieistotnych danych testowych. Niekompatybilne kontrakty wersjonuj jawnie (obecnie schemat danych 3: `SESSION_SETTLED.inventoryId=null` wyłącznie w normalnej ścieżce AS07), odmawiaj przed mutacją, odcinaj starszego klienta, czysta instalacja TEST tylko jawnie autoryzowana; bez automatycznego kasowania i współdziałania niekompatybilnych writerów. Nie dotyczy PROD ani pełnego backup/restore/recovery aktualnej wersji. [AS07](docs/as07-cashbox-simplification.md).
+
 [DEC-595](docs/93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.
 
 [DEC-594 C1](docs/92-dec-594-pre-opening-configuration.md) dopuszcza wyłącznie podstawowe rekordy graczy i definicji żetonów przed bilansem. Zachowaj atomowy OPENING_BALANCE, odrębne liczenie fizyczne i pełne bramy RESTORE.

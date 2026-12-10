@@ -1,4 +1,4 @@
-import { contractSchemas } from '../contracts';
+import { contractSchemas, recordSchemas } from '../contracts';
 import type { AuditEvent, Uuid } from '../contracts';
 import { advance } from '../storage/internal/guards';
 import type { RootToken } from '../storage/internal/guards';
@@ -61,7 +61,7 @@ export async function activateImported(db: Stores, input: unknown, { expected, l
     },
     main: (current) => {
       requireState(current, 'DATA_INVALID', 'Activation lost ROOT');
-      const next = advance(contractSchemas.MetadataV2.parse({ ...current, ...binding.to, activatedAt: stamp }), 'R', now);
+      const next = advance(recordSchemas.metadata.parse({ ...current, ...binding.to, activatedAt: stamp }), 'R', now);
       return { root: next, event: result(next) };
     },
     final: result,

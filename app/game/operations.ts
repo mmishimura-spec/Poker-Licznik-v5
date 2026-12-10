@@ -9,7 +9,7 @@ import type { InternalRules } from '../storage/internal/writer';
 import { allocationInput, validateAllocation } from './allocation';
 import { gameRule, standard, uuid, verify } from './context';
 import type { GameContext } from './context';
-import { freshCash, freshInventory, hasOpenInventory } from './controls';
+import { freshCash, hasOpenInventory, settlementInventory } from './controls';
 import { cashMove, movement, prepare, transaction } from './physical';
 import type { PlannedMovement } from './physical';
 
@@ -179,7 +179,7 @@ export const operationRules: InternalRules = {
     const game = context.session(command.sessionId, 'COUNTING'), set = context.gameSet();
     context.activeDraft('COUNTING');
     verify(!hasOpenInventory(context.data.chipInventories, context.root.dataGenerationId), 'An open chip inventory must be reconciled');
-    freshInventory(context, set, game.sessionId);
+    settlementInventory(context, set, game.sessionId);
     const result = settlementCounts(context, command.counts);
     const revisionId = uuid(), id = uuid();
     const tx = transaction(context, 'GAME_SETTLEMENT', settle(result.pool, result.poolCents, result.byPlayer.map(({ player, value }) =>

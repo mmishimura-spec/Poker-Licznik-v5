@@ -1,7 +1,10 @@
 import { contractSchemas } from '../../contracts';
 import { readSetupBackup } from '../../backup/setup';
 import { acceptsOrigin, environments } from '../../environment';
-import { checkPhysicalLayout, localKey, localStores, requireState, stores, tableNames } from './schema';
+import { baseline, checkPhysicalLayout, localKey, localStores, requireState, stores, tableNames } from './schema';
+
+// The V1 pre-opening cutover targets the current physical layout. A schema 2 pair is not a cutover source (GAP-AS07-01 D).
+const current = baseline * 10;
 import { parseSetup } from './setup';
 import type { Setup } from './setup';
 import { same } from './state';
@@ -18,7 +21,7 @@ function openExisting(name: string, layout: Record<string, string>) {
       if (refused) { db.close(); return; }
       db.onversionchange = () => db.close();
       try {
-        requireState(db.version === 10 || db.version === 20, 'UNKNOWN_CONTRACT_VERSION', 'Unexpected cutover version');
+        requireState(db.version === 10 || db.version === current, 'UNKNOWN_CONTRACT_VERSION', 'Unexpected cutover version');
         checkPhysicalLayout(db, layout, db.version / 10);
         resolve(db);
       } catch (error) { db.close(); reject(error); }
@@ -67,7 +70,7 @@ async function verifyLocal(tx: IDBTransaction, version: number) {
 
 function advanceLayout(name: string, update: (tx: IDBTransaction) => Promise<void>) {
   return new Promise<void>((resolve, reject) => {
-    const request = indexedDB.open(name, 20);
+    const request = indexedDB.open(name, current);
     let refused = false;
     let advanced = false;
     request.onblocked = () => {
@@ -89,6 +92,17 @@ function advanceLayout(name: string, update: (tx: IDBTransaction) => Promise<voi
   });
 }
 
+// Read-only diagnosis of the physical MAIN version; never creates, upgrades or deletes a database.
+export function installedVersion(name: string) {
+  return new Promise<number | null>((resolve, reject) => {
+    const request = indexedDB.open(name);
+    let absent = false;
+    request.onupgradeneeded = () => { absent = true; request.transaction!.abort(); };
+    request.onerror = () => absent ? resolve(null) : reject(request.error);
+    request.onsuccess = () => { const version = request.result.version; request.result.close(); resolve(version); };
+  });
+}
+
 export async function cutoverPreOpening(file: File) {
   requireState(acceptsOrigin('TEST', location.origin) && navigator.locks, 'AUTHORITY_DENIED', 'Only TEST with Web Locks supports cutover');
   const backup = await readSetupBackup(file, 'TEST');
@@ -102,7 +116,7 @@ export async function cutoverPreOpening(file: File) {
     const local = await openExisting(localName, localStores);
     const localVersion = local.version;
     try { await inspectRows(local, 'installation', tx => verifyLocal(tx, localVersion)); } finally { local.close(); }
-    requireState(mainVersion === 20 || localVersion === 10, 'DATA_INVALID', 'Unrecognized mixed database versions');
+    requireState(mainVersion === current || localVersion === 10, 'DATA_INVALID', 'Unrecognized mixed database versions');
     if (mainVersion === 10) await advanceLayout(mainName, async tx => {
       await verifyMain(tx, backup);
       // The confirmed file is the source of the V2 configuration. The versionchange is atomic.

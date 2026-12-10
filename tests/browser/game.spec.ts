@@ -235,6 +235,58 @@ test('G06 partial withdrawal can finish with an explicit scoped step and one led
   expect(result.after.ledgerTransactions).toHaveLength(3);
 });
 
+// AS07 T2 (UX-06/07, GAP-AS07-01 D): a compliant game settles without a routine inventory. Independent oracle from the
+// test inputs only: Czerwony 5 gr, Niebieski 10 gr, each player bought 100 + 50 chips; IN_GAME returns to zero by colour.
+test('AS07 T2 compliant settlement without routine inventory keeps per-colour, pool and Wn=Ma exactness', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    await dev.setup();
+    const roster = await dev.start();
+    await dev.doCommand({ type: 'COUNTING_START', sessionId: ids.session });
+    const before = await dev.image();
+    const counts = (red: [number, number], blue: [number, number]) => roster.map(({ id: participantId, playerId }) => ({ participantId,
+      counts: [{ colorId: ids.red, quantity: red[playerId === ids.alice ? 0 : 1] }, { colorId: ids.blue, quantity: blue[playerId === ids.alice ? 0 : 1] }] }));
+    // Equal pool value with a different colour mix (Czerwony 202, Niebieski 99) is refused before PREPARED.
+    const substituted = await dev.execute(await dev.prepare({ type: 'GAME_SETTLEMENT', sessionId: ids.session, counts: counts([162, 40], [29, 70]) }));
+    const command = await dev.prepare({ type: 'GAME_SETTLEMENT', sessionId: ids.session, counts: counts([160, 40], [30, 70]) });
+    await dev.execute(command);
+    const prepared = await dev.image();
+    await dev.commitFull();
+    const replay = await dev.execute(command);
+    return { roster, before, substituted, prepared, replay, after: await dev.image() };
+  });
+  type Row = Record<string, unknown>;
+  const { ids } = await page.evaluate(() => ({ ids: window.dev04.ids }));
+  expect(result.substituted).toEqual({ error: 'VALIDATION_FAILED' });
+  expect(result.prepared.ledgerEntries).toEqual(result.before.ledgerEntries);
+  expect(result.prepared.operationIntents).toContainEqual(expect.objectContaining({ operationType: 'GAME_SETTLEMENT', status: 'PREPARED' }));
+  expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
+  const oracle = new Map([[ids.alice, 160 * 5 + 30 * 10 - 1000], [ids.bob, 40 * 5 + 70 * 10 - 1000]]);
+  expect([...oracle.values()].reduce((a, b) => a + b, 0)).toBe(0);
+  const game = result.after.games!.find((row: unknown) => (row as Row).origin === 'OPERATIONAL') as Row;
+  expect(game).toMatchObject({ status: 'COMPLETED', verificationStatus: 'VERIFIED' });
+  const revision = result.after.gameRevisions!.find((row: unknown) => (row as Row).id === game.currentRevisionId) as
+    { snapshot: { participants: { playerId: string; netResultCents: number }[] } };
+  expect(new Map(revision.snapshot.participants.map(row => [row.playerId, row.netResultCents]))).toEqual(oracle);
+  const entries = result.after.ledgerEntries as { transactionId: string; accountId: string; signedAmountCents: number }[];
+  const byTransaction = new Map<string, number>();
+  for (const row of entries) byTransaction.set(row.transactionId, (byTransaction.get(row.transactionId) ?? 0) + row.signedAmountCents);
+  expect([...byTransaction.values()].every(sum => sum === 0)).toBe(true);
+  const pool = (result.after.accounts as Row[]).find(row => row.type === 'GAME_POOL' && row.ownerId === ids.session)!;
+  expect(pool.status).toBe('CLOSED');
+  expect(entries.filter(row => row.accountId === pool.id).reduce((sum, row) => sum + row.signedAmountCents, 0)).toBe(0);
+  for (const colorId of [ids.red, ids.blue]) {
+    const moves = (result.after.chipMovements as Row[]).filter(row => row.sessionId === ids.session && row.chipColorId === colorId);
+    const net = moves.reduce((sum, row) => sum + (row.destination === 'IN_GAME' ? 1 : row.source === 'IN_GAME' ? -1 : 0) * (row.quantity as number), 0);
+    expect(net).toBe(0);
+  }
+  const settled = (result.after.auditEvents as { payload: Row }[]).filter(row => row.payload.action === 'SESSION_SETTLED');
+  expect(settled).toHaveLength(1);
+  expect(settled[0]!.payload.inventoryId).toBeNull();
+  expect(result.after.chipInventories).toEqual(result.before.chipInventories);
+  expect(result.after.metadata).toMatchObject([{ safetyGates: { chipInventoryRequired: false, cashCheckRequired: true } }]);
+});
+
 test('G07 return to play invalidates counts and settlement rejects equal-value color substitution', async ({ page }) => {
   const result = await page.evaluate(async () => {
     const dev = window.dev04, { ids } = dev;
@@ -266,11 +318,12 @@ test('G07 return to play invalidates counts and settlement rejects equal-value c
     const event = image.auditEvents!.find((row: unknown) => (row as { payload: { action: string } }).payload.action === 'SESSION_SETTLED') as { payload: object };
     const { recordSchemas } = await import('/app/contracts/index.ts' as string);
     return { replay, mismatched, blocked, image,
-      legacyAuditAcceptsNull: recordSchemas.auditEvents.safeParse({ ...event, payload: { ...event.payload, inventoryId: null } }).success };
+      // GAP-AS07-01 D: schema 3 accepts null only as the new normal path; schema 2 readers refuse it by version.
+      auditAcceptsNull: recordSchemas.auditEvents.safeParse({ ...event, payload: { ...event.payload, inventoryId: null } }).success };
   });
   expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
   expect(result.blocked).toEqual({ error: 'AUTHORITY_DENIED' });
-  expect(result.legacyAuditAcceptsNull).toBe(false);
+  expect(result.auditAcceptsNull).toBe(true);
   expect(result.mismatched).toEqual({ error: 'VALIDATION_FAILED' });
   expect(result.image.games).toMatchObject([{ status: 'COMPLETED', revisionNumber: 1 }]);
   expect(result.image.gameRevisions).toMatchObject([{ snapshot: { totals: { finalValueCents: 2000, netResultCents: 0 } } }]);

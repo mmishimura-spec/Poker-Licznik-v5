@@ -157,17 +157,10 @@ test('B: full synthetic 8-player game — stages, buy-ins, card actions, per-par
   for (let i = 3; i < 7; i++) await fillAll(fields(active[i]!), [String(counts[i]!.red), String(counts[i]!.blue)]);
   await page.getByRole('button', { name: 'Zapisz szkic liczenia' }).click();
   await expect(page.getByText(/Policzono 7 z 7 uczestników/)).toBeVisible();
-  // Counted but not reconciled: settlement stays closed until the colour inventory matches.
-  await expectStage(page, 'Podliczanie', /inwentaryzację kolorów/);
-  await expect(page.getByRole('button', { name: 'Przygotuj rozliczenie zapisanego szkicu' })).toBeDisabled();
-  await page.getByRole('button', { name: 'Rozpocznij liczenie kolorów' }).click();
-  await expect(page.getByLabel(/ · oczekiwane \d+$/).first()).toBeVisible();
-  for (const field of await page.getByLabel(/ · oczekiwane \d+$/).all())
-    await field.fill(/oczekiwane (\d+)$/.exec(await field.locator('xpath=..').innerText())![1]!);
-  await page.getByRole('button', { name: 'Zapisz rzeczywiste ilości' }).click();
+  // AS07 UX-07: a complete count of every participant opens settlement without a routine colour inventory.
   await expectStage(page, 'Rozliczenie', /Przygotuj rozliczenie/);
   const before = await dump(page);
-  await page.getByLabel('Potwierdzam zapisane liczby i aktualną inwentaryzację.').check();
+  await page.getByLabel('Potwierdzam zapisane liczby każdego uczestnika.').check();
   await page.getByRole('button', { name: 'Przygotuj rozliczenie zapisanego szkicu' }).click();
   await expectStage(page, 'Rozliczenie', /plan rozliczenia/);
   await executePlan(page);
@@ -195,6 +188,13 @@ test('B: full synthetic 8-player game — stages, buy-ins, card actions, per-par
   const sums = new Map<string, number>();
   for (const row of entries) sums.set(row.transactionId, (sums.get(row.transactionId) ?? 0) + row.signedAmountCents);
   expect([...sums.values()].every(sum => sum === 0)).toBe(true);
+  // AS07 T2: no routine inventory and no fictitious proof; every colour leaves IN_GAME; the settlement records inventoryId=null.
+  expect(after.chipInventories).toEqual(before.chipInventories);
+  const settled = after.auditEvents!.filter(row => (row as { payload: { action: string } }).payload.action === 'SESSION_SETTLED');
+  expect(settled).toHaveLength(1);
+  expect((settled[0] as { payload: { inventoryId: unknown } }).payload.inventoryId).toBeNull();
+  expect(after.auditEvents!.filter(row => (row as { payload: { action: string } }).payload.action === 'CHIP_INVENTORY_COMPLETED'))
+    .toHaveLength(before.auditEvents!.filter(row => (row as { payload: { action: string } }).payload.action === 'CHIP_INVENTORY_COMPLETED').length);
 
   // Final cash control and return to ready, still offline.
   await page.getByRole('button', { name: 'Kontrola po grze' }).click();
@@ -279,7 +279,7 @@ test('C: iPad portrait and landscape — stage guide, participant cards, action 
 
 // UI-02C-REVIEW: targeted regressions. Stale inventory after a later chip movement, unsaved counting fields before settlement,
 // and the stage note after a restart with a prepared settlement (no repetition of the physical step).
-test('B: review — stale inventory, unsaved counting fields and settlement restart guidance', async ({ page }) => {
+test('B: review — open inventory, unsaved counting fields and settlement restart guidance', async ({ page }) => {
   await page.goto(harness);
   await page.waitForFunction(() => Boolean(window.dev04));
   await page.evaluate(async () => {
@@ -300,11 +300,12 @@ test('B: review — stale inventory, unsaved counting fields and settlement rest
   await fillAll(fields('Robert'), ['100', '50']);
   await page.getByRole('button', { name: 'Zapisz szkic liczenia' }).click();
   await expect(page.getByText(/Policzono 2 z 2 uczestników/)).toBeVisible();
-  // The inventory matched before the return was made earlier in the session and is no longer current.
-  await expectStage(page, 'Podliczanie', /inwentaryzację kolorów/);
+  // AS07: the stale earlier inventory is no longer a routine requirement; a voluntary inventory that is open blocks settlement.
+  await expectStage(page, 'Rozliczenie', /Przygotuj rozliczenie/);
   const settle = page.getByRole('button', { name: 'Przygotuj rozliczenie zapisanego szkicu' });
-  await expect(settle).toBeDisabled();
   await page.getByRole('button', { name: 'Rozpocznij liczenie kolorów' }).click();
+  await expectStage(page, 'Podliczanie', /Zakończ rozpoczętą inwentaryzację/);
+  await expect(settle).toBeDisabled();
   await expect(page.getByLabel(/ · oczekiwane \d+$/).first()).toBeVisible();
   for (const field of await page.getByLabel(/ · oczekiwane \d+$/).all())
     await field.fill(/oczekiwane (\d+)$/.exec(await field.locator('xpath=..').innerText())![1]!);
@@ -315,14 +316,14 @@ test('B: review — stale inventory, unsaved counting fields and settlement rest
   await page.getByRole('button', { name: 'Zapisz szkic liczenia' }).click();
   await expect(page.getByRole('alert')).toHaveText('Wpisz całkowitą liczbę żetonów.');
   const before = await dump(page);
-  await page.getByLabel('Potwierdzam zapisane liczby i aktualną inwentaryzację.').check();
+  await page.getByLabel('Potwierdzam zapisane liczby każdego uczestnika.').check();
   await settle.click();
   await expect(page.getByRole('alert')).toContainText('różnią się od zapisanego szkicu');
   expect((await dump(page)).operationIntents).toEqual(before.operationIntents);
   await fields('Alicja').first().fill('90');
   await page.getByRole('button', { name: 'Zapisz szkic liczenia' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toBeVisible();
-  await page.getByLabel('Potwierdzam zapisane liczby i aktualną inwentaryzację.').check();
+  await page.getByLabel('Potwierdzam zapisane liczby każdego uczestnika.').check();
   await settle.click();
   await expectStage(page, 'Rozliczenie', /plan rozliczenia/);
   await expect(sheet(page)).toBeVisible();
@@ -331,4 +332,24 @@ test('B: review — stale inventory, unsaved counting fields and settlement rest
   await expect(page.getByRole('heading', { name: 'Operacja oczekuje na rozliczenie' })).toBeVisible();
   await expectStage(page, 'Rozliczenie', /nie powtarzaj/);
   await expect(stage(page).getByRole('note')).not.toContainText('Wykonaj plan');
+});
+
+// GAP-AS07-01 D: data of schema 2 is refused before any mutation and the TEST screen describes the controlled clean install.
+test('D: a schema 2 database is refused without change and points to a controlled clean installation', async ({ page }) => {
+  await page.goto(harness);
+  await page.evaluate(() => new Promise<void>((resolve, reject) => {
+    const open = indexedDB.open('poker-licznik-v5-test', 20);
+    open.onupgradeneeded = () => open.result.createObjectStore('fixture').put('unchanged', 'marker');
+    open.onsuccess = () => { open.result.close(); resolve(); };
+    open.onerror = () => reject(open.error);
+  }));
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Niezgodna wersja danych' })).toBeVisible();
+  await expect(page.getByText(/schemat 2, a ta wersja aplikacji obsługuje wyłącznie schemat 3/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Kontrolowane przejście TEST/ })).toHaveCount(0);
+  expect(await page.evaluate(() => new Promise(resolve => {
+    const open = indexedDB.open('poker-licznik-v5-test');
+    open.onsuccess = () => { const db = open.result, get = db.transaction('fixture').objectStore('fixture').get('marker');
+      get.onsuccess = () => { resolve([db.version, get.result]); db.close(); }; };
+  }))).toEqual([20, 'unchanged']);
 });

@@ -45,7 +45,8 @@ async function checkSnapshot(snapshot: Snapshot, environment: Environment, backu
   const [root] = data.metadata;
   requireState(root && data.metadata.length === 1 && snapshot.backupType === backupType && snapshot.environment === environment,
     'VALIDATION_FAILED', 'Backup type or environment does not match');
-  requireState((snapshot.schemaVersion === 1 || snapshot.schemaVersion === baseline) && root.schemaVersion === snapshot.schemaVersion, 'UNKNOWN_CONTRACT_VERSION', 'Unsupported backup schema');
+  // GAP-AS07-01 D: only the current schema is restored; older TEST copies are refused before any mutation.
+  requireState(snapshot.schemaVersion === baseline && root.schemaVersion === snapshot.schemaVersion, 'UNKNOWN_CONTRACT_VERSION', 'Unsupported backup schema');
   const matching = ['databaseId', 'dataGenerationId', 'businessRevision', 'recoveryRevision', 'environment', 'appVersion'] as const;
   requireState(matching.every((field) => root[field] === snapshot[field]) && root.installationId === snapshot.sourceInstallationId &&
     root.activeBuild.environment === environment && root.activeBuild.minSchemaVersion <= snapshot.schemaVersion &&

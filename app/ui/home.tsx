@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { openGame, RedemptionRequiresSettlement } from '../game';
-import { cutoverPreOpening } from '../storage/internal/cutover';
-import { StorageError } from '../storage/internal/schema';
+import { cutoverPreOpening, installedVersion } from '../storage/internal/cutover';
+import { baseline, StorageError } from '../storage/internal/schema';
+import { environments } from '../environment';
 import type { Setup } from '../storage/internal/setup';
 import type { Environment } from '../storage/internal/schema';
 import { money, send } from './commands';
@@ -73,6 +74,7 @@ export function Home({ environment }: { environment: Environment }) {
   const [setup, setSetup] = useState<Setup | null>(null);
   const [opening, setOpening] = useState(true);
   const [cutover, setCutover] = useState(false);
+  const [incompatible, setIncompatible] = useState<number | null>(null);
   const [unavailable, setUnavailable] = useState(false);
   const [interrupted, setInterrupted] = useState(false);
   const [section, setSection] = useState<Section>('Rozgrywka');
@@ -110,10 +112,17 @@ export function Home({ environment }: { environment: Environment }) {
         setFailure('Wykryto przerwane przejście instalacji. Dane zabezpieczono przed zapisem.');
         if (state.root) setWork(await current.workspace());
       }
-    }).catch(error => { if (alive) { setUnavailable(true); setFailure(failureText(error));
-      setCutover(environment === 'TEST' && error instanceof StorageError &&
+    }).catch(async error => {
+      if (!alive) return;
+      setUnavailable(true); setFailure(failureText(error));
+      const physical = error instanceof StorageError && error.code === 'UNKNOWN_CONTRACT_VERSION' ?
+        await installedVersion(environments[environment].databaseName).catch(() => null) : null;
+      if (!alive) return;
+      // GAP-AS07-01 D: data of another schema is refused before mutation. Only V1 pre-opening TEST has a cutover.
+      if (physical !== null && physical !== 10 && physical !== baseline * 10) setIncompatible(physical / 10);
+      else setCutover(environment === 'TEST' && error instanceof StorageError &&
         ['DATA_INVALID', 'UNKNOWN_CONTRACT_VERSION'].includes(error.code));
-    } }).finally(() => { if (alive) setOpening(false); });
+    }).finally(() => { if (alive) setOpening(false); });
     return () => { alive = false; opened.current?.close(); opened.current = null; };
   }, [environment]);
 
@@ -339,6 +348,13 @@ export function Home({ environment }: { environment: Environment }) {
         {work?.draft?.state === 'CORRECTION' && <p className="banner" role="note">Rozpoczęto korektę zakończonej gry. Zapisz ją albo porzuć w sekcji Historia; do tego czasu powrót do gotowości, nowa gra i aktywacja aktualizacji są wstrzymane.</p>}
         {work?.root.safetyGates.locks.map(lock => <p className="banner danger" key={lock.lock} role="alert">{lock.reason}</p>)}
       </div>
+      {incompatible !== null && <Tile title="Niezgodna wersja danych">
+        <p>Dane na tym urządzeniu mają schemat {incompatible}, a ta wersja aplikacji obsługuje wyłącznie schemat {baseline}.
+          Aplikacja niczego nie zmieniła ani nie usunęła. Nie ma migracji tych danych.</p>
+        {environment === 'TEST' ? <p>Kontrolowana czysta instalacja TEST wymaga osobnej zgody właściciela: zamknij wszystkie karty
+          i instalacje aplikacji, ręcznie usuń dane tej witryny TEST (lub usuń aplikację z ekranu początkowego), a następnie zainstaluj ją ponownie.</p> :
+          <p>Nie usuwaj danych. Zgłoś niezgodność przed dalszym użyciem.</p>}
+      </Tile>}
       {cutover && <Tile title="Kontrolowane przejście TEST do V2">
         <p>Wybierz zweryfikowaną kopię konfiguracji sprzed bilansu. Zamknij wszystkie pozostałe karty i stare instalacje.</p>
         <Form disabled={busy} label="Odtwórz konfigurację i odetnij V1" action={async data => {
