@@ -124,3 +124,61 @@ test('UI-02D: 8 players and 500 chips with ZERO opening; initial stock once, res
     for (const section of ['Kasetka', 'Kasa', 'Gracze', 'Ustawienia', 'Rozgrywka']) { await goTo(page, section); await noOverflow(page); }
   }
 });
+
+// UI-02D fixes: the summary follows every row live (new and edited denominations, empty ≠ 0); a refused draft write is reported,
+// is not presented as full success, and a restart offers no stale or automatic quantities.
+test('UI-02D: live summary of new and edited rows; refused draft storage is reported and resumes safely', async ({ page }) => {
+  await page.goto('/');
+  await goTo(page, 'Kasetka');
+  const summary = page.locator('.summary');
+  await page.getByLabel('Nazwa koloru 1').fill('Czerwony');
+  await page.getByLabel('Nominał (zł) 1').fill('0,05');
+  await expect(summary).toContainText('Razem: 0 żetonów · wartość nominalna 0,00 zł · nieuwzględnione — brak ilości: 1');
+  await page.getByLabel('Ilość w kasetce 1').fill('0');
+  await expect(summary).toHaveText('Razem: 0 żetonów · wartość nominalna 0,00 zł. Wartość nominalna nie jest gotówką.');
+  await page.getByLabel('Ilość w kasetce 1').fill('100');
+  await page.getByRole('button', { name: 'Dodaj kolor' }).click();
+  await page.getByLabel('Nazwa koloru 2').fill('Niebieski');
+  await page.getByLabel('Ilość w kasetce 2').fill('50');
+  await expect(summary).toContainText('Razem: 100 żetonów · wartość nominalna 5,00 zł · nieuwzględnione — brak lub niepoprawny nominał: 1');
+  await page.getByLabel('Nominał (zł) 2').fill('0,10');
+  await expect(summary).toContainText('Razem: 150 żetonów · wartość nominalna 10,00 zł.');
+  await page.getByLabel('Nominał (zł) 1').fill('0,25');
+  await expect(summary).toContainText('Razem: 150 żetonów · wartość nominalna 30,00 zł.');
+  await page.getByLabel('Ilość w kasetce 2').fill('5x');
+  await expect(summary).toContainText('niepoprawna ilość: 1');
+  await page.getByLabel('Ilość w kasetce 2').fill('50');
+
+  // The browser refuses the draft: definitions are saved, the operator is told the quantities were not.
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith('poker-initial-stock-')) throw new DOMException('Odmowa zapisu', 'QuotaExceededError');
+      original.call(this, key, value);
+    };
+  });
+  await page.getByLabel('Potwierdzam, że wpisane ilości odpowiadają rzeczywistej zawartości kasetki.').check();
+  await page.getByRole('button', { name: 'Zapisz definicje i ilości' }).click();
+  await expect(page.getByRole('alert')).toContainText('Zapisano definicje żetonów, ale nie zapisano ilości');
+  await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toHaveCount(0);
+  const stored = await dump(page);
+  expect((stored.chipSets![0] as { colors: Row[] }).colors.map(row => row.denominationCents)).toEqual([25, 10]);
+  expect(JSON.stringify(stored)).not.toContain('"quantity"');
+  // Restart: no stale or automatic quantities, the step stays open until the quantities are confirmed again.
+  await page.reload();
+  await goTo(page, 'Kasetka');
+  await expect(page.getByLabel('Ilość w kasetce 1')).toHaveValue('');
+  await expect(page.getByLabel('Nominał (zł) 1')).toHaveValue('0,25');
+  await goTo(page, 'Rozgrywka');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Zdefiniuj żetony i wpisz ich ilości' })).toContainText('Do wykonania');
+  await goTo(page, 'Kasetka');
+  await page.getByLabel('Ilość w kasetce 1').fill('100');
+  await page.getByLabel('Ilość w kasetce 2').fill('50');
+  await page.getByLabel('Potwierdzam, że wpisane ilości odpowiadają rzeczywistej zawartości kasetki.').check();
+  await page.getByRole('button', { name: 'Zapisz definicje i ilości' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toBeVisible();
+  await page.reload();
+  await goTo(page, 'Kasetka');
+  await expect(page.getByLabel('Ilość w kasetce 1')).toHaveValue('100');
+  await expect(page.locator('.summary')).toContainText('Razem: 150 żetonów · wartość nominalna 30,00 zł.');
+});

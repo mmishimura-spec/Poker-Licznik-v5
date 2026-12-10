@@ -388,7 +388,7 @@ export function Home({ environment }: { environment: Environment }) {
         {section === 'Uzgodnienia' && <Tile title="Wszystko w porządku" className="ok"><p role="status"><span aria-hidden="true">✓ </span>
           Nie ma żadnych operacji ani kontroli wymagających Twojego działania.</p></Tile>}
         {section === 'Rozgrywka' && <SetupChecklist steps={setupSteps({ players: setup.players.length, definitions: Boolean(setup.chipSet),
-          quantities: draftComplete(readDraft(environment, setup.chipSet?.chipSetId), setup.chipSet?.colors.map(color => color.colorId) ?? []),
+          quantities: draftComplete(readDraft(environment, setup.chipSet), setup.chipSet?.colors.map(color => color.colorId) ?? []),
           opened: false, stock: false, ready: false })} />}
         {section === 'Kasa' && <Install api={api} setup={setup} environment={environment} run={run} disabled={busy} />}
         {section === 'Kasetka' && <SetupCashbox key={setup.chipSet?.chipSetId ?? 'empty'} api={api} setup={setup} run={run} disabled={busy} environment={environment} />}

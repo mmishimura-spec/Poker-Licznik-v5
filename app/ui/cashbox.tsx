@@ -12,20 +12,28 @@ import type { OperationProps } from './operations';
 // automatically: after the opening it only pre-fills the existing CHIP_STOCK_CHANGE (or an all-zero inventory), which the
 // operator confirms in the plan sheet. Restart cannot duplicate stock: an existing intent blocks a new one and an
 // initialised family (stockInitialized) hides the form; the draft is removed once the stock is initialised.
-type Draft = { chipSetId: string; counts: Record<string, number>; confirmed: boolean };
+// The draft is bound to the exact saved definition version: a draft left over from an earlier version (for example after
+// a refused write) is never offered for a newer one.
+type Draft = { chipSetId: string; versionId: string; counts: Record<string, number>; confirmed: boolean };
+type Version = { chipSetId: string; id: string } | null | undefined;
 const draftKey = (environment: Environment) => 'poker-initial-stock-' + environment;
-export function readDraft(environment: Environment, chipSetId: string | undefined): Draft | null {
-  if (!chipSetId) return null;
+export function readDraft(environment: Environment, set: Version): Draft | null {
+  if (!set) return null;
   try {
     const value = JSON.parse(localStorage.getItem(draftKey(environment)) ?? 'null') as Draft | null;
-    return value && value.chipSetId === chipSetId && typeof value.counts === 'object' ? value : null;
+    return value && value.chipSetId === set.chipSetId && value.versionId === set.id && typeof value.counts === 'object' ? value : null;
   } catch { return null; }
 }
+// Returns whether the browser storage accepted the change; a refusal is reported to the operator, never ignored.
 function writeDraft(environment: Environment, draft: Draft | null) {
   try {
     if (draft) localStorage.setItem(draftKey(environment), JSON.stringify(draft));
     else localStorage.removeItem(draftKey(environment));
-  } catch { /* The draft is a convenience; the durable record is the confirmed stock operation. */ }
+    return true;
+  } catch {
+    try { localStorage.removeItem(draftKey(environment)); } catch { /* Version binding already excludes a stale draft. */ }
+    return false;
+  }
 }
 export function draftComplete(draft: Draft | null, colorIds: readonly string[]) {
   return Boolean(draft?.confirmed && colorIds.length && colorIds.every(colorId => Number.isSafeInteger(draft.counts[colorId])));
@@ -36,13 +44,25 @@ function quantity(value: FormDataEntryValue | null, name: string) {
   return count(String(value).trim());
 }
 
-function Summary({ rows }: { rows: { quantity: number | null; denominationCents: number }[] }) {
-  const known = rows.filter(row => row.quantity !== null);
+// quantity: number (0 included), null = empty field (no data), undefined = not a whole number; the same for the denomination.
+type SummaryRow = { quantity: number | null | undefined; denominationCents: number | null | undefined };
+function Summary({ rows }: { rows: SummaryRow[] }) {
+  const known = rows.filter(row => typeof row.quantity === 'number' && typeof row.denominationCents === 'number');
   const chips = known.reduce((sum, row) => sum + row.quantity!, 0);
-  const value = known.reduce((sum, row) => sum + BigInt(row.quantity!) * BigInt(row.denominationCents), 0n);
+  const value = known.reduce((sum, row) => sum + BigInt(row.quantity!) * BigInt(row.denominationCents!), 0n);
+  const notes = [
+    [rows.filter(row => row.quantity === null).length, 'brak ilości'],
+    [rows.filter(row => row.quantity === undefined).length, 'niepoprawna ilość'],
+    [rows.filter(row => typeof row.denominationCents !== 'number').length, 'brak lub niepoprawny nominał'],
+  ].filter(([n]) => n).map(([n, text]) => text + ': ' + n);
   return <p className="summary" role="status">Razem: {chips} żetonów · wartość nominalna {money(value)}
-    {known.length < rows.length && ' · brak ilości dla ' + (rows.length - known.length) + ' kolorów'}. Wartość nominalna nie jest gotówką.</p>;
+    {notes.length > 0 && ' · nieuwzględnione — ' + notes.join(', ')}. Wartość nominalna nie jest gotówką.</p>;
 }
+const parseQuantity = (text: string | undefined) => !text?.trim() ? null : /^\d{1,6}$/u.test(text.trim()) ? Number(text.trim()) : undefined;
+const parseDenomination = (text: string | undefined) => {
+  if (!text?.trim()) return null;
+  try { const value = cents(text); return value > 0 ? value : undefined; } catch { return undefined; }
+};
 
 type SetupProps = { api: Api; setup: Setup; run: Run; disabled: boolean; environment: Environment };
 async function reserveIfAbsent(api: Api) {
@@ -54,22 +74,29 @@ export function SetupCashbox({ api, setup, run, disabled, environment }: SetupPr
   const saved = setup.chipSet?.colors ?? [];
   const [rows, setRows] = useState(() => saved.map(color => ({ key: color.colorId as string, color })));
   const [extra, setExtra] = useState(saved.length ? 0 : 1);
-  const draft = readDraft(environment, setup.chipSet?.chipSetId);
-  const [values, setValues] = useState<Record<string, string>>(() => Object.fromEntries(saved.map(color =>
-    [color.colorId, draft && Number.isSafeInteger(draft.counts[color.colorId]) ? String(draft.counts[color.colorId]) : ''])));
+  const fromSaved = (colors: typeof saved, current: Draft | null) => ({
+    values: Object.fromEntries(colors.map(color => [color.colorId,
+      current && Number.isSafeInteger(current.counts[color.colorId]) ? String(current.counts[color.colorId]) : ''])),
+    denoms: Object.fromEntries(colors.map(color => [color.colorId, String(color.denominationCents / 100).replace('.', ',')])),
+  });
+  const [state, setState] = useState(() => fromSaved(saved, readDraft(environment, setup.chipSet)));
   const version = setup.chipSet?.id;
   useEffect(() => {
-    // After a durable save the rows take the saved colour identities and the draft just written.
-    const colors = setup.chipSet?.colors ?? [], current = readDraft(environment, setup.chipSet?.chipSetId);
+    // After a durable save the rows take the saved colour identities and the draft just written (if it was accepted).
+    const colors = setup.chipSet?.colors ?? [];
     setRows(colors.map(color => ({ key: color.colorId as string, color })));
-    setValues(Object.fromEntries(colors.map(color => [color.colorId,
-      current && Number.isSafeInteger(current.counts[color.colorId]) ? String(current.counts[color.colorId]) : ''])));
+    setState(fromSaved(colors, readDraft(environment, setup.chipSet)));
   }, [version]);
   const total = rows.length + extra;
-  const denominations: { quantity: number | null; denominationCents: number }[] = rows.map(({ key, color }) => ({
-    quantity: /^\d{1,6}$/u.test(values[key] ?? '') ? Number(values[key]) : null, denominationCents: color.denominationCents }));
+  const keys = [...rows.map(row => row.key), ...Array.from({ length: extra }, (_, j) => 'new' + j)];
+  // Live summary over every row, new and edited ones included.
+  const summary = keys.map(key => ({ quantity: parseQuantity(state.values[key]), denominationCents: parseDenomination(state.denoms[key]) }));
+  const edit = (field: 'values' | 'denoms', key: string, value: string) =>
+    setState(before => ({ ...before, [field]: { ...before[field], [key]: value } }));
   const quantityField = (key: string, label: string) => <label>{label}<input name={'qty-' + key} inputMode="numeric" autoComplete="off"
-    required value={values[key] ?? ''} onChange={event => setValues(before => ({ ...before, [key]: event.target.value }))} /></label>;
+    required value={state.values[key] ?? ''} onChange={event => edit('values', key, event.target.value)} /></label>;
+  const denominationField = (key: string, i: number) => <label>{'Nominał (zł) ' + (i + 1)}<input name={'denom' + i} inputMode="decimal"
+    autoComplete="off" required value={state.denoms[key] ?? ''} onChange={event => edit('denoms', key, event.target.value)} /></label>;
   return <Tile title="Definicje i zapas początkowy">
     <p>Dla każdego koloru podaj nazwę, wygląd, nominał i rzeczywistą liczbę żetonów w kasetce. Puste pole oznacza brak danych;
       wpisz 0, jeśli żetonów tego koloru nie ma. Ilości zapiszesz w księdze żetonów po bilansie otwarcia, jednym potwierdzeniem w Kasetce.</p>
@@ -89,12 +116,15 @@ export function SetupCashbox({ api, setup, run, disabled, environment }: SetupPr
         [row.colorId, quantity(d.get('qty-' + (rows[i]?.key ?? 'new' + (i - rows.length))), row.displayName || 'nr ' + (i + 1))]));
       await reserveIfAbsent(api);
       await api.saveSetupColors(setup, definitions);
-      const chipSetId = (await api.setup())?.chipSet?.chipSetId;
-      if (chipSetId) writeDraft(environment, { chipSetId, counts, confirmed: true });
+      const set = (await api.setup())?.chipSet;
+      if (set && !writeDraft(environment, { chipSetId: set.chipSetId, versionId: set.id, counts, confirmed: true })) {
+        throw new Error('Zapisano definicje żetonów, ale nie zapisano ilości: pamięć przeglądarki odmówiła zapisu szkicu. ' +
+          'Wpisz ilości ponownie i potwierdź je; zapas początkowy możesz też wpisać w Kasetce po bilansie otwarcia.');
+      }
     }} after={() => setExtra(0)}>
       {rows.map(({ key, color }, i) => <fieldset key={key} className="field-grid color-row">
         <Field name={'color' + i} label={'Nazwa koloru ' + (i + 1)} initial={color.displayName} />
-        <Field name={'denom' + i} label={'Nominał (zł) ' + (i + 1)} mode="decimal" initial={color.denominationCents / 100} />
+        {denominationField(key, i)}
         <Field name={'hex' + i} label={'Wygląd ' + (i + 1)} type="color" initial={color.displayColor} />
         {quantityField(key, 'Ilość w kasetce ' + (i + 1))}
         <button type="button" disabled={rows.length + extra <= 1} onClick={() => setRows(rows.filter(row => row.key !== key))}>
@@ -104,13 +134,13 @@ export function SetupCashbox({ api, setup, run, disabled, environment }: SetupPr
         const i = rows.length + j, key = 'new' + j;
         return <fieldset key={key} className="field-grid color-row">
           <Field name={'color' + i} label={'Nazwa koloru ' + (i + 1)} initial="" />
-          <Field name={'denom' + i} label={'Nominał (zł) ' + (i + 1)} mode="decimal" initial="" />
+          {denominationField(key, i)}
           <Field name={'hex' + i} label={'Wygląd ' + (i + 1)} type="color" initial="#2c718f" />
           {quantityField(key, 'Ilość w kasetce ' + (i + 1))}
         </fieldset>;
       })}
       <button type="button" disabled={total >= 12} onClick={() => setExtra(extra + 1)}>Dodaj kolor</button>
-      {rows.length > 0 && <Summary rows={denominations} />}
+      {total > 0 && <Summary rows={summary} />}
       <label className="check"><input type="checkbox" required /> Potwierdzam, że wpisane ilości odpowiadają rzeczywistej zawartości kasetki.</label>
     </Form>
   </Tile>;
@@ -120,7 +150,7 @@ export function SetupCashbox({ api, setup, run, disabled, environment }: SetupPr
 export function InitialStock({ work, run, exec, disabled }: OperationProps) {
   const set = work.set;
   const environment = work.root.environment;
-  const draft = readDraft(environment, set?.chipSetId);
+  const draft = readDraft(environment, set);
   const initialised = work.initialStockConfirmed;
   useEffect(() => { if (initialised && draft) writeDraft(environment, null); }, [initialised, draft, environment]);
   if (!set || initialised || work.game) return null;
