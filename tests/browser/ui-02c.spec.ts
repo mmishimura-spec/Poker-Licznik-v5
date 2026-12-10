@@ -47,7 +47,7 @@ async function expectStage(page: Page, name: string, next: RegExp) {
 }
 async function inGame(page: Page) {
   await goTo(page, 'Kasetka');
-  const read = async (color: string) => Number(await page.getByRole('row', { name: new RegExp('^' + color) }).getByRole('cell').nth(2).innerText());
+  const read = async (color: string) => Number(await page.getByRole('row', { name: new RegExp('^' + color) }).getByRole('cell').nth(3).innerText());
   const result = { red: await read('Czerwony'), blue: await read('Niebieski') };
   await goTo(page, 'Rozgrywka');
   return result;
@@ -159,6 +159,7 @@ test('B: full synthetic 8-player game — stages, buy-ins, card actions, per-par
   await expect(page.getByText(/Policzono 7 z 7 uczestników/)).toBeVisible();
   // AS07 UX-07: a complete count of every participant opens settlement without a routine colour inventory.
   await expectStage(page, 'Rozliczenie', /Przygotuj rozliczenie/);
+  await expect(page.getByText('Przetwarzanie…')).toHaveCount(0);
   const before = await dump(page);
   await page.getByLabel('Potwierdzam zapisane liczby każdego uczestnika.').check();
   await page.getByRole('button', { name: 'Przygotuj rozliczenie zapisanego szkicu' }).click();
@@ -201,6 +202,8 @@ test('B: full synthetic 8-player game — stages, buy-ins, card actions, per-par
   const book = (await page.getByText(/Stan według księgi/).innerText()).replace(/[^\d,]/gu, '');
   await page.getByLabel('Policzona gotówka (zł)').fill(book);
   await page.getByRole('button', { name: 'Zapisz rzeczywiste liczenie' }).click();
+  // The automatic backup after the settlement may hold the writer lock for a while (dev build, offline).
+  await expect(page.getByText('Przetwarzanie…')).toHaveCount(0, { timeout: 30_000 });
   await expectStage(page, 'Kontrola końcowa', /Wróć do gotowości/);
   await page.getByRole('button', { name: 'Wróć do gotowości' }).click();
   await expect(page.getByRole('heading', { name: 'Nowa rozgrywka' })).toBeVisible();
@@ -323,6 +326,7 @@ test('B: review — open inventory, unsaved counting fields and settlement resta
   await fields('Alicja').first().fill('90');
   await page.getByRole('button', { name: 'Zapisz szkic liczenia' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toBeVisible();
+  await expect(page.getByText('Przetwarzanie…')).toHaveCount(0);
   await page.getByLabel('Potwierdzam zapisane liczby każdego uczestnika.').check();
   await settle.click();
   await expectStage(page, 'Rozliczenie', /plan rozliczenia/);

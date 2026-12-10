@@ -181,12 +181,12 @@ test('A: sleep and restart during a physical intent keep the plan; the fresh vie
   for (const table of ['ledgerTransactions', 'ledgerEntries', 'chipMovements']) expect(confirmed[table]).toEqual(prepared[table]);
   await page.getByRole('button', { name: 'Zatwierdź zapis w księdze' }).click();
   await expect(page.getByRole('heading', { name: 'Dokończ zapis w księdze' })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Brak wymaganych uzgodnień' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Wszystko w porządku' })).toBeVisible();
   await goTo(page, 'Kasetka');
   const done = await dump(page);
   expect(done.chipMovements!.filter((row) => row.quantity === 7)).toHaveLength(1);
   expect(done.operationIntents!.filter((row) => row.status === 'COMMITTED' && row.operationType === 'CHIP_STOCK_CHANGE')).toHaveLength(1);
-  await expect(page.getByRole('row', { name: /Czerwony 307/ })).toBeVisible();
+  await expect(page.getByRole('row', { name: /Czerwony 0,05 zł 307/ })).toBeVisible();
 });
 
 test('B: abandoning a correction releases its draft without changing finances and unblocks ready and a new game', async ({ page }) => {

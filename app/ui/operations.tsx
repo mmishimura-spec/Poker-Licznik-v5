@@ -90,17 +90,16 @@ const stockOperations = [
 ] as const;
 export function StockChanges({ work, run, exec, disabled }: OperationProps) {
   if (!work.set || (work.game && work.game.status !== 'COMPLETED')) return null;
-  const initial = !work.initialStockConfirmed;
   return <Tile title="Zmiana zapasu">
-    {initial && <p>Wprowadź zapas początkowy. Jeżeli kasetka jest pusta, potwierdź wszystkie zera w inwentaryzacji.</p>}
+    <p>Dodanie, zmniejszenie, wyłączenie, brak lub odnalezienie żetonów zapisuje się jako potwierdzony ruch; stany nie są nadpisywane.</p>
     <Form label="Przygotuj zmianę zapasu" run={run} disabled={disabled || Boolean(work.intent)} action={data => {
-      const row = stockOperations[initial ? 0 : Number(data.get('action'))];
+      const row = stockOperations[Number(data.get('action'))];
       if (!row) throw new Error('Wybierz rodzaj zmiany.');
       return exec({ type: 'CHIP_STOCK_CHANGE', versionId: work.set!.id, action: row[0], reason: data.get('reason'),
         counts: fromCounts(data, work.colors, 'stock', true).filter(color => color.quantity > 0)
           .map(color => ({ ...color, source: row[1], destination: row[2] })) });
-    }}>{!initial && <label>Rodzaj zmiany<select name="action">{stockOperations.map((row, i) => <option key={i} value={i}>{row[3]}</option>)}</select></label>}
-      <Counts colors={work.colors} prefix="stock" required={initial} /><Field name="reason" label="Uzasadnienie zmiany" />
+    }}><label>Rodzaj zmiany<select name="action">{stockOperations.map((row, i) => <option key={i} value={i}>{row[3]}</option>)}</select></label>
+      <Counts colors={work.colors} prefix="stock" required={false} /><Field name="reason" label="Uzasadnienie zmiany" />
     </Form>
   </Tile>;
 }
@@ -241,6 +240,18 @@ export function GamePanel(props: OperationProps) {
   </div>;
 }
 
+// UI2-10: reserves of every player, kept apart from cash and from the nominal value of chips.
+export function Reserves({ work }: { work: Workspace }) {
+  const rows = [...work.players].sort((a, b) => a.displayName.localeCompare(b.displayName, 'pl'));
+  const total = rows.reduce((sum, player) => sum + BigInt(work.reserves.get(player.id) ?? 0), 0n);
+  return <Tile title="Rezerwy graczy">
+    <p>Gotówka w kasie według księgi: <strong>{money(work.cash)}</strong>. Rezerwy to należności graczy; wartość żetonów jest liczona osobno w Kasetce.</p>
+    <div className="table-scroll"><table><thead><tr><th>Gracz</th><th>Rezerwa</th></tr></thead>
+      <tbody>{rows.map(player => <tr key={player.id}><td>{player.displayName}{player.status !== 'ACTIVE' ? ' (archiwalny)' : ''}</td>
+        <td>{money(work.reserves.get(player.id) ?? 0)}</td></tr>)}</tbody>
+      <tfoot><tr><th>Razem rezerwy</th><th>{money(total)}</th></tr></tfoot></table></div>
+  </Tile>;
+}
 export function Withdrawal({ work, run, exec, disabled }: OperationProps) {
   return <Tile title="Wypłata z rezerwy"><Form label="Przygotuj wypłatę" run={run} disabled={disabled || Boolean(work.intent)}
     action={d => exec({ type: 'CASH_WITHDRAWAL', playerId: d.get('player'), requestedCents: cents(d.get('amount')) })}>

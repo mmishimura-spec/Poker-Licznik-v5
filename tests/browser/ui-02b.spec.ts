@@ -130,7 +130,7 @@ test('A: commit interrupted after CONFIRM — no blind retry; restart shows “D
   await goTo(page, 'Uzgodnienia');
   await expect(page.locator('.reconcile li').filter({ hasText: 'Wydanie wpisowego' })).toContainText('Dokończ zapis w księdze bez powtarzania czynności.');
   await page.getByRole('button', { name: 'Zatwierdź zapis w księdze' }).click();
-  await expect(page.getByRole('heading', { name: 'Brak wymaganych uzgodnień' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Wszystko w porządku' })).toBeVisible();
   const after = await dump(page);
   expect(actions(confirmed, after)).toEqual(COMMIT);
   const check = oracle(before, after, intentOf(before).plan);
@@ -296,7 +296,7 @@ test('UI2-05: centre lists cause, state and action; cash control and correction 
   await expect(page.locator('.reconcile li.danger')).toContainText('Zakończ uzgodnienie po zgodnym liczeniu.');
   await page.getByRole('button', { name: 'Zakończ uzgodnienie' }).locator('xpath=ancestor::form').getByLabel('Uzasadnienie').fill('Ponowne liczenie');
   await page.getByRole('button', { name: 'Zakończ uzgodnienie' }).click();
-  await expect(page.getByRole('heading', { name: 'Brak wymaganych uzgodnień' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Wszystko w porządku' })).toBeVisible();
   // An open correction is listed with a way to the place where it is saved or abandoned.
   await goTo(page, 'Historia');
   await page.getByText(/^Gra 1 ·/).click();
@@ -351,7 +351,7 @@ test('UI2-05: restore pending (R) — activation, cash and chip controls are all
     await expect(restored.getByRole('status')).toHaveText('Zapisano.');
     await restored.getByLabel('Kontrole fizyczne są aktualne.').check();
     await restored.getByRole('button', { name: 'Aktywuj po kontrolach' }).click();
-    await expect(restored.getByRole('heading', { name: 'Brak wymaganych uzgodnień' })).toBeVisible();
+    await expect(restored.getByRole('heading', { name: 'Wszystko w porządku' })).toBeVisible();
     await expect(restored.getByRole('navigation', { name: 'Nawigacja główna' }).getByRole('button', { name: 'Uzgodnienia' })).toHaveAccessibleDescription('');
   } finally { await source.close(); await target.close(); }
 });

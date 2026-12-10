@@ -146,44 +146,39 @@ async function reserveIfAbsent(api: Api) {
   if ((await api.inspect()).stage === 'ABSENT') await api.reserveInstallation(id());
 }
 
+// UX-01: a duplicate name is named concretely instead of a generic inconsistency (the engine still enforces uniqueness).
+export function duplicateName(names: readonly string[], name: string) {
+  const key = name.normalize('NFC').trim().toLowerCase();
+  if (!key) throw new Error('Wpisz nazwę gracza.');
+  if (names.some(existing => existing.normalize('NFC').trim().toLowerCase() === key)) {
+    throw new Error('Gracz o nazwie „' + name.trim() + '” już istnieje. Wybierz inną nazwę.');
+  }
+}
+
+// GAP-UI-03 B: before the opening balance players can be renamed or removed; afterwards only the existing operations apply.
 export function SetupPlayers({ api, setup, run, disabled }: SetupProps) {
-  return <Tile title="Lista graczy">
-    <ul>{setup.players.map(player => <li key={player.id}>{player.displayName}</li>)}</ul>
+  return <div className="cards"><Tile title="Dodaj gracza">
     <Form key={setup.players.length} label="Dodaj gracza" run={run} disabled={disabled} action={async d => {
+      const name = String(d.get('name') ?? '');
+      duplicateName(setup.players.map(row => row.displayName), name);
       await reserveIfAbsent(api);
-      await api.addSetupPlayer(setup, { type: 'PLAYER_CREATE', playerId: id(), displayName: String(d.get('name')) });
+      await api.addSetupPlayer(setup, { type: 'PLAYER_CREATE', playerId: id(), displayName: name });
     }}>
       <Field name="name" label="Nazwa gracza" />
     </Form>
-  </Tile>;
-}
-
-export function SetupColors({ api, setup, run, disabled }: SetupProps) {
-  const [extra, setExtra] = useState(setup.chipSet ? 0 : 1);
-  const colors = setup.chipSet?.colors ?? [];
-  const total = colors.length + extra;
-  return <Tile title="Definicje żetonów">
-    <p>Policzone ilości wpiszesz przy bilansie otwarcia.</p>
-    <Form label="Zapisz definicje żetonów" run={run} disabled={disabled || total === 0} action={async d => {
-      const now = new Date().toISOString();
-      const definitions = Array.from({ length: total }, (_, i) => ({
-        colorId: colors[i]?.colorId ?? id(), denominationCents: cents(d.get('denom' + i)),
-        displayName: String(d.get('color' + i)).trim(), displayOrder: i + 1, displayColor: String(d.get('hex' + i)),
-        lowStockThreshold: colors[i]?.lowStockThreshold ?? { kind: 'PERCENT', percent: 20 },
-        status: 'ACTIVE', archivedAt: null, createdAt: colors[i]?.createdAt ?? now,
-      }));
-      await reserveIfAbsent(api);
-      await api.saveSetupColors(setup, definitions);
-    }} after={() => setExtra(0)}>
-      {Array.from({ length: total }, (_, i) => <div key={colors[i]?.colorId ?? i} className="field-grid">
-        <Field name={'color' + i} label={'Nazwa koloru ' + (i + 1)} initial={colors[i]?.displayName ?? ''} />
-        <Field name={'denom' + i} label={'Nominał (zł) ' + (i + 1)} mode="decimal"
-          initial={colors[i] ? colors[i].denominationCents / 100 : ''} />
-        <Field name={'hex' + i} label={'Wygląd ' + (i + 1)} type="color" initial={colors[i]?.displayColor ?? '#2c718f'} />
-      </div>)}
-      <button type="button" disabled={total >= 12} onClick={() => setExtra(extra + 1)}>Dodaj kolor</button>
-    </Form>
-  </Tile>;
+  </Tile><Tile title={'Lista graczy · ' + setup.players.length}>
+    {!setup.players.length && <p>Nie dodano jeszcze graczy. Do gry potrzeba co najmniej dwóch.</p>}
+    <ul className="plain">{setup.players.map(player => <li key={player.id}><details><summary>{player.displayName}</summary>
+      <Form label="Zmień nazwę" run={run} disabled={disabled} action={async d => {
+        const name = String(d.get('name') ?? '');
+        duplicateName(setup.players.filter(row => row.id !== player.id).map(row => row.displayName), name);
+        await api.renameSetupPlayer(setup, player.id, name);
+      }}><Field name="name" label={'Nowa nazwa — ' + player.displayName} initial={player.displayName} /></Form>
+      <Form label={'Usuń gracza ' + player.displayName} run={run} disabled={disabled} action={() => api.removeSetupPlayer(setup, player.id)}>
+        <label className="check"><input type="checkbox" required /> Potwierdzam usunięcie gracza {player.displayName} przed bilansem otwarcia.</label>
+      </Form>
+    </details></li>)}</ul>
+  </Tile></div>;
 }
 
 function historicalOpening(date: string, players: { playerId: Uuid; displayName: string; entry: number; final: number }[]) {
@@ -219,7 +214,7 @@ export function Install({ api, setup, environment, run, disabled }: SetupProps &
     const final = preview(rows.get(player.id)?.final);
     return total === null || final === null ? null : total + final;
   }, 0n);
-  return <Tile title="Bilans otwarcia"><p>Bilans obejmuje tylko gotówkę i rezerwy. Fizyczne ilości żetonów zapisz w Kasetce po otwarciu.</p>
+  return <Tile title="Bilans otwarcia"><p>Bilans obejmuje tylko gotówkę i rezerwy graczy. Ilości żetonów nie są częścią bilansu; po jego zatwierdzeniu potwierdzisz je jednym zapisem w Kasetce.</p>
     {set ? <Form label="Zatwierdź bilans otwarcia" run={run} disabled={disabled} action={async d => {
       if (historical && participants.length < 2) throw new Error('Wybierz co najmniej dwóch uczestników.');
       const actual = cents(d.get('cash'));
@@ -276,7 +271,7 @@ export function Install({ api, setup, environment, run, disabled }: SetupProps &
       <p>Wyliczona gotówka: {historical ? expectedCash === null ? '—' : money(expectedCash) : money(0)}.</p>
       <Field name="cash" label="Rzeczywista gotówka (zł)" mode="decimal" />
       <label className="check"><input type="checkbox" required /> Potwierdzam zgodność rzeczywistej gotówki z wyliczoną kwotą.</label>
-    </Form> : <p>Aby zatwierdzić bilans, zapisz co najmniej jedną definicję koloru.</p>}
+    </Form> : <p>Aby zatwierdzić bilans, zapisz definicje żetonów w Kasetce.</p>}
   </Tile>;
 }
 
@@ -301,7 +296,10 @@ export function BackupPanel({ api, work, setup, environment, run, disabled }: {
   };
   return <div className="stack">
     {root?.authorityStatus === 'ACTIVE' && <Tile title="Kopie zapasowe">
-      <p>Ostatni wynik weryfikacji: {last ? 'rewizja ' + last.businessRevision : 'brak'}. Zewnętrzną kopię zachowaj w Plikach i wybierz ją ponownie do weryfikacji.</p>
+      <p>Model 2+1+1: dwie operacyjne kopie lokalne, jedna chroniona kopia ostatniej rozliczonej gry i jedna kopia zewnętrzna w Plikach.
+        Kopie lokalne chronią przed błędem zapisu, zewnętrzna — przed utratą urządzenia. Każda kopia jest sprawdzana ponownym odczytem.</p>
+      <p>Ostatnia sprawdzona kopia: {last ? (last.backupType === 'EXTERNAL' ? 'zewnętrzna' : 'lokalna') + ' · rewizja ' + last.businessRevision : 'brak'}.
+        Zewnętrzną kopię zachowaj w Plikach i wybierz ją ponownie do weryfikacji.</p>
       <div className="buttons"><button disabled={disabled} onClick={() => run(async () => {
         const backupId = id();
         await api.backup.generate(await request(backupId, 'LOCAL'));
@@ -340,7 +338,9 @@ export function BackupPanel({ api, work, setup, environment, run, disabled }: {
       })}>Pobierz kopię konfiguracji</button>
     </Tile>}
     <Tile title="Odtwórz bazę">
-      <p>STANDARD służy do odtworzenia ze znanego kompletnego punktu. Po utracie urządzenia wybierz EMERGENCY; blokada finansowa pozostanie.</p>
+      <p><strong>STANDARD</strong> odtwarza dane ze znanego, kompletnego punktu na tym lub nowym urządzeniu; po kontroli gotówki i wszystkich kolorów
+        baza zostaje aktywowana. <strong>EMERGENCY</strong> służy wyłącznie po utracie urządzenia: dane są dostępne do odczytu, a finanse pozostają zablokowane.</p>
+      <p>Kopia lokalna pochodzi z pamięci tej aplikacji, zewnętrzna — z pliku zapisanego w Plikach. Przed odtworzeniem istniejącej bazy powstaje chroniona kopia lokalna.</p>
       <Form label="Sprawdź i odtwórz wskazany plik" run={run} disabled={Boolean(work?.intent) || root?.authorityStatus === 'RECOVERY_PENDING' || disabled}
         action={async d => {
           const file = d.get('file');
@@ -384,7 +384,7 @@ export function BackupPanel({ api, work, setup, environment, run, disabled }: {
         }}>
         <label>Kopia JSON<input name="file" type="file" accept=".json" required /></label>
         <label>Rodzaj kopii<select name="format"><option value="EXTERNAL">Zewnętrzna</option><option value="LOCAL">Lokalna</option></select></label>
-        <label>Tryb<select name="mode"><option value="STANDARD">STANDARD</option><option value="EMERGENCY">Utrata urządzenia</option></select></label>
+        <label>Tryb<select name="mode"><option value="STANDARD">STANDARD — znany kompletny punkt</option><option value="EMERGENCY">EMERGENCY — utrata urządzenia</option></select></label>
         <Field name="reason" label="Przyczyna odtworzenia" />
         <label className="check"><input type="checkbox" required /> Potwierdzam pochodzenie kopii, zastąpienie bieżących danych oraz używanie jednej aktywnej instalacji.</label>
       </Form>
