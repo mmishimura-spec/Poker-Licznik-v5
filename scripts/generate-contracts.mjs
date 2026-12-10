@@ -63,6 +63,9 @@ definitions.PreOpeningSnapshotV1 = setup.$defs.PreOpeningSnapshotV1;
 definitions.Command_OPENING_BALANCE.properties.openingMode = { enum: ['ZERO', 'HISTORICAL'] };
 definitions.Audit_OPENING_BALANCE_COMMITTED.properties.openingMode = { enum: ['ZERO', 'HISTORICAL'] };
 definitions.Audit_DATABASE_INITIALIZED.properties.chipInventoryId = { oneOf: [{ $ref: '#/$defs/U' }, { type: 'null' }] };
+// AS07 / GAP-AS07-01 D: a compliant settlement without a required control records no inventory. This widening is not
+// readable by schema 2 readers, so the persisted data contract is explicitly versioned as MetadataV3 (schemaVersion 3).
+definitions.Audit_SESSION_SETTLED.properties.inventoryId = { oneOf: [{ $ref: '#/$defs/U' }, { type: 'null' }] };
 
 // V1 remains available for source backup validation and historical fixtures.
 const cloneSchema = schema => JSON.parse(JSON.stringify(schema));
@@ -75,6 +78,8 @@ function withoutFields(schema, fields) {
 
 definitions.MetadataV2 = withoutFields(cloneSchema(definitions.metadata), ['lease', 'writerFencingToken']);
 definitions.MetadataV2.properties.schemaVersion = { const: 2 };
+definitions.MetadataV3 = cloneSchema(definitions.MetadataV2);
+definitions.MetadataV3.properties.schemaVersion = { const: 3 };
 definitions.InstallationAuthorityRecordV2 = cloneSchema(definitions.InstallationAuthorityRecordV1);
 definitions.InstallationAuthorityRecordV2.properties.recordVersion = { const: 2 };
 definitions.ActiveCommandAuthorityV2 = withoutFields(cloneSchema(definitions.ActiveCommandAuthority), ['fencingToken']);
@@ -224,7 +229,7 @@ const names = (union, discriminator) => definitions[union].oneOf.map(({ $ref }) 
   const name = referenceName($ref);
   return [name.slice(discriminator.length), name];
 });
-const records = Object.keys(definitions.HomeSnapshotV1.properties.data.properties).map((name) => [name, name === 'metadata' ? 'MetadataV2' : name]);
+const records = Object.keys(definitions.HomeSnapshotV1.properties.data.properties).map((name) => [name, name === 'metadata' ? 'MetadataV3' : name]);
 const commands = names('CommandPayload', 'Command_');
 const actions = names('AuditPayload', 'Audit_');
 const auditTypes = definitions.AuditType.enum;

@@ -14,14 +14,18 @@ export function fundingOf(work: Workspace) {
   return work.intents.filter(intent => intent.status === 'COMMITTED' || intent.status === 'RESOLVED_PARTIAL')
     .flatMap(intent => intent.terminalFundingEvents).filter(row => !closed.has(row.fundingId));
 }
-// UI-02C-REVIEW: like the engine's freshInventory, a closed inventory counts only for the game's chip-set version and while
-// its final counts equal the current stock of every colour; a later chip movement makes it stale. The engine remains the gate.
+// AS07 UX-06/07: a compliant settlement needs no routine inventory. An open or mismatched inventory always blocks; only a
+// required control (the gate) needs a current one: the game's chip-set version and final counts equal to the current stock
+// of every colour (a later chip movement makes it stale, UI-02C-REVIEW). The engine remains the gate.
+export function openInventory(work: Workspace) {
+  return work.inventories.some(row => row.dataGenerationId === work.root.dataGenerationId &&
+    (row.status === 'PENDING' || row.status === 'MISMATCH'));
+}
 export function inventoryReady(work: Workspace) {
   const game = work.game;
-  if (!game) return false;
-  const rows = work.inventories.filter(row => row.sessionId === game.sessionId);
-  return !rows.some(row => row.status === 'PENDING' || row.status === 'MISMATCH') &&
-    rows.some(row => (row.status === 'MATCHED' || row.status === 'RESOLVED') && row.chipSetVersionId === game.chipSetVersionId &&
+  if (!game || openInventory(work)) return false;
+  if (!work.root.safetyGates.chipInventoryRequired) return true;
+  return work.inventories.filter(row => row.sessionId === game.sessionId).some(row => (row.status === 'MATCHED' || row.status === 'RESOLVED') && row.chipSetVersionId === game.chipSetVersionId &&
       work.colors.every(({ colorId, stock }) => row.finalCounts?.some(item => item.colorId === colorId &&
         item.available === stock.available && item.inGame === stock.inGame && item.disabled === stock.disabled && item.missing === stock.missing)));
 }
@@ -60,6 +64,7 @@ export function stageOf(work: Workspace, preparation?: OperationProps['preparati
     return { index: game ? (game.status === 'PREPARATION' ? 1 : game.status === 'IN_PROGRESS' ? 2 : 3) : -1,
       next: intentNext(work, preparation) };
   if (!game) {
+    if (!work.initialStockConfirmed) return { index: -1, next: 'Potwierdź zapas początkowy w Kasetce.' };
     const open = work.controls.some(row => row.status === 'PENDING' || row.status === 'MISMATCH');
     return { index: -1, next: open ? 'Zakończ rozpoczętą kontrolę gotówki.' :
       'Wykonaj kontrolę gotówki przed grą, a następnie przygotuj grę.' };
@@ -80,7 +85,8 @@ export function stageOf(work: Workspace, preparation?: OperationProps['preparati
     if (intent) return { index: 4, next: intentNext(work, preparation) };
     const progress = countingProgress(work);
     if (progress.done < progress.total) return { index: 3, next: 'Policz żetony uczestników: ' + progress.done + ' z ' + progress.total + '.' };
-    if (!inventoryReady(work)) return { index: 3, next: 'Wykonaj inwentaryzację kolorów.' };
+    if (!inventoryReady(work)) return { index: 3, next: openInventory(work) ? 'Zakończ rozpoczętą inwentaryzację kolorów.' :
+      'Wykonaj wymaganą inwentaryzację kolorów.' };
     return { index: 4, next: 'Wszystko policzone. Przygotuj rozliczenie.' };
   }
   const open = work.controls.some(row => row.status === 'PENDING' || row.status === 'MISMATCH');
@@ -240,13 +246,13 @@ export function Counting(props: OperationProps) {
     </form>
     <p className="hint">Puste pole oznacza brak danych, nie zero. Wpisz 0, jeśli uczestnik nie ma żetonów danego koloru. Szkic zapisuje się po opuszczeniu pola.</p>
     {!complete && <p role="note">Rozliczenie będzie dostępne po policzeniu wszystkich uczestników.</p>}
-    {complete && !inventory && <p role="note">Przed rozliczeniem wykonaj i uzgodnij inwentaryzację kolorów.</p>}
+    {complete && !inventory && <p role="note">Przed rozliczeniem zakończ i uzgodnij wymaganą inwentaryzację kolorów.</p>}
     <Form label="Przygotuj rozliczenie zapisanego szkicu" run={run} disabled={blocked || !complete || !inventory}
       action={() => {
         if (unsaved()) throw new Error('Pola liczenia różnią się od zapisanego szkicu. Zapisz szkic liczenia, a potem przygotuj rozliczenie.');
         return exec({ type: 'GAME_SETTLEMENT', sessionId: game.sessionId, counts: payload.counts });
       }}>
-      <label className="check"><input type="checkbox" required /> Potwierdzam zapisane liczby i aktualną inwentaryzację.</label>
+      <label className="check"><input type="checkbox" required /> Potwierdzam zapisane liczby każdego uczestnika.</label>
     </Form>
     <button disabled={blocked} onClick={() => run(() => exec({ type: 'COUNTING_RETURN_TO_PLAY', sessionId: game.sessionId }))}>Wróć do gry</button>
   </Tile>;

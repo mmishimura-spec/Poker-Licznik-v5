@@ -70,7 +70,7 @@ export function ChipControl({ work, run, exec, disabled }: OperationProps) {
       {open.status === 'MISMATCH' && <Form label="Zakończ uzgodnienie" run={run} disabled={disabled} action={d =>
         exec({ type: 'CHIP_CONTROL_RESOLVE', inventoryId: open.id, reason: d.get('reason') })}><Field name="reason" label="Uzasadnienie" /></Form>}
     </> : work.set && <button disabled={disabled} onClick={() => run(() => exec({ type: 'CHIP_CONTROL_START',
-      versionId: work.set!.id, inventoryId: id(), sessionId: restore ? null : work.game?.sessionId ?? null,
+      versionId: work.set!.id, inventoryId: id(), sessionId: restore || work.game?.status === 'COMPLETED' ? null : work.game?.sessionId ?? null,
       trigger: restore ? 'RESTORE' : 'MANUAL' }))}>Rozpocznij liczenie kolorów</button>}
   </Tile>;
 }
@@ -91,6 +91,7 @@ const stockOperations = [
 export function StockChanges({ work, run, exec, disabled }: OperationProps) {
   if (!work.set || (work.game && work.game.status !== 'COMPLETED')) return null;
   return <Tile title="Zmiana zapasu">
+    <p>Dodanie, zmniejszenie, wyłączenie, brak lub odnalezienie żetonów zapisuje się jako potwierdzony ruch; stany nie są nadpisywane.</p>
     <Form label="Przygotuj zmianę zapasu" run={run} disabled={disabled || Boolean(work.intent)} action={data => {
       const row = stockOperations[Number(data.get('action'))];
       if (!row) throw new Error('Wybierz rodzaj zmiany.');
@@ -167,7 +168,7 @@ export function GamePanel(props: OperationProps) {
     <Recovery {...props} />
     {!game ? <div className="cards"><Tile title="Nowa rozgrywka">
       <p className="next" role="note"><strong>Następna czynność:</strong> {stageOf(work, props.preparation).next}</p>
-      <Form label="Przygotuj grę" run={run} disabled={actionsBlocked} action={d => exec({
+      <Form label="Przygotuj grę" run={run} disabled={actionsBlocked || !work.initialStockConfirmed} action={d => exec({
         type: 'SESSION_CREATE', gameDate: d.get('gameDate'), gameId: id(), sessionId: id(),
       })}><Field name="gameDate" label="Data gry" initial={gameDate()} type="date" /></Form>
     </Tile><CashControl {...props} /></div> : <>
@@ -239,6 +240,18 @@ export function GamePanel(props: OperationProps) {
   </div>;
 }
 
+// UI2-10: reserves of every player, kept apart from cash and from the nominal value of chips.
+export function Reserves({ work }: { work: Workspace }) {
+  const rows = [...work.players].sort((a, b) => a.displayName.localeCompare(b.displayName, 'pl'));
+  const total = rows.reduce((sum, player) => sum + BigInt(work.reserves.get(player.id) ?? 0), 0n);
+  return <Tile title="Rezerwy graczy">
+    <p>Gotówka w kasie według księgi: <strong>{money(work.cash)}</strong>. Rezerwy to należności graczy; wartość żetonów jest liczona osobno w Kasetce.</p>
+    <div className="table-scroll"><table><thead><tr><th>Gracz</th><th>Rezerwa</th></tr></thead>
+      <tbody>{rows.map(player => <tr key={player.id}><td>{player.displayName}{player.status !== 'ACTIVE' ? ' (archiwalny)' : ''}</td>
+        <td>{money(work.reserves.get(player.id) ?? 0)}</td></tr>)}</tbody>
+      <tfoot><tr><th>Razem rezerwy</th><th>{money(total)}</th></tr></tfoot></table></div>
+  </Tile>;
+}
 export function Withdrawal({ work, run, exec, disabled }: OperationProps) {
   return <Tile title="Wypłata z rezerwy"><Form label="Przygotuj wypłatę" run={run} disabled={disabled || Boolean(work.intent)}
     action={d => exec({ type: 'CASH_WITHDRAWAL', playerId: d.get('player'), requestedCents: cents(d.get('amount')) })}>

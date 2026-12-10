@@ -1,6 +1,8 @@
 import type { TableName } from '../../contracts';
 
-export const baseline = 2;
+// AS07 / GAP-AS07-01 D: schema 3 (physical IndexedDB 30) marks SESSION_SETTLED.inventoryId=null as unreadable by schema 2.
+// Both sides refuse the other version before any mutation; TEST moves by a controlled clean installation, never a migration.
+export const baseline = 3;
 export const stores = {
   players: 'id, &normalizedName, status, createdAt',
   accounts: 'id, &accountKey, type, ownerId, status',

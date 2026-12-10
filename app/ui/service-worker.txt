@@ -44,7 +44,7 @@ function readDatabase(name, layout, read) {
       const db = request.result;
       try {
         const stores = Object.keys(layout);
-        if (db.version !== 20 || !same(Array.from(db.objectStoreNames).sort(), stores.sort())) throw new Error('Wrong layout');
+        if (db.version !== SCHEMA * 10 || !same(Array.from(db.objectStoreNames).sort(), stores.sort())) throw new Error('Wrong layout');
         const transaction = db.transaction(stores, 'readonly');
         for (const [name, spec] of Object.entries(layout)) {
           const [key, ...indexes] = spec.split(',').map(part => part.trim());
@@ -83,9 +83,9 @@ async function inspectInstallation() {
     throw new Error('LOCAL forbids update');
   }
   if (root) {
-    if (!local || root.id !== 'ROOT' || root.schemaVersion !== 2 || root.environment !== ENVIRONMENT ||
+    if (!local || root.id !== 'ROOT' || root.schemaVersion !== SCHEMA || root.environment !== ENVIRONMENT ||
       root.authorityStatus !== 'ACTIVE' || local.context.recoveryAuthorityBinding !== null || root.recoveryAuthorityBinding !== null ||
-      root.activeBuild.environment !== ENVIRONMENT || root.activeBuild.minSchemaVersion > 2 || root.activeBuild.maxSchemaVersion < 2 || root.activeGameId || root.activeDraftId || root.activeOperationIntentId ||
+      root.activeBuild.environment !== ENVIRONMENT || root.activeBuild.minSchemaVersion > SCHEMA || root.activeBuild.maxSchemaVersion < SCHEMA || root.activeGameId || root.activeDraftId || root.activeOperationIntentId ||
       root.transition || root.appProcess || root.pendingMigrationId || root.safetyGates.locks.length ||
       root.safetyGates.cashCheckRequired || root.safetyGates.chipInventoryRequired ||
       ['authorityStatus', 'authorityEpoch', 'databaseId', 'dataGenerationId', 'installationId', 'environment']

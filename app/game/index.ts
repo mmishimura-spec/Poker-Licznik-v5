@@ -29,7 +29,7 @@ import { pendingRedemptionBackups } from './redemption-backup';
 import { redemptionRules } from './redemption';
 import { recoveryRules } from './recovery';
 import { revisionRules } from './revisions';
-import { addSetupPlayer, readSetup, replaceSetup, saveSetupColors } from './setup';
+import { addSetupPlayer, readSetup, removeSetupPlayer, renameSetupPlayer, replaceSetup, saveSetupColors } from './setup';
 import type { Setup } from '../storage/internal/setup';
 import { readSetupBackup } from '../backup/setup';
 import { sessionRules } from './sessions';
@@ -120,6 +120,8 @@ export async function openGame(environment: Environment) {
     setup: () => readSetup(db),
     addSetupPlayer: (expected: Setup, input: unknown) => addSetupPlayer(db, expected, input),
     saveSetupColors: (expected: Setup, input: unknown) => saveSetupColors(db, expected, input),
+    renameSetupPlayer: (expected: Setup, playerId: string, displayName: string) => renameSetupPlayer(db, expected, playerId, displayName),
+    removeSetupPlayer: (expected: Setup, playerId: string) => removeSetupPlayer(db, expected, playerId),
     restoreSetup: async (expected: Setup, file: Blob) => {
       const restored = await readSetupBackup(file, db.environment);
       requireState(restored, 'VALIDATION_FAILED', 'Expected a pre-opening configuration backup');

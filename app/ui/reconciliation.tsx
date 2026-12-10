@@ -78,11 +78,11 @@ export function Reconciliation(props: OperationProps & { items: Item[]; open: (s
   const restore = work.root.authorityStatus === 'RECOVERY_PENDING';
   const keys = new Set(items.map(row => row.key));
   return <div className="stack">
-    <Tile title={items.length ? 'Wymagane działania' : 'Brak wymaganych uzgodnień'}>
+    <Tile title={items.length ? 'Wymagane działania' : 'Wszystko w porządku'} className={items.length ? '' : 'ok'}>
       {items.length ? <ol className="reconcile">{items.map(row => <li key={row.key} className={row.severity}>
         <strong>{row.cause}</strong><small>Stan: {row.state}</small><span>{row.action}</span>
         {row.where === 'Historia' && <button onClick={() => open('Historia')}>Przejdź do Historii</button>}
-      </li>)}</ol> : <p>Nie ma operacji, kontroli ani blokad wymagających działania.</p>}
+      </li>)}</ol> : <p role="status"><span aria-hidden="true">✓ </span>Nie ma żadnych operacji ani kontroli wymagających Twojego działania.</p>}
     </Tile>
     {restore && <Activate {...props} />}
     <Recovery {...props} />

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-export function pwa(environment, layouts) {
+export function pwa(environment, layouts, schema) {
   return {
     name: 'home-pwa',
     apply: 'build',
@@ -22,7 +22,7 @@ export function pwa(environment, layouts) {
       const cache = `poker-home-${environment}-${createHash('sha256').update(JSON.stringify(files)).digest('hex')}`;
       await writeFile(join(dir, 'manifest.webmanifest'), manifest);
       const worker = await readFile(new URL('../app/ui/service-worker.txt', import.meta.url), 'utf8');
-      await writeFile(join(dir, 'sw.js'), `const ENVIRONMENT = ${JSON.stringify(environment)};\nconst CACHE = ${JSON.stringify(cache)};\nconst ASSETS = ${JSON.stringify(files)};\nconst LAYOUTS = ${JSON.stringify(layouts)};\n${worker}`);
+      await writeFile(join(dir, 'sw.js'), `const ENVIRONMENT = ${JSON.stringify(environment)};\nconst CACHE = ${JSON.stringify(cache)};\nconst ASSETS = ${JSON.stringify(files)};\nconst LAYOUTS = ${JSON.stringify(layouts)};\nconst SCHEMA = ${JSON.stringify(schema)};\n${worker}`);
     },
   };
 }

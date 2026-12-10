@@ -66,10 +66,22 @@ export function freshCash(context: GameContext, session: Uuid | null, trigger?: 
   return result;
 }
 
-export function freshInventory(context: GameContext, set: TableRecord<'chipSets'>, sessionId: Uuid,
+export function hasOpenInventory(rows: readonly Inventory[], generation: Inventory['dataGenerationId']) {
+  return rows.some(row => row.dataGenerationId === generation && (row.status === 'PENDING' || row.status === 'MISMATCH'));
+}
+
+export function stockInitialized(set: TableRecord<'chipSets'>, versions: readonly TableRecord<'chipSets'>[],
+  movements: readonly TableRecord<'chipMovements'>[], inventories: readonly Inventory[]) {
+  const family = new Set(versions.filter(row => row.chipSetId === set.chipSetId).map(row => row.id));
+  return movements.some(row => family.has(row.chipSetVersionId) && (row.type === 'INITIAL_STOCK' || row.type === 'STOCK_ADD')) ||
+    inventories.some(row => family.has(row.chipSetVersionId) && (row.status === 'MATCHED' || row.status === 'RESOLVED') &&
+      row.finalCounts !== null && row.observations.length > 0);
+}
+
+export function currentInventory(context: GameContext, set: TableRecord<'chipSets'>, sessionId: Uuid,
   beforeTechnicalRevision = Infinity) {
   const counts = stockCounts(context, set);
-  const result = context.data.chipInventories.find((row) => {
+  return context.data.chipInventories.find((row) => {
     const last = row.observations.at(-1);
     return row.sessionId === sessionId && row.chipSetVersionId === set.id && last && last.technicalRevision < beforeTechnicalRevision &&
       row.dataGenerationId === context.root.dataGenerationId && last.dataGenerationId === context.root.dataGenerationId &&
@@ -80,8 +92,21 @@ export function freshInventory(context: GameContext, set: TableRecord<'chipSets'
         technicalRevision >= last.technicalRevision && technicalRevision < beforeTechnicalRevision) &&
       !context.data.chipMovements.some((move) => move.businessRevision > last.businessRevision);
   });
+}
+
+export function freshInventory(context: GameContext, set: TableRecord<'chipSets'>, sessionId: Uuid,
+  beforeTechnicalRevision = Infinity) {
+  const result = currentInventory(context, set, sessionId, beforeTechnicalRevision);
   requireState(result, 'CHIP_COLOR_MISMATCH', 'Current physical inventory required');
   return result;
+}
+
+// AS07 UX-06/07 (GAP-AS07-01 D): a compliant settlement does not need a routine inventory. A required control (the gate)
+// still demands the current physical proof; otherwise a voluntary current inventory is referenced and its absence is null,
+// never a fictitious observation. Open or mismatched inventories are refused separately by hasOpenInventory.
+export function settlementInventory(context: GameContext, set: TableRecord<'chipSets'>, sessionId: Uuid) {
+  return context.root.safetyGates.chipInventoryRequired ? freshInventory(context, set, sessionId) :
+    currentInventory(context, set, sessionId) ?? null;
 }
 
 function cashRecord(context: GameContext, id: Uuid) {

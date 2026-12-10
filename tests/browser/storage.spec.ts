@@ -57,10 +57,11 @@ for (const variant of ['no-root', 'no-local', 'mismatch', 'version', 'dangling']
   });
 }
 
-test('T03 refuses an existing newer physical database version without upgrade or reset', async ({ page }) => {
-  const result = await page.evaluate(async () => {
+// GAP-AS07-01 D: an older schema 2 pair (20) and a newer one (40) are refused before any upgrade, write or reset.
+for (const physical of [20, 40]) test(`T03 refuses an existing physical database version ${physical} without upgrade or reset`, async ({ page }) => {
+  const result = await page.evaluate(async (physical) => {
     await new Promise<void>((resolve, reject) => {
-      const open = indexedDB.open('poker-licznik-v5-test', 30);
+      const open = indexedDB.open('poker-licznik-v5-test', physical);
       open.onupgradeneeded = () => open.result.createObjectStore('fixture').put('unchanged', 'marker');
       open.onsuccess = () => { open.result.close(); resolve(); };
       open.onerror = () => reject(open.error);
@@ -77,8 +78,8 @@ test('T03 refuses an existing newer physical database version without upgrade or
       open.onerror = () => reject(open.error);
     });
     return { check, marker };
-  });
-  expect(result).toEqual({ check: { error: 'UNKNOWN_CONTRACT_VERSION' }, marker: [30, 'unchanged'] });
+  }, physical);
+  expect(result).toEqual({ check: { error: 'UNKNOWN_CONTRACT_VERSION' }, marker: [physical, 'unchanged'] });
 });
 
 test('T03 verified pre-opening cutover blocks mixed versions and resumes without recreating V1', async ({ page }) => {
@@ -88,7 +89,7 @@ test('T03 verified pre-opening cutover blocks mixed versions and resumes without
   expect(result.interrupted).toBe(true);
   expect(result.mixed).toEqual({ error: 'UNKNOWN_CONTRACT_VERSION' });
   expect(result.players).toEqual(result.setup.players);
-  expect(result.versions).toEqual([20, 20]);
+  expect(result.versions).toEqual([30, 30]);
   expect(result.local).toMatchObject({ recordVersion: 2, context: { authorityStatus: 'UNASSIGNED' } });
   expect(result.financial).toBe(0);
   expect(result.retired).toBe('VersionError');

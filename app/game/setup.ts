@@ -54,6 +54,20 @@ export function addSetupPlayer(db: Stores, expected: Setup, input: unknown) {
   return replaceSetup(db, expected, { ...expected, players: [...expected.players, player] });
 }
 
+// GAP-UI-03 B: before the opening balance a player keeps its identity when renamed and can be removed; both go through the
+// same Web Lock, CAS on the whole pre-opening configuration and atomic replace as every other setup write.
+export function renameSetupPlayer(db: Stores, expected: Setup, playerId: string, displayName: string) {
+  const current = expected.players.find((row) => row.id === playerId);
+  requireState(current, 'REVISION_CONFLICT', 'Player no longer exists');
+  const renamed = { ...makePlayer(current.id, displayName, current.createdAt), updatedAt: new Date().toISOString() };
+  return replaceSetup(db, expected, { ...expected, players: expected.players.map((row) => row.id === playerId ? renamed : row) });
+}
+
+export function removeSetupPlayer(db: Stores, expected: Setup, playerId: string) {
+  requireState(expected.players.some((row) => row.id === playerId), 'REVISION_CONFLICT', 'Player no longer exists');
+  return replaceSetup(db, expected, { ...expected, players: expected.players.filter((row) => row.id !== playerId) });
+}
+
 export async function saveSetupColors(db: Stores, expected: Setup, input: unknown) {
   const source = expected.chipSet;
   const stamp = new Date().toISOString();

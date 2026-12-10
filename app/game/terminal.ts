@@ -8,7 +8,7 @@ import type { AuditTemplate, Mutation, PlannedEffect } from '../storage/internal
 import { applyClosure, projectClosures } from './closures';
 import { uuid, verify } from './context';
 import type { GameContext } from './context';
-import { freshInventory, gates } from './controls';
+import { gates, settlementInventory } from './controls';
 import { settlementCounts } from './operations';
 import { snapshotHash } from './bootstrap';
 import { materialize, verifyProposal } from './physical';
@@ -111,7 +111,7 @@ function evidence(context: GameContext, intent: Intent, refs: readonly Selected[
 
 async function closingRevision(context: GameContext, intent: Intent, projection: ReturnType<typeof verifyProposal>) {
   verify(intent.payload.kind === 'GAME_SETTLEMENT' && context.game?.id === intent.payload.gameId, 'Wrong settlement session');
-  const game = context.game, set = context.gameSet(), inventory = freshInventory(context, set, game.sessionId);
+  const game = context.game, set = context.gameSet(), inventory = settlementInventory(context, set, game.sessionId);
   verify(game.startedAt && game.startingLimitCents !== null, 'Incomplete operational game');
   const counted = settlementCounts(context, intent.payload.counts);
   const sources = context.funding();
@@ -243,7 +243,9 @@ export async function finish(context: GameContext, intent: Intent, refs: readonl
     const actions = { STOCK_ADD: 'CHIP_STOCK_ADDED', STOCK_REMOVE: 'CHIP_STOCK_REMOVED', STOCK_DISABLE: 'CHIP_STOCK_DISABLED',
       STOCK_ENABLE: 'CHIP_STOCK_ENABLED', STOCK_MISSING: 'CHIP_STOCK_MISSING', STOCK_FOUND: 'CHIP_STOCK_FOUND' } as const;
     companions.push(context.audit({ action: actions[payload.action], chips, reason: payload.reason }, info));
-    patch = { safetyGates: { ...context.root.safetyGates, chipInventoryRequired: true } };
+    if (recovery || mode !== 'COMMIT_FULL') {
+      patch = { safetyGates: { ...context.root.safetyGates, chipInventoryRequired: true } };
+    }
   } else if (payload.kind === 'CASH_SHORTAGE_REPLENISH') {
     const row = context.data.cashReconciliations.find((item) => item.id === payload.controlId);
     verify(row?.status === 'MISMATCH', 'Shortage control no longer open');
@@ -261,7 +263,7 @@ export async function finish(context: GameContext, intent: Intent, refs: readonl
       { table: 'gameDrafts', mode: 'delete', key: game.id },
       { table: 'accounts', mode: 'replace', record: { ...pool, status: 'CLOSED', closedAt: context.stamp } });
     patch = { activeDraftId: null, safetyGates: { ...context.root.safetyGates, cashCheckRequired: true } };
-    companions.push(context.audit({ action: 'SESSION_SETTLED', session: sessionRef(game), inventoryId: inventory.id, ledger, chips,
+    companions.push(context.audit({ action: 'SESSION_SETTLED', session: sessionRef(game), inventoryId: inventory?.id ?? null, ledger, chips,
       revision: revisionRef(revision), closedPoolBalanceCents: 0, cashCheckRequired: true }, info));
   } else if (payload.kind === 'SESSION_PLAYER_REMOVE' || payload.kind === 'GAME_CANCELLATION') {
     const member = payload.kind === 'SESSION_PLAYER_REMOVE' ? context.roster().find((row) => row.id === payload.participantId) : undefined;

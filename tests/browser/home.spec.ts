@@ -6,8 +6,8 @@ test.use({ viewport: { width: 820, height: 1180 }, hasTouch: true });
 test('Tablet: actual opening, guarded preparation, Worker allocation and durable draft', async ({ browser, page }) => {
   test.setTimeout(60_000);
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Rozgrywka zablokowana' })).toBeVisible();
-  await configureChips(page);
+  await expect(page.getByRole('heading', { name: 'Pierwsza konfiguracja' })).toBeVisible();
+  await configureChips(page, '500');
   await goTo(page, 'Gracze');
   for (const player of ['Alicja', 'Robert', 'Anna']) {
     await page.getByLabel('Nazwa gracza').fill(player);
@@ -15,7 +15,7 @@ test('Tablet: actual opening, guarded preparation, Worker allocation and durable
     await expect(page.getByRole('listitem').filter({ hasText: player })).toBeVisible();
   }
   await page.reload();
-  for (const [section, view] of [['Kasetka', 'Stan kasetki'], ['Historia', 'Historia rozgrywek'],
+  for (const [section, view] of [['Kasetka', 'Definicje i zapas początkowy'], ['Historia', 'Historia rozgrywek'],
     ['Statystyki', 'Statystyki rozgrywek'], ['Gracze', 'Lista graczy'], ['Kasa', 'Bilans otwarcia']]) {
     await goTo(page, section!);
     await expect(page.getByRole('heading', { name: view! })).toBeVisible();
@@ -73,7 +73,14 @@ test('Tablet: actual opening, guarded preparation, Worker allocation and durable
     await goTo(target, 'Historia');
     await expect(target.getByText('Gra 1 · 2025-01-19 · Historyczna')).toBeVisible();
   } finally { await restored.close(); }
-  await registerPhysicalStock(page);
+  await goTo(page, 'Rozgrywka');
+  await expect(page.getByRole('button', { name: 'Przygotuj grę' })).toBeDisabled();
+  await registerPhysicalStock(page, 500, false);
+  await page.reload();
+  await goTo(page, 'Kasetka');
+  await expect(page.getByRole('row', { name: /Niebieski 0,05 zł 500 0 0 0/ })).toBeVisible();
+  await goTo(page, 'Uzgodnienia');
+  await expect(page.getByRole('heading', { name: 'Wszystko w porządku' })).toBeVisible();
   await goTo(page, 'Rozgrywka');
   await page.getByRole('button', { name: 'Kontrola przed grą' }).tap();
   await page.getByLabel('Policzona gotówka (zł)').fill('20');
@@ -119,6 +126,7 @@ test('DEC-594: a configuration backup restores only setup to a fresh installatio
   await page.getByRole('button', { name: 'Dodaj gracza' }).click();
   await expect(page.getByRole('listitem').filter({ hasText: 'Anna' })).toBeVisible();
   await configureChips(page);
+  await goTo(page, 'Ustawienia');
   const downloaded = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Pobierz kopię konfiguracji' }).click();
   const file = (await (await downloaded).path())!;
@@ -137,12 +145,13 @@ test('DEC-594: a configuration backup restores only setup to a fresh installatio
     const restore = restored.getByRole('button', { name: 'Sprawdź i odtwórz wskazany plik' });
     await restore.click();
     await expect(restored.getByRole('alert')).toHaveText('Zawartość kopii nie zgadza się z sumą kontrolną.');
-    await expect(restored.getByLabel('Nazwa koloru 1')).toHaveValue('');
     await restored.getByLabel('Kopia JSON').setInputFiles(file);
     await restore.click();
+    await expect(restored.getByText('Zapisano.', { exact: true })).toBeVisible();
+    await goTo(restored, 'Kasetka');
     await expect(restored.getByLabel('Nazwa koloru 1')).toHaveValue('Niebieski');
     await restored.reload();
-    await expect(restored.getByRole('heading', { name: 'Rozgrywka zablokowana' })).toBeVisible();
+    await expect(restored.getByRole('heading', { name: 'Pierwsza konfiguracja' })).toBeVisible();
     await goTo(restored, 'Gracze');
     await expect(restored.getByRole('listitem').filter({ hasText: 'Anna' })).toBeVisible();
     await goTo(restored, 'Kasa');

@@ -1,4 +1,4 @@
-import { localStores, stores } from './app/storage/internal/layout.ts';
+import { baseline, localStores, stores } from './app/storage/internal/layout.ts';
 import { pwa } from './scripts/pwa.mjs';
 import { buildInfo } from './scripts/build-info.mjs';
 import { defineConfig } from 'vite';
@@ -24,7 +24,7 @@ export default defineConfig(({ command, mode }) => {
     define: { __POKER_TEST_ORIGIN__: JSON.stringify(testOrigin),
       __POKER_BUILD__: JSON.stringify(buildInfo({ environment: environment.name, command })) },
     server: localServer,
-    plugins: [pwa(environment.name, { main: stores, local: localStores })],
+    plugins: [pwa(environment.name, { main: stores, local: localStores }, baseline)],
     preview: localServer,
     build: { outDir: `dist/${environment.name.toLowerCase()}` },
   };

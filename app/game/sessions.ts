@@ -7,7 +7,7 @@ import type { InternalRules, Rule } from '../storage/internal/writer';
 import { allocationInput, validateAllocation } from './allocation';
 import { GameContext, gameRule, standard, uuid, verify } from './context';
 import { makeAccount } from './players';
-import { freshCash } from './controls';
+import { freshCash, hasOpenInventory, stockInitialized } from './controls';
 
 export const sessionRef = (game: TableRecord<'games'>) => ({ gameId: game.id, sessionId: game.sessionId, gameNumber: game.gameNumber });
 
@@ -54,6 +54,9 @@ export const sessionRules: InternalRules = {
       !context.data.auditEvents.some(({ payload }) => payload.action === 'SESSION_CANCELLED' &&
         (payload.formerGameId === command.gameId || payload.sessionId === command.sessionId)), 'Session identity already used');
     const chipSet = context.activeSet();
+    verify(!hasOpenInventory(context.data.chipInventories, context.root.dataGenerationId), 'An open chip inventory must be reconciled');
+    verify(stockInitialized(chipSet, context.data.chipSets, context.data.chipMovements, context.data.chipInventories),
+      'Confirm initial chip stock before preparing the first game');
     const startingLimit = context.setting('finance.startingLimitCents');
     verify(startingLimit?.key === 'finance.startingLimitCents', 'Missing starting limit');
     const game: TableRecord<'games'> = { id: command.gameId, sessionId: command.sessionId, gameDate: command.gameDate,
@@ -132,6 +135,7 @@ export const sessionRules: InternalRules = {
   SESSION_START: gameRule('B', standard('SESSION_STARTED'), (context) => {
     const command = commandSchemas.SESSION_START.parse(context.request.payload);
     const game = context.session(command.sessionId, 'PREPARATION'), draft = context.activeDraft('PREPARATION');
+    verify(!hasOpenInventory(context.data.chipInventories, context.root.dataGenerationId), 'An open chip inventory must be reconciled');
     const plan = draft.payload.startExecutionPlan;
     const roster = context.roster(game).filter((row) => row.status === 'SELECTED');
     verify(plan && roster.length >= 2 && plan.players.length === roster.length, 'Incomplete frozen start plan');

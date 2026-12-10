@@ -21,7 +21,7 @@ test('S29–S30: offline reload and guarded same-schema update preserve real loc
   await page.reload();
   await expect(page.getByText('Offline', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Kasetka' }).click();
-  await expect(page.getByRole('row', { name: /Niebieski 600/ })).toBeVisible();
+  await expect(page.getByRole('row', { name: /Niebieski 0,05 zł 600/ })).toBeVisible();
   await context.setOffline(false);
   await page.getByRole('button', { name: 'Rozgrywka' }).click();
   await page.getByRole('button', { name: 'Kontrola przed grą' }).click();
@@ -64,7 +64,7 @@ test('S29–S30: offline reload and guarded same-schema update preserve real loc
     await reload;
     await expect(page.getByRole('heading', { name: 'Nowa rozgrywka' })).toBeVisible();
     await page.getByRole('button', { name: 'Kasetka' }).click();
-    await expect(page.getByRole('row', { name: /Niebieski 600/ })).toBeVisible();
+    await expect(page.getByRole('row', { name: /Niebieski 0,05 zł 600/ })).toBeVisible();
     const cache = await page.evaluate(async () => (await (await caches.open('poker-version-v2-TEST')).match('/__poker_current_shell'))?.text());
     expect(cache).toBe('poker-home-TEST-' + 'e'.repeat(64));
   } finally { await writeFile(path, original); }

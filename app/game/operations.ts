@@ -9,7 +9,7 @@ import type { InternalRules } from '../storage/internal/writer';
 import { allocationInput, validateAllocation } from './allocation';
 import { gameRule, standard, uuid, verify } from './context';
 import type { GameContext } from './context';
-import { freshCash, freshInventory } from './controls';
+import { freshCash, hasOpenInventory, settlementInventory } from './controls';
 import { cashMove, movement, prepare, transaction } from './physical';
 import type { PlannedMovement } from './physical';
 
@@ -154,6 +154,7 @@ export const operationRules: InternalRules = {
     context.requireStatus('READY', 'COMPLETED');
     const set = context.activeSet(), id = uuid();
     verify(command.versionId === set.id, 'Incorrect active chip version');
+    verify(!hasOpenInventory(context.data.chipInventories, context.root.dataGenerationId), 'An open chip inventory must be reconciled');
     const rows = unique(command.counts, (row) => row.colorId + ':' + row.source + ':' + row.destination);
     return prepare(context, { kind: 'CHIP_STOCK_CHANGE', versionId: set.id, action: command.action, counts: command.counts,
       reason: command.reason }, { id, sessionId: null, playerId: null, amountCents: null,
@@ -177,7 +178,8 @@ export const operationRules: InternalRules = {
     const command = commandSchemas.GAME_SETTLEMENT.parse(context.request.payload);
     const game = context.session(command.sessionId, 'COUNTING'), set = context.gameSet();
     context.activeDraft('COUNTING');
-    freshInventory(context, set, game.sessionId);
+    verify(!hasOpenInventory(context.data.chipInventories, context.root.dataGenerationId), 'An open chip inventory must be reconciled');
+    settlementInventory(context, set, game.sessionId);
     const result = settlementCounts(context, command.counts);
     const revisionId = uuid(), id = uuid();
     const tx = transaction(context, 'GAME_SETTLEMENT', settle(result.pool, result.poolCents, result.byPlayer.map(({ player, value }) =>

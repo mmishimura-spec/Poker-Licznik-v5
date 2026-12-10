@@ -14,14 +14,16 @@ const players = ['Alicja', 'Robert', 'Anna'];
 const nominals = ['1', '5', '10', '25', '100'];
 
 async function configure(page: Page) {
-  await goTo(page, 'Ustawienia');
+  await goTo(page, 'Kasetka');
   for (let i = 1; i < nominals.length; i++) await page.getByRole('button', { name: 'Dodaj kolor' }).click();
   for (const [i, value] of nominals.entries()) {
     await page.getByLabel('Nazwa koloru ' + (i + 1)).fill('Kolor ' + value);
     await page.getByLabel('Nominał (zł) ' + (i + 1)).fill(value);
+    await page.getByLabel('Ilość w kasetce ' + (i + 1)).fill('100');
   }
-  await page.getByRole('button', { name: 'Zapisz definicje żetonów' }).click();
-  await expect(page.getByRole('status')).toHaveText('Zapisano.');
+  await page.getByLabel('Potwierdzam, że wpisane ilości odpowiadają rzeczywistej zawartości kasetki.').check();
+  await page.getByRole('button', { name: 'Zapisz definicje i ilości' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toBeVisible();
   await goTo(page, 'Gracze');
   for (const player of players) {
     await page.getByLabel('Nazwa gracza').fill(player);
@@ -43,7 +45,7 @@ async function configurationCopy(page: Page) {
 async function expectPreserved(page: Page) {
   await goTo(page, 'Gracze');
   for (const player of players) await expect(page.getByRole('listitem').filter({ hasText: player })).toBeVisible();
-  await goTo(page, 'Ustawienia');
+  await goTo(page, 'Kasetka');
   for (const [i, value] of nominals.entries()) await expect(page.getByLabel('Nominał (zł) ' + (i + 1))).toHaveValue(value);
 }
 // As on the installed iPad PWA, the document must already be controlled by the active worker.

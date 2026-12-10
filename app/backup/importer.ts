@@ -4,7 +4,7 @@ import { estimateSpace } from '../game/bootstrap';
 import { recoveryReserveBytes } from '../storage/internal/capacity-budget';
 import { advance, revisions } from '../storage/internal/guards';
 import type { RootToken } from '../storage/internal/guards';
-import { requireState } from '../storage/internal/schema';
+import { baseline, requireState } from '../storage/internal/schema';
 import type { Binding, Root, Stores } from '../storage/internal/schema';
 import { readSetupRows } from '../storage/internal/setup';
 import type { Setup } from '../storage/internal/setup';
@@ -124,7 +124,7 @@ export async function importSnapshot(db: Stores, input: unknown, options: Import
   requireState(options.file, 'VALIDATION_FAILED', 'Uncommitted import requires the actual backup file');
   const copy = await readBackup(options.file, db.environment, options.type);
   checkSource(command, copy);
-  requireState(build.minSchemaVersion === 2 && build.maxSchemaVersion === 2,
+  requireState(build.minSchemaVersion === baseline && build.maxSchemaVersion === baseline,
     'UNKNOWN_CONTRACT_VERSION', 'Build cannot open the imported schema');
   const emergency = payload.type === 'EMERGENCY_TAKEOVER';
   const now = Date.now(), stamp = new Date(now).toISOString();
@@ -151,7 +151,7 @@ export async function importSnapshot(db: Stores, input: unknown, options: Import
   }
   const installed = advance(recordSchemas.metadata.parse({
     ...projected, ...binding.to,
-    lastRestoreId: emergency ? null : binding.transitionId, lastWrite: null, schemaVersion: 2,
+    lastRestoreId: emergency ? null : binding.transitionId, lastWrite: null, schemaVersion: baseline,
     safetyGates: { ...projected.safetyGates, cashCheckRequired: true, chipInventoryRequired: true,
       locks: unresolvedObligations ? [{ lock: 'RECOVERY_REQUIRED', reason: 'Zobowiązania różnią się od zabezpieczonej gałęzi', activatedAt: stamp }]
         : projected.safetyGates.locks },

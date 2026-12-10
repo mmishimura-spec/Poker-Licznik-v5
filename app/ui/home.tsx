@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { openGame, RedemptionRequiresSettlement } from '../game';
-import { cutoverPreOpening } from '../storage/internal/cutover';
-import { StorageError } from '../storage/internal/schema';
+import { cutoverPreOpening, installedVersion } from '../storage/internal/cutover';
+import { baseline, StorageError } from '../storage/internal/schema';
+import { environments } from '../environment';
 import type { Setup } from '../storage/internal/setup';
 import type { Environment } from '../storage/internal/schema';
 import { money, send } from './commands';
@@ -11,8 +12,9 @@ import { LockDiagnostic } from './diagnostics';
 import { BuildTile } from './about';
 import { releaseLabel, shortCommit } from '../build-info';
 import { Form, Tile } from './forms';
-import { Activate, BackupPanel, ContinueInstallation, Install, SetupColors, SetupPlayers } from './installation';
-import { CashControl, ChipControl, GamePanel, Recovery, StockChanges, Withdrawal } from './operations';
+import { Activate, BackupPanel, ContinueInstallation, Install, SetupPlayers } from './installation';
+import { CashboxState, draftComplete, InitialStock, readDraft, SetupCashbox, SetupChecklist, setupSteps } from './cashbox';
+import { CashControl, ChipControl, GamePanel, Recovery, Reserves, StockChanges, Withdrawal } from './operations';
 import type { FreshPreparation } from './recovery';
 import { Reconciliation, reconciliationItems } from './reconciliation';
 import { ChipSettings, History, Players, Settings, Statistics } from './views';
@@ -46,13 +48,25 @@ const errorMessages: Record<string, string> = {
 };
 const locksText = 'Ta przeglądarka nie udostępnia wymaganych blokad Web Locks albo odmówiła blokady. Zapis jest wyłączony, ' +
   'dane pozostają bez zmian. Uruchom zainstalowaną aplikację w aktualnym Safari i zamknij pozostałe jej okna.';
-function failureText(error: unknown) {
+// UX-03/04: the recognised cause is named from the durable state the action was refused against; otherwise the general
+// message stays (no guessing). Engine refusals carry only a code.
+function causeOf(code: string, root?: Workspace['root']) {
+  if (!root || code !== 'AUTHORITY_DENIED') return '';
+  const gates = root.safetyGates, found = [
+    ...gates.locks.map(lock => 'blokada: ' + lock.reason),
+    ...(root.activeOperationIntentId ? ['niedokończona operacja fizyczna (Uzgodnienia)'] : []),
+    ...(gates.cashCheckRequired ? ['wymagana kontrola gotówki (Kasa)'] : []),
+    ...(gates.chipInventoryRequired ? ['wymagana inwentaryzacja żetonów (Kasetka)'] : []),
+  ];
+  return found.length ? ' Aktywne wymagania: ' + found.join('; ') + '.' : '';
+}
+function failureText(error: unknown, root?: Workspace['root']) {
   if (lockRefusal(error)) return locksText;
   if (error instanceof RedemptionRequiresSettlement) return 'Ten zwrot wymaga standardowego rozliczenia. Wybierz rozpoczęcie podliczania.';
   const code = error instanceof Error && 'code' in error ? String(error.code) : error instanceof Error ? error.message : String(error);
   if (error instanceof Error && error.name === 'ZodError') return 'Sprawdź wymagane pola, kwoty i dozwolone wartości.';
   if (error instanceof Error && error.name === 'AbortError') return 'Obliczenia anulowano.';
-  return errorMessages[code] ?? code;
+  return (errorMessages[code] ?? code) + causeOf(code, root);
 }
 const stages = { PREPARATION: 'Przygotowanie', IN_PROGRESS: 'Gra w toku', COUNTING: 'Podliczanie', COMPLETED: 'Rozliczona' };
 
@@ -73,6 +87,7 @@ export function Home({ environment }: { environment: Environment }) {
   const [setup, setSetup] = useState<Setup | null>(null);
   const [opening, setOpening] = useState(true);
   const [cutover, setCutover] = useState(false);
+  const [incompatible, setIncompatible] = useState<number | null>(null);
   const [unavailable, setUnavailable] = useState(false);
   const [interrupted, setInterrupted] = useState(false);
   const [section, setSection] = useState<Section>('Rozgrywka');
@@ -110,10 +125,17 @@ export function Home({ environment }: { environment: Environment }) {
         setFailure('Wykryto przerwane przejście instalacji. Dane zabezpieczono przed zapisem.');
         if (state.root) setWork(await current.workspace());
       }
-    }).catch(error => { if (alive) { setUnavailable(true); setFailure(failureText(error));
-      setCutover(environment === 'TEST' && error instanceof StorageError &&
+    }).catch(async error => {
+      if (!alive) return;
+      setUnavailable(true); setFailure(failureText(error));
+      const physical = error instanceof StorageError && error.code === 'UNKNOWN_CONTRACT_VERSION' ?
+        await installedVersion(environments[environment].databaseName).catch(() => null) : null;
+      if (!alive) return;
+      // GAP-AS07-01 D: data of another schema is refused before mutation. Only V1 pre-opening TEST has a cutover.
+      if (physical !== null && physical !== 10 && physical !== baseline * 10) setIncompatible(physical / 10);
+      else setCutover(environment === 'TEST' && error instanceof StorageError &&
         ['DATA_INVALID', 'UNKNOWN_CONTRACT_VERSION'].includes(error.code));
-    } }).finally(() => { if (alive) setOpening(false); });
+    }).finally(() => { if (alive) setOpening(false); });
     return () => { alive = false; opened.current?.close(); opened.current = null; };
   }, [environment]);
 
@@ -228,7 +250,7 @@ export function Home({ environment }: { environment: Environment }) {
         channel.current?.postMessage('changed');
       } catch (error) {
         setPreparation(undefined);
-        setFailure(failureText(error));
+        setFailure(failureText(error, transaction.current?.root ?? shown?.root));
       } finally {
         try {
           const state = await api.inspect();
@@ -310,6 +332,8 @@ export function Home({ environment }: { environment: Environment }) {
     });
     location.reload();
   }
+  const stage = work?.game ? stages[work.game.status] : !work ? 'Instalacja' :
+    work.initialStockConfirmed ? 'Gotowość' : 'Zapas początkowy do potwierdzenia';
   return <div className={'shell' + (light ? ' light' : '')}>
     <a className="skip" href="#content">Przejdź do treści</a>
     <aside className="rail">
@@ -324,7 +348,7 @@ export function Home({ environment }: { environment: Environment }) {
         <span>v5 · {environment}</span></div>
     </aside>
     <main id="content">
-      <header className="top"><p className="mobile-brand"><strong>Poker Licznik</strong> <small data-testid="mobile-version">{releaseLabel()}</small></p><div><div className="section-label"><span className="dot" />{work?.game ? stages[work.game.status] : work ? 'Gotowość' : 'Instalacja'}</div>
+      <header className="top"><p className="mobile-brand"><strong>Poker Licznik</strong> <small data-testid="mobile-version">{releaseLabel()}</small></p><div><div className="section-label"><span className="dot" />{stage}</div>
         <h1>{shownSection}</h1></div><div className="badges"><span className="badge">{environment}</span><span className="badge">{online ? 'Online' : 'Offline'}</span></div></header>
       <div className="announcements">
         {opening && <p role="status">Otwieranie lokalnej bazy…</p>}
@@ -337,6 +361,13 @@ export function Home({ environment }: { environment: Environment }) {
         {work?.draft?.state === 'CORRECTION' && <p className="banner" role="note">Rozpoczęto korektę zakończonej gry. Zapisz ją albo porzuć w sekcji Historia; do tego czasu powrót do gotowości, nowa gra i aktywacja aktualizacji są wstrzymane.</p>}
         {work?.root.safetyGates.locks.map(lock => <p className="banner danger" key={lock.lock} role="alert">{lock.reason}</p>)}
       </div>
+      {incompatible !== null && <Tile title="Niezgodna wersja danych">
+        <p>Dane na tym urządzeniu mają schemat {incompatible}, a ta wersja aplikacji obsługuje wyłącznie schemat {baseline}.
+          Aplikacja niczego nie zmieniła ani nie usunęła. Nie ma migracji tych danych.</p>
+        {environment === 'TEST' ? <p>Kontrolowana czysta instalacja TEST wymaga osobnej zgody właściciela: zamknij wszystkie karty
+          i instalacje aplikacji, ręcznie usuń dane tej witryny TEST (lub usuń aplikację z ekranu początkowego), a następnie zainstaluj ją ponownie.</p> :
+          <p>Nie usuwaj danych. Zgłoś niezgodność przed dalszym użyciem.</p>}
+      </Tile>}
       {cutover && <Tile title="Kontrolowane przejście TEST do V2">
         <p>Wybierz zweryfikowaną kopię konfiguracji sprzed bilansu. Zamknij wszystkie pozostałe karty i stare instalacje.</p>
         <Form disabled={busy} label="Odtwórz konfigurację i odetnij V1" action={async data => {
@@ -354,15 +385,17 @@ export function Home({ environment }: { environment: Environment }) {
         </Form>
       </Tile>}
       {!opening && api && setup && !unavailable && <>
-        {section === 'Uzgodnienia' && <Tile title="Brak wymaganych uzgodnień"><p>Przed bilansem otwarcia nie ma operacji fizycznych ani kontroli.</p></Tile>}
-        {section === 'Rozgrywka' && <Tile title="Rozgrywka zablokowana"><p>Zatwierdź bilans otwarcia w sekcji Kasa.</p></Tile>}
+        {section === 'Uzgodnienia' && <Tile title="Wszystko w porządku" className="ok"><p role="status"><span aria-hidden="true">✓ </span>
+          Nie ma żadnych operacji ani kontroli wymagających Twojego działania.</p></Tile>}
+        {section === 'Rozgrywka' && <SetupChecklist steps={setupSteps({ players: setup.players.length, definitions: Boolean(setup.chipSet),
+          quantities: draftComplete(readDraft(environment, setup.chipSet), setup.chipSet?.colors.map(color => color.colorId) ?? []),
+          opened: false, stock: false, ready: false })} />}
         {section === 'Kasa' && <Install api={api} setup={setup} environment={environment} run={run} disabled={busy} />}
-        {section === 'Kasetka' && <Tile title="Stan kasetki"><p>Po zatwierdzeniu bilansu otwarcia wprowadź fizyczny stan żetonów przez zmianę zapasu.</p></Tile>}
+        {section === 'Kasetka' && <SetupCashbox key={setup.chipSet?.chipSetId ?? 'empty'} api={api} setup={setup} run={run} disabled={busy} environment={environment} />}
         {section === 'Historia' && <Tile title="Historia rozgrywek"><p>Brak rozgrywek przed bilansem otwarcia.</p></Tile>}
         {section === 'Statystyki' && <Tile title="Statystyki rozgrywek"><p>Brak danych do obliczenia statystyk.</p></Tile>}
         {section === 'Gracze' && <SetupPlayers api={api} setup={setup} run={run} disabled={busy} />}
         {section === 'Ustawienia' && <div className="cards">
-          <SetupColors key={setup.chipSet?.id ?? 'empty'} api={api} setup={setup} run={run} disabled={busy} />
           {updateTile}
           <BackupPanel api={api} work={null} setup={setup} environment={environment} run={run} disabled={busy} />
         </div>}
@@ -381,18 +414,20 @@ export function Home({ environment }: { environment: Environment }) {
           {!recovering && section === 'Rozgrywka' && <><div className="hero"><div><p>Pula rozgrywki</p>
             <strong>{money(work?.pool ? work.balances.get(work.pool.id) ?? 0 : 0)}</strong>
             <small>{work?.game ? 'Gra ' + work.game.gameNumber + ' · ' + work.game.gameDate : 'Brak aktywnej gry'}</small></div>
-            <div className="hero-art" aria-hidden="true">♦</div></div><GamePanel {...context} /></>}
-          {!recovering && section === 'Kasa' && <div className="cards"><CashControl {...context} /><Withdrawal {...context} /><Recovery {...context} /></div>}
-          {!recovering && section === 'Kasetka' && <div className="cards"><Tile title="Stan kasetki">
-            <table><thead><tr><th>Kolor</th><th>Dostępne</th><th>W grze</th><th>Wył.</th><th>Brak</th></tr></thead>
-              <tbody>{work?.colors.map(color => <tr key={color.colorId}><td><span className="swatch" style={{ backgroundColor: color.displayColor }} />{color.displayName}</td>
-                <td>{color.stock.available}</td><td>{color.stock.inGame}</td><td>{color.stock.disabled}</td><td>{color.stock.missing}</td></tr>)}</tbody></table>
-          </Tile><ChipControl {...context} /><StockChanges {...context} /><Recovery {...context} /></div>}
+            <div className="hero-art" aria-hidden="true">♦</div></div>
+            {!context.work.game && !context.work.initialStockConfirmed && <SetupChecklist steps={setupSteps({ players: context.work.players.length,
+              definitions: true, quantities: true, opened: true, stock: false, ready: false })} />}
+            <GamePanel {...context} /></>}
+          {!recovering && section === 'Kasa' && <div className="cards"><CashControl {...context} /><Reserves work={context.work} />
+            <Withdrawal {...context} /><Recovery {...context} /></div>}
+          {!recovering && section === 'Kasetka' && <div className="cards"><CashboxState work={context.work} /><InitialStock {...context} />
+            <ChipControl {...context} />{context.work.initialStockConfirmed && <StockChanges {...context} />}<ChipSettings {...context} />
+            <Recovery {...context} /></div>}
           {section === 'Historia' && <History {...context} />}
           {section === 'Statystyki' && <Statistics {...context} />}
           {!recovering && section === 'Gracze' && <Players {...context} />}
           {!recovering && section === 'Ustawienia' && <div className="cards"><Settings {...context} light={light} toggle={switchTheme} />
-            <BackupPanel {...context} environment={environment} /><ChipSettings {...context} />
+            <BackupPanel {...context} environment={environment} />
             {updateTile}
           </div>}
       </>}

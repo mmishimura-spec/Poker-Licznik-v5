@@ -7,6 +7,7 @@ import type { InternalRules } from '../storage/internal/writer';
 import { snapshotHash } from './bootstrap';
 import { gameRule, hashDomain, nameKey, standard, uuid, verify } from './context';
 import type { GameContext } from './context';
+import { hasOpenInventory } from './controls';
 import { draftMarker, revisionRef } from './sessions';
 
 type Revision = TableRecord<'gameRevisions'>;
@@ -42,6 +43,10 @@ export const revisionRules: InternalRules = {
     context.requireStatus('READY', 'COMPLETED');
     const previous = context.activeSet();
     verify(previous.id === command.previousVersionId, 'Previous chip version changed');
+    verify(!context.draft && !hasOpenInventory(context.data.chipInventories, context.root.dataGenerationId),
+      'Finish the correction or inventory before changing chip definitions');
+    const reactivated = previous.colors.some(color => color.status === 'DISABLED' &&
+      command.colors.some(next => next.colorId === color.colorId && next.status === 'ACTIVE'));
     unique(command.colors.filter((row) => row.status === 'ACTIVE'), ({ displayName }) => nameKey(displayName));
     const set = { ...previous, id: uuid(), previousVersionId: previous.id, version: nextRevision(previous.version),
       colors: command.colors, changeReason: command.reason, createdAt: context.stamp,
@@ -52,7 +57,7 @@ export const revisionRules: InternalRules = {
     verify(setting?.key === 'chips.activeChipSetVersionId', 'No active setting');
     return { mutations: [{ table: 'chipSets', mode: 'add', record: set }, { table: 'settings', mode: 'replace',
       record: { ...setting, value: set.id, revision: nextRevision(setting.revision), lastWrite: null, updatedAt: context.stamp } }],
-    rootPatch: { safetyGates: { ...context.root.safetyGates, chipInventoryRequired: true } },
+    ...(reactivated && { rootPatch: { safetyGates: { ...context.root.safetyGates, chipInventoryRequired: true } } }),
     audit: context.audit({ action: 'CHIP_SET_VERSION_CREATED', versionId: set.id, chipSetId: set.chipSetId,
       previousVersionId: previous.id, configurationHash: set.configurationHash, reason: command.reason }, { session: null }) };
   }),

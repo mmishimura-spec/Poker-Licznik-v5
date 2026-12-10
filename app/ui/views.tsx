@@ -6,19 +6,23 @@ import type { Ratio } from '../analysis/rational';
 import type { Uuid } from '../contracts';
 import { cents, gameDate, id, money } from './commands';
 import type { Api } from './commands';
-import { download } from './installation';
+import { download, duplicateName } from './installation';
 import { Field, Form, Tile } from './forms';
 import type { OperationProps } from './operations';
 
 export function Players({ work, run, exec, disabled }: OperationProps) {
   return <div className="cards"><Tile title="Dodaj gracza">
-    <Form label="Dodaj gracza" run={run} disabled={disabled} action={d =>
-      exec({ type: 'PLAYER_CREATE', playerId: id(), displayName: d.get('name') })}><Field name="name" label="Imię lub pseudonim" /></Form>
+    <Form label="Dodaj gracza" run={run} disabled={disabled} action={d => {
+      duplicateName(work.players.map(row => row.displayName), String(d.get('name') ?? ''));
+      return exec({ type: 'PLAYER_CREATE', playerId: id(), displayName: d.get('name') });
+    }}><Field name="name" label="Imię lub pseudonim" /></Form>
   </Tile><Tile title="Lista graczy">{work.players.length ? work.players.map(player =>
     <details key={player.id}><summary>{player.displayName} · {player.status === 'ACTIVE' ? 'aktywny' : 'archiwalny'}</summary>
       <p>Rezerwa {money(work.reserves.get(player.id) ?? 0)}</p>
-      <Form label="Zmień nazwę" run={run} disabled={disabled} action={d =>
-        exec({ type: 'PLAYER_RENAME', playerId: player.id, expectedPlayerRevision: player.revision, displayName: d.get('name') })}>
+      <Form label="Zmień nazwę" run={run} disabled={disabled} action={d => {
+        duplicateName(work.players.filter(row => row.id !== player.id).map(row => row.displayName), String(d.get('name') ?? ''));
+        return exec({ type: 'PLAYER_RENAME', playerId: player.id, expectedPlayerRevision: player.revision, displayName: d.get('name') });
+      }}>
         <Field name="name" label="Nowa nazwa" initial={player.displayName} />
       </Form>
       {player.status === 'ACTIVE' ? <Form label="Archiwizuj" run={run} disabled={disabled} action={d =>
@@ -68,6 +72,12 @@ const kpiNames = ['Gry', 'Zyskowne', 'Stratne', 'Neutralne', 'Wpisowe', 'Dokupie
   'Średni wynik', 'Skuteczność', 'Najlepszy wynik', 'Najsłabszy wynik', 'Średni wkład', 'Liczba dokupień', 'Średnie dokupienie',
   'Mediana', 'Najdłuższa seria zysków', 'Najdłuższa seria strat', 'Bieżąca seria', 'Zyski brutto', 'Straty brutto',
   'Profit Factor', 'Maksymalne obsunięcie', 'Odchylenie populacyjne', 'Średnia krocząca', 'Udział gier z dokupieniem'];
+// UX/UI2-12: group KPI shown by Polish names, never by technical identifiers.
+const groupNames: Record<string, string> = { 'GKPI-01': 'Rozegrane gry', 'GKPI-02': 'Uczestnicy', 'GKPI-03': 'Średnio graczy w grze',
+  'GKPI-04': 'Suma wpisowych', 'GKPI-05': 'Suma dokupień', 'GKPI-06': 'Łączny wkład', 'GKPI-07': 'Średnia pula',
+  'GKPI-08': 'Największa pula', 'GKPI-09': 'Najlepszy wynik w grze', 'GKPI-10': 'Najsłabszy wynik w grze',
+  'GKPI-11': 'Liczba dokupień', 'GKPI-12': 'Średnio dokupień w grze', 'GKPI-13': 'Gry w miesiącach',
+  'GKPI-14': 'Gry historyczne zweryfikowane', 'GKPI-15': 'Gry historyczne niezweryfikowane' };
 const ratioNumber = (ratio: Ratio) => Number(ratio.numerator) / Number(ratio.denominator);
 function metricText(value: unknown, index: number) {
   if (value === null) return '—';
@@ -108,7 +118,7 @@ export function Statistics({ api, work, run }: OperationProps) {
       <label className="check"><input name="archives" type="checkbox" /> Uwzględnij archiwalnych w rankingu</label>
     </Form></Tile>
     {panel === 'Przegląd' && <Tile title="Wyniki grupy"><dl>{Object.entries(projection.group).map(([key, value]) =>
-      <div key={key}><dt>{key}</dt><dd>{Array.isArray(value) ? value.map(row => row.month + ': ' + row.games).join(' · ') || '—' :
+      <div key={key}><dt>{groupNames[key] ?? 'Wskaźnik'}</dt><dd>{Array.isArray(value) ? value.map(row => row.month + ': ' + row.games).join(' · ') || '—' :
         metricText(value, key === 'GKPI-07' ? 11 : 0)}</dd></div>)}</dl></Tile>}
     {panel === 'Rankingi' && <Tile title="Ranking"><table><thead><tr><th>Miejsce</th><th>Gracz</th><th>Wartość</th></tr></thead>
       <tbody>{projection.ranking.map(row => <tr key={row.playerId}><td>{row.place}</td><td>{row.displayName}</td>
@@ -149,7 +159,7 @@ export function ChipSettings({ work, run, exec, disabled }: OperationProps) {
   const set = work.set;
   if (!set || (work.game && work.game.status !== 'COMPLETED')) return null;
   return <Tile title="Definicje żetonów">
-    <Form label="Zapisz nową wersję kolorów" run={run} disabled={disabled || Boolean(work.intent)} action={data => {
+    <Form label="Zapisz nową wersję kolorów" run={run} disabled={disabled || Boolean(work.intent) || work.draft?.state === 'CORRECTION'} action={data => {
       const now = new Date().toISOString();
       const colors = [...set.colors.map(color => {
         const status = data.get(color.colorId + 'status');
@@ -165,8 +175,9 @@ export function ChipSettings({ work, run, exec, disabled }: OperationProps) {
         <Field name={color.colorId + 'name'} label="Nazwa koloru" initial={color.displayName} />
         <Field name={color.colorId + 'value'} label="Nominał (zł)" initial={color.denominationCents / 100} mode="decimal" />
         <Field name={color.colorId + 'hex'} label="Wygląd" type="color" initial={color.displayColor} />
-        <label>Stan<select name={color.colorId + 'status'} defaultValue={color.status}><option value="ACTIVE">Aktywny</option>
-          <option value="DISABLED">Wyłączony</option><option value="ARCHIVED">Archiwalny</option></select></label>
+        <label>Stan<select name={color.colorId + 'status'} defaultValue={color.status}>{color.status !== 'ARCHIVED' && <>
+          <option value="ACTIVE">Aktywny</option><option value="DISABLED">Wyłączony</option></>}
+          <option value="ARCHIVED">Archiwalny</option></select></label>
       </div>)}
       {Array.from({ length: extra }, (_, i) => <div key={i} className="field-grid">
         <Field name={'newName' + i} label="Nowy kolor" /><Field name={'newValue' + i} label="Nominał nowego koloru (zł)" mode="decimal" />

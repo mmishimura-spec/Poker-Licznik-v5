@@ -4,6 +4,7 @@ import { projectChips } from '../finance/chips';
 import { exact, persisted, unique } from '../finance/exact';
 import { opening, validateLedger } from '../finance/ledger';
 import { revisions, rootToken } from '../storage/internal/guards';
+import { baseline } from '../storage/internal/schema';
 import type { Binding, Root, Stores } from '../storage/internal/schema';
 import { scopeFor } from '../storage/internal/state';
 import { advanceTransition, inspect } from '../storage/internal/transition';
@@ -40,7 +41,7 @@ export async function openingBalance(db: Stores, input: unknown, build: Build) {
   const local = state.local;
   verify(local && (state.stage === 'UNASSIGNED' || state.binding?.kind === 'INITIALIZE' ||
     (state.stage === 'FINAL' && local.lastCompletedTransitionId)), 'Opening only on an empty installation or its exact continuation');
-  verify(build.environment === db.environment && build.minSchemaVersion === 2 && build.maxSchemaVersion === 2, 'Wrong build profile');
+  verify(build.environment === db.environment && build.minSchemaVersion === baseline && build.maxSchemaVersion === baseline, 'Wrong build profile');
   const now = state.binding?.createdAt ?? new Date().toISOString();
   const to = { ...local.context, authorityStatus: 'ACTIVE' as const, authorityEpoch: 1, databaseId: uuid(), dataGenerationId: uuid(), recoveryAuthorityBinding: null };
   const binding: Binding = state.binding ?? {
@@ -162,7 +163,7 @@ async function prepareOpening(command: ReturnType<typeof commandSchemas.OPENING_
   const set: TableRecord<'chipSets'> = setup?.chipSet ?? { id: command.chipSet.versionId, chipSetId: command.chipSet.chipSetId,
     colors: command.chipSet.colors, configurationHash: await hashDomain('CHIP_SET', command.chipSet),
     version: 1, previousVersionId: null, createdAt: now, changeReason: 'INITIALIZATION' };
-  const root = recordSchemas.metadata.parse({ ...binding.to, id: 'ROOT', schemaVersion: 2, activeBuild: build, appVersion: build.version,
+  const root = recordSchemas.metadata.parse({ ...binding.to, id: 'ROOT', schemaVersion: baseline, activeBuild: build, appVersion: build.version,
     createdAt: now, activatedAt: now, initializationMarker: 'INITIALIZED', businessRevision: 1, recoveryRevision: 1, technicalRevision: 1,
     lastBusinessCommitAt: now, lastTechnicalCommitAt: now, activeDraftId: null, activeGameId: null, activeOperationIntentId: null,
     safetyGates: { cashCheckRequired: false, chipInventoryRequired: false, locks: [] },

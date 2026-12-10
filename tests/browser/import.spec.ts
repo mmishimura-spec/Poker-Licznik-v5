@@ -139,7 +139,7 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
     await dev.setup();
     const roster = await dev.start();
     await dev.doCommand({ type: 'COUNTING_START', sessionId: dev.ids.session });
-    await dev.inventory(dev.ids.session, 200, 100);
+    // AS07 T6: the source settles on the normal path, so the current backup carries SESSION_SETTLED.inventoryId=null.
     await dev.doCommand({ type: 'GAME_SETTLEMENT', sessionId: dev.ids.session, counts: roster.map(({ id, playerId }) =>
       ({ participantId: id, counts: [{ colorId: dev.ids.red, quantity: playerId === dev.ids.alice ? 150 : 50 },
         { colorId: dev.ids.blue, quantity: playerId === dev.ids.alice ? 75 : 25 }] })) });
@@ -154,19 +154,24 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
     await api.backup.export(await window.dev05.request(draft.backupId, 'EXTERNAL'), target);
     await api.backup.verify(await window.dev05.request(draft.backupId, 'EXTERNAL'), target);
     const exported = JSON.parse(await (await target.getFile()).text());
-    // The pre-V2 wire projection never included lease/fence. Preserve every historical row and receipt byte.
-    const legacy = JSON.parse(exported.payload);
-    legacy.schemaVersion = 1;
-    legacy.data.metadata[0].schemaVersion = 1;
-    legacy.data.metadata[0].activeBuild.minSchemaVersion = 1;
-    legacy.data.metadata[0].activeBuild.maxSchemaVersion = 1;
-    exported.payload = JSON.stringify(legacy);
-    exported.checksum = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(exported.payload))),
-      byte => byte.toString(16).padStart(2, '0')).join('');
+    const settledNull = JSON.parse(exported.payload).data.auditEvents
+      .filter((row: { payload: { action: string } }) => row.payload.action === 'SESSION_SETTLED')
+      .map((row: { payload: { inventoryId: unknown } }) => row.payload.inventoryId);
+    // GAP-AS07-01 D: older schema copies (same bytes, correctly re-hashed) are refused, never migrated.
+    const legacyTexts = await Promise.all([1, 2].map(async version => {
+      const legacy = JSON.parse(exported.payload);
+      legacy.schemaVersion = version;
+      legacy.data.metadata[0].schemaVersion = version;
+      legacy.data.metadata[0].activeBuild.minSchemaVersion = version;
+      legacy.data.metadata[0].activeBuild.maxSchemaVersion = version;
+      const payload = JSON.stringify(legacy);
+      return JSON.stringify({ ...exported, payload, checksum: Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+        new TextEncoder().encode(payload))), byte => byte.toString(16).padStart(2, '0')).join('') });
+    }));
     const externalText = JSON.stringify(exported);
     const sourceImage = await dev.image();
     api.close();
-    return { externalText, sourceImage, stats };
+    return { externalText, legacyTexts, settledNull, sourceImage, stats };
   });
   const sequence = ['ROOT_PREPARED', 'LOCAL_PREPARED', 'MAIN_COMMITTED', 'LOCAL_COMMITTED', 'FINAL', 'FINAL'];
   for (const mode of ['STANDARD', 'EMERGENCY'] as const) {
@@ -175,17 +180,23 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
       const target = await context.newPage();
       await target.goto(route);
       await target.waitForFunction(() => Boolean(window.dev05));
-      const result = await target.evaluate(async ({ mode, externalText }) => {
+      const result = await target.evaluate(async ({ mode, externalText, legacyTexts }) => {
         const dev = window.dev04;
         const api = await window.dev05.open();
+        const refused = [];
+        for (const text of legacyTexts) {
+          refused.push(await window.dev05.readBackup(new File([text], 'old.json'), 'TEST', 'EXTERNAL')
+            .then(() => 'READ', (error: { code?: string }) => error.code ?? 'ERROR'));
+        }
+        const untouched = await api.inspect();
         const installationId = dev.randomId();
         await api.reserveInstallation(installationId);
         const file = new File([externalText], 'input.json');
         const type = 'EXTERNAL';
         const copy = await window.dev05.readBackup(file, 'TEST', type);
-        if (copy.snapshot.schemaVersion !== 1) throw new Error('Expected source snapshot V1');
+        if (copy.snapshot.schemaVersion !== 3) throw new Error('Expected current snapshot schema 3');
         const build = { ...copy.snapshot.data.metadata[0]!.activeBuild, buildId: '5'.repeat(64),
-          minSchemaVersion: 2, maxSchemaVersion: 2 };
+          minSchemaVersion: 3, maxSchemaVersion: 3 };
         const payload = { backupId: copy.snapshot.backupId, checksum: copy.checksum, reason: 'Próba rzeczywista',
           ...(mode === 'STANDARD' ? { type: 'RESTORE', mode } :
             { type: 'EMERGENCY_TAKEOVER', sourceUnavailableConfirmed: true, noOtherActiveTargetConfirmed: true }) };
@@ -226,10 +237,13 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
         const stats = (await api.statistics()).projection;
         const reports = await window.dev05.reports();
         api.close();
-        return { deny, image, stages, imported, activation, beforeActivation, stats, reports };
-      }, { mode, externalText: source.externalText });
+        return { deny, image, stages, imported, activation, beforeActivation, stats, reports, refused, untouched };
+      }, { mode, externalText: source.externalText, legacyTexts: source.legacyTexts });
+      expect(source.settledNull).toEqual([null]);
+      expect(result.refused).toEqual(['UNKNOWN_CONTRACT_VERSION', 'UNKNOWN_CONTRACT_VERSION']);
+      expect(result.untouched).toMatchObject({ root: undefined });
       expect(result.stages).toEqual(sequence.slice(1));
-      expect(result.imported.metadata).toMatchObject([{ schemaVersion: 2, authorityStatus: 'RECOVERY_PENDING' }]);
+      expect(result.imported.metadata).toMatchObject([{ schemaVersion: 3, authorityStatus: 'RECOVERY_PENDING' }]);
       expect(result.image.metadata).toMatchObject([{ authorityStatus: mode === 'STANDARD' ? 'ACTIVE' : 'RECOVERY_PENDING' }]);
       expect(result.image.ledgerEntries).toEqual(source.sourceImage.ledgerEntries);
       expect(result.stats.dataGenerationId).not.toEqual(source.stats.dataGenerationId);
