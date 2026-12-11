@@ -141,13 +141,12 @@ export function SetupCashbox({ api, setup, run, disabled, environment }: SetupPr
       })}
       <button type="button" disabled={total >= 12} onClick={() => setExtra(extra + 1)}>Dodaj kolor</button>
       {total > 0 && <Summary rows={summary} />}
-      <label className="check"><input type="checkbox" required /> Potwierdzam, że wpisane ilości odpowiadają rzeczywistej zawartości kasetki.</label>
     </Form>
   </Tile>;
 }
 
 // Post-opening: the draft (or the operator's correction) becomes the existing confirmed stock operation, never applied silently.
-export function InitialStock({ work, run, exec, disabled }: OperationProps) {
+export function InitialStock({ work, run, exec, api, disabled }: OperationProps) {
   const set = work.set;
   const environment = work.root.environment;
   const draft = readDraft(environment, set);
@@ -156,13 +155,23 @@ export function InitialStock({ work, run, exec, disabled }: OperationProps) {
   if (!set || initialised || work.game) return null;
   const open = work.inventories.some(row => row.status === 'PENDING' || row.status === 'MISMATCH');
   return <Tile title="Zapas początkowy" className="warning">
-    <p>Zapisz rzeczywistą liczbę żetonów w kasetce. Gra nie może się rozpocząć przed tym zapisem.
+    <p>Sprawdź liczbę żetonów w kasetce i zapisz ją jednym potwierdzeniem. Gra nie może się rozpocząć przed tym zapisem.
       {draft ? ' Ilości przeniesiono z konfiguracji; sprawdź je przed potwierdzeniem.' : ''}</p>
-    <Form label="Przygotuj zapis zapasu początkowego" run={run} disabled={disabled || Boolean(work.intent) || open} action={async d => {
+    <Form label="Zapisz zapas początkowy" run={run} disabled={disabled || Boolean(work.intent) || open} action={async d => {
       const counts = work.colors.map(color => ({ colorId: color.colorId, quantity: quantity(d.get('init' + color.colorId), color.displayName) }));
-      if (counts.some(row => row.quantity > 0)) return exec({ type: 'CHIP_STOCK_CHANGE', versionId: set.id, action: 'STOCK_ADD',
-        reason: 'Zapas początkowy', counts: counts.filter(row => row.quantity > 0)
-          .map(row => ({ ...row, source: 'EXTERNAL', destination: 'AVAILABLE' })) });
+      if (counts.some(row => row.quantity > 0)) {
+        // UX-17/19: the stock already exists physically, so the one conscious confirmation above covers it. The durable
+        // stages stay separate (PREPARED, PHYSICAL_CONFIRMED, COMMITTED) and are run in this one action; any change in
+        // between is refused by CAS and the intent stays in Uzgodnienia, never re-applied automatically.
+        await exec({ type: 'CHIP_STOCK_CHANGE', versionId: set.id, action: 'STOCK_ADD', reason: 'Zapas początkowy',
+          counts: counts.filter(row => row.quantity > 0).map(row => ({ ...row, source: 'EXTERNAL', destination: 'AVAILABLE' })) });
+        const prepared = (await api.workspace())?.intent;
+        if (!prepared || prepared.operationType !== 'CHIP_STOCK_CHANGE' || prepared.status !== 'PREPARED')
+          throw new Error('Plan zapasu nie jest już aktualny. Dokończ go w Uzgodnieniach.');
+        await exec({ type: 'INTENT_CONFIRM', intentId: prepared.id,
+          observation: { kind: 'PLAN_CONFIRMED', planHash: prepared.planHash, observationId: id(), confirmedByOperator: true } });
+        return exec({ type: 'INTENT_COMMIT', intentId: prepared.id });
+      }
       // An empty cashbox is confirmed by a real count of zeros, not by a fictitious movement.
       const inventoryId = id();
       await exec({ type: 'CHIP_CONTROL_START', versionId: set.id, inventoryId, sessionId: null, trigger: 'MANUAL' });
@@ -205,6 +214,6 @@ export function setupSteps(input: { players: number; definitions: boolean; quant
     { label: 'Zdefiniuj żetony i wpisz ich ilości', done: input.definitions && (input.quantities || input.opened), where: 'Kasetka' },
     { label: 'Zatwierdź bilans otwarcia', done: input.opened, where: 'Kasa' },
     { label: 'Zapisz zapas początkowy', done: input.stock, where: 'Kasetka' },
-    { label: 'Wykonaj kontrolę gotówki i przygotuj grę', done: input.ready, where: 'Rozgrywka' },
+    { label: 'Wybierz graczy, wpisz wpłaty i rozdaj żetony', done: input.ready, where: 'Rozgrywka' },
   ];
 }

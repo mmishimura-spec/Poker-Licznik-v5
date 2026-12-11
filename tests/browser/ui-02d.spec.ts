@@ -59,7 +59,6 @@ test('UI-02D: 8 players and 500 chips with ZERO opening; initial stock once, res
     await page.getByLabel('Nominał (zł) ' + (i + 1)).fill(value!);
     await page.getByLabel('Ilość w kasetce ' + (i + 1)).fill(qty!);
   }
-  await page.getByLabel('Potwierdzam, że wpisane ilości odpowiadają rzeczywistej zawartości kasetki.').check();
   await page.getByLabel('Ilość w kasetce 3').fill('0');
   await page.getByRole('button', { name: 'Zapisz definicje i ilości' }).click();
   await saved(page);
@@ -81,24 +80,31 @@ test('UI-02D: 8 players and 500 chips with ZERO opening; initial stock once, res
   await saved(page);
   await goTo(page, 'Rozgrywka');
   await expect(page.getByRole('note').first()).toContainText('Zapisz zapas początkowy (Kasetka)');
-  await expect(page.getByRole('button', { name: 'Przygotuj grę' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Rozdziel żetony' })).toBeDisabled();
   const opened = await dump(page);
 
-  // One confirmed operation from the draft, no stock type to choose; a restart while PREPARED offers no second addition.
+  // UX-17/19: one conscious confirmation of the existing contents, no stock type to choose and no plan sheet. An interruption
+  // after the durable plan (injected before the confirmation) leaves PREPARED; a restart offers no second addition.
   await goTo(page, 'Kasetka');
   await expect(page.getByLabel('Czerwony · 0,05 zł')).toHaveValue('300');
   await expect(page.getByLabel('Rodzaj zmiany')).toHaveCount(0);
+  await page.evaluate(() => {
+    const add = IDBObjectStore.prototype.add;
+    IDBObjectStore.prototype.add = function (value, key) {
+      if (this.name === 'auditEvents' && value?.payload?.action === 'INTENT_PHYSICAL_CONFIRMED') throw new DOMException('Przerwanie', 'AbortError');
+      return add.call(this, value, key);
+    };
+  });
   await page.getByLabel('Potwierdzam, że to rzeczywista zawartość kasetki.').check();
-  await page.getByRole('button', { name: 'Przygotuj zapis zapasu początkowego' }).click();
-  await expect(page.getByRole('heading', { name: 'Wykonaj czynność fizyczną' })).toBeVisible();
+  await page.getByRole('button', { name: 'Zapisz zapas początkowy' }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
   await page.reload();
   await goTo(page, 'Kasetka');
   await expect(page.getByRole('heading', { name: 'Operacja oczekuje na rozliczenie' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Przygotuj zapis zapasu początkowego' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Zapisz zapas początkowy' })).toBeDisabled();
   await goTo(page, 'Uzgodnienia');
   await page.getByLabel('Ustaliłem, że zapisany plan wykonano w całości.').check();
   await page.getByRole('button', { name: 'Zapisz ustalone pełne wykonanie' }).click();
-  await page.getByRole('button', { name: 'Zatwierdź zapis w księdze' }).click();
   await expect(page.getByRole('heading', { name: 'Wszystko w porządku' })).toBeVisible();
   await page.reload();
   await goTo(page, 'Kasetka');
@@ -157,7 +163,6 @@ test('UI-02D: live summary of new and edited rows; refused draft storage is repo
       original.call(this, key, value);
     };
   });
-  await page.getByLabel('Potwierdzam, że wpisane ilości odpowiadają rzeczywistej zawartości kasetki.').check();
   await page.getByRole('button', { name: 'Zapisz definicje i ilości' }).click();
   await expect(page.getByRole('alert')).toContainText('Zapisano definicje żetonów, ale nie zapisano ilości');
   await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toHaveCount(0);
@@ -174,7 +179,6 @@ test('UI-02D: live summary of new and edited rows; refused draft storage is repo
   await goTo(page, 'Kasetka');
   await page.getByLabel('Ilość w kasetce 1').fill('100');
   await page.getByLabel('Ilość w kasetce 2').fill('50');
-  await page.getByLabel('Potwierdzam, że wpisane ilości odpowiadają rzeczywistej zawartości kasetki.').check();
   await page.getByRole('button', { name: 'Zapisz definicje i ilości' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toBeVisible();
   await page.reload();

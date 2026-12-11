@@ -101,11 +101,12 @@ test('B04 commits a redemption and a zero exit once across failed backup attempt
     payload.action === 'BACKUP_VERIFIED' && payload.backupId === newest.backupId)).toHaveLength(1);
 });
 
-test('B04 settlement backup waits for controls and keeps the external obligation until actual readback', async ({ page }) => {
+// UX-23 R2: no cash count follows a settlement, so its automatic backup runs at once.
+test('B04 settlement backup runs after the settlement and keeps the external obligation until actual readback', async ({ page }) => {
   await page.goto('/tests/browser/harness.html');
   await page.waitForFunction(() => Boolean(window.dev05));
   const result = await page.evaluate(async () => {
-    const dev = window.dev04, { ids } = dev;
+    const dev = window.dev04;
     await dev.setup();
     const api = await window.dev05.open();
     const obligations = async (external?: File) => api.backup.obligations(await dev.currentToken(),
@@ -121,10 +122,8 @@ test('B04 settlement backup waits for controls and keeps the external obligation
     const oldFile = await exportCopy(old.backupId, 'older.json');
     await api.backup.verify(await window.dev05.request(old.backupId, 'EXTERNAL'), oldFile);
     await dev.settled();
-    const deferred = await api.backup.flushAuto();
-    const pending = await obligations(await oldFile.getFile());
-    await dev.cashControl('AFTER_GAME', 2300, ids.session);
     const completed = await api.backup.flushAuto();
+    const pending = await obligations(await oldFile.getFile());
     const next = await window.dev05.request(undefined, 'EXTERNAL');
     await api.backup.generate(next);
     const exported = await exportCopy(next.backupId, 'settled.json');
@@ -143,9 +142,8 @@ test('B04 settlement backup waits for controls and keeps the external obligation
       storage.getFileHandle(name).then(() => name, () => null)));
     const image = await dev.image();
     reopened.close();
-    return { deferred, pending, completed, onlyExported, afterRestart, verified, missing, retainedExternal, image };
+    return { pending, completed, onlyExported, afterRestart, verified, missing, retainedExternal, image };
   });
-  expect(result.deferred).toEqual([]);
   expect(result.completed.length).toBeGreaterThanOrEqual(2);
   expect(result.pending.pendingSettlementIds).toHaveLength(1);
   expect(result.onlyExported.pendingSettlementIds).toEqual(result.pending.pendingSettlementIds);
@@ -224,17 +222,12 @@ test('B05 retries real cleanup and preserves historical VERIFIED, the protected 
     const state = await dev.image();
     const newSession = dev.randomId();
     await dev.settled(dev.randomId(), newSession, 2300);
-    const deferred = await reopened.backup.flushAuto();
+    // UX-23 R2: no cash count follows the settlement; the protected copy is replaced by the next flush only.
     const protectedBeforeReplacement = (await available())[1];
-    const financial = await dev.image();
-    const cashAccount = (financial.accounts as { id: string; type: string }[]).find(({ type }) => type === 'CASH')!;
-    const cash = (financial.ledgerEntries as { accountId: string; signedAmountCents: number }[]).filter(({ accountId }) =>
-      accountId === cashAccount.id).reduce((total, entry) => total + entry.signedAmountCents, 0);
-    await dev.cashControl('AFTER_GAME', cash, newSession);
     const replacement = await reopened.backup.flushAuto();
     const protectedAfterReplacement = (await available())[1];
     reopened.close();
-    return { waited, queuedResult, idsKept, before, interrupted, afterFailure, removed, replay, after, state, deferred,
+    return { waited, queuedResult, idsKept, before, interrupted, afterFailure, removed, replay, after, state,
       protectedBeforeReplacement, replacement, protectedAfterReplacement };
   });
   expect(result.waited).toBe(true);
@@ -246,7 +239,6 @@ test('B05 retries real cleanup and preserves historical VERIFIED, the protected 
   expect(result.after).toEqual([null, result.idsKept[1], null, ...result.idsKept.slice(3)]);
   expect(result.replay).toEqual([]);
   expect(result.state).toEqual(result.before);
-  expect(result.deferred).toEqual([]);
   expect(result.protectedBeforeReplacement).toBe(result.idsKept[1]);
   expect(result.replacement).toHaveLength(2);
   expect(result.protectedAfterReplacement).toBeNull();

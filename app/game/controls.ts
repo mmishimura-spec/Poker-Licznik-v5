@@ -66,6 +66,12 @@ export function freshCash(context: GameContext, session: Uuid | null, trigger?: 
   return result;
 }
 
+// UX-23 R2: a started cash control is never skipped, even a voluntary one; routine counts are not required otherwise.
+export function hasOpenCashControl(context: GameContext) {
+  return context.data.cashReconciliations.some((row) => row.dataGenerationId === context.root.dataGenerationId &&
+    (row.status === 'MISMATCH' || row.status === 'PENDING'));
+}
+
 export function hasOpenInventory(rows: readonly Inventory[], generation: Inventory['dataGenerationId']) {
   return rows.some(row => row.dataGenerationId === generation && (row.status === 'PENDING' || row.status === 'MISMATCH'));
 }

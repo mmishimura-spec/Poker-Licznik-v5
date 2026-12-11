@@ -179,11 +179,14 @@ async function commitFull() {
   await doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: planConfirmation(intent.planHash) });
   return doCommand({ type: 'INTENT_COMMIT', intentId: intent.id });
 }
-async function start(gameId = ids.game, sessionId = ids.session, cash = 2100, threePlayers = false) {
+async function start(gameId = ids.game, sessionId = ids.session, cash = 2100, threePlayers = false, deal = false) {
   const matrix = await preparation(gameId, sessionId, cash, threePlayers);
   await doCommand({ type: 'ALLOCATION_ACCEPT', sessionId, allocation: matrix });
   const roster = await (await opened()).main.getStore('gameParticipants').where('gameId').equals(gameId).toArray();
-  for (const { id: participantId, playerId } of roster.sort((a, b) => a.position - b.position)) {
+  if (deal) {
+    await doCommand({ type: 'START_DEAL', sessionId, allocation: matrix });
+    await commitFull();
+  } else for (const { id: participantId, playerId } of roster.sort((a, b) => a.position - b.position)) {
     await doCommand({ type: 'BUY_IN', participantId, sessionId, allocation: matrix,
       cashOfferedCents: playerId === ids.alice ? 200 : 0, targetCents: 1000 });
     await commitFull();

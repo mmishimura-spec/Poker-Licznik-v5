@@ -135,7 +135,7 @@ function full(intent: Intent, refs: readonly Selected[]) {
 
 function canCompensate(intent: Intent, observation: Observation) {
   if (intent.operationType === 'CASH_WITHDRAWAL') return true;
-  return !observation.cashMovements?.length && ['BUY_IN', 'REBUY', 'GAME_SETTLEMENT', 'GAME_CANCELLATION',
+  return !observation.cashMovements?.length && ['BUY_IN', 'START_DEAL', 'REBUY', 'GAME_SETTLEMENT', 'GAME_CANCELLATION',
     'SESSION_PLAYER_REMOVE', 'CHIP_EXCHANGE', 'CHIP_STOCK_CHANGE', 'CHIP_REDEMPTION'].includes(intent.operationType);
 }
 
@@ -281,6 +281,31 @@ function partial(context: GameContext, intent: Intent, refs: readonly Selected[]
     return { transactions: [transaction(context, 'CASH_WITHDRAWAL',
       withdraw(context.account('CASH', null), context.account('PLAYER_RESERVE', payload.playerId), amount),
       { sessionId: null, playerId: payload.playerId, cashEffectType: 'CASH_OUT' })], movements: [] };
+  }
+  if (payload.kind === 'START_DEAL') {
+    // Partial starting deal: each player is funded only by his own confirmed planned facts; no unplanned refunds.
+    verify(returned === 0, 'A starting deal has no unplanned refunds');
+    const transactions: ReturnType<typeof transaction>[] = [], movements: typeof payload.planData.movements = [];
+    for (const player of payload.startExecutionPlan.players) {
+      const moves = payload.planData.movements.filter((row) => row.playerId === player.playerId).flatMap((row) => {
+        const quantity = persisted(observed.chips.get(row.movementPlanId!) ?? 0n);
+        if (!quantity) return [];
+        const movementId = uuid();
+        return [{ ...row, quantity, movementId, movementKey: movementId }];
+      });
+      const received = persisted(intent.plan.cashMovements.filter((row) => row.playerId === player.playerId)
+        .reduce((sum, row) => sum + (observed.cash.get(row.movementPlanId) ?? 0n), 0n));
+      if (!moves.length && !received) continue;
+      const issued = persisted(moves.reduce((sum, row) => sum + exact(row.quantity) * exact(row.denominationCents), 0n), 1);
+      const { issue } = fund(context.account('CASH', null), context.account('PLAYER_RESERVE', player.playerId),
+        context.account('GAME_POOL', payload.sessionId), { type: 'OPENING', availableReserve: player.reserveBeforeCents,
+          received, issued, returned: 0, limit: player.targetCents });
+      const tx = transaction(context, received ? 'BUY_IN' : 'CARRY_IN', issue,
+        { sessionId: payload.sessionId, playerId: player.playerId, cashEffectType: received ? 'CASH_IN' : 'NONE' });
+      transactions.push(tx);
+      movements.push(...moves.map((row) => ({ ...row, transactionId: tx.transactionId })));
+    }
+    return { transactions, movements };
   }
   verify(payload.kind === 'BUY_IN' || payload.kind === 'REBUY', 'Only a complete verified effect can close this operation');
   const moves = payload.planData.movements.flatMap((row) => {

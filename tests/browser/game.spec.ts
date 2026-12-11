@@ -19,12 +19,17 @@ test.afterEach(async ({ page }, testInfo) => {
 });
 const date = '2026-12-04';
 
-test('G01 initializes atomically, enforces before-game control and rejects stale allocation', async ({ page }) => {
+// UX-23 R2: no routine count before a game, but a started (even voluntary) cash control is never skipped.
+test('G01 initializes atomically, never skips a started cash control and rejects stale allocation', async ({ page }) => {
   const result = await page.evaluate(async (gameDate) => {
     const dev = window.dev04, { ids } = dev;
     const stages = await dev.setup();
     const before = await dev.image();
+    const controlId = dev.randomId();
+    await dev.doCommand({ type: 'CASH_CONTROL_START', controlId, sessionId: null, trigger: 'MANUAL' });
     const missing = await dev.execute(await dev.prepare({ type: 'SESSION_CREATE', gameDate, gameId: ids.game, sessionId: ids.session }));
+    await dev.doCommand({ type: 'CASH_COUNT_RECORD', controlId, observationId: crypto.randomUUID(),
+      count: { kind: 'TOTAL', totalCents: 2100 }, reason: null });
     const allocation = await dev.preparation();
     const bad = await dev.execute(await dev.prepare({ type: 'ALLOCATION_ACCEPT', sessionId: ids.session,
       allocation: { ...allocation, inputHash: '0'.repeat(64) } }));
@@ -36,7 +41,7 @@ test('G01 initializes atomically, enforces before-game control and rejects stale
   expect(result.before.ledgerTransactions).toHaveLength(2);
   expect(result.before.ledgerEntries!.map((row: unknown) => (row as { signedAmountCents: number }).signedAmountCents).sort((a: number, b: number) => a - b))
     .toEqual([-1300, -800, 800, 1300]);
-  expect(result.missing).toEqual({ error: 'CASH_MISMATCH' });
+  expect(result.missing).toEqual({ error: 'VALIDATION_FAILED' });
   expect(result.bad).toEqual({ error: 'SOLVER_STALE_RESULT' });
   expect(result.accepted).toMatchObject({ status: 'COMMITTED' });
   expect(result.unfunded).toEqual({ error: 'VALIDATION_FAILED' });
@@ -84,6 +89,83 @@ test('G02 executes start and repeat cash/reserve rebuys through the terminal wri
     expect.objectContaining({ cashReceivedCents: 103, cashAddedToReserveCents: 3, allocatedCents: 100 }),
     expect.objectContaining({ cashReceivedCents: 0, reserveUsedCents: 50, allocatedCents: 50 }),
   ]));
+});
+
+// SIMPLIFY-UX UX-29: one durable plan for the whole starting deal; FULL books every player atomically with one OPENING
+// funding per player; a partial deal is resolved per planned movement and the missing player continues by BUY_IN.
+test('UX-29 START_DEAL: atomic full deal with one OPENING funding per player and idempotent replay', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    await dev.setup();
+    const matrix = await dev.preparation();
+    await dev.doCommand({ type: 'ALLOCATION_ACCEPT', sessionId: ids.session, allocation: matrix });
+    await dev.doCommand({ type: 'START_DEAL', sessionId: ids.session, allocation: matrix });
+    const intent = await dev.active();
+    await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: dev.planConfirmation(intent.planHash) });
+    const commit = await dev.prepare({ type: 'INTENT_COMMIT', intentId: intent.id });
+    await dev.execute(commit);
+    await dev.doCommand({ type: 'SESSION_START', sessionId: ids.session });
+    const full = await dev.image();
+    const deal = (full.operationIntents as { operationType: string; status: string; terminalFundingEvents: unknown[]; id: string }[])
+      .filter(row => row.operationType === 'START_DEAL');
+    const replay = await dev.execute(commit);
+    return { full, deal, replay };
+  });
+  type Row = Record<string, unknown>;
+  const ids = await page.evaluate(() => window.dev04.ids);
+  expect(result.deal).toHaveLength(1);
+  expect(result.deal[0]).toMatchObject({ status: 'COMMITTED' });
+  expect(result.deal[0]!.terminalFundingEvents).toEqual(expect.arrayContaining([
+    expect.objectContaining({ playerId: ids.alice, type: 'OPENING', cashReceivedCents: 200, reserveUsedCents: 800, allocatedCents: 1000 }),
+    expect.objectContaining({ playerId: ids.bob, type: 'OPENING', cashReceivedCents: 0, reserveUsedCents: 1000, allocatedCents: 1000 })]));
+  expect((result.full.games as Row[]).find(row => row.sessionId === ids.session)).toMatchObject({ status: 'IN_PROGRESS' });
+  expect(result.replay).toMatchObject({ status: 'ALREADY_COMMITTED' });
+});
+
+test('UX-29 START_DEAL: partial deal resolved per player, the missing player continues by BUY_IN once', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const dev = window.dev04, { ids } = dev;
+    await dev.setup();
+    const matrix = await dev.preparation();
+    await dev.doCommand({ type: 'ALLOCATION_ACCEPT', sessionId: ids.session, allocation: matrix });
+    await dev.doCommand({ type: 'START_DEAL', sessionId: ids.session, allocation: matrix });
+    const again = await dev.execute(await dev.prepare({ type: 'START_DEAL', sessionId: ids.session, allocation: matrix }));
+    const intent = await dev.active();
+    // Only Alicja received her chips and cash; Robert's part of the deal did not happen.
+    const supplied = dev.observation(intent.plan, 'FULL');
+    const observation = { ...supplied, effect: 'PARTIAL',
+      cashMovements: supplied.cashMovements!.filter(row => row.playerId === ids.alice),
+      chipMovements: supplied.chipMovements!.filter(row => row.playerId === ids.alice) };
+    observation.cashInCents = observation.cashMovements.reduce((sum, row) => sum + row.amountCents, 0);
+    await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation });
+    await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'COMMIT_PARTIAL',
+      selectedObservations: [{ scope: { kind: 'ORIGINAL', intentId: intent.id }, observationId: observation.observationId }],
+      reason: 'Robert nie otrzymał żetonów' });
+    const partial = await dev.image();
+    // Cash changed hands in an exceptional resolution: the recovery requires a real cash count (UX-23 R2).
+    await dev.cashControl('MANUAL', 2300);
+    const early = await dev.execute(await dev.prepare({ type: 'SESSION_START', sessionId: ids.session }));
+    const roster = (partial.gameParticipants as { id: string; playerId: string }[]);
+    const bob = roster.find(row => row.playerId === ids.bob)!;
+    await dev.doCommand({ type: 'BUY_IN', participantId: bob.id, sessionId: ids.session, allocation: matrix,
+      cashOfferedCents: 0, targetCents: 1000 });
+    await dev.commitFull();
+    await dev.doCommand({ type: 'SESSION_START', sessionId: ids.session });
+    return { again, partial, early, after: await dev.image() };
+  });
+  type Row = Record<string, unknown>;
+  const ids = await page.evaluate(() => window.dev04.ids);
+  expect(result.again).toMatchObject({ error: expect.any(String) });
+  expect(result.early).toEqual({ error: 'VALIDATION_FAILED' });
+  const dealPartial = (result.partial.operationIntents as Row[]).find(row => row.operationType === 'START_DEAL') as
+    { status: string; terminalFundingEvents: Row[] };
+  expect(dealPartial.status).toBe('RESOLVED_PARTIAL');
+  expect(dealPartial.terminalFundingEvents.map(row => row.playerId)).toEqual([ids.alice]);
+  const deals = (result.after.chipMovements as Row[]).filter(row => row.type === 'INITIAL_DEAL');
+  const byPlayer = (playerId: string) => deals.filter(row => row.playerId === playerId).reduce((sum, row) =>
+    sum + (row.quantity as number) * (row.denominationCents as number), 0);
+  expect([byPlayer(ids.alice), byPlayer(ids.bob)]).toEqual([1000, 1000]);
+  expect((result.after.games as Row[]).find(row => row.sessionId === ids.session)).toMatchObject({ status: 'IN_PROGRESS' });
 });
 
 test('G03 reconciles a replenished shortage without journal entries and blocks CR04', async ({ page }) => {
@@ -284,7 +366,7 @@ test('AS07 T2 compliant settlement without routine inventory keeps per-colour, p
   expect(settled).toHaveLength(1);
   expect(settled[0]!.payload.inventoryId).toBeNull();
   expect(result.after.chipInventories).toEqual(result.before.chipInventories);
-  expect(result.after.metadata).toMatchObject([{ safetyGates: { chipInventoryRequired: false, cashCheckRequired: true } }]);
+  expect(result.after.metadata).toMatchObject([{ safetyGates: { chipInventoryRequired: false, cashCheckRequired: false } }]);
 });
 
 test('G07 return to play invalidates counts and settlement rejects equal-value color substitution', async ({ page }) => {
@@ -465,21 +547,18 @@ test('G10/G11 terminal quota preserves intent and ledger and a retry is exactly 
   expect(await page.evaluate(() => window.dev04.image())).toEqual(result.image);
 });
 
-test('G12 a second game still requires fresh cash control and needs no external backup', async ({ page }) => {
+// UX-23 R2: a settlement moves no cash; the next game starts without a routine physical count.
+test('G12 a second game needs no routine cash control and no external backup', async ({ page }) => {
   const result = await page.evaluate(async (gameDate) => {
     const dev = window.dev04;
     await dev.setup();
     await dev.settled();
+    const gates = (await dev.current()).safetyGates;
     const request = { type: 'SESSION_CREATE', gameId: crypto.randomUUID(), sessionId: crypto.randomUUID(), gameDate };
-    const refusal = await dev.execute(await dev.prepare(request));
-    await dev.cashControl('AFTER_GAME', 2300, dev.ids.session);
-    const stale = await dev.execute(await dev.prepare(request));
-    await dev.cashControl('BEFORE_GAME', 2300);
     const created = await dev.doCommand(request);
-    return { refusal, stale, created, image: await dev.image() };
+    return { gates, created, image: await dev.image() };
   }, date);
-  expect(result.refusal).toEqual({ error: 'AUTHORITY_DENIED' });
-  expect(result.stale).toEqual({ error: 'CASH_MISMATCH' });
+  expect(result.gates).toMatchObject({ cashCheckRequired: false, locks: [] });
   expect(result.created).toMatchObject({ status: 'COMMITTED' });
   expect(result.image.backupHistory).toEqual([]);
   expect(result.image.games).toEqual(expect.arrayContaining([

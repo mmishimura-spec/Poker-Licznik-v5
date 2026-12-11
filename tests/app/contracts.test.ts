@@ -56,7 +56,7 @@ test('published inventories match independently parsed specification tables', ()
   sameKeys(auditActionSchemas, samples.audit);
   sameKeys(auditTypeByAction, samples.audit);
   assert.equal(Object.keys(recordSchemas).length, 18);
-  assert.equal(Object.keys(commandSchemas).length, 53);
+  assert.equal(Object.keys(commandSchemas).length, 54);
   assert.equal(Object.keys(auditActionSchemas).length, 83);
   assert.equal(auditTypes.length, 23);
   assert.deepEqual([...new Set(Object.values(auditTypeByAction))].sort(), [...auditTypes].sort());

@@ -45,18 +45,25 @@ export function validateFunding(ledger: ReturnType<typeof validateLedger>, trans
       ? intentIndex.get(event.provenance.physicalIntentId) : undefined;
     if (event.provenance.kind === 'ORIGINAL') {
       const kind = event.type === 'OPENING' ? 'BUY_IN' : 'REBUY';
+      // SIMPLIFY-UX UX-29: an OPENING event may also come from the whole starting deal; it is then bound to its own
+      // frozen plan player (fundingId, playerId) instead of the intent's single player.
+      const dealt = intent && intent.payload.kind === 'START_DEAL' && event.type === 'OPENING' && intent.operationType === 'START_DEAL' &&
+        intent.playerId === null ? intent.payload.startExecutionPlan.players.find((row) =>
+          row.fundingId === event.fundingId && row.playerId === event.playerId) : undefined;
       financialCheck(intent && !intent.activeSlot && (intent.status === 'COMMITTED' || intent.status === 'RESOLVED_PARTIAL') &&
-        intent.sessionId === session && intent.playerId === event.playerId && event.confirmedAt !== null &&
-        intent.payload.kind === kind && intent.operationType === kind && intent.payload.fundingId === event.fundingId &&
-        intent.payload.playerId === event.playerId && intent.payload.sessionId === session &&
+        intent.sessionId === session && event.confirmedAt !== null && 'sessionId' in intent.payload && intent.payload.sessionId === session &&
+        (dealt || (intent.playerId === event.playerId && intent.payload.kind === kind && intent.operationType === kind &&
+          intent.payload.fundingId === event.fundingId && intent.payload.playerId === event.playerId)) &&
         intent.terminalFundingEvents.some((row) => same(row, event)) &&
         event.transactionIds.every((id) => intent.committedTransactionIds.includes(id)) &&
         event.movementIds.every((id) => intent.committedMovementIds.includes(id)), 'Original funding lacks matching terminal intent');
-      const input = { availableReserve: intent.payload.reserveBeforeCents, received: event.cashReceivedCents,
+      const terms = dealt ?? (intent.payload.kind === 'BUY_IN' || intent.payload.kind === 'REBUY' ? intent.payload : undefined);
+      financialCheck(terms, 'Original funding lacks matching terminal intent');
+      const input = { availableReserve: terms.reserveBeforeCents, received: event.cashReceivedCents,
         issued: event.allocatedCents, returned: event.cashReturnedCents };
-      const calculated = calculateFunding(intent.payload.kind === 'BUY_IN'
-        ? { ...input, type: 'OPENING', limit: intent.payload.targetCents }
-        : { ...input, type: 'REBUY', source: intent.payload.source });
+      const calculated = calculateFunding('targetCents' in terms
+        ? { ...input, type: 'OPENING', limit: terms.targetCents }
+        : { ...input, type: 'REBUY', source: terms.source });
       financialCheck(calculated.reserve === event.reserveUsedCents && calculated.excess === event.cashAddedToReserveCents,
         'Funding differs from the accepted reserve or source');
     } else {

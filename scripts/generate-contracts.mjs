@@ -1,6 +1,7 @@
 import { applySolverContracts } from './solver-contracts.mjs';
 import { applyRestoreContracts } from './restore-contracts.mjs';
 import { extendRedemptionContracts } from './redemption-contracts.mjs';
+import { extendStartDealContracts } from './start-deal-contracts.mjs';
 import { log } from 'node:console';
 import { pid } from 'node:process';
 import { isDeepStrictEqual } from 'node:util';
@@ -50,6 +51,7 @@ if ($schema !== 'https://json-schema.org/draft/2020-12/schema') {
 }
 
 await extendRedemptionContracts(definitions, $schema);
+await extendStartDealContracts(definitions, $schema);
 applyRestoreContracts(definitions);
 applySolverContracts(definitions);
 

@@ -415,10 +415,10 @@ export function Home({ environment }: { environment: Environment }) {
             <strong>{money(work?.pool ? work.balances.get(work.pool.id) ?? 0 : 0)}</strong>
             <small>{work?.game ? 'Gra ' + work.game.gameNumber + ' · ' + work.game.gameDate : 'Brak aktywnej gry'}</small></div>
             <div className="hero-art" aria-hidden="true">♦</div></div>
-            {!context.work.game && !context.work.initialStockConfirmed && <SetupChecklist steps={setupSteps({ players: context.work.players.length,
-              definitions: true, quantities: true, opened: true, stock: false, ready: false })} />}
+            {!context.work.game && !context.work.initialStockConfirmed && <><SetupChecklist steps={setupSteps({ players: context.work.players.length,
+              definitions: true, quantities: true, opened: true, stock: false, ready: false })} /><InitialStock {...context} /></>}
             <GamePanel {...context} /></>}
-          {!recovering && section === 'Kasa' && <div className="cards"><CashControl {...context} /><Reserves work={context.work} />
+          {!recovering && section === 'Kasa' && <div className="cards"><InitialStock {...context} /><CashControl {...context} /><Reserves work={context.work} />
             <Withdrawal {...context} /><Recovery {...context} /></div>}
           {!recovering && section === 'Kasetka' && <div className="cards"><CashboxState work={context.work} /><InitialStock {...context} />
             <ChipControl {...context} />{context.work.initialStockConfirmed && <StockChanges {...context} />}<ChipSettings {...context} />

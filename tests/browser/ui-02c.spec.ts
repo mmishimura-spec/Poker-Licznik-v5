@@ -38,7 +38,7 @@ async function executePlan(page: Page) {
   await page.getByLabel('Potwierdzam pełne wykonanie wskazanego planu.').check();
   await page.getByRole('button', { name: 'Potwierdź wykonanie i zapisz' }).click();
   await expect(sheet(page)).toHaveCount(0);
-  await expect(page.getByRole('status')).toHaveText('Zapisano.');
+  await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toBeVisible();
 }
 const stage = (page: Page) => page.getByRole('region', { name: 'Przebieg gry' });
 async function expectStage(page: Page, name: string, next: RegExp) {
@@ -67,29 +67,14 @@ async function fillAll(locator: Locator, values: string[]) {
 test('B: full synthetic 8-player game — stages, buy-ins, card actions, per-participant counting, settlement oracle', async ({ context, page }, info) => {
   test.setTimeout(180_000);
   await table(page);
-  await expect(page.getByRole('note').filter({ hasText: 'Następna czynność' })).toContainText('kontrolę gotówki przed grą');
-  await page.getByRole('button', { name: 'Kontrola przed grą' }).click();
-  await page.getByLabel('Policzona gotówka (zł)').fill('80');
-  await page.getByRole('button', { name: 'Zapisz rzeczywiste liczenie' }).click();
-  await expect(page.getByRole('status')).toHaveText('Zapisano.');
-  await page.getByRole('button', { name: 'Przygotuj grę' }).click();
-  await expectStage(page, 'Przygotowanie', /Dodaj uczestników/);
-  for (const name of names) {
-    await page.getByRole('combobox', { name: 'Gracz' }).selectOption({ label: name });
-    await page.getByRole('button', { name: 'Dodaj uczestnika' }).click();
-    await expect(page.getByRole('button', { name: 'Usuń: ' + name })).toBeVisible();
-  }
-  await expectStage(page, 'Przygotowanie', /dopłaty gotówkowe/);
-  await page.getByRole('button', { name: 'Zapisz dopłaty i oblicz' }).click();
-  await page.getByRole('button', { name: 'Akceptuj przydział' }).click();
-  await expectStage(page, 'Wpisowe', /Wydaj wpisowe: 0 z 8/);
-  for (let i = 0; i < 8; i++) {
-    await page.getByRole('button', { name: 'Przygotuj wydanie' }).first().click();
-    await executePlan(page);
-  }
-  await expect(page.getByRole('button', { name: 'Zaksięgowano' })).toHaveCount(8);
-  await expectStage(page, 'Wpisowe', /Rozpocznij grę/);
-  await page.getByRole('button', { name: 'Rozpocznij grę' }).click();
+  // SIMPLIFY-UX: no routine cash count (UX-23 R2); one table, one durable deal plan, one confirmation (UX-24–29).
+  await expect(page.getByRole('note').filter({ hasText: 'Następna czynność' })).toContainText('Zaznacz graczy, wpisz wpłaty');
+  for (const name of names) await page.getByLabel('Gra: ' + name).check();
+  await page.getByRole('button', { name: 'Rozdziel żetony' }).click();
+  await expect(page.getByRole('heading', { name: 'Rozdaj żetony i przyjmij wpłaty' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('table.deal tbody tr')).toHaveCount(8);
+  await page.getByLabel('Potwierdzam, że wszystkie wpłaty przyjęto, a żetony wydano zgodnie z tabelą.').check();
+  await page.getByRole('button', { name: 'Zatwierdź rozdanie' }).click();
   await expectStage(page, 'Gra', /karcie uczestnika/);
   await expect(page.getByRole('heading', { name: /8 aktywnych/ })).toBeVisible();
 
@@ -97,8 +82,7 @@ test('B: full synthetic 8-player game — stages, buy-ins, card actions, per-par
   await page.getByRole('button', { name: 'Akcje · Alicja' }).click();
   await views(page, info.outputPath('ui-02c-game-actions'));
   await page.getByLabel('Kwota dokupienia (zł)').fill('5');
-  await page.getByRole('button', { name: 'Oblicz przydział' }).click();
-  await page.getByRole('button', { name: 'Akceptuj przydział' }).click();
+  await page.getByRole('button', { name: 'Przygotuj dokupienie' }).click();
   await executePlan(page);
   // Exchange for Robert: 1 × Niebieski in, 2 × Czerwony out.
   await page.getByRole('button', { name: 'Akcje · Robert' }).click();
@@ -165,7 +149,7 @@ test('B: full synthetic 8-player game — stages, buy-ins, card actions, per-par
   await page.getByRole('button', { name: 'Przygotuj rozliczenie zapisanego szkicu' }).click();
   await expectStage(page, 'Rozliczenie', /plan rozliczenia/);
   await executePlan(page);
-  await expectStage(page, 'Kontrola końcowa', /kontrolę gotówki po grze/);
+  await expect(page.getByRole('heading', { name: 'Start gry i wpłaty' })).toBeVisible();
   const after = await dump(page);
 
   // Independent oracle (DEC-580): result = final chips + returns − buy-ins − rebuys, from the inputs of this test only.
@@ -197,16 +181,10 @@ test('B: full synthetic 8-player game — stages, buy-ins, card actions, per-par
   expect(after.auditEvents!.filter(row => (row as { payload: { action: string } }).payload.action === 'CHIP_INVENTORY_COMPLETED'))
     .toHaveLength(before.auditEvents!.filter(row => (row as { payload: { action: string } }).payload.action === 'CHIP_INVENTORY_COMPLETED').length);
 
-  // Final cash control and return to ready, still offline.
-  await page.getByRole('button', { name: 'Kontrola po grze' }).click();
-  const book = (await page.getByText(/Stan według księgi/).innerText()).replace(/[^\d,]/gu, '');
-  await page.getByLabel('Policzona gotówka (zł)').fill(book);
-  await page.getByRole('button', { name: 'Zapisz rzeczywiste liczenie' }).click();
-  // The automatic backup after the settlement may hold the writer lock for a while (dev build, offline).
+  // UX-23 R2: no cash count after the settlement; the view returns to readiness with the same players proposed.
   await expect(page.getByText('Przetwarzanie…')).toHaveCount(0, { timeout: 30_000 });
-  await expectStage(page, 'Kontrola końcowa', /Wróć do gotowości/);
-  await page.getByRole('button', { name: 'Wróć do gotowości' }).click();
-  await expect(page.getByRole('heading', { name: 'Nowa rozgrywka' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Start gry i wpłaty' })).toBeVisible();
+  for (const name of names.filter(row => row !== 'Dawid')) await expect(page.getByLabel('Gra: ' + name)).toBeChecked();
   await goTo(page, 'Historia');
   await page.getByText(/^Gra 1 ·/).click();
   for (const name of names) await expect(page.getByRole('row', { name: new RegExp('^' + name + ' ') })).toBeVisible();
@@ -241,11 +219,11 @@ test('B: DEC-581/582 with two active participants — full return and exit are r
 
 test('C: build metadata — release label under the name (rail and mobile header), details in Ustawienia, real commit or none', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('version')).toHaveText(/^5\.0\.0-test\.4/);
+  await expect(page.getByTestId('version')).toHaveText(/^5\.0\.0-test\.6/);
   const head = (() => { try { return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { return null; } })();
   await goTo(page, 'Ustawienia');
   const tile = page.getByRole('heading', { name: 'Wersja aplikacji' }).locator('xpath=ancestor::section[1]');
-  await expect(tile).toContainText('5.0.0-test.4');
+  await expect(tile).toContainText('5.0.0-test.6');
   await expect(tile).toContainText('TEST');
   await expect(tile).toContainText('Kontrakt poleceńv2');
   await expect(tile).toContainText('Silnik5.0.0');
@@ -254,7 +232,7 @@ test('C: build metadata — release label under the name (rail and mobile header
   else await expect(tile).toContainText('nieznany — kompilacja bez identyfikatora');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByTestId('mobile-version')).toBeVisible();
-  await expect(page.getByTestId('mobile-version')).toHaveText(/^5\.0\.0-test\.4/);
+  await expect(page.getByTestId('mobile-version')).toHaveText(/^5\.0\.0-test\.6/);
 });
 
 test('C: iPad portrait and landscape — stage guide, participant cards, action sheet and counting without horizontal overflow', async ({ page }, info) => {
@@ -327,7 +305,10 @@ test('B: review — open inventory, unsaved counting fields and settlement resta
   await page.getByRole('button', { name: 'Zapisz szkic liczenia' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toBeVisible();
   await expect(page.getByText('Przetwarzanie…')).toHaveCount(0);
-  await page.getByLabel('Potwierdzam zapisane liczby każdego uczestnika.').check();
+  // The view refreshes after the save; check the confirmation on the settled render.
+  await expect(async () => {
+    await page.getByLabel('Potwierdzam zapisane liczby każdego uczestnika.').check();
+  }).toPass({ timeout: 10_000 });
   await settle.click();
   await expectStage(page, 'Rozliczenie', /plan rozliczenia/);
   await expect(sheet(page)).toBeVisible();
@@ -356,4 +337,35 @@ test('D: a schema 2 database is refused without change and points to a controlle
     open.onsuccess = () => { const db = open.result, get = db.transaction('fixture').objectStore('fixture').get('marker');
       get.onsuccess = () => { resolve([db.version, get.result]); db.close(); }; };
   }))).toEqual([20, 'unchanged']);
+});
+
+// SIMPLIFY-UX balance check (Issue #20): 8 players pay 100 zł each at the 10 zł starting limit. The cash receives 800 zł,
+// the pool 80 zł and the reserves keep 720 zł; one table, one durable plan, one confirmation, no routine cash count.
+test('SIMPLIFY-UX: 8 × 100 zł at limit 10 zł — cash 800, pool 80, reserves 720', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto(harness);
+  await page.waitForFunction(() => Boolean(window.dev04));
+  await page.evaluate(async () => { await window.dev04.setup(false, { players: 8, reserveCents: 0, stock: 2000 }); });
+  await page.goto('/');
+  await expect(page.getByText('Otwieranie lokalnej bazy…')).toHaveCount(0);
+  for (const name of names) await page.getByLabel('Gra: ' + name).check();
+  await page.getByLabel('Wspólna wpłata (zł)').fill('100');
+  await expect(page.locator('.start-table .summary'))
+    .toHaveText('Graczy: 8 · wpłaty do kasy 800,00 zł · pula 80,00 zł · rezerwy po rozdaniu 720,00 zł');
+  const before = await dump(page);
+  await page.getByRole('button', { name: 'Rozdziel żetony' }).click();
+  await expect(page.getByRole('heading', { name: 'Rozdaj żetony i przyjmij wpłaty' })).toBeVisible({ timeout: 30_000 });
+  await page.getByLabel('Potwierdzam, że wszystkie wpłaty przyjęto, a żetony wydano zgodnie z tabelą.').check();
+  await page.getByRole('button', { name: 'Zatwierdź rozdanie' }).click();
+  await expectStage(page, 'Gra', /karcie uczestnika/);
+  const after = await dump(page);
+  const added = after.ledgerEntries!.filter(row => !before.ledgerEntries!.some(old => old.id === row.id)) as
+    { accountId: string; signedAmountCents: number }[];
+  const byType = (type: string) => Math.abs(added.filter(row => (after.accounts as { id: string; type: string }[])
+    .find(account => account.id === row.accountId)!.type === type).reduce((sum, row) => sum + row.signedAmountCents, 0));
+  expect([byType('CASH'), byType('GAME_POOL'), byType('PLAYER_RESERVE')]).toEqual([80000, 8000, 72000]);
+  expect(after.cashReconciliations).toEqual(before.cashReconciliations);
+  const deal = (after.operationIntents as { operationType: string; status: string }[]).filter(row => row.operationType === 'START_DEAL');
+  expect(deal.map(row => row.status)).toEqual(['COMMITTED']);
+  await expect(page.getByText('80,00 zł', { exact: true }).first()).toBeVisible();
 });

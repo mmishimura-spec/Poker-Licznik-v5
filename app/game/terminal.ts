@@ -68,7 +68,7 @@ function evidence(context: GameContext, intent: Intent, refs: readonly Selected[
       for (const candidate of tx.entries) {
         if (candidate.accountId === cashId || Math.sign(candidate.signedAmountCents) === sign || balance === 0n) continue;
         let available = remaining.get(candidate.entryId) ?? 0n;
-        if (intent.payload.kind === 'BUY_IN' && row.direction === 'CASH_IN' &&
+        if ((intent.payload.kind === 'BUY_IN' || intent.payload.kind === 'START_DEAL') && row.direction === 'CASH_IN' &&
           candidate.accountId === context.account('GAME_POOL', intent.payload.sessionId)) {
           const value = tx.entries.filter((item) => item.accountId === candidate.accountId)
             .reduce((total, item) => total - BigInt(item.signedAmountCents), 0n);
@@ -223,6 +223,38 @@ export async function finish(context: GameContext, intent: Intent, refs: readonl
       playerId: payload.playerId, amountCents: result.returned, ledger }, { ...info, id: uuid() }));
     if (payload.kind === 'BUY_IN' && result.reserve) companions.push(context.audit({ action: 'CARRY_IN_COMMITTED', session, ledger,
       playerId: payload.playerId, amountCents: result.reserve }, { ...info, id: uuid() }));
+  } else if (payload.kind === 'START_DEAL') {
+    // One OPENING funding event per player with an actual effect; a player without any confirmed effect stays unfunded.
+    verify(context.game?.sessionId === payload.sessionId, 'Funding session changed');
+    const session = sessionRef(context.game);
+    const facts = refs.flatMap(({ observation }) => observation.cashMovements ?? []);
+    terminal.terminalFundingEvents = [];
+    for (const player of payload.startExecutionPlan.players) {
+      const moves = booked.movements.filter((row) => row.playerId === player.playerId);
+      const txs = booked.transactions.filter((row) => row.playerId === player.playerId);
+      const cash = (direction: 'CASH_IN' | 'CASH_OUT') => persisted(facts.filter((row) => row.playerId === player.playerId &&
+        row.direction === direction).reduce((sum, row) => sum + exact(row.amountCents), 0n));
+      if (!txs.length) {
+        verify(!moves.length && cash('CASH_IN') === 0 && cash('CASH_OUT') === 0, 'Effect without a ledger transaction');
+        continue;
+      }
+      const value = persisted(moves.reduce((sum, row) => sum + exact(row.quantity) * exact(row.denominationCents), 0n));
+      const result = calculateFunding({ type: 'OPENING', availableReserve: player.reserveBeforeCents, received: cash('CASH_IN'),
+        issued: value, returned: cash('CASH_OUT'), limit: player.targetCents });
+      const playerLedger = { ...ledger, transactionIds: txs.map((row) => row.id) };
+      terminal.terminalFundingEvents.push({ fundingId: player.fundingId, type: 'OPENING', playerId: player.playerId,
+        cashReceivedCents: result.received, cashReturnedCents: result.returned, reserveUsedCents: result.reserve,
+        cashAddedToReserveCents: result.excess, allocatedCents: result.issued,
+        issuedChips: moves.map((row) => ({ colorId: row.chipColorId, quantity: row.quantity })),
+        movementIds: moves.map((row) => row.id), transactionIds: playerLedger.transactionIds, operationIntentId: intent.id,
+        confirmedAt: terminal.confirmedAt, provenance: { kind: 'ORIGINAL' } });
+      const playerInfo = { ...info, id: uuid(), player: player.playerId };
+      companions.push(context.audit({ action: 'BUY_IN_COMMITTED', session, ledger: playerLedger,
+        chips: { ...chips, movementIds: moves.map((row) => row.id) }, fundingId: player.fundingId, playerId: player.playerId,
+        allocationId: payload.startExecutionPlan.allocation.allocationId, provenance: 'ORIGINAL' }, playerInfo));
+      if (result.reserve) companions.push(context.audit({ action: 'CARRY_IN_COMMITTED', session, ledger: playerLedger,
+        playerId: player.playerId, amountCents: result.reserve }, { ...playerInfo, id: uuid() }));
+    }
   } else if (payload.kind === 'CHIP_REDEMPTION') {
     verify(context.game?.sessionId === payload.sessionId, 'Redemption session changed');
     const active = context.roster().filter(({ status }) => status === 'SELECTED');
@@ -262,9 +294,11 @@ export async function finish(context: GameContext, intent: Intent, refs: readonl
         currentRevisionId: revision.id, revisionNumber: revision.revisionNumber, completedAt: context.stamp } },
       { table: 'gameDrafts', mode: 'delete', key: game.id },
       { table: 'accounts', mode: 'replace', record: { ...pool, status: 'CLOSED', closedAt: context.stamp } });
-    patch = { activeDraftId: null, safetyGates: { ...context.root.safetyGates, cashCheckRequired: true } };
+    // UX-23 R2: a settlement moves no cash, so it adds no cash count; an existing requirement stays as it was.
+    const cashCheckRequired = context.root.safetyGates.cashCheckRequired;
+    patch = { activeDraftId: null, safetyGates: { ...context.root.safetyGates, cashCheckRequired } };
     companions.push(context.audit({ action: 'SESSION_SETTLED', session: sessionRef(game), inventoryId: inventory?.id ?? null, ledger, chips,
-      revision: revisionRef(revision), closedPoolBalanceCents: 0, cashCheckRequired: true }, info));
+      revision: revisionRef(revision), closedPoolBalanceCents: 0, cashCheckRequired }, info));
   } else if (payload.kind === 'SESSION_PLAYER_REMOVE' || payload.kind === 'GAME_CANCELLATION') {
     const member = payload.kind === 'SESSION_PLAYER_REMOVE' ? context.roster().find((row) => row.id === payload.participantId) : undefined;
     verify(payload.kind === 'GAME_CANCELLATION' || member?.status === 'SELECTED', 'Removed participant changed');

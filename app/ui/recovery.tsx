@@ -21,7 +21,7 @@ export function freshPreparation(work: OperationProps['work'], preparation?: Fre
     preparation.recoveryRevision === root.recoveryRevision ? preparation : undefined;
 }
 const operationNames: Record<string, string> = {
-  BUY_IN: 'Wydanie wpisowego', REBUY: 'Dokupienie', CASH_WITHDRAWAL: 'Wypłata z rezerwy', GAME_SETTLEMENT: 'Rozliczenie gry',
+  BUY_IN: 'Wydanie wpisowego', START_DEAL: 'Rozdanie startowe', REBUY: 'Dokupienie', CASH_WITHDRAWAL: 'Wypłata z rezerwy', GAME_SETTLEMENT: 'Rozliczenie gry',
   GAME_CANCELLATION: 'Anulowanie gry', SESSION_PLAYER_REMOVE: 'Usunięcie uczestnika', CORRECTION: 'Korekta', CHIP_EXCHANGE: 'Wymiana żetonów',
   CHIP_STOCK_CHANGE: 'Zmiana zapasu żetonów', CASH_SHORTAGE_REPLENISH: 'Uzupełnienie niedoboru gotówki', CASH_CONTROL_RESOLVE: 'Uzgodnienie gotówki',
   CHIP_CONTROL_RESOLVE: 'Uzgodnienie żetonów', CHIP_REDEMPTION: 'Zwrot żetonów',
@@ -59,12 +59,39 @@ export function PlanSteps({ work, plan, reference = false }: { work: OperationPr
       o wartości {money(chipValue)}</p>
   </>;
 }
+// UX-28: the starting deal as one table per player (cash received and chips by colour) with totals per colour, the
+// pool and the cashbox afterwards. It is the same durable plan as PlanSteps, only grouped.
+export function DealPlan({ work, plan }: { work: OperationProps['work']; plan: Plan }) {
+  const colors = (work.set?.colors ?? []).filter(color => plan.chipMovements.some(row => row.colorId === color.colorId));
+  const players = [...new Set(plan.chipMovements.map(row => row.playerId).concat(plan.cashMovements.map(row => row.playerId)))]
+    .filter((row): row is NonNullable<typeof row> => Boolean(row));
+  const name = (playerId: string) => work.players.find(row => row.id === playerId)?.displayName ?? 'gracz';
+  const chips = (playerId: string | null, colorId: string) => plan.chipMovements.filter(row =>
+    (playerId === null || row.playerId === playerId) && row.colorId === colorId).reduce((sum, row) => sum + row.quantity, 0);
+  const value = (playerId: string) => plan.chipMovements.filter(row => row.playerId === playerId)
+    .reduce((sum, row) => sum + row.quantity * row.denominationCents, 0);
+  const cash = (playerId: string) => plan.cashMovements.filter(row => row.playerId === playerId && row.direction === 'CASH_IN')
+    .reduce((sum, row) => sum + row.amountCents, 0);
+  const after = (playerId: string) => (work.reserves.get(playerId as never) ?? 0) + cash(playerId) - value(playerId);
+  const stock = (colorId: string) => work.colors.find(row => row.colorId === colorId)?.stock.available ?? 0;
+  return <div className="table-scroll"><table className="deal"><thead><tr><th>Gracz</th><th>Wpłata</th>
+    {colors.map(color => <th key={color.colorId}><span className="swatch" style={{ backgroundColor: color.displayColor }} />{color.displayName}</th>)}
+    <th>Do gry</th><th>Rezerwa po</th></tr></thead>
+    <tbody>{players.map(playerId => <tr key={playerId}><td>{name(playerId)}</td><td>{money(cash(playerId))}</td>
+      {colors.map(color => <td key={color.colorId}>{chips(playerId, color.colorId)}</td>)}
+      <td>{money(value(playerId))}</td><td>{money(after(playerId))}</td></tr>)}</tbody>
+    <tfoot><tr><th>Razem</th><th>{money(plan.cashInCents)}</th>{colors.map(color => <th key={color.colorId}>{chips(null, color.colorId)}</th>)}
+      <th>{money(players.reduce((sum, row) => sum + value(row), 0))}</th><th /></tr>
+      <tr><th>W kasetce po</th><th />{colors.map(color => <th key={color.colorId}>{stock(color.colorId) - chips(null, color.colorId)}</th>)}<th /><th /></tr></tfoot>
+  </table></div>;
+}
+
 export function Recovery(props: OperationProps) {
   const intent = props.work.intent;
   return intent ? <RecoveryScope key={intent.id} {...props} intent={intent} /> : null;
 }
 
-function RecoveryScope({ work, run, exec, disabled, intent, preparation }: OperationProps & { intent: Intent }) {
+function RecoveryScope({ work, run, exec, api, disabled, intent, preparation }: OperationProps & { intent: Intent }) {
   const [scopeKey, setScope] = useState('');
   const [groups, setGroups] = useState(1);
   const scopes = [{ label: 'Operacja podstawowa', scope: { kind: 'ORIGINAL', intentId: intent.id } as Scope,
@@ -147,6 +174,17 @@ function RecoveryScope({ work, run, exec, disabled, intent, preparation }: Opera
   const committing = intent.status === 'PHYSICAL_CONFIRMED' && !intent.recoverySteps.length;
   const observationForPlan = (planHash: Intent['planHash'], observationId = id()) =>
     ({ kind: 'PLAN_CONFIRMED', planHash, observationId, confirmedByOperator: true });
+  // UX-29: after the starting deal is booked, the game starts in the same action (the engine checks every funding again).
+  // UX-23 R2: after a settlement no cash count follows, so the view returns to readiness unless a control is required.
+  const startAfter = async () => {
+    if (intent.payload.kind === 'START_DEAL') await exec({ type: 'SESSION_START', sessionId: intent.payload.sessionId });
+    if (intent.payload.kind === 'GAME_SETTLEMENT') {
+      const after = await api.workspace();
+      if (after?.game?.status === 'COMPLETED' && !after.root.safetyGates.cashCheckRequired && !after.intent &&
+        !after.controls.some(row => row.status === 'PENDING' || row.status === 'MISMATCH'))
+        await exec({ type: 'COMPLETED_RETURN_READY', gameId: intent.payload.gameId });
+    }
+  };
   async function confirmAndCommit() {
     const observationId = id();
     const response = await exec({ type: 'INTENT_CONFIRM', intentId: intent.id,
@@ -166,8 +204,17 @@ function RecoveryScope({ work, run, exec, disabled, intent, preparation }: Opera
         after.selectedObservations[0]?.scope.kind !== 'ORIGINAL' || after.selectedObservations[0]?.scope.intentId !== intent.id)
         throw new Error('PLAN_CONFIRMED_STATE_CHANGED');
     });
+    await startAfter();
   }
-  const title = normal || freshStep ? 'Wykonaj czynność fizyczną' : committing ? 'Dokończ zapis w księdze' : 'Operacja oczekuje na rozliczenie';
+  // UX-17: an established full execution after a restart is confirmed and booked in one action; no separate COMMIT step.
+  async function establishedAndCommit() {
+    await confirmScope(observationForPlan(intent.planHash));
+    await exec({ type: 'INTENT_COMMIT', intentId: intent.id });
+    await startAfter();
+  }
+  const deal = intent.payload.kind === 'START_DEAL';
+  const title = normal || freshStep ? (deal && normal ? 'Rozdaj żetony i przyjmij wpłaty' : 'Wykonaj czynność fizyczną') :
+    committing ? 'Dokończ zapis w księdze' : 'Operacja oczekuje na rozliczenie';
   // UI-02C: a fresh instruction prepared from a participant card further down is brought into view; nothing else changes.
   const instruction = normal || freshStep;
   useEffect(() => {
@@ -175,7 +222,7 @@ function RecoveryScope({ work, run, exec, disabled, intent, preparation }: Opera
   }, [instruction, intent.id]);
   return <Tile id={'intent-' + intent.id} title={title} className={normal || freshStep ? 'plan-sheet' : committing ? 'warning' : 'danger'}>
     <dl><div><dt>Operacja</dt><dd>{operationName(intent.operationType)}</dd></div><div><dt>Stan</dt><dd>{untouched && !normal ? 'przygotowana wcześniej, ustal rzeczywisty skutek' : intentStatusName(intent.status)}</dd></div></dl>
-    {normal && <>
+    {normal && !deal && <>
       <p>Plan jest zapisany. Wykonaj dokładnie poniższe czynności, a potem potwierdź pełne wykonanie. Jeśli wykonano inaczej, wybierz właściwy skutek niżej.</p>
       <PlanSteps work={work} plan={intent.plan} />
       <Form label="Potwierdź wykonanie i zapisz" run={run} disabled={disabled} action={confirmAndCommit}>
@@ -183,11 +230,20 @@ function RecoveryScope({ work, run, exec, disabled, intent, preparation }: Opera
       </Form>
       <h3>Wykonanie inne niż plan</h3>
     </>}
+    {normal && deal && <>
+      <p>Plan rozdania jest zapisany. Przyjmij wpłaty i wydaj żetony zgodnie z tabelą, a potem zatwierdź całe rozdanie jednym potwierdzeniem.</p>
+      <DealPlan work={work} plan={intent.plan} />
+      <Form label="Zatwierdź rozdanie" run={run} disabled={disabled} action={confirmAndCommit}>
+        <label className="check"><input type="checkbox" required /> Potwierdzam, że wszystkie wpłaty przyjęto, a żetony wydano zgodnie z tabelą.</label>
+      </Form>
+      <h3>Rozdanie niepełne lub inne niż plan</h3>
+      <p>Wybierz rzeczywisty skutek. Nie powtarzaj już wydanych ruchów.</p>
+    </>}
     {!normal && !committing && !freshStep && <p>Ustal, co rzeczywiście wykonano. Nie wykonuj ponownie czynności z zapisanego planu. Jeśli skutku nie da się ustalić, wybierz „Skutek nieznany”.</p>}
     {committing ? <>
       <p>Pełne wykonanie planu jest już potwierdzone i zapisane. Nie powtarzaj czynności fizycznej; dokończ wyłącznie zapis w księdze.</p>
       <button className="primary" disabled={disabled}
-        onClick={() => run(() => exec({ type: 'INTENT_COMMIT', intentId: intent.id }))}>Zatwierdź zapis w księdze</button></> : <>
+        onClick={() => run(async () => { await exec({ type: 'INTENT_COMMIT', intentId: intent.id }); await startAfter(); })}>Zatwierdź zapis w księdze</button></> : <>
       {!normal && <label>Zakres obserwacji<select value={key(scope)} onChange={event => setScope(event.target.value)}>
         {scopes.map(row => <option key={key(row.scope)} value={key(row.scope)}>{row.label}</option>)}
       </select></label>}
@@ -198,7 +254,7 @@ function RecoveryScope({ work, run, exec, disabled, intent, preparation }: Opera
           {row.reason ? ' · ' + row.reason : ''} · gotówka {row.cashInCents === null ? '—' : money(row.cashInCents)} / {row.cashOutCents === null ? '—' : money(row.cashOutCents)}</li>)}</ol>
       </details>}
       {untouched && !normal && <Form label="Zapisz ustalone pełne wykonanie" run={run} disabled={disabled}
-        action={() => confirmScope(observationForPlan(intent.planHash))}>
+        action={establishedAndCommit}>
         <label className="check"><input type="checkbox" required /> Ustaliłem, że zapisany plan wykonano w całości.</label>
       </Form>}
       {step?.status === 'PREPARED' && !active.observations.length &&
