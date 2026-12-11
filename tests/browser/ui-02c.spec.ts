@@ -38,7 +38,9 @@ async function executePlan(page: Page) {
   await page.getByLabel('Potwierdzam pełne wykonanie wskazanego planu.').check();
   await page.getByRole('button', { name: 'Potwierdź wykonanie i zapisz' }).click();
   await expect(sheet(page)).toHaveCount(0);
-  await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toBeVisible();
+  // The success banner is transient (a following automatic step may replace it); wait for the writer to be idle.
+  await expect(page.getByText('Przetwarzanie…')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.getByRole('alert')).toHaveCount(0);
 }
 const stage = (page: Page) => page.getByRole('region', { name: 'Przebieg gry' });
 async function expectStage(page: Page, name: string, next: RegExp) {
@@ -126,7 +128,8 @@ test('B: full synthetic 8-player game — stages, buy-ins, card actions, per-par
   for (let i = 0; i < 3; i++) await fillAll(fields(active[i]!), [String(counts[i]!.red), String(counts[i]!.blue)]);
   await fields(active[3]!).first().fill(String(counts[3]!.red));
   await page.getByRole('button', { name: 'Zapisz szkic liczenia' }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toBeVisible();
+  await expect(page.getByText(/Policzono 3 z 7 uczestników/)).toBeVisible();
+  await expect(page.getByText('Przetwarzanie…')).toHaveCount(0);
   // Restart: the draft is restored, the empty field is missing data (null), not zero. The dev server cannot serve a reload
   // offline (no service worker in dev), so the document reloads online and continues offline; offline start is PWA evidence.
   await context.setOffline(false);
@@ -297,7 +300,9 @@ test('B: review — open inventory, unsaved counting fields and settlement resta
   await page.getByRole('button', { name: 'Zapisz szkic liczenia' }).click();
   await expect(page.getByRole('alert')).toHaveText('Wpisz całkowitą liczbę żetonów.');
   const before = await dump(page);
-  await page.getByLabel('Potwierdzam zapisane liczby każdego uczestnika.').check();
+  await expect(async () => {
+    await page.getByLabel('Potwierdzam zapisane liczby każdego uczestnika.').check();
+  }).toPass({ timeout: 10_000 });
   await settle.click();
   await expect(page.getByRole('alert')).toContainText('różnią się od zapisanego szkicu');
   expect((await dump(page)).operationIntents).toEqual(before.operationIntents);
@@ -319,24 +324,25 @@ test('B: review — open inventory, unsaved counting fields and settlement resta
   await expect(stage(page).getByRole('note')).not.toContainText('Wykonaj plan');
 });
 
-// GAP-AS07-01 D: data of schema 2 is refused before any mutation and the TEST screen describes the controlled clean install.
-test('D: a schema 2 database is refused without change and points to a controlled clean installation', async ({ page }) => {
+// GAP-AS07-01 D / SIMPLIFY-UX: data of an older schema (2 = AS06, 3 = 5.0.0-test.5) is refused before any mutation and the
+// TEST screen describes the controlled clean install.
+for (const physical of [20, 30]) test(`D: a schema ${physical / 10} database is refused without change and points to a controlled clean installation`, async ({ page }) => {
   await page.goto(harness);
-  await page.evaluate(() => new Promise<void>((resolve, reject) => {
-    const open = indexedDB.open('poker-licznik-v5-test', 20);
+  await page.evaluate(physical => new Promise<void>((resolve, reject) => {
+    const open = indexedDB.open('poker-licznik-v5-test', physical);
     open.onupgradeneeded = () => open.result.createObjectStore('fixture').put('unchanged', 'marker');
     open.onsuccess = () => { open.result.close(); resolve(); };
     open.onerror = () => reject(open.error);
-  }));
+  }), physical);
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Niezgodna wersja danych' })).toBeVisible();
-  await expect(page.getByText(/schemat 2, a ta wersja aplikacji obsługuje wyłącznie schemat 3/)).toBeVisible();
+  await expect(page.getByText(new RegExp(`schemat ${physical / 10}, a ta wersja aplikacji obsługuje wyłącznie schemat 4`))).toBeVisible();
   await expect(page.getByRole('heading', { name: /Kontrolowane przejście TEST/ })).toHaveCount(0);
   expect(await page.evaluate(() => new Promise(resolve => {
     const open = indexedDB.open('poker-licznik-v5-test');
     open.onsuccess = () => { const db = open.result, get = db.transaction('fixture').objectStore('fixture').get('marker');
       get.onsuccess = () => { resolve([db.version, get.result]); db.close(); }; };
-  }))).toEqual([20, 'unchanged']);
+  }))).toEqual([physical, 'unchanged']);
 });
 
 // SIMPLIFY-UX balance check (Issue #20): 8 players pay 100 zł each at the 10 zł starting limit. The cash receives 800 zł,

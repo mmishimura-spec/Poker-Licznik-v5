@@ -10,7 +10,10 @@ Wzorzec: LEGACY 4.7.13 (selektywnie). Bez nowych funkcji; zmiany kontraktu tylko
 - Wynik niepełny lub inny: istniejące recovery (`RECOVERY_OBSERVE`/`RECOVERY_RESOLVE`, `COMMIT_PARTIAL` per gracz). Brakujący gracz dostaje później `BUY_IN` z tego samego planu („Dokończ rozdanie”).
 
 ### Kontrakt `START_DEAL`
-`spec/schemas/simplify-ux-start-deal.schema.json`, rozszerzenie generatora `scripts/start-deal-contracts.mjs`. Polecenie `{type, sessionId, allocation}` (ta sama `AcceptedAllocationV1` co `ALLOCATION_ACCEPT`), operacja `{kind: START_DEAL, planData, sessionId, startExecutionPlan}`. Jedna intencja, jeden CAS, atomowe księgowanie: per gracz OPENING funding (`terminalFundingEvents`, provenance ORIGINAL), transakcje BUY_IN/CARRY_IN, ruchy INITIAL_DEAL, wpłaty CASH_IN. Idempotencja i odmowa drugiej aktywnej intencji bez zmian. Zmiana addytywna względem schematu danych 3; starszy klient nie odczyta rekordów `START_DEAL` (ryzyko przy rollbacku po użyciu).
+`spec/schemas/simplify-ux-start-deal.schema.json`, rozszerzenie generatora `scripts/start-deal-contracts.mjs`. Polecenie `{type, sessionId, allocation}` (ta sama `AcceptedAllocationV1` co `ALLOCATION_ACCEPT`), operacja `{kind: START_DEAL, planData, sessionId, startExecutionPlan}`. Jedna intencja, jeden CAS, atomowe księgowanie: per gracz OPENING funding (`terminalFundingEvents`, provenance ORIGINAL), transakcje BUY_IN/CARRY_IN, ruchy INITIAL_DEAL, wpłaty CASH_IN. Idempotencja i odmowa drugiej aktywnej intencji bez zmian.
+
+### Zgodność wersji (poprawka APPROVED, GAP-AS07-01 D)
+`START_DEAL` jest nieczytelny dla klienta schematu 3, więc kontrakt jest jawnie wersjonowany: schemat danych 4 (`MetadataV4`, IndexedDB MAIN/LOCAL 40, kopie `schemaVersion` 4, `SCHEMA` 4 w Service Workerze). Obie strony odmawiają innej wersji przed mutacją: klient 3 nie otworzy bazy 40, klient 4 pokazuje „Niezgodna wersja danych” dla bazy 30 i odrzuca kopie 1–3. Przejście TEST: kontrolowana czysta instalacja po jawnej zgodzie, bez automatycznego kasowania i bez migracji. Restore i recovery bieżącej wersji bez zmian.
 
 Bilans 8 × 100 zł przy limicie 10 zł: kasa +800, pula 80, rezerwy 720 (test `SIMPLIFY-UX: 8 × 100 zł…`).
 

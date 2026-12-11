@@ -57,8 +57,8 @@ for (const variant of ['no-root', 'no-local', 'mismatch', 'version', 'dangling']
   });
 }
 
-// GAP-AS07-01 D: an older schema 2 pair (20) and a newer one (40) are refused before any upgrade, write or reset.
-for (const physical of [20, 40]) test(`T03 refuses an existing physical database version ${physical} without upgrade or reset`, async ({ page }) => {
+// GAP-AS07-01 D / SIMPLIFY-UX: an older schema 3 pair (30) and a newer one (50) are refused before any upgrade, write or reset.
+for (const physical of [30, 50]) test(`T03 refuses an existing physical database version ${physical} without upgrade or reset`, async ({ page }) => {
   const result = await page.evaluate(async (physical) => {
     await new Promise<void>((resolve, reject) => {
       const open = indexedDB.open('poker-licznik-v5-test', physical);
@@ -89,7 +89,7 @@ test('T03 verified pre-opening cutover blocks mixed versions and resumes without
   expect(result.interrupted).toBe(true);
   expect(result.mixed).toEqual({ error: 'UNKNOWN_CONTRACT_VERSION' });
   expect(result.players).toEqual(result.setup.players);
-  expect(result.versions).toEqual([30, 30]);
+  expect(result.versions).toEqual([40, 40]);
   expect(result.local).toMatchObject({ recordVersion: 2, context: { authorityStatus: 'UNASSIGNED' } });
   expect(result.financial).toBe(0);
   expect(result.retired).toBe('VersionError');

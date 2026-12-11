@@ -9,6 +9,6 @@ Issue #20, 2026-12-11. Gałąź `claude/simplify-ux` z `main` `8d5851d`, kod `45
 
 **Wyniki:** bilans 8×100 zł/limit 10 zł: kasa 800, pula 80, rezerwy 720 PASS. Playwright 102/102, PWA 2/2, unit 191/191, typecheck, lint, build TEST/PROD.
 
-**Ryzyko:** schemat danych 3 bez zmiany numeru; klient test.5 nie odczyta rekordów `START_DEAL` (rollback po użyciu).
+**Poprawka zgodności (APPROVED):** schemat danych 4 (`MetadataV4`, IndexedDB 40, kopie i Service Worker 4) wg GAP-AS07-01 D. Starszy klient nie otworzy bazy 40. Nowy klient odmawia przed zmianą bazy 30 („Niezgodna wersja danych”) oraz kopii 1–3. Przejście TEST tylko przez kontrolowaną czystą instalację, bez migracji. Testy: odmowa baz 30/50 i 20/30 w UI, kopii 1–3, restore bieżącej wersji PASS; Playwright 103/103, PWA 2 PASS/2 SKIP, unit 191/191. Ustabilizowano 3 testy ui-02c (czekanie na zapis).
 
 **NOT RUN:** iPad, C3. Przerwanej operacji na iPadzie nie wznawiano. G2 NOT EVALUATED, GAP-012 OPEN, UI-02E wstrzymane. Bez merge i publikacji.

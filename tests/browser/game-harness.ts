@@ -19,7 +19,7 @@ import type { Intent } from '../../app/game/physical';
 
 const id = (number: number) => contractSchemas.U.parse('00000000-0000-4000-8000-' + number.toString(16).padStart(12, '0'));
 const ids = { alice: id(2), bob: id(3), red: id(4), blue: id(5), game: id(6), session: id(7), family: id(8), set: id(9), carol: id(12) };
-const build = { buildId: '4'.repeat(64), version: '5.0.0', environment: 'TEST' as const, minSchemaVersion: 3, maxSchemaVersion: 3 };
+const build = { buildId: '4'.repeat(64), version: '5.0.0', environment: 'TEST' as const, minSchemaVersion: 4, maxSchemaVersion: 4 };
 let db: Stores | undefined;
 async function opened() { return db ??= await openStores('TEST'); }
 async function current() {
