@@ -18,6 +18,10 @@ import type { Api, Workspace } from './commands';
 import { Field, Form, Tile } from './forms';
 import type { Run } from './forms';
 
+// UX-32: the player list order (Polish collation), the same as in the installed views.
+const sortedPlayers = <T extends { displayName: string }>(rows: readonly T[]) =>
+  [...rows].sort((a, b) => a.displayName.localeCompare(b.displayName, 'pl'));
+
 async function buildFor(environment: Environment) {
   return { buildId: await hashDomain('BUILD', { environment, version: 2 }), version: engineVersion, environment,
     minSchemaVersion: baseline, maxSchemaVersion: baseline };
@@ -168,7 +172,7 @@ export function SetupPlayers({ api, setup, run, disabled }: SetupProps) {
     </Form>
   </Tile><Tile title={'Lista graczy · ' + setup.players.length}>
     {!setup.players.length && <p>Nie dodano jeszcze graczy. Do gry potrzeba co najmniej dwóch.</p>}
-    <ul className="plain">{setup.players.map(player => <li key={player.id}><details><summary>{player.displayName}</summary>
+    <ul className="plain">{sortedPlayers(setup.players).map(player => <li key={player.id}><details><summary>{player.displayName}</summary>
       <Form label="Zmień nazwę" run={run} disabled={disabled} action={async d => {
         const name = String(d.get('name') ?? '');
         duplicateName(setup.players.filter(row => row.id !== player.id).map(row => row.displayName), name);
@@ -247,7 +251,7 @@ export function Install({ api, setup, environment, run, disabled }: SetupProps &
       {historical && <>
         <label>Data gry<input name="date" type="date" required max={gameDate()} /></label>
         <p>Wybierz od 2 do 12 uczestników z listy graczy.</p>
-        {setup.players.map(player => {
+        {sortedPlayers(setup.players).map(player => {
           const row = rows.get(player.id);
           const entry = preview(row?.entry), final = preview(row?.final);
           return <div key={player.id}>

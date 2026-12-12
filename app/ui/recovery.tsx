@@ -31,7 +31,14 @@ const statusNames: Record<string, string> = {
   RECOVERY_REQUIRED: 'wymaga uzgodnienia skutku', COMMITTED: 'zapisana', CANCELLED: 'anulowana', RESOLVED_PARTIAL: 'rozliczona częściowo',
 };
 const places: Record<string, string> = { AVAILABLE: 'zapas dostępny', IN_GAME: 'w grze', DISABLED: 'wyłączone', MISSING: 'brakujące', EXTERNAL: 'poza kasetką' };
+// UX-34: the four results of a physical operation, in the operator's words.
+const effectNames: Record<string, string> = { FULL: 'pełne wykonanie', PARTIAL: 'częściowe wykonanie', NONE: 'brak skutku', UNKNOWN: 'skutek nieznany' };
+export const effectName = (effect: string) => effectNames[effect] ?? effect;
 export const operationName = (type: string) => operationNames[type] ?? type;
+// UX-35: an untouched starting deal is the planned step of the start, not an interruption. Its sheet survives screen lock,
+// app switching and restart; only the wording changes when the in-memory preparation is gone (never an automatic result).
+export const dealPending = (intent: Intent | undefined) => Boolean(intent && intent.payload.kind === 'START_DEAL' &&
+  intent.status === 'PREPARED' && !intent.observations.length && !intent.recoverySteps.length);
 export const intentStatusName = (status: string) => statusNames[status] ?? status;
 
 // UI2-04: one durable plan rendered as explicit operator instructions: who, which direction, how much, which colour and
@@ -63,8 +70,9 @@ export function PlanSteps({ work, plan, reference = false }: { work: OperationPr
 // pool and the cashbox afterwards. It is the same durable plan as PlanSteps, only grouped.
 export function DealPlan({ work, plan }: { work: OperationProps['work']; plan: Plan }) {
   const colors = (work.set?.colors ?? []).filter(color => plan.chipMovements.some(row => row.colorId === color.colorId));
-  const players = [...new Set(plan.chipMovements.map(row => row.playerId).concat(plan.cashMovements.map(row => row.playerId)))]
-    .filter((row): row is NonNullable<typeof row> => Boolean(row));
+  // UX-32: the order of the player list.
+  const planned = new Set(plan.chipMovements.map(row => row.playerId).concat(plan.cashMovements.map(row => row.playerId)));
+  const players = work.players.map(row => row.id as string).filter(playerId => planned.has(playerId as never));
   const name = (playerId: string) => work.players.find(row => row.id === playerId)?.displayName ?? 'gracz';
   const chips = (playerId: string | null, colorId: string) => plan.chipMovements.filter(row =>
     (playerId === null || row.playerId === playerId) && row.colorId === colorId).reduce((sum, row) => sum + row.quantity, 0);
@@ -81,9 +89,19 @@ export function DealPlan({ work, plan }: { work: OperationProps['work']; plan: P
       {colors.map(color => <td key={color.colorId}>{chips(playerId, color.colorId)}</td>)}
       <td>{money(value(playerId))}</td><td>{money(after(playerId))}</td></tr>)}</tbody>
     <tfoot><tr><th>Razem</th><th>{money(plan.cashInCents)}</th>{colors.map(color => <th key={color.colorId}>{chips(null, color.colorId)}</th>)}
-      <th>{money(players.reduce((sum, row) => sum + value(row), 0))}</th><th /></tr>
+      <th>{money(players.reduce((sum, row) => sum + value(row), 0))}</th><th>{money(players.reduce((sum, row) => sum + after(row), 0))}</th></tr>
       <tr><th>W kasetce po</th><th />{colors.map(color => <th key={color.colorId}>{stock(color.colorId) - chips(null, color.colorId)}</th>)}<th /><th /></tr></tfoot>
   </table></div>;
+}
+
+// UX-34: a summary of the deal in one line; the per-player table is available on demand.
+function DealSummary({ work, plan }: { work: OperationProps['work']; plan: Plan }) {
+  const players = new Set(plan.chipMovements.map(row => row.playerId)).size;
+  const chips = plan.chipMovements.reduce((sum, row) => sum + row.quantity * row.denominationCents, 0);
+  return <>
+    <p className="summary">Graczy: {players} · wpłaty {money(plan.cashInCents)} · żetony do gry {money(chips)}</p>
+    <details><summary>Szczegóły per gracz</summary><DealPlan work={work} plan={plan} /></details>
+  </>;
 }
 
 export function Recovery(props: OperationProps) {
@@ -213,15 +231,54 @@ function RecoveryScope({ work, run, exec, api, disabled, intent, preparation }: 
     await startAfter();
   }
   const deal = intent.payload.kind === 'START_DEAL';
-  const title = normal || freshStep ? (deal && normal ? 'Rozdaj żetony i przyjmij wpłaty' : 'Wykonaj czynność fizyczną') :
-    committing ? 'Dokończ zapis w księdze' : 'Operacja oczekuje na rozliczenie';
+  const dealOpen = deal && untouched;
+  // UX-34: the deal's own outcomes in one action each. FULL books and starts the game; NONE cancels without effect;
+  // PARTIAL books only the players who received everything (they are chosen explicitly); UNKNOWN is recorded for recovery.
+  const dealRows = (players: Set<string>) => ({
+    cash: intent.plan.cashMovements.filter(row => row.playerId && players.has(row.playerId))
+      .map(row => ({ ...row, kind: 'PLANNED' as const, observationMovementId: id(), reason: null })),
+    chips: intent.plan.chipMovements.filter(row => row.playerId && players.has(row.playerId))
+      .map(row => ({ ...row, kind: 'PLANNED' as const, observationMovementId: id(), reason: null })),
+  });
+  async function partialDeal(data: FormData) {
+    const all = [...new Set(intent.plan.chipMovements.map(row => row.playerId as string))];
+    const dealt = new Set(all.filter(playerId => data.get('dealt-' + playerId)));
+    if (!dealt.size) throw new Error('Nie zaznaczono żadnego gracza. Jeśli nic nie wydano, wybierz „Nic nie wydano”.');
+    if (dealt.size === all.length) throw new Error('Zaznaczono wszystkich graczy. Pełne rozdanie zatwierdź przyciskiem „Zatwierdź rozdanie”.');
+    const { cash, chips } = dealRows(dealt);
+    const observationId = id(), reason = String(data.get('reason') ?? '');
+    // A confirmed PARTIAL observation is stored and answered with RECOVERY_REQUIRED; the explicit resolution follows.
+    await confirmScope({ observationId, observedAt: new Date().toISOString(), effect: 'PARTIAL', confirmedByOperator: true,
+      cashInCents: cash.filter(row => row.direction === 'CASH_IN').reduce((sum, row) => sum + row.amountCents, 0),
+      cashOutCents: 0, cashMovements: cash, chipMovements: chips, reason }).catch((error: unknown) => {
+      if (!(error instanceof Error) || error.message !== 'RECOVERY_REQUIRED') throw error;
+    });
+    const stored = (await api.workspace())?.intent;
+    if (stored?.id !== intent.id || stored.observations.at(-1)?.observationId !== observationId) throw new Error('PLAN_CONFIRMED_STATE_CHANGED');
+    await exec({ type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'COMMIT_PARTIAL', reason,
+      selectedObservations: [{ scope: { kind: 'ORIGINAL', intentId: intent.id }, observationId }] });
+  }
+  async function noDeal() {
+    const observationId = id(), reason = 'Rozdania nie wykonano';
+    await confirmScope({ observationId, observedAt: new Date().toISOString(), effect: 'NONE', confirmedByOperator: true,
+      cashInCents: 0, cashOutCents: 0, cashMovements: [], chipMovements: [], reason }).catch((error: unknown) => {
+      if (!(error instanceof Error) || error.message !== 'RECOVERY_REQUIRED') throw error;
+    });
+    const stored = (await api.workspace())?.intent;
+    if (stored?.id !== intent.id || stored.observations.at(-1)?.observationId !== observationId) throw new Error('PLAN_CONFIRMED_STATE_CHANGED');
+    await exec({ type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'CANCEL_NO_NET_EFFECT', reason,
+      selectedObservations: [{ scope: { kind: 'ORIGINAL', intentId: intent.id }, observationId }] });
+  }
+  const title = dealOpen ? (normal ? 'Rozdaj żetony i przyjmij wpłaty' : 'Rozdanie czeka na potwierdzenie') :
+    normal || freshStep ? 'Wykonaj czynność fizyczną' : committing ? 'Dokończ zapis w księdze' : 'Operacja oczekuje na rozliczenie';
   // UI-02C: a fresh instruction prepared from a participant card further down is brought into view; nothing else changes.
-  const instruction = normal || freshStep;
+  const instruction = normal || freshStep || dealOpen;
   useEffect(() => {
     if (instruction) document.getElementById('intent-' + intent.id)?.scrollIntoView?.({ block: 'start' });
   }, [instruction, intent.id]);
-  return <Tile id={'intent-' + intent.id} title={title} className={normal || freshStep ? 'plan-sheet' : committing ? 'warning' : 'danger'}>
-    <dl><div><dt>Operacja</dt><dd>{operationName(intent.operationType)}</dd></div><div><dt>Stan</dt><dd>{untouched && !normal ? 'przygotowana wcześniej, ustal rzeczywisty skutek' : intentStatusName(intent.status)}</dd></div></dl>
+  return <Tile id={'intent-' + intent.id} title={title} className={normal || freshStep ? 'plan-sheet' : committing || dealOpen ? 'warning' : 'danger'}>
+    <dl><div><dt>Operacja</dt><dd>{operationName(intent.operationType)}</dd></div><div><dt>Stan</dt><dd>{dealOpen && !normal ?
+      'przygotowane, czeka na potwierdzenie wyniku' : untouched && !normal ? 'przygotowana wcześniej, ustal rzeczywisty skutek' : intentStatusName(intent.status)}</dd></div></dl>
     {normal && !deal && <>
       <p>Plan jest zapisany. Wykonaj dokładnie poniższe czynności, a potem potwierdź pełne wykonanie. Jeśli wykonano inaczej, wybierz właściwy skutek niżej.</p>
       <PlanSteps work={work} plan={intent.plan} />
@@ -230,30 +287,45 @@ function RecoveryScope({ work, run, exec, api, disabled, intent, preparation }: 
       </Form>
       <h3>Wykonanie inne niż plan</h3>
     </>}
-    {normal && deal && <>
-      <p>Plan rozdania jest zapisany. Przyjmij wpłaty i wydaj żetony zgodnie z tabelą, a potem zatwierdź całe rozdanie jednym potwierdzeniem.</p>
-      <DealPlan work={work} plan={intent.plan} />
-      <Form label="Zatwierdź rozdanie" run={run} disabled={disabled} action={confirmAndCommit}>
+    {dealOpen && <>
+      {normal ? <>
+        <p>Plan rozdania jest zapisany. Przyjmij wpłaty i wydaj żetony zgodnie z tabelą, a potem zatwierdź całe rozdanie jednym potwierdzeniem.</p>
+        <DealPlan work={work} plan={intent.plan} />
+      </> : <>
+        <p>Rozdanie przygotowano wcześniej, a widok odczytano ponownie (np. po wygaszeniu ekranu lub ponownym uruchomieniu).
+          Nie powtarzaj rozdania. Zatwierdź je, jeśli wykonano całość; w przeciwnym razie wybierz rzeczywisty wynik niżej.</p>
+        <DealSummary work={work} plan={intent.plan} />
+      </>}
+      <Form label="Zatwierdź rozdanie" run={run} disabled={disabled} action={normal ? confirmAndCommit : establishedAndCommit}>
         <label className="check"><input type="checkbox" required /> Potwierdzam, że wszystkie wpłaty przyjęto, a żetony wydano zgodnie z tabelą.</label>
       </Form>
-      <h3>Rozdanie niepełne lub inne niż plan</h3>
-      <p>Wybierz rzeczywisty skutek. Nie powtarzaj już wydanych ruchów.</p>
+      <h3>Rozdanie niepełne lub nieustalone</h3>
+      <p>Wybierz rzeczywisty wynik. Nie powtarzaj już wydanych ruchów.</p>
+      <details><summary>Częściowe — tylko część graczy otrzymała żetony</summary>
+        <Form label="Zapisz częściowe rozdanie" run={run} disabled={disabled} action={partialDeal}>
+          {work.players.filter(player => intent.plan.chipMovements.some(row => row.playerId === player.id)).map(player =>
+            <label key={player.id} className="check"><input type="checkbox" name={'dealt-' + player.id} /> Otrzymał(a) żetony i wpłacił(a): {player.displayName}</label>)}
+          <Field name="reason" label="Uzasadnienie" />
+        </Form>
+      </details>
+      <div className="buttons"><button disabled={disabled} onClick={() => run(noDeal)}>Nic nie wydano — anuluj rozdanie</button>
+        <button disabled={disabled} onClick={() => run(() => observe('UNKNOWN'))}>Skutek nieznany</button></div>
     </>}
-    {!normal && !committing && !freshStep && <p>Ustal, co rzeczywiście wykonano. Nie wykonuj ponownie czynności z zapisanego planu. Jeśli skutku nie da się ustalić, wybierz „Skutek nieznany”.</p>}
+    {!normal && !committing && !freshStep && !dealOpen && <p>Ustal, co rzeczywiście wykonano. Nie wykonuj ponownie czynności z zapisanego planu. Jeśli skutku nie da się ustalić, wybierz „Skutek nieznany”.</p>}
     {committing ? <>
       <p>Pełne wykonanie planu jest już potwierdzone i zapisane. Nie powtarzaj czynności fizycznej; dokończ wyłącznie zapis w księdze.</p>
       <button className="primary" disabled={disabled}
         onClick={() => run(async () => { await exec({ type: 'INTENT_COMMIT', intentId: intent.id }); await startAfter(); })}>Zatwierdź zapis w księdze</button></> : <>
-      {!normal && <label>Zakres obserwacji<select value={key(scope)} onChange={event => setScope(event.target.value)}>
+      {!normal && !dealOpen && <label>Zakres obserwacji<select value={key(scope)} onChange={event => setScope(event.target.value)}>
         {scopes.map(row => <option key={key(row.scope)} value={key(row.scope)}>{row.label}</option>)}
       </select></label>}
-      {!normal && <><h3>{freshStep ? 'Wykonaj zapisany krok' : 'Zapisany plan do porównania z rzeczywistym skutkiem'}</h3>
-        <PlanSteps work={work} plan={plan} reference={!freshStep} /></>}
+      {!normal && !dealOpen && <><h3>{freshStep ? 'Wykonaj zapisany krok' : 'Zapisany plan do porównania z rzeczywistym skutkiem'}</h3>
+        {deal && !step ? <DealSummary work={work} plan={plan} /> : <PlanSteps work={work} plan={plan} reference={!freshStep} />}</>}
       {active.observations.length > 0 && <details><summary>Zapisane obserwacje tego zakresu</summary>
-        <ol>{active.observations.map(row => <li key={row.observationId}>{new Date(row.observedAt).toLocaleString('pl-PL')} · {row.effect}
+        <ol>{active.observations.map(row => <li key={row.observationId}>{new Date(row.observedAt).toLocaleString('pl-PL')} · {effectName(row.effect)}
           {row.reason ? ' · ' + row.reason : ''} · gotówka {row.cashInCents === null ? '—' : money(row.cashInCents)} / {row.cashOutCents === null ? '—' : money(row.cashOutCents)}</li>)}</ol>
       </details>}
-      {untouched && !normal && <Form label="Zapisz ustalone pełne wykonanie" run={run} disabled={disabled}
+      {untouched && !normal && !dealOpen && <Form label="Zapisz ustalone pełne wykonanie" run={run} disabled={disabled}
         action={establishedAndCommit}>
         <label className="check"><input type="checkbox" required /> Ustaliłem, że zapisany plan wykonano w całości.</label>
       </Form>}
@@ -262,11 +334,11 @@ function RecoveryScope({ work, run, exec, api, disabled, intent, preparation }: 
           kind: 'PLAN_CONFIRMED', planHash: step ? await recoveryStepPlanHash(intent.id, step) : intent.planHash,
           observationId: id(), confirmedByOperator: true,
         })}><label className="check"><input type="checkbox" required /> {freshStep ? 'Potwierdzam pełne wykonanie wskazanego planu.' : 'Ustaliłem, że zapisany krok wykonano w całości.'}</label></Form>}
-      {mayRecord && <div className="buttons"><button disabled={disabled} onClick={() => run(() => observe('NONE'))}>Nie wykonano żadnego ruchu</button>
+      {mayRecord && !dealOpen && <div className="buttons"><button disabled={disabled} onClick={() => run(() => observe('NONE'))}>Nie wykonano żadnego ruchu</button>
         <button disabled={disabled} onClick={() => run(() => observe('UNKNOWN'))}>Skutek nieznany</button></div>}
-      {mayRecord && <details><summary>Zapisz rzeczywiste wykonanie</summary>
+      {mayRecord && <details><summary>{dealOpen ? 'Szczegóły: inne kwoty lub ilości' : 'Zapisz rzeczywiste wykonanie'}</summary>
         <Form key={key(scope)} label="Zapisz zaobserwowany skutek" run={run} disabled={disabled} action={d => observe(d.get('effect') === 'FULL' ? 'FULL' : 'PARTIAL', d)}>
-          <label>Zakres wykonania<select name="effect"><option value="PARTIAL">Częściowy</option><option value="FULL">Pełny</option></select></label>
+          <label>Zakres wykonania<select name="effect"><option value="PARTIAL">Częściowe wykonanie</option><option value="FULL">Pełne wykonanie</option></select></label>
           {plan.cashMovements.map((row, i) => <Field key={row.movementPlanId} name={'cash' + i} label={'Faktyczna kwota ' + row.direction + ' (zł)'} mode="decimal" />)}
           {plan.chipMovements.map((row, i) => <Field key={row.movementPlanId} name={'chip' + i} label={'Faktyczne żetony · ' +
             (work.set?.colors.find(color => color.colorId === row.colorId)?.displayName ?? row.colorId) + ' · ' + row.destination} mode="numeric" />)}
@@ -306,7 +378,7 @@ function RecoveryScope({ work, run, exec, api, disabled, intent, preparation }: 
             <option value="" disabled>{usable(row) ? 'Wybierz potwierdzoną obserwację' : 'Brak aktualnej potwierdzonej obserwacji'}</option>
             {row.observations.map(observation => <option key={observation.observationId} value={observation.observationId}
               disabled={usable(row)?.observationId !== observation.observationId}>
-              {new Date(observation.observedAt).toLocaleString('pl-PL')} · {observation.effect}
+              {new Date(observation.observedAt).toLocaleString('pl-PL')} · {effectName(observation.effect)}
             </option>)}
           </select></label>)}
           <label>Wynik uzgodnienia<select name="action"><option value="COMMIT_PARTIAL">Częściowy</option><option value="COMMIT_FULL">Pełny</option>

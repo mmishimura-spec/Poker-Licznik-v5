@@ -6,7 +6,7 @@
 
 **GAP-AS07-01 wariant D (APPROVED 2026-12-10).** Brak obowiązku odczytu starszych backupów TEST i migracji nieistotnych danych testowych. Niekompatybilne kontrakty wersjonuj jawnie (schemat danych 3: `SESSION_SETTLED.inventoryId=null` w normalnej ścieżce AS07; obecnie schemat 4: `START_DEAL`, SIMPLIFY-UX), odmawiaj przed mutacją, odcinaj starszego klienta, czysta instalacja TEST tylko jawnie autoryzowana; bez automatycznego kasowania i współdziałania niekompatybilnych writerów. Nie dotyczy PROD ani pełnego backup/restore/recovery aktualnej wersji. [AS07](docs/as07-cashbox-simplification.md).
 
-**SIMPLIFY-UX (APPROVED 2026-12-11, Issue #20).** Start gry jedną tabelą i jednym `START_DEAL` (trwały plan, jedno świadome potwierdzenie, atomowe księgowanie, recovery bez automatycznego powtórzenia). UX-23 R2: bez rutynowego liczenia gotówki przed/po grze; obowiązkowe przy inicjalizacji, przed aktywacją STANDARD restore, rozbieżności i nieznanym skutku. [SIMPLIFY-UX](docs/simplify-ux.md). UI-02E wstrzymane.
+**SIMPLIFY-UX (APPROVED 2026-12-11, Issue #20).** Start gry jedną tabelą i jednym `START_DEAL` (trwały plan, jedno świadome potwierdzenie, atomowe księgowanie, recovery bez automatycznego powtórzenia). UX-23 R2: bez rutynowego liczenia gotówki przed/po grze; obowiązkowe przy inicjalizacji, przed aktywacją STANDARD restore, rozbieżności i nieznanym skutku. [SIMPLIFY-UX](docs/simplify-ux.md). TEST V7: nietknięty `START_DEAL` ma zawsze jedno potwierdzenie (świeżość widoku nie decyduje o wyniku). UI-02E wstrzymane.
 
 [DEC-595](docs/93-dec-595-monetary-opening.md) określa pieniężny bilans otwarcia od zera albo z jedną historyczną grą. Ewidencja fizyczna żetonów jest odrębna.
 

@@ -211,7 +211,8 @@ export function GamePanel(props: OperationProps) {
       </> : !work.intent && !draft.payload.startExecutionPlan.players.some(row => hasFunding(row.fundingId)) ?
         <DealReady {...props} /> : !work.intent && <Tile title="Dokończ rozdanie">
         <p>Część rozdania jest już zaksięgowana. Pozostałym graczom wydaj wpisowe pojedynczo albo rozpocznij grę, gdy wszyscy mają wpisowe.</p>
-        <div className="issue-list">{draft.payload.startExecutionPlan.players.map(row => {
+        <div className="issue-list">{[...draft.payload.startExecutionPlan.players].sort((a, b) => work.players.findIndex(player => player.id === a.playerId) -
+          work.players.findIndex(player => player.id === b.playerId)).map(row => {
           const funded = hasFunding(row.fundingId);
           return <div key={row.playerId} className="row"><span>{work.players.find(player => player.id === row.playerId)?.displayName}</span>
             <small className="grow">{money(row.targetCents)}{row.cashOfferedCents ? ', w tym gotówka ' + money(row.cashOfferedCents) : ''}</small>

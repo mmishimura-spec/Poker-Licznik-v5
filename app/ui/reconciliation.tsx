@@ -2,7 +2,7 @@ import type { Workspace } from './commands';
 import { Activate } from './installation';
 import { CashControl, ChipControl } from './operations';
 import type { OperationProps } from './operations';
-import { freshPreparation, intentStatusName, operationName, Recovery } from './recovery';
+import { dealPending, freshPreparation, intentStatusName, operationName, Recovery } from './recovery';
 import type { FreshPreparation } from './recovery';
 import { Tile } from './forms';
 
@@ -34,11 +34,13 @@ export function reconciliationItems(work: Workspace | null, interrupted: boolean
     const fresh = freshPreparation(work, preparation);
     const normal = intent.status === 'PREPARED' && !intent.observations.length && !intent.recoverySteps.length &&
       fresh?.stepId === null && fresh.planHash === intent.planHash;
-    items.push({ key: 'intent', cause: operationName(intent.operationType), state: intent.status === 'PREPARED' && !normal ? 'przygotowana wcześniej, ustal rzeczywisty skutek' : intentStatusName(intent.status),
-      action: normal ? 'Wykonaj zapisany plan i potwierdź pełne wykonanie albo zapisz inny skutek.' :
+    const deal = dealPending(intent);
+    items.push({ key: 'intent', cause: operationName(intent.operationType), state: deal && !normal ? 'czeka na potwierdzenie wyniku' :
+      intent.status === 'PREPARED' && !normal ? 'przygotowana wcześniej, ustal rzeczywisty skutek' : intentStatusName(intent.status),
+      action: deal && !normal ? 'Zatwierdź rozdanie, jeśli wykonano całość, albo wybierz rzeczywisty wynik. Nie powtarzaj rozdania.' : normal ? 'Wykonaj zapisany plan i potwierdź pełne wykonanie albo zapisz inny skutek.' :
         intent.status === 'PHYSICAL_CONFIRMED' && !intent.recoverySteps.length ? 'Dokończ zapis w księdze bez powtarzania czynności.' :
           'Zapisz rzeczywisty skutek, a następnie rozlicz operację. Nie powtarzaj zapisanej czynności.',
-      where: 'Uzgodnienia', severity: normal ? 'normal' : intent.status === 'PHYSICAL_CONFIRMED' ? 'warning' : 'danger' });
+      where: 'Uzgodnienia', severity: normal ? 'normal' : deal ? 'warning' : intent.status === 'PHYSICAL_CONFIRMED' ? 'warning' : 'danger' });
   }
   const cash = work.controls.find(row => row.status === 'PENDING' || row.status === 'MISMATCH');
   const difference = cash?.observations.at(-1)?.differenceCents;

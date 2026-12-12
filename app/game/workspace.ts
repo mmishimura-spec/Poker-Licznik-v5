@@ -4,6 +4,10 @@ import { validateLedger } from '../finance/ledger';
 import { requireState } from '../storage/internal/schema';
 import type { Stores } from '../storage/internal/schema';
 
+// UX-32: one player order everywhere in the view — the player list order (Polish collation, then identity).
+const collator = new Intl.Collator('pl');
+const byName = (a: string, b: string, x: string, y: string) => collator.compare(a, b) || (x < y ? -1 : x > y ? 1 : 0);
+
 export async function readWorkspace(db: Stores) {
   const names = ['metadata', 'players', 'accounts', 'games', 'gameParticipants', 'gameDrafts', 'settings', 'chipSets',
     'chipMovements', 'operationIntents', 'ledgerTransactions', 'ledgerEntries', 'cashReconciliations',
@@ -34,9 +38,12 @@ export async function readWorkspace(db: Stores) {
     })) ?? [];
     const scope = <T extends { dataGenerationId: string }>(rows: T[]) =>
       rows.filter(row => row.dataGenerationId === root.dataGenerationId);
+    players.sort((a, b) => byName(a.displayName, b.displayName, a.id, b.id));
+    const playerName = (playerId: string, fallback: string) => players.find(row => row.id === playerId)?.displayName ?? fallback;
     return { root, players, games, game, draft, intent, settings, set, colors, revisions, backups,
       initialStockConfirmed: !!set && stockInitialized(set, sets, movements, inventories),
-      roster: participants.filter(row => row.gameId === game?.id).sort((a, b) => a.position - b.position),
+      roster: participants.filter(row => row.gameId === game?.id).sort((a, b) => byName(playerName(a.playerId, a.playerNameSnapshot),
+        playerName(b.playerId, b.playerNameSnapshot), a.id, b.id)),
       intents: intents.filter(row => row.sessionId === game?.sessionId), cash: ledger.cash,
       pool: accounts.find(row => row.type === 'GAME_POOL' && row.ownerId === game?.sessionId),
       balances: ledger.balances, controls: scope(controls), inventories: scope(inventories),
