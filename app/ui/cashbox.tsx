@@ -122,13 +122,16 @@ export function SetupCashbox({ api, setup, run, disabled, environment }: SetupPr
           'Wpisz ilości ponownie i potwierdź je; zapas początkowy możesz też wpisać w Kasetce po bilansie otwarcia.');
       }
     }} after={() => setExtra(0)}>
-      {rows.map(({ key, color }, i) => <fieldset key={key} className="field-grid color-row">
+      {rows.map(({ key, color }, i) => <fieldset key={key} className="color-row removable"><div className="field-grid">
         <Field name={'color' + i} label={'Nazwa koloru ' + (i + 1)} initial={color.displayName} />
         {denominationField(key, i)}
         <Field name={'hex' + i} label={'Wygląd ' + (i + 1)} type="color" initial={color.displayColor} />
-        {quantityField(key, 'Ilość w kasetce ' + (i + 1))}
-        <button type="button" disabled={rows.length + extra <= 1} onClick={() => setRows(rows.filter(row => row.key !== key))}>
-          Usuń kolor {color.displayName}</button>
+        {quantityField(key, 'Ilość w kasetce ' + (i + 1))}</div>
+        {/* UX-30: a narrow icon column; the accessible name stays explicit and the touch target is 48 px. */}
+        <button type="button" className="icon-button" aria-label={'Usuń kolor ' + color.displayName} title={'Usuń kolor ' + color.displayName}
+          disabled={rows.length + extra <= 1} onClick={() => setRows(rows.filter(row => row.key !== key))}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor"
+            d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z" /></svg></button>
       </fieldset>)}
       {Array.from({ length: extra }, (_, j) => {
         const i = rows.length + j, key = 'new' + j;
@@ -197,14 +200,16 @@ export function CashboxState({ work }: { work: Workspace }) {
   </Tile>;
 }
 
-type Step = { label: string; done: boolean; where: string };
-export function SetupChecklist({ steps }: { steps: Step[] }) {
+type Step = { label: string; done: boolean; where: 'Gracze' | 'Kasetka' | 'Kasa' | 'Rozgrywka' };
+export function SetupChecklist({ steps, open }: { steps: Step[]; open?: (section: Step['where']) => void }) {
   const next = steps.find(step => !step.done);
   return <Tile title="Pierwsza konfiguracja">
     <ol className="checklist">{steps.map(step => <li key={step.label} className={step.done ? 'done' : step === next ? 'current' : ''}>
       <span aria-hidden="true">{step.done ? '✓' : '•'}</span><span>{step.label}<small>{step.done ? 'Wykonano' : 'Do wykonania · ' + step.where}</small></span>
     </li>)}</ol>
-    {next ? <p className="next" role="note"><strong>Następna czynność:</strong> {next.label} ({next.where}).</p> :
+    {next ? <p className="next" role="note"><strong>Następna czynność:</strong> {next.label} ({next.where}).</p> : null}
+    {next && open && <button className="primary" onClick={() => open(next.where)}>Przejdź do: {next.where}</button>}
+    {next ? null :
       <p className="next" role="note">Konfiguracja zakończona.</p>}
   </Tile>;
 }

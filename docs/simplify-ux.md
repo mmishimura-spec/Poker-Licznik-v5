@@ -28,3 +28,9 @@ Gracze → Kasa → Kasetka (definicje, ilości, jedno potwierdzenie zapasu) →
 
 ## Pozostałe
 Dokupienie bez osobnej akceptacji przydziału (pełny przydział); nazwy etapów: Przygotowanie, Rozdanie, Gra, Podliczanie, Rozliczenie, Zakończenie; opis miejsca zapisu kopii (wybiera przeglądarka/system). Etykieta TEST `5.0.0-test.6`.
+
+## TEST V7 — poprawki po TEST V6 (Issue #20, 2026-12-12)
+- **UX-35 (przyczyna):** stan „świeżego przygotowania” planu był wyłącznie w pamięci widoku i był świadomie zapominany przy `pagehide`/`visibilitychange` (wygaszenie ekranu iPada, przełączenie aplikacji) oraz przy restarcie. Fizyczne rozdanie 8 graczom trwa minuty, więc ekran gasł; po wybudzeniu arkusz rozdania zamieniał się w ogólne recovery („przygotowana wcześniej”), a intencja pozostawała PREPARED (pula 0, Uzgodnienia 1). Odtworzone testem przez UI. Silnik, CAS, receipt i rewizje działały poprawnie.
+- **UX-35 (poprawka):** nietknięta intencja `START_DEAL` (PREPARED, bez obserwacji) zawsze pokazuje arkusz rozdania z jednym potwierdzeniem „Zatwierdź rozdanie” (INTENT_CONFIRM → INTENT_COMMIT → SESSION_START). Po utracie świeżości zmienia się tylko tytuł i ostrzeżenie „Nie powtarzaj rozdania”; brak automatycznego potwierdzenia lub ponowienia. Trwałe etapy, CAS, receipt i Web Locks bez zmian; kontrakt i schemat 4 bez zmian.
+- **UX-34:** wyniki rozdania jednym działaniem: pełne; częściowe (zaznaczeni gracze, COMMIT_PARTIAL, pozostali przez BUY_IN); nic nie wydano (NONE + CANCEL_NO_NET_EFFECT); skutek nieznany. Podsumowanie w jednej linii, szczegóły per gracz na żądanie, polskie nazwy wyników, wszystkie obserwacje zachowane.
+- **UX-30–33:** kosz w wąskiej kolumnie (nazwa dostępna, cel 48 px); zapas początkowy tylko w Kasetce z przekierowaniami; kolejność graczy wg listy graczy we wszystkich widokach; suma rezerw po rozdaniu. Etykieta `5.0.0-test.7`.

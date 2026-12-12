@@ -54,13 +54,8 @@ test('S29–S30: offline reload and guarded same-schema update preserve real loc
     });
     expect(stale).toEqual({ ok: false });
 
-    // No physical step happened: record NONE, resolve without net effect, then cancel the prepared game.
-    await page.getByRole('button', { name: 'Nie wykonano żadnego ruchu' }).click();
-    await page.getByRole('combobox', { name: 'Operacja podstawowa' }).selectOption({ index: 1 });
-    await page.getByRole('combobox', { name: 'Wynik uzgodnienia' }).selectOption('CANCEL_NO_NET_EFFECT');
-    const resolve = page.getByRole('button', { name: 'Rozlicz wybrane fakty' });
-    await resolve.locator('xpath=ancestor::form').getByLabel('Uzasadnienie', { exact: true }).fill('Brak fizycznego skutku');
-    await resolve.click();
+    // No physical step happened: one action records NONE and resolves without net effect (UX-34), then cancel the game.
+    await page.getByRole('button', { name: 'Nic nie wydano — anuluj rozdanie' }).click();
     await expect(page.getByRole('heading', { name: 'Rozdanie przygotowane' })).toBeVisible();
     await page.getByRole('button', { name: 'Kasa', exact: true }).click();
     await page.getByRole('button', { name: 'Dobrowolna kontrola gotówki' }).click();

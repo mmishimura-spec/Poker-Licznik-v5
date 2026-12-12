@@ -273,7 +273,11 @@ export function Home({ environment }: { environment: Environment }) {
     guard?.(current);
     const epoch = documentEpoch.current;
     setPreparation(undefined);
-    const { response, instruction } = await send(api, current, payload);
+    const { response, instruction } = await send(api, current, payload).catch(async (error: unknown) => {
+      // A refusal may still have committed durable evidence (RECOVERY_REQUIRED); the next step reads the stored state.
+      transaction.current = await api.workspace().catch(() => null) ?? current;
+      throw error;
+    });
     const next = await api.workspace();
     transaction.current = next;
     if (instruction && response.status === 'COMMITTED' && 'result' in response &&
@@ -389,7 +393,7 @@ export function Home({ environment }: { environment: Environment }) {
           Nie ma żadnych operacji ani kontroli wymagających Twojego działania.</p></Tile>}
         {section === 'Rozgrywka' && <SetupChecklist steps={setupSteps({ players: setup.players.length, definitions: Boolean(setup.chipSet),
           quantities: draftComplete(readDraft(environment, setup.chipSet), setup.chipSet?.colors.map(color => color.colorId) ?? []),
-          opened: false, stock: false, ready: false })} />}
+          opened: false, stock: false, ready: false })} open={setSection} />}
         {section === 'Kasa' && <Install api={api} setup={setup} environment={environment} run={run} disabled={busy} />}
         {section === 'Kasetka' && <SetupCashbox key={setup.chipSet?.chipSetId ?? 'empty'} api={api} setup={setup} run={run} disabled={busy} environment={environment} />}
         {section === 'Historia' && <Tile title="Historia rozgrywek"><p>Brak rozgrywek przed bilansem otwarcia.</p></Tile>}
@@ -416,9 +420,14 @@ export function Home({ environment }: { environment: Environment }) {
             <small>{work?.game ? 'Gra ' + work.game.gameNumber + ' · ' + work.game.gameDate : 'Brak aktywnej gry'}</small></div>
             <div className="hero-art" aria-hidden="true">♦</div></div>
             {!context.work.game && !context.work.initialStockConfirmed && <><SetupChecklist steps={setupSteps({ players: context.work.players.length,
-              definitions: true, quantities: true, opened: true, stock: false, ready: false })} /><InitialStock {...context} /></>}
+              definitions: true, quantities: true, opened: true, stock: false, ready: false })} open={setSection} /></>}
             <GamePanel {...context} /></>}
-          {!recovering && section === 'Kasa' && <div className="cards"><InitialStock {...context} /><CashControl {...context} /><Reserves work={context.work} />
+          {!recovering && section === 'Kasa' && <div className="cards">
+            {/* UX-31: the initial stock is recorded only in Kasetka; Kasa points there. */}
+            {!context.work.game && !context.work.initialStockConfirmed && <Tile title="Zapas początkowy">
+              <p>Bilans otwarcia jest zatwierdzony. Zapas początkowy żetonów zapisz jednym potwierdzeniem w Kasetce.</p>
+              <button className="primary" onClick={() => setSection('Kasetka')}>Przejdź do Kasetki</button></Tile>}
+            <CashControl {...context} /><Reserves work={context.work} />
             <Withdrawal {...context} /><Recovery {...context} /></div>}
           {!recovering && section === 'Kasetka' && <div className="cards"><CashboxState work={context.work} /><InitialStock {...context} />
             <ChipControl {...context} />{context.work.initialStockConfirmed && <StockChanges {...context} />}<ChipSettings {...context} />

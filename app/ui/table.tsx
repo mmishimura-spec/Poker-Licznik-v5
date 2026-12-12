@@ -3,7 +3,7 @@ import { cents, count, money } from './commands';
 import type { Workspace } from './commands';
 import { Counts, Field, Form, fromCounts, Tile } from './forms';
 import type { OperationProps } from './operations';
-import { freshPreparation } from './recovery';
+import { dealPending, freshPreparation } from './recovery';
 
 // UI2-06/07: presentation of the game table. Every action below issues the same commands and payloads as before; the engine
 // keeps all gates (DEC-578–582), CAS, receipts and the physical PREPARED → PHYSICAL_CONFIRMED → FINAL flow.
@@ -53,6 +53,7 @@ function intentNext(work: Workspace, preparation?: OperationProps['preparation']
     fresh?.stepId === null && fresh.planHash === intent.planHash) || (step !== undefined && fresh?.stepId === step.stepId);
   if (instruction) return intent.operationType === 'GAME_SETTLEMENT' ? 'Wykonaj plan rozliczenia z arkusza poniżej i potwierdź wykonanie.' :
     'Wykonaj czynność z arkusza poniżej i potwierdź wykonanie.';
+  if (dealPending(intent)) return 'Rozdanie czeka na potwierdzenie. Zatwierdź je, jeśli wykonano całość; nie powtarzaj rozdania.';
   if (intent.status === 'PHYSICAL_CONFIRMED' && !intent.recoverySteps.length)
     return 'Czynność fizyczna jest już potwierdzona. Dokończ zapis w księdze w arkuszu poniżej; nie powtarzaj jej.';
   return 'Operacja została przerwana. W arkuszu poniżej ustal rzeczywisty skutek; nie powtarzaj czynności fizycznej.';

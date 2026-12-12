@@ -94,7 +94,7 @@ test('Tablet: actual opening, guarded preparation, Worker allocation and durable
   await expect(resolve).toBeDisabled();
   await page.getByRole('button', { name: 'Nie wykonano żadnego ruchu' }).tap();
   const choice = page.getByRole('combobox', { name: 'Operacja podstawowa' });
-  await expect(choice.locator('option', { hasText: 'UNKNOWN' })).toBeDisabled();
+  await expect(choice.locator('option', { hasText: 'skutek nieznany' })).toBeDisabled();
   await choice.selectOption({ index: 2 });
   await page.getByRole('combobox', { name: 'Wynik uzgodnienia' }).selectOption('CANCEL_NO_NET_EFFECT');
   const resolution = page.getByRole('button', { name: 'Rozlicz wybrane fakty' }).locator('xpath=ancestor::form');

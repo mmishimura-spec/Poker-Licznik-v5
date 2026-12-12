@@ -222,11 +222,11 @@ test('B: DEC-581/582 with two active participants — full return and exit are r
 
 test('C: build metadata — release label under the name (rail and mobile header), details in Ustawienia, real commit or none', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('version')).toHaveText(/^5\.0\.0-test\.6/);
+  await expect(page.getByTestId('version')).toHaveText(/^5\.0\.0-test\.7/);
   const head = (() => { try { return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { return null; } })();
   await goTo(page, 'Ustawienia');
   const tile = page.getByRole('heading', { name: 'Wersja aplikacji' }).locator('xpath=ancestor::section[1]');
-  await expect(tile).toContainText('5.0.0-test.6');
+  await expect(tile).toContainText('5.0.0-test.7');
   await expect(tile).toContainText('TEST');
   await expect(tile).toContainText('Kontrakt poleceńv2');
   await expect(tile).toContainText('Silnik5.0.0');
@@ -235,7 +235,7 @@ test('C: build metadata — release label under the name (rail and mobile header
   else await expect(tile).toContainText('nieznany — kompilacja bez identyfikatora');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByTestId('mobile-version')).toBeVisible();
-  await expect(page.getByTestId('mobile-version')).toHaveText(/^5\.0\.0-test\.6/);
+  await expect(page.getByTestId('mobile-version')).toHaveText(/^5\.0\.0-test\.7/);
 });
 
 test('C: iPad portrait and landscape — stage guide, participant cards, action sheet and counting without horizontal overflow', async ({ page }, info) => {
