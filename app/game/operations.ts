@@ -9,7 +9,7 @@ import type { InternalRules } from '../storage/internal/writer';
 import { allocationInput, validateAllocation } from './allocation';
 import { gameRule, standard, uuid, verify } from './context';
 import type { GameContext } from './context';
-import { freshCash, hasOpenInventory, settlementInventory } from './controls';
+import { hasOpenCashControl, hasOpenInventory, settlementInventory } from './controls';
 import { cashMove, movement, prepare, transaction } from './physical';
 import type { PlannedMovement } from './physical';
 
@@ -65,6 +65,43 @@ export function prepareBuyIn(context: GameContext) {
     fundingIds: [player.fundingId], movements: player.issuedChips.map(({ colorId, quantity }) => chipMovement(set, id,
       game.sessionId, player.playerId, 'INITIAL_DEAL', 'AVAILABLE', 'IN_GAME', colorId, quantity, entry.transactionId)),
     cash: result.received ? [cashMove(result.received, 'CASH_IN', player.playerId, player.fundingId)] : [] });
+}
+
+// SIMPLIFY-UX UX-29: the whole starting deal of the frozen plan as one durable PREPARED intent before any chips or cash
+// change hands. One FULL confirmation books every player atomically; a partial or uncertain deal goes through the
+// ordinary recovery per planned movement, never by repeating movements. Funding stays one OPENING event per player.
+function prepareStartDeal(context: GameContext) {
+  const command = commandSchemas.START_DEAL.parse(context.request.payload);
+  const game = context.session(command.sessionId, 'PREPARATION'), draft = context.activeDraft('PREPARATION');
+  const plan = draft.payload.startExecutionPlan;
+  verify(plan && same(plan.allocation, command.allocation), 'Not the frozen starting allocation');
+  const roster = context.roster(game).filter((row) => row.status === 'SELECTED');
+  verify(roster.length === plan.players.length && plan.players.every((player) => roster.some((member) =>
+    member.id === player.participantId && member.playerId === player.playerId)), 'Roster differs from the frozen plan');
+  const proven = context.funding();
+  verify(plan.players.every((player) => !proven.sources.has(player.fundingId)), 'Starting funding already assigned');
+  verify(!context.data.operationIntents.some((row) => row.sessionId === game.sessionId && row.payload.kind === 'BUY_IN' &&
+    row.status !== 'CANCELLED'), 'Starting deal already continued per player');
+  const ledger = context.ledger(), cash = context.account('CASH', null), pool = context.account('GAME_POOL', game.sessionId);
+  const id = uuid(), set = context.gameSet();
+  const transactions = [], movements = [], cashMoves = [];
+  let issued = 0n;
+  for (const player of plan.players) {
+    const reserve = context.account('PLAYER_RESERVE', player.playerId);
+    verify(ledger.balances.get(reserve) === player.reserveBeforeCents, 'Starting reserve changed');
+    const { result, issue } = fund(cash, reserve, pool, { type: 'OPENING', availableReserve: player.reserveBeforeCents,
+      received: player.cashOfferedCents, issued: player.allocatedCents, returned: 0, limit: player.targetCents });
+    const entry = transaction(context, result.received === 0 ? 'CARRY_IN' : 'BUY_IN', issue,
+      { sessionId: game.sessionId, playerId: player.playerId, cashEffectType: result.received === 0 ? 'NONE' : 'CASH_IN' });
+    transactions.push(entry);
+    movements.push(...player.issuedChips.map(({ colorId, quantity }) => chipMovement(set, id, game.sessionId, player.playerId,
+      'INITIAL_DEAL', 'AVAILABLE', 'IN_GAME', colorId, quantity, entry.transactionId)));
+    if (result.received) cashMoves.push(cashMove(result.received, 'CASH_IN', player.playerId, player.fundingId));
+    issued += exact(result.issued);
+  }
+  return prepare(context, { kind: 'START_DEAL', sessionId: game.sessionId, startExecutionPlan: plan },
+    { id, sessionId: game.sessionId, playerId: null, amountCents: persisted(issued, 1), transactions, movements, cash: cashMoves,
+      fundingIds: plan.players.map((player) => player.fundingId) });
 }
 
 async function prepareRebuy(context: GameContext) {
@@ -123,12 +160,14 @@ export function settlementCounts(context: GameContext, counts: ReturnType<typeof
 
 export const operationRules: InternalRules = {
   BUY_IN: gameRule('R', standard('INTENT_PREPARED'), prepareBuyIn, preflight),
+  START_DEAL: gameRule('R', standard('INTENT_PREPARED'), prepareStartDeal, preflight),
   REBUY: gameRule('R', standard('INTENT_PREPARED'), prepareRebuy, preflight),
   CASH_WITHDRAWAL: gameRule('R', standard('INTENT_PREPARED'), (context) => {
     const command = commandSchemas.CASH_WITHDRAWAL.parse(context.request.payload);
     context.requireStatus('READY', 'COMPLETED');
     verify(command.requestedCents <= 10000000, 'Withdrawal amount outside allowed range');
-    freshCash(context, context.game?.sessionId ?? null);
+    // UX-23 R2: the withdrawal confirms the amount actually handed over (FULL of its plan); no routine count of the whole cash.
+    verify(!hasOpenCashControl(context), 'An open cash control must be finished');
     const reserve = context.account('PLAYER_RESERVE', command.playerId), cash = context.account('CASH', null);
     const before = context.ledger().balances.get(reserve)!;
     requireState(before >= command.requestedCents, 'INSUFFICIENT_RESERVE', 'Insufficient reserve for withdrawal');

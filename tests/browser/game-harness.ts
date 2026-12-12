@@ -19,7 +19,7 @@ import type { Intent } from '../../app/game/physical';
 
 const id = (number: number) => contractSchemas.U.parse('00000000-0000-4000-8000-' + number.toString(16).padStart(12, '0'));
 const ids = { alice: id(2), bob: id(3), red: id(4), blue: id(5), game: id(6), session: id(7), family: id(8), set: id(9), carol: id(12) };
-const build = { buildId: '4'.repeat(64), version: '5.0.0', environment: 'TEST' as const, minSchemaVersion: 3, maxSchemaVersion: 3 };
+const build = { buildId: '4'.repeat(64), version: '5.0.0', environment: 'TEST' as const, minSchemaVersion: 4, maxSchemaVersion: 4 };
 let db: Stores | undefined;
 async function opened() { return db ??= await openStores('TEST'); }
 async function current() {
@@ -179,11 +179,14 @@ async function commitFull() {
   await doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation: planConfirmation(intent.planHash) });
   return doCommand({ type: 'INTENT_COMMIT', intentId: intent.id });
 }
-async function start(gameId = ids.game, sessionId = ids.session, cash = 2100, threePlayers = false) {
+async function start(gameId = ids.game, sessionId = ids.session, cash = 2100, threePlayers = false, deal = false) {
   const matrix = await preparation(gameId, sessionId, cash, threePlayers);
   await doCommand({ type: 'ALLOCATION_ACCEPT', sessionId, allocation: matrix });
   const roster = await (await opened()).main.getStore('gameParticipants').where('gameId').equals(gameId).toArray();
-  for (const { id: participantId, playerId } of roster.sort((a, b) => a.position - b.position)) {
+  if (deal) {
+    await doCommand({ type: 'START_DEAL', sessionId, allocation: matrix });
+    await commitFull();
+  } else for (const { id: participantId, playerId } of roster.sort((a, b) => a.position - b.position)) {
     await doCommand({ type: 'BUY_IN', participantId, sessionId, allocation: matrix,
       cashOfferedCents: playerId === ids.alice ? 200 : 0, targetCents: 1000 });
     await commitFull();

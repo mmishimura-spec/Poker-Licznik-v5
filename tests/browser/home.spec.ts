@@ -74,32 +74,20 @@ test('Tablet: actual opening, guarded preparation, Worker allocation and durable
     await expect(target.getByText('Gra 1 · 2025-01-19 · Historyczna')).toBeVisible();
   } finally { await restored.close(); }
   await goTo(page, 'Rozgrywka');
-  await expect(page.getByRole('button', { name: 'Przygotuj grę' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Rozdziel żetony' })).toBeDisabled();
   await registerPhysicalStock(page, 500, false);
   await page.reload();
   await goTo(page, 'Kasetka');
   await expect(page.getByRole('row', { name: /Niebieski 0,05 zł 500 0 0 0/ })).toBeVisible();
   await goTo(page, 'Uzgodnienia');
   await expect(page.getByRole('heading', { name: 'Wszystko w porządku' })).toBeVisible();
+  // SIMPLIFY-UX: no routine cash count before the game (UX-23 R2); one table of players and deposits (UX-24–27).
   await goTo(page, 'Rozgrywka');
-  await page.getByRole('button', { name: 'Kontrola przed grą' }).tap();
-  await page.getByLabel('Policzona gotówka (zł)').fill('20');
-  await page.getByRole('button', { name: 'Zapisz rzeczywiste liczenie' }).tap();
-  await page.getByRole('button', { name: 'Przygotuj grę' }).tap();
-  await expect(page.getByRole('heading', { name: 'Skład i wpisowe' })).toBeVisible();
-  for (const player of ['Alicja', 'Robert']) {
-    await page.getByRole('combobox', { name: 'Gracz' }).selectOption({ label: player });
-    await page.getByRole('button', { name: 'Dodaj uczestnika' }).tap();
-  }
-  await page.getByRole('button', { name: 'Zapisz dopłaty i oblicz' }).tap();
-  await expect(page.getByRole('heading', { name: 'Podgląd przydziału' })).toBeVisible();
-  await page.getByRole('button', { name: 'Akceptuj przydział' }).tap();
-  await expect(page.getByRole('heading', { name: 'Rozdaj przygotowane żetony' })).toBeVisible();
-  await expect(page.getByText('0,00 zł', { exact: true })).toBeVisible();
-  const prepare = page.getByRole('button', { name: 'Przygotuj wydanie' }).first();
-  await prepare.tap();
+  await expect(page.getByRole('heading', { name: 'Start gry i wpłaty' })).toBeVisible();
+  for (const player of ['Alicja', 'Robert']) await page.getByLabel('Gra: ' + player).check();
+  await page.getByRole('button', { name: 'Rozdziel żetony' }).tap();
+  await expect(page.getByRole('heading', { name: 'Rozdaj żetony i przyjmij wpłaty' })).toBeVisible({ timeout: 15_000 });
   // UI-02B: the normal PREPARED plan is a neutral instruction sheet; other outcomes stay directly available on it.
-  await expect(page.getByRole('heading', { name: 'Wykonaj czynność fizyczną' })).toBeVisible();
   await page.getByRole('button', { name: 'Skutek nieznany' }).tap();
   await expect(page.getByRole('heading', { name: 'Operacja oczekuje na rozliczenie' })).toBeVisible();
   const resolve = page.getByRole('button', { name: 'Rozlicz wybrane fakty' });
@@ -113,10 +101,9 @@ test('Tablet: actual opening, guarded preparation, Worker allocation and durable
   await resolution.getByLabel('Uzasadnienie', { exact: true }).fill('Brak fizycznego skutku potwierdzony po kontroli');
   await resolve.tap();
   await expect(page.getByRole('heading', { name: 'Operacja oczekuje na rozliczenie' })).toHaveCount(0);
-  await expect(page.getByText('0,00 zł', { exact: true })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Rozdaj przygotowane żetony' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Rozpocznij grę' })).toBeDisabled();
+  await expect(page.getByRole('heading', { name: 'Rozdanie przygotowane' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Przygotuj rozdanie' })).toBeEnabled();
 });
 
 test('DEC-594: a configuration backup restores only setup to a fresh installation', async ({ browser, page }) => {

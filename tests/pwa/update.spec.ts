@@ -21,7 +21,6 @@ async function configure(page: Page) {
     await page.getByLabel('Nominał (zł) ' + (i + 1)).fill(value);
     await page.getByLabel('Ilość w kasetce ' + (i + 1)).fill('100');
   }
-  await page.getByLabel('Potwierdzam, że wpisane ilości odpowiadają rzeczywistej zawartości kasetki.').check();
   await page.getByRole('button', { name: 'Zapisz definicje i ilości' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Zapisano.' })).toBeVisible();
   await goTo(page, 'Gracze');

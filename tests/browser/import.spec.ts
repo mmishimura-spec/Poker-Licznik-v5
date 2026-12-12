@@ -158,7 +158,7 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
       .filter((row: { payload: { action: string } }) => row.payload.action === 'SESSION_SETTLED')
       .map((row: { payload: { inventoryId: unknown } }) => row.payload.inventoryId);
     // GAP-AS07-01 D: older schema copies (same bytes, correctly re-hashed) are refused, never migrated.
-    const legacyTexts = await Promise.all([1, 2].map(async version => {
+    const legacyTexts = await Promise.all([1, 2, 3].map(async version => {
       const legacy = JSON.parse(exported.payload);
       legacy.schemaVersion = version;
       legacy.data.metadata[0].schemaVersion = version;
@@ -194,9 +194,9 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
         const file = new File([externalText], 'input.json');
         const type = 'EXTERNAL';
         const copy = await window.dev05.readBackup(file, 'TEST', type);
-        if (copy.snapshot.schemaVersion !== 3) throw new Error('Expected current snapshot schema 3');
+        if (copy.snapshot.schemaVersion !== 4) throw new Error('Expected current snapshot schema 4');
         const build = { ...copy.snapshot.data.metadata[0]!.activeBuild, buildId: '5'.repeat(64),
-          minSchemaVersion: 3, maxSchemaVersion: 3 };
+          minSchemaVersion: 4, maxSchemaVersion: 4 };
         const payload = { backupId: copy.snapshot.backupId, checksum: copy.checksum, reason: 'Próba rzeczywista',
           ...(mode === 'STANDARD' ? { type: 'RESTORE', mode } :
             { type: 'EMERGENCY_TAKEOVER', sourceUnavailableConfirmed: true, noOtherActiveTargetConfirmed: true }) };
@@ -240,10 +240,10 @@ test('New installations share STANDARD restore and preserve the EMERGENCY financ
         return { deny, image, stages, imported, activation, beforeActivation, stats, reports, refused, untouched };
       }, { mode, externalText: source.externalText, legacyTexts: source.legacyTexts });
       expect(source.settledNull).toEqual([null]);
-      expect(result.refused).toEqual(['UNKNOWN_CONTRACT_VERSION', 'UNKNOWN_CONTRACT_VERSION']);
+      expect(result.refused).toEqual(['UNKNOWN_CONTRACT_VERSION', 'UNKNOWN_CONTRACT_VERSION', 'UNKNOWN_CONTRACT_VERSION']);
       expect(result.untouched).toMatchObject({ root: undefined });
       expect(result.stages).toEqual(sequence.slice(1));
-      expect(result.imported.metadata).toMatchObject([{ schemaVersion: 3, authorityStatus: 'RECOVERY_PENDING' }]);
+      expect(result.imported.metadata).toMatchObject([{ schemaVersion: 4, authorityStatus: 'RECOVERY_PENDING' }]);
       expect(result.image.metadata).toMatchObject([{ authorityStatus: mode === 'STANDARD' ? 'ACTIVE' : 'RECOVERY_PENDING' }]);
       expect(result.image.ledgerEntries).toEqual(source.sourceImage.ledgerEntries);
       expect(result.stats.dataGenerationId).not.toEqual(source.stats.dataGenerationId);

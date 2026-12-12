@@ -24,17 +24,32 @@ async function dump(page: Page): Promise<Image> {
     };
   }));
 }
-// Seed the durable allocation, then prepare BUY_IN through the displayed UI.
+// SIMPLIFY-UX: the normal start is one START_DEAL. Seed a deal resolved as PARTIAL (only Robert received his chips), so the
+// per-player continuation prepares BUY_IN for Alicja through the displayed UI; the plan sheet, confirmation and recovery
+// below are the same physical-intent path.
 async function buyInIntent(page: Page) {
   await page.goto(harness);
   await page.waitForFunction(() => Boolean(window.dev04));
   await page.evaluate(async () => {
-    const dev = window.dev04;
+    const dev = window.dev04, { ids } = dev;
     await dev.setup();
     const matrix = await dev.preparation();
-    await dev.doCommand({ type: 'ALLOCATION_ACCEPT', sessionId: dev.ids.session, allocation: matrix });
+    await dev.doCommand({ type: 'ALLOCATION_ACCEPT', sessionId: ids.session, allocation: matrix });
+    await dev.doCommand({ type: 'START_DEAL', sessionId: ids.session, allocation: matrix });
+    const intent = await dev.active();
+    const supplied = dev.observation(intent.plan, 'FULL');
+    const observation = { ...supplied, effect: 'PARTIAL',
+      cashMovements: supplied.cashMovements!.filter(row => row.playerId === ids.bob),
+      chipMovements: supplied.chipMovements!.filter(row => row.playerId === ids.bob) };
+    observation.cashInCents = observation.cashMovements.reduce((sum, row) => sum + row.amountCents, 0);
+    await dev.doCommand({ type: 'INTENT_CONFIRM', intentId: intent.id, observation });
+    await dev.doCommand({ type: 'RECOVERY_RESOLVE', intentId: intent.id, action: 'COMMIT_PARTIAL',
+      selectedObservations: [{ scope: { kind: 'ORIGINAL', intentId: intent.id }, observationId: observation.observationId }],
+      reason: 'Alicja nie otrzymała żetonów' });
+    if ((await dev.current()).safetyGates.cashCheckRequired) await dev.cashControl('MANUAL', 2100);
   });
   await openUi(page);
+  await expect(page.getByRole('heading', { name: 'Dokończ rozdanie' })).toBeVisible();
   await page.locator('.row').filter({ has: page.getByText('Alicja', { exact: true }) })
     .getByRole('button', { name: 'Przygotuj wydanie' }).click();
   await expect(sheet(page)).toBeVisible();
@@ -280,11 +295,14 @@ test('UI2-05: centre lists cause, state and action; cash control and correction 
   await page.evaluate(async () => { const dev = window.dev04; await dev.setup(); await dev.settled(); });
   await openUi(page);
   const nav = page.getByRole('navigation', { name: 'Nawigacja główna' });
-  // After settlement the engine requires a cash check; the centre names it and offers the existing control.
-  await expect(nav.getByRole('button', { name: 'Uzgodnienia' })).toHaveAccessibleDescription('Wymagane działania: 1');
+  // UX-23 R2: a settlement without cash flow requires no count; the centre is empty. A voluntary control started in Kasa
+  // is listed in the centre until it is finished.
+  await expect(nav.getByRole('button', { name: 'Uzgodnienia' })).not.toHaveAccessibleDescription('Wymagane działania: 1');
   await goTo(page, 'Uzgodnienia');
-  await expect(page.locator('.reconcile li')).toContainText(['Wymagana kontrola gotówki']);
-  await page.getByRole('button', { name: 'Kontrola po grze' }).click();
+  await expect(page.getByRole('heading', { name: 'Wszystko w porządku' })).toBeVisible();
+  await goTo(page, 'Kasa');
+  await page.getByRole('button', { name: 'Dobrowolna kontrola gotówki' }).click();
+  await goTo(page, 'Uzgodnienia');
   await expect(page.locator('.reconcile li')).toContainText(['Rozpoczęta kontrola gotówki']);
   await page.getByLabel('Policzona gotówka (zł)').fill('1');
   await page.getByRole('button', { name: 'Zapisz rzeczywiste liczenie' }).click();

@@ -7,7 +7,7 @@ import { freshPreparation } from './recovery';
 
 // UI2-06/07: presentation of the game table. Every action below issues the same commands and payloads as before; the engine
 // keeps all gates (DEC-578–582), CAS, receipts and the physical PREPARED → PHYSICAL_CONFIRMED → FINAL flow.
-export const stageNames = ['Przygotowanie', 'Wpisowe', 'Gra', 'Podliczanie', 'Rozliczenie', 'Kontrola końcowa'] as const;
+export const stageNames = ['Przygotowanie', 'Rozdanie', 'Gra', 'Podliczanie', 'Rozliczenie', 'Zakończenie'] as const;
 
 export function fundingOf(work: Workspace) {
   const closed = new Set(work.intents.flatMap(intent => intent.fundingClosures.map(row => row.fundingId)));
@@ -66,18 +66,20 @@ export function stageOf(work: Workspace, preparation?: OperationProps['preparati
   if (!game) {
     if (!work.initialStockConfirmed) return { index: -1, next: 'Potwierdź zapas początkowy w Kasetce.' };
     const open = work.controls.some(row => row.status === 'PENDING' || row.status === 'MISMATCH');
-    return { index: -1, next: open ? 'Zakończ rozpoczętą kontrolę gotówki.' :
-      'Wykonaj kontrolę gotówki przed grą, a następnie przygotuj grę.' };
+    // UX-23 R2: no routine cash count before a game; only a started control or a required one comes first.
+    return { index: -1, next: open ? 'Zakończ rozpoczętą kontrolę gotówki w Kasie.' : work.root.safetyGates.cashCheckRequired ?
+      'Wykonaj wymaganą kontrolę gotówki w Kasie.' : 'Zaznacz graczy, wpisz wpłaty i rozdziel żetony.' };
   }
   if (game.status === 'PREPARATION') {
     const plan = draft?.payload.kind === 'PREPARATION' ? draft.payload.startExecutionPlan : null;
     const selected = work.roster.filter(row => row.status === 'SELECTED').length;
-    if (!plan) return { index: 0, next: selected < 2 ? 'Dodaj uczestników (co najmniej dwóch, zwykle 6–8).' :
-      'Wpisz dopłaty gotówkowe, oblicz i zaakceptuj przydział żetonów.' };
+    if (!plan) return { index: 0, next: selected < 2 ? 'Zaznacz co najmniej dwóch graczy.' :
+      'Sprawdź wpłaty i rozdziel żetony.' };
     const funded = new Set(fundingOf(work).map(row => row.fundingId));
     const done = plan.players.filter(row => funded.has(row.fundingId)).length;
-    return { index: 1, next: done < plan.players.length ? 'Wydaj wpisowe: ' + done + ' z ' + plan.players.length + ' uczestników.' :
-      'Wszystkie wpisowe zaksięgowano. Rozpocznij grę.' };
+    return { index: 1, next: !done ? 'Przygotuj rozdanie, wykonaj je i zatwierdź jednym potwierdzeniem.' :
+      done < plan.players.length ? 'Dokończ rozdanie: ' + done + ' z ' + plan.players.length + ' uczestników.' :
+        'Całe rozdanie zaksięgowano. Rozpocznij grę.' };
   }
   if (game.status === 'IN_PROGRESS') return { index: 2,
     next: 'Gra trwa. Dokupienie, wymiana i zwrot są na karcie uczestnika. Po zakończeniu rozpocznij podliczanie.' };
@@ -90,7 +92,8 @@ export function stageOf(work: Workspace, preparation?: OperationProps['preparati
     return { index: 4, next: 'Wszystko policzone. Przygotuj rozliczenie.' };
   }
   const open = work.controls.some(row => row.status === 'PENDING' || row.status === 'MISMATCH');
-  return { index: 5, next: open || work.root.safetyGates.cashCheckRequired ? 'Wykonaj kontrolę gotówki po grze.' : 'Wróć do gotowości.' };
+  return { index: 5, next: open ? 'Zakończ rozpoczętą kontrolę gotówki.' : work.root.safetyGates.cashCheckRequired ?
+    'Wykonaj wymaganą kontrolę gotówki.' : 'Gra rozliczona. Wróć do gotowości.' };
 }
 
 export function StageGuide({ work, preparation }: { work: Workspace; preparation?: OperationProps['preparation'] }) {
@@ -141,7 +144,7 @@ export function PlayerActions(props: OperationProps & { participant: Participant
   return <Tile title={'Akcje gracza · ' + name} className="actions">
     <div className="segmented" role="tablist" aria-label="Rodzaj akcji">{kinds.map(([value, label]) =>
       <button key={value} role="tab" aria-selected={kind === value} onClick={() => setKind(value)}>{label}</button>)}</div>
-    {kind === 'REBUY' && <Form label="Oblicz przydział" run={run} disabled={blocked} action={d =>
+    {kind === 'REBUY' && <Form label="Przygotuj dokupienie" run={run} disabled={blocked} action={d =>
       rebuy(participant, cents(d.get('amount')), d.get('source') === 'RESERVE' ? 'RESERVE' : 'CASH')}>
       <Field name="amount" label="Kwota dokupienia (zł)" mode="decimal" />
       <label>Źródło<select name="source"><option value="CASH">Gotówka</option>

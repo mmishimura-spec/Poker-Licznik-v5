@@ -300,6 +300,8 @@ export function BackupPanel({ api, work, setup, environment, run, disabled }: {
         Kopie lokalne chronią przed błędem zapisu, zewnętrzna — przed utratą urządzenia. Każda kopia jest sprawdzana ponownym odczytem.</p>
       <p>Ostatnia sprawdzona kopia: {last ? (last.backupType === 'EXTERNAL' ? 'zewnętrzna' : 'lokalna') + ' · rewizja ' + last.businessRevision : 'brak'}.
         Zewnętrzną kopię zachowaj w Plikach i wybierz ją ponownie do weryfikacji.</p>
+      <p className="hint">Miejsce zapisu pliku wybiera przeglądarka lub system (na iPadzie zwykle Pliki → Pobrane albo okno „Zachowaj w Plikach”).
+        Aplikacja nie kontroluje tej lokalizacji; kopia jest uznana za sprawdzoną dopiero po ponownym wskazaniu pliku.</p>
       <div className="buttons"><button disabled={disabled} onClick={() => run(async () => {
         const backupId = id();
         await api.backup.generate(await request(backupId, 'LOCAL'));

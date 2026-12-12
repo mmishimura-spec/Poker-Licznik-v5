@@ -34,9 +34,9 @@ const draftId = fixtureId(304);
 function aRoot(context: Context, changes: Partial<Root> = {}): Root {
   const { lease, writerFencingToken, ...record } = contractSchemas.metadata.parse(source.records.metadata);
   void [lease, writerFencingToken];
-  return contractSchemas.MetadataV3.parse({
-    ...record, ...context, schemaVersion: 3,
-    activeBuild: { buildId: hash, environment: context.environment, maxSchemaVersion: 3, minSchemaVersion: 3, version: '5.0.0' },
+  return contractSchemas.MetadataV4.parse({
+    ...record, ...context, schemaVersion: 4,
+    activeBuild: { buildId: hash, environment: context.environment, maxSchemaVersion: 4, minSchemaVersion: 4, version: '5.0.0' },
     activeDraftId: null, activeGameId: null, activeOperationIntentId: null,
     businessRevision: 1, recoveryRevision: 1, technicalRevision: 1,
     pendingMigrationId: null, lastRestoreId: null, lastWrite: null, appProcess: null,
@@ -346,7 +346,7 @@ export const scenario = {
     let interrupted;
     try {
       IDBFactory.prototype.open = function (db, version) {
-        if (db === name + '-local' && version === 30) throw new DOMException('Injected cutover interrupt', 'AbortError');
+        if (db === name + '-local' && version === 40) throw new DOMException('Injected cutover interrupt', 'AbortError');
         return original.call(this, db, version);
       };
       interrupted = await cutoverPreOpening(file).then(() => false, () => true);
@@ -401,7 +401,7 @@ export const scenario = {
     const root = await current();
     if (variant === 'generation') root.dataGenerationId = fixtureId(2000);
     if (variant === 'epoch') root.authorityEpoch += 1;
-    await store.main.getStore('metadata').put(variant === 'version' ? { ...root, schemaVersion: 4 } as unknown as Root : root);
+    await store.main.getStore('metadata').put(variant === 'version' ? { ...root, schemaVersion: 5 } as unknown as Root : root);
     await store.local.installation.put(assignedLocal(authorityOf(root)), localKey);
   },
   sparseAudit: async (index: number, revision: number) => {

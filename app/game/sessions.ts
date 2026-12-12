@@ -7,7 +7,7 @@ import type { InternalRules, Rule } from '../storage/internal/writer';
 import { allocationInput, validateAllocation } from './allocation';
 import { GameContext, gameRule, standard, uuid, verify } from './context';
 import { makeAccount } from './players';
-import { freshCash, hasOpenInventory, stockInitialized } from './controls';
+import { hasOpenCashControl, hasOpenInventory, stockInitialized } from './controls';
 
 export const sessionRef = (game: TableRecord<'games'>) => ({ gameId: game.id, sessionId: game.sessionId, gameNumber: game.gameNumber });
 
@@ -49,7 +49,10 @@ export const sessionRules: InternalRules = {
   SESSION_CREATE: gameRule('B', standard('SESSION_CREATED'), (context) => {
     const command = commandSchemas.SESSION_CREATE.parse(context.request.payload);
     context.requireStatus('READY', 'COMPLETED');
-    freshCash(context, null, 'BEFORE_GAME');
+    // UX-23 R2 (APPROVED 2026-12-11): no routine physical cash count before a game. The opening balance counted the cash;
+    // every later flow is recorded and confirmed; mismatches, unknown cash effects and STANDARD restore keep the
+    // cashCheckRequired gate, which the writer enforces. A started control must be finished first.
+    verify(!hasOpenCashControl(context), 'An open cash control must be finished');
     verify(!context.data.games.some((row) => row.id === command.gameId || row.sessionId === command.sessionId) &&
       !context.data.auditEvents.some(({ payload }) => payload.action === 'SESSION_CANCELLED' &&
         (payload.formerGameId === command.gameId || payload.sessionId === command.sessionId)), 'Session identity already used');
@@ -145,7 +148,7 @@ export const sessionRules: InternalRules = {
       const player = plan.players.find((row) => row.participantId === member.id && row.playerId === member.playerId);
       const stored = player && funding.sources.get(player.fundingId);
       const recovered = stored && context.data.operationIntents.find((row) => row.id === stored.event.operationIntentId &&
-        row.status === 'RESOLVED_PARTIAL' && row.resolutionEvidence && row.payload.kind === 'BUY_IN' &&
+        row.status === 'RESOLVED_PARTIAL' && row.resolutionEvidence && (row.payload.kind === 'BUY_IN' || row.payload.kind === 'START_DEAL') &&
         row.resolutionEvidence.selectedObservations.length > 0);
       verify(stored?.session === game.sessionId && player && !funding.closed.has(player.fundingId) &&
         stored.event.playerId === player.playerId && (stored.event.allocatedCents === player.allocatedCents ||

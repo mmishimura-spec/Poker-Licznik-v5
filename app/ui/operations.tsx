@@ -4,10 +4,11 @@ import type { SolverResult } from '../analysis/solver-client';
 import { hashDomain } from '../game/context';
 import { Recovery } from './recovery';
 import type { FreshPreparation } from './recovery';
-import { cents, count, gameDate, id, money } from './commands';
+import { cents, count, id, money } from './commands';
 import type { Api, Workspace } from './commands';
 import { Counts, Field, Form, fromCounts, Tile } from './forms';
-import { Counting, ParticipantCards, PlayerActions, StageGuide, stageOf } from './table';
+import { Counting, ParticipantCards, PlayerActions, StageGuide } from './table';
+import { DealReady, StartTable } from './start';
 import type { Command, Run } from './forms';
 
 export interface OperationProps { api: Api; work: Workspace; run: Run; exec: Command; disabled: boolean; preparation?: FreshPreparation | undefined }
@@ -22,9 +23,13 @@ export function CashControl({ work, run, exec, disabled }: OperationProps) {
   const game = work.game;
   const restore = work.root.authorityStatus === 'RECOVERY_PENDING';
   const open = work.controls.find(row => row.status === 'PENDING' || row.status === 'MISMATCH');
-  const label = restore ? 'Kontrola po odtworzeniu' : game?.status === 'COMPLETED' ? 'Kontrola po grze' : !game ? 'Kontrola przed grą' : 'Kontrola w trakcie sesji';
-  return <Tile title="Kontrola gotówki">
+  // UX-23 R2: routine counts are gone; a required control (restore, mismatch, unknown cash effect) keeps its trigger,
+  // a voluntary one is MANUAL and can be started at any time.
+  const required = restore || work.root.safetyGates.cashCheckRequired;
+  const label = restore ? 'Kontrola po odtworzeniu' : required ? 'Wykonaj wymaganą kontrolę gotówki' : 'Dobrowolna kontrola gotówki';
+  return <Tile title="Kontrola gotówki" className={required ? 'warning' : ''}>
     <p>Stan według księgi <strong>{money(work.cash)}</strong></p>
+    {!open && !required && <p>Liczenie nie jest wymagane przy zgodnych, zapisanych przepływach. Możesz je wykonać w dowolnej chwili.</p>}
     {open ? <>
       {open.status === 'MISMATCH' && <p role="alert">Rozbieżność: {money(open.observations.at(-1)?.differenceCents ?? 0)}.</p>}
       <Form label="Zapisz rzeczywiste liczenie" run={run} disabled={disabled} action={d => exec({ type: 'CASH_COUNT_RECORD', controlId: open.id,
@@ -43,7 +48,7 @@ export function CashControl({ work, run, exec, disabled }: OperationProps) {
         <Field name="amount" label="Kwota uzupełnienia (zł)" mode="decimal" /><Field name="reason" label="Przyczyna" />
       </Form>}
     </> : <button disabled={disabled} onClick={() => run(() => exec({ type: 'CASH_CONTROL_START', controlId: id(),
-      trigger: restore ? 'RESTORE' : !game ? 'BEFORE_GAME' : game.status === 'COMPLETED' ? 'AFTER_GAME' : 'MANUAL',
+      trigger: restore ? 'RESTORE' : !required ? 'MANUAL' : !game ? 'BEFORE_GAME' : game.status === 'COMPLETED' ? 'AFTER_GAME' : 'MANUAL',
       sessionId: restore ? null : game?.sessionId ?? null }))}>{label}</button>}
   </Tile>;
 }
@@ -140,10 +145,16 @@ export function GamePanel(props: OperationProps) {
     intent.terminalFundingEvents.some(event => event.fundingId === fundingId)) &&
     !work.intents.some(intent => intent.fundingClosures.some(closure => closure.fundingId === fundingId));
   const fundedStart = startPlan && startPlan.players.every(row => hasFunding(row.fundingId));
-  async function solve(target: Parameters<Api['allocationInput']>[1]) {
+  // SIMPLIFY-UX: a complete rebuy allocation is accepted and prepared in the same action; only a partial one asks first.
+  async function rebuyNow(target: Extract<Parameters<Api['allocationInput']>[1], { mode: 'REBUY' }>) {
     show(null);
     const input = await api.allocationInput(id(), target);
-    show({ input, target, result: await solver.solve(input) });
+    const result = await solver.solve(input);
+    if (!result.allocation || result.status.startsWith('PARTIAL_')) { show({ input, target, result }); return; }
+    const allocation = await acceptSolver(input, result, null, () => api.allocationInput(input.requestId, target));
+    await exec({ type: 'REBUY', sessionId: game!.sessionId, participantId: target.participantId, source: target.source,
+      requestedCents: target.targetCents, allocation });
+    select(null);
   }
   const actionsBlocked = disabled || Boolean(work.intent);
   const view = preview?.result.allocation ? <Tile title="Podgląd przydziału">
@@ -155,7 +166,12 @@ export function GamePanel(props: OperationProps) {
       const { input, result, target } = preview;
       const allocation = await acceptSolver(input, result, String(d.get('reason') || '') || null,
         () => api.allocationInput(input.requestId, target));
-      if (target.mode === 'START') await exec({ type: 'ALLOCATION_ACCEPT', sessionId: game!.sessionId, allocation });
+      if (target.mode === 'START') {
+        const session = (await api.workspace())?.game?.sessionId;
+        if (!session) throw new Error('Gra nie jest już przygotowywana.');
+        await exec({ type: 'ALLOCATION_ACCEPT', sessionId: session, allocation });
+        await exec({ type: 'START_DEAL', sessionId: session, allocation });
+      }
       else await exec({ type: 'REBUY', sessionId: game!.sessionId, participantId: target.participantId, source: target.source,
         requestedCents: target.targetCents, allocation });
     }} after={() => { show(null); select(null); }}>
@@ -166,35 +182,15 @@ export function GamePanel(props: OperationProps) {
   return <div className="stack">
     {game && <StageGuide work={work} preparation={props.preparation} />}
     <Recovery {...props} />
-    {!game ? <div className="cards"><Tile title="Nowa rozgrywka">
-      <p className="next" role="note"><strong>Następna czynność:</strong> {stageOf(work, props.preparation).next}</p>
-      <Form label="Przygotuj grę" run={run} disabled={actionsBlocked || !work.initialStockConfirmed} action={d => exec({
-        type: 'SESSION_CREATE', gameDate: d.get('gameDate'), gameId: id(), sessionId: id(),
-      })}><Field name="gameDate" label="Data gry" initial={gameDate()} type="date" /></Form>
-    </Tile><CashControl {...props} /></div> : <>
+    {!game ? <StartTable {...props} solver={solver} partial={show} /> : <>
     <ParticipantCards {...props} actor={participant ? actor : null} select={select} />
     {participant && game.status === 'IN_PROGRESS' && <PlayerActions {...props} participant={participant} close={() => select(null)} cancel={() => solver.cancel()}
-      rebuy={(row, targetCents, source) => solve({ mode: 'REBUY', participantId: row.id, targetCents, source })} />}
+      rebuy={(row, targetCents, source) => rebuyNow({ mode: 'REBUY', participantId: row.id, targetCents, source })} />}
     {view}
     {game.status === 'PREPARATION' && draft?.state === 'PREPARATION' && <div className="cards">
       {!draft.payload.startExecutionPlan ? <>
-        <Tile title="Skład i wpisowe"><Form label="Dodaj uczestnika" run={run} disabled={actionsBlocked}
-          action={d => exec({ type: 'SESSION_PLAYER_ADD', playerId: d.get('player'), sessionId: game.sessionId })}><PlayerSelect work={work} roster={false} /></Form>
-          {selected.map(row => <button key={row.id} disabled={actionsBlocked} onClick={() => run(() => exec({
-            type: 'SESSION_PLAYER_REMOVE', sessionId: game.sessionId, participantId: row.id, refundChoices: [],
-          }))}>Usuń: {row.playerNameSnapshot}</button>)}
-        </Tile>
-        <Tile title="Przydział żetonów"><Form label="Zapisz dopłaty i oblicz" run={run} disabled={actionsBlocked || selected.length < 2}
-          action={async d => {
-            await exec({ type: 'DRAFT_SAVE_PREPARATION', sessionId: game.sessionId, draft: { ...draft.payload,
-              fundingProposals: selected.map(row => ({ playerId: row.playerId,
-                proposedCashCents: cents(d.get(row.playerId)), proposedTargetCents: null })) } });
-            await solve({ mode: 'START' });
-          }}>
-          {selected.map(row => <Field key={row.id} name={row.playerId} label={row.playerNameSnapshot + ' · dopłata (zł)'} mode="decimal"
-            initial={(draft.payload.fundingProposals.find(item => item.playerId === row.playerId)?.proposedCashCents ?? 0) / 100} />)}
-        </Form><button onClick={() => solver.cancel()}>Anuluj obliczenia</button>
-        <details><summary>Przydział ręczny dla zapisanych dopłat</summary>
+        <StartTable {...props} solver={solver} partial={show} />
+        <Tile title="Przydział ręczny"><details><summary>Przydział ręczny dla zapisanych wpłat</summary>
           <Form label="Akceptuj ręczny przydział" run={run} disabled={actionsBlocked} action={async d => {
             const input = await api.allocationInput(id(), { mode: 'START' });
             const allocation = input.players.map(player => {
@@ -212,8 +208,9 @@ export function GamePanel(props: OperationProps) {
             <Field name="reason" label="Uzasadnienie, jeśli przydział jest częściowy" required={false} />
           </Form>
         </details></Tile>
-      </> : <Tile title="Rozdaj przygotowane żetony">
-        <p>Wydawaj wpisowe po kolei. Każde wydanie pokazuje dokładny plan; potwierdź je po wykonaniu.</p>
+      </> : !work.intent && !draft.payload.startExecutionPlan.players.some(row => hasFunding(row.fundingId)) ?
+        <DealReady {...props} /> : !work.intent && <Tile title="Dokończ rozdanie">
+        <p>Część rozdania jest już zaksięgowana. Pozostałym graczom wydaj wpisowe pojedynczo albo rozpocznij grę, gdy wszyscy mają wpisowe.</p>
         <div className="issue-list">{draft.payload.startExecutionPlan.players.map(row => {
           const funded = hasFunding(row.fundingId);
           return <div key={row.playerId} className="row"><span>{work.players.find(player => player.id === row.playerId)?.displayName}</span>
@@ -231,7 +228,8 @@ export function GamePanel(props: OperationProps) {
         run(() => exec({ type: 'COUNTING_START', sessionId: game.sessionId }))}>Rozpocznij podliczanie</button></Tile>
     </div>}
     {game.status === 'COUNTING' && draft?.state === 'COUNTING' && <div className="stack"><Counting {...props} /><ChipControl {...props} /></div>}
-    {game.status === 'COMPLETED' && <div className="cards"><CashControl {...props} /><Tile title="Zakończono">
+    {game.status === 'COMPLETED' && <div className="cards">{(work.root.safetyGates.cashCheckRequired ||
+      work.controls.some(row => row.status === 'PENDING' || row.status === 'MISMATCH')) && <CashControl {...props} />}<Tile title="Zakończono">
       <button disabled={actionsBlocked} onClick={() => run(() => exec({ type: 'COMPLETED_RETURN_READY', gameId: game.id }))}>Wróć do gotowości</button>
     </Tile></div>}
     </>}

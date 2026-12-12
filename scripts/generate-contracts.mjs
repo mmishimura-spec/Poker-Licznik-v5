@@ -1,6 +1,7 @@
 import { applySolverContracts } from './solver-contracts.mjs';
 import { applyRestoreContracts } from './restore-contracts.mjs';
 import { extendRedemptionContracts } from './redemption-contracts.mjs';
+import { extendStartDealContracts } from './start-deal-contracts.mjs';
 import { log } from 'node:console';
 import { pid } from 'node:process';
 import { isDeepStrictEqual } from 'node:util';
@@ -50,6 +51,7 @@ if ($schema !== 'https://json-schema.org/draft/2020-12/schema') {
 }
 
 await extendRedemptionContracts(definitions, $schema);
+await extendStartDealContracts(definitions, $schema);
 applyRestoreContracts(definitions);
 applySolverContracts(definitions);
 
@@ -80,6 +82,9 @@ definitions.MetadataV2 = withoutFields(cloneSchema(definitions.metadata), ['leas
 definitions.MetadataV2.properties.schemaVersion = { const: 2 };
 definitions.MetadataV3 = cloneSchema(definitions.MetadataV2);
 definitions.MetadataV3.properties.schemaVersion = { const: 3 };
+// SIMPLIFY-UX / GAP-AS07-01 D: START_DEAL is not readable by schema 3 readers; the persisted contract is MetadataV4.
+definitions.MetadataV4 = cloneSchema(definitions.MetadataV2);
+definitions.MetadataV4.properties.schemaVersion = { const: 4 };
 definitions.InstallationAuthorityRecordV2 = cloneSchema(definitions.InstallationAuthorityRecordV1);
 definitions.InstallationAuthorityRecordV2.properties.recordVersion = { const: 2 };
 definitions.ActiveCommandAuthorityV2 = withoutFields(cloneSchema(definitions.ActiveCommandAuthority), ['fencingToken']);
@@ -229,7 +234,7 @@ const names = (union, discriminator) => definitions[union].oneOf.map(({ $ref }) 
   const name = referenceName($ref);
   return [name.slice(discriminator.length), name];
 });
-const records = Object.keys(definitions.HomeSnapshotV1.properties.data.properties).map((name) => [name, name === 'metadata' ? 'MetadataV3' : name]);
+const records = Object.keys(definitions.HomeSnapshotV1.properties.data.properties).map((name) => [name, name === 'metadata' ? 'MetadataV4' : name]);
 const commands = names('CommandPayload', 'Command_');
 const actions = names('AuditPayload', 'Audit_');
 const auditTypes = definitions.AuditType.enum;

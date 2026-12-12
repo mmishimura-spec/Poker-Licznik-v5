@@ -175,11 +175,8 @@ test('A: sleep and restart during a physical intent keep the plan; the fresh vie
   await goTo(page, 'Uzgodnienia');
   await expect(page.locator('.reconcile li').filter({ hasText: 'Zmiana zapasu żetonów' })).toContainText('ustal rzeczywisty skutek');
   await page.getByLabel('Ustaliłem, że zapisany plan wykonano w całości.').check();
+  // SIMPLIFY-UX (UX-17/19): the established full execution is confirmed and booked in one action, still exactly once.
   await page.getByRole('button', { name: 'Zapisz ustalone pełne wykonanie' }).click();
-  await expect(page.getByRole('heading', { name: 'Dokończ zapis w księdze' })).toBeVisible();
-  const confirmed = await dump(page);
-  for (const table of ['ledgerTransactions', 'ledgerEntries', 'chipMovements']) expect(confirmed[table]).toEqual(prepared[table]);
-  await page.getByRole('button', { name: 'Zatwierdź zapis w księdze' }).click();
   await expect(page.getByRole('heading', { name: 'Dokończ zapis w księdze' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Wszystko w porządku' })).toBeVisible();
   await goTo(page, 'Kasetka');
@@ -226,23 +223,19 @@ test('B: abandoning a correction releases its draft without changing finances an
   await abandon();
   await goTo(page, 'Rozgrywka');
   await page.getByRole('button', { name: 'Wróć do gotowości' }).click();
-  await expect(page.getByRole('button', { name: 'Przygotuj grę' })).toBeVisible();
-
-  await page.getByRole('button', { name: 'Kontrola przed grą' }).click();
-  await page.getByLabel('Policzona gotówka (zł)').fill('23');
-  await page.getByRole('button', { name: 'Zapisz rzeczywiste liczenie' }).click();
-  await expect(page.getByRole('button', { name: 'Kontrola przed grą' })).toBeVisible();
+  // UX-23 R2: ready needs no routine cash count; the start table is offered directly.
+  await expect(page.getByRole('heading', { name: 'Start gry i wpłaty' })).toBeVisible();
   await startCorrection();
   await goTo(page, 'Rozgrywka');
-  await expect(page.getByRole('button', { name: 'Przygotuj grę' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Start gry i wpłaty' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Wróć do gotowości' }).click();
   await expect(page.getByRole('alert')).toHaveText('Brak uprawnienia do zapisu lub aktywna blokada. Sprawdź stan instalacji.');
   await abandon();
   // CORRECTION_START binds the corrected game as active; after CORRECTION_CANCEL the operator returns to ready again.
   await goTo(page, 'Rozgrywka');
   await page.getByRole('button', { name: 'Wróć do gotowości' }).click();
-  await page.getByRole('button', { name: 'Przygotuj grę' }).click();
-  await expect(page.getByRole('heading', { name: 'Skład i wpisowe' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Start gry i wpłaty' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Rozdziel żetony' })).toBeVisible();
 });
 
 test('B: the domain refuses SESSION_CREATE during a correction and accepts it after CORRECTION_CANCEL', async ({ page }) => {

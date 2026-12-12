@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "SIMPLIFY-UX UX-29 (APPROVED 2026-12-11): one durable plan and one conscious confirmation for the whole starting deal of the frozen start plan. Additive: BUY_IN per player remains for continuation and recovery.",
+  "$defs": {
+    "Command_START_DEAL": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "type": { "const": "START_DEAL" },
+        "sessionId": { "$ref": "final-05.schema.json#/$defs/U" },
+        "allocation": { "$ref": "final-05.schema.json#/$defs/AcceptedAllocationV1" }
+      },
+      "required": ["type", "sessionId", "allocation"]
+    },
+    "StartDealOperation": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "START_DEAL" },
+        "planData": { "$ref": "final-05.schema.json#/$defs/CommonPlan" },
+        "sessionId": { "$ref": "final-05.schema.json#/$defs/U" },
+        "startExecutionPlan": { "$ref": "final-05.schema.json#/$defs/StartExecutionPlanV1" }
+      },
+      "required": ["kind", "planData", "sessionId", "startExecutionPlan"]
+    }
+  }
+}

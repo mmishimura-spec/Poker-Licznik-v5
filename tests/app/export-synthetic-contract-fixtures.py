@@ -65,6 +65,10 @@ partial = {**redemption, "returnMode": "PARTIAL", "returnedChips": [{"colorId": 
 zero = {**redemption, "returnMode": "EXIT_WITHOUT_CHIPS", "zeroChipsConfirmed": True}
 samples["commands"]["CHIP_REDEMPTION"] = partial
 samples["commandVariants"]["CHIP_REDEMPTION"] = [partial, {**partial, "returnMode": "FULL"}, zero]
+# SIMPLIFY-UX (UX-29): START_DEAL carries the same accepted allocation as ALLOCATION_ACCEPT.
+deal = {"type": "START_DEAL", "sessionId": sample_id, "allocation": samples["commands"]["ALLOCATION_ACCEPT"]["allocation"]}
+samples["commands"]["START_DEAL"] = deal
+samples["commandVariants"]["START_DEAL"] = [deal]
 old_event = samples["audit"]["PLAYER_CREATED"]
 zero_event = {
     "action": "CHIP_REDEMPTION_COMMITTED", "kind": "EXIT_WITHOUT_CHIPS", "sessionId": sample_id,

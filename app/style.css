@@ -167,3 +167,8 @@ details.more > summary { font-weight: 600; }
 .table-scroll { overflow-x: auto; max-width: 100%; }
 .color-row { border: 1px solid var(--border); border-radius: 9px; padding: 10px; }
 .plain { list-style: none; margin: 0; padding: 0; }
+table.start td input[inputmode] { width: 7em; min-height: 44px; }
+table.start input[type=checkbox] { width: 28px; height: 28px; }
+tr.muted td { opacity: .55; }
+table.deal th, table.deal td { text-align: right; white-space: nowrap; }
+table.deal th:first-child, table.deal td:first-child { text-align: left; }

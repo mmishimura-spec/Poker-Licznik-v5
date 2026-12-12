@@ -56,7 +56,7 @@ test('published inventories match independently parsed specification tables', ()
   sameKeys(auditActionSchemas, samples.audit);
   sameKeys(auditTypeByAction, samples.audit);
   assert.equal(Object.keys(recordSchemas).length, 18);
-  assert.equal(Object.keys(commandSchemas).length, 53);
+  assert.equal(Object.keys(commandSchemas).length, 54);
   assert.equal(Object.keys(auditActionSchemas).length, 83);
   assert.equal(auditTypes.length, 23);
   assert.deepEqual([...new Set(Object.values(auditTypeByAction))].sort(), [...auditTypes].sort());
@@ -73,9 +73,9 @@ for (const [name, schema] of Object.entries(recordSchemas)) {
       rejects(schema, record);
       const { lease, writerFencingToken, ...fields } = record;
       void [lease, writerFencingToken];
-      acceptsStrictly(schema, { ...fields, schemaVersion: 3 });
-      // GAP-AS07-01 D: the current reader refuses a schema 2 ROOT; it is explicitly versioned, never migrated.
-      rejects(schema, { ...fields, schemaVersion: 2 });
+      acceptsStrictly(schema, { ...fields, schemaVersion: 4 });
+      // GAP-AS07-01 D: the current reader refuses older ROOTs (schema 3 lacks START_DEAL); versioned, never migrated.
+      for (const schemaVersion of [2, 3]) rejects(schema, { ...fields, schemaVersion });
     } else acceptsStrictly(schema, record);
   });
 }
